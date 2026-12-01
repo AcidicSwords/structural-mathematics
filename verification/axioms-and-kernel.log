@@ -5664,7 +5664,367 @@ SpectralCertificates.TensorMoments.permutation_moment_chart {n d : ℕ} (a : Fin
             MvPolynomial.coeff q P • SpectralCertificates.PermutationAverage.symProduct E (Finsupp.toMultiset q)).mulVec
         (SpectralCertificates.TensorMoments.tensorVector m b)
 'SpectralCertificates.TensorMoments.permutation_moment_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kernel replay passed for 3928 project declarations over the pinned Mathlib.
+SpectralCertificates.DigitInteractions.word_product {n : ℕ} (B : ℕ) (w : List (Fin n)) :
+  (List.map (SpectralCertificates.DigitInteractions.letter B) w).prod =
+    !![↑B ^ w.length, ↑(Nat.ofDigits B (List.map SpectralCertificates.DigitInteractions.digit w)); 0, 1]
+'SpectralCertificates.DigitInteractions.word_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DigitInteractions.output_digits {n : ℕ} (B : ℕ) (w : List (Fin n)) :
+  SpectralCertificates.DigitInteractions.output B w =
+    ↑(Nat.ofDigits B (List.map SpectralCertificates.DigitInteractions.digit w))
+'SpectralCertificates.DigitInteractions.output_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DigitInteractions.output_power_sum {n : ℕ} (B : ℕ) (w : List (Fin n)) :
+  SpectralCertificates.DigitInteractions.output B w =
+    ↑(List.mapIdx (fun j a => a * B ^ j) (List.map SpectralCertificates.DigitInteractions.digit w)).sum
+'SpectralCertificates.DigitInteractions.output_power_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DigitInteractions.output_injective {n : ℕ} (B : ℕ) (hB : n < B) :
+  Function.Injective (SpectralCertificates.DigitInteractions.output B)
+'SpectralCertificates.DigitInteractions.output_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DigitInteractions.permutation_outputs {n : ℕ} (B : ℕ) (hB : n < B) :
+  (Finset.image (fun σ => SpectralCertificates.DigitInteractions.output B (List.ofFn ⇑σ)) Finset.univ).card =
+    n.factorial
+'SpectralCertificates.DigitInteractions.permutation_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DigitInteractions.output_listing_lower_bound {n : ℕ} (B : ℕ) (hB : n < B) (xs : List ℤ)
+  (cover : ∀ (σ : Equiv.Perm (Fin n)), SpectralCertificates.DigitInteractions.output B (List.ofFn ⇑σ) ∈ xs) :
+  n.factorial ≤ xs.length
+'SpectralCertificates.DigitInteractions.output_listing_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.DigitInteractions.equal_length_square_zero.{u_1} {n : ℕ} {J : Type u_1} (B : ℕ)
+  (l r : J → List (Fin n)) (lengths : ∀ (j : J), (l j).length = (r j).length) :
+  (∀ (w : List (Fin n ⊕ J)),
+      2 ≤ SpectralCertificates.Returns.marks w →
+        SpectralCertificates.ContextualInteraction.markedValue (SpectralCertificates.DigitInteractions.letter B) l r w =
+          0) ∧
+    SpectralCertificates.ContextualInteraction.contextualIdeal (SpectralCertificates.DigitInteractions.letter B) l r ^
+        2 =
+      ⊥
+'SpectralCertificates.DigitInteractions.equal_length_square_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.DigitInteractions.swap_observation {n : ℕ} (B : ℕ) (i j : Fin n) :
+  SpectralCertificates.ContextualInteraction.observation (SpectralCertificates.DigitInteractions.letter B)
+      SpectralCertificates.DigitInteractions.left SpectralCertificates.DigitInteractions.right ![1, 0] ![0, 1]
+      [Sum.inr (i, j)] =
+    (↑B - 1) * (↑↑j - ↑↑i)
+'SpectralCertificates.DigitInteractions.swap_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DigitInteractions.detectable_swap_iff {n : ℕ} (B : ℕ) (hB : n < B) :
+  (∃ w,
+      SpectralCertificates.Returns.marks w = 1 ∧
+        SpectralCertificates.ContextualInteraction.observation (SpectralCertificates.DigitInteractions.letter B)
+            SpectralCertificates.DigitInteractions.left SpectralCertificates.DigitInteractions.right ![1, 0] ![0, 1] w ≠
+          0) ↔
+    2 ≤ n
+'SpectralCertificates.DigitInteractions.detectable_swap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DigitInteractions.swap_degree_and_cardinality {n : ℕ} (B : ℕ) (hB : n < B) :
+  (∀ (w : List (Fin n ⊕ Fin n × Fin n)),
+      2 ≤ SpectralCertificates.Returns.marks w →
+        SpectralCertificates.ContextualInteraction.markedValue (SpectralCertificates.DigitInteractions.letter B)
+            SpectralCertificates.DigitInteractions.left SpectralCertificates.DigitInteractions.right w =
+          0) ∧
+    SpectralCertificates.ContextualInteraction.contextualIdeal (SpectralCertificates.DigitInteractions.letter B)
+            SpectralCertificates.DigitInteractions.left SpectralCertificates.DigitInteractions.right ^
+          2 =
+        ⊥ ∧
+      (Finset.image (fun σ => SpectralCertificates.DigitInteractions.output B (List.ofFn ⇑σ)) Finset.univ).card =
+        n.factorial
+'SpectralCertificates.DigitInteractions.swap_degree_and_cardinality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.HamiltonianAggregate.graph_matrix_rank {n : ℕ} (G : Fin n → Fin n → Prop) [DecidableRel G]
+  (i : Fin n) :
+  (∀ (j k : Fin (n + 1)),
+      SpectralCertificates.HamiltonianAggregate.vertexMatrix G i j k = 0 ∨
+        SpectralCertificates.HamiltonianAggregate.vertexMatrix G i j k = 1) ∧
+    LinearMap.range (SpectralCertificates.HamiltonianAggregate.vertexMatrix G i).mulVecLin =
+        Submodule.span ℤ {SpectralCertificates.HamiltonianAggregate.incoming G i} ∧
+      (SpectralCertificates.HamiltonianAggregate.vertexMatrix G i).rank = 1
+'SpectralCertificates.HamiltonianAggregate.graph_matrix_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HamiltonianAggregate.word_indicator {n : ℕ} (G : Fin n → Fin n → Prop) [DecidableRel G]
+  (w : List (Fin n)) : SpectralCertificates.HamiltonianAggregate.observation G w = if List.Chain' G w then 1 else 0
+'SpectralCertificates.HamiltonianAggregate.word_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HamiltonianAggregate.aggregate_path_count {n : ℕ} (G : Fin n → Fin n → Prop) [DecidableRel G] :
+  ∑ σ, SpectralCertificates.HamiltonianAggregate.observation G (List.ofFn ⇑σ) =
+    ↑(SpectralCertificates.HamiltonianAggregate.hamiltonianPaths G).card
+'SpectralCertificates.HamiltonianAggregate.aggregate_path_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.HamiltonianAggregate.graph_oracle_transfer {n : ℕ}
+  (oracle : (s : ℕ) → (Fin s → Matrix (Fin (s + 1)) (Fin (s + 1)) ℤ) → ℤ)
+  (correct :
+    ∀ (s : ℕ) (T : Fin s → Matrix (Fin (s + 1)) (Fin (s + 1)) ℤ),
+      (∀ (i : Fin s), (T i).rank = 1) →
+        (∀ (i : Fin s) (j k : Fin (s + 1)), T i j k = 0 ∨ T i j k = 1) →
+          oracle s T = ∑ σ, Pi.single 0 1 ⬝ᵥ (List.map T (List.ofFn ⇑σ)).prod.mulVec fun x => 1)
+  (G : Fin n → Fin n → Prop) [DecidableRel G] :
+  oracle n (SpectralCertificates.HamiltonianAggregate.vertexMatrix G) =
+      ↑(SpectralCertificates.HamiltonianAggregate.hamiltonianPaths G).card ∧
+    Fintype.card (Fin n × Fin (n + 1) × Fin (n + 1)) = n * (n + 1) ^ 2
+'SpectralCertificates.HamiltonianAggregate.graph_oracle_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.HamiltonianAggregate.forced_endpoints {n : ℕ} (G : Fin (n + 1) → Fin (n + 1) → Prop)
+  (τ : Equiv.Perm (Fin (n + 2)))
+  (path : List.Chain' (SpectralCertificates.HamiltonianAggregate.splitGraph G) (List.ofFn ⇑τ)) :
+  τ 0 = 0 ∧ τ (Fin.last (n + 1)) = Fin.last (n + 1)
+'SpectralCertificates.HamiltonianAggregate.forced_endpoints' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.HamiltonianAggregate.rooted_cycle_split_count {n : ℕ} (G : Fin (n + 1) → Fin (n + 1) → Prop)
+  [DecidableRel G] :
+  ∑ σ,
+      SpectralCertificates.HamiltonianAggregate.observation (SpectralCertificates.HamiltonianAggregate.splitGraph G)
+        (List.ofFn ⇑σ) =
+    ↑(SpectralCertificates.HamiltonianAggregate.rootedCycles G).card
+'SpectralCertificates.HamiltonianAggregate.rooted_cycle_split_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.HamiltonianAggregate.singleton_cycle_count (G : Fin 1 → Fin 1 → Prop) [DecidableRel G] :
+  (SpectralCertificates.HamiltonianAggregate.rootedCycles G).card = if G 0 0 then 1 else 0
+'SpectralCertificates.HamiltonianAggregate.singleton_cycle_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.FormalMagnitude.word_congruence.{u_1, u_2} {R : Type u_1} {ι : Type u_2} [CommRing R] {d : ℕ}
+  (A B : ι → Matrix (Fin d) (Fin d) (PowerSeries R)) (N : ℕ)
+  (agree : ∀ (a : ι) (i j : Fin d), ∀ q < N, (PowerSeries.coeff R q) (A a i j) = (PowerSeries.coeff R q) (B a i j))
+  (w : List ι) (i j : Fin d) (q : ℕ) (low : q < N) :
+  (PowerSeries.coeff R q) ((List.map A w).prod i j) = (PowerSeries.coeff R q) ((List.map B w).prod i j)
+'SpectralCertificates.FormalMagnitude.word_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FormalMagnitude.trunc_word.{u_1, u_2} {R : Type u_1} {ι : Type u_2} [CommRing R] {d : ℕ}
+  (A : ι → Matrix (Fin d) (Fin d) (PowerSeries R)) (N : ℕ) (w : List ι) (i j : Fin d) :
+  PowerSeries.trunc N ((List.map A w).prod i j) =
+    PowerSeries.trunc N ((List.map (fun a => (A a).map fun f => ↑(PowerSeries.trunc N f)) w).prod i j)
+'SpectralCertificates.FormalMagnitude.trunc_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FormalMagnitude.uniform_order_unbounded_evaluation (k : ℕ) (t : ℝ) (ht : 0 < t) :
+  (∀ (n : ℕ),
+      (↑(SpectralCertificates.FormalMagnitude.contextDifference k n)).order = ↑k ∧
+        Polynomial.eval t (SpectralCertificates.FormalMagnitude.contextDifference k n) = 2 ^ n * t ^ k) ∧
+    Filter.Tendsto (fun n => Polynomial.eval t (SpectralCertificates.FormalMagnitude.contextDifference k n))
+      Filter.atTop Filter.atTop
+'SpectralCertificates.FormalMagnitude.uniform_order_unbounded_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.FormalMagnitude.inverse_amplification (C δ : ℝ) (hc : 0 < C) (hd : 0 < δ) :
+  ∃ t,
+    0 < t ∧
+      t < δ ∧
+        C < t⁻¹ ∧
+          let A := Matrix.diagonal ![1, t];
+          let H := Matrix.diagonal ![1, t⁻¹];
+          A * H = 1 ∧ H * A = 1 ∧ A.mulVec ![0, 1] = ![0, t] ∧ H.mulVec ![0, t] = ![0, 1]
+'SpectralCertificates.FormalMagnitude.inverse_amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FormalMagnitude.jordan_power_succ.{u_1} (K : Type u_1) [Field K] (k : ℕ) :
+  SpectralCertificates.FormalMagnitude.jordanAction K ^ (k + 1) =
+    !![PowerSeries.X ^ (k + 1), ↑(k + 1) * PowerSeries.X ^ k; 0, PowerSeries.X ^ (k + 1)]
+'SpectralCertificates.FormalMagnitude.jordan_power_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FormalMagnitude.jordan_normalization.{u_1} (K : Type u_1) [Field K] (k : ℕ)
+  (N : Matrix (Fin 2) (Fin 2) (PowerSeries K)) :
+  SpectralCertificates.FormalMagnitude.jordanAction K ^ k * SpectralCertificates.FormalMagnitude.jordanChart K =
+      PowerSeries.X ^ k • N ↔
+    N = SpectralCertificates.FormalMagnitude.jordanCoordinates K k
+'SpectralCertificates.FormalMagnitude.jordan_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FormalMagnitude.jordan_transition.{u_1} (K : Type u_1) [Field K] (k : ℕ) :
+  let U := !![1, 1; 0, 1];
+  SpectralCertificates.FormalMagnitude.jordanAction K * SpectralCertificates.FormalMagnitude.jordanChart K =
+      PowerSeries.X • (SpectralCertificates.FormalMagnitude.jordanChart K * U) ∧
+    SpectralCertificates.FormalMagnitude.jordanCoordinates K (k + 1) =
+      SpectralCertificates.FormalMagnitude.jordanCoordinates K k * U
+'SpectralCertificates.FormalMagnitude.jordan_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FormalMagnitude.residueRows_full.{u_1} (K : Type u_1) [Field K]
+  (N : Matrix (Fin 2) (Fin 2) (PowerSeries K)) :
+  ↑(SpectralCertificates.FormalMagnitude.residueRows K N) =
+    (fun x j => (PowerSeries.constantCoeff K) (x j)) '' ↑(Submodule.span (PowerSeries K) (Set.range N))
+'SpectralCertificates.FormalMagnitude.residueRows_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FormalMagnitude.jordan_residue_line.{u_1} (K : Type u_1) [Field K] (k : ℕ) :
+  SpectralCertificates.FormalMagnitude.residueRows K (SpectralCertificates.FormalMagnitude.jordanCoordinates K k) =
+    Submodule.span K {![1, ↑k]}
+'SpectralCertificates.FormalMagnitude.jordan_residue_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FormalMagnitude.jordan_residue_separation.{u_1} (K : Type u_1) [Field K] (k l : ℕ)
+  (M N : Matrix (Fin 2) (Fin 2) (PowerSeries K))
+  (hk :
+    SpectralCertificates.FormalMagnitude.jordanAction K ^ k * SpectralCertificates.FormalMagnitude.jordanChart K =
+      PowerSeries.X ^ k • M)
+  (hl :
+    SpectralCertificates.FormalMagnitude.jordanAction K ^ l * SpectralCertificates.FormalMagnitude.jordanChart K =
+      PowerSeries.X ^ l • N) :
+  SpectralCertificates.FormalMagnitude.residueRows K M = SpectralCertificates.FormalMagnitude.residueRows K N ↔ ↑k = ↑l
+'SpectralCertificates.FormalMagnitude.jordan_residue_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.FormalMagnitude.jordan_state_shift.{u_1} (K : Type u_1) [Field K] (k P : ℕ) :
+  (SpectralCertificates.FormalMagnitude.jordanCoordinates K k =
+        SpectralCertificates.FormalMagnitude.jordanCoordinates K (k + P) ↔
+      ↑P = 0) ∧
+    (SpectralCertificates.FormalMagnitude.residueRows K (SpectralCertificates.FormalMagnitude.jordanCoordinates K k) =
+          SpectralCertificates.FormalMagnitude.residueRows K
+            (SpectralCertificates.FormalMagnitude.jordanCoordinates K (k + P)) ↔
+        ↑P = 0) ∧
+      (↑P = 0 ↔ ringChar K ∣ P)
+'SpectralCertificates.FormalMagnitude.jordan_state_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FormalMagnitude.jordan_char_zero.{u_1} (K : Type u_1) [Field K] [CharZero K] (k l : ℕ) :
+  SpectralCertificates.FormalMagnitude.residueRows K (SpectralCertificates.FormalMagnitude.jordanCoordinates K k) =
+      SpectralCertificates.FormalMagnitude.residueRows K (SpectralCertificates.FormalMagnitude.jordanCoordinates K l) ↔
+    k = l
+'SpectralCertificates.FormalMagnitude.jordan_char_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FormalMagnitude.jordan_least_period.{u_1} (K : Type u_1) [Field K] (p : ℕ) [CharP K p]
+  (hp : 0 < p) :
+  IsLeast
+    {P |
+      0 < P ∧
+        ∀ (k : ℕ),
+          SpectralCertificates.FormalMagnitude.residueRows K
+              (SpectralCertificates.FormalMagnitude.jordanCoordinates K k) =
+            SpectralCertificates.FormalMagnitude.residueRows K
+              (SpectralCertificates.FormalMagnitude.jordanCoordinates K (k + P))}
+    p
+'SpectralCertificates.FormalMagnitude.jordan_least_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FormalMagnitude.jordan_raw_order.{u_1} (K : Type u_1) [Field K] (k : ℕ) :
+  IsLeast (Set.range fun ij => ((SpectralCertificates.FormalMagnitude.jordanAction K ^ k) ij.1 ij.2).order)
+    (if ringChar K ∣ k then ↑k else ↑(k - 1))
+'SpectralCertificates.FormalMagnitude.jordan_raw_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FormalMagnitude.jordan_infinite_finite_orbit (p : ℕ) [hp : Fact (Nat.Prime p)] :
+  Infinite (RatFunc (ZMod p)) ∧
+    IsLeast
+      {P |
+        0 < P ∧
+          ∀ (k : ℕ),
+            SpectralCertificates.FormalMagnitude.residueRows (RatFunc (ZMod p))
+                (SpectralCertificates.FormalMagnitude.jordanCoordinates (RatFunc (ZMod p)) k) =
+              SpectralCertificates.FormalMagnitude.residueRows (RatFunc (ZMod p))
+                (SpectralCertificates.FormalMagnitude.jordanCoordinates (RatFunc (ZMod p)) (k + P))}
+      p
+'SpectralCertificates.FormalMagnitude.jordan_infinite_finite_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.KroneckerIdentity.encode_injective {B d : ℕ} (hB : 1 < B) {u v : Fin d → ℕ}
+  (hu : ∀ (i : Fin d), u i < B) (hv : ∀ (i : Fin d), v i < B) :
+  SpectralCertificates.KroneckerIdentity.encodeDigits B u = SpectralCertificates.KroneckerIdentity.encodeDigits B v ↔
+    u = v
+'SpectralCertificates.KroneckerIdentity.encode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.KroneckerIdentity.encode_lt {B d : ℕ} (hB : 1 < B) {v : Fin d → ℕ} (hv : ∀ (i : Fin d), v i < B) :
+  SpectralCertificates.KroneckerIdentity.encodeDigits B v < B ^ d
+'SpectralCertificates.KroneckerIdentity.encode_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.KroneckerIdentity.substitute_monomial {d : ℕ} (B : ℕ) (α : Fin d →₀ ℕ) (c : ℚ) :
+  (SpectralCertificates.KroneckerIdentity.substitute B) ((MvPolynomial.monomial α) c) =
+    (Polynomial.monomial (SpectralCertificates.KroneckerIdentity.encodeDigits B ⇑α)) c
+'SpectralCertificates.KroneckerIdentity.substitute_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.KroneckerIdentity.substitute_coefficient {d D : ℕ} (P : MvPolynomial (Fin d) ℚ)
+  (hP : SpectralCertificates.KroneckerIdentity.Bounded D P) (β : Fin d →₀ ℕ) (hβ : ∀ (i : Fin d), β i ≤ D) :
+  ((SpectralCertificates.KroneckerIdentity.substitute (SpectralCertificates.KroneckerIdentity.base D)) P).coeff
+      (SpectralCertificates.KroneckerIdentity.encodeDigits (SpectralCertificates.KroneckerIdentity.base D) ⇑β) =
+    MvPolynomial.coeff β P
+'SpectralCertificates.KroneckerIdentity.substitute_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.KroneckerIdentity.substitute_coeff_zero {d D : ℕ} (P : MvPolynomial (Fin d) ℚ)
+  (hP : SpectralCertificates.KroneckerIdentity.Bounded D P) (k : ℕ)
+  (hk : SpectralCertificates.KroneckerIdentity.base D ^ d ≤ k) :
+  ((SpectralCertificates.KroneckerIdentity.substitute (SpectralCertificates.KroneckerIdentity.base D)) P).coeff k = 0
+'SpectralCertificates.KroneckerIdentity.substitute_coeff_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.KroneckerIdentity.substitute_support {d D : ℕ} (P : MvPolynomial (Fin d) ℚ)
+  (hP : SpectralCertificates.KroneckerIdentity.Bounded D P) :
+  ((SpectralCertificates.KroneckerIdentity.substitute (SpectralCertificates.KroneckerIdentity.base D)) P).support =
+    Finset.image
+      (fun α => SpectralCertificates.KroneckerIdentity.encodeDigits (SpectralCertificates.KroneckerIdentity.base D) ⇑α)
+      P.support
+'SpectralCertificates.KroneckerIdentity.substitute_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.KroneckerIdentity.substitute_eq_zero_iff {d D : ℕ} (P : MvPolynomial (Fin d) ℚ)
+  (hP : SpectralCertificates.KroneckerIdentity.Bounded D P) :
+  (SpectralCertificates.KroneckerIdentity.substitute (SpectralCertificates.KroneckerIdentity.base D)) P = 0 ↔ P = 0
+'SpectralCertificates.KroneckerIdentity.substitute_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.KroneckerIdentity.guarded_order_test {d D : ℕ} (P : MvPolynomial (Fin d) ℚ)
+  (hP : SpectralCertificates.KroneckerIdentity.Bounded D P) :
+  (SpectralCertificates.KroneckerIdentity.guarded D P).coeff (SpectralCertificates.KroneckerIdentity.base D ^ d) = 1 ∧
+    SpectralCertificates.KroneckerIdentity.guarded D P ≠ 0 ∧
+      (Polynomial.rootMultiplicity 0 (SpectralCertificates.KroneckerIdentity.guarded D P) =
+            SpectralCertificates.KroneckerIdentity.base D ^ d ↔
+          P = 0) ∧
+        (Polynomial.rootMultiplicity 0 (SpectralCertificates.KroneckerIdentity.guarded D P) <
+            SpectralCertificates.KroneckerIdentity.base D ^ d ↔
+          P ≠ 0)
+'SpectralCertificates.KroneckerIdentity.guarded_order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.KroneckerIdentity.unbounded_digit_collision :
+  let P := MvPolynomial.X 0 ^ 2 - MvPolynomial.X 1;
+  P ≠ 0 ∧
+    (SpectralCertificates.KroneckerIdentity.substitute 2) P = 0 ∧ ¬SpectralCertificates.KroneckerIdentity.Bounded 1 P
+'SpectralCertificates.KroneckerIdentity.unbounded_digit_collision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.SignedCircuit.compile_correct {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n)
+  (i : Fin n) :
+  SpectralCertificates.SignedCircuit.read (SpectralCertificates.SignedCircuit.compile c) (i, true) -
+      SpectralCertificates.SignedCircuit.read (SpectralCertificates.SignedCircuit.compile c) (i, false) =
+    SpectralCertificates.SignedCircuit.poly c i
+'SpectralCertificates.SignedCircuit.compile_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SignedCircuit.compile_size {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n) :
+  (SpectralCertificates.SignedCircuit.compile c).nodes ≤ 6 * n
+'SpectralCertificates.SignedCircuit.compile_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SignedCircuit.totalDegree_le {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n)
+  (i : Fin n) :
+  MvPolynomial.totalDegree (SpectralCertificates.SignedCircuit.poly c i) ≤ SpectralCertificates.SignedCircuit.degree c i
+'SpectralCertificates.SignedCircuit.totalDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SignedCircuit.degree_le_inputBound {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n)
+  (i : Fin n) : SpectralCertificates.SignedCircuit.degree c i ≤ SpectralCertificates.SignedCircuit.inputBound c
+'SpectralCertificates.SignedCircuit.degree_le_inputBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SignedCircuit.support_bound {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n)
+  (i : Fin n) :
+  SpectralCertificates.KroneckerIdentity.Bounded (SpectralCertificates.SignedCircuit.inputBound c)
+    (SpectralCertificates.SignedCircuit.poly c i)
+'SpectralCertificates.SignedCircuit.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SignedCircuit.substitute_correct {d n : ℕ} (B : ℕ)
+  (c : SpectralCertificates.SignedCircuit.Circuit d n) (i : Fin n) :
+  SpectralCertificates.SignedCircuit.univariate
+      (SpectralCertificates.SignedCircuit.poly (SpectralCertificates.SignedCircuit.substituteCircuit B c) i) =
+    (SpectralCertificates.KroneckerIdentity.substitute B) (SpectralCertificates.SignedCircuit.poly c i)
+'SpectralCertificates.SignedCircuit.substitute_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SignedCircuit.guarded_correct {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n)
+  (i : Fin n) :
+  SpectralCertificates.SignedCircuit.univariate
+      (SpectralCertificates.SignedCircuit.poly (SpectralCertificates.SignedCircuit.guardedCircuit c i)
+        (Fin.last (n + 1))) =
+    SpectralCertificates.KroneckerIdentity.guarded (SpectralCertificates.SignedCircuit.inputBound c)
+      (SpectralCertificates.SignedCircuit.poly c i)
+'SpectralCertificates.SignedCircuit.guarded_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SignedCircuit.reduction_order_test {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n)
+  (i : Fin n) :
+  let b := SpectralCertificates.SignedCircuit.reduction c i;
+  let P := SpectralCertificates.SignedCircuit.univariate (SpectralCertificates.SignedCircuit.read b true);
+  let N := SpectralCertificates.SignedCircuit.univariate (SpectralCertificates.SignedCircuit.read b false);
+  let M := SpectralCertificates.KroneckerIdentity.base (SpectralCertificates.SignedCircuit.inputBound c) ^ d;
+  b.nodes ≤ 6 * (n + 2) ∧
+    P ≠ 0 ∧
+      N ≠ 0 ∧
+        (P - N).coeff M = 1 ∧
+          P - N ≠ 0 ∧
+            (Polynomial.rootMultiplicity 0 (P - N) = M ↔ SpectralCertificates.SignedCircuit.poly c i = 0) ∧
+              (Polynomial.rootMultiplicity 0 (P - N) < M ↔ SpectralCertificates.SignedCircuit.poly c i ≠ 0)
+'SpectralCertificates.SignedCircuit.reduction_order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SignedCircuit.identityTest_correct {d n : ℕ}
+  (order : SpectralCertificates.SignedCircuit.Bundle 1 Bool → ℕ)
+  (correct :
+    ∀ (b : SpectralCertificates.SignedCircuit.Bundle 1 Bool),
+      let P := SpectralCertificates.SignedCircuit.univariate (SpectralCertificates.SignedCircuit.read b true);
+      let N := SpectralCertificates.SignedCircuit.univariate (SpectralCertificates.SignedCircuit.read b false);
+      P ≠ 0 → N ≠ 0 → P - N ≠ 0 → order b = Polynomial.rootMultiplicity 0 (P - N))
+  (c : SpectralCertificates.SignedCircuit.Circuit d n) (i : Fin n) :
+  SpectralCertificates.SignedCircuit.identityTest order c i = true ↔ SpectralCertificates.SignedCircuit.poly c i = 0
+'SpectralCertificates.SignedCircuit.identityTest_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SignedCircuit.reduction_bit_bounds {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n) :
+  let D := SpectralCertificates.SignedCircuit.inputBound c;
+  let B := SpectralCertificates.KroneckerIdentity.base D;
+  let width := n + SpectralCertificates.SignedCircuit.digitWidth c + d.size + 1;
+  D.size ≤ width ∧
+    B.size ≤ width + 1 ∧
+      SpectralCertificates.SignedCircuit.largestLeaf (SpectralCertificates.SignedCircuit.substituteCircuit B c) <
+          B ^ d ∧
+        (B ^ d).size ≤ width * d + 1
+'SpectralCertificates.SignedCircuit.reduction_bit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SignedCircuit.positive_leaf_bits (q : ℚ) :
+  let c := ↑(SpectralCertificates.SignedCircuit.raisedCoefficient q);
+  c.den ≤ q.den ∧ c.num.natAbs.size ≤ max q.num.natAbs.size q.den.size + 1
+'SpectralCertificates.SignedCircuit.positive_leaf_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 4263 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.BoundedOrbitLattice.termO._@.SpectralCertificates.BoundedOrbitLattice._hyg.51 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.1971 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.2861 []
@@ -8978,6 +9338,93 @@ project-deps SpectralCertificates.DetectorLattice.seed [SpectralCertificates.Det
 project-deps SpectralCertificates.DetectorLattice.wordsBelow [SpectralCertificates.DetectorLattice.wordsBelow.match_1]
 project-deps SpectralCertificates.DetectorLattice.zero_rank_outputs [SpectralCertificates.DetectorLattice.lattice,
  SpectralCertificates.DetectorLattice.seed]
+project-deps SpectralCertificates.DigitInteractions.detectable_swap_iff [SpectralCertificates.ContextualInteraction.Mat,
+ SpectralCertificates.ContextualInteraction.defect,
+ SpectralCertificates.ContextualInteraction.observation,
+ SpectralCertificates.DigitInteractions.left,
+ SpectralCertificates.DigitInteractions.letter,
+ SpectralCertificates.DigitInteractions.right,
+ SpectralCertificates.DigitInteractions.swap_observation,
+ SpectralCertificates.Returns.first_mark_split,
+ SpectralCertificates.Returns.marks,
+ SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_1,
+ SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_2,
+ SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_3,
+ SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_4,
+ SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_5]
+project-deps SpectralCertificates.DigitInteractions.digit []
+project-deps SpectralCertificates.DigitInteractions.equal_length_square_zero [SpectralCertificates.ContextualInteraction.Mat,
+ SpectralCertificates.ContextualInteraction.contextualIdeal,
+ SpectralCertificates.ContextualInteraction.contextual_powers,
+ SpectralCertificates.ContextualInteraction.markedSet,
+ SpectralCertificates.ContextualInteraction.markedValue,
+ SpectralCertificates.ContextualInteraction.operatorLayer,
+ SpectralCertificates.ContextualInteraction.sourceOrder,
+ SpectralCertificates.DigitInteractions.letter,
+ SpectralCertificates.Returns.marks,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.marked_form,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.tri_zero,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular,
+ SpectralCertificates.DigitInteractions.equal_length_square_zero._proof_1,
+ SpectralCertificates.DigitInteractions.equal_length_square_zero._proof_2,
+ SpectralCertificates.DigitInteractions.equal_length_square_zero._proof_3]
+project-deps SpectralCertificates.DigitInteractions.left []
+project-deps SpectralCertificates.DigitInteractions.letter [SpectralCertificates.ContextualInteraction.Mat,
+ SpectralCertificates.DigitInteractions.digit,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular]
+project-deps SpectralCertificates.DigitInteractions.output [SpectralCertificates.ContextualInteraction.observation,
+ SpectralCertificates.DigitInteractions.left,
+ SpectralCertificates.DigitInteractions.letter,
+ SpectralCertificates.DigitInteractions.right]
+project-deps SpectralCertificates.DigitInteractions.output_digits [SpectralCertificates.ContextualInteraction.Mat,
+ SpectralCertificates.ContextualInteraction.defect,
+ SpectralCertificates.ContextualInteraction.markedValue,
+ SpectralCertificates.ContextualInteraction.observation,
+ SpectralCertificates.DigitInteractions.digit,
+ SpectralCertificates.DigitInteractions.left,
+ SpectralCertificates.DigitInteractions.letter,
+ SpectralCertificates.DigitInteractions.output,
+ SpectralCertificates.DigitInteractions.right,
+ SpectralCertificates.DigitInteractions.word_product,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.read_off,
+ SpectralCertificates.ContextualInteraction.observation.eq_1,
+ SpectralCertificates.DigitInteractions.output.eq_1]
+project-deps SpectralCertificates.DigitInteractions.output_injective [SpectralCertificates.DigitInteractions.digit,
+ SpectralCertificates.DigitInteractions.output,
+ SpectralCertificates.DigitInteractions.output_digits,
+ SpectralCertificates.DigitInteractions.output_injective._proof_1,
+ SpectralCertificates.DigitInteractions.output_injective._proof_2]
+project-deps SpectralCertificates.DigitInteractions.output_listing_lower_bound [SpectralCertificates.DigitInteractions.output,
+ SpectralCertificates.DigitInteractions.permutation_outputs]
+project-deps SpectralCertificates.DigitInteractions.output_power_sum [SpectralCertificates.DigitInteractions.digit,
+ SpectralCertificates.DigitInteractions.output,
+ SpectralCertificates.DigitInteractions.output_digits]
+project-deps SpectralCertificates.DigitInteractions.permutation_outputs [SpectralCertificates.DigitInteractions.output,
+ SpectralCertificates.DigitInteractions.output_injective]
+project-deps SpectralCertificates.DigitInteractions.right []
+project-deps SpectralCertificates.DigitInteractions.swap_degree_and_cardinality [SpectralCertificates.ContextualInteraction.Mat,
+ SpectralCertificates.ContextualInteraction.contextualIdeal,
+ SpectralCertificates.ContextualInteraction.markedValue,
+ SpectralCertificates.DigitInteractions.equal_length_square_zero,
+ SpectralCertificates.DigitInteractions.left,
+ SpectralCertificates.DigitInteractions.letter,
+ SpectralCertificates.DigitInteractions.output,
+ SpectralCertificates.DigitInteractions.permutation_outputs,
+ SpectralCertificates.DigitInteractions.right,
+ SpectralCertificates.Returns.marks]
+project-deps SpectralCertificates.DigitInteractions.swap_observation [SpectralCertificates.ContextualInteraction.Mat,
+ SpectralCertificates.ContextualInteraction.markedValue,
+ SpectralCertificates.ContextualInteraction.observation,
+ SpectralCertificates.DigitInteractions.left,
+ SpectralCertificates.DigitInteractions.letter,
+ SpectralCertificates.DigitInteractions.right,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.read_off,
+ SpectralCertificates.ContextualInteraction.observation.eq_1]
+project-deps SpectralCertificates.DigitInteractions.word_product [SpectralCertificates.ContextualInteraction.Mat,
+ SpectralCertificates.DigitInteractions.digit,
+ SpectralCertificates.DigitInteractions.letter,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.tri_mul,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular]
 project-deps SpectralCertificates.ExecutorCoordinates.compactRepresentative [SpectralCertificates.CompilerCertificate.Certificate,
  SpectralCertificates.CompilerCertificate.RawMatrix,
  SpectralCertificates.CompilerCertificate.Source,
@@ -9168,6 +9615,108 @@ project-deps SpectralCertificates.FiniteResidueProfile.step [SpectralCertificate
  SpectralCertificates.FiniteResidueProfile.step._proof_2]
 project-deps SpectralCertificates.FiniteResidueProfile.step_eq_of_span_eq [SpectralCertificates.FiniteResidueProfile.step,
  _private.SpectralCertificates.FiniteResidueProfile.0.SpectralCertificates.FiniteResidueProfile.step_le_of_span_le]
+project-deps SpectralCertificates.FormalMagnitude.contextDifference [SpectralCertificates.FormalMagnitude.letter]
+project-deps SpectralCertificates.FormalMagnitude.inverse_amplification []
+project-deps SpectralCertificates.FormalMagnitude.jordanAction []
+project-deps SpectralCertificates.FormalMagnitude.jordanChart []
+project-deps SpectralCertificates.FormalMagnitude.jordanCoordinates []
+project-deps SpectralCertificates.FormalMagnitude.jordan_char_zero [SpectralCertificates.FormalMagnitude.jordanAction,
+ SpectralCertificates.FormalMagnitude.jordanChart,
+ SpectralCertificates.FormalMagnitude.jordanCoordinates,
+ SpectralCertificates.FormalMagnitude.jordan_normalization,
+ SpectralCertificates.FormalMagnitude.jordan_residue_separation,
+ SpectralCertificates.FormalMagnitude.residueRows]
+project-deps SpectralCertificates.FormalMagnitude.jordan_infinite_finite_orbit [SpectralCertificates.FormalMagnitude.jordanCoordinates,
+ SpectralCertificates.FormalMagnitude.jordan_least_period,
+ SpectralCertificates.FormalMagnitude.residueRows]
+project-deps SpectralCertificates.FormalMagnitude.jordan_least_period [SpectralCertificates.FormalMagnitude.jordanCoordinates,
+ SpectralCertificates.FormalMagnitude.jordan_state_shift,
+ SpectralCertificates.FormalMagnitude.residueRows]
+project-deps SpectralCertificates.FormalMagnitude.jordan_normalization [SpectralCertificates.FormalMagnitude.jordanAction,
+ SpectralCertificates.FormalMagnitude.jordanChart,
+ SpectralCertificates.FormalMagnitude.jordanCoordinates,
+ SpectralCertificates.FormalMagnitude.jordan_power_succ]
+project-deps SpectralCertificates.FormalMagnitude.jordan_power_succ [SpectralCertificates.FormalMagnitude.jordanAction]
+project-deps SpectralCertificates.FormalMagnitude.jordan_raw_order [SpectralCertificates.FormalMagnitude.jordanAction,
+ SpectralCertificates.FormalMagnitude.jordan_power_succ,
+ SpectralCertificates.FormalMagnitude.jordan_raw_order._proof_2]
+project-deps SpectralCertificates.FormalMagnitude.jordan_residue_line [SpectralCertificates.FormalMagnitude.jordanCoordinates,
+ SpectralCertificates.FormalMagnitude.residueRows]
+project-deps SpectralCertificates.FormalMagnitude.jordan_residue_separation [SpectralCertificates.FormalMagnitude.jordanAction,
+ SpectralCertificates.FormalMagnitude.jordanChart,
+ SpectralCertificates.FormalMagnitude.jordanCoordinates,
+ SpectralCertificates.FormalMagnitude.jordan_normalization,
+ SpectralCertificates.FormalMagnitude.jordan_residue_line,
+ SpectralCertificates.FormalMagnitude.residueRows]
+project-deps SpectralCertificates.FormalMagnitude.jordan_state_shift [SpectralCertificates.FormalMagnitude.jordanAction,
+ SpectralCertificates.FormalMagnitude.jordanChart,
+ SpectralCertificates.FormalMagnitude.jordanCoordinates,
+ SpectralCertificates.FormalMagnitude.jordan_normalization,
+ SpectralCertificates.FormalMagnitude.jordan_residue_separation,
+ SpectralCertificates.FormalMagnitude.residueRows]
+project-deps SpectralCertificates.FormalMagnitude.jordan_transition [SpectralCertificates.FormalMagnitude.jordanAction,
+ SpectralCertificates.FormalMagnitude.jordanChart,
+ SpectralCertificates.FormalMagnitude.jordanCoordinates]
+project-deps SpectralCertificates.FormalMagnitude.letter [SpectralCertificates.FormalMagnitude.letter._proof_1,
+ SpectralCertificates.FormalMagnitude.letter.match_1]
+project-deps SpectralCertificates.FormalMagnitude.residueRows []
+project-deps SpectralCertificates.FormalMagnitude.residueRows_full [SpectralCertificates.FormalMagnitude.residueRows]
+project-deps SpectralCertificates.FormalMagnitude.trunc_word [SpectralCertificates.FormalMagnitude.word_congruence]
+project-deps SpectralCertificates.FormalMagnitude.uniform_order_unbounded_evaluation [SpectralCertificates.FormalMagnitude.contextDifference,
+ _private.SpectralCertificates.FormalMagnitude.0.SpectralCertificates.FormalMagnitude.difference_is_monomial]
+project-deps SpectralCertificates.FormalMagnitude.word_congruence [_private.SpectralCertificates.FormalMagnitude.0.SpectralCertificates.FormalMagnitude.residue_iff]
+project-deps SpectralCertificates.HamiltonianAggregate.aggregate_path_count [SpectralCertificates.HamiltonianAggregate.hamiltonianPaths,
+ SpectralCertificates.HamiltonianAggregate.observation,
+ SpectralCertificates.HamiltonianAggregate.word_indicator]
+project-deps SpectralCertificates.HamiltonianAggregate.forced_endpoints [SpectralCertificates.HamiltonianAggregate.splitGraph,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.adjacent,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.collapse,
+ SpectralCertificates.HamiltonianAggregate.splitGraph._proof_2]
+project-deps SpectralCertificates.HamiltonianAggregate.graph_matrix_rank [SpectralCertificates.HamiltonianAggregate.incoming,
+ SpectralCertificates.HamiltonianAggregate.vertexMatrix,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.vertex_action]
+project-deps SpectralCertificates.HamiltonianAggregate.graph_oracle_transfer [SpectralCertificates.HamiltonianAggregate.aggregate_path_count,
+ SpectralCertificates.HamiltonianAggregate.graph_matrix_rank,
+ SpectralCertificates.HamiltonianAggregate.hamiltonianPaths,
+ SpectralCertificates.HamiltonianAggregate.incoming,
+ SpectralCertificates.HamiltonianAggregate.vertexMatrix]
+project-deps SpectralCertificates.HamiltonianAggregate.hamiltonianPaths []
+project-deps SpectralCertificates.HamiltonianAggregate.incoming []
+project-deps SpectralCertificates.HamiltonianAggregate.observation [SpectralCertificates.HamiltonianAggregate.vertexMatrix,
+ SpectralCertificates.HamiltonianAggregate.observation._proof_1]
+project-deps SpectralCertificates.HamiltonianAggregate.rootedCycles [SpectralCertificates.HamiltonianAggregate.observation._proof_1]
+project-deps SpectralCertificates.HamiltonianAggregate.rooted_cycle_equiv [SpectralCertificates.HamiltonianAggregate.hamiltonianPaths,
+ SpectralCertificates.HamiltonianAggregate.rootedCycles,
+ SpectralCertificates.HamiltonianAggregate.splitDecidable,
+ SpectralCertificates.HamiltonianAggregate.splitGraph,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast,
+ SpectralCertificates.HamiltonianAggregate.observation._proof_1,
+ SpectralCertificates.HamiltonianAggregate.rooted_cycle_equiv._proof_5,
+ SpectralCertificates.HamiltonianAggregate.rooted_cycle_equiv._proof_6,
+ SpectralCertificates.HamiltonianAggregate.rooted_cycle_equiv._proof_7]
+project-deps SpectralCertificates.HamiltonianAggregate.rooted_cycle_split_count [SpectralCertificates.HamiltonianAggregate.aggregate_path_count,
+ SpectralCertificates.HamiltonianAggregate.hamiltonianPaths,
+ SpectralCertificates.HamiltonianAggregate.observation,
+ SpectralCertificates.HamiltonianAggregate.rootedCycles,
+ SpectralCertificates.HamiltonianAggregate.rooted_cycle_equiv,
+ SpectralCertificates.HamiltonianAggregate.splitDecidable,
+ SpectralCertificates.HamiltonianAggregate.splitGraph]
+project-deps SpectralCertificates.HamiltonianAggregate.singleton_cycle_count [SpectralCertificates.HamiltonianAggregate.rootedCycles,
+ SpectralCertificates.HamiltonianAggregate.observation._proof_1,
+ SpectralCertificates.HamiltonianAggregate.singleton_cycle_count._proof_8]
+project-deps SpectralCertificates.HamiltonianAggregate.splitDecidable [SpectralCertificates.HamiltonianAggregate.splitGraph,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.collapse,
+ SpectralCertificates.HamiltonianAggregate.splitGraph._proof_2]
+project-deps SpectralCertificates.HamiltonianAggregate.splitGraph [_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.collapse,
+ SpectralCertificates.HamiltonianAggregate.splitGraph._proof_2]
+project-deps SpectralCertificates.HamiltonianAggregate.vertexMatrix [SpectralCertificates.HamiltonianAggregate.incoming]
+project-deps SpectralCertificates.HamiltonianAggregate.word_indicator [SpectralCertificates.HamiltonianAggregate.incoming,
+ SpectralCertificates.HamiltonianAggregate.observation,
+ SpectralCertificates.HamiltonianAggregate.vertexMatrix,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.suffix_indicator,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.vertex_action,
+ SpectralCertificates.HamiltonianAggregate.observation._proof_1,
+ SpectralCertificates.HamiltonianAggregate.word_indicator._proof_2]
 project-deps SpectralCertificates.HankelRealization.System [SpectralCertificates.HankelRealization.System.mk]
 project-deps SpectralCertificates.HankelRealization.canonical [SpectralCertificates.HankelRealization.System,
  SpectralCertificates.HankelRealization.rowSpan,
@@ -9759,6 +10308,60 @@ project-deps SpectralCertificates.InteractionCollapse.raw_rank_zero [SpectralCer
  SpectralCertificates.InteractionCollapse.raw_prime_classification,
  SpectralCertificates.Returns.marks,
  SpectralCertificates.InteractionCollapse.raw_rank_zero._proof_3]
+project-deps SpectralCertificates.KroneckerIdentity.Bounded []
+project-deps SpectralCertificates.KroneckerIdentity.base []
+project-deps SpectralCertificates.KroneckerIdentity.encodeDigits []
+project-deps SpectralCertificates.KroneckerIdentity.encode_injective [SpectralCertificates.KroneckerIdentity.encodeDigits,
+ _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.encode_eq_ofDigits]
+project-deps SpectralCertificates.KroneckerIdentity.encode_lt [SpectralCertificates.KroneckerIdentity.encodeDigits,
+ _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.encode_eq_ofDigits]
+project-deps SpectralCertificates.KroneckerIdentity.guarded [SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.KroneckerIdentity.substitute]
+project-deps SpectralCertificates.KroneckerIdentity.guarded_order_test [SpectralCertificates.KroneckerIdentity.Bounded,
+ SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.KroneckerIdentity.encode_lt,
+ SpectralCertificates.KroneckerIdentity.guarded,
+ SpectralCertificates.KroneckerIdentity.substitute,
+ SpectralCertificates.KroneckerIdentity.substitute_coeff_zero,
+ SpectralCertificates.KroneckerIdentity.substitute_coefficient,
+ _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_base,
+ _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_digit]
+project-deps SpectralCertificates.KroneckerIdentity.substitute []
+project-deps SpectralCertificates.KroneckerIdentity.substitute_coeff_zero [SpectralCertificates.KroneckerIdentity.Bounded,
+ SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.KroneckerIdentity.encode_lt,
+ SpectralCertificates.KroneckerIdentity.substitute,
+ _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.coeff_sum,
+ _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_base,
+ _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_digit]
+project-deps SpectralCertificates.KroneckerIdentity.substitute_coefficient [SpectralCertificates.KroneckerIdentity.Bounded,
+ SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.KroneckerIdentity.encode_injective,
+ SpectralCertificates.KroneckerIdentity.substitute,
+ _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.coeff_sum,
+ _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_base,
+ _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_digit]
+project-deps SpectralCertificates.KroneckerIdentity.substitute_eq_zero_iff [SpectralCertificates.KroneckerIdentity.Bounded,
+ SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.KroneckerIdentity.substitute,
+ SpectralCertificates.KroneckerIdentity.substitute_support]
+project-deps SpectralCertificates.KroneckerIdentity.substitute_monomial [SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.KroneckerIdentity.substitute,
+ SpectralCertificates.KroneckerIdentity.substitute_monomial._proof_1]
+project-deps SpectralCertificates.KroneckerIdentity.substitute_support [SpectralCertificates.KroneckerIdentity.Bounded,
+ SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.KroneckerIdentity.substitute,
+ SpectralCertificates.KroneckerIdentity.substitute_coefficient,
+ _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.coeff_sum]
+project-deps SpectralCertificates.KroneckerIdentity.unbounded_digit_collision [SpectralCertificates.KroneckerIdentity.Bounded,
+ SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.KroneckerIdentity.substitute,
+ SpectralCertificates.KroneckerIdentity.substitute_eq_zero_iff]
 project-deps SpectralCertificates.MatrixUnitPaths.Chains [SpectralCertificates.MatrixUnitPaths.Edge,
  SpectralCertificates.MatrixUnitPaths.Edge.head,
  SpectralCertificates.MatrixUnitPaths.Edge.tail]
@@ -13411,6 +14014,252 @@ project-deps SpectralCertificates.Separation.probeEquiv_iff_factored_valuation_p
 project-deps SpectralCertificates.Separation.scalar_image_iff_valuation []
 project-deps SpectralCertificates.Separation.traceFunctional [SpectralCertificates.Separation.traceFunctional._proof_1,
  SpectralCertificates.Separation.traceFunctional._proof_2]
+project-deps SpectralCertificates.SignedCircuit.Bundle [SpectralCertificates.SignedCircuit.Bundle.mk]
+project-deps SpectralCertificates.SignedCircuit.Circuit [SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.empty]
+project-deps SpectralCertificates.SignedCircuit.Exponent []
+project-deps SpectralCertificates.SignedCircuit.Gate [SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps SpectralCertificates.SignedCircuit.Poly []
+project-deps SpectralCertificates.SignedCircuit.compile [SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.newPort,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.relabel,
+ SpectralCertificates.OccurrenceFlow.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Bundle.mk,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.below,
+ SpectralCertificates.SignedCircuit.Circuit.brecOn,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.poly.match_1]
+project-deps SpectralCertificates.SignedCircuit.compile_correct [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.compile,
+ SpectralCertificates.SignedCircuit.poly,
+ SpectralCertificates.SignedCircuit.read,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit_old,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit_pair,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Circuit.rec,
+ SpectralCertificates.SignedCircuit.Gate.eval]
+project-deps SpectralCertificates.SignedCircuit.compile_size [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.compile,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Circuit.rec,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub,
+ SpectralCertificates.SignedCircuit.compile_size._proof_3,
+ SpectralCertificates.SignedCircuit.compile_size._proof_4]
+project-deps SpectralCertificates.SignedCircuit.degree [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.below,
+ SpectralCertificates.SignedCircuit.Circuit.brecOn,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Gate.bound,
+ SpectralCertificates.SignedCircuit.poly.match_1]
+project-deps SpectralCertificates.SignedCircuit.degree_le_inputBound [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.degree,
+ SpectralCertificates.SignedCircuit.inputBound,
+ SpectralCertificates.SignedCircuit.largestLeaf,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Circuit.rec,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.bound,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.leafSize,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps SpectralCertificates.SignedCircuit.digitWidth [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.below,
+ SpectralCertificates.SignedCircuit.Circuit.brecOn,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.poly.match_1,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.Gate.digitWidth]
+project-deps SpectralCertificates.SignedCircuit.guardedCircuit [SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.inputBound,
+ SpectralCertificates.SignedCircuit.substituteCircuit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.leaf]
+project-deps SpectralCertificates.SignedCircuit.guarded_correct [SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.KroneckerIdentity.guarded,
+ SpectralCertificates.KroneckerIdentity.substitute,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.guardedCircuit,
+ SpectralCertificates.SignedCircuit.inputBound,
+ SpectralCertificates.SignedCircuit.poly,
+ SpectralCertificates.SignedCircuit.substituteCircuit,
+ SpectralCertificates.SignedCircuit.substitute_correct,
+ SpectralCertificates.SignedCircuit.univariate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne_eq,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariate_monomial,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.leaf]
+project-deps SpectralCertificates.SignedCircuit.identityTest [SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.inputBound,
+ SpectralCertificates.SignedCircuit.reduction]
+project-deps SpectralCertificates.SignedCircuit.identityTest_correct [SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.identityTest,
+ SpectralCertificates.SignedCircuit.inputBound,
+ SpectralCertificates.SignedCircuit.poly,
+ SpectralCertificates.SignedCircuit.read,
+ SpectralCertificates.SignedCircuit.reduction,
+ SpectralCertificates.SignedCircuit.reduction_order_test,
+ SpectralCertificates.SignedCircuit.univariate,
+ SpectralCertificates.SignedCircuit.Bundle.nodes]
+project-deps SpectralCertificates.SignedCircuit.inputBound [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.largestLeaf]
+project-deps SpectralCertificates.SignedCircuit.largestLeaf [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.below,
+ SpectralCertificates.SignedCircuit.Circuit.brecOn,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Gate.leafSize,
+ SpectralCertificates.SignedCircuit.poly.match_1]
+project-deps SpectralCertificates.SignedCircuit.poly [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.below,
+ SpectralCertificates.SignedCircuit.Circuit.brecOn,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Gate.eval,
+ SpectralCertificates.SignedCircuit.poly.match_1]
+project-deps SpectralCertificates.SignedCircuit.positive_leaf_bits [SpectralCertificates.SignedCircuit.raisedCoefficient,
+ SpectralCertificates.SignedCircuit.positive_leaf_bits._proof_5]
+project-deps SpectralCertificates.SignedCircuit.raisedCoefficient [SpectralCertificates.SignedCircuit.raisedCoefficient._proof_1]
+project-deps SpectralCertificates.SignedCircuit.read [SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps SpectralCertificates.SignedCircuit.reduction [SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.compile,
+ SpectralCertificates.SignedCircuit.guardedCircuit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.relabel]
+project-deps SpectralCertificates.SignedCircuit.reduction_bit_bounds [SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.digitWidth,
+ SpectralCertificates.SignedCircuit.inputBound,
+ SpectralCertificates.SignedCircuit.largestLeaf,
+ SpectralCertificates.SignedCircuit.substituteCircuit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.leafTotal_bits,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.substituted_leaves_lt,
+ SpectralCertificates.SignedCircuit.reduction_bit_bounds._proof_5,
+ SpectralCertificates.SignedCircuit.reduction_bit_bounds._proof_6,
+ SpectralCertificates.SignedCircuit.reduction_bit_bounds._proof_7]
+project-deps SpectralCertificates.SignedCircuit.reduction_order_test [SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.KroneckerIdentity.guarded,
+ SpectralCertificates.KroneckerIdentity.guarded_order_test,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.compile,
+ SpectralCertificates.SignedCircuit.compile_correct,
+ SpectralCertificates.SignedCircuit.compile_size,
+ SpectralCertificates.SignedCircuit.guardedCircuit,
+ SpectralCertificates.SignedCircuit.guarded_correct,
+ SpectralCertificates.SignedCircuit.inputBound,
+ SpectralCertificates.SignedCircuit.poly,
+ SpectralCertificates.SignedCircuit.read,
+ SpectralCertificates.SignedCircuit.reduction,
+ SpectralCertificates.SignedCircuit.support_bound,
+ SpectralCertificates.SignedCircuit.univariate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.positive_at_one,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps SpectralCertificates.SignedCircuit.substituteCircuit [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.below,
+ SpectralCertificates.SignedCircuit.Circuit.brecOn,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.poly.match_1]
+project-deps SpectralCertificates.SignedCircuit.substitute_correct [SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.KroneckerIdentity.substitute,
+ SpectralCertificates.KroneckerIdentity.substitute_monomial,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.poly,
+ SpectralCertificates.SignedCircuit.substituteCircuit,
+ SpectralCertificates.SignedCircuit.univariate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne_eq,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariate_monomial,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Circuit.rec,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.eval,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps SpectralCertificates.SignedCircuit.support_bound [SpectralCertificates.KroneckerIdentity.Bounded,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.degree,
+ SpectralCertificates.SignedCircuit.degree_le_inputBound,
+ SpectralCertificates.SignedCircuit.inputBound,
+ SpectralCertificates.SignedCircuit.poly,
+ SpectralCertificates.SignedCircuit.totalDegree_le]
+project-deps SpectralCertificates.SignedCircuit.totalDegree_le [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.degree,
+ SpectralCertificates.SignedCircuit.poly,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Circuit.rec,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.bound,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.eval,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps SpectralCertificates.SignedCircuit.univariate [SpectralCertificates.SignedCircuit.Poly]
 project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___macroRules_SpectralCertificates_StressAlphabet_termO_1 []
 project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___macroRules_SpectralCertificates_StressAlphabet_termO_2 []
 project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___macroRules_SpectralCertificates_StressAlphabet_termO_3 []
@@ -15115,6 +15964,35 @@ project-deps _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.C
  SpectralCertificates.CriticalRate.weighted_membership._proof_3]
 project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.mem_wordsBelow [SpectralCertificates.DetectorLattice.wordsBelow,
  SpectralCertificates.DetectorLattice.mem_wordsBelow._proof_2]
+project-deps _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.defect_form [SpectralCertificates.ContextualInteraction.Mat,
+ SpectralCertificates.ContextualInteraction.defect,
+ SpectralCertificates.DigitInteractions.digit,
+ SpectralCertificates.DigitInteractions.letter,
+ SpectralCertificates.DigitInteractions.word_product,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.tri_sub,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular,
+ SpectralCertificates.ContextualInteraction.defect.eq_1]
+project-deps _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.marked_form [SpectralCertificates.ContextualInteraction.Mat,
+ SpectralCertificates.ContextualInteraction.defect,
+ SpectralCertificates.ContextualInteraction.markedValue,
+ SpectralCertificates.DigitInteractions.digit,
+ SpectralCertificates.DigitInteractions.letter,
+ SpectralCertificates.DigitInteractions.word_product,
+ SpectralCertificates.Returns.marks,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.defect_form,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.tri_mul,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular,
+ SpectralCertificates.DigitInteractions.letter.eq_1,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.marked_form._proof_1,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.marked_form._proof_2]
+project-deps _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.read_off [SpectralCertificates.ContextualInteraction.Mat]
+project-deps _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.tri_mul [SpectralCertificates.ContextualInteraction.Mat,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular]
+project-deps _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.tri_sub [SpectralCertificates.ContextualInteraction.Mat,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular]
+project-deps _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.tri_zero [SpectralCertificates.ContextualInteraction.Mat,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular]
+project-deps _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular [SpectralCertificates.ContextualInteraction.Mat]
 project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coefficient [SpectralCertificates.FiniteFieldProbes.polynomial]
 project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates []
 project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates_mul [_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates]
@@ -15491,6 +16369,37 @@ project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.Po
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow._proof_7]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.weight []
+project-deps _private.SpectralCertificates.FormalMagnitude.0.SpectralCertificates.FormalMagnitude.difference_is_monomial [SpectralCertificates.FormalMagnitude.contextDifference,
+ SpectralCertificates.FormalMagnitude.letter,
+ SpectralCertificates.FormalMagnitude.difference_is_monomial._proof_2,
+ SpectralCertificates.FormalMagnitude.letter._proof_1]
+project-deps _private.SpectralCertificates.FormalMagnitude.0.SpectralCertificates.FormalMagnitude.residue_iff [SpectralCertificates.FormalMagnitude.residue_iff._proof_1]
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.adjacent [_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.adjacent._proof_3]
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.collapse [SpectralCertificates.HamiltonianAggregate.observation._proof_1]
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast [_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast._proof_3,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast._proof_4]
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extend_injective [_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.inner_extend]
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extended_path [SpectralCertificates.HamiltonianAggregate.splitGraph,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.adjacent,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.inner_extend,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.last_extend,
+ SpectralCertificates.HamiltonianAggregate.observation._proof_1,
+ SpectralCertificates.HamiltonianAggregate.splitGraph._proof_2]
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.inner_extend [_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast]
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.last_extend [_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast]
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.restrict_last [_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.inner_extend,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.last_extend]
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.suffix_indicator [SpectralCertificates.HamiltonianAggregate.incoming,
+ SpectralCertificates.HamiltonianAggregate.vertexMatrix,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.vertex_action,
+ SpectralCertificates.HamiltonianAggregate.suffix_indicator._proof_2,
+ SpectralCertificates.HamiltonianAggregate.suffix_indicator._proof_3]
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.vertex_action [SpectralCertificates.HamiltonianAggregate.incoming,
+ SpectralCertificates.HamiltonianAggregate.vertexMatrix,
+ SpectralCertificates.HamiltonianAggregate.vertex_action._proof_2]
 project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.basis_congruence []
 project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.canonical_suffix [SpectralCertificates.run,
  SpectralCertificates.HankelRealization.canonical,
@@ -15768,6 +16677,12 @@ project-deps _private.SpectralCertificates.InteractionCollapse.0.SpectralCertifi
 project-deps _private.SpectralCertificates.InteractionCollapse.0.SpectralCertificates.InteractionCollapse.zero_after []
 project-deps _private.SpectralCertificates.InteractionCollapse.0.SpectralCertificates.InteractionCollapse.zero_criterion [SpectralCertificates.ContextualInteraction.Mat,
  _private.SpectralCertificates.InteractionCollapse.0.SpectralCertificates.InteractionCollapse.entryDiv]
+project-deps _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.coeff_sum [SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.KroneckerIdentity.substitute,
+ SpectralCertificates.KroneckerIdentity.substitute_monomial]
+project-deps _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.encode_eq_ofDigits [SpectralCertificates.KroneckerIdentity.encodeDigits]
+project-deps _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_base [SpectralCertificates.KroneckerIdentity.base]
+project-deps _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_digit [SpectralCertificates.KroneckerIdentity.base]
 project-deps _private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored [SpectralCertificates.RankTests.rank_le_iff_factor]
 project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.ordered_value [SpectralCertificates.MatrixUnitPaths.Edge,
  SpectralCertificates.MatrixUnitPaths.orderEdges,
@@ -17170,6 +18085,251 @@ project-deps _private.SpectralCertificates.ResidueLifting.0.SpectralCertificates
  SpectralCertificates.ResidueLifting.fieldModule._proof_1,
  SpectralCertificates.ResidueLifting.fieldModule._proof_2]
 project-deps _private.SpectralCertificates.ResidueLifting.0.SpectralCertificates.ResidueLifting.trace_map_pair []
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.digit_le_sum [SpectralCertificates.SignedCircuit.Exponent]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit [SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.raisedCoefficient,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.plus,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.raised_ne,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.relabel,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.times,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.two,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit._proof_2,
+ SpectralCertificates.SignedCircuit.Gate.eval.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit_old [SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.raisedCoefficient,
+ SpectralCertificates.SignedCircuit.read,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.plus,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.raised_ne,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.read_old,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.times,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.two,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit._proof_2]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit_pair [SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.raisedCoefficient,
+ SpectralCertificates.SignedCircuit.read,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.gateRead,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.plus,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.raised_ne,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.read_negative,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.read_old,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.read_plus,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.read_positive,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.read_times,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.times,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.two,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.eval,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub,
+ SpectralCertificates.SignedCircuit.emit_pair._proof_3,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit._proof_2]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.eval_leaf [SpectralCertificates.OccurrenceFlow.Poly,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.OccurrenceFlow.Gate.eval,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.eval_product [SpectralCertificates.OccurrenceFlow.Poly,
+ SpectralCertificates.OccurrenceFlow.Gate.eval,
+ SpectralCertificates.OccurrenceFlow.Gate.product]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.eval_sum [SpectralCertificates.OccurrenceFlow.Poly,
+ SpectralCertificates.OccurrenceFlow.Gate.eval,
+ SpectralCertificates.OccurrenceFlow.Gate.sum]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne [SpectralCertificates.SignedCircuit.Exponent,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne._proof_3,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne._proof_4]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne_eq [SpectralCertificates.SignedCircuit.Exponent,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.gateRead [SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.OccurrenceFlow.Gate.eval,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.nodes]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.leafTotal_bits [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.digitWidth,
+ SpectralCertificates.SignedCircuit.largestLeaf,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Circuit.rec,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.leafSize,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.Gate.digitWidth]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.newPort []
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.plus [SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.OccurrenceFlow.Gate.sum,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.positive_at_one [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.Poly,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.univariate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariate_monomial,
+ SpectralCertificates.OccurrenceFlow.Circuit.append,
+ SpectralCertificates.OccurrenceFlow.Circuit.empty,
+ SpectralCertificates.OccurrenceFlow.Circuit.rec,
+ SpectralCertificates.OccurrenceFlow.Gate.casesOn,
+ SpectralCertificates.OccurrenceFlow.Gate.eval,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.product,
+ SpectralCertificates.OccurrenceFlow.Gate.sum]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.raised_ne [SpectralCertificates.SignedCircuit.raisedCoefficient]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.read_negative [SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.Poly,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.read,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.gateRead,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.two,
+ SpectralCertificates.OccurrenceFlow.Circuit.append,
+ SpectralCertificates.OccurrenceFlow.Gate.casesOn,
+ SpectralCertificates.OccurrenceFlow.Gate.eval,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.product,
+ SpectralCertificates.OccurrenceFlow.Gate.sum,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.nodes]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.read_old [SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.Poly,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.read,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.two,
+ SpectralCertificates.OccurrenceFlow.Gate.eval,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.read_plus [SpectralCertificates.OccurrenceFlow.Poly,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.read,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.gateRead,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.plus,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.read_positive [SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.Poly,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.read,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.gateRead,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.two,
+ SpectralCertificates.OccurrenceFlow.Circuit.append,
+ SpectralCertificates.OccurrenceFlow.Gate.eval,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.nodes]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.read_relabel [SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.read,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.relabel]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.read_times [SpectralCertificates.OccurrenceFlow.Poly,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.read,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.gateRead,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.times,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.relabel [SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.mk,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift [SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.product,
+ SpectralCertificates.OccurrenceFlow.Gate.sum,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.substituted_leaves_lt [SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.KroneckerIdentity.encode_lt,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.largestLeaf,
+ SpectralCertificates.SignedCircuit.substituteCircuit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.digit_le_sum,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne_eq,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Circuit.rec,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.leafSize,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.substituted_leaves_lt._proof_5,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.substituted_leaves_lt._proof_6,
+ SpectralCertificates.SignedCircuit.Gate.leafSize.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.times [SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.OccurrenceFlow.Gate.product,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.two [SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.SignedCircuit.Bundle,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift,
+ SpectralCertificates.OccurrenceFlow.Circuit.append,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.mk,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate [SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub,
+ SpectralCertificates.SignedCircuit.Gate.eval.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariate_monomial [SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.univariate]
 project-deps _private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.actual_image [SpectralCertificates.ResidueLifting.fieldModule,
  SpectralCertificates.Switching.actual,
  SpectralCertificates.Switching.integers,
@@ -18828,6 +19988,28 @@ project-deps SpectralCertificates.DetectorLattice.wordsBelow._sunfold [SpectralC
 project-deps SpectralCertificates.DetectorLattice.wordsBelow.eq_1 [SpectralCertificates.DetectorLattice.wordsBelow]
 project-deps SpectralCertificates.DetectorLattice.wordsBelow.eq_2 [SpectralCertificates.DetectorLattice.wordsBelow]
 project-deps SpectralCertificates.DetectorLattice.wordsBelow.match_1 []
+project-deps SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_1 [SpectralCertificates.Returns.marks]
+project-deps SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_2 []
+project-deps SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_3 []
+project-deps SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_4 []
+project-deps SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_5 []
+project-deps SpectralCertificates.DigitInteractions.digit.eq_1 [SpectralCertificates.DigitInteractions.digit]
+project-deps SpectralCertificates.DigitInteractions.equal_length_square_zero._proof_1 [SpectralCertificates.Returns.marks]
+project-deps SpectralCertificates.DigitInteractions.equal_length_square_zero._proof_2 [SpectralCertificates.Returns.marks]
+project-deps SpectralCertificates.DigitInteractions.equal_length_square_zero._proof_3 [SpectralCertificates.Returns.marks]
+project-deps SpectralCertificates.DigitInteractions.left.eq_1 [SpectralCertificates.DigitInteractions.left]
+project-deps SpectralCertificates.DigitInteractions.letter.eq_1 [SpectralCertificates.ContextualInteraction.Mat,
+ SpectralCertificates.DigitInteractions.digit,
+ SpectralCertificates.DigitInteractions.letter,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular]
+project-deps SpectralCertificates.DigitInteractions.output.eq_1 [SpectralCertificates.ContextualInteraction.observation,
+ SpectralCertificates.DigitInteractions.left,
+ SpectralCertificates.DigitInteractions.letter,
+ SpectralCertificates.DigitInteractions.output,
+ SpectralCertificates.DigitInteractions.right]
+project-deps SpectralCertificates.DigitInteractions.output_injective._proof_1 [SpectralCertificates.DigitInteractions.output]
+project-deps SpectralCertificates.DigitInteractions.output_injective._proof_2 []
+project-deps SpectralCertificates.DigitInteractions.right.eq_1 [SpectralCertificates.DigitInteractions.right]
 project-deps SpectralCertificates.ExecutorCoordinates.replayed_code_observations.match_1 [SpectralCertificates.CompilerCertificate.RawMatrix,
  SpectralCertificates.CompilerCertificate.Source,
  SpectralCertificates.CompilerCertificate.Source.actions]
@@ -18866,6 +20048,58 @@ project-deps SpectralCertificates.FiniteResidueProfile.step._proof_2 []
 project-deps SpectralCertificates.FiniteResidueProfile.step.eq_1 [SpectralCertificates.FiniteResidueProfile.step,
  SpectralCertificates.FiniteResidueProfile.step._proof_1,
  SpectralCertificates.FiniteResidueProfile.step._proof_2]
+project-deps SpectralCertificates.FormalMagnitude.contextDifference.eq_1 [SpectralCertificates.FormalMagnitude.contextDifference,
+ SpectralCertificates.FormalMagnitude.letter]
+project-deps SpectralCertificates.FormalMagnitude.difference_is_monomial._proof_2 []
+project-deps SpectralCertificates.FormalMagnitude.jordanAction.eq_1 [SpectralCertificates.FormalMagnitude.jordanAction]
+project-deps SpectralCertificates.FormalMagnitude.jordanChart.eq_1 [SpectralCertificates.FormalMagnitude.jordanChart]
+project-deps SpectralCertificates.FormalMagnitude.jordanCoordinates.eq_1 [SpectralCertificates.FormalMagnitude.jordanCoordinates]
+project-deps SpectralCertificates.FormalMagnitude.jordan_raw_order._proof_2 []
+project-deps SpectralCertificates.FormalMagnitude.letter._proof_1 []
+project-deps SpectralCertificates.FormalMagnitude.letter.eq_1 [SpectralCertificates.FormalMagnitude.letter,
+ SpectralCertificates.FormalMagnitude.letter._proof_1]
+project-deps SpectralCertificates.FormalMagnitude.letter.eq_2 [SpectralCertificates.FormalMagnitude.letter]
+project-deps SpectralCertificates.FormalMagnitude.letter.match_1 []
+project-deps SpectralCertificates.FormalMagnitude.residue_iff._proof_1 []
+project-deps SpectralCertificates.HamiltonianAggregate.extended_path._proof_5 []
+project-deps SpectralCertificates.HamiltonianAggregate.hamiltonianPaths.eq_1 [SpectralCertificates.HamiltonianAggregate.hamiltonianPaths]
+project-deps SpectralCertificates.HamiltonianAggregate.incoming.eq_1 [SpectralCertificates.HamiltonianAggregate.incoming]
+project-deps SpectralCertificates.HamiltonianAggregate.observation._proof_1 []
+project-deps SpectralCertificates.HamiltonianAggregate.observation.eq_1 [SpectralCertificates.HamiltonianAggregate.observation,
+ SpectralCertificates.HamiltonianAggregate.vertexMatrix,
+ SpectralCertificates.HamiltonianAggregate.observation._proof_1]
+project-deps SpectralCertificates.HamiltonianAggregate.rootedCycles.eq_1 [SpectralCertificates.HamiltonianAggregate.rootedCycles,
+ SpectralCertificates.HamiltonianAggregate.observation._proof_1]
+project-deps SpectralCertificates.HamiltonianAggregate.rooted_cycle_equiv._proof_5 [SpectralCertificates.HamiltonianAggregate.rootedCycles,
+ SpectralCertificates.HamiltonianAggregate.observation._proof_1]
+project-deps SpectralCertificates.HamiltonianAggregate.rooted_cycle_equiv._proof_6 [SpectralCertificates.HamiltonianAggregate.rootedCycles,
+ SpectralCertificates.HamiltonianAggregate.splitDecidable,
+ SpectralCertificates.HamiltonianAggregate.splitGraph,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extended_path,
+ SpectralCertificates.HamiltonianAggregate.observation._proof_1]
+project-deps SpectralCertificates.HamiltonianAggregate.rooted_cycle_equiv._proof_7 [SpectralCertificates.HamiltonianAggregate.forced_endpoints,
+ SpectralCertificates.HamiltonianAggregate.hamiltonianPaths,
+ SpectralCertificates.HamiltonianAggregate.rootedCycles,
+ SpectralCertificates.HamiltonianAggregate.splitDecidable,
+ SpectralCertificates.HamiltonianAggregate.splitGraph,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extend_injective,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extended_path,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.inner_extend,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.restrict_last,
+ SpectralCertificates.HamiltonianAggregate.observation._proof_1,
+ SpectralCertificates.HamiltonianAggregate.rooted_cycle_equiv._proof_5,
+ SpectralCertificates.HamiltonianAggregate.rooted_cycle_equiv._proof_6]
+project-deps SpectralCertificates.HamiltonianAggregate.singleton_cycle_count._proof_8 []
+project-deps SpectralCertificates.HamiltonianAggregate.splitGraph._proof_2 []
+project-deps SpectralCertificates.HamiltonianAggregate.splitGraph.eq_1 [SpectralCertificates.HamiltonianAggregate.splitGraph,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.collapse,
+ SpectralCertificates.HamiltonianAggregate.splitGraph._proof_2]
+project-deps SpectralCertificates.HamiltonianAggregate.suffix_indicator._proof_2 []
+project-deps SpectralCertificates.HamiltonianAggregate.suffix_indicator._proof_3 []
+project-deps SpectralCertificates.HamiltonianAggregate.vertex_action._proof_2 []
+project-deps SpectralCertificates.HamiltonianAggregate.word_indicator._proof_2 []
 project-deps SpectralCertificates.HankelRealization.System._sizeOf_1 [SpectralCertificates.HankelRealization.System,
  SpectralCertificates.HankelRealization.System.rec]
 project-deps SpectralCertificates.HankelRealization.System._sizeOf_inst [SpectralCertificates.HankelRealization.System,
@@ -19133,6 +20367,12 @@ project-deps SpectralCertificates.InteractionCollapse.raw_rank_zero._proof_3 [Sp
  SpectralCertificates.HankelRealization.matrixSystem,
  SpectralCertificates.HankelRealization.rowSpan,
  SpectralCertificates.HankelRealization.series]
+project-deps SpectralCertificates.KroneckerIdentity.encodeDigits.eq_1 [SpectralCertificates.KroneckerIdentity.encodeDigits]
+project-deps SpectralCertificates.KroneckerIdentity.guarded.eq_1 [SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.KroneckerIdentity.guarded,
+ SpectralCertificates.KroneckerIdentity.substitute]
+project-deps SpectralCertificates.KroneckerIdentity.substitute.eq_1 [SpectralCertificates.KroneckerIdentity.substitute]
+project-deps SpectralCertificates.KroneckerIdentity.substitute_monomial._proof_1 []
 project-deps SpectralCertificates.MatrixUnitPaths.Edge._sizeOf_1 [SpectralCertificates.MatrixUnitPaths.Edge,
  SpectralCertificates.MatrixUnitPaths.Edge.rec]
 project-deps SpectralCertificates.MatrixUnitPaths.Edge._sizeOf_inst [SpectralCertificates.MatrixUnitPaths.Edge,
@@ -20884,6 +22124,263 @@ project-deps SpectralCertificates.Separation.traceFunctional._proof_2 []
 project-deps SpectralCertificates.Separation.traceFunctional.eq_1 [SpectralCertificates.Separation.traceFunctional,
  SpectralCertificates.Separation.traceFunctional._proof_1,
  SpectralCertificates.Separation.traceFunctional._proof_2]
+project-deps SpectralCertificates.SignedCircuit.Bundle._sizeOf_1 [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.OccurrenceFlow.Circuit._sizeOf_inst,
+ SpectralCertificates.SignedCircuit.Bundle.rec]
+project-deps SpectralCertificates.SignedCircuit.Bundle._sizeOf_inst [SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Bundle._sizeOf_1]
+project-deps SpectralCertificates.SignedCircuit.Bundle.casesOn [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Bundle.mk,
+ SpectralCertificates.SignedCircuit.Bundle.rec]
+project-deps SpectralCertificates.SignedCircuit.Bundle.dag [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Bundle.nodes]
+project-deps SpectralCertificates.SignedCircuit.Bundle.mk [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Bundle.mk]
+project-deps SpectralCertificates.SignedCircuit.Bundle.noConfusion [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Bundle.casesOn,
+ SpectralCertificates.SignedCircuit.Bundle.noConfusionType]
+project-deps SpectralCertificates.SignedCircuit.Bundle.noConfusionType [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Bundle.casesOn]
+project-deps SpectralCertificates.SignedCircuit.Bundle.nodes [SpectralCertificates.SignedCircuit.Bundle]
+project-deps SpectralCertificates.SignedCircuit.Bundle.port [SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Bundle.nodes]
+project-deps SpectralCertificates.SignedCircuit.Bundle.rec [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Bundle.mk]
+project-deps SpectralCertificates.SignedCircuit.Bundle.recOn [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Bundle.mk,
+ SpectralCertificates.SignedCircuit.Bundle.rec]
+project-deps SpectralCertificates.SignedCircuit.Circuit._sizeOf_1 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.rec,
+ SpectralCertificates.SignedCircuit.Gate._sizeOf_inst]
+project-deps SpectralCertificates.SignedCircuit.Circuit._sizeOf_inst [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Circuit._sizeOf_1]
+project-deps SpectralCertificates.SignedCircuit.Circuit.append [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append]
+project-deps SpectralCertificates.SignedCircuit.Circuit.below [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.rec]
+project-deps SpectralCertificates.SignedCircuit.Circuit.binductionOn [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Circuit.ibelow,
+ SpectralCertificates.SignedCircuit.Circuit.rec]
+project-deps SpectralCertificates.SignedCircuit.Circuit.brecOn [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.below,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Circuit.rec]
+project-deps SpectralCertificates.SignedCircuit.Circuit.casesOn [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Circuit.rec]
+project-deps SpectralCertificates.SignedCircuit.Circuit.empty [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Circuit.empty]
+project-deps SpectralCertificates.SignedCircuit.Circuit.ibelow [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.rec]
+project-deps SpectralCertificates.SignedCircuit.Circuit.noConfusion [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.casesOn,
+ SpectralCertificates.SignedCircuit.Circuit.noConfusionType]
+project-deps SpectralCertificates.SignedCircuit.Circuit.noConfusionType [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.casesOn]
+project-deps SpectralCertificates.SignedCircuit.Circuit.rec [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.empty]
+project-deps SpectralCertificates.SignedCircuit.Circuit.recOn [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Circuit.rec]
+project-deps SpectralCertificates.SignedCircuit.Gate._sizeOf_1 [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.rec]
+project-deps SpectralCertificates.SignedCircuit.Gate._sizeOf_inst [SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate._sizeOf_1]
+project-deps SpectralCertificates.SignedCircuit.Gate.add [SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add]
+project-deps SpectralCertificates.SignedCircuit.Gate.bound [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.eval.match_1]
+project-deps SpectralCertificates.SignedCircuit.Gate.casesOn [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.rec,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps SpectralCertificates.SignedCircuit.Gate.eval [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.Gate.eval.match_1]
+project-deps SpectralCertificates.SignedCircuit.Gate.leaf [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.leaf]
+project-deps SpectralCertificates.SignedCircuit.Gate.leafSize [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.leafSize.match_1]
+project-deps SpectralCertificates.SignedCircuit.Gate.mul [SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.mul]
+project-deps SpectralCertificates.SignedCircuit.Gate.noConfusion [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.noConfusionType]
+project-deps SpectralCertificates.SignedCircuit.Gate.noConfusionType [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.casesOn]
+project-deps SpectralCertificates.SignedCircuit.Gate.rec [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps SpectralCertificates.SignedCircuit.Gate.recOn [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.rec,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps SpectralCertificates.SignedCircuit.Gate.sub [SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps SpectralCertificates.SignedCircuit.compile._sunfold [SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.compile,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.newPort,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.relabel,
+ SpectralCertificates.OccurrenceFlow.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Bundle.mk,
+ SpectralCertificates.SignedCircuit.poly.match_1]
+project-deps SpectralCertificates.SignedCircuit.compile.eq_1 [SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.compile,
+ SpectralCertificates.OccurrenceFlow.Circuit.empty,
+ SpectralCertificates.SignedCircuit.Bundle.mk,
+ SpectralCertificates.SignedCircuit.Circuit.empty]
+project-deps SpectralCertificates.SignedCircuit.compile.eq_2 [SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.compile,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.newPort,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.relabel,
+ SpectralCertificates.SignedCircuit.Circuit.append]
+project-deps SpectralCertificates.SignedCircuit.compile_size._proof_3 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.compile,
+ SpectralCertificates.SignedCircuit.Bundle.nodes]
+project-deps SpectralCertificates.SignedCircuit.compile_size._proof_4 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.compile,
+ SpectralCertificates.SignedCircuit.Bundle.nodes]
+project-deps SpectralCertificates.SignedCircuit.degree._sunfold [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.degree,
+ SpectralCertificates.SignedCircuit.Gate.bound,
+ SpectralCertificates.SignedCircuit.poly.match_1]
+project-deps SpectralCertificates.SignedCircuit.degree.eq_1 [SpectralCertificates.SignedCircuit.degree,
+ SpectralCertificates.SignedCircuit.Circuit.empty]
+project-deps SpectralCertificates.SignedCircuit.degree.eq_2 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.degree,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Gate.bound]
+project-deps SpectralCertificates.SignedCircuit.digitWidth._sunfold [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.digitWidth,
+ SpectralCertificates.SignedCircuit.poly.match_1,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.Gate.digitWidth]
+project-deps SpectralCertificates.SignedCircuit.emit_pair._proof_3 []
+project-deps SpectralCertificates.SignedCircuit.guardedCircuit.eq_1 [SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.guardedCircuit,
+ SpectralCertificates.SignedCircuit.inputBound,
+ SpectralCertificates.SignedCircuit.substituteCircuit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.leaf]
+project-deps SpectralCertificates.SignedCircuit.identityTest.eq_1 [SpectralCertificates.KroneckerIdentity.base,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.identityTest,
+ SpectralCertificates.SignedCircuit.inputBound,
+ SpectralCertificates.SignedCircuit.reduction]
+project-deps SpectralCertificates.SignedCircuit.largestLeaf._sunfold [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.largestLeaf,
+ SpectralCertificates.SignedCircuit.Gate.leafSize,
+ SpectralCertificates.SignedCircuit.poly.match_1]
+project-deps SpectralCertificates.SignedCircuit.poly._sunfold [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.poly,
+ SpectralCertificates.SignedCircuit.Gate.eval,
+ SpectralCertificates.SignedCircuit.poly.match_1]
+project-deps SpectralCertificates.SignedCircuit.poly.eq_1 [SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.poly,
+ SpectralCertificates.SignedCircuit.Circuit.empty]
+project-deps SpectralCertificates.SignedCircuit.poly.eq_2 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.poly,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Gate.eval]
+project-deps SpectralCertificates.SignedCircuit.poly.match_1 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.casesOn,
+ SpectralCertificates.SignedCircuit.Circuit.empty]
+project-deps SpectralCertificates.SignedCircuit.positive_leaf_bits._proof_5 []
+project-deps SpectralCertificates.SignedCircuit.raisedCoefficient._proof_1 []
+project-deps SpectralCertificates.SignedCircuit.read.eq_1 [SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.read,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps SpectralCertificates.SignedCircuit.reduction_bit_bounds._proof_5 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.digitWidth,
+ SpectralCertificates.SignedCircuit.largestLeaf]
+project-deps SpectralCertificates.SignedCircuit.reduction_bit_bounds._proof_6 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.digitWidth,
+ SpectralCertificates.SignedCircuit.largestLeaf]
+project-deps SpectralCertificates.SignedCircuit.reduction_bit_bounds._proof_7 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.digitWidth,
+ SpectralCertificates.SignedCircuit.inputBound,
+ SpectralCertificates.SignedCircuit.largestLeaf]
+project-deps SpectralCertificates.SignedCircuit.substituteCircuit._sunfold [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.substituteCircuit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.poly.match_1]
+project-deps SpectralCertificates.SignedCircuit.substituteCircuit.eq_1 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.substituteCircuit,
+ SpectralCertificates.SignedCircuit.Circuit.empty]
+project-deps SpectralCertificates.SignedCircuit.substituteCircuit.eq_2 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.substituteCircuit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate,
+ SpectralCertificates.SignedCircuit.Circuit.append]
+project-deps SpectralCertificates.SignedCircuit.univariate.eq_1 [SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.univariate]
 project-deps SpectralCertificates.StressAlphabet.optimal_lifted_alphabet._proof_5 []
 project-deps SpectralCertificates.StressAlphabet.reduceMatrix._proof_1 []
 project-deps SpectralCertificates.StressAlphabet.reduceMatrix._proof_2 [SpectralCertificates.StressAlphabet.reduceMatrix._proof_1]
@@ -21302,6 +22799,10 @@ project-deps _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.C
  SpectralCertificates.RationalPolyhedron.RationalInequality.offset,
  SpectralCertificates.RationalPolyhedron.RationalInequality.source]
 project-deps _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.scalar.eq_1 [_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.scalar]
+project-deps _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.marked_form._proof_1 [SpectralCertificates.Returns.marks]
+project-deps _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.marked_form._proof_2 [SpectralCertificates.Returns.marks]
+project-deps _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular.eq_1 [SpectralCertificates.ContextualInteraction.Mat,
+ _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular]
 project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates.eq_1 [_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates]
 project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.transMap._proof_6 []
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.below_closed.match_1 [SpectralCertificates.OccurrenceFlow.Circuit,
@@ -21344,6 +22845,14 @@ project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.Po
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow._proof_7]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.weight.eq_1 [_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.weight]
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.adjacent._proof_3 []
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.collapse.eq_1 [_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.collapse,
+ SpectralCertificates.HamiltonianAggregate.observation._proof_1]
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast._proof_3 []
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast._proof_4 []
+project-deps _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast.eq_1 [_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast._proof_3,
+ _private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.extendLast._proof_4]
 project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.pid_orbit_bound.match_1 [SpectralCertificates.run,
  SpectralCertificates.Horizon.wordValues]
 project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.pid_orbit_bound.match_2 [SpectralCertificates.run]
@@ -21727,6 +23236,117 @@ project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCer
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_1 [SpectralCertificates.pathWeight.match_1]
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_2 [SpectralCertificates.pathWeight.match_1]
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.splitter []
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.Gate.digitWidth [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.leafSize.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit._proof_2 [SpectralCertificates.SignedCircuit.raisedCoefficient,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.raised_ne]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit.eq_1 [SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.raisedCoefficient,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.raised_ne,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.two,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit._proof_2]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit.eq_2 [SpectralCertificates.SignedCircuit.Bundle,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.plus,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.two,
+ SpectralCertificates.SignedCircuit.Gate.add]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit.eq_3 [SpectralCertificates.SignedCircuit.Bundle,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.plus,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.two,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit.eq_4 [SpectralCertificates.SignedCircuit.Bundle,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.plus,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.relabel,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.times,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.two,
+ SpectralCertificates.SignedCircuit.Gate.mul]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne._proof_3 []
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne._proof_4 [_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne._proof_3]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne.eq_1 [SpectralCertificates.SignedCircuit.Exponent,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne._proof_3,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne._proof_4]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.gateRead.eq_1 [SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Poly,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.gateRead,
+ SpectralCertificates.OccurrenceFlow.Gate.eval,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.nodes]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.newPort.eq_1 [_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.newPort]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.plus.eq_1 [SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.SignedCircuit.Bundle,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.plus,
+ SpectralCertificates.OccurrenceFlow.Gate.sum,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.relabel.eq_1 [SpectralCertificates.SignedCircuit.Bundle,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.relabel,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.mk,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift.eq_1 [SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift.eq_2 [SpectralCertificates.OccurrenceFlow.Gate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift,
+ SpectralCertificates.OccurrenceFlow.Gate.sum]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift.eq_3 [SpectralCertificates.OccurrenceFlow.Gate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift,
+ SpectralCertificates.OccurrenceFlow.Gate.product]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift.match_1 [SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.Gate.casesOn,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.product,
+ SpectralCertificates.OccurrenceFlow.Gate.sum]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.substituted_leaves_lt._proof_5 [SpectralCertificates.SignedCircuit.largestLeaf,
+ SpectralCertificates.SignedCircuit.Circuit.empty]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.substituted_leaves_lt._proof_6 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.largestLeaf,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.leafSize]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.times.eq_1 [SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.SignedCircuit.Bundle,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.times,
+ SpectralCertificates.OccurrenceFlow.Gate.product,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.two.eq_1 [SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.SignedCircuit.Bundle,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.two,
+ SpectralCertificates.OccurrenceFlow.Circuit.append,
+ SpectralCertificates.SignedCircuit.Bundle.dag,
+ SpectralCertificates.SignedCircuit.Bundle.mk,
+ SpectralCertificates.SignedCircuit.Bundle.nodes,
+ SpectralCertificates.SignedCircuit.Bundle.port]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate.eq_1 [SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate,
+ SpectralCertificates.SignedCircuit.Gate.leaf]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate.eq_2 [SpectralCertificates.SignedCircuit.Gate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate,
+ SpectralCertificates.SignedCircuit.Gate.add]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate.eq_3 [SpectralCertificates.SignedCircuit.Gate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate.eq_4 [SpectralCertificates.SignedCircuit.Gate,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate,
+ SpectralCertificates.SignedCircuit.Gate.mul]
 project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.long_slot_zero._proof_1 []
 project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.maskTerm.eq_1 [SpectralCertificates.TensorMoments.Mat,
  SpectralCertificates.TensorMoments.TensorMat,
@@ -22614,6 +24234,113 @@ project-deps SpectralCertificates.ResearchPlanCertificate.Walk.below.rec [Spectr
  SpectralCertificates.ResearchPlanCertificate.Walk.nil,
  SpectralCertificates.ResearchPlanCertificate.Walk.below.cons,
  SpectralCertificates.ResearchPlanCertificate.Walk.below.nil]
+project-deps SpectralCertificates.SignedCircuit.Bundle.mk._flat_ctor [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Bundle.mk]
+project-deps SpectralCertificates.SignedCircuit.Bundle.mk.inj [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Bundle.mk,
+ SpectralCertificates.SignedCircuit.Bundle.noConfusion]
+project-deps SpectralCertificates.SignedCircuit.Bundle.mk.injEq [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.SignedCircuit.Bundle.mk,
+ SpectralCertificates.SignedCircuit.Bundle.noConfusion]
+project-deps SpectralCertificates.SignedCircuit.Bundle.mk.sizeOf_spec [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.SignedCircuit.Bundle,
+ SpectralCertificates.OccurrenceFlow.Circuit._sizeOf_inst,
+ SpectralCertificates.SignedCircuit.Bundle._sizeOf_inst,
+ SpectralCertificates.SignedCircuit.Bundle.mk]
+project-deps SpectralCertificates.SignedCircuit.Circuit.append.inj [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.noConfusion]
+project-deps SpectralCertificates.SignedCircuit.Circuit.append.injEq [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.noConfusion]
+project-deps SpectralCertificates.SignedCircuit.Circuit.append.sizeOf_spec [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit._sizeOf_inst,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Gate._sizeOf_inst]
+project-deps SpectralCertificates.SignedCircuit.Circuit.empty.sizeOf_spec [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Circuit._sizeOf_inst,
+ SpectralCertificates.SignedCircuit.Circuit.empty]
+project-deps SpectralCertificates.SignedCircuit.Gate.add.inj [SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.noConfusion]
+project-deps SpectralCertificates.SignedCircuit.Gate.add.injEq [SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.noConfusion]
+project-deps SpectralCertificates.SignedCircuit.Gate.add.sizeOf_spec [SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate._sizeOf_inst,
+ SpectralCertificates.SignedCircuit.Gate.add]
+project-deps SpectralCertificates.SignedCircuit.Gate.eval.eq_1 [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.Gate.eval,
+ SpectralCertificates.SignedCircuit.Gate.leaf]
+project-deps SpectralCertificates.SignedCircuit.Gate.eval.eq_2 [SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.eval]
+project-deps SpectralCertificates.SignedCircuit.Gate.eval.eq_3 [SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.Gate.eval,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps SpectralCertificates.SignedCircuit.Gate.eval.eq_4 [SpectralCertificates.SignedCircuit.Poly,
+ SpectralCertificates.SignedCircuit.Gate.eval,
+ SpectralCertificates.SignedCircuit.Gate.mul]
+project-deps SpectralCertificates.SignedCircuit.Gate.eval.match_1 [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps SpectralCertificates.SignedCircuit.Gate.leaf.inj [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.noConfusion]
+project-deps SpectralCertificates.SignedCircuit.Gate.leaf.injEq [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.noConfusion]
+project-deps SpectralCertificates.SignedCircuit.Gate.leaf.sizeOf_spec [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate._sizeOf_inst,
+ SpectralCertificates.SignedCircuit.Gate.leaf]
+project-deps SpectralCertificates.SignedCircuit.Gate.leafSize.eq_1 [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.leafSize]
+project-deps SpectralCertificates.SignedCircuit.Gate.leafSize.eq_2 [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.leafSize,
+ SpectralCertificates.SignedCircuit.Gate.leafSize.match_1,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.Gate.leafSize.match_1.eq_2]
+project-deps SpectralCertificates.SignedCircuit.Gate.leafSize.match_1 [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps SpectralCertificates.SignedCircuit.Gate.mul.inj [SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.noConfusion]
+project-deps SpectralCertificates.SignedCircuit.Gate.mul.injEq [SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.noConfusion]
+project-deps SpectralCertificates.SignedCircuit.Gate.mul.sizeOf_spec [SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate._sizeOf_inst,
+ SpectralCertificates.SignedCircuit.Gate.mul]
+project-deps SpectralCertificates.SignedCircuit.Gate.sub.inj [SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.noConfusion,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps SpectralCertificates.SignedCircuit.Gate.sub.injEq [SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.noConfusion,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps SpectralCertificates.SignedCircuit.Gate.sub.sizeOf_spec [SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate._sizeOf_inst,
+ SpectralCertificates.SignedCircuit.Gate.sub]
 project-deps _private.SpectralCertificates.CompilerCertificate.0.SpectralCertificates.CompilerCertificate.OptionalOK.match_1.eq_1 [SpectralCertificates.CompilerCertificate.Alphabet,
  SpectralCertificates.CompilerCertificate.Uncertainty,
  SpectralCertificates.CompilerCertificate.OptionalOK.match_1]
@@ -22688,6 +24415,9 @@ project-deps _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.C
 project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.wordsBelow.match_1.eq_1 [SpectralCertificates.DetectorLattice.wordsBelow.match_1]
 project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.wordsBelow.match_1.eq_2 [SpectralCertificates.DetectorLattice.wordsBelow.match_1]
 project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.wordsBelow.match_1.splitter []
+project-deps _private.SpectralCertificates.FormalMagnitude.0.SpectralCertificates.FormalMagnitude.letter.match_1.eq_1 [SpectralCertificates.FormalMagnitude.letter.match_1]
+project-deps _private.SpectralCertificates.FormalMagnitude.0.SpectralCertificates.FormalMagnitude.letter.match_1.eq_2 [SpectralCertificates.FormalMagnitude.letter.match_1]
+project-deps _private.SpectralCertificates.FormalMagnitude.0.SpectralCertificates.FormalMagnitude.letter.match_1.splitter []
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_1 [SpectralCertificates.Returns.marks.match_1]
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_2 [SpectralCertificates.Returns.marks.match_1]
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_3 [SpectralCertificates.Returns.marks.match_1]
@@ -22939,6 +24669,50 @@ project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCer
 project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.replay.match_1.eq_2 [SpectralCertificates.ResearchPlanCertificate.PaidRule,
  SpectralCertificates.ResearchPlanCertificate.replay.match_1]
 project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.replay.match_1.splitter [SpectralCertificates.ResearchPlanCertificate.PaidRule]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.poly.match_1.eq_1 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.casesOn,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.poly.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.poly.match_1.eq_2 [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.casesOn,
+ SpectralCertificates.SignedCircuit.Circuit.empty,
+ SpectralCertificates.SignedCircuit.poly.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.poly.match_1.splitter [SpectralCertificates.SignedCircuit.Circuit,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Circuit.append,
+ SpectralCertificates.SignedCircuit.Circuit.casesOn,
+ SpectralCertificates.SignedCircuit.Circuit.empty]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift.match_1.eq_1 [SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.Gate.casesOn,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.product,
+ SpectralCertificates.OccurrenceFlow.Gate.sum,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift.match_1.eq_2 [SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.Gate.casesOn,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.product,
+ SpectralCertificates.OccurrenceFlow.Gate.sum,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift.match_1.eq_3 [SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.Gate.casesOn,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.product,
+ SpectralCertificates.OccurrenceFlow.Gate.sum,
+ _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.shift.match_1.splitter [SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.Gate.casesOn,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.product,
+ SpectralCertificates.OccurrenceFlow.Gate.sum]
 project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.eq_1 [SpectralCertificates.Switching.products.match_1]
 project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.eq_2 [SpectralCertificates.Switching.products.match_1]
 project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.splitter []
@@ -23021,3 +24795,67 @@ project-deps _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates
  SpectralCertificates.OccurrenceFlow.Gate.leaf,
  SpectralCertificates.OccurrenceFlow.Gate.product,
  SpectralCertificates.OccurrenceFlow.Gate.sum]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.Gate.eval.match_1.eq_1 [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub,
+ SpectralCertificates.SignedCircuit.Gate.eval.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.Gate.eval.match_1.eq_2 [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub,
+ SpectralCertificates.SignedCircuit.Gate.eval.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.Gate.eval.match_1.eq_3 [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub,
+ SpectralCertificates.SignedCircuit.Gate.eval.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.Gate.eval.match_1.eq_4 [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub,
+ SpectralCertificates.SignedCircuit.Gate.eval.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.Gate.eval.match_1.splitter [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.Gate.leafSize.match_1.eq_1 [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.sub,
+ SpectralCertificates.SignedCircuit.Gate.leafSize.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.Gate.leafSize.match_1.eq_2 [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.rec,
+ SpectralCertificates.SignedCircuit.Gate.sub,
+ SpectralCertificates.SignedCircuit.Gate.leafSize.match_1]
+project-deps _private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.Gate.leafSize.match_1.splitter [SpectralCertificates.SignedCircuit.Exponent,
+ SpectralCertificates.SignedCircuit.Gate,
+ SpectralCertificates.SignedCircuit.Gate.add,
+ SpectralCertificates.SignedCircuit.Gate.casesOn,
+ SpectralCertificates.SignedCircuit.Gate.leaf,
+ SpectralCertificates.SignedCircuit.Gate.mul,
+ SpectralCertificates.SignedCircuit.Gate.noConfusion,
+ SpectralCertificates.SignedCircuit.Gate.sub]

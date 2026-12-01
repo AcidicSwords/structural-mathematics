@@ -202,7 +202,9 @@
       "SpectralCertificates.ValuationProfile.affine_periodic",
       "SpectralCertificates.ValuationProfile.common_period_at_precision",
       "SpectralCertificates.ValuationProfile.contextual_affine_periodic",
-      "SpectralCertificates.ValuationProfile.binary_jordan_replay"
+      "SpectralCertificates.ValuationProfile.binary_jordan_replay",
+      "SpectralCertificates.FormalMagnitude.jordan_state_shift",
+      "SpectralCertificates.FormalMagnitude.jordan_raw_order"
     ],
     "RR.07": [
       "SpectralCertificates.PermutationAverage.nilpotent_permutation_chart",
@@ -210,6 +212,20 @@
       "SpectralCertificates.MatrixUnitPaths.scalar_diagonal_chart",
       "SpectralCertificates.TensorMoments.permutation_moment_chart",
       "SpectralCertificates.PermutationAverage.modular_permutation_sum"
+    ],
+    "RR.08": [
+      "SpectralCertificates.DigitInteractions.swap_degree_and_cardinality",
+      "SpectralCertificates.HamiltonianAggregate.graph_oracle_transfer",
+      "SpectralCertificates.HamiltonianAggregate.rooted_cycle_split_count",
+      "SpectralCertificates.FormalMagnitude.uniform_order_unbounded_evaluation",
+      "SpectralCertificates.SignedCircuit.identityTest_correct"
+    ],
+    "IG.09": [
+      "SpectralCertificates.SignedCircuit.compile_correct",
+      "SpectralCertificates.SignedCircuit.reduction_order_test",
+      "SpectralCertificates.SignedCircuit.identityTest_correct",
+      "SpectralCertificates.SignedCircuit.reduction_bit_bounds",
+      "SpectralCertificates.KroneckerIdentity.guarded_order_test"
     ]
   },
   "remaining_review": {
@@ -221,16 +237,16 @@
     "IG.06": "Prove both the complexity upper bound and the reduction used for hardness.",
     "IG.07": "Give the lifting construction and prove both semantic preservation and the stated representation-size bound.",
     "IG.08": "State the multivariate signed limit criterion and prove the algorithm only on its specified cancellation class.",
-    "IG.09": "Formalize the identity-testing reduction with its input representation and precise output.",
+    "IG.09": "From each rational signed circuit Lean constructs a shared positive DAG with at most 6(n+2) nodes whose two nonzero outputs have a nonzero difference. Its order equals the sentinel exactly when the input vanishes. One promised order query decides identity. The exponent and coefficient bit-size bounds are checked for d represented variables. A full bit-cost model is outside this theorem. A nonzero out-of-box input exhibits the failure of unbounded Kronecker substitution.",
     "IG.10": "For any two positive rational circuits in positive dimension and every nonnegative real rate, the original box bound holds exactly when every numerator flow has its own denominator match with the required exponents and entropy. The exact least constant uses a supremum of differences with attained inner maxima. Matching the finite numerator support suffices for geometry. A rational continuous piecewise-affine geometric selection exists even at feasible irrational rates. Explicit counterexamples separate this from entropy interpolation, one common witness, and one arbitrary pair. General acquisition efficiency, a solver for entropy-constrained matches and verification of the historical aligned-topology implementation remain separate.",
     "RR.01": "The original integer reachable and suffix lattices and their pairing yield the canonical word realization, universal additive quotient, minimal rational dimension, strict integral horizons, and the product m/gcd(m,sᵢ) cardinality for every positive modulus. The modulus-six example distinguishes all additive profiles from profiles of actually reached words. The source's HNF acquisition and finite-modulus preimage algorithm have separate implementation obligations.",
     "RR.02": "The generated order, two-sided contextual ideal, every actual marked power and row recurrence are identified from original relation words. All-modulus observation/gcd equality, attained finite valuations, a source-derived largest Smith offset and bounded-context surviving words are proved. A basis of the actual defect ideal transfers the RR.05 limit to both raw and observed valuations. Performance of the modular row acquisition code remains a separate implementation claim.",
     "RR.03": "The exact signed coefficient formula, complete degree trichotomy, sharp universal reconstruction from low-cardinality subsets, binomial query count and sorted-run commutator reconstruction are established with lawful source relations. The genuine modular row chain stabilizes by r·Σvₚ(m)≤r⌊log₂m⌋; survival at this bound decides visibility at every order. The sorted-skeleton enumeration bound and HNF or binary-lifting bit complexity are separate obligations.",
     "RR.04": "For every finite integral matrix presentation the word series and its listed relations define a basis-independent integer G on the actual Hankel lattice of intrinsic rank r. The prime divisors of G are exactly the primes for which every positive-power Boolean degree is finite, with suppression from order r·e at p^e. Every other prime admits one explicit Smith precision with nonzero top cube coefficients at every order in the original system. G=0 characterizes exact finite degree. Intrinsic rank zero, redundant coordinates and composite moduli are covered.",
     "RR.05": "The exact worst-product slope, sharp rational denominator, p-adic joint spectral radius, nilpotent alternative and sharp integral bounds are established. A basis constructed from the actual integer contextual ideal and a source-derived suffix Smith offset give the same observed and intrinsic limit on the reachable observable chart. Acquisition by covolumes and polynomial bit costs of the historical implementation remain open.",
-    "RR.06": "Lean proves the eventual affine law for raw and full-row-rank observed word products at every prime p, including rational sources with signed slope, and for actual mixed-defect gcds in the intrinsic chart. It proves the short integral lattice, finite-residue state bound, sufficient precision, sharp Smith reconstruction cost, and the period-two Jordan example. The counting and transition theorem works over PIDs at nonzero finite-residue primes. End-to-end word-product periodicity over other valued fields and certification of serialized Python HNF traces are outside the checked statements.",
+    "RR.06": "Lean proves the eventual affine law for raw and full-row-rank observed word products at every prime p, including rational sources with signed slope, and for actual mixed-defect gcds in the intrinsic chart. It proves the short integral lattice, finite-residue state bound, sufficient precision, sharp Smith reconstruction cost, and the period-two Jordan example. The counting and transition theorem works over PIDs at nonzero finite-residue primes. End-to-end word-product periodicity over other valued fields and certification of serialized Python HNF traces are outside the checked statements. For the formal Jordan example over every field, the reduced state repeats across P exactly when the field characteristic divides P. In characteristic zero the minimum still has an affine tail with no state repetition.",
     "RR.07": "The full labelled permutation formula, symmetric first-factor recurrence, bounded coefficient table, and exact dense table dimensions are proved. The sparse path formula applies directly to scalar-diagonal triangular inputs, and the m-th observation moment follows at cutoff mD. Integer and modular sums use exact natural factorial quotients. These arithmetic identities do not certify the runtime or bit complexity of SymPy. The original reference accepts nonempty input and checks rationality of tensor factors after lifting.",
-    "RR.08": "Formalize the stated reconstruction and complexity boundaries with their distinct input models.",
+    "RR.08": "The source examples are checked on actual integer words and marked swaps, rank-one graph matrices, formal power series, real evaluations, and succinct signed circuits. Lean proves the counting identities and the oracle transfer. The external #P-completeness theorem and a full machine model for bit-complexity classes are separate. The examples do not decide the open extensions listed at the end of the record.",
     "RR.09": "The real all-word region is convex, downward closed, and has a single finite rational half-space description derived from the actual short-word charts. At each admitted vector the least intercept is attained below length d in positive dimension. For E₁₂,pᵃE₂₁ the exact region is q₁+q₂≤a and C*=max(0,q₁,q₂−a). The Python pivot algorithm, its polynomial bit bound and the corollary for contextual defects are separate.",
     "SC.01": "For any finite family of rational square matrices at a prime p, rational chart membership, eventual joint zero at length d, the attained critical shift of denominator at most Dd, the real chart union and the attained short-word intercept are proved directly from source products. A ramified scaling element is constructed and its normalized valuation restricts to the original rational order. The finite bound Dd is sharp. The implementation of pivot acquisition and the spectral-probe theorems have separate obligations.",
     "SC.02": "Prove the short spectral witness and all finite half-space and critical-excess conclusions under the non-Archimedean hypotheses.",

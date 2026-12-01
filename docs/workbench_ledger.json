@@ -227,7 +227,9 @@
       "SpectralCertificates.ValuationProfile.affine_periodic",
       "SpectralCertificates.ValuationProfile.common_period_at_precision",
       "SpectralCertificates.ValuationProfile.contextual_affine_periodic",
-      "SpectralCertificates.ValuationProfile.binary_jordan_replay"
+      "SpectralCertificates.ValuationProfile.binary_jordan_replay",
+      "SpectralCertificates.FormalMagnitude.jordan_state_shift",
+      "SpectralCertificates.FormalMagnitude.jordan_raw_order"
     ],
     "RR.07": [
       "SpectralCertificates.PermutationAverage.nilpotent_permutation_chart",
@@ -235,11 +237,25 @@
       "SpectralCertificates.MatrixUnitPaths.scalar_diagonal_chart",
       "SpectralCertificates.TensorMoments.permutation_moment_chart",
       "SpectralCertificates.PermutationAverage.modular_permutation_sum"
+    ],
+    "RR.08": [
+      "SpectralCertificates.DigitInteractions.swap_degree_and_cardinality",
+      "SpectralCertificates.HamiltonianAggregate.graph_oracle_transfer",
+      "SpectralCertificates.HamiltonianAggregate.rooted_cycle_split_count",
+      "SpectralCertificates.FormalMagnitude.uniform_order_unbounded_evaluation",
+      "SpectralCertificates.SignedCircuit.identityTest_correct"
+    ],
+    "IG.09": [
+      "SpectralCertificates.SignedCircuit.compile_correct",
+      "SpectralCertificates.SignedCircuit.reduction_order_test",
+      "SpectralCertificates.SignedCircuit.identityTest_correct",
+      "SpectralCertificates.SignedCircuit.reduction_bit_bounds",
+      "SpectralCertificates.KroneckerIdentity.guarded_order_test"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 3928,
+  "kernel_replayed_library_declarations": 4263,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -249,8 +265,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "839c09b2566ea9b2b9703d4d859ffd749d2f0aebeadc7734b70d9bbf4e8592f3",
-    "docs/proof_reviews.json": "8fee0b543d98247010bf53a4db3d63d5ee3bc9be88065bd3d96c11fd8e133ced",
+    "docs/contract_scope.json": "f99565c6ce832ea0380ee612d5dbffc80caa83f59e860fdef32fffeb5f9d1a61",
+    "docs/proof_reviews.json": "1d7e9cc92b19f5d49134c2e061a2a1da0bba10101f1eade6f4cbbf798319cfd3",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
@@ -262,7 +278,7 @@
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
     "examples/compiler/shared_probe.json": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
     "examples/compiler/two_mode.json": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
-    "formal/Audit.lean": "7c5662717b61cb77eb9f32abcd2e4ccf2af6310eae3a56364637d194faaf4594",
+    "formal/Audit.lean": "849175ad48842ad0ab144a0765468e81558414c898e1dde7db6bb76fd5868e7a",
     "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
@@ -281,16 +297,20 @@
     "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
     "formal/SpectralCertificates/CriticalRate.lean": "ed953a76da0470a1f113cacbe6acb3cf199fe3691930ea224e03191884ae1061",
     "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+    "formal/SpectralCertificates/DigitInteractions.lean": "1868d7ac10fbfdb188384332b0cc53113f73a2f798ac59cbc43da70fc1672aac",
     "formal/SpectralCertificates/ExecutorCoordinates.lean": "e731776b56de68489ccd63dbe92ba5b9c8120191008e9e03cdd2e2361ed94d50",
     "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
     "formal/SpectralCertificates/FiniteResidueProfile.lean": "4a0ea99e98dbc96023be232802a2e88726308ce4d34eef963c0f94b098d2673c",
     "formal/SpectralCertificates/FiniteScale.lean": "c12ebdf0ea9f1d039468bd21e0cea8e206d2809c5066905af16883b12e4d8035",
+    "formal/SpectralCertificates/FormalMagnitude.lean": "7822f2555d95510835df937b33af6a90b2a5016190810c06ed113f549f936329",
+    "formal/SpectralCertificates/HamiltonianAggregate.lean": "f8ba331c29e7fd2b3b8340968c00cccbebb4ad581c751b9da9a28c62d66827b1",
     "formal/SpectralCertificates/HankelRealization.lean": "443944fcc9f62be0927ad304ce94d51851bdf8dd83daf04c99403932057f4315",
     "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
     "formal/SpectralCertificates/HomogeneousOracle.lean": "0798cd2c170c019a2b3230c465a7308ddc19bb0b1d1f5a6129feb6bad161f6ac",
     "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
     "formal/SpectralCertificates/InteractionCollapse.lean": "f5bd6ed138823dff9ab51fa75d0cfada13d7cd4814eb6546f5c37961e84166e5",
     "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+    "formal/SpectralCertificates/KroneckerIdentity.lean": "696e13826fa1d022ade421c4c546e6b7a17e9f19ea1f98cedb871b6252201669",
     "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
     "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
     "formal/SpectralCertificates/MatrixUnitPaths.lean": "884c016ecde4f5bbbe3d90c492dcbca18da16aae5bc9a519df896488f586b962",
@@ -314,6 +334,7 @@
     "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
     "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
     "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+    "formal/SpectralCertificates/SignedCircuit.lean": "6c5ee6a600b6631013cee7213ab1cefb5c5219b7c12edf1116fcc09fe2201fcf",
     "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
     "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
@@ -321,7 +342,7 @@
     "formal/SpectralCertificates/TensorMoments.lean": "ab56c08800bfa64b022591d8a6e0f5e429a46f5ebafdea6f0d252017ba39229f",
     "formal/SpectralCertificates/ValuationProfile.lean": "d2a3c869ce725695c67aad67c45469488dddc5c092a00db5be477385ea8f14d6",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "c778704a08319763e2f034bef464e644da27b233ff3af797499b74428735b68f",
+    "formal/SpectralCertificates/Workbench.lean": "8ff16ff9cec6ecb30cbb8f7c27192c0c8466446449cd4d3825297e218fba8b5a",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -2008,6 +2029,56 @@
       "examples_and_checks": [
         "formal/SpectralCertificates/TensorMoments.lean",
         "research/relational_reconstruction/src/reconstruct.py"
+      ]
+    },
+    "DigitInteractions": {
+      "coverage": "Proves the square-zero and factorial-cardinality assertions simultaneously for the original base-B word matrices.",
+      "boundaries": "The digits range from 1 through n and their base is larger than n. The lower bound is for an output listing, with no inference about compressed representations.",
+      "implementation": [
+        "formal/SpectralCertificates/DigitInteractions.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/DigitInteractions.lean"
+      ]
+    },
+    "HamiltonianAggregate": {
+      "coverage": "Constructs the directed graph matrices and counts paths and oriented rooted cycles through an exact input-preserving oracle reduction.",
+      "boundaries": "The checked statements include the dense input shape and counting identities. The complexity-class completeness of directed Hamiltonian counting is imported from the mathematical literature.",
+      "implementation": [
+        "formal/SpectralCertificates/HamiltonianAggregate.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/HamiltonianAggregate.lean"
+      ]
+    },
+    "FormalMagnitude": {
+      "coverage": "Proves the coefficient-level guarantee for finite words and exact examples of real magnitude and inverse amplification. For the formal Jordan family over every field, it identifies the full state orbit and the least entry order from the actual matrix powers.",
+      "boundaries": "Formal truncation is over a commutative coefficient ring. The complete orbit and order formulas over arbitrary coefficient fields refer to the displayed Jordan family. Statements on real growth and inverse amplification have explicitly positive parameters.",
+      "implementation": [
+        "formal/SpectralCertificates/FormalMagnitude.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/FormalMagnitude.lean"
+      ]
+    },
+    "KroneckerIdentity": {
+      "coverage": "Proves the bounded exponent and nonzero-sentinel reduction for the original rational polynomial and its actual univariate evaluation homomorphism.",
+      "boundaries": "Injectivity uses the bounded box for the exponents of the input polynomial. The ring is rational and the order is the polynomial's actual root multiplicity at zero.",
+      "implementation": [
+        "formal/SpectralCertificates/KroneckerIdentity.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/KroneckerIdentity.lean"
+      ]
+    },
+    "SignedCircuit": {
+      "coverage": "Constructs the positive two-output circuit, bounded univariate substitution, nonzero sentinel and one-query identity test from an actual signed circuit. It bounds gate count, exponent widths and rational leaf sizes.",
+      "boundaries": "The input explicitly represents d variables. These are size bounds and an oracle-correctness theorem. The Lean development does not assign a bit-cost to the oracle or a running time to the historical Python implementation.",
+      "implementation": [
+        "formal/SpectralCertificates/SignedCircuit.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/SignedCircuit.lean"
       ]
     }
   },
@@ -22630,6 +22701,1481 @@
         "SpectralCertificates.PermutationAverage.average.eq_1",
         "SpectralCertificates.TensorMoments.permutation_moment_chart._proof_3",
         "SpectralCertificates.TensorMoments.permutation_moment_chart._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.DigitInteractions.word_product",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "DigitInteractions",
+      "file": "formal/SpectralCertificates/DigitInteractions.lean",
+      "lines": [
+        37,
+        47
+      ],
+      "statement_review": "Every product of the original upper triangular digit matrices has the indicated power of B and little-endian integer in its top row.",
+      "elaborated_type": "SpectralCertificates.DigitInteractions.word_product {n : ℕ} (B : ℕ) (w : List (Fin n)) :\n  (List.map (SpectralCertificates.DigitInteractions.letter B) w).prod =\n    !![↑B ^ w.length, ↑(Nat.ofDigits B (List.map SpectralCertificates.DigitInteractions.digit w)); 0, 1]",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ContextualInteraction.Mat",
+        "SpectralCertificates.DigitInteractions.digit",
+        "SpectralCertificates.DigitInteractions.letter",
+        "_private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.tri_mul",
+        "_private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.DigitInteractions.output_digits",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "DigitInteractions",
+      "file": "formal/SpectralCertificates/DigitInteractions.lean",
+      "lines": [
+        56,
+        61
+      ],
+      "statement_review": "The first-row, second-column reading of every word is its exact base-B encoding using the source digits 1 through n.",
+      "elaborated_type": "SpectralCertificates.DigitInteractions.output_digits {n : ℕ} (B : ℕ) (w : List (Fin n)) :\n  SpectralCertificates.DigitInteractions.output B w =\n    ↑(Nat.ofDigits B (List.map SpectralCertificates.DigitInteractions.digit w))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ContextualInteraction.Mat",
+        "SpectralCertificates.ContextualInteraction.defect",
+        "SpectralCertificates.ContextualInteraction.markedValue",
+        "SpectralCertificates.ContextualInteraction.observation",
+        "SpectralCertificates.DigitInteractions.digit",
+        "SpectralCertificates.DigitInteractions.left",
+        "SpectralCertificates.DigitInteractions.letter",
+        "SpectralCertificates.DigitInteractions.output",
+        "SpectralCertificates.DigitInteractions.right",
+        "SpectralCertificates.DigitInteractions.word_product",
+        "_private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.read_off",
+        "SpectralCertificates.ContextualInteraction.observation.eq_1",
+        "SpectralCertificates.DigitInteractions.output.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.DigitInteractions.output_power_sum",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "DigitInteractions",
+      "file": "formal/SpectralCertificates/DigitInteractions.lean",
+      "lines": [
+        63,
+        65
+      ],
+      "statement_review": "The observable is the explicit positional sum over the chronological letter indices.",
+      "elaborated_type": "SpectralCertificates.DigitInteractions.output_power_sum {n : ℕ} (B : ℕ) (w : List (Fin n)) :\n  SpectralCertificates.DigitInteractions.output B w =\n    ↑(List.mapIdx (fun j a => a * B ^ j) (List.map SpectralCertificates.DigitInteractions.digit w)).sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DigitInteractions.digit",
+        "SpectralCertificates.DigitInteractions.output",
+        "SpectralCertificates.DigitInteractions.output_digits"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.DigitInteractions.output_injective",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "DigitInteractions",
+      "file": "formal/SpectralCertificates/DigitInteractions.lean",
+      "lines": [
+        68,
+        91
+      ],
+      "statement_review": "When n<B the original integer observation distinguishes all finite words, including different lengths.",
+      "elaborated_type": "SpectralCertificates.DigitInteractions.output_injective {n : ℕ} (B : ℕ) (hB : n < B) :\n  Function.Injective (SpectralCertificates.DigitInteractions.output B)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DigitInteractions.digit",
+        "SpectralCertificates.DigitInteractions.output",
+        "SpectralCertificates.DigitInteractions.output_digits",
+        "SpectralCertificates.DigitInteractions.output_injective._proof_1",
+        "SpectralCertificates.DigitInteractions.output_injective._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.DigitInteractions.permutation_outputs",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "DigitInteractions",
+      "file": "formal/SpectralCertificates/DigitInteractions.lean",
+      "lines": [
+        94,
+        98
+      ],
+      "statement_review": "The labelled permutations give exactly n! distinct integer readings.",
+      "elaborated_type": "SpectralCertificates.DigitInteractions.permutation_outputs {n : ℕ} (B : ℕ) (hB : n < B) :\n  (Finset.image (fun σ => SpectralCertificates.DigitInteractions.output B (List.ofFn ⇑σ)) Finset.univ).card =\n    n.factorial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DigitInteractions.output",
+        "SpectralCertificates.DigitInteractions.output_injective"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.DigitInteractions.output_listing_lower_bound",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "DigitInteractions",
+      "file": "formal/SpectralCertificates/DigitInteractions.lean",
+      "lines": [
+        101,
+        108
+      ],
+      "statement_review": "Every list that contains all the permutation readings has length at least n!.",
+      "elaborated_type": "SpectralCertificates.DigitInteractions.output_listing_lower_bound {n : ℕ} (B : ℕ) (hB : n < B) (xs : List ℤ)\n  (cover : ∀ (σ : Equiv.Perm (Fin n)), SpectralCertificates.DigitInteractions.output B (List.ofFn ⇑σ) ∈ xs) :\n  n.factorial ≤ xs.length",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DigitInteractions.output",
+        "SpectralCertificates.DigitInteractions.permutation_outputs"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.DigitInteractions.equal_length_square_zero",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "DigitInteractions",
+      "file": "formal/SpectralCertificates/DigitInteractions.lean",
+      "lines": [
+        147,
+        160
+      ],
+      "statement_review": "For any family of equal-length relations all words with two or more marks have zero matrix, and the square of the generated contextual ideal is bottom.",
+      "elaborated_type": "SpectralCertificates.DigitInteractions.equal_length_square_zero.{u_1} {n : ℕ} {J : Type u_1} (B : ℕ)\n  (l r : J → List (Fin n)) (lengths : ∀ (j : J), (l j).length = (r j).length) :\n  (∀ (w : List (Fin n ⊕ J)),\n      2 ≤ SpectralCertificates.Returns.marks w →\n        SpectralCertificates.ContextualInteraction.markedValue (SpectralCertificates.DigitInteractions.letter B) l r w =\n          0) ∧\n    SpectralCertificates.ContextualInteraction.contextualIdeal (SpectralCertificates.DigitInteractions.letter B) l r ^\n        2 =\n      ⊥",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ContextualInteraction.Mat",
+        "SpectralCertificates.ContextualInteraction.contextualIdeal",
+        "SpectralCertificates.ContextualInteraction.contextual_powers",
+        "SpectralCertificates.ContextualInteraction.markedSet",
+        "SpectralCertificates.ContextualInteraction.markedValue",
+        "SpectralCertificates.ContextualInteraction.operatorLayer",
+        "SpectralCertificates.ContextualInteraction.sourceOrder",
+        "SpectralCertificates.DigitInteractions.letter",
+        "SpectralCertificates.Returns.marks",
+        "_private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.marked_form",
+        "_private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.tri_zero",
+        "_private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.triangular",
+        "SpectralCertificates.DigitInteractions.equal_length_square_zero._proof_1",
+        "SpectralCertificates.DigitInteractions.equal_length_square_zero._proof_2",
+        "SpectralCertificates.DigitInteractions.equal_length_square_zero._proof_3"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.DigitInteractions.swap_observation",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "DigitInteractions",
+      "file": "formal/SpectralCertificates/DigitInteractions.lean",
+      "lines": [
+        163,
+        168
+      ],
+      "statement_review": "The signed observation of a single adjacent swap with labels i,j is exactly (B−1)(j−i).",
+      "elaborated_type": "SpectralCertificates.DigitInteractions.swap_observation {n : ℕ} (B : ℕ) (i j : Fin n) :\n  SpectralCertificates.ContextualInteraction.observation (SpectralCertificates.DigitInteractions.letter B)\n      SpectralCertificates.DigitInteractions.left SpectralCertificates.DigitInteractions.right ![1, 0] ![0, 1]\n      [Sum.inr (i, j)] =\n    (↑B - 1) * (↑↑j - ↑↑i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ContextualInteraction.Mat",
+        "SpectralCertificates.ContextualInteraction.markedValue",
+        "SpectralCertificates.ContextualInteraction.observation",
+        "SpectralCertificates.DigitInteractions.left",
+        "SpectralCertificates.DigitInteractions.letter",
+        "SpectralCertificates.DigitInteractions.right",
+        "_private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.read_off",
+        "SpectralCertificates.ContextualInteraction.observation.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.DigitInteractions.detectable_swap_iff",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "DigitInteractions",
+      "file": "formal/SpectralCertificates/DigitInteractions.lean",
+      "lines": [
+        171,
+        189
+      ],
+      "statement_review": "A first-order adjacent-swap observation can be nonzero exactly when at least two labels are available.",
+      "elaborated_type": "SpectralCertificates.DigitInteractions.detectable_swap_iff {n : ℕ} (B : ℕ) (hB : n < B) :\n  (∃ w,\n      SpectralCertificates.Returns.marks w = 1 ∧\n        SpectralCertificates.ContextualInteraction.observation (SpectralCertificates.DigitInteractions.letter B)\n            SpectralCertificates.DigitInteractions.left SpectralCertificates.DigitInteractions.right ![1, 0] ![0, 1] w ≠\n          0) ↔\n    2 ≤ n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ContextualInteraction.Mat",
+        "SpectralCertificates.ContextualInteraction.defect",
+        "SpectralCertificates.ContextualInteraction.observation",
+        "SpectralCertificates.DigitInteractions.left",
+        "SpectralCertificates.DigitInteractions.letter",
+        "SpectralCertificates.DigitInteractions.right",
+        "SpectralCertificates.DigitInteractions.swap_observation",
+        "SpectralCertificates.Returns.first_mark_split",
+        "SpectralCertificates.Returns.marks",
+        "SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_1",
+        "SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_2",
+        "SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_3",
+        "SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_4",
+        "SpectralCertificates.DigitInteractions.detectable_swap_iff._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.DigitInteractions.swap_degree_and_cardinality",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "DigitInteractions",
+      "file": "formal/SpectralCertificates/DigitInteractions.lean",
+      "lines": [
+        193,
+        199
+      ],
+      "statement_review": "The original adjacent-swap ideal has square zero and all the actual n! permutation observations are distinct.",
+      "elaborated_type": "SpectralCertificates.DigitInteractions.swap_degree_and_cardinality {n : ℕ} (B : ℕ) (hB : n < B) :\n  (∀ (w : List (Fin n ⊕ Fin n × Fin n)),\n      2 ≤ SpectralCertificates.Returns.marks w →\n        SpectralCertificates.ContextualInteraction.markedValue (SpectralCertificates.DigitInteractions.letter B)\n            SpectralCertificates.DigitInteractions.left SpectralCertificates.DigitInteractions.right w =\n          0) ∧\n    SpectralCertificates.ContextualInteraction.contextualIdeal (SpectralCertificates.DigitInteractions.letter B)\n            SpectralCertificates.DigitInteractions.left SpectralCertificates.DigitInteractions.right ^\n          2 =\n        ⊥ ∧\n      (Finset.image (fun σ => SpectralCertificates.DigitInteractions.output B (List.ofFn ⇑σ)) Finset.univ).card =\n        n.factorial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ContextualInteraction.Mat",
+        "SpectralCertificates.ContextualInteraction.contextualIdeal",
+        "SpectralCertificates.ContextualInteraction.markedValue",
+        "SpectralCertificates.DigitInteractions.equal_length_square_zero",
+        "SpectralCertificates.DigitInteractions.left",
+        "SpectralCertificates.DigitInteractions.letter",
+        "SpectralCertificates.DigitInteractions.output",
+        "SpectralCertificates.DigitInteractions.permutation_outputs",
+        "SpectralCertificates.DigitInteractions.right",
+        "SpectralCertificates.Returns.marks"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HamiltonianAggregate.graph_matrix_rank",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "HamiltonianAggregate",
+      "file": "formal/SpectralCertificates/HamiltonianAggregate.lean",
+      "lines": [
+        35,
+        67
+      ],
+      "statement_review": "Every actual input matrix has zero/one integer entries and integral column image generated by its nonzero incoming vector, hence rank one.",
+      "elaborated_type": "SpectralCertificates.HamiltonianAggregate.graph_matrix_rank {n : ℕ} (G : Fin n → Fin n → Prop) [DecidableRel G]\n  (i : Fin n) :\n  (∀ (j k : Fin (n + 1)),\n      SpectralCertificates.HamiltonianAggregate.vertexMatrix G i j k = 0 ∨\n        SpectralCertificates.HamiltonianAggregate.vertexMatrix G i j k = 1) ∧\n    LinearMap.range (SpectralCertificates.HamiltonianAggregate.vertexMatrix G i).mulVecLin =\n        Submodule.span ℤ {SpectralCertificates.HamiltonianAggregate.incoming G i} ∧\n      (SpectralCertificates.HamiltonianAggregate.vertexMatrix G i).rank = 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HamiltonianAggregate.incoming",
+        "SpectralCertificates.HamiltonianAggregate.vertexMatrix",
+        "_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.vertex_action"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HamiltonianAggregate.word_indicator",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "HamiltonianAggregate",
+      "file": "formal/SpectralCertificates/HamiltonianAggregate.lean",
+      "lines": [
+        82,
+        89
+      ],
+      "statement_review": "The integer start-to-terminal observation of any actual word is one exactly when each adjacent pair is a directed edge, and zero otherwise.",
+      "elaborated_type": "SpectralCertificates.HamiltonianAggregate.word_indicator {n : ℕ} (G : Fin n → Fin n → Prop) [DecidableRel G]\n  (w : List (Fin n)) : SpectralCertificates.HamiltonianAggregate.observation G w = if List.Chain' G w then 1 else 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HamiltonianAggregate.incoming",
+        "SpectralCertificates.HamiltonianAggregate.observation",
+        "SpectralCertificates.HamiltonianAggregate.vertexMatrix",
+        "_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.suffix_indicator",
+        "_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.vertex_action",
+        "SpectralCertificates.HamiltonianAggregate.observation._proof_1",
+        "SpectralCertificates.HamiltonianAggregate.word_indicator._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HamiltonianAggregate.aggregate_path_count",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "HamiltonianAggregate",
+      "file": "formal/SpectralCertificates/HamiltonianAggregate.lean",
+      "lines": [
+        98,
+        101
+      ],
+      "statement_review": "Summing the observations over all labelled permutations gives exactly the number of directed Hamiltonian paths, with one empty path at n=0.",
+      "elaborated_type": "SpectralCertificates.HamiltonianAggregate.aggregate_path_count {n : ℕ} (G : Fin n → Fin n → Prop) [DecidableRel G] :\n  ∑ σ, SpectralCertificates.HamiltonianAggregate.observation G (List.ofFn ⇑σ) =\n    ↑(SpectralCertificates.HamiltonianAggregate.hamiltonianPaths G).card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HamiltonianAggregate.hamiltonianPaths",
+        "SpectralCertificates.HamiltonianAggregate.observation",
+        "SpectralCertificates.HamiltonianAggregate.word_indicator"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HamiltonianAggregate.graph_oracle_transfer",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "HamiltonianAggregate",
+      "file": "formal/SpectralCertificates/HamiltonianAggregate.lean",
+      "lines": [
+        106,
+        119
+      ],
+      "statement_review": "An exact aggregate oracle on zero/one rank-one matrices computes the directed Hamiltonian-path count from n(n+1)² dense positions.",
+      "elaborated_type": "SpectralCertificates.HamiltonianAggregate.graph_oracle_transfer {n : ℕ}\n  (oracle : (s : ℕ) → (Fin s → Matrix (Fin (s + 1)) (Fin (s + 1)) ℤ) → ℤ)\n  (correct :\n    ∀ (s : ℕ) (T : Fin s → Matrix (Fin (s + 1)) (Fin (s + 1)) ℤ),\n      (∀ (i : Fin s), (T i).rank = 1) →\n        (∀ (i : Fin s) (j k : Fin (s + 1)), T i j k = 0 ∨ T i j k = 1) →\n          oracle s T = ∑ σ, Pi.single 0 1 ⬝ᵥ (List.map T (List.ofFn ⇑σ)).prod.mulVec fun x => 1)\n  (G : Fin n → Fin n → Prop) [DecidableRel G] :\n  oracle n (SpectralCertificates.HamiltonianAggregate.vertexMatrix G) =\n      ↑(SpectralCertificates.HamiltonianAggregate.hamiltonianPaths G).card ∧\n    Fintype.card (Fin n × Fin (n + 1) × Fin (n + 1)) = n * (n + 1) ^ 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HamiltonianAggregate.aggregate_path_count",
+        "SpectralCertificates.HamiltonianAggregate.graph_matrix_rank",
+        "SpectralCertificates.HamiltonianAggregate.hamiltonianPaths",
+        "SpectralCertificates.HamiltonianAggregate.incoming",
+        "SpectralCertificates.HamiltonianAggregate.vertexMatrix"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HamiltonianAggregate.forced_endpoints",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "HamiltonianAggregate",
+      "file": "formal/SpectralCertificates/HamiltonianAggregate.lean",
+      "lines": [
+        146,
+        157
+      ],
+      "statement_review": "In the graph made by splitting the distinguished vertex, the two split vertices are forced to be the first and last vertices of every Hamiltonian path.",
+      "elaborated_type": "SpectralCertificates.HamiltonianAggregate.forced_endpoints {n : ℕ} (G : Fin (n + 1) → Fin (n + 1) → Prop)\n  (τ : Equiv.Perm (Fin (n + 2)))\n  (path : List.Chain' (SpectralCertificates.HamiltonianAggregate.splitGraph G) (List.ofFn ⇑τ)) :\n  τ 0 = 0 ∧ τ (Fin.last (n + 1)) = Fin.last (n + 1)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HamiltonianAggregate.splitGraph",
+        "_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.adjacent",
+        "_private.SpectralCertificates.HamiltonianAggregate.0.SpectralCertificates.HamiltonianAggregate.collapse",
+        "SpectralCertificates.HamiltonianAggregate.splitGraph._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HamiltonianAggregate.rooted_cycle_split_count",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "HamiltonianAggregate",
+      "file": "formal/SpectralCertificates/HamiltonianAggregate.lean",
+      "lines": [
+        236,
+        241
+      ],
+      "statement_review": "The explicit bijection between directed cycles rooted at a specified vertex and paths in its split graph yields their exact count as an integer matrix aggregate.",
+      "elaborated_type": "SpectralCertificates.HamiltonianAggregate.rooted_cycle_split_count {n : ℕ} (G : Fin (n + 1) → Fin (n + 1) → Prop)\n  [DecidableRel G] :\n  ∑ σ,\n      SpectralCertificates.HamiltonianAggregate.observation (SpectralCertificates.HamiltonianAggregate.splitGraph G)\n        (List.ofFn ⇑σ) =\n    ↑(SpectralCertificates.HamiltonianAggregate.rootedCycles G).card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HamiltonianAggregate.aggregate_path_count",
+        "SpectralCertificates.HamiltonianAggregate.hamiltonianPaths",
+        "SpectralCertificates.HamiltonianAggregate.observation",
+        "SpectralCertificates.HamiltonianAggregate.rootedCycles",
+        "SpectralCertificates.HamiltonianAggregate.rooted_cycle_equiv",
+        "SpectralCertificates.HamiltonianAggregate.splitDecidable",
+        "SpectralCertificates.HamiltonianAggregate.splitGraph"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HamiltonianAggregate.singleton_cycle_count",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "HamiltonianAggregate",
+      "file": "formal/SpectralCertificates/HamiltonianAggregate.lean",
+      "lines": [
+        244,
+        260
+      ],
+      "statement_review": "A one-vertex directed graph has exactly one rooted cycle precisely if its loop is present.",
+      "elaborated_type": "SpectralCertificates.HamiltonianAggregate.singleton_cycle_count (G : Fin 1 → Fin 1 → Prop) [DecidableRel G] :\n  (SpectralCertificates.HamiltonianAggregate.rootedCycles G).card = if G 0 0 then 1 else 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HamiltonianAggregate.rootedCycles",
+        "SpectralCertificates.HamiltonianAggregate.observation._proof_1",
+        "SpectralCertificates.HamiltonianAggregate.singleton_cycle_count._proof_8"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.word_congruence",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        32,
+        44
+      ],
+      "statement_review": "Entrywise coefficient agreement below N for every corresponding pair of letters implies the same agreement for every finite word product.",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.word_congruence.{u_1, u_2} {R : Type u_1} {ι : Type u_2} [CommRing R] {d : ℕ}\n  (A B : ι → Matrix (Fin d) (Fin d) (PowerSeries R)) (N : ℕ)\n  (agree : ∀ (a : ι) (i j : Fin d), ∀ q < N, (PowerSeries.coeff R q) (A a i j) = (PowerSeries.coeff R q) (B a i j))\n  (w : List ι) (i j : Fin d) (q : ℕ) (low : q < N) :\n  (PowerSeries.coeff R q) ((List.map A w).prod i j) = (PowerSeries.coeff R q) ((List.map B w).prod i j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "_private.SpectralCertificates.FormalMagnitude.0.SpectralCertificates.FormalMagnitude.residue_iff"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.trunc_word",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        48,
+        58
+      ],
+      "statement_review": "Replacing each formal matrix entry by its truncated polynomial before multiplication gives precisely the same truncated output for each word.",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.trunc_word.{u_1, u_2} {R : Type u_1} {ι : Type u_2} [CommRing R] {d : ℕ}\n  (A : ι → Matrix (Fin d) (Fin d) (PowerSeries R)) (N : ℕ) (w : List ι) (i j : Fin d) :\n  PowerSeries.trunc N ((List.map A w).prod i j) =\n    PowerSeries.trunc N ((List.map (fun a => (A a).map fun f => ↑(PowerSeries.trunc N f)) w).prod i j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FormalMagnitude.word_congruence"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.uniform_order_unbounded_evaluation",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        78,
+        89
+      ],
+      "statement_review": "The displayed marked difference has exact formal order k after every n doubling contexts and real value 2^n t^k, tending to infinity at each fixed t>0.",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.uniform_order_unbounded_evaluation (k : ℕ) (t : ℝ) (ht : 0 < t) :\n  (∀ (n : ℕ),\n      (↑(SpectralCertificates.FormalMagnitude.contextDifference k n)).order = ↑k ∧\n        Polynomial.eval t (SpectralCertificates.FormalMagnitude.contextDifference k n) = 2 ^ n * t ^ k) ∧\n    Filter.Tendsto (fun n => Polynomial.eval t (SpectralCertificates.FormalMagnitude.contextDifference k n))\n      Filter.atTop Filter.atTop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FormalMagnitude.contextDifference",
+        "_private.SpectralCertificates.FormalMagnitude.0.SpectralCertificates.FormalMagnitude.difference_is_monomial"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.inverse_amplification",
+      "contract_ids": [
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        93,
+        113
+      ],
+      "statement_review": "An invertible two-dimensional diagonal map can give a residual smaller than any prescribed positive tolerance for a unit-size preimage, with inverse gain above any specified positive bound.",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.inverse_amplification (C δ : ℝ) (hc : 0 < C) (hd : 0 < δ) :\n  ∃ t,\n    0 < t ∧\n      t < δ ∧\n        C < t⁻¹ ∧\n          let A := Matrix.diagonal ![1, t];\n          let H := Matrix.diagonal ![1, t⁻¹];\n          A * H = 1 ∧ H * A = 1 ∧ A.mulVec ![0, 1] = ![0, t] ∧ H.mulVec ![0, t] = ![0, 1]",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.jordan_power_succ",
+      "contract_ids": [
+        "RR.06",
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        130,
+        142
+      ],
+      "statement_review": "Over any field K the kth positive power of the formal Jordan matrix has diagonal t^k and upper entry k·t^(k−1), with k cast into K.",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.jordan_power_succ.{u_1} (K : Type u_1) [Field K] (k : ℕ) :\n  SpectralCertificates.FormalMagnitude.jordanAction K ^ (k + 1) =\n    !![PowerSeries.X ^ (k + 1), ↑(k + 1) * PowerSeries.X ^ k; 0, PowerSeries.X ^ (k + 1)]",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FormalMagnitude.jordanAction"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.jordan_normalization",
+      "contract_ids": [
+        "RR.06",
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        145,
+        163
+      ],
+      "statement_review": "In the chart diag(1,t), dividing the coordinates of the actual kth power by t^k uniquely yields the integral matrix with rows (1,k) and (0,t).",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.jordan_normalization.{u_1} (K : Type u_1) [Field K] (k : ℕ)\n  (N : Matrix (Fin 2) (Fin 2) (PowerSeries K)) :\n  SpectralCertificates.FormalMagnitude.jordanAction K ^ k * SpectralCertificates.FormalMagnitude.jordanChart K =\n      PowerSeries.X ^ k • N ↔\n    N = SpectralCertificates.FormalMagnitude.jordanCoordinates K k",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FormalMagnitude.jordanAction",
+        "SpectralCertificates.FormalMagnitude.jordanChart",
+        "SpectralCertificates.FormalMagnitude.jordanCoordinates",
+        "SpectralCertificates.FormalMagnitude.jordan_power_succ"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.jordan_transition",
+      "contract_ids": [
+        "RR.06",
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        166,
+        171
+      ],
+      "statement_review": "The integral normalized coordinates follow a fixed unipotent matrix at every step.",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.jordan_transition.{u_1} (K : Type u_1) [Field K] (k : ℕ) :\n  let U := !![1, 1; 0, 1];\n  SpectralCertificates.FormalMagnitude.jordanAction K * SpectralCertificates.FormalMagnitude.jordanChart K =\n      PowerSeries.X • (SpectralCertificates.FormalMagnitude.jordanChart K * U) ∧\n    SpectralCertificates.FormalMagnitude.jordanCoordinates K (k + 1) =\n      SpectralCertificates.FormalMagnitude.jordanCoordinates K k * U",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FormalMagnitude.jordanAction",
+        "SpectralCertificates.FormalMagnitude.jordanChart",
+        "SpectralCertificates.FormalMagnitude.jordanCoordinates"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.residueRows_full",
+      "contract_ids": [
+        "RR.06",
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        179,
+        190
+      ],
+      "statement_review": "The reduced row space is exactly the residue image of every integral linear combination of the original rows.",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.residueRows_full.{u_1} (K : Type u_1) [Field K]\n  (N : Matrix (Fin 2) (Fin 2) (PowerSeries K)) :\n  ↑(SpectralCertificates.FormalMagnitude.residueRows K N) =\n    (fun x j => (PowerSeries.constantCoeff K) (x j)) '' ↑(Submodule.span (PowerSeries K) (Set.range N))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FormalMagnitude.residueRows"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.jordan_residue_line",
+      "contract_ids": [
+        "RR.06",
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        192,
+        209
+      ],
+      "statement_review": "Over any field K the full normalized row module at length k reduces to the line spanned by (1,k) in K².",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.jordan_residue_line.{u_1} (K : Type u_1) [Field K] (k : ℕ) :\n  SpectralCertificates.FormalMagnitude.residueRows K (SpectralCertificates.FormalMagnitude.jordanCoordinates K k) =\n    Submodule.span K {![1, ↑k]}",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FormalMagnitude.jordanCoordinates",
+        "SpectralCertificates.FormalMagnitude.residueRows"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.jordan_residue_separation",
+      "contract_ids": [
+        "RR.06",
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        212,
+        224
+      ],
+      "statement_review": "Two normalized row spaces obtained from the actual powers have the same residue exactly when their lengths give the same element of the coefficient field.",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.jordan_residue_separation.{u_1} (K : Type u_1) [Field K] (k l : ℕ)\n  (M N : Matrix (Fin 2) (Fin 2) (PowerSeries K))\n  (hk :\n    SpectralCertificates.FormalMagnitude.jordanAction K ^ k * SpectralCertificates.FormalMagnitude.jordanChart K =\n      PowerSeries.X ^ k • M)\n  (hl :\n    SpectralCertificates.FormalMagnitude.jordanAction K ^ l * SpectralCertificates.FormalMagnitude.jordanChart K =\n      PowerSeries.X ^ l • N) :\n  SpectralCertificates.FormalMagnitude.residueRows K M = SpectralCertificates.FormalMagnitude.residueRows K N ↔ ↑k = ↑l",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FormalMagnitude.jordanAction",
+        "SpectralCertificates.FormalMagnitude.jordanChart",
+        "SpectralCertificates.FormalMagnitude.jordanCoordinates",
+        "SpectralCertificates.FormalMagnitude.jordan_normalization",
+        "SpectralCertificates.FormalMagnitude.jordan_residue_line",
+        "SpectralCertificates.FormalMagnitude.residueRows"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.jordan_state_shift",
+      "contract_ids": [
+        "RR.06",
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        228,
+        244
+      ],
+      "statement_review": "For the formal Jordan family both the whole normalized coordinate matrix and its reduced row space repeat across P exactly when the characteristic of the coefficient field divides P.",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.jordan_state_shift.{u_1} (K : Type u_1) [Field K] (k P : ℕ) :\n  (SpectralCertificates.FormalMagnitude.jordanCoordinates K k =\n        SpectralCertificates.FormalMagnitude.jordanCoordinates K (k + P) ↔\n      ↑P = 0) ∧\n    (SpectralCertificates.FormalMagnitude.residueRows K (SpectralCertificates.FormalMagnitude.jordanCoordinates K k) =\n          SpectralCertificates.FormalMagnitude.residueRows K\n            (SpectralCertificates.FormalMagnitude.jordanCoordinates K (k + P)) ↔\n        ↑P = 0) ∧\n      (↑P = 0 ↔ ringChar K ∣ P)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FormalMagnitude.jordanAction",
+        "SpectralCertificates.FormalMagnitude.jordanChart",
+        "SpectralCertificates.FormalMagnitude.jordanCoordinates",
+        "SpectralCertificates.FormalMagnitude.jordan_normalization",
+        "SpectralCertificates.FormalMagnitude.jordan_residue_separation",
+        "SpectralCertificates.FormalMagnitude.residueRows"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.jordan_char_zero",
+      "contract_ids": [
+        "RR.06",
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        247,
+        250
+      ],
+      "statement_review": "In characteristic zero the reduced full states agree exactly when their word lengths agree.",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.jordan_char_zero.{u_1} (K : Type u_1) [Field K] [CharZero K] (k l : ℕ) :\n  SpectralCertificates.FormalMagnitude.residueRows K (SpectralCertificates.FormalMagnitude.jordanCoordinates K k) =\n      SpectralCertificates.FormalMagnitude.residueRows K (SpectralCertificates.FormalMagnitude.jordanCoordinates K l) ↔\n    k = l",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FormalMagnitude.jordanAction",
+        "SpectralCertificates.FormalMagnitude.jordanChart",
+        "SpectralCertificates.FormalMagnitude.jordanCoordinates",
+        "SpectralCertificates.FormalMagnitude.jordan_normalization",
+        "SpectralCertificates.FormalMagnitude.jordan_residue_separation",
+        "SpectralCertificates.FormalMagnitude.residueRows"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.jordan_least_period",
+      "contract_ids": [
+        "RR.06",
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        254,
+        260
+      ],
+      "statement_review": "If the coefficient field has positive characteristic p, then p is the least positive period of the full residue state.",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.jordan_least_period.{u_1} (K : Type u_1) [Field K] (p : ℕ) [CharP K p]\n  (hp : 0 < p) :\n  IsLeast\n    {P |\n      0 < P ∧\n        ∀ (k : ℕ),\n          SpectralCertificates.FormalMagnitude.residueRows K\n              (SpectralCertificates.FormalMagnitude.jordanCoordinates K k) =\n            SpectralCertificates.FormalMagnitude.residueRows K\n              (SpectralCertificates.FormalMagnitude.jordanCoordinates K (k + P))}\n    p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FormalMagnitude.jordanCoordinates",
+        "SpectralCertificates.FormalMagnitude.jordan_state_shift",
+        "SpectralCertificates.FormalMagnitude.residueRows"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.jordan_raw_order",
+      "contract_ids": [
+        "RR.06",
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        264,
+        290
+      ],
+      "statement_review": "The least order of the original matrix entries at length k equals k if the characteristic divides k, and equals k−1 otherwise, including k=0.",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.jordan_raw_order.{u_1} (K : Type u_1) [Field K] (k : ℕ) :\n  IsLeast (Set.range fun ij => ((SpectralCertificates.FormalMagnitude.jordanAction K ^ k) ij.1 ij.2).order)\n    (if ringChar K ∣ k then ↑k else ↑(k - 1))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FormalMagnitude.jordanAction",
+        "SpectralCertificates.FormalMagnitude.jordan_power_succ",
+        "SpectralCertificates.FormalMagnitude.jordan_raw_order._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FormalMagnitude.jordan_infinite_finite_orbit",
+      "contract_ids": [
+        "RR.06",
+        "RR.08"
+      ],
+      "group": "FormalMagnitude",
+      "file": "formal/SpectralCertificates/FormalMagnitude.lean",
+      "lines": [
+        296,
+        304
+      ],
+      "statement_review": "For each prime p the rational function field over the p-element field is infinite and the formal Jordan family over it has least positive state period exactly p.",
+      "elaborated_type": "SpectralCertificates.FormalMagnitude.jordan_infinite_finite_orbit (p : ℕ) [hp : Fact (Nat.Prime p)] :\n  Infinite (RatFunc (ZMod p)) ∧\n    IsLeast\n      {P |\n        0 < P ∧\n          ∀ (k : ℕ),\n            SpectralCertificates.FormalMagnitude.residueRows (RatFunc (ZMod p))\n                (SpectralCertificates.FormalMagnitude.jordanCoordinates (RatFunc (ZMod p)) k) =\n              SpectralCertificates.FormalMagnitude.residueRows (RatFunc (ZMod p))\n                (SpectralCertificates.FormalMagnitude.jordanCoordinates (RatFunc (ZMod p)) (k + P))}\n      p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FormalMagnitude.jordanCoordinates",
+        "SpectralCertificates.FormalMagnitude.jordan_least_period",
+        "SpectralCertificates.FormalMagnitude.residueRows"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.KroneckerIdentity.encode_injective",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "KroneckerIdentity",
+      "file": "formal/SpectralCertificates/KroneckerIdentity.lean",
+      "lines": [
+        29,
+        35
+      ],
+      "statement_review": "Little-endian base-B encoding is injective on fixed-length exponent vectors whose digits are strictly below B.",
+      "elaborated_type": "SpectralCertificates.KroneckerIdentity.encode_injective {B d : ℕ} (hB : 1 < B) {u v : Fin d → ℕ}\n  (hu : ∀ (i : Fin d), u i < B) (hv : ∀ (i : Fin d), v i < B) :\n  SpectralCertificates.KroneckerIdentity.encodeDigits B u = SpectralCertificates.KroneckerIdentity.encodeDigits B v ↔\n    u = v",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.encodeDigits",
+        "_private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.encode_eq_ofDigits"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.KroneckerIdentity.encode_lt",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "KroneckerIdentity",
+      "file": "formal/SpectralCertificates/KroneckerIdentity.lean",
+      "lines": [
+        37,
+        40
+      ],
+      "statement_review": "Every bounded d-digit exponent lands strictly below B^d, even in dimension zero.",
+      "elaborated_type": "SpectralCertificates.KroneckerIdentity.encode_lt {B d : ℕ} (hB : 1 < B) {v : Fin d → ℕ} (hv : ∀ (i : Fin d), v i < B) :\n  SpectralCertificates.KroneckerIdentity.encodeDigits B v < B ^ d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.encodeDigits",
+        "_private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.encode_eq_ofDigits"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.KroneckerIdentity.substitute_monomial",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "KroneckerIdentity",
+      "file": "formal/SpectralCertificates/KroneckerIdentity.lean",
+      "lines": [
+        52,
+        58
+      ],
+      "statement_review": "Kronecker substitution sends each individual multivariate monomial to the encoded univariate monomial with the same rational coefficient.",
+      "elaborated_type": "SpectralCertificates.KroneckerIdentity.substitute_monomial {d : ℕ} (B : ℕ) (α : Fin d →₀ ℕ) (c : ℚ) :\n  (SpectralCertificates.KroneckerIdentity.substitute B) ((MvPolynomial.monomial α) c) =\n    (Polynomial.monomial (SpectralCertificates.KroneckerIdentity.encodeDigits B ⇑α)) c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.encodeDigits",
+        "SpectralCertificates.KroneckerIdentity.substitute",
+        "SpectralCertificates.KroneckerIdentity.substitute_monomial._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.KroneckerIdentity.substitute_coefficient",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "KroneckerIdentity",
+      "file": "formal/SpectralCertificates/KroneckerIdentity.lean",
+      "lines": [
+        74,
+        90
+      ],
+      "statement_review": "The actual substituted univariate coefficient at each encoded exponent equals the corresponding original rational coefficient, including missing monomials.",
+      "elaborated_type": "SpectralCertificates.KroneckerIdentity.substitute_coefficient {d D : ℕ} (P : MvPolynomial (Fin d) ℚ)\n  (hP : SpectralCertificates.KroneckerIdentity.Bounded D P) (β : Fin d →₀ ℕ) (hβ : ∀ (i : Fin d), β i ≤ D) :\n  ((SpectralCertificates.KroneckerIdentity.substitute (SpectralCertificates.KroneckerIdentity.base D)) P).coeff\n      (SpectralCertificates.KroneckerIdentity.encodeDigits (SpectralCertificates.KroneckerIdentity.base D) ⇑β) =\n    MvPolynomial.coeff β P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.Bounded",
+        "SpectralCertificates.KroneckerIdentity.base",
+        "SpectralCertificates.KroneckerIdentity.encodeDigits",
+        "SpectralCertificates.KroneckerIdentity.encode_injective",
+        "SpectralCertificates.KroneckerIdentity.substitute",
+        "_private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.coeff_sum",
+        "_private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_base",
+        "_private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_digit"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.KroneckerIdentity.substitute_coeff_zero",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "KroneckerIdentity",
+      "file": "formal/SpectralCertificates/KroneckerIdentity.lean",
+      "lines": [
+        93,
+        99
+      ],
+      "statement_review": "Every coefficient at or beyond the sentinel exponent of the actual substituted polynomial is zero.",
+      "elaborated_type": "SpectralCertificates.KroneckerIdentity.substitute_coeff_zero {d D : ℕ} (P : MvPolynomial (Fin d) ℚ)\n  (hP : SpectralCertificates.KroneckerIdentity.Bounded D P) (k : ℕ)\n  (hk : SpectralCertificates.KroneckerIdentity.base D ^ d ≤ k) :\n  ((SpectralCertificates.KroneckerIdentity.substitute (SpectralCertificates.KroneckerIdentity.base D)) P).coeff k = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.Bounded",
+        "SpectralCertificates.KroneckerIdentity.base",
+        "SpectralCertificates.KroneckerIdentity.encodeDigits",
+        "SpectralCertificates.KroneckerIdentity.encode_lt",
+        "SpectralCertificates.KroneckerIdentity.substitute",
+        "_private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.coeff_sum",
+        "_private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_base",
+        "_private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_digit"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.KroneckerIdentity.substitute_support",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "KroneckerIdentity",
+      "file": "formal/SpectralCertificates/KroneckerIdentity.lean",
+      "lines": [
+        102,
+        116
+      ],
+      "statement_review": "The support of the substituted polynomial is exactly the image of the original support under the bounded base encoding.",
+      "elaborated_type": "SpectralCertificates.KroneckerIdentity.substitute_support {d D : ℕ} (P : MvPolynomial (Fin d) ℚ)\n  (hP : SpectralCertificates.KroneckerIdentity.Bounded D P) :\n  ((SpectralCertificates.KroneckerIdentity.substitute (SpectralCertificates.KroneckerIdentity.base D)) P).support =\n    Finset.image\n      (fun α => SpectralCertificates.KroneckerIdentity.encodeDigits (SpectralCertificates.KroneckerIdentity.base D) ⇑α)\n      P.support",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.Bounded",
+        "SpectralCertificates.KroneckerIdentity.base",
+        "SpectralCertificates.KroneckerIdentity.encodeDigits",
+        "SpectralCertificates.KroneckerIdentity.substitute",
+        "SpectralCertificates.KroneckerIdentity.substitute_coefficient",
+        "_private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.coeff_sum"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.KroneckerIdentity.substitute_eq_zero_iff",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "KroneckerIdentity",
+      "file": "formal/SpectralCertificates/KroneckerIdentity.lean",
+      "lines": [
+        118,
+        121
+      ],
+      "statement_review": "The univariate substitution vanishes identically exactly when its bounded multivariate input vanishes.",
+      "elaborated_type": "SpectralCertificates.KroneckerIdentity.substitute_eq_zero_iff {d D : ℕ} (P : MvPolynomial (Fin d) ℚ)\n  (hP : SpectralCertificates.KroneckerIdentity.Bounded D P) :\n  (SpectralCertificates.KroneckerIdentity.substitute (SpectralCertificates.KroneckerIdentity.base D)) P = 0 ↔ P = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.Bounded",
+        "SpectralCertificates.KroneckerIdentity.base",
+        "SpectralCertificates.KroneckerIdentity.encodeDigits",
+        "SpectralCertificates.KroneckerIdentity.substitute",
+        "SpectralCertificates.KroneckerIdentity.substitute_support"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.KroneckerIdentity.guarded_order_test",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "KroneckerIdentity",
+      "file": "formal/SpectralCertificates/KroneckerIdentity.lean",
+      "lines": [
+        129,
+        148
+      ],
+      "statement_review": "The sentinel coefficient of the guarded polynomial is one. Its order at zero equals B^d exactly on the zero input and is strictly smaller on every nonzero input.",
+      "elaborated_type": "SpectralCertificates.KroneckerIdentity.guarded_order_test {d D : ℕ} (P : MvPolynomial (Fin d) ℚ)\n  (hP : SpectralCertificates.KroneckerIdentity.Bounded D P) :\n  (SpectralCertificates.KroneckerIdentity.guarded D P).coeff (SpectralCertificates.KroneckerIdentity.base D ^ d) = 1 ∧\n    SpectralCertificates.KroneckerIdentity.guarded D P ≠ 0 ∧\n      (Polynomial.rootMultiplicity 0 (SpectralCertificates.KroneckerIdentity.guarded D P) =\n            SpectralCertificates.KroneckerIdentity.base D ^ d ↔\n          P = 0) ∧\n        (Polynomial.rootMultiplicity 0 (SpectralCertificates.KroneckerIdentity.guarded D P) <\n            SpectralCertificates.KroneckerIdentity.base D ^ d ↔\n          P ≠ 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.Bounded",
+        "SpectralCertificates.KroneckerIdentity.base",
+        "SpectralCertificates.KroneckerIdentity.encodeDigits",
+        "SpectralCertificates.KroneckerIdentity.encode_lt",
+        "SpectralCertificates.KroneckerIdentity.guarded",
+        "SpectralCertificates.KroneckerIdentity.substitute",
+        "SpectralCertificates.KroneckerIdentity.substitute_coeff_zero",
+        "SpectralCertificates.KroneckerIdentity.substitute_coefficient",
+        "_private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_base",
+        "_private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.valid_digit"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.KroneckerIdentity.unbounded_digit_collision",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "KroneckerIdentity",
+      "file": "formal/SpectralCertificates/KroneckerIdentity.lean",
+      "lines": [
+        151,
+        162
+      ],
+      "statement_review": "At base two the nonzero polynomial x₀²−x₁ maps to zero and violates the required source digit bound.",
+      "elaborated_type": "SpectralCertificates.KroneckerIdentity.unbounded_digit_collision :\n  let P := MvPolynomial.X 0 ^ 2 - MvPolynomial.X 1;\n  P ≠ 0 ∧\n    (SpectralCertificates.KroneckerIdentity.substitute 2) P = 0 ∧ ¬SpectralCertificates.KroneckerIdentity.Bounded 1 P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.Bounded",
+        "SpectralCertificates.KroneckerIdentity.base",
+        "SpectralCertificates.KroneckerIdentity.substitute",
+        "SpectralCertificates.KroneckerIdentity.substitute_eq_zero_iff"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SignedCircuit.compile_correct",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "SignedCircuit",
+      "file": "formal/SpectralCertificates/SignedCircuit.lean",
+      "lines": [
+        162,
+        171
+      ],
+      "statement_review": "For every output of the original signed rational circuit, subtracting the two corresponding positive DAG outputs recovers its complete polynomial.",
+      "elaborated_type": "SpectralCertificates.SignedCircuit.compile_correct {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n)\n  (i : Fin n) :\n  SpectralCertificates.SignedCircuit.read (SpectralCertificates.SignedCircuit.compile c) (i, true) -\n      SpectralCertificates.SignedCircuit.read (SpectralCertificates.SignedCircuit.compile c) (i, false) =\n    SpectralCertificates.SignedCircuit.poly c i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SignedCircuit.Circuit",
+        "SpectralCertificates.SignedCircuit.Gate",
+        "SpectralCertificates.SignedCircuit.Poly",
+        "SpectralCertificates.SignedCircuit.compile",
+        "SpectralCertificates.SignedCircuit.poly",
+        "SpectralCertificates.SignedCircuit.read",
+        "_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit",
+        "_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit_old",
+        "_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.emit_pair",
+        "SpectralCertificates.SignedCircuit.Circuit.append",
+        "SpectralCertificates.SignedCircuit.Circuit.empty",
+        "SpectralCertificates.SignedCircuit.Circuit.rec",
+        "SpectralCertificates.SignedCircuit.Gate.eval"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SignedCircuit.compile_size",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "SignedCircuit",
+      "file": "formal/SpectralCertificates/SignedCircuit.lean",
+      "lines": [
+        174,
+        178
+      ],
+      "statement_review": "All dual outputs share one positive DAG with at most six new nodes for each signed input gate.",
+      "elaborated_type": "SpectralCertificates.SignedCircuit.compile_size {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n) :\n  (SpectralCertificates.SignedCircuit.compile c).nodes ≤ 6 * n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SignedCircuit.Circuit",
+        "SpectralCertificates.SignedCircuit.Exponent",
+        "SpectralCertificates.SignedCircuit.Gate",
+        "SpectralCertificates.SignedCircuit.compile",
+        "SpectralCertificates.SignedCircuit.Bundle.nodes",
+        "SpectralCertificates.SignedCircuit.Circuit.append",
+        "SpectralCertificates.SignedCircuit.Circuit.empty",
+        "SpectralCertificates.SignedCircuit.Circuit.rec",
+        "SpectralCertificates.SignedCircuit.Gate.add",
+        "SpectralCertificates.SignedCircuit.Gate.casesOn",
+        "SpectralCertificates.SignedCircuit.Gate.leaf",
+        "SpectralCertificates.SignedCircuit.Gate.mul",
+        "SpectralCertificates.SignedCircuit.Gate.sub",
+        "SpectralCertificates.SignedCircuit.compile_size._proof_3",
+        "SpectralCertificates.SignedCircuit.compile_size._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SignedCircuit.totalDegree_le",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "SignedCircuit",
+      "file": "formal/SpectralCertificates/SignedCircuit.lean",
+      "lines": [
+        181,
+        193
+      ],
+      "statement_review": "The actual multivariate polynomial at every node has total degree at most the propagated syntactic degree.",
+      "elaborated_type": "SpectralCertificates.SignedCircuit.totalDegree_le {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n)\n  (i : Fin n) :\n  MvPolynomial.totalDegree (SpectralCertificates.SignedCircuit.poly c i) ≤ SpectralCertificates.SignedCircuit.degree c i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SignedCircuit.Circuit",
+        "SpectralCertificates.SignedCircuit.Exponent",
+        "SpectralCertificates.SignedCircuit.Gate",
+        "SpectralCertificates.SignedCircuit.Poly",
+        "SpectralCertificates.SignedCircuit.degree",
+        "SpectralCertificates.SignedCircuit.poly",
+        "SpectralCertificates.SignedCircuit.Circuit.append",
+        "SpectralCertificates.SignedCircuit.Circuit.empty",
+        "SpectralCertificates.SignedCircuit.Circuit.rec",
+        "SpectralCertificates.SignedCircuit.Gate.add",
+        "SpectralCertificates.SignedCircuit.Gate.bound",
+        "SpectralCertificates.SignedCircuit.Gate.casesOn",
+        "SpectralCertificates.SignedCircuit.Gate.eval",
+        "SpectralCertificates.SignedCircuit.Gate.leaf",
+        "SpectralCertificates.SignedCircuit.Gate.mul",
+        "SpectralCertificates.SignedCircuit.Gate.sub"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SignedCircuit.degree_le_inputBound",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "SignedCircuit",
+      "file": "formal/SpectralCertificates/SignedCircuit.lean",
+      "lines": [
+        197,
+        218
+      ],
+      "statement_review": "For an n-gate circuit every propagated degree is at most 2^n times the maximum of one and the largest leaf degree.",
+      "elaborated_type": "SpectralCertificates.SignedCircuit.degree_le_inputBound {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n)\n  (i : Fin n) : SpectralCertificates.SignedCircuit.degree c i ≤ SpectralCertificates.SignedCircuit.inputBound c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SignedCircuit.Circuit",
+        "SpectralCertificates.SignedCircuit.Exponent",
+        "SpectralCertificates.SignedCircuit.Gate",
+        "SpectralCertificates.SignedCircuit.degree",
+        "SpectralCertificates.SignedCircuit.inputBound",
+        "SpectralCertificates.SignedCircuit.largestLeaf",
+        "SpectralCertificates.SignedCircuit.Circuit.append",
+        "SpectralCertificates.SignedCircuit.Circuit.empty",
+        "SpectralCertificates.SignedCircuit.Circuit.rec",
+        "SpectralCertificates.SignedCircuit.Gate.add",
+        "SpectralCertificates.SignedCircuit.Gate.bound",
+        "SpectralCertificates.SignedCircuit.Gate.casesOn",
+        "SpectralCertificates.SignedCircuit.Gate.leaf",
+        "SpectralCertificates.SignedCircuit.Gate.leafSize",
+        "SpectralCertificates.SignedCircuit.Gate.mul",
+        "SpectralCertificates.SignedCircuit.Gate.sub"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SignedCircuit.support_bound",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "SignedCircuit",
+      "file": "formal/SpectralCertificates/SignedCircuit.lean",
+      "lines": [
+        221,
+        224
+      ],
+      "statement_review": "Every exponent of every monomial actually present at a specified output satisfies the source-derived bound in every variable.",
+      "elaborated_type": "SpectralCertificates.SignedCircuit.support_bound {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n)\n  (i : Fin n) :\n  SpectralCertificates.KroneckerIdentity.Bounded (SpectralCertificates.SignedCircuit.inputBound c)\n    (SpectralCertificates.SignedCircuit.poly c i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.Bounded",
+        "SpectralCertificates.SignedCircuit.Circuit",
+        "SpectralCertificates.SignedCircuit.degree",
+        "SpectralCertificates.SignedCircuit.degree_le_inputBound",
+        "SpectralCertificates.SignedCircuit.inputBound",
+        "SpectralCertificates.SignedCircuit.poly",
+        "SpectralCertificates.SignedCircuit.totalDegree_le"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SignedCircuit.substitute_correct",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "SignedCircuit",
+      "file": "formal/SpectralCertificates/SignedCircuit.lean",
+      "lines": [
+        256,
+        265
+      ],
+      "statement_review": "The transformed univariate circuit preserves the original gate count and at every node evaluates to the actual Kronecker substitution.",
+      "elaborated_type": "SpectralCertificates.SignedCircuit.substitute_correct {d n : ℕ} (B : ℕ)\n  (c : SpectralCertificates.SignedCircuit.Circuit d n) (i : Fin n) :\n  SpectralCertificates.SignedCircuit.univariate\n      (SpectralCertificates.SignedCircuit.poly (SpectralCertificates.SignedCircuit.substituteCircuit B c) i) =\n    (SpectralCertificates.KroneckerIdentity.substitute B) (SpectralCertificates.SignedCircuit.poly c i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.encodeDigits",
+        "SpectralCertificates.KroneckerIdentity.substitute",
+        "SpectralCertificates.KroneckerIdentity.substitute_monomial",
+        "SpectralCertificates.SignedCircuit.Circuit",
+        "SpectralCertificates.SignedCircuit.Exponent",
+        "SpectralCertificates.SignedCircuit.Gate",
+        "SpectralCertificates.SignedCircuit.Poly",
+        "SpectralCertificates.SignedCircuit.poly",
+        "SpectralCertificates.SignedCircuit.substituteCircuit",
+        "SpectralCertificates.SignedCircuit.univariate",
+        "_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne",
+        "_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne_eq",
+        "_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariateGate",
+        "_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariate_monomial",
+        "SpectralCertificates.SignedCircuit.Circuit.append",
+        "SpectralCertificates.SignedCircuit.Circuit.empty",
+        "SpectralCertificates.SignedCircuit.Circuit.rec",
+        "SpectralCertificates.SignedCircuit.Gate.add",
+        "SpectralCertificates.SignedCircuit.Gate.casesOn",
+        "SpectralCertificates.SignedCircuit.Gate.eval",
+        "SpectralCertificates.SignedCircuit.Gate.leaf",
+        "SpectralCertificates.SignedCircuit.Gate.mul",
+        "SpectralCertificates.SignedCircuit.Gate.sub"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SignedCircuit.guarded_correct",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "SignedCircuit",
+      "file": "formal/SpectralCertificates/SignedCircuit.lean",
+      "lines": [
+        273,
+        277
+      ],
+      "statement_review": "The two additional gates at the requested output compute the substituted polynomial plus exactly the sentinel monomial.",
+      "elaborated_type": "SpectralCertificates.SignedCircuit.guarded_correct {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n)\n  (i : Fin n) :\n  SpectralCertificates.SignedCircuit.univariate\n      (SpectralCertificates.SignedCircuit.poly (SpectralCertificates.SignedCircuit.guardedCircuit c i)\n        (Fin.last (n + 1))) =\n    SpectralCertificates.KroneckerIdentity.guarded (SpectralCertificates.SignedCircuit.inputBound c)\n      (SpectralCertificates.SignedCircuit.poly c i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.base",
+        "SpectralCertificates.KroneckerIdentity.guarded",
+        "SpectralCertificates.KroneckerIdentity.substitute",
+        "SpectralCertificates.SignedCircuit.Circuit",
+        "SpectralCertificates.SignedCircuit.Exponent",
+        "SpectralCertificates.SignedCircuit.Poly",
+        "SpectralCertificates.SignedCircuit.guardedCircuit",
+        "SpectralCertificates.SignedCircuit.inputBound",
+        "SpectralCertificates.SignedCircuit.poly",
+        "SpectralCertificates.SignedCircuit.substituteCircuit",
+        "SpectralCertificates.SignedCircuit.substitute_correct",
+        "SpectralCertificates.SignedCircuit.univariate",
+        "_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne",
+        "_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.exponentOne_eq",
+        "_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.univariate_monomial",
+        "SpectralCertificates.SignedCircuit.Circuit.append",
+        "SpectralCertificates.SignedCircuit.Gate.add",
+        "SpectralCertificates.SignedCircuit.Gate.leaf"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SignedCircuit.reduction_order_test",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "SignedCircuit",
+      "file": "formal/SpectralCertificates/SignedCircuit.lean",
+      "lines": [
+        304,
+        324
+      ],
+      "statement_review": "The final positive DAG has at most 6(n+2) nodes. Its two actual positive polynomials are both nonzero. Their difference has coefficient one at M and order M exactly for an identically zero input, with strict inequality for every other input.",
+      "elaborated_type": "SpectralCertificates.SignedCircuit.reduction_order_test {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n)\n  (i : Fin n) :\n  let b := SpectralCertificates.SignedCircuit.reduction c i;\n  let P := SpectralCertificates.SignedCircuit.univariate (SpectralCertificates.SignedCircuit.read b true);\n  let N := SpectralCertificates.SignedCircuit.univariate (SpectralCertificates.SignedCircuit.read b false);\n  let M := SpectralCertificates.KroneckerIdentity.base (SpectralCertificates.SignedCircuit.inputBound c) ^ d;\n  b.nodes ≤ 6 * (n + 2) ∧\n    P ≠ 0 ∧\n      N ≠ 0 ∧\n        (P - N).coeff M = 1 ∧\n          P - N ≠ 0 ∧\n            (Polynomial.rootMultiplicity 0 (P - N) = M ↔ SpectralCertificates.SignedCircuit.poly c i = 0) ∧\n              (Polynomial.rootMultiplicity 0 (P - N) < M ↔ SpectralCertificates.SignedCircuit.poly c i ≠ 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.base",
+        "SpectralCertificates.KroneckerIdentity.guarded",
+        "SpectralCertificates.KroneckerIdentity.guarded_order_test",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.SignedCircuit.Bundle",
+        "SpectralCertificates.SignedCircuit.Circuit",
+        "SpectralCertificates.SignedCircuit.Poly",
+        "SpectralCertificates.SignedCircuit.compile",
+        "SpectralCertificates.SignedCircuit.compile_correct",
+        "SpectralCertificates.SignedCircuit.compile_size",
+        "SpectralCertificates.SignedCircuit.guardedCircuit",
+        "SpectralCertificates.SignedCircuit.guarded_correct",
+        "SpectralCertificates.SignedCircuit.inputBound",
+        "SpectralCertificates.SignedCircuit.poly",
+        "SpectralCertificates.SignedCircuit.read",
+        "SpectralCertificates.SignedCircuit.reduction",
+        "SpectralCertificates.SignedCircuit.support_bound",
+        "SpectralCertificates.SignedCircuit.univariate",
+        "_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.positive_at_one",
+        "SpectralCertificates.SignedCircuit.Bundle.dag",
+        "SpectralCertificates.SignedCircuit.Bundle.nodes",
+        "SpectralCertificates.SignedCircuit.Bundle.port"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SignedCircuit.identityTest_correct",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "SignedCircuit",
+      "file": "formal/SpectralCertificates/SignedCircuit.lean",
+      "lines": [
+        331,
+        337
+      ],
+      "statement_review": "A single call to any exact order oracle on the promised nonzero pair decides polynomial identity for the specified node of the original signed rational circuit.",
+      "elaborated_type": "SpectralCertificates.SignedCircuit.identityTest_correct {d n : ℕ}\n  (order : SpectralCertificates.SignedCircuit.Bundle 1 Bool → ℕ)\n  (correct :\n    ∀ (b : SpectralCertificates.SignedCircuit.Bundle 1 Bool),\n      let P := SpectralCertificates.SignedCircuit.univariate (SpectralCertificates.SignedCircuit.read b true);\n      let N := SpectralCertificates.SignedCircuit.univariate (SpectralCertificates.SignedCircuit.read b false);\n      P ≠ 0 → N ≠ 0 → P - N ≠ 0 → order b = Polynomial.rootMultiplicity 0 (P - N))\n  (c : SpectralCertificates.SignedCircuit.Circuit d n) (i : Fin n) :\n  SpectralCertificates.SignedCircuit.identityTest order c i = true ↔ SpectralCertificates.SignedCircuit.poly c i = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.base",
+        "SpectralCertificates.SignedCircuit.Bundle",
+        "SpectralCertificates.SignedCircuit.Circuit",
+        "SpectralCertificates.SignedCircuit.Poly",
+        "SpectralCertificates.SignedCircuit.identityTest",
+        "SpectralCertificates.SignedCircuit.inputBound",
+        "SpectralCertificates.SignedCircuit.poly",
+        "SpectralCertificates.SignedCircuit.read",
+        "SpectralCertificates.SignedCircuit.reduction",
+        "SpectralCertificates.SignedCircuit.reduction_order_test",
+        "SpectralCertificates.SignedCircuit.univariate",
+        "SpectralCertificates.SignedCircuit.Bundle.nodes"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SignedCircuit.reduction_bit_bounds",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "SignedCircuit",
+      "file": "formal/SpectralCertificates/SignedCircuit.lean",
+      "lines": [
+        392,
+        421
+      ],
+      "statement_review": "The degree, base and sentinel exponent have the stated bit-length bounds in gate count, variable count and largest binary exponent width. Every substituted leaf exponent is below the sentinel.",
+      "elaborated_type": "SpectralCertificates.SignedCircuit.reduction_bit_bounds {d n : ℕ} (c : SpectralCertificates.SignedCircuit.Circuit d n) :\n  let D := SpectralCertificates.SignedCircuit.inputBound c;\n  let B := SpectralCertificates.KroneckerIdentity.base D;\n  let width := n + SpectralCertificates.SignedCircuit.digitWidth c + d.size + 1;\n  D.size ≤ width ∧\n    B.size ≤ width + 1 ∧\n      SpectralCertificates.SignedCircuit.largestLeaf (SpectralCertificates.SignedCircuit.substituteCircuit B c) <\n          B ^ d ∧\n        (B ^ d).size ≤ width * d + 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.KroneckerIdentity.base",
+        "SpectralCertificates.SignedCircuit.Circuit",
+        "SpectralCertificates.SignedCircuit.digitWidth",
+        "SpectralCertificates.SignedCircuit.inputBound",
+        "SpectralCertificates.SignedCircuit.largestLeaf",
+        "SpectralCertificates.SignedCircuit.substituteCircuit",
+        "_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.leafTotal_bits",
+        "_private.SpectralCertificates.SignedCircuit.0.SpectralCertificates.SignedCircuit.substituted_leaves_lt",
+        "SpectralCertificates.SignedCircuit.reduction_bit_bounds._proof_5",
+        "SpectralCertificates.SignedCircuit.reduction_bit_bounds._proof_6",
+        "SpectralCertificates.SignedCircuit.reduction_bit_bounds._proof_7"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SignedCircuit.positive_leaf_bits",
+      "contract_ids": [
+        "IG.09",
+        "RR.08"
+      ],
+      "group": "SignedCircuit",
+      "file": "formal/SpectralCertificates/SignedCircuit.lean",
+      "lines": [
+        425,
+        453
+      ],
+      "statement_review": "Padding either sign of a rational leaf coefficient keeps its reduced denominator at most the original denominator and increases the maximum numerator or denominator bit width by at most one.",
+      "elaborated_type": "SpectralCertificates.SignedCircuit.positive_leaf_bits (q : ℚ) :\n  let c := ↑(SpectralCertificates.SignedCircuit.raisedCoefficient q);\n  c.den ≤ q.den ∧ c.num.natAbs.size ≤ max q.num.natAbs.size q.den.size + 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SignedCircuit.raisedCoefficient",
+        "SpectralCertificates.SignedCircuit.positive_leaf_bits._proof_5"
       ]
     },
     {

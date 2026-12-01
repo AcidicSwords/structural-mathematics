@@ -624,6 +624,56 @@
         "formal/SpectralCertificates/TensorMoments.lean",
         "research/relational_reconstruction/src/reconstruct.py"
       ]
+    },
+    "DigitInteractions": {
+      "coverage": "Proves the square-zero and factorial-cardinality assertions simultaneously for the original base-B word matrices.",
+      "boundaries": "The digits range from 1 through n and their base is larger than n. The lower bound is for an output listing, with no inference about compressed representations.",
+      "implementation": [
+        "formal/SpectralCertificates/DigitInteractions.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/DigitInteractions.lean"
+      ]
+    },
+    "HamiltonianAggregate": {
+      "coverage": "Constructs the directed graph matrices and counts paths and oriented rooted cycles through an exact input-preserving oracle reduction.",
+      "boundaries": "The checked statements include the dense input shape and counting identities. The complexity-class completeness of directed Hamiltonian counting is imported from the mathematical literature.",
+      "implementation": [
+        "formal/SpectralCertificates/HamiltonianAggregate.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/HamiltonianAggregate.lean"
+      ]
+    },
+    "FormalMagnitude": {
+      "coverage": "Proves the coefficient-level guarantee for finite words and exact examples of real magnitude and inverse amplification. For the formal Jordan family over every field, it identifies the full state orbit and the least entry order from the actual matrix powers.",
+      "boundaries": "Formal truncation is over a commutative coefficient ring. The complete orbit and order formulas over arbitrary coefficient fields refer to the displayed Jordan family. Statements on real growth and inverse amplification have explicitly positive parameters.",
+      "implementation": [
+        "formal/SpectralCertificates/FormalMagnitude.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/FormalMagnitude.lean"
+      ]
+    },
+    "KroneckerIdentity": {
+      "coverage": "Proves the bounded exponent and nonzero-sentinel reduction for the original rational polynomial and its actual univariate evaluation homomorphism.",
+      "boundaries": "Injectivity uses the bounded box for the exponents of the input polynomial. The ring is rational and the order is the polynomial's actual root multiplicity at zero.",
+      "implementation": [
+        "formal/SpectralCertificates/KroneckerIdentity.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/KroneckerIdentity.lean"
+      ]
+    },
+    "SignedCircuit": {
+      "coverage": "Constructs the positive two-output circuit, bounded univariate substitution, nonzero sentinel and one-query identity test from an actual signed circuit. It bounds gate count, exponent widths and rational leaf sizes.",
+      "boundaries": "The input explicitly represents d variables. These are size bounds and an oracle-correctness theorem. The Lean development does not assign a bit-cost to the oracle or a running time to the historical Python implementation.",
+      "implementation": [
+        "formal/SpectralCertificates/SignedCircuit.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/SignedCircuit.lean"
+      ]
     }
   },
   "theorems": {
@@ -5819,6 +5869,401 @@
         "RR.07"
       ],
       "statement": "The original m-th moment of the scalar word observations is exactly a linear readout of the degree-mD truncated commutative coefficient chart."
+    },
+    "SpectralCertificates.DigitInteractions.word_product": {
+      "module": "DigitInteractions",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "Every product of the original upper triangular digit matrices has the indicated power of B and little-endian integer in its top row."
+    },
+    "SpectralCertificates.DigitInteractions.output_digits": {
+      "module": "DigitInteractions",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "The first-row, second-column reading of every word is its exact base-B encoding using the source digits 1 through n."
+    },
+    "SpectralCertificates.DigitInteractions.output_power_sum": {
+      "module": "DigitInteractions",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "The observable is the explicit positional sum over the chronological letter indices."
+    },
+    "SpectralCertificates.DigitInteractions.output_injective": {
+      "module": "DigitInteractions",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "When n<B the original integer observation distinguishes all finite words, including different lengths."
+    },
+    "SpectralCertificates.DigitInteractions.permutation_outputs": {
+      "module": "DigitInteractions",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "The labelled permutations give exactly n! distinct integer readings."
+    },
+    "SpectralCertificates.DigitInteractions.output_listing_lower_bound": {
+      "module": "DigitInteractions",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "Every list that contains all the permutation readings has length at least n!."
+    },
+    "SpectralCertificates.DigitInteractions.equal_length_square_zero": {
+      "module": "DigitInteractions",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "For any family of equal-length relations all words with two or more marks have zero matrix, and the square of the generated contextual ideal is bottom."
+    },
+    "SpectralCertificates.DigitInteractions.swap_observation": {
+      "module": "DigitInteractions",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "The signed observation of a single adjacent swap with labels i,j is exactly (B−1)(j−i)."
+    },
+    "SpectralCertificates.DigitInteractions.detectable_swap_iff": {
+      "module": "DigitInteractions",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "A first-order adjacent-swap observation can be nonzero exactly when at least two labels are available."
+    },
+    "SpectralCertificates.DigitInteractions.swap_degree_and_cardinality": {
+      "module": "DigitInteractions",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "The original adjacent-swap ideal has square zero and all the actual n! permutation observations are distinct."
+    },
+    "SpectralCertificates.HamiltonianAggregate.graph_matrix_rank": {
+      "module": "HamiltonianAggregate",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "Every actual input matrix has zero/one integer entries and integral column image generated by its nonzero incoming vector, hence rank one."
+    },
+    "SpectralCertificates.HamiltonianAggregate.word_indicator": {
+      "module": "HamiltonianAggregate",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "The integer start-to-terminal observation of any actual word is one exactly when each adjacent pair is a directed edge, and zero otherwise."
+    },
+    "SpectralCertificates.HamiltonianAggregate.aggregate_path_count": {
+      "module": "HamiltonianAggregate",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "Summing the observations over all labelled permutations gives exactly the number of directed Hamiltonian paths, with one empty path at n=0."
+    },
+    "SpectralCertificates.HamiltonianAggregate.graph_oracle_transfer": {
+      "module": "HamiltonianAggregate",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "An exact aggregate oracle on zero/one rank-one matrices computes the directed Hamiltonian-path count from n(n+1)² dense positions."
+    },
+    "SpectralCertificates.HamiltonianAggregate.forced_endpoints": {
+      "module": "HamiltonianAggregate",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "In the graph made by splitting the distinguished vertex, the two split vertices are forced to be the first and last vertices of every Hamiltonian path."
+    },
+    "SpectralCertificates.HamiltonianAggregate.rooted_cycle_split_count": {
+      "module": "HamiltonianAggregate",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "The explicit bijection between directed cycles rooted at a specified vertex and paths in its split graph yields their exact count as an integer matrix aggregate."
+    },
+    "SpectralCertificates.HamiltonianAggregate.singleton_cycle_count": {
+      "module": "HamiltonianAggregate",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "A one-vertex directed graph has exactly one rooted cycle precisely if its loop is present."
+    },
+    "SpectralCertificates.FormalMagnitude.word_congruence": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "Entrywise coefficient agreement below N for every corresponding pair of letters implies the same agreement for every finite word product."
+    },
+    "SpectralCertificates.FormalMagnitude.trunc_word": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "Replacing each formal matrix entry by its truncated polynomial before multiplication gives precisely the same truncated output for each word."
+    },
+    "SpectralCertificates.FormalMagnitude.uniform_order_unbounded_evaluation": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "The displayed marked difference has exact formal order k after every n doubling contexts and real value 2^n t^k, tending to infinity at each fixed t>0."
+    },
+    "SpectralCertificates.FormalMagnitude.inverse_amplification": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.08"
+      ],
+      "statement": "An invertible two-dimensional diagonal map can give a residual smaller than any prescribed positive tolerance for a unit-size preimage, with inverse gain above any specified positive bound."
+    },
+    "SpectralCertificates.FormalMagnitude.jordan_power_succ": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.06",
+        "RR.08"
+      ],
+      "statement": "Over any field K the kth positive power of the formal Jordan matrix has diagonal t^k and upper entry k·t^(k−1), with k cast into K."
+    },
+    "SpectralCertificates.FormalMagnitude.jordan_normalization": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.06",
+        "RR.08"
+      ],
+      "statement": "In the chart diag(1,t), dividing the coordinates of the actual kth power by t^k uniquely yields the integral matrix with rows (1,k) and (0,t)."
+    },
+    "SpectralCertificates.FormalMagnitude.jordan_transition": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.06",
+        "RR.08"
+      ],
+      "statement": "The integral normalized coordinates follow a fixed unipotent matrix at every step."
+    },
+    "SpectralCertificates.FormalMagnitude.residueRows_full": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.06",
+        "RR.08"
+      ],
+      "statement": "The reduced row space is exactly the residue image of every integral linear combination of the original rows."
+    },
+    "SpectralCertificates.FormalMagnitude.jordan_residue_line": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.06",
+        "RR.08"
+      ],
+      "statement": "Over any field K the full normalized row module at length k reduces to the line spanned by (1,k) in K²."
+    },
+    "SpectralCertificates.FormalMagnitude.jordan_residue_separation": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.06",
+        "RR.08"
+      ],
+      "statement": "Two normalized row spaces obtained from the actual powers have the same residue exactly when their lengths give the same element of the coefficient field."
+    },
+    "SpectralCertificates.FormalMagnitude.jordan_state_shift": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.06",
+        "RR.08"
+      ],
+      "statement": "For the formal Jordan family both the whole normalized coordinate matrix and its reduced row space repeat across P exactly when the characteristic of the coefficient field divides P."
+    },
+    "SpectralCertificates.FormalMagnitude.jordan_char_zero": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.06",
+        "RR.08"
+      ],
+      "statement": "In characteristic zero the reduced full states agree exactly when their word lengths agree."
+    },
+    "SpectralCertificates.FormalMagnitude.jordan_least_period": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.06",
+        "RR.08"
+      ],
+      "statement": "If the coefficient field has positive characteristic p, then p is the least positive period of the full residue state."
+    },
+    "SpectralCertificates.FormalMagnitude.jordan_raw_order": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.06",
+        "RR.08"
+      ],
+      "statement": "The least order of the original matrix entries at length k equals k if the characteristic divides k, and equals k−1 otherwise, including k=0."
+    },
+    "SpectralCertificates.FormalMagnitude.jordan_infinite_finite_orbit": {
+      "module": "FormalMagnitude",
+      "contracts": [
+        "RR.06",
+        "RR.08"
+      ],
+      "statement": "For each prime p the rational function field over the p-element field is infinite and the formal Jordan family over it has least positive state period exactly p."
+    },
+    "SpectralCertificates.KroneckerIdentity.encode_injective": {
+      "module": "KroneckerIdentity",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "Little-endian base-B encoding is injective on fixed-length exponent vectors whose digits are strictly below B."
+    },
+    "SpectralCertificates.KroneckerIdentity.encode_lt": {
+      "module": "KroneckerIdentity",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "Every bounded d-digit exponent lands strictly below B^d, even in dimension zero."
+    },
+    "SpectralCertificates.KroneckerIdentity.substitute_monomial": {
+      "module": "KroneckerIdentity",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "Kronecker substitution sends each individual multivariate monomial to the encoded univariate monomial with the same rational coefficient."
+    },
+    "SpectralCertificates.KroneckerIdentity.substitute_coefficient": {
+      "module": "KroneckerIdentity",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "The actual substituted univariate coefficient at each encoded exponent equals the corresponding original rational coefficient, including missing monomials."
+    },
+    "SpectralCertificates.KroneckerIdentity.substitute_coeff_zero": {
+      "module": "KroneckerIdentity",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "Every coefficient at or beyond the sentinel exponent of the actual substituted polynomial is zero."
+    },
+    "SpectralCertificates.KroneckerIdentity.substitute_support": {
+      "module": "KroneckerIdentity",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "The support of the substituted polynomial is exactly the image of the original support under the bounded base encoding."
+    },
+    "SpectralCertificates.KroneckerIdentity.substitute_eq_zero_iff": {
+      "module": "KroneckerIdentity",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "The univariate substitution vanishes identically exactly when its bounded multivariate input vanishes."
+    },
+    "SpectralCertificates.KroneckerIdentity.guarded_order_test": {
+      "module": "KroneckerIdentity",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "The sentinel coefficient of the guarded polynomial is one. Its order at zero equals B^d exactly on the zero input and is strictly smaller on every nonzero input."
+    },
+    "SpectralCertificates.KroneckerIdentity.unbounded_digit_collision": {
+      "module": "KroneckerIdentity",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "At base two the nonzero polynomial x₀²−x₁ maps to zero and violates the required source digit bound."
+    },
+    "SpectralCertificates.SignedCircuit.compile_correct": {
+      "module": "SignedCircuit",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "For every output of the original signed rational circuit, subtracting the two corresponding positive DAG outputs recovers its complete polynomial."
+    },
+    "SpectralCertificates.SignedCircuit.compile_size": {
+      "module": "SignedCircuit",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "All dual outputs share one positive DAG with at most six new nodes for each signed input gate."
+    },
+    "SpectralCertificates.SignedCircuit.totalDegree_le": {
+      "module": "SignedCircuit",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "The actual multivariate polynomial at every node has total degree at most the propagated syntactic degree."
+    },
+    "SpectralCertificates.SignedCircuit.degree_le_inputBound": {
+      "module": "SignedCircuit",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "For an n-gate circuit every propagated degree is at most 2^n times the maximum of one and the largest leaf degree."
+    },
+    "SpectralCertificates.SignedCircuit.support_bound": {
+      "module": "SignedCircuit",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "Every exponent of every monomial actually present at a specified output satisfies the source-derived bound in every variable."
+    },
+    "SpectralCertificates.SignedCircuit.substitute_correct": {
+      "module": "SignedCircuit",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "The transformed univariate circuit preserves the original gate count and at every node evaluates to the actual Kronecker substitution."
+    },
+    "SpectralCertificates.SignedCircuit.guarded_correct": {
+      "module": "SignedCircuit",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "The two additional gates at the requested output compute the substituted polynomial plus exactly the sentinel monomial."
+    },
+    "SpectralCertificates.SignedCircuit.reduction_order_test": {
+      "module": "SignedCircuit",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "The final positive DAG has at most 6(n+2) nodes. Its two actual positive polynomials are both nonzero. Their difference has coefficient one at M and order M exactly for an identically zero input, with strict inequality for every other input."
+    },
+    "SpectralCertificates.SignedCircuit.identityTest_correct": {
+      "module": "SignedCircuit",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "A single call to any exact order oracle on the promised nonzero pair decides polynomial identity for the specified node of the original signed rational circuit."
+    },
+    "SpectralCertificates.SignedCircuit.reduction_bit_bounds": {
+      "module": "SignedCircuit",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "The degree, base and sentinel exponent have the stated bit-length bounds in gate count, variable count and largest binary exponent width. Every substituted leaf exponent is below the sentinel."
+    },
+    "SpectralCertificates.SignedCircuit.positive_leaf_bits": {
+      "module": "SignedCircuit",
+      "contracts": [
+        "IG.09",
+        "RR.08"
+      ],
+      "statement": "Padding either sign of a rational leaf coefficient keeps its reduced denominator at most the original denominator and increases the maximum numerator or denominator bit width by at most one."
     }
   }
 }

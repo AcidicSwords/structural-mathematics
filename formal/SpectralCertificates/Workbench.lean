@@ -47,3 +47,8 @@ import SpectralCertificates.ValuationProfile
 import SpectralCertificates.PermutationAverage
 import SpectralCertificates.MatrixUnitPaths
 import SpectralCertificates.TensorMoments
+import SpectralCertificates.DigitInteractions
+import SpectralCertificates.HamiltonianAggregate
+import SpectralCertificates.FormalMagnitude
+import SpectralCertificates.KroneckerIdentity
+import SpectralCertificates.SignedCircuit
