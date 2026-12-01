@@ -159,11 +159,37 @@
       "SpectralCertificates.CriticalRate.nilpotent_profile",
       "SpectralCertificates.CriticalRate.integral_order_bounds",
       "SpectralCertificates.CriticalRate.strict_finite_ratios"
+    ],
+    "IG.01": [
+      "SpectralCertificates.OccurrenceFlow.feasible_newton",
+      "SpectralCertificates.OccurrenceFlow.flow_duality",
+      "SpectralCertificates.OccurrenceFlow.active_coordinates",
+      "SpectralCertificates.OccurrenceFlow.repeated_child_flow",
+      "SpectralCertificates.OccurrenceFlow.signed_cancellation"
+    ],
+    "IG.02": [
+      "SpectralCertificates.PositiveRate.rational_flow_optimum",
+      "SpectralCertificates.PositiveRate.infeasible_diverges",
+      "SpectralCertificates.PositiveRate.vanishes_iff_positive",
+      "SpectralCertificates.PositiveRate.numerator_optimum",
+      "SpectralCertificates.PositiveRate.numerator_positive_directions"
+    ],
+    "IG.03": [
+      "SpectralCertificates.OccurrenceFlow.entropy_variational",
+      "SpectralCertificates.OccurrenceFlow.exposed_face_entropy",
+      "SpectralCertificates.OccurrenceFlow.entropy_floor_certificate"
+    ],
+    "IG.04": [
+      "SpectralCertificates.OccurrenceFlow.cusp_rate_and_constant",
+      "SpectralCertificates.PositiveRate.optimal_finite_constant",
+      "SpectralCertificates.PositiveRate.empty_face_unbounded",
+      "SpectralCertificates.PositiveRate.rational_rate_polytope",
+      "SpectralCertificates.PositiveRate.irrational_rate_face"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 2604,
+  "kernel_replayed_library_declarations": 3058,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -173,8 +199,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "db6c7b818b7b3ea39346516118f8e3a7992c170eb87a2e623318c9eb8d79ba7e",
-    "docs/proof_reviews.json": "5a5fb8280d5336179cd75c95d0042f0357a53fa66adf0d286dc3111c35c86622",
+    "docs/contract_scope.json": "415883c7339d42a4e2a8e2db283965bb867d8226ab494f578bafa12a35cfaa50",
+    "docs/proof_reviews.json": "843ab14d85804f5af25f0d510a6536b9a515204ace533c6fccd9aea21779b283",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
@@ -186,7 +212,7 @@
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
     "examples/compiler/shared_probe.json": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
     "examples/compiler/two_mode.json": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
-    "formal/Audit.lean": "3d9b166dee91ac7a8875a33871d19fb47dbb8a1141e5b2661bbe413495ccf511",
+    "formal/Audit.lean": "a4f8ccfdb58cefb84e5b3f0a75fe278255d3d849a1df4c4370f805aaeba3fab8",
     "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
@@ -204,6 +230,7 @@
     "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
     "formal/SpectralCertificates/ExecutorCoordinates.lean": "e731776b56de68489ccd63dbe92ba5b9c8120191008e9e03cdd2e2361ed94d50",
     "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+    "formal/SpectralCertificates/FiniteScale.lean": "b424b4cb236436de7b96f4c5014da07cc51c5bd7559599ac84b447f9c51b2156",
     "formal/SpectralCertificates/HankelRealization.lean": "443944fcc9f62be0927ad304ce94d51851bdf8dd83daf04c99403932057f4315",
     "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
     "formal/SpectralCertificates/HomogeneousOracle.lean": "0798cd2c170c019a2b3230c465a7308ddc19bb0b1d1f5a6129feb6bad161f6ac",
@@ -214,7 +241,9 @@
     "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
     "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
     "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+    "formal/SpectralCertificates/OccurrenceFlow.lean": "ebd4be5d7db431329a98b99ff0ac95e795967098e746df951bf94c7582afbc91",
     "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+    "formal/SpectralCertificates/PositiveRate.lean": "b1b00bff28ae5714690a1eb02ce26eef37a1dbdc87687dcf7020e1ab8f355730",
     "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
     "formal/SpectralCertificates/PrecisionCompletion.lean": "de1711d469d229000056111580479119b9c9902f0afb9e9934fd6ec569d7ea60",
     "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
@@ -233,7 +262,7 @@
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "ee13997269d3e730c6acd673d05e9a4dd530be1fb62137d6db8143301bbb2d84",
+    "formal/SpectralCertificates/Workbench.lean": "18f62808931e7132de58f1b447351277a7586a1397d2164984cf9e411c295793",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1796,6 +1825,36 @@
         "formal/SpectralCertificates/CriticalRate.lean"
       ],
       "boundaries": "The conclusions cover feasibility and elimination. They impose no runtime or output-size claim on an implementation."
+    },
+    "OccurrenceFlow": {
+      "coverage": "Exact source Newton projection, compact flow geometry, attained min/plus order, entropy maximization and the exposed-face coefficient.",
+      "implementation": [
+        "formal/SpectralCertificates/OccurrenceFlow.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/OccurrenceFlow.lean"
+      ],
+      "boundaries": "The original leaf coefficients are positive, and repeated slots are counted with multiplicity. The signed cancellation example locates the boundary."
+    },
+    "PositiveRate": {
+      "coverage": "From the actual circuit and numerator, Lean proves the attained primal/dual classification, rational optimal gate and slot masses and rational dual witnesses for nonnegative integer exponents, divergence on infeasibility, the greatest uniform box rate, and uniform vanishing. The finite positive polynomial numerator corollary and characterization by every strictly positive direction are proved. The original numerical producer and polynomial bit bound remain separate.",
+      "implementation": [
+        "formal/SpectralCertificates/PositiveRate.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/OccurrenceFlow.lean"
+      ],
+      "boundaries": "The unit-box rate uses positive dimension and positive coefficients. The rational existence proof makes no implementation bit-cost claim."
+    },
+    "FiniteScale": {
+      "coverage": "The exact least box constant and the logarithmic primal/dual interval are derived from the actual source. Empty faces give unbounded normalized quotients. The complete face has rational inequalities for rational parameters; the original 1+x example at rate √2/2 has an irrational endpoint and admits no finite rational representation of its projection. At nonnegative integer target exponents a nonempty face still contains a rational flow for every real cut. Numerical log interval acquisition and complexity are independent. On the 1+x circuit at rate one, the least bound is one and every actual positive input gives a strictly smaller ratio.",
+      "implementation": [
+        "formal/SpectralCertificates/FiniteScale.lean"
+      ],
+      "examples_and_checks": [
+        "docs/PROOF_HISTORY.md"
+      ],
+      "boundaries": "The rate face may have irrational endpoints when the prescribed cut is real. The result concerns the sharp constant; an input attaining its supremum is not required."
     }
   },
   "declarations": [
@@ -15037,6 +15096,2282 @@
         "SpectralCertificates.RationalPolyhedron.RationalInequality.offset",
         "SpectralCertificates.RationalPolyhedron.RationalInequality.source",
         "SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.occurrence_projection",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        159,
+        195
+      ],
+      "statement_review": "For arbitrary external masses on a topologically ordered positive circuit, occurrence projection gives the weighted Minkowski sum of all the corresponding Newton bodies.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.occurrence_projection {d n : ℕ}\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (m : Fin n → NNReal) :\n  SpectralCertificates.OccurrenceFlow.projected c m = ↑(∑ i, m i • SpectralCertificates.OccurrenceFlow.newton c i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Gate",
+        "SpectralCertificates.OccurrenceFlow.Poly",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.newton",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.OccurrenceFlow.supportPoints",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.add_slot",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.aggregate",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.aggregate_append",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.has_term",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.points_add",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.points_leaf",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.points_mul",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.split_join",
+        "SpectralCertificates.OccurrenceFlow.Circuit.append",
+        "SpectralCertificates.OccurrenceFlow.Circuit.empty",
+        "SpectralCertificates.OccurrenceFlow.Circuit.rec",
+        "SpectralCertificates.OccurrenceFlow.Gate.casesOn",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.product",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum",
+        "SpectralCertificates.OccurrenceFlow.newton._proof_1",
+        "SpectralCertificates.OccurrenceFlow.newton._proof_2",
+        "SpectralCertificates.OccurrenceFlow.newton._proof_3",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.aggregate._proof_4",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.aggregate._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.root_newton",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        199,
+        212
+      ],
+      "statement_review": "For a unit mass at any chosen gate, the recursive projected occurrence set equals the convex hull of the support of its original expanded polynomial.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.root_newton {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) :\n  SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1) =\n    (convexHull ℝ)\n      (SpectralCertificates.OccurrenceFlow.supportPoints (SpectralCertificates.OccurrenceFlow.polynomials c root))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.newton",
+        "SpectralCertificates.OccurrenceFlow.occurrence_projection",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.OccurrenceFlow.supportPoints",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.add_slot",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.aggregate",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.aggregate._proof_4",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.aggregate._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.directional_order",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        232,
+        260
+      ],
+      "statement_review": "The min/plus evaluation for every direction realizes the least directional weight at an actual monomial of the expanded source.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.directional_order {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (w : SpectralCertificates.OccurrenceFlow.Vector d) (k : Fin n) :\n  IsLeast\n    ((fun x => x ⬝ᵥ w) ''\n      SpectralCertificates.OccurrenceFlow.supportPoints (SpectralCertificates.OccurrenceFlow.polynomials c k))\n    (SpectralCertificates.OccurrenceFlow.order c w k)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Gate",
+        "SpectralCertificates.OccurrenceFlow.Poly",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.supportPoints",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.points_add",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.points_leaf",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.points_mul",
+        "SpectralCertificates.OccurrenceFlow.Circuit.append",
+        "SpectralCertificates.OccurrenceFlow.Circuit.empty",
+        "SpectralCertificates.OccurrenceFlow.Circuit.rec",
+        "SpectralCertificates.OccurrenceFlow.Gate.casesOn",
+        "SpectralCertificates.OccurrenceFlow.Gate.eval",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.product",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum",
+        "SpectralCertificates.OccurrenceFlow.Gate.eval.eq_2",
+        "SpectralCertificates.OccurrenceFlow.Gate.eval.eq_3",
+        "SpectralCertificates.OccurrenceFlow.Gate.eval.match_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.hypograph_greatest",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        275,
+        292
+      ],
+      "statement_review": "The actual min/plus values themselves realize the componentwise greatest feasible hypograph assignment over the source DAG.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.hypograph_greatest {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (w : SpectralCertificates.OccurrenceFlow.Vector d) :\n  IsGreatest {h | SpectralCertificates.OccurrenceFlow.Hypograph c w h} (SpectralCertificates.OccurrenceFlow.order c w)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Gate",
+        "SpectralCertificates.OccurrenceFlow.Hypograph",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.Circuit.append",
+        "SpectralCertificates.OccurrenceFlow.Circuit.empty",
+        "SpectralCertificates.OccurrenceFlow.Circuit.rec",
+        "SpectralCertificates.OccurrenceFlow.Gate.casesOn",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.product",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum",
+        "SpectralCertificates.OccurrenceFlow.Gate.eval.match_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.flow_duality",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        296,
+        306
+      ],
+      "statement_review": "For any direction and root, the least directional weight of a projected occurrence flow equals the greatest feasible root hypograph height and equals the direction evaluated on the circuit.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.flow_duality {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) (w : SpectralCertificates.OccurrenceFlow.Vector d) :\n  IsLeast ((fun x => x ⬝ᵥ w) '' SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1))\n      (SpectralCertificates.OccurrenceFlow.order c w root) ∧\n    ∀ (h : Fin n → ℝ),\n      SpectralCertificates.OccurrenceFlow.Hypograph c w h →\n        ∀ x ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1), h root ≤ x ⬝ᵥ w",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Hypograph",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.directional_order",
+        "SpectralCertificates.OccurrenceFlow.hypograph_greatest",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.OccurrenceFlow.root_newton",
+        "SpectralCertificates.OccurrenceFlow.supportPoints",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.weight"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.rate_certificate",
+      "contract_ids": [
+        "IG.01",
+        "IG.02"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        310,
+        323
+      ],
+      "statement_review": "A feasible projected exponent and a feasible dual weight with matching slack bound both the primal slack and dual gaps of every competitor.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.rate_certificate {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) (α v w : SpectralCertificates.OccurrenceFlow.Vector d)\n  (hv : v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1)) (feasible : v ≤ α)\n  (hw : ∀ (i : Fin d), 1 ≤ w i)\n  (equal : ∑ i, (α i - v i) = α ⬝ᵥ w - SpectralCertificates.OccurrenceFlow.order c w root) :\n  (∀ y ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1),\n      y ≤ α → ∑ i, (α i - y i) ≤ ∑ i, (α i - v i)) ∧\n    ∀ (u : SpectralCertificates.OccurrenceFlow.Vector d),\n      (∀ (i : Fin d), 1 ≤ u i) →\n        α ⬝ᵥ w - SpectralCertificates.OccurrenceFlow.order c w root ≤\n          α ⬝ᵥ u - SpectralCertificates.OccurrenceFlow.order c u root",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Hypograph",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.flow_duality",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.projected"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.duplicate_slots",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        332,
+        349
+      ],
+      "statement_review": "In (x+y)² the midpoint flow reaches (1,1); the Boolean-mass point (1/2,1/2) is excluded by the source direction.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.duplicate_slots :\n  ![1, 1] ∈\n      SpectralCertificates.OccurrenceFlow.projected SpectralCertificates.OccurrenceFlow.squareSum✝ (Pi.single 3 1) ∧\n    ![1 / 2, 1 / 2] ∉\n      SpectralCertificates.OccurrenceFlow.projected SpectralCertificates.OccurrenceFlow.squareSum✝ (Pi.single 3 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Hypograph",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.flow_duality",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.squareSum",
+        "SpectralCertificates.OccurrenceFlow.Circuit.append",
+        "SpectralCertificates.OccurrenceFlow.Circuit.empty",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.squareSum._proof_10",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.squareSum._proof_8",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.squareSum._proof_9"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.cusp_evaluation",
+      "contract_ids": [
+        "IG.01",
+        "IG.02"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        357,
+        362
+      ],
+      "statement_review": "The checked three-gate source used in the rate example evaluates at the actual coordinates to x³+y².",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.cusp_evaluation (x y : ℝ) :\n  MvPolynomial.eval₂ (algebraMap ℚ≥0 ℝ) ![x, y]\n      (SpectralCertificates.OccurrenceFlow.polynomials SpectralCertificates.OccurrenceFlow.cusp✝ 2) =\n    x ^ 3 + y ^ 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Gate",
+        "SpectralCertificates.OccurrenceFlow.Poly",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.cusp",
+        "SpectralCertificates.OccurrenceFlow.Circuit.append",
+        "SpectralCertificates.OccurrenceFlow.Circuit.empty",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.squareSum._proof_8",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.squareSum._proof_9"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.cusp_certificate",
+      "contract_ids": [
+        "IG.01",
+        "IG.02"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        367,
+        395
+      ],
+      "statement_review": "On the cusp source the half/half flow and direction (1,3/2) give matching optimal slack 1/2 for the numerator x²y.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.cusp_certificate :\n  ![3 / 2, 1] ∈\n      SpectralCertificates.OccurrenceFlow.projected SpectralCertificates.OccurrenceFlow.cusp✝ (Pi.single 2 1) ∧\n    (∀ y ∈ SpectralCertificates.OccurrenceFlow.projected SpectralCertificates.OccurrenceFlow.cusp✝ (Pi.single 2 1),\n        y ≤ ![2, 1] → ∑ i, (![2, 1] i - y i) ≤ 1 / 2) ∧\n      ∀ (u : SpectralCertificates.OccurrenceFlow.Vector 2),\n        (∀ (i : Fin 2), 1 ≤ u i) →\n          1 / 2 ≤ ![2, 1] ⬝ᵥ u - SpectralCertificates.OccurrenceFlow.order SpectralCertificates.OccurrenceFlow.cusp✝ u 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.OccurrenceFlow.rate_certificate",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.cusp",
+        "SpectralCertificates.OccurrenceFlow.Circuit.append",
+        "SpectralCertificates.OccurrenceFlow.Circuit.empty",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.squareSum._proof_8",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.squareSum._proof_9"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.cusp_exact_constant",
+      "contract_ids": [
+        "IG.02",
+        "IG.04"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        399,
+        417
+      ],
+      "statement_review": "On each positive square-box shell of radius 0<ρ≤1 the maximum of x²y/(x³+y²) is exactly √ρ/2, attained at (ρ,ρ√ρ).",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.cusp_exact_constant (ρ : ℝ) (hρ : 0 < ρ) (h1 : ρ ≤ 1) :\n  IsGreatest {z | ∃ x y, 0 < x ∧ 0 < y ∧ max x y = ρ ∧ z = x ^ 2 * y / (x ^ 3 + y ^ 2)} (√ρ / 2)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.cusp_rate_and_constant",
+      "contract_ids": [
+        "IG.02",
+        "IG.04"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        423,
+        460
+      ],
+      "statement_review": "On the complete positive unit box, real δ and C bound x²y/(x³+y²) by Cρ^δ exactly when δ≤1/2 and C≥1/2.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.cusp_rate_and_constant (δ C : ℝ) :\n  (∀ (x y : ℝ), 0 < x → 0 < y → max x y ≤ 1 → x ^ 2 * y / (x ^ 3 + y ^ 2) ≤ C * max x y ^ δ) ↔ δ ≤ 1 / 2 ∧ 1 / 2 ≤ C",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.cusp_exact_constant"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.signed_cancellation",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        464,
+        468
+      ],
+      "statement_review": "Two nonzero signed integer polynomials with nonempty supports can sum to a polynomial with empty support.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.signed_cancellation :\n  ∃ p q, p.support.Nonempty ∧ q.support.Nonempty ∧ (p + q).support = ∅",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.explicit_projection",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        594,
+        635
+      ],
+      "statement_review": "For every external assignment the leaf projection of the actual gate-mass and ordered-slot conservation equations is the recursively computed occurrence projection.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.explicit_projection {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (m : Fin n → NNReal) :\n  SpectralCertificates.OccurrenceFlow.flowPoint c '' SpectralCertificates.OccurrenceFlow.feasible c m =\n    SpectralCertificates.OccurrenceFlow.projected c m",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Gate",
+        "SpectralCertificates.OccurrenceFlow.GateMass",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.OccurrenceFlow.gateAt",
+        "SpectralCertificates.OccurrenceFlow.incoming",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.OccurrenceFlow.sends",
+        "SpectralCertificates.OccurrenceFlow.slotLaw",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.appended_image",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.earlier",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.leafVector",
+        "SpectralCertificates.OccurrenceFlow.Circuit.append",
+        "SpectralCertificates.OccurrenceFlow.Circuit.empty",
+        "SpectralCertificates.OccurrenceFlow.Circuit.rec",
+        "SpectralCertificates.OccurrenceFlow.Gate.casesOn",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.product",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.flow_bounds",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        685,
+        691
+      ],
+      "statement_review": "On a topological circuit of n gates each feasible gate/slot mass is at most 2^n times total incoming external mass, allowing shared children and zero masses.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.flow_bounds {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (m : Fin n → NNReal) (f : SpectralCertificates.OccurrenceFlow.Flow n)\n  (hf : f ∈ SpectralCertificates.OccurrenceFlow.feasible c m) (i : Fin n) :\n  let B := 2 ^ n * ∑ j, m j;\n  (f i).1 ≤ B ∧ (f i).2.1 ≤ B ∧ (f i).2.2 ≤ B",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.gateAt",
+        "SpectralCertificates.OccurrenceFlow.incoming",
+        "SpectralCertificates.OccurrenceFlow.slotLaw",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.node_bound",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.slot_bounds"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.flow_nonempty",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        694,
+        706
+      ],
+      "statement_review": "Each nonnegative incoming assignment on a positive circuit has a feasible ordered-slot mass flow.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.flow_nonempty {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (m : Fin n → NNReal) : (SpectralCertificates.OccurrenceFlow.feasible c m).Nonempty",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Gate",
+        "SpectralCertificates.OccurrenceFlow.GateMass",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.OccurrenceFlow.gateAt",
+        "SpectralCertificates.OccurrenceFlow.incoming",
+        "SpectralCertificates.OccurrenceFlow.sends",
+        "SpectralCertificates.OccurrenceFlow.slotLaw",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.append_witness",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.earlier",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.leafVector",
+        "SpectralCertificates.OccurrenceFlow.Circuit.append",
+        "SpectralCertificates.OccurrenceFlow.Circuit.empty",
+        "SpectralCertificates.OccurrenceFlow.Circuit.rec",
+        "SpectralCertificates.OccurrenceFlow.Gate.casesOn",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.product",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.flow_closed",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        723,
+        731
+      ],
+      "statement_review": "At fixed external mass, the real nonnegative gate and slot coordinates satisfying the original flow laws form a closed set.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.flow_closed {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (m : Fin n → NNReal) : IsClosed (SpectralCertificates.OccurrenceFlow.feasible c m)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.GateMass",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.gateAt",
+        "SpectralCertificates.OccurrenceFlow.incoming",
+        "SpectralCertificates.OccurrenceFlow.sends",
+        "SpectralCertificates.OccurrenceFlow.slotLaw",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.closed_gate",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.continuous_slot"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.flow_compact",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        734,
+        740
+      ],
+      "statement_review": "The full feasible set for any fixed nonnegative external assignment is compact.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.flow_compact {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (m : Fin n → NNReal) : IsCompact (SpectralCertificates.OccurrenceFlow.feasible c m)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.GateMass",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.flow_bounds",
+        "SpectralCertificates.OccurrenceFlow.flow_closed"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.flow_convex",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        773,
+        783
+      ],
+      "statement_review": "At fixed external mass every convex combination of two feasible gate flows again satisfies the original conservation and slot equations.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.flow_convex {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (m : Fin n → NNReal) : Convex NNReal (SpectralCertificates.OccurrenceFlow.feasible c m)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.GateMass",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.gateAt",
+        "SpectralCertificates.OccurrenceFlow.incoming",
+        "SpectralCertificates.OccurrenceFlow.sends",
+        "SpectralCertificates.OccurrenceFlow.slotLaw",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.law_mix",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.sends_mix"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.active_coordinates",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        800,
+        822
+      ],
+      "statement_review": "The feasible gate flows inject into exactly n+2b active coordinates for n gates and b binary gates, at most 3n; the absent leaf slots are forced to zero.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.active_coordinates {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (m : Fin n → NNReal) :\n  Set.InjOn (SpectralCertificates.OccurrenceFlow.coordinates c) (SpectralCertificates.OccurrenceFlow.feasible c m) ∧\n    Fintype.card (SpectralCertificates.OccurrenceFlow.FlowCoordinate c) =\n        n + 2 * Fintype.card (SpectralCertificates.OccurrenceFlow.BinaryGate c) ∧\n      Fintype.card (SpectralCertificates.OccurrenceFlow.FlowCoordinate c) ≤ 3 * n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.BinaryGate",
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.FlowCoordinate",
+        "SpectralCertificates.OccurrenceFlow.Gate",
+        "SpectralCertificates.OccurrenceFlow.GateMass",
+        "SpectralCertificates.OccurrenceFlow.coordinates",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.gateAt",
+        "SpectralCertificates.OccurrenceFlow.hasSlots",
+        "SpectralCertificates.OccurrenceFlow.incoming",
+        "SpectralCertificates.OccurrenceFlow.slotLaw",
+        "SpectralCertificates.OccurrenceFlow.Gate.casesOn",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.product",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum",
+        "SpectralCertificates.OccurrenceFlow.active_coordinates._proof_11",
+        "SpectralCertificates.OccurrenceFlow.Gate.eval.match_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.feasible_newton",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        826,
+        828
+      ],
+      "statement_review": "Projecting every feasible ordered-slot flow for a unit-mass root yields precisely the Newton polytope of the polynomial expanded at that root.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.feasible_newton {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) :\n  SpectralCertificates.OccurrenceFlow.flowPoint c '' SpectralCertificates.OccurrenceFlow.feasible c (Pi.single root 1) =\n    (convexHull ℝ)\n      (SpectralCertificates.OccurrenceFlow.supportPoints (SpectralCertificates.OccurrenceFlow.polynomials c root))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.explicit_projection",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.OccurrenceFlow.root_newton",
+        "SpectralCertificates.OccurrenceFlow.supportPoints"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.repeated_child_flow",
+      "contract_ids": [
+        "IG.01"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        833,
+        862
+      ],
+      "statement_review": "The explicit four-node flow on (x+y)² gives mass two to the shared sum and projects to (1,1); setting that shared gate's mass to one breaks conservation.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.repeated_child_flow :\n  ![(1, 0, 0), (1, 0, 0), (2, 1, 1), (1, 1, 1)] ∈\n      SpectralCertificates.OccurrenceFlow.feasible SpectralCertificates.OccurrenceFlow.squareSum✝ (Pi.single 3 1) ∧\n    ![(1, 0, 0), (1, 0, 0), (1, 1, 1), (1, 1, 1)] ∉\n      SpectralCertificates.OccurrenceFlow.feasible SpectralCertificates.OccurrenceFlow.squareSum✝ (Pi.single 3 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Gate",
+        "SpectralCertificates.OccurrenceFlow.GateMass",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.gateAt",
+        "SpectralCertificates.OccurrenceFlow.incoming",
+        "SpectralCertificates.OccurrenceFlow.sends",
+        "SpectralCertificates.OccurrenceFlow.slotLaw",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.squareSum",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.product",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.squareSum._proof_10",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.squareSum._proof_8",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.squareSum._proof_9",
+        "SpectralCertificates.OccurrenceFlow.Gate.eval.match_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.entropy_variational",
+      "contract_ids": [
+        "IG.03"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        1099,
+        1123
+      ],
+      "statement_review": "At every positive input the logarithm base two of the source polynomial equals the attained maximum of the actual flow log mass plus projected exponent paired with log input.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.entropy_variational {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) (x : SpectralCertificates.OccurrenceFlow.Vector d) (hx : ∀ (i : Fin d), 0 < x i) :\n  IsGreatest\n    ((fun f =>\n        SpectralCertificates.OccurrenceFlow.logMass c f +\n          SpectralCertificates.OccurrenceFlow.flowPoint c f ⬝ᵥ fun i => Real.logb 2 (x i)) ''\n      SpectralCertificates.OccurrenceFlow.feasible c (Pi.single root 1))\n    (Real.logb 2 (MvPolynomial.eval₂ (NNRat.castHom ℝ) x (SpectralCertificates.OccurrenceFlow.polynomials c root)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.OccurrenceFlow.gateAt",
+        "SpectralCertificates.OccurrenceFlow.logMass",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.all_flow_scores",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.evaluated",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.flowScore",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.localLogMass",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.score_decomposition",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.weightedLogs",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.weighted_single"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.split_binary_entropy",
+      "contract_ids": [
+        "IG.03"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        1126,
+        1136
+      ],
+      "statement_review": "At nonnegative slot masses the zero-extended log-mass reward equals the perspective of the ordinary binary entropy function, including zero mass.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.split_binary_entropy {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :\n  SpectralCertificates.OccurrenceFlow.splitEntropy a b = (a + b) * Real.binEntropy (a / (a + b))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.splitEntropy",
+        "SpectralCertificates.OccurrenceFlow.splitEntropy.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.continuous_logMass",
+      "contract_ids": [
+        "IG.03"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        1175,
+        1188
+      ],
+      "statement_review": "The flow log-mass objective is continuous at all finite gate/slot assignments, including zero slots and zero gate mass.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.continuous_logMass {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n) :\n  Continuous (SpectralCertificates.OccurrenceFlow.logMass c)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Gate",
+        "SpectralCertificates.OccurrenceFlow.GateMass",
+        "SpectralCertificates.OccurrenceFlow.gateAt",
+        "SpectralCertificates.OccurrenceFlow.logMass",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.continuous_split",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.localLogMass",
+        "SpectralCertificates.OccurrenceFlow.Gate.casesOn",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.product",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum",
+        "SpectralCertificates.OccurrenceFlow.logMass._proof_11"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.logMass_concave",
+      "contract_ids": [
+        "IG.03"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        1192,
+        1212
+      ],
+      "statement_review": "The log mass of the sum of nonnegatively scaled flows is at least the corresponding sum of their scaled log masses, hence is concave on each feasible flow polytope.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.logMass_concave {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (f g : SpectralCertificates.OccurrenceFlow.Flow n) (u v : NNReal) :\n  ↑u * SpectralCertificates.OccurrenceFlow.logMass c f + ↑v * SpectralCertificates.OccurrenceFlow.logMass c g ≤\n    SpectralCertificates.OccurrenceFlow.logMass c (u • f + v • g)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Gate",
+        "SpectralCertificates.OccurrenceFlow.GateMass",
+        "SpectralCertificates.OccurrenceFlow.gateAt",
+        "SpectralCertificates.OccurrenceFlow.logMass",
+        "SpectralCertificates.OccurrenceFlow.splitEntropy",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.localLogMass",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.split_scale",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.split_superadd",
+        "SpectralCertificates.OccurrenceFlow.Gate.casesOn",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.product",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum",
+        "SpectralCertificates.OccurrenceFlow.logMass._proof_11",
+        "SpectralCertificates.OccurrenceFlow.logMass_concave._proof_12",
+        "SpectralCertificates.OccurrenceFlow.logMass_concave._proof_13",
+        "SpectralCertificates.OccurrenceFlow.logMass_concave._proof_14"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.entropy_floor_certificate",
+      "contract_ids": [
+        "IG.03"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        1241,
+        1253
+      ],
+      "statement_review": "The sum of mass-weighted integer coefficient-log floors at leaves and twice the smaller mass at sum gates gives a certified lower bound on the exact flow log mass in bits.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.entropy_floor_certificate {d n : ℕ}\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (f : SpectralCertificates.OccurrenceFlow.Flow n) :\n  ∑ i, SpectralCertificates.OccurrenceFlow.gateFloorBound (SpectralCertificates.OccurrenceFlow.gateAt c i) (f i) ≤\n    SpectralCertificates.OccurrenceFlow.logMass c f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Gate",
+        "SpectralCertificates.OccurrenceFlow.gateAt",
+        "SpectralCertificates.OccurrenceFlow.gateFloorBound",
+        "SpectralCertificates.OccurrenceFlow.logMass",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.localLogMass",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.split_lower",
+        "SpectralCertificates.OccurrenceFlow.Gate.casesOn",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.product",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum",
+        "SpectralCertificates.OccurrenceFlow.logMass._proof_11",
+        "SpectralCertificates.OccurrenceFlow.logMass.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.exposed_coefficient_limit",
+      "contract_ids": [
+        "IG.03"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        1333,
+        1362
+      ],
+      "statement_review": "For any real direction and strictly positive prefactor vector, the normalized positive polynomial on the monomial ray converges to the positive sum of all minimizing monomial coefficients weighted at that prefactor.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.exposed_coefficient_limit {d n : ℕ}\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (a w : SpectralCertificates.OccurrenceFlow.Vector d) (ha : ∀ (i : Fin d), 0 < a i) :\n  0 < SpectralCertificates.OccurrenceFlow.faceCoefficient c root a w ∧\n    Filter.Tendsto\n      (fun t =>\n        Real.exp (t * SpectralCertificates.OccurrenceFlow.order c w root) *\n          MvPolynomial.eval₂ (NNRat.castHom ℝ) (fun i => a i * Real.exp (-t * w i))\n            (SpectralCertificates.OccurrenceFlow.polynomials c root))\n      Filter.atTop (nhds (SpectralCertificates.OccurrenceFlow.faceCoefficient c root a w))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Poly",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.directional_order",
+        "SpectralCertificates.OccurrenceFlow.faceCoefficient",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.supportPoints",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.faceTerm",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.faceTerm_pos",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.normalized_expansion"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.binary_face_intercept",
+      "contract_ids": [
+        "IG.03"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        1387,
+        1408
+      ],
+      "statement_review": "Subtracting the base-two directional linear term along the original monomial ray leaves a logarithmic limit equal to the bit logarithm of the actual exposed coefficient.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.binary_face_intercept {d n : ℕ}\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (a w : SpectralCertificates.OccurrenceFlow.Vector d) (ha : ∀ (i : Fin d), 0 < a i) :\n  Filter.Tendsto\n    (fun τ =>\n      Real.logb 2\n          (MvPolynomial.eval₂ (NNRat.castHom ℝ) (fun i => a i * 2 ^ (-(τ * w i)))\n            (SpectralCertificates.OccurrenceFlow.polynomials c root)) +\n        τ * SpectralCertificates.OccurrenceFlow.order c w root)\n    Filter.atTop (nhds (Real.logb 2 (SpectralCertificates.OccurrenceFlow.faceCoefficient c root a w)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.exposed_coefficient_limit",
+        "SpectralCertificates.OccurrenceFlow.faceCoefficient",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.face_eval_pos"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.OccurrenceFlow.exposed_face_entropy",
+      "contract_ids": [
+        "IG.03"
+      ],
+      "group": "OccurrenceFlow",
+      "file": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "lines": [
+        1412,
+        1465
+      ],
+      "statement_review": "The logarithm of the complete exposed coefficient is the attained maximum of the same finite-scale entropy reward restricted to feasible flows of minimum directional weight.",
+      "elaborated_type": "SpectralCertificates.OccurrenceFlow.exposed_face_entropy {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) (a w : SpectralCertificates.OccurrenceFlow.Vector d) (ha : ∀ (i : Fin d), 0 < a i) :\n  IsGreatest\n    ((fun f =>\n        SpectralCertificates.OccurrenceFlow.logMass c f +\n          SpectralCertificates.OccurrenceFlow.flowPoint c f ⬝ᵥ fun i => Real.logb 2 (a i)) ''\n      {f |\n        f ∈ SpectralCertificates.OccurrenceFlow.feasible c (Pi.single root 1) ∧\n          SpectralCertificates.OccurrenceFlow.flowPoint c f ⬝ᵥ w = SpectralCertificates.OccurrenceFlow.order c w root})\n    (Real.logb 2 (SpectralCertificates.OccurrenceFlow.faceCoefficient c root a w))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.GateMass",
+        "SpectralCertificates.OccurrenceFlow.Hypograph",
+        "SpectralCertificates.OccurrenceFlow.Poly",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.continuous_logMass",
+        "SpectralCertificates.OccurrenceFlow.entropy_variational",
+        "SpectralCertificates.OccurrenceFlow.explicit_projection",
+        "SpectralCertificates.OccurrenceFlow.exposed_coefficient_limit",
+        "SpectralCertificates.OccurrenceFlow.faceCoefficient",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.OccurrenceFlow.flow_compact",
+        "SpectralCertificates.OccurrenceFlow.flow_duality",
+        "SpectralCertificates.OccurrenceFlow.gateAt",
+        "SpectralCertificates.OccurrenceFlow.logMass",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.compact_penalty",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.face_eval_pos",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.face_log_input",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.leafVector",
+        "SpectralCertificates.OccurrenceFlow.exposed_face_entropy._proof_12",
+        "SpectralCertificates.OccurrenceFlow.exposed_face_entropy._proof_13"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.natural_monomial",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        21,
+        26
+      ],
+      "statement_review": "For a nonnegative integral exponent and positive input the generalized monomial equals the actual product of natural coordinate powers.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.natural_monomial {d : ℕ} (b : SpectralCertificates.OccurrenceFlow.Exponent d)\n  (x : SpectralCertificates.OccurrenceFlow.Vector d) (hx : ∀ (i : Fin d), 0 < x i) :\n  SpectralCertificates.PositiveRate.monomial (SpectralCertificates.OccurrenceFlow.point b) x = ∏ i, x i ^ b i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.OccurrenceFlow.point.eq_1",
+        "SpectralCertificates.PositiveRate.monomial.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.minimumCoefficient_pos",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        42,
+        47
+      ],
+      "statement_review": "The source positive polynomial has a strictly positive smallest nonzero coefficient.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.minimumCoefficient_pos {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) : 0 < SpectralCertificates.PositiveRate.minimumCoefficient c root",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.PositiveRate.minimumCoefficient",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.support_nonempty"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.projected_lower",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        58,
+        71
+      ],
+      "statement_review": "Every exponent in the actual projected Newton body bounds the positive source polynomial below by its monomial times the minimum source coefficient.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.projected_lower {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) {v : SpectralCertificates.OccurrenceFlow.Vector d}\n  (hv : v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1))\n  (x : SpectralCertificates.OccurrenceFlow.Vector d) (hx : ∀ (i : Fin d), 0 < x i) :\n  SpectralCertificates.PositiveRate.minimumCoefficient c root * SpectralCertificates.PositiveRate.monomial v x ≤\n    SpectralCertificates.PositiveRate.value (SpectralCertificates.OccurrenceFlow.polynomials c root) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Hypograph",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.directional_order",
+        "SpectralCertificates.OccurrenceFlow.flow_duality",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.OccurrenceFlow.supportPoints",
+        "SpectralCertificates.PositiveRate.minimumCoefficient",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.value",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.coefficient_le"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.feasible_rate",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        91,
+        117
+      ],
+      "statement_review": "Any feasible projected exponent below α gives the uniform power estimate with exponent the sum of its componentwise slack and constant the inverse least source coefficient.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.feasible_rate {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α v : SpectralCertificates.OccurrenceFlow.Vector d)\n  (hv : v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1)) (hα : v ≤ α)\n  (x : SpectralCertificates.OccurrenceFlow.Vector d) (hx : ∀ (i : Fin d), 0 < x i) :\n  SpectralCertificates.PositiveRate.monomial α x /\n      SpectralCertificates.PositiveRate.value (SpectralCertificates.OccurrenceFlow.polynomials c root) x ≤\n    (SpectralCertificates.PositiveRate.minimumCoefficient c root)⁻¹ *\n      SpectralCertificates.PositiveRate.radius x ^ ∑ i, (α i - v i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.minimumCoefficient",
+        "SpectralCertificates.PositiveRate.minimumCoefficient_pos",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.projected_lower",
+        "SpectralCertificates.PositiveRate.radius",
+        "SpectralCertificates.PositiveRate.value",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.coord_le_radius",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.radius_pos",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.value_pos",
+        "SpectralCertificates.PositiveRate.monomial.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.leadingCoefficient_pos",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        137,
+        146
+      ],
+      "statement_review": "The sum of the coefficients of all minimizing monomials is strictly positive for every direction.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.leadingCoefficient_pos {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) (w : SpectralCertificates.OccurrenceFlow.Vector d) :\n  0 < SpectralCertificates.PositiveRate.leadingCoefficient c root w",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.directional_order",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.supportPoints",
+        "SpectralCertificates.PositiveRate.leadingCoefficient"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.ray_limit",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        173,
+        180
+      ],
+      "statement_review": "After compensation by the directional gap the actual quotient on the monomial ray converges to the reciprocal of the entire exposed coefficient.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.ray_limit {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) (α w : SpectralCertificates.OccurrenceFlow.Vector d) :\n  Filter.Tendsto\n    (fun t =>\n      Real.exp (t * (α ⬝ᵥ w - SpectralCertificates.OccurrenceFlow.order c w root)) *\n        (SpectralCertificates.PositiveRate.monomial α (SpectralCertificates.PositiveRate.ray w t) /\n          SpectralCertificates.PositiveRate.value (SpectralCertificates.OccurrenceFlow.polynomials c root)\n            (SpectralCertificates.PositiveRate.ray w t)))\n    Filter.atTop (nhds (SpectralCertificates.PositiveRate.leadingCoefficient c root w)⁻¹)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.PositiveRate.leadingCoefficient",
+        "SpectralCertificates.PositiveRate.leadingCoefficient_pos",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.ray",
+        "SpectralCertificates.PositiveRate.value",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.monomial_ray",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.normalized_value"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.feasible_hasRate",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        187,
+        191
+      ],
+      "statement_review": "Every source-feasible Newton slack gives a uniform rate on the whole positive unit box.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.feasible_hasRate {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α v : SpectralCertificates.OccurrenceFlow.Vector d)\n  (hv : v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1)) (hα : v ≤ α) :\n  SpectralCertificates.PositiveRate.HasRate c root α (∑ i, (α i - v i))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.HasRate",
+        "SpectralCertificates.PositiveRate.feasible_rate",
+        "SpectralCertificates.PositiveRate.minimumCoefficient",
+        "SpectralCertificates.PositiveRate.minimumCoefficient_pos",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.radius",
+        "SpectralCertificates.PositiveRate.value"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.rate_le_direction",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        207,
+        228
+      ],
+      "statement_review": "Any nonnegative box rate bounds the achievable rate along each normalized dual direction with coordinates at least one.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.rate_le_direction {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α w : SpectralCertificates.OccurrenceFlow.Vector d) (hw : ∀ (i : Fin d), 1 ≤ w i) {δ : ℝ} (hδ : 0 ≤ δ)\n  (h : SpectralCertificates.PositiveRate.HasRate c root α δ) :\n  δ ≤ α ⬝ᵥ w - SpectralCertificates.OccurrenceFlow.order c w root",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.PositiveRate.HasRate",
+        "SpectralCertificates.PositiveRate.leadingCoefficient",
+        "SpectralCertificates.PositiveRate.leadingCoefficient_pos",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.radius",
+        "SpectralCertificates.PositiveRate.ray",
+        "SpectralCertificates.PositiveRate.ray_limit",
+        "SpectralCertificates.PositiveRate.value",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.radius_pos",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.ray_box",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.ray_radius"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.sharp_at_certificate",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        231,
+        236
+      ],
+      "statement_review": "When a source-feasible projection and a dual direction attain matching slack, their common value is the greatest nonnegative uniform rate on the whole box.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.sharp_at_certificate {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α v w : SpectralCertificates.OccurrenceFlow.Vector d)\n  (hv : v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1)) (hα : v ≤ α)\n  (hw : ∀ (i : Fin d), 1 ≤ w i)\n  (equal : ∑ i, (α i - v i) = α ⬝ᵥ w - SpectralCertificates.OccurrenceFlow.order c w root) :\n  IsGreatest {δ | 0 ≤ δ ∧ SpectralCertificates.PositiveRate.HasRate c root α δ} (∑ i, (α i - v i))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.HasRate",
+        "SpectralCertificates.PositiveRate.feasible_hasRate",
+        "SpectralCertificates.PositiveRate.rate_le_direction"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.zero_gap_limit",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        239,
+        243
+      ],
+      "statement_review": "A direction with zero exponent gap gives a strictly positive finite limit of the quotient on its monomial ray.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.zero_gap_limit {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) (α w : SpectralCertificates.OccurrenceFlow.Vector d)\n  (h : α ⬝ᵥ w = SpectralCertificates.OccurrenceFlow.order c w root) :\n  Filter.Tendsto\n      (fun t =>\n        SpectralCertificates.PositiveRate.monomial α (SpectralCertificates.PositiveRate.ray w t) /\n          SpectralCertificates.PositiveRate.value (SpectralCertificates.OccurrenceFlow.polynomials c root)\n            (SpectralCertificates.PositiveRate.ray w t))\n      Filter.atTop (nhds (SpectralCertificates.PositiveRate.leadingCoefficient c root w)⁻¹) ∧\n    0 < (SpectralCertificates.PositiveRate.leadingCoefficient c root w)⁻¹",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.PositiveRate.leadingCoefficient",
+        "SpectralCertificates.PositiveRate.leadingCoefficient_pos",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.ray",
+        "SpectralCertificates.PositiveRate.ray_limit",
+        "SpectralCertificates.PositiveRate.value"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.outside_ray",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        246,
+        263
+      ],
+      "statement_review": "A strictly positive direction with exponent below the source order yields an actual ray to the origin on which the quotient diverges to infinity.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.outside_ray {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) (α w : SpectralCertificates.OccurrenceFlow.Vector d) (hw : ∀ (i : Fin d), 0 < w i)\n  (h : α ⬝ᵥ w < SpectralCertificates.OccurrenceFlow.order c w root) :\n  (∀ (i : Fin d), Filter.Tendsto (fun t => SpectralCertificates.PositiveRate.ray w t i) Filter.atTop (nhds 0)) ∧\n    Filter.Tendsto\n      (fun t =>\n        SpectralCertificates.PositiveRate.monomial α (SpectralCertificates.PositiveRate.ray w t) /\n          SpectralCertificates.PositiveRate.value (SpectralCertificates.OccurrenceFlow.polynomials c root)\n            (SpectralCertificates.PositiveRate.ray w t))\n      Filter.atTop Filter.atTop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.PositiveRate.leadingCoefficient",
+        "SpectralCertificates.PositiveRate.leadingCoefficient_pos",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.ray",
+        "SpectralCertificates.PositiveRate.ray_limit",
+        "SpectralCertificates.PositiveRate.value"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.positive_rate_vanishes",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        271,
+        285
+      ],
+      "statement_review": "A positive achieved uniform power rate implies uniform vanishing of the quotient as the box radius goes to zero.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.positive_rate_vanishes {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α : SpectralCertificates.OccurrenceFlow.Vector d) {δ : ℝ} (hδ : 0 < δ)\n  (h : SpectralCertificates.PositiveRate.HasRate c root α δ) :\n  SpectralCertificates.PositiveRate.UniformVanishes c root α",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.PositiveRate.HasRate",
+        "SpectralCertificates.PositiveRate.UniformVanishes",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.radius",
+        "SpectralCertificates.PositiveRate.value",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.radius_pos"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.zero_gap_not_vanishing",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        288,
+        300
+      ],
+      "statement_review": "A normalized zero-gap direction obstructs uniform vanishing on the box.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.zero_gap_not_vanishing {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α w : SpectralCertificates.OccurrenceFlow.Vector d) (hw : ∀ (i : Fin d), 1 ≤ w i)\n  (he : α ⬝ᵥ w = SpectralCertificates.OccurrenceFlow.order c w root) :\n  ¬SpectralCertificates.PositiveRate.UniformVanishes c root α",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.PositiveRate.UniformVanishes",
+        "SpectralCertificates.PositiveRate.leadingCoefficient",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.radius",
+        "SpectralCertificates.PositiveRate.ray",
+        "SpectralCertificates.PositiveRate.value",
+        "SpectralCertificates.PositiveRate.zero_gap_limit",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.ray_box",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.ray_radius"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.vanishes_iff_positive",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        302,
+        313
+      ],
+      "statement_review": "For matching source primal/dual witnesses the quotient vanishes uniformly exactly when the common optimal slack is positive.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.vanishes_iff_positive {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α v w : SpectralCertificates.OccurrenceFlow.Vector d)\n  (hv : v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1)) (hα : v ≤ α)\n  (hw : ∀ (i : Fin d), 1 ≤ w i)\n  (equal : ∑ i, (α i - v i) = α ⬝ᵥ w - SpectralCertificates.OccurrenceFlow.order c w root) :\n  SpectralCertificates.PositiveRate.UniformVanishes c root α ↔ 0 < ∑ i, (α i - v i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.UniformVanishes",
+        "SpectralCertificates.PositiveRate.feasible_hasRate",
+        "SpectralCertificates.PositiveRate.positive_rate_vanishes",
+        "SpectralCertificates.PositiveRate.zero_gap_not_vanishing"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.dual_direction_of_bound",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        426,
+        519
+      ],
+      "statement_review": "A sharp upper bound on all feasible primal slacks yields a dual direction with coordinate lower bounds and directional gap at most the proposed bound.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.dual_direction_of_bound {d n : ℕ}\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α : SpectralCertificates.OccurrenceFlow.Vector d) (Δ : ℝ)\n  (hmax : ∀ y ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1), y ≤ α → ∑ i, (α i - y i) ≤ Δ) :\n  ∃ w, (∀ (i : Fin d), 1 ≤ w i) ∧ α ⬝ᵥ w - SpectralCertificates.OccurrenceFlow.order c w root ≤ Δ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.directional_order",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.OccurrenceFlow.root_newton",
+        "SpectralCertificates.OccurrenceFlow.supportPoints",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.finite_feasibility",
+        "SpectralCertificates.PositiveRate.dual_direction_of_bound._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.optimal_certificate",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        522,
+        539
+      ],
+      "statement_review": "Mere primal feasibility gives a maximizing projected exponent and a matching minimizing real direction on the actual positive circuit.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.optimal_certificate {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α : SpectralCertificates.OccurrenceFlow.Vector d)\n  (feasible : ∃ v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1), v ≤ α) :\n  ∃ v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1),\n    ∃ w,\n      v ≤ α ∧ (∀ (i : Fin d), 1 ≤ w i) ∧ ∑ i, (α i - v i) = α ⬝ᵥ w - SpectralCertificates.OccurrenceFlow.order c w root",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.newton",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.OccurrenceFlow.root_newton",
+        "SpectralCertificates.OccurrenceFlow.supportPoints",
+        "SpectralCertificates.PositiveRate.dual_direction_of_bound",
+        "SpectralCertificates.PositiveRate.feasible_hasRate",
+        "SpectralCertificates.PositiveRate.rate_le_direction"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.infeasible_diverges",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        542,
+        550
+      ],
+      "statement_review": "An empty Newton feasibility region produces a normalized dual direction of gap at most −1 and an explicit positive monomial ray tending to the origin on which the quotient diverges.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.infeasible_diverges {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) (α : SpectralCertificates.OccurrenceFlow.Vector d)\n  (infeasible : ¬∃ v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1), v ≤ α) :\n  ∃ w,\n    (∀ (i : Fin d), 1 ≤ w i) ∧\n      α ⬝ᵥ w - SpectralCertificates.OccurrenceFlow.order c w root ≤ -1 ∧\n        (∀ (i : Fin d), Filter.Tendsto (fun t => SpectralCertificates.PositiveRate.ray w t i) Filter.atTop (nhds 0)) ∧\n          Filter.Tendsto\n            (fun t =>\n              SpectralCertificates.PositiveRate.monomial α (SpectralCertificates.PositiveRate.ray w t) /\n                SpectralCertificates.PositiveRate.value (SpectralCertificates.OccurrenceFlow.polynomials c root)\n                  (SpectralCertificates.PositiveRate.ray w t))\n            Filter.atTop Filter.atTop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.dual_direction_of_bound",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.outside_ray",
+        "SpectralCertificates.PositiveRate.ray",
+        "SpectralCertificates.PositiveRate.value"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.rational_optimal_certificate",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        606,
+        713
+      ],
+      "statement_review": "For original integral numerator exponents the optimizer can be chosen with rational support weights, projection and a matching rational dual direction.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.rational_optimal_certificate {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α : SpectralCertificates.OccurrenceFlow.Exponent d)\n  (feasible :\n    ∃ v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1),\n      v ≤ SpectralCertificates.OccurrenceFlow.point α) :\n  ∃ m v w,\n    (∀ (b : { x // x ∈ MvPolynomial.support (SpectralCertificates.OccurrenceFlow.polynomials c root) }), 0 ≤ m b) ∧\n      ∑ b, m b = 1 ∧\n        (∀ (i : Fin d), v i = ∑ b, m b * ↑(↑b i)) ∧\n          (fun i => ↑(v i)) ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1) ∧\n            (∀ (i : Fin d), v i ≤ ↑(α i)) ∧\n              (∀ (i : Fin d), 1 ≤ w i) ∧\n                ∑ i, (↑(α i) - ↑(v i)) =\n                  (SpectralCertificates.OccurrenceFlow.point α ⬝ᵥ fun i => ↑(w i)) -\n                    SpectralCertificates.OccurrenceFlow.order c (fun i => ↑(w i)) root",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.directional_order",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.OccurrenceFlow.root_newton",
+        "SpectralCertificates.OccurrenceFlow.supportPoints",
+        "SpectralCertificates.PositiveRate.feasible_hasRate",
+        "SpectralCertificates.PositiveRate.instFintypeRateRow",
+        "SpectralCertificates.PositiveRate.optimal_certificate",
+        "SpectralCertificates.PositiveRate.rate_le_direction",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.rationalize_rows",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.support_mixture",
+        "SpectralCertificates.PositiveRate.rational_optimal_certificate.match_1",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.casesOn",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.coordinate",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.direction",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.lower",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.optimal",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.positive",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.upper"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.rational_outside_direction",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        716,
+        751
+      ],
+      "statement_review": "When integral source data are infeasible there is a rational direction with every component at least one and gap at most −1.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.rational_outside_direction {d n : ℕ}\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α : SpectralCertificates.OccurrenceFlow.Exponent d)\n  (infeasible :\n    ¬∃ v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1),\n        v ≤ SpectralCertificates.OccurrenceFlow.point α) :\n  ∃ w,\n    (∀ (i : Fin d), 1 ≤ w i) ∧\n      (SpectralCertificates.OccurrenceFlow.point α ⬝ᵥ fun i => ↑(w i)) -\n          SpectralCertificates.OccurrenceFlow.order c (fun i => ↑(w i)) root ≤\n        -1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.directional_order",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.OccurrenceFlow.supportPoints",
+        "SpectralCertificates.PositiveRate.dual_direction_of_bound",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.rationalize_rows"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.rational_flow_system",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        804,
+        868
+      ],
+      "statement_review": "The mass, ordered-slot and exponent coordinates of the actual circuit are given by one finite set of rational linear equations and projection rows, valid at all targets.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.rational_flow_system {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) :\n  ∃ A B L,\n    ∀ (f : SpectralCertificates.OccurrenceFlow.Flow n),\n      (f ∈ SpectralCertificates.OccurrenceFlow.feasible c (Pi.single root 1) ↔\n          ∀ (i : Fin n ⊕ Fin n × Bool),\n            (SpectralCertificates.PositiveRate.evaluateRow (SpectralCertificates.PositiveRate.flowEntries f)) (A i) =\n              ↑(B i)) ∧\n        ∀ (k : Fin d),\n          (SpectralCertificates.PositiveRate.evaluateRow (SpectralCertificates.PositiveRate.flowEntries f)) (L k) =\n            SpectralCertificates.OccurrenceFlow.flowPoint c f k",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Gate",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.OccurrenceFlow.gateAt",
+        "SpectralCertificates.OccurrenceFlow.incoming",
+        "SpectralCertificates.OccurrenceFlow.sends",
+        "SpectralCertificates.OccurrenceFlow.slotLaw",
+        "SpectralCertificates.PositiveRate.evaluateRow",
+        "SpectralCertificates.PositiveRate.flowEntries",
+        "_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.leafVector",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.evaluate_unit",
+        "SpectralCertificates.OccurrenceFlow.Gate.casesOn",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.product",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum",
+        "SpectralCertificates.PositiveRate.rational_flow_system._proof_5",
+        "SpectralCertificates.PositiveRate.rational_flow_system._proof_6",
+        "SpectralCertificates.PositiveRate.rational_flow_system.match_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.rational_flow_fiber",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        872,
+        905
+      ],
+      "statement_review": "Every rational feasible projected exponent of the original unit-root circuit has an actual rational assignment to all gate masses and ordered slots satisfying the same source equations.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.rational_flow_fiber {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) (v : Fin d → ℚ)\n  (h : (fun i => ↑(v i)) ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1)) :\n  ∃ q,\n    SpectralCertificates.PositiveRate.castFlow q ∈ SpectralCertificates.OccurrenceFlow.feasible c (Pi.single root 1) ∧\n      SpectralCertificates.OccurrenceFlow.flowPoint c (SpectralCertificates.PositiveRate.castFlow q) = fun i => ↑(v i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.explicit_projection",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.castFlow",
+        "SpectralCertificates.PositiveRate.evaluateRow",
+        "SpectralCertificates.PositiveRate.flowEntries",
+        "SpectralCertificates.PositiveRate.rational_flow_system",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.rationalize_equations",
+        "SpectralCertificates.PositiveRate.castFlow._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.rational_flow_optimum",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        909,
+        921
+      ],
+      "statement_review": "For any feasible integral numerator exponent, rational original circuit gate and slot masses and a rational dual direction attain the exact greatest uniform exponent.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.rational_flow_optimum {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α : SpectralCertificates.OccurrenceFlow.Exponent d)\n  (hf :\n    ∃ v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1),\n      v ≤ SpectralCertificates.OccurrenceFlow.point α) :\n  ∃ q v w,\n    SpectralCertificates.PositiveRate.castFlow q ∈ SpectralCertificates.OccurrenceFlow.feasible c (Pi.single root 1) ∧\n      (SpectralCertificates.OccurrenceFlow.flowPoint c (SpectralCertificates.PositiveRate.castFlow q) = fun i =>\n          ↑(v i)) ∧\n        (∀ (i : Fin d), v i ≤ ↑(α i)) ∧\n          (∀ (i : Fin d), 1 ≤ w i) ∧\n            ∑ i, (↑(α i) - ↑(v i)) =\n                (SpectralCertificates.OccurrenceFlow.point α ⬝ᵥ fun i => ↑(w i)) -\n                  SpectralCertificates.OccurrenceFlow.order c (fun i => ↑(w i)) root ∧\n              IsGreatest\n                {δ |\n                  0 ≤ δ ∧\n                    SpectralCertificates.PositiveRate.HasRate c root (SpectralCertificates.OccurrenceFlow.point α) δ}\n                (∑ i, (↑(α i) - ↑(v i)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.HasRate",
+        "SpectralCertificates.PositiveRate.castFlow",
+        "SpectralCertificates.PositiveRate.rational_flow_fiber",
+        "SpectralCertificates.PositiveRate.rational_optimal_certificate",
+        "SpectralCertificates.PositiveRate.sharp_at_certificate"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.bounded_iff_all_positive",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        946,
+        964
+      ],
+      "statement_review": "A monomial quotient is bounded on the full positive unit box exactly when its numerator order is at least the source's denominator order on every strictly positive direction.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.bounded_iff_all_positive {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α : SpectralCertificates.OccurrenceFlow.Vector d) :\n  SpectralCertificates.PositiveRate.HasRate c root α 0 ↔\n    ∀ (w : SpectralCertificates.OccurrenceFlow.Vector d),\n      (∀ (i : Fin d), 0 < w i) → SpectralCertificates.OccurrenceFlow.order c w root ≤ α ⬝ᵥ w",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.HasRate",
+        "SpectralCertificates.PositiveRate.feasible_hasRate",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.outside_ray",
+        "SpectralCertificates.PositiveRate.radius",
+        "SpectralCertificates.PositiveRate.ray",
+        "SpectralCertificates.PositiveRate.value",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.feasible_of_directions",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.positive_ray_enters_box",
+        "SpectralCertificates.PositiveRate.radius._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.vanishes_iff_all_positive",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        968,
+        988
+      ],
+      "statement_review": "Uniform vanishing of a monomial quotient is equivalent to strictly greater numerator order on every strictly positive direction.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.vanishes_iff_all_positive {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α : SpectralCertificates.OccurrenceFlow.Vector d) :\n  SpectralCertificates.PositiveRate.UniformVanishes c root α ↔\n    ∀ (w : SpectralCertificates.OccurrenceFlow.Vector d),\n      (∀ (i : Fin d), 0 < w i) → SpectralCertificates.OccurrenceFlow.order c w root < α ⬝ᵥ w",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.UniformVanishes",
+        "SpectralCertificates.PositiveRate.leadingCoefficient",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.optimal_certificate",
+        "SpectralCertificates.PositiveRate.outside_ray",
+        "SpectralCertificates.PositiveRate.radius",
+        "SpectralCertificates.PositiveRate.ray",
+        "SpectralCertificates.PositiveRate.value",
+        "SpectralCertificates.PositiveRate.vanishes_iff_positive",
+        "SpectralCertificates.PositiveRate.zero_gap_limit",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.feasible_of_directions",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.positive_ray_enters_box"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.numerator_rate_iff",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        1011,
+        1052
+      ],
+      "statement_review": "Any real box rate works for a positive polynomial numerator exactly when it works for every actual numerator monomial; the empty-support zero numerator satisfies every rate.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.numerator_rate_iff {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n) (P : SpectralCertificates.OccurrenceFlow.Poly d)\n  (δ : ℝ) :\n  SpectralCertificates.PositiveRate.PolynomialHasRate c root P δ ↔\n    ∀ b ∈ MvPolynomial.support P,\n      SpectralCertificates.PositiveRate.HasRate c root (SpectralCertificates.OccurrenceFlow.point b) δ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Poly",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.PositiveRate.HasRate",
+        "SpectralCertificates.PositiveRate.PolynomialHasRate",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.radius",
+        "SpectralCertificates.PositiveRate.value",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.expansion",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.positive_coefficient",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.radius_pos",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.term_bound",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.value_pos"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.numerator_optimum",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        1064,
+        1085
+      ],
+      "statement_review": "For a nonzero positive polynomial whose terms are all feasible, the greatest uniform rate is the smallest of the optimal monomial rates and is attained by a monomial in its actual support.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.numerator_optimum {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n) (P : SpectralCertificates.OccurrenceFlow.Poly d)\n  (hn : P ≠ 0)\n  (admitted :\n    ∀ b ∈ MvPolynomial.support P,\n      ∃ v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1),\n        v ≤ SpectralCertificates.OccurrenceFlow.point b) :\n  ∃ b ∈ MvPolynomial.support P,\n    ∃ Δ,\n      IsGreatest\n          {δ | 0 ≤ δ ∧ SpectralCertificates.PositiveRate.HasRate c root (SpectralCertificates.OccurrenceFlow.point b) δ}\n          Δ ∧\n        IsGreatest {δ | 0 ≤ δ ∧ SpectralCertificates.PositiveRate.PolynomialHasRate c root P δ} Δ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Poly",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.HasRate",
+        "SpectralCertificates.PositiveRate.PolynomialHasRate",
+        "SpectralCertificates.PositiveRate.numerator_rate_iff",
+        "SpectralCertificates.PositiveRate.optimal_certificate",
+        "SpectralCertificates.PositiveRate.sharp_at_certificate",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.weaker_rate"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.numerator_outside",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        1089,
+        1102
+      ],
+      "statement_review": "One infeasible monomial with a nonzero coefficient in a positive numerator gives a positive ray to the origin on which the full quotient diverges.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.numerator_outside {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) (P : SpectralCertificates.OccurrenceFlow.Poly d) (b : SpectralCertificates.OccurrenceFlow.Exponent d)\n  (hb : b ∈ MvPolynomial.support P)\n  (outside :\n    ¬∃ v ∈ SpectralCertificates.OccurrenceFlow.projected c (Pi.single root 1),\n        v ≤ SpectralCertificates.OccurrenceFlow.point b) :\n  ∃ w,\n    (∀ (i : Fin d), 1 ≤ w i) ∧\n      (∀ (i : Fin d), Filter.Tendsto (fun t => SpectralCertificates.PositiveRate.ray w t i) Filter.atTop (nhds 0)) ∧\n        Filter.Tendsto\n          (fun t =>\n            SpectralCertificates.PositiveRate.value P (SpectralCertificates.PositiveRate.ray w t) /\n              SpectralCertificates.PositiveRate.value (SpectralCertificates.OccurrenceFlow.polynomials c root)\n                (SpectralCertificates.PositiveRate.ray w t))\n          Filter.atTop Filter.atTop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Poly",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.infeasible_diverges",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.ray",
+        "SpectralCertificates.PositiveRate.value",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.positive_coefficient",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.term_bound",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.value_pos"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.numerator_vanishes_iff",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        1111,
+        1159
+      ],
+      "statement_review": "A positive polynomial quotient vanishes uniformly exactly when each monomial with nonzero numerator coefficient does; finite support supplies a single neighborhood for all terms.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.numerator_vanishes_iff {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (P : SpectralCertificates.OccurrenceFlow.Poly d) :\n  SpectralCertificates.PositiveRate.PolynomialVanishes c root P ↔\n    ∀ b ∈ MvPolynomial.support P,\n      SpectralCertificates.PositiveRate.UniformVanishes c root (SpectralCertificates.OccurrenceFlow.point b)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Poly",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.PositiveRate.PolynomialVanishes",
+        "SpectralCertificates.PositiveRate.UniformVanishes",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.radius",
+        "SpectralCertificates.PositiveRate.value",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.expansion",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.positive_coefficient",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.term_bound",
+        "_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.value_pos"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.numerator_positive_directions",
+      "contract_ids": [
+        "IG.02"
+      ],
+      "group": "PositiveRate",
+      "file": "formal/SpectralCertificates/PositiveRate.lean",
+      "lines": [
+        1169,
+        1181
+      ],
+      "statement_review": "For an arbitrary nonzero positive polynomial numerator, comparison of the two original directional orders at all strictly positive weights characterizes boundedness, and strict comparison characterizes uniform vanishing.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.numerator_positive_directions {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n) (P : SpectralCertificates.OccurrenceFlow.Poly d)\n  (hn : P ≠ 0) :\n  (SpectralCertificates.PositiveRate.PolynomialHasRate c root P 0 ↔\n      ∀ (w : SpectralCertificates.OccurrenceFlow.Vector d),\n        (∀ (i : Fin d), 0 < w i) →\n          SpectralCertificates.OccurrenceFlow.order c w root ≤\n            SpectralCertificates.PositiveRate.numeratorOrder P hn w) ∧\n    (SpectralCertificates.PositiveRate.PolynomialVanishes c root P ↔\n      ∀ (w : SpectralCertificates.OccurrenceFlow.Vector d),\n        (∀ (i : Fin d), 0 < w i) →\n          SpectralCertificates.OccurrenceFlow.order c w root < SpectralCertificates.PositiveRate.numeratorOrder P hn w)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Poly",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.PositiveRate.HasRate",
+        "SpectralCertificates.PositiveRate.PolynomialHasRate",
+        "SpectralCertificates.PositiveRate.PolynomialVanishes",
+        "SpectralCertificates.PositiveRate.UniformVanishes",
+        "SpectralCertificates.PositiveRate.numeratorOrder",
+        "SpectralCertificates.PositiveRate.numerator_rate_iff",
+        "SpectralCertificates.PositiveRate.numerator_vanishes_iff",
+        "SpectralCertificates.PositiveRate.numeratorOrder._proof_5",
+        "SpectralCertificates.PositiveRate.numerator_positive_directions._proof_6",
+        "SpectralCertificates.PositiveRate.numerator_positive_directions._proof_7",
+        "SpectralCertificates.PositiveRate.numerator_positive_directions._proof_8",
+        "SpectralCertificates.PositiveRate.numerator_positive_directions._proof_9"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.exact_log_infimum",
+      "contract_ids": [
+        "IG.04"
+      ],
+      "group": "FiniteScale",
+      "file": "formal/SpectralCertificates/FiniteScale.lean",
+      "lines": [
+        251,
+        265
+      ],
+      "statement_review": "At every nonnegative prescribed rate with nonempty feasible face, a source flow attains maximal entropy and its objective is the greatest lower bound of the true logarithmic objective over all nonnegative log inputs.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.exact_log_infimum {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α : SpectralCertificates.OccurrenceFlow.Vector d) (δ : ℝ) (hδ : 0 ≤ δ)\n  (non : (SpectralCertificates.PositiveRate.rateFace c root α δ).Nonempty) :\n  ∃ f ∈ SpectralCertificates.PositiveRate.rateFace c root α δ,\n    IsGreatest (SpectralCertificates.OccurrenceFlow.logMass c '' SpectralCertificates.PositiveRate.rateFace c root α δ)\n        (SpectralCertificates.OccurrenceFlow.logMass c f) ∧\n      IsGLB (SpectralCertificates.PositiveRate.dualLog c root α δ '' {u | 0 ≤ u})\n        (SpectralCertificates.OccurrenceFlow.logMass c f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.GateMass",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.continuous_logMass",
+        "SpectralCertificates.OccurrenceFlow.logMass",
+        "SpectralCertificates.PositiveRate.dualLog",
+        "SpectralCertificates.PositiveRate.rateFace",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.Score",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.belowScores",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.face_compact",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.face_lower",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.strict_upper_log",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.target",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.target_iff",
+        "SpectralCertificates.PositiveRate.exact_log_infimum.match_1",
+        "SpectralCertificates.PositiveRate.exact_log_infimum.match_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.optimal_finite_constant",
+      "contract_ids": [
+        "IG.04"
+      ],
+      "group": "FiniteScale",
+      "file": "formal/SpectralCertificates/FiniteScale.lean",
+      "lines": [
+        328,
+        349
+      ],
+      "statement_review": "On the entire positive unit box the least uniform multiplicative constant at a feasible real rate is exactly two raised to minus the maximal source flow log mass. The maximizing flow exists.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.optimal_finite_constant {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α : SpectralCertificates.OccurrenceFlow.Vector d) (δ : ℝ) (hδ : 0 ≤ δ)\n  (non : (SpectralCertificates.PositiveRate.rateFace c root α δ).Nonempty) :\n  ∃ f ∈ SpectralCertificates.PositiveRate.rateFace c root α δ,\n    IsGreatest (SpectralCertificates.OccurrenceFlow.logMass c '' SpectralCertificates.PositiveRate.rateFace c root α δ)\n        (SpectralCertificates.OccurrenceFlow.logMass c f) ∧\n      IsLUB (SpectralCertificates.PositiveRate.finiteRatio c root α δ '' {x | ∀ (i : Fin d), 0 < x i ∧ x i ≤ 1})\n        (2 ^ (-SpectralCertificates.OccurrenceFlow.logMass c f))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.logMass",
+        "SpectralCertificates.PositiveRate.dualLog",
+        "SpectralCertificates.PositiveRate.exact_log_infimum",
+        "SpectralCertificates.PositiveRate.finiteRatio",
+        "SpectralCertificates.PositiveRate.rateFace",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput_box",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput_covers",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.box_pos",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.face_lower",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.ratio_dual",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unitBox"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.primal_dual_interval",
+      "contract_ids": [
+        "IG.04"
+      ],
+      "group": "FiniteScale",
+      "file": "formal/SpectralCertificates/FiniteScale.lean",
+      "lines": [
+        353,
+        360
+      ],
+      "statement_review": "A lower entropy bound from an actual feasible flow and an upper dual value at an actual nonnegative log input enclose the true sharp multiplicative constant in the corresponding base-two interval.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.primal_dual_interval {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α : SpectralCertificates.OccurrenceFlow.Vector d) (δ : ℝ) (hδ : 0 ≤ δ)\n  {f : SpectralCertificates.OccurrenceFlow.Flow n} (hf : f ∈ SpectralCertificates.PositiveRate.rateFace c root α δ)\n  (u : SpectralCertificates.OccurrenceFlow.Vector d) (hu : 0 ≤ u) {L U : ℝ}\n  (lower : L ≤ SpectralCertificates.OccurrenceFlow.logMass c f)\n  (upper : SpectralCertificates.PositiveRate.dualLog c root α δ u ≤ U) :\n  ∃ C,\n    IsLUB (SpectralCertificates.PositiveRate.finiteRatio c root α δ '' {x | ∀ (i : Fin d), 0 < x i ∧ x i ≤ 1}) C ∧\n      2 ^ (-U) ≤ C ∧ C ≤ 2 ^ (-L)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.logMass",
+        "SpectralCertificates.PositiveRate.dualLog",
+        "SpectralCertificates.PositiveRate.finiteRatio",
+        "SpectralCertificates.PositiveRate.optimal_finite_constant",
+        "SpectralCertificates.PositiveRate.rateFace",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.face_lower"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.empty_face_unbounded",
+      "contract_ids": [
+        "IG.04"
+      ],
+      "group": "FiniteScale",
+      "file": "formal/SpectralCertificates/FiniteScale.lean",
+      "lines": [
+        364,
+        380
+      ],
+      "statement_review": "If the prescribed nonnegative rate has an empty feasible flow face, every proposed finite upper bound for the normalized source quotient fails at a positive box input.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.empty_face_unbounded {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α : SpectralCertificates.OccurrenceFlow.Vector d) (δ : ℝ) (hδ : 0 ≤ δ)\n  (empty : ¬(SpectralCertificates.PositiveRate.rateFace c root α δ).Nonempty) (B : ℝ) :\n  ∃ x, (∀ (i : Fin d), 0 < x i ∧ x i ≤ 1) ∧ B < SpectralCertificates.PositiveRate.finiteRatio c root α δ x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.explicit_projection",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.HasRate",
+        "SpectralCertificates.PositiveRate.dual_direction_of_bound",
+        "SpectralCertificates.PositiveRate.finiteRatio",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.optimal_certificate",
+        "SpectralCertificates.PositiveRate.radius",
+        "SpectralCertificates.PositiveRate.rateFace",
+        "SpectralCertificates.PositiveRate.rate_le_direction",
+        "SpectralCertificates.PositiveRate.value"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.rational_rate_polytope",
+      "contract_ids": [
+        "IG.04"
+      ],
+      "group": "FiniteScale",
+      "file": "formal/SpectralCertificates/FiniteScale.lean",
+      "lines": [
+        385,
+        434
+      ],
+      "statement_review": "For rational exponent coordinates and rational prescribed rate, all and only the nonnegative real mass/slot vectors of the source feasible face satisfy one finite rational system of half-space inequalities.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.rational_rate_polytope {d n : ℕ} (c : SpectralCertificates.OccurrenceFlow.Circuit d n)\n  (root : Fin n) (α : Fin d → ℚ) (δ : ℚ) :\n  ∃ H,\n    ∀ (x : Fin n × Fin 3 → ℝ),\n      x ∈\n          SpectralCertificates.PositiveRate.flowEntries ''\n            SpectralCertificates.PositiveRate.rateFace c root (fun i => ↑(α i)) ↑δ ↔\n        (∀ (j : Fin n × Fin 3), 0 ≤ x j) ∧ ∀ r ∈ H, (SpectralCertificates.PositiveRate.evaluateRow x) r.1 ≤ ↑r.2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.PositiveRate.evaluateRow",
+        "SpectralCertificates.PositiveRate.flowEntries",
+        "SpectralCertificates.PositiveRate.rateFace",
+        "SpectralCertificates.PositiveRate.rational_flow_system"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.rational_feasible_at_real_rate",
+      "contract_ids": [
+        "IG.04"
+      ],
+      "group": "FiniteScale",
+      "file": "formal/SpectralCertificates/FiniteScale.lean",
+      "lines": [
+        440,
+        462
+      ],
+      "statement_review": "For integral numerator exponents every nonempty prescribed-rate face contains a rational original gate-and-slot flow, even for an irrational prescribed rate.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.rational_feasible_at_real_rate {d n : ℕ} [NeZero d]\n  (c : SpectralCertificates.OccurrenceFlow.Circuit d n) (root : Fin n)\n  (α : SpectralCertificates.OccurrenceFlow.Exponent d) (δ : ℝ) :\n  (SpectralCertificates.PositiveRate.rateFace c root (SpectralCertificates.OccurrenceFlow.point α) δ).Nonempty ↔\n    ∃ q,\n      SpectralCertificates.PositiveRate.castFlow q ∈\n        SpectralCertificates.PositiveRate.rateFace c root (SpectralCertificates.OccurrenceFlow.point α) δ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.explicit_projection",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.OccurrenceFlow.order",
+        "SpectralCertificates.OccurrenceFlow.point",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.HasRate",
+        "SpectralCertificates.PositiveRate.castFlow",
+        "SpectralCertificates.PositiveRate.feasible_hasRate",
+        "SpectralCertificates.PositiveRate.rateFace",
+        "SpectralCertificates.PositiveRate.rational_flow_optimum"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.one_plus_face",
+      "contract_ids": [
+        "IG.04"
+      ],
+      "group": "FiniteScale",
+      "file": "formal/SpectralCertificates/FiniteScale.lean",
+      "lines": [
+        499,
+        526
+      ],
+      "statement_review": "For the three-gate actual polynomial 1+x and numerator exponent one, the projected feasible face at a nonnegative prescribed rate δ is the interval [0,1−δ], including the empty case δ>1.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.one_plus_face (δ : ℝ) (hδ : 0 ≤ δ) :\n  (∀ (x : SpectralCertificates.OccurrenceFlow.Vector 1),\n      SpectralCertificates.PositiveRate.value\n          (SpectralCertificates.OccurrenceFlow.polynomials SpectralCertificates.PositiveRate.onePlusInput 2) x =\n        1 + x 0) ∧\n    (fun f => SpectralCertificates.OccurrenceFlow.flowPoint SpectralCertificates.PositiveRate.onePlusInput f 0) ''\n        SpectralCertificates.PositiveRate.rateFace SpectralCertificates.PositiveRate.onePlusInput 2 (fun x => 1) δ =\n      Set.Icc 0 (1 - δ)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Circuit",
+        "SpectralCertificates.OccurrenceFlow.Exponent",
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Gate",
+        "SpectralCertificates.OccurrenceFlow.Poly",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.explicit_projection",
+        "SpectralCertificates.OccurrenceFlow.feasible",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.OccurrenceFlow.projected",
+        "SpectralCertificates.PositiveRate.onePlusInput",
+        "SpectralCertificates.PositiveRate.rateFace",
+        "SpectralCertificates.PositiveRate.value",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlus_projection",
+        "SpectralCertificates.OccurrenceFlow.Circuit.append",
+        "SpectralCertificates.OccurrenceFlow.Circuit.empty",
+        "SpectralCertificates.OccurrenceFlow.Gate.leaf",
+        "SpectralCertificates.OccurrenceFlow.Gate.sum",
+        "SpectralCertificates.PositiveRate.onePlusInput._proof_4",
+        "SpectralCertificates.PositiveRate.onePlusInput._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.irrational_rate_face",
+      "contract_ids": [
+        "IG.04"
+      ],
+      "group": "FiniteScale",
+      "file": "formal/SpectralCertificates/FiniteScale.lean",
+      "lines": [
+        558,
+        570
+      ],
+      "statement_review": "At δ=√2/2 the actual 1+x face projects to an interval with irrational upper endpoint, and no finite system of rational one-dimensional linear inequalities describes it.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.irrational_rate_face :\n  let δ := √2 / 2;\n  let P :=\n    (fun f => SpectralCertificates.OccurrenceFlow.flowPoint SpectralCertificates.PositiveRate.onePlusInput f 0) ''\n      SpectralCertificates.PositiveRate.rateFace SpectralCertificates.PositiveRate.onePlusInput 2 (fun x => 1) δ;\n  0 < δ ∧\n    δ < 1 ∧\n      Irrational δ ∧ P = Set.Icc 0 (1 - δ) ∧ Irrational (1 - δ) ∧ ¬∃ H, ∀ (x : ℝ), x ∈ P ↔ ∀ h ∈ H, ↑h.1 * x ≤ ↑h.2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.PositiveRate.onePlusInput",
+        "SpectralCertificates.PositiveRate.one_plus_face",
+        "SpectralCertificates.PositiveRate.rateFace",
+        "SpectralCertificates.PositiveRate.value",
+        "_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.irrational_interval"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PositiveRate.sharp_constant_unattained",
+      "contract_ids": [
+        "IG.04"
+      ],
+      "group": "FiniteScale",
+      "file": "formal/SpectralCertificates/FiniteScale.lean",
+      "lines": [
+        576,
+        611
+      ],
+      "statement_review": "For the actual 1+x circuit with numerator x at rate one, one is the least upper bound of the normalized ratio over the positive box and every individual ratio is strictly below one.",
+      "elaborated_type": "SpectralCertificates.PositiveRate.sharp_constant_unattained :\n  let ratios :=\n    SpectralCertificates.PositiveRate.finiteRatio SpectralCertificates.PositiveRate.onePlusInput 2 (fun x => 1) 1 ''\n      {x | ∀ (i : Fin 1), 0 < x i ∧ x i ≤ 1};\n  IsLUB ratios 1 ∧ ∀ z ∈ ratios, z < 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.OccurrenceFlow.Flow",
+        "SpectralCertificates.OccurrenceFlow.Vector",
+        "SpectralCertificates.OccurrenceFlow.flowPoint",
+        "SpectralCertificates.OccurrenceFlow.polynomials",
+        "SpectralCertificates.PositiveRate.finiteRatio",
+        "SpectralCertificates.PositiveRate.monomial",
+        "SpectralCertificates.PositiveRate.onePlusInput",
+        "SpectralCertificates.PositiveRate.one_plus_face",
+        "SpectralCertificates.PositiveRate.radius",
+        "SpectralCertificates.PositiveRate.rateFace",
+        "SpectralCertificates.PositiveRate.value",
+        "SpectralCertificates.PositiveRate.finiteRatio.eq_1",
+        "SpectralCertificates.PositiveRate.radius._proof_1"
       ]
     },
     {

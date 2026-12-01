@@ -134,13 +134,39 @@
       "SpectralCertificates.CriticalRate.nilpotent_profile",
       "SpectralCertificates.CriticalRate.integral_order_bounds",
       "SpectralCertificates.CriticalRate.strict_finite_ratios"
+    ],
+    "IG.01": [
+      "SpectralCertificates.OccurrenceFlow.feasible_newton",
+      "SpectralCertificates.OccurrenceFlow.flow_duality",
+      "SpectralCertificates.OccurrenceFlow.active_coordinates",
+      "SpectralCertificates.OccurrenceFlow.repeated_child_flow",
+      "SpectralCertificates.OccurrenceFlow.signed_cancellation"
+    ],
+    "IG.02": [
+      "SpectralCertificates.PositiveRate.rational_flow_optimum",
+      "SpectralCertificates.PositiveRate.infeasible_diverges",
+      "SpectralCertificates.PositiveRate.vanishes_iff_positive",
+      "SpectralCertificates.PositiveRate.numerator_optimum",
+      "SpectralCertificates.PositiveRate.numerator_positive_directions"
+    ],
+    "IG.03": [
+      "SpectralCertificates.OccurrenceFlow.entropy_variational",
+      "SpectralCertificates.OccurrenceFlow.exposed_face_entropy",
+      "SpectralCertificates.OccurrenceFlow.entropy_floor_certificate"
+    ],
+    "IG.04": [
+      "SpectralCertificates.OccurrenceFlow.cusp_rate_and_constant",
+      "SpectralCertificates.PositiveRate.optimal_finite_constant",
+      "SpectralCertificates.PositiveRate.empty_face_unbounded",
+      "SpectralCertificates.PositiveRate.rational_rate_polytope",
+      "SpectralCertificates.PositiveRate.irrational_rate_face"
     ]
   },
   "remaining_review": {
-    "IG.01": "Formalize the occurrence-flow polytope and both inclusions in its Newton-polytope projection.",
-    "IG.02": "Derive the sharp uniform rate from the compact optimization problem with its domain and feasibility hypotheses.",
-    "IG.03": "Connect the entropy representation with finite-scale magnitudes at the stated boundary cases.",
-    "IG.04": "Prove the optimum and the sharp constant at a prescribed rate from the original positive-circuit semantics.",
+    "IG.01": "Every ordered-slot flow of the original topological circuit obeys the stated conservation laws. Its projection is exactly the expanded Newton polytope, with a compact convex feasible set, faithful n+2b coordinates, an attained directional order and an exact hypograph maximum. Repeated children and signed cancellation have explicit counterexamples. Bounds on the complexity of a specific data-structure implementation are separate.",
+    "IG.02": "From the actual circuit and numerator, Lean proves the attained primal/dual classification, rational optimal gate and slot masses and rational dual witnesses for nonnegative integer exponents, divergence on infeasibility, the greatest uniform box rate, and uniform vanishing. The finite positive polynomial numerator corollary and characterization by every strictly positive direction are proved. The original numerical producer and polynomial bit bound remain separate.",
+    "IG.03": "For the actual positive circuit at every positive input the bit logarithm is the attained maximum of the stated flow entropy plus projected log monomial. The zero-mass extension is continuous and concave, and the floor/split lower certificate is valid. Every direction and positive prefactor has the original complete exposed coefficient as the normalized limit, and its logarithm is attained on the minimum-weight flow face. Exact evaluation of coefficient floors or logarithm intervals by the historical implementation is separate.",
+    "IG.04": "The exact least box constant and the logarithmic primal/dual interval are derived from the actual source. Empty faces give unbounded normalized quotients. The complete face has rational inequalities for rational parameters; the original 1+x example at rate √2/2 has an irrational endpoint and admits no finite rational representation of its projection. At nonnegative integer target exponents a nonempty face still contains a rational flow for every real cut. Numerical log interval acquisition and complexity are independent. On the 1+x circuit at rate one, the least bound is one and every actual positive input gives a strictly smaller ratio.",
     "IG.05": "Formalize the aligned-topology comparison algorithm and its stated complexity model.",
     "IG.06": "Prove both the complexity upper bound and the reduction used for hardness.",
     "IG.07": "Give the lifting construction and prove both semantic preservation and the stated representation-size bound.",

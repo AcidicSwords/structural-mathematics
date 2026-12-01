@@ -1,39 +1,43 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 473 named Lean theorems mapped to 43 records. A fresh Lean environment rechecked 2604 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 540 named Lean theorems mapped to 47 records. A fresh Lean environment rechecked 3058 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-22 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+26 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
 ### IG.01 · Occurrence-flow representation of implicit Newton polytopes
 
-**Source only.** Formalize the occurrence-flow polytope and both inclusions in its Newton-polytope projection.
+**Principal statement checked.** Every ordered-slot flow of the original topological circuit obeys the stated conservation laws. Its projection is exactly the expanded Newton polytope, with a compact convex feasible set, faithful n+2b coordinates, an attained directional order and an exact hypograph maximum. Repeated children and signed cancellation have explicit counterexamples. Bounds on the complexity of a specific data-structure implementation are separate.
 
 [Written statement and proof, lines 11–34](../research/implicit_asymptotic_geometry/math/01_theory.md?plain=1#L11-L34)
+Checked proofs include [flow_duality](../formal/SpectralCertificates/OccurrenceFlow.lean#L296) · [signed_cancellation](../formal/SpectralCertificates/OccurrenceFlow.lean#L464) · [active_coordinates](../formal/SpectralCertificates/OccurrenceFlow.lean#L800) · [feasible_newton](../formal/SpectralCertificates/OccurrenceFlow.lean#L826) · [repeated_child_flow](../formal/SpectralCertificates/OccurrenceFlow.lean#L833).
 
 ### IG.02 · Sharp uniform rate by compact linear programming
 
-**Source only.** Derive the sharp uniform rate from the compact optimization problem with its domain and feasibility hypotheses.
+**Principal statement checked.** From the actual circuit and numerator, Lean proves the attained primal/dual classification, rational optimal gate and slot masses and rational dual witnesses for nonnegative integer exponents, divergence on infeasibility, the greatest uniform box rate, and uniform vanishing. The finite positive polynomial numerator corollary and characterization by every strictly positive direction are proved. The original numerical producer and polynomial bit bound remain separate.
 
 [Written statement and proof, lines 35–74](../research/implicit_asymptotic_geometry/math/01_theory.md?plain=1#L35-L74)
 Registered prerequisites include IG.01.
+Checked proofs include [vanishes_iff_positive](../formal/SpectralCertificates/PositiveRate.lean#L302) · [infeasible_diverges](../formal/SpectralCertificates/PositiveRate.lean#L542) · [rational_flow_optimum](../formal/SpectralCertificates/PositiveRate.lean#L909) · [numerator_optimum](../formal/SpectralCertificates/PositiveRate.lean#L1064) · [numerator_positive_directions](../formal/SpectralCertificates/PositiveRate.lean#L1169).
 
 ### IG.03 · Entropy retains the finite-scale magnitude discarded by tropicalization
 
-**Source only.** Connect the entropy representation with finite-scale magnitudes at the stated boundary cases.
+**Principal statement checked.** For the actual positive circuit at every positive input the bit logarithm is the attained maximum of the stated flow entropy plus projected log monomial. The zero-mass extension is continuous and concave, and the floor/split lower certificate is valid. Every direction and positive prefactor has the original complete exposed coefficient as the normalized limit, and its logarithm is attained on the minimum-weight flow face. Exact evaluation of coefficient floors or logarithm intervals by the historical implementation is separate.
 
 [Written statement and proof, lines 75–109](../research/implicit_asymptotic_geometry/math/01_theory.md?plain=1#L75-L109)
 Registered prerequisites include IG.01.
+Checked proofs include [entropy_variational](../formal/SpectralCertificates/OccurrenceFlow.lean#L1099) · [entropy_floor_certificate](../formal/SpectralCertificates/OccurrenceFlow.lean#L1241) · [exposed_face_entropy](../formal/SpectralCertificates/OccurrenceFlow.lean#L1412).
 
 ### IG.04 · Optimal finite-scale constant for a prescribed uniform rate
 
-**Source only.** Prove the optimum and the sharp constant at a prescribed rate from the original positive-circuit semantics.
+**Principal statement checked.** The exact least box constant and the logarithmic primal/dual interval are derived from the actual source. Empty faces give unbounded normalized quotients. The complete face has rational inequalities for rational parameters; the original 1+x example at rate √2/2 has an irrational endpoint and admits no finite rational representation of its projection. At nonnegative integer target exponents a nonempty face still contains a rational flow for every real cut. Numerical log interval acquisition and complexity are independent. On the 1+x circuit at rate one, the least bound is one and every actual positive input gives a strictly smaller ratio.
 
 [Written statement and proof, lines 110–160](../research/implicit_asymptotic_geometry/math/01_theory.md?plain=1#L110-L160)
 Registered prerequisites include IG.02, IG.03.
+Checked proofs include [cusp_rate_and_constant](../formal/SpectralCertificates/OccurrenceFlow.lean#L423) · [optimal_finite_constant](../formal/SpectralCertificates/FiniteScale.lean#L328) · [empty_face_unbounded](../formal/SpectralCertificates/FiniteScale.lean#L364) · [rational_rate_polytope](../formal/SpectralCertificates/FiniteScale.lean#L385) · [irrational_rate_face](../formal/SpectralCertificates/FiniteScale.lean#L558).
 
 ### IG.05 · Tractable comparison of two implicit circuits with aligned topology
 

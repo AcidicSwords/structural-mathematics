@@ -499,6 +499,36 @@
         "formal/SpectralCertificates/CriticalRate.lean"
       ],
       "boundaries": "The conclusions cover feasibility and elimination. They impose no runtime or output-size claim on an implementation."
+    },
+    "OccurrenceFlow": {
+      "coverage": "Exact source Newton projection, compact flow geometry, attained min/plus order, entropy maximization and the exposed-face coefficient.",
+      "implementation": [
+        "formal/SpectralCertificates/OccurrenceFlow.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/OccurrenceFlow.lean"
+      ],
+      "boundaries": "The original leaf coefficients are positive, and repeated slots are counted with multiplicity. The signed cancellation example locates the boundary."
+    },
+    "PositiveRate": {
+      "coverage": "From the actual circuit and numerator, Lean proves the attained primal/dual classification, rational optimal gate and slot masses and rational dual witnesses for nonnegative integer exponents, divergence on infeasibility, the greatest uniform box rate, and uniform vanishing. The finite positive polynomial numerator corollary and characterization by every strictly positive direction are proved. The original numerical producer and polynomial bit bound remain separate.",
+      "implementation": [
+        "formal/SpectralCertificates/PositiveRate.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/OccurrenceFlow.lean"
+      ],
+      "boundaries": "The unit-box rate uses positive dimension and positive coefficients. The rational existence proof makes no implementation bit-cost claim."
+    },
+    "FiniteScale": {
+      "coverage": "The exact least box constant and the logarithmic primal/dual interval are derived from the actual source. Empty faces give unbounded normalized quotients. The complete face has rational inequalities for rational parameters; the original 1+x example at rate √2/2 has an irrational endpoint and admits no finite rational representation of its projection. At nonnegative integer target exponents a nonempty face still contains a rational flow for every real cut. Numerical log interval acquisition and complexity are independent. On the 1+x circuit at rate one, the least bound is one and every actual positive input gives a strictly smaller ratio.",
+      "implementation": [
+        "formal/SpectralCertificates/FiniteScale.lean"
+      ],
+      "examples_and_checks": [
+        "docs/PROOF_HISTORY.md"
+      ],
+      "boundaries": "The rate face may have irrational endpoints when the prescribed cut is real. The result concerns the sharp constant; an input attaining its supremum is not required."
     }
   },
   "theorems": {
@@ -4032,6 +4062,480 @@
         "RR.09"
       ],
       "statement": "For rational external coordinates, a real feasible solution to a finite system of rational inequalities guarantees a rational feasible witness, including fibers reduced to a single point."
+    },
+    "SpectralCertificates.OccurrenceFlow.occurrence_projection": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "For arbitrary external masses on a topologically ordered positive circuit, occurrence projection gives the weighted Minkowski sum of all the corresponding Newton bodies."
+    },
+    "SpectralCertificates.OccurrenceFlow.root_newton": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "For a unit mass at any chosen gate, the recursive projected occurrence set equals the convex hull of the support of its original expanded polynomial."
+    },
+    "SpectralCertificates.OccurrenceFlow.directional_order": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "The min/plus evaluation for every direction realizes the least directional weight at an actual monomial of the expanded source."
+    },
+    "SpectralCertificates.OccurrenceFlow.hypograph_greatest": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "The actual min/plus values themselves realize the componentwise greatest feasible hypograph assignment over the source DAG."
+    },
+    "SpectralCertificates.OccurrenceFlow.flow_duality": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "For any direction and root, the least directional weight of a projected occurrence flow equals the greatest feasible root hypograph height and equals the direction evaluated on the circuit."
+    },
+    "SpectralCertificates.OccurrenceFlow.rate_certificate": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01",
+        "IG.02"
+      ],
+      "statement": "A feasible projected exponent and a feasible dual weight with matching slack bound both the primal slack and dual gaps of every competitor."
+    },
+    "SpectralCertificates.OccurrenceFlow.duplicate_slots": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "In (x+y)² the midpoint flow reaches (1,1); the Boolean-mass point (1/2,1/2) is excluded by the source direction."
+    },
+    "SpectralCertificates.OccurrenceFlow.cusp_evaluation": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01",
+        "IG.02"
+      ],
+      "statement": "The checked three-gate source used in the rate example evaluates at the actual coordinates to x³+y²."
+    },
+    "SpectralCertificates.OccurrenceFlow.cusp_certificate": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01",
+        "IG.02"
+      ],
+      "statement": "On the cusp source the half/half flow and direction (1,3/2) give matching optimal slack 1/2 for the numerator x²y."
+    },
+    "SpectralCertificates.OccurrenceFlow.cusp_exact_constant": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.02",
+        "IG.04"
+      ],
+      "statement": "On each positive square-box shell of radius 0<ρ≤1 the maximum of x²y/(x³+y²) is exactly √ρ/2, attained at (ρ,ρ√ρ)."
+    },
+    "SpectralCertificates.OccurrenceFlow.cusp_rate_and_constant": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.02",
+        "IG.04"
+      ],
+      "statement": "On the complete positive unit box, real δ and C bound x²y/(x³+y²) by Cρ^δ exactly when δ≤1/2 and C≥1/2."
+    },
+    "SpectralCertificates.OccurrenceFlow.signed_cancellation": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "Two nonzero signed integer polynomials with nonempty supports can sum to a polynomial with empty support."
+    },
+    "SpectralCertificates.OccurrenceFlow.explicit_projection": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "For every external assignment the leaf projection of the actual gate-mass and ordered-slot conservation equations is the recursively computed occurrence projection."
+    },
+    "SpectralCertificates.OccurrenceFlow.flow_bounds": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "On a topological circuit of n gates each feasible gate/slot mass is at most 2^n times total incoming external mass, allowing shared children and zero masses."
+    },
+    "SpectralCertificates.OccurrenceFlow.flow_nonempty": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "Each nonnegative incoming assignment on a positive circuit has a feasible ordered-slot mass flow."
+    },
+    "SpectralCertificates.OccurrenceFlow.flow_closed": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "At fixed external mass, the real nonnegative gate and slot coordinates satisfying the original flow laws form a closed set."
+    },
+    "SpectralCertificates.OccurrenceFlow.flow_compact": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "The full feasible set for any fixed nonnegative external assignment is compact."
+    },
+    "SpectralCertificates.OccurrenceFlow.flow_convex": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "At fixed external mass every convex combination of two feasible gate flows again satisfies the original conservation and slot equations."
+    },
+    "SpectralCertificates.OccurrenceFlow.active_coordinates": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "The feasible gate flows inject into exactly n+2b active coordinates for n gates and b binary gates, at most 3n; the absent leaf slots are forced to zero."
+    },
+    "SpectralCertificates.OccurrenceFlow.feasible_newton": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "Projecting every feasible ordered-slot flow for a unit-mass root yields precisely the Newton polytope of the polynomial expanded at that root."
+    },
+    "SpectralCertificates.OccurrenceFlow.repeated_child_flow": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.01"
+      ],
+      "statement": "The explicit four-node flow on (x+y)² gives mass two to the shared sum and projects to (1,1); setting that shared gate's mass to one breaks conservation."
+    },
+    "SpectralCertificates.OccurrenceFlow.entropy_variational": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.03"
+      ],
+      "statement": "At every positive input the logarithm base two of the source polynomial equals the attained maximum of the actual flow log mass plus projected exponent paired with log input."
+    },
+    "SpectralCertificates.OccurrenceFlow.split_binary_entropy": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.03"
+      ],
+      "statement": "At nonnegative slot masses the zero-extended log-mass reward equals the perspective of the ordinary binary entropy function, including zero mass."
+    },
+    "SpectralCertificates.OccurrenceFlow.continuous_logMass": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.03"
+      ],
+      "statement": "The flow log-mass objective is continuous at all finite gate/slot assignments, including zero slots and zero gate mass."
+    },
+    "SpectralCertificates.OccurrenceFlow.logMass_concave": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.03"
+      ],
+      "statement": "The log mass of the sum of nonnegatively scaled flows is at least the corresponding sum of their scaled log masses, hence is concave on each feasible flow polytope."
+    },
+    "SpectralCertificates.OccurrenceFlow.entropy_floor_certificate": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.03"
+      ],
+      "statement": "The sum of mass-weighted integer coefficient-log floors at leaves and twice the smaller mass at sum gates gives a certified lower bound on the exact flow log mass in bits."
+    },
+    "SpectralCertificates.OccurrenceFlow.exposed_coefficient_limit": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.03"
+      ],
+      "statement": "For any real direction and strictly positive prefactor vector, the normalized positive polynomial on the monomial ray converges to the positive sum of all minimizing monomial coefficients weighted at that prefactor."
+    },
+    "SpectralCertificates.OccurrenceFlow.binary_face_intercept": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.03"
+      ],
+      "statement": "Subtracting the base-two directional linear term along the original monomial ray leaves a logarithmic limit equal to the bit logarithm of the actual exposed coefficient."
+    },
+    "SpectralCertificates.OccurrenceFlow.exposed_face_entropy": {
+      "module": "OccurrenceFlow",
+      "contracts": [
+        "IG.03"
+      ],
+      "statement": "The logarithm of the complete exposed coefficient is the attained maximum of the same finite-scale entropy reward restricted to feasible flows of minimum directional weight."
+    },
+    "SpectralCertificates.PositiveRate.natural_monomial": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "For a nonnegative integral exponent and positive input the generalized monomial equals the actual product of natural coordinate powers."
+    },
+    "SpectralCertificates.PositiveRate.minimumCoefficient_pos": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "The source positive polynomial has a strictly positive smallest nonzero coefficient."
+    },
+    "SpectralCertificates.PositiveRate.projected_lower": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "Every exponent in the actual projected Newton body bounds the positive source polynomial below by its monomial times the minimum source coefficient."
+    },
+    "SpectralCertificates.PositiveRate.feasible_rate": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "Any feasible projected exponent below α gives the uniform power estimate with exponent the sum of its componentwise slack and constant the inverse least source coefficient."
+    },
+    "SpectralCertificates.PositiveRate.leadingCoefficient_pos": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "The sum of the coefficients of all minimizing monomials is strictly positive for every direction."
+    },
+    "SpectralCertificates.PositiveRate.ray_limit": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "After compensation by the directional gap the actual quotient on the monomial ray converges to the reciprocal of the entire exposed coefficient."
+    },
+    "SpectralCertificates.PositiveRate.feasible_hasRate": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "Every source-feasible Newton slack gives a uniform rate on the whole positive unit box."
+    },
+    "SpectralCertificates.PositiveRate.rate_le_direction": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "Any nonnegative box rate bounds the achievable rate along each normalized dual direction with coordinates at least one."
+    },
+    "SpectralCertificates.PositiveRate.sharp_at_certificate": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "When a source-feasible projection and a dual direction attain matching slack, their common value is the greatest nonnegative uniform rate on the whole box."
+    },
+    "SpectralCertificates.PositiveRate.zero_gap_limit": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "A direction with zero exponent gap gives a strictly positive finite limit of the quotient on its monomial ray."
+    },
+    "SpectralCertificates.PositiveRate.outside_ray": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "A strictly positive direction with exponent below the source order yields an actual ray to the origin on which the quotient diverges to infinity."
+    },
+    "SpectralCertificates.PositiveRate.positive_rate_vanishes": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "A positive achieved uniform power rate implies uniform vanishing of the quotient as the box radius goes to zero."
+    },
+    "SpectralCertificates.PositiveRate.zero_gap_not_vanishing": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "A normalized zero-gap direction obstructs uniform vanishing on the box."
+    },
+    "SpectralCertificates.PositiveRate.vanishes_iff_positive": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "For matching source primal/dual witnesses the quotient vanishes uniformly exactly when the common optimal slack is positive."
+    },
+    "SpectralCertificates.PositiveRate.dual_direction_of_bound": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "A sharp upper bound on all feasible primal slacks yields a dual direction with coordinate lower bounds and directional gap at most the proposed bound."
+    },
+    "SpectralCertificates.PositiveRate.optimal_certificate": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "Mere primal feasibility gives a maximizing projected exponent and a matching minimizing real direction on the actual positive circuit."
+    },
+    "SpectralCertificates.PositiveRate.infeasible_diverges": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "An empty Newton feasibility region produces a normalized dual direction of gap at most −1 and an explicit positive monomial ray tending to the origin on which the quotient diverges."
+    },
+    "SpectralCertificates.PositiveRate.rational_optimal_certificate": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "For original integral numerator exponents the optimizer can be chosen with rational support weights, projection and a matching rational dual direction."
+    },
+    "SpectralCertificates.PositiveRate.rational_outside_direction": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "When integral source data are infeasible there is a rational direction with every component at least one and gap at most −1."
+    },
+    "SpectralCertificates.PositiveRate.rational_flow_system": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "The mass, ordered-slot and exponent coordinates of the actual circuit are given by one finite set of rational linear equations and projection rows, valid at all targets."
+    },
+    "SpectralCertificates.PositiveRate.rational_flow_fiber": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "Every rational feasible projected exponent of the original unit-root circuit has an actual rational assignment to all gate masses and ordered slots satisfying the same source equations."
+    },
+    "SpectralCertificates.PositiveRate.rational_flow_optimum": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "For any feasible integral numerator exponent, rational original circuit gate and slot masses and a rational dual direction attain the exact greatest uniform exponent."
+    },
+    "SpectralCertificates.PositiveRate.bounded_iff_all_positive": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "A monomial quotient is bounded on the full positive unit box exactly when its numerator order is at least the source's denominator order on every strictly positive direction."
+    },
+    "SpectralCertificates.PositiveRate.vanishes_iff_all_positive": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "Uniform vanishing of a monomial quotient is equivalent to strictly greater numerator order on every strictly positive direction."
+    },
+    "SpectralCertificates.PositiveRate.numerator_rate_iff": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "Any real box rate works for a positive polynomial numerator exactly when it works for every actual numerator monomial; the empty-support zero numerator satisfies every rate."
+    },
+    "SpectralCertificates.PositiveRate.numerator_optimum": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "For a nonzero positive polynomial whose terms are all feasible, the greatest uniform rate is the smallest of the optimal monomial rates and is attained by a monomial in its actual support."
+    },
+    "SpectralCertificates.PositiveRate.numerator_outside": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "One infeasible monomial with a nonzero coefficient in a positive numerator gives a positive ray to the origin on which the full quotient diverges."
+    },
+    "SpectralCertificates.PositiveRate.numerator_vanishes_iff": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "A positive polynomial quotient vanishes uniformly exactly when each monomial with nonzero numerator coefficient does; finite support supplies a single neighborhood for all terms."
+    },
+    "SpectralCertificates.PositiveRate.numerator_positive_directions": {
+      "module": "PositiveRate",
+      "contracts": [
+        "IG.02"
+      ],
+      "statement": "For an arbitrary nonzero positive polynomial numerator, comparison of the two original directional orders at all strictly positive weights characterizes boundedness, and strict comparison characterizes uniform vanishing."
+    },
+    "SpectralCertificates.PositiveRate.exact_log_infimum": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.04"
+      ],
+      "statement": "At every nonnegative prescribed rate with nonempty feasible face, a source flow attains maximal entropy and its objective is the greatest lower bound of the true logarithmic objective over all nonnegative log inputs."
+    },
+    "SpectralCertificates.PositiveRate.optimal_finite_constant": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.04"
+      ],
+      "statement": "On the entire positive unit box the least uniform multiplicative constant at a feasible real rate is exactly two raised to minus the maximal source flow log mass. The maximizing flow exists."
+    },
+    "SpectralCertificates.PositiveRate.primal_dual_interval": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.04"
+      ],
+      "statement": "A lower entropy bound from an actual feasible flow and an upper dual value at an actual nonnegative log input enclose the true sharp multiplicative constant in the corresponding base-two interval."
+    },
+    "SpectralCertificates.PositiveRate.empty_face_unbounded": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.04"
+      ],
+      "statement": "If the prescribed nonnegative rate has an empty feasible flow face, every proposed finite upper bound for the normalized source quotient fails at a positive box input."
+    },
+    "SpectralCertificates.PositiveRate.rational_rate_polytope": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.04"
+      ],
+      "statement": "For rational exponent coordinates and rational prescribed rate, all and only the nonnegative real mass/slot vectors of the source feasible face satisfy one finite rational system of half-space inequalities."
+    },
+    "SpectralCertificates.PositiveRate.rational_feasible_at_real_rate": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.04"
+      ],
+      "statement": "For integral numerator exponents every nonempty prescribed-rate face contains a rational original gate-and-slot flow, even for an irrational prescribed rate."
+    },
+    "SpectralCertificates.PositiveRate.one_plus_face": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.04"
+      ],
+      "statement": "For the three-gate actual polynomial 1+x and numerator exponent one, the projected feasible face at a nonnegative prescribed rate δ is the interval [0,1−δ], including the empty case δ>1."
+    },
+    "SpectralCertificates.PositiveRate.irrational_rate_face": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.04"
+      ],
+      "statement": "At δ=√2/2 the actual 1+x face projects to an interval with irrational upper endpoint, and no finite system of rational one-dimensional linear inequalities describes it."
+    },
+    "SpectralCertificates.PositiveRate.sharp_constant_unattained": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.04"
+      ],
+      "statement": "For the actual 1+x circuit with numerator x at rate one, one is the least upper bound of the normalized ratio over the positive box and every individual ratio is strictly below one."
     }
   }
 }

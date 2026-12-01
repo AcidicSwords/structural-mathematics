@@ -1,6 +1,10 @@
-# Goal: checked research calculus and operator mathematics
+# Structural Mathematics formalization
 
-## Launch this campaign
+The primary objective is a Lean formalization of the original mathematics and its registered extensions. For each source claim, establish the hypotheses under which it holds, the consequences that follow, and a counterexample when a proposed extension fails. The mathematical index records the proved statement and the remaining scope for each of the 95 source records. [Mathematical index](docs/CONTRACTS.md) · [Definitions](docs/DEFINITIONS.md)
+
+The operator and observation compiler is a completed application of these theorems. Its campaign brief and acceptance criteria are preserved below. Current work follows the remaining source claims. [Compiler release](docs/COMPILER_RELEASE.md) · [Mathematical checkpoints](autonomy/STATE.md)
+
+## Original compiler campaign brief
 
 Open this repository as the Codex project, select the available Astra model, and activate a Goal with the following objective. The text is short enough for the documented 4,000-character Goal limit. The longer operating instructions remain in repository files.
 
@@ -12,7 +16,7 @@ This file does not activate a Goal by itself. Goals are persisted thread objecti
 
 References: [Using Goals in Codex](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex), [developer commands](https://learn.chatgpt.com/docs/developer-commands), and [repository instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md). These product references establish the launch behavior; they are not mathematical authority.
 
-## The outcome
+## Compiler campaign outcome
 
 Build a research system that uses the project's own consequence and observation mathematics to organize its next discoveries, then apply it to the verified operator and observation compiler. The checked foundation and its explicit limits are in [math/RESEARCH_CALCULUS.md](math/RESEARCH_CALCULUS.md). A target has conditional supports; newly established conditions update them; proved macro rules can be retained and reused; genuinely new theorem rules require sound admission and may require refining an old representation.
 
@@ -22,10 +26,10 @@ The application outcome remains a mathematically specified, executable compiler 
 
 Start with finitely encoded exact input data, such as integer matrices or rational matrices integral at a specified prime. General claims about arbitrary real or noncomputably presented p-adic coefficients require a separate input and computability contract. A Python finite instance, a successful benchmark, and a universal Lean theorem are separate evidence channels.
 
-The campaign's required task IDs and dependencies are in autonomy/tasks.json. The initial campaign includes:
+The campaign's required task IDs and dependencies are in autonomy/tasks.json. The initial campaign included these obligations.
 
 - The checked conditional-rule kernel, support/contextual boundary theorems, and finite planning reference already established in this update.
-- Actual corpus admission, proof-producing macro generation, and a Lean-linked plan/replay and optimality contract; these remain open.
+- Actual corpus admission, proof-producing macro generation, and a Lean-linked replay and optimality proof.
 - Acquisition of the finite observable lattice, actual tagged generators, and compatible operator actions.
 - The precision quotient and Smith cardinality theorem for their stated domains.
 - The factored-test/rank bridge, intrinsic normalized directions, residue lifting, and justified finite probe compression.

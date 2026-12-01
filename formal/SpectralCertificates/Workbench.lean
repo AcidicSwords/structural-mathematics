@@ -35,3 +35,6 @@ import SpectralCertificates.HankelRealization
 import SpectralCertificates.RamifiedValuation
 import SpectralCertificates.CriticalRate
 import SpectralCertificates.RationalPolyhedron
+import SpectralCertificates.OccurrenceFlow
+import SpectralCertificates.PositiveRate
+import SpectralCertificates.FiniteScale

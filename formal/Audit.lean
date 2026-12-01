@@ -976,6 +976,141 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.RationalPolyhedron.rational_witness
 #print axioms SpectralCertificates.RationalPolyhedron.rational_witness
 
+#check SpectralCertificates.OccurrenceFlow.occurrence_projection
+#print axioms SpectralCertificates.OccurrenceFlow.occurrence_projection
+#check SpectralCertificates.OccurrenceFlow.root_newton
+#print axioms SpectralCertificates.OccurrenceFlow.root_newton
+#check SpectralCertificates.OccurrenceFlow.directional_order
+#print axioms SpectralCertificates.OccurrenceFlow.directional_order
+#check SpectralCertificates.OccurrenceFlow.hypograph_greatest
+#print axioms SpectralCertificates.OccurrenceFlow.hypograph_greatest
+#check SpectralCertificates.OccurrenceFlow.flow_duality
+#print axioms SpectralCertificates.OccurrenceFlow.flow_duality
+#check SpectralCertificates.OccurrenceFlow.rate_certificate
+#print axioms SpectralCertificates.OccurrenceFlow.rate_certificate
+#check SpectralCertificates.OccurrenceFlow.duplicate_slots
+#print axioms SpectralCertificates.OccurrenceFlow.duplicate_slots
+#check SpectralCertificates.OccurrenceFlow.cusp_evaluation
+#print axioms SpectralCertificates.OccurrenceFlow.cusp_evaluation
+#check SpectralCertificates.OccurrenceFlow.cusp_certificate
+#print axioms SpectralCertificates.OccurrenceFlow.cusp_certificate
+#check SpectralCertificates.OccurrenceFlow.cusp_exact_constant
+#print axioms SpectralCertificates.OccurrenceFlow.cusp_exact_constant
+#check SpectralCertificates.OccurrenceFlow.cusp_rate_and_constant
+#print axioms SpectralCertificates.OccurrenceFlow.cusp_rate_and_constant
+#check SpectralCertificates.OccurrenceFlow.signed_cancellation
+#print axioms SpectralCertificates.OccurrenceFlow.signed_cancellation
+#check SpectralCertificates.OccurrenceFlow.explicit_projection
+#print axioms SpectralCertificates.OccurrenceFlow.explicit_projection
+#check SpectralCertificates.OccurrenceFlow.flow_bounds
+#print axioms SpectralCertificates.OccurrenceFlow.flow_bounds
+#check SpectralCertificates.OccurrenceFlow.flow_nonempty
+#print axioms SpectralCertificates.OccurrenceFlow.flow_nonempty
+#check SpectralCertificates.OccurrenceFlow.flow_closed
+#print axioms SpectralCertificates.OccurrenceFlow.flow_closed
+#check SpectralCertificates.OccurrenceFlow.flow_compact
+#print axioms SpectralCertificates.OccurrenceFlow.flow_compact
+#check SpectralCertificates.OccurrenceFlow.flow_convex
+#print axioms SpectralCertificates.OccurrenceFlow.flow_convex
+#check SpectralCertificates.OccurrenceFlow.active_coordinates
+#print axioms SpectralCertificates.OccurrenceFlow.active_coordinates
+#check SpectralCertificates.OccurrenceFlow.feasible_newton
+#print axioms SpectralCertificates.OccurrenceFlow.feasible_newton
+#check SpectralCertificates.OccurrenceFlow.repeated_child_flow
+#print axioms SpectralCertificates.OccurrenceFlow.repeated_child_flow
+#check SpectralCertificates.OccurrenceFlow.entropy_variational
+#print axioms SpectralCertificates.OccurrenceFlow.entropy_variational
+#check SpectralCertificates.OccurrenceFlow.split_binary_entropy
+#print axioms SpectralCertificates.OccurrenceFlow.split_binary_entropy
+#check SpectralCertificates.OccurrenceFlow.continuous_logMass
+#print axioms SpectralCertificates.OccurrenceFlow.continuous_logMass
+#check SpectralCertificates.OccurrenceFlow.logMass_concave
+#print axioms SpectralCertificates.OccurrenceFlow.logMass_concave
+#check SpectralCertificates.OccurrenceFlow.entropy_floor_certificate
+#print axioms SpectralCertificates.OccurrenceFlow.entropy_floor_certificate
+#check SpectralCertificates.OccurrenceFlow.exposed_coefficient_limit
+#print axioms SpectralCertificates.OccurrenceFlow.exposed_coefficient_limit
+#check SpectralCertificates.OccurrenceFlow.binary_face_intercept
+#print axioms SpectralCertificates.OccurrenceFlow.binary_face_intercept
+#check SpectralCertificates.OccurrenceFlow.exposed_face_entropy
+#print axioms SpectralCertificates.OccurrenceFlow.exposed_face_entropy
+#check SpectralCertificates.PositiveRate.natural_monomial
+#print axioms SpectralCertificates.PositiveRate.natural_monomial
+#check SpectralCertificates.PositiveRate.minimumCoefficient_pos
+#print axioms SpectralCertificates.PositiveRate.minimumCoefficient_pos
+#check SpectralCertificates.PositiveRate.projected_lower
+#print axioms SpectralCertificates.PositiveRate.projected_lower
+#check SpectralCertificates.PositiveRate.feasible_rate
+#print axioms SpectralCertificates.PositiveRate.feasible_rate
+#check SpectralCertificates.PositiveRate.leadingCoefficient_pos
+#print axioms SpectralCertificates.PositiveRate.leadingCoefficient_pos
+#check SpectralCertificates.PositiveRate.ray_limit
+#print axioms SpectralCertificates.PositiveRate.ray_limit
+#check SpectralCertificates.PositiveRate.feasible_hasRate
+#print axioms SpectralCertificates.PositiveRate.feasible_hasRate
+#check SpectralCertificates.PositiveRate.rate_le_direction
+#print axioms SpectralCertificates.PositiveRate.rate_le_direction
+#check SpectralCertificates.PositiveRate.sharp_at_certificate
+#print axioms SpectralCertificates.PositiveRate.sharp_at_certificate
+#check SpectralCertificates.PositiveRate.zero_gap_limit
+#print axioms SpectralCertificates.PositiveRate.zero_gap_limit
+#check SpectralCertificates.PositiveRate.outside_ray
+#print axioms SpectralCertificates.PositiveRate.outside_ray
+#check SpectralCertificates.PositiveRate.positive_rate_vanishes
+#print axioms SpectralCertificates.PositiveRate.positive_rate_vanishes
+#check SpectralCertificates.PositiveRate.zero_gap_not_vanishing
+#print axioms SpectralCertificates.PositiveRate.zero_gap_not_vanishing
+#check SpectralCertificates.PositiveRate.vanishes_iff_positive
+#print axioms SpectralCertificates.PositiveRate.vanishes_iff_positive
+#check SpectralCertificates.PositiveRate.dual_direction_of_bound
+#print axioms SpectralCertificates.PositiveRate.dual_direction_of_bound
+#check SpectralCertificates.PositiveRate.optimal_certificate
+#print axioms SpectralCertificates.PositiveRate.optimal_certificate
+#check SpectralCertificates.PositiveRate.infeasible_diverges
+#print axioms SpectralCertificates.PositiveRate.infeasible_diverges
+#check SpectralCertificates.PositiveRate.rational_optimal_certificate
+#print axioms SpectralCertificates.PositiveRate.rational_optimal_certificate
+#check SpectralCertificates.PositiveRate.rational_outside_direction
+#print axioms SpectralCertificates.PositiveRate.rational_outside_direction
+#check SpectralCertificates.PositiveRate.rational_flow_system
+#print axioms SpectralCertificates.PositiveRate.rational_flow_system
+#check SpectralCertificates.PositiveRate.rational_flow_fiber
+#print axioms SpectralCertificates.PositiveRate.rational_flow_fiber
+#check SpectralCertificates.PositiveRate.rational_flow_optimum
+#print axioms SpectralCertificates.PositiveRate.rational_flow_optimum
+#check SpectralCertificates.PositiveRate.bounded_iff_all_positive
+#print axioms SpectralCertificates.PositiveRate.bounded_iff_all_positive
+#check SpectralCertificates.PositiveRate.vanishes_iff_all_positive
+#print axioms SpectralCertificates.PositiveRate.vanishes_iff_all_positive
+#check SpectralCertificates.PositiveRate.numerator_rate_iff
+#print axioms SpectralCertificates.PositiveRate.numerator_rate_iff
+#check SpectralCertificates.PositiveRate.numerator_optimum
+#print axioms SpectralCertificates.PositiveRate.numerator_optimum
+#check SpectralCertificates.PositiveRate.numerator_outside
+#print axioms SpectralCertificates.PositiveRate.numerator_outside
+#check SpectralCertificates.PositiveRate.numerator_vanishes_iff
+#print axioms SpectralCertificates.PositiveRate.numerator_vanishes_iff
+#check SpectralCertificates.PositiveRate.numerator_positive_directions
+#print axioms SpectralCertificates.PositiveRate.numerator_positive_directions
+#check SpectralCertificates.PositiveRate.exact_log_infimum
+#print axioms SpectralCertificates.PositiveRate.exact_log_infimum
+#check SpectralCertificates.PositiveRate.optimal_finite_constant
+#print axioms SpectralCertificates.PositiveRate.optimal_finite_constant
+#check SpectralCertificates.PositiveRate.primal_dual_interval
+#print axioms SpectralCertificates.PositiveRate.primal_dual_interval
+#check SpectralCertificates.PositiveRate.empty_face_unbounded
+#print axioms SpectralCertificates.PositiveRate.empty_face_unbounded
+#check SpectralCertificates.PositiveRate.rational_rate_polytope
+#print axioms SpectralCertificates.PositiveRate.rational_rate_polytope
+#check SpectralCertificates.PositiveRate.rational_feasible_at_real_rate
+#print axioms SpectralCertificates.PositiveRate.rational_feasible_at_real_rate
+#check SpectralCertificates.PositiveRate.one_plus_face
+#print axioms SpectralCertificates.PositiveRate.one_plus_face
+#check SpectralCertificates.PositiveRate.irrational_rate_face
+#print axioms SpectralCertificates.PositiveRate.irrational_rate_face
+#check SpectralCertificates.PositiveRate.sharp_constant_unattained
+#print axioms SpectralCertificates.PositiveRate.sharp_constant_unattained
+
 open Lean in
 run_cmd
   let header := (← getEnv).header
