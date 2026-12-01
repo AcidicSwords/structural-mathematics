@@ -2207,7 +2207,7 @@
       "depends_on": [
         "op_rank_factorization"
       ],
-      "status": "pending",
+      "status": "done",
       "contracts": [
         "OC.02",
         "FI.05"
@@ -2229,12 +2229,175 @@
         "Do not certify an all-precision theorem by finite sampled precision checks.",
         "Do not replace a factor lift by entrywise truncation if that can alter its actual rank."
       ],
-      "evidence": [],
-      "declarations": [],
-      "statement_review": null,
-      "attempts": [],
+      "evidence": [
+        {
+          "path": "verification/residue-lifting/run.log",
+          "sha256": "ca03aa1cf7bca65bb2b955bf80591203d78513396dc3b99e05af5e211541e889"
+        },
+        {
+          "path": "verification/residue-lifting/axioms.log",
+          "sha256": "d3ce89dad1e772727c169bf40e6ee4bfc8c4d9ee6c4a717bb8b9f20023a957bd"
+        }
+      ],
+      "declarations": [
+        "SpectralCertificates.ResidueLifting.rank_specialization_le_fraction",
+        "SpectralCertificates.ResidueLifting.lift_rank_test",
+        "SpectralCertificates.ResidueLifting.normalize_rank_test",
+        "SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue",
+        "SpectralCertificates.ResidueLifting.one_witness_all_precisions",
+        "SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample"
+      ],
+      "statement_review": "The two factors are lifted together. The proof scales nonzero tests by a real pivot with minimum additive valuation and preserves the zero test. Its valuation-ring PID hypotheses do not require a finite residue field. A mod-four determinant obstruction rules out naive entrywise rank lifts.",
+      "attempts": [
+        {
+          "status": "in_progress",
+          "summary": "Started the next research attempt.",
+          "evidence": [],
+          "declarations": [],
+          "statement_review": null,
+          "blocker": null,
+          "checkpoint": null,
+          "recorded_at": "2026-12-01T07:09:43.582640+00:00"
+        },
+        {
+          "status": "done",
+          "summary": "Proved the residue annihilator criterion for full integral matrix uncertainty and supplied one common operator witness across all positive precisions.",
+          "evidence": [
+            {
+              "path": "verification/residue-lifting/run.log",
+              "sha256": "ca03aa1cf7bca65bb2b955bf80591203d78513396dc3b99e05af5e211541e889"
+            },
+            {
+              "path": "verification/residue-lifting/axioms.log",
+              "sha256": "d3ce89dad1e772727c169bf40e6ee4bfc8c4d9ee6c4a717bb8b9f20023a957bd"
+            }
+          ],
+          "declarations": [
+            "SpectralCertificates.ResidueLifting.rank_specialization_le_fraction",
+            "SpectralCertificates.ResidueLifting.lift_rank_test",
+            "SpectralCertificates.ResidueLifting.normalize_rank_test",
+            "SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue",
+            "SpectralCertificates.ResidueLifting.one_witness_all_precisions",
+            "SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample"
+          ],
+          "statement_review": "The two factors are lifted together. The proof scales nonzero tests by a real pivot with minimum additive valuation and preserves the zero test. Its valuation-ring PID hypotheses do not require a finite residue field. A mod-four determinant obstruction rules out naive entrywise rank lifts.",
+          "blocker": null,
+          "checkpoint": {
+            "specification": "fc7cd8c47a8aff94239a78aaa0c3859c3fde72b2aa593d92b581e493525cf13b",
+            "evidence": {
+              "verification/residue-lifting/run.log": "ca03aa1cf7bca65bb2b955bf80591203d78513396dc3b99e05af5e211541e889",
+              "verification/residue-lifting/axioms.log": "d3ce89dad1e772727c169bf40e6ee4bfc8c4d9ee6c4a717bb8b9f20023a957bd"
+            },
+            "sources": {
+              "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+              "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+              "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+              "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+              "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+              "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+              "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+              "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+              "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+              "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+              "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+              "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+              "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+              "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+              "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+              "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+              "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+              "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+              "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+              "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+              "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+              "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+              "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+              "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+              "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+              "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+              "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+              "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+              "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+              "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+            },
+            "completion_review": "87559e883a5d3f816f4ba2d23a031bb953b7ce3860ea5111186905f26221101a",
+            "deliverables": {
+              "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+              "docs/research/op_residue_lifting.md": "07dc94c25a825c8d9be33198b22b81d51d0287cf384a87336dd7ac96a7239380"
+            },
+            "declarations": {
+              "SpectralCertificates.ResidueLifting.rank_specialization_le_fraction": "e93ab3440558471a4ef2aa109369d3b33d7598f2ab055245e71b4c3e52095ac6",
+              "SpectralCertificates.ResidueLifting.lift_rank_test": "cb6982472292c661030885ea5ee371e7ce92f4f151779406bf02320949019f8c",
+              "SpectralCertificates.ResidueLifting.normalize_rank_test": "3972e2c97e52bf47a930cb00a141596d078e53ddee7977c16be4117f5ea90cb3",
+              "SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue": "cfb67a332adca1b783a3a36e244001b62116220dcf7b5037bbd57af0fbf34f6d",
+              "SpectralCertificates.ResidueLifting.one_witness_all_precisions": "ca91a7864f3a46e78e2eea7ff54ef3587eb0f939c2b14423255616d16ff30127",
+              "SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample": "a712de2264f5e7755afccdecf14216438267297cc59e3a8dd25aca6a6c1812fa"
+            },
+            "dependencies": {
+              "op_rank_factorization": "d57ab806428bcae2639a5294d31f5bd89c4871856d45ddd375c588696cd1d591"
+            }
+          },
+          "recorded_at": "2026-12-01T07:17:30.848551+00:00"
+        }
+      ],
       "blocker": null,
-      "requires_new_declarations": true
+      "requires_new_declarations": true,
+      "summary": "Proved the residue annihilator criterion for full integral matrix uncertainty and supplied one common operator witness across all positive precisions.",
+      "checkpoint": {
+        "specification": "fc7cd8c47a8aff94239a78aaa0c3859c3fde72b2aa593d92b581e493525cf13b",
+        "evidence": {
+          "verification/residue-lifting/run.log": "ca03aa1cf7bca65bb2b955bf80591203d78513396dc3b99e05af5e211541e889",
+          "verification/residue-lifting/axioms.log": "d3ce89dad1e772727c169bf40e6ee4bfc8c4d9ee6c4a717bb8b9f20023a957bd"
+        },
+        "sources": {
+          "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+          "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+          "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+          "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+          "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+          "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+          "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+          "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+          "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+          "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+          "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+          "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+          "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+          "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+          "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+          "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+          "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+          "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+          "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+          "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+          "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+          "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+          "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+          "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+          "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+          "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+          "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+          "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+          "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+          "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+        },
+        "completion_review": "87559e883a5d3f816f4ba2d23a031bb953b7ce3860ea5111186905f26221101a",
+        "deliverables": {
+          "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+          "docs/research/op_residue_lifting.md": "07dc94c25a825c8d9be33198b22b81d51d0287cf384a87336dd7ac96a7239380"
+        },
+        "declarations": {
+          "SpectralCertificates.ResidueLifting.rank_specialization_le_fraction": "e93ab3440558471a4ef2aa109369d3b33d7598f2ab055245e71b4c3e52095ac6",
+          "SpectralCertificates.ResidueLifting.lift_rank_test": "cb6982472292c661030885ea5ee371e7ce92f4f151779406bf02320949019f8c",
+          "SpectralCertificates.ResidueLifting.normalize_rank_test": "3972e2c97e52bf47a930cb00a141596d078e53ddee7977c16be4117f5ea90cb3",
+          "SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue": "cfb67a332adca1b783a3a36e244001b62116220dcf7b5037bbd57af0fbf34f6d",
+          "SpectralCertificates.ResidueLifting.one_witness_all_precisions": "ca91a7864f3a46e78e2eea7ff54ef3587eb0f939c2b14423255616d16ff30127",
+          "SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample": "a712de2264f5e7755afccdecf14216438267297cc59e3a8dd25aca6a6c1812fa"
+        },
+        "dependencies": {
+          "op_rank_factorization": "d57ab806428bcae2639a5294d31f5bd89c4871856d45ddd375c588696cd1d591"
+        }
+      }
     },
     {
       "id": "op_optimal_alphabet",

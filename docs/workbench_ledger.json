@@ -77,7 +77,7 @@
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 1091,
+  "kernel_replayed_library_declarations": 1128,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -88,7 +88,7 @@
   ],
   "reviewed_files": {
     "docs/contract_scope.json": "68f959513d5030a4f30842d825276b01946b37fa968b048076673df76256d622",
-    "docs/proof_reviews.json": "0f9f12157a4f96cfc28484396415f6551c6f0e8c6ec20d405d731988359811e4",
+    "docs/proof_reviews.json": "f20f91a3382c57225d344fc2ae333264fee3580f1c1114e40c1d3aa47cbf7e38",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
     "evidence/corpus/mod8.request": "8c9a32a22d8d908233a1fc0fbd4b191f4ec44c563ec076a600ee69476ba2808a",
@@ -97,7 +97,7 @@
     "evidence/research_calculus_results.json": "25b638c8377937450fe0c18131a5e178345b7d08a9590409c05bf535d17730b8",
     "evidence/research_macro.co03": "417eba95a46674496a015b570ab1a5e4cc0d6046b3badabdf2e948941294c80a",
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
-    "formal/Audit.lean": "1040b7f695e9a95ec56608b1784b2115ce43d2ad5439eb1a49a07b18c0e17eea",
+    "formal/Audit.lean": "97d7d9f1e407f1bf73793b96a6487f7348674ce1a21799105d0134320a6dd2c6",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
     "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
@@ -121,12 +121,13 @@
     "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
     "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
     "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+    "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
     "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
     "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "336bc4231d145d0b619255ae4216e418318bfd2f338d518af4771362f10720df",
+    "formal/SpectralCertificates/Workbench.lean": "48ae27d815ee773679e4ab46bbc14ecc2a7d7ab05fa539dfbb40bb0ab5324419",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1499,6 +1500,17 @@
         "verification/precision-quotient/axioms.log"
       ],
       "boundaries": "The carrier is the actual image modulo its intersection with coordinatewise ideal precision. The universal statement covers precision zero and the empty detector basis. A single fixed initial state has its own reachable image."
+    },
+    "ResidueLifting": {
+      "coverage": "Proved the residue annihilator criterion for full integral matrix uncertainty and supplied one common operator witness across all positive precisions.",
+      "implementation": [
+        "formal/SpectralCertificates/ResidueLifting.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/op_residue_lifting.md",
+        "verification/residue-lifting/axioms.log"
+      ],
+      "boundaries": "The two factors are lifted together. The proof scales nonzero tests by a real pivot with minimum additive valuation and preserves the zero test. Its valuation-ring PID hypotheses do not require a finite residue field. A mod-four determinant obstruction rules out naive entrywise rank lifts."
     }
   },
   "declarations": [
@@ -8340,6 +8352,159 @@
         "SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future",
         "SpectralCertificates.PrecisionQuotient.overlap._proof_5",
         "SpectralCertificates.PrecisionQuotient.overlap._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResidueLifting.rank_specialization_le_fraction",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "ResidueLifting",
+      "file": "formal/SpectralCertificates/ResidueLifting.lean",
+      "lines": [
+        17,
+        64
+      ],
+      "statement_review": "For an integral matrix over a PID valuation ring, rank after residue reduction is bounded by rank over the fraction field.",
+      "elaborated_type": "SpectralCertificates.ResidueLifting.rank_specialization_le_fraction.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1}\n  {K : Type u_2} {F : Type u_3} {a : Type u_4} {b : Type u_5} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]\n  [Field K] [Algebra R K] [IsFractionRing R K] [Field F] [Fintype a] (ρ : R →+* F) (H : Matrix b a R) :\n  (H.map ⇑ρ).rank ≤ (H.map ⇑(algebraMap R K)).rank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.RankTests.rank_le_iff_factor"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResidueLifting.lift_rank_test",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "ResidueLifting",
+      "file": "formal/SpectralCertificates/ResidueLifting.lean",
+      "lines": [
+        76,
+        91
+      ],
+      "statement_review": "A rank-bounded residue matrix lifts through its two actual factors to an integral matrix with the prescribed residue and the same upper bound on field rank.",
+      "elaborated_type": "SpectralCertificates.ResidueLifting.lift_rank_test.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1} {F : Type u_2}\n  {K : Type u_3} {a : Type u_4} {b : Type u_5} [CommRing R] [Field F] [Field K] [Fintype a] (k : Type u_6) [Fintype k]\n  (ρ : R →+* F) (hρ : Function.Surjective ⇑ρ) (ι : R →+* K) (Z : Matrix b a F) (hRank : Z.rank ≤ Fintype.card k) :\n  ∃ H, H.map ⇑ρ = Z ∧ (H.map ⇑ι).rank ≤ Fintype.card k",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.RankTests.rank_le_iff_factor"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResidueLifting.normalize_rank_test",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "ResidueLifting",
+      "file": "formal/SpectralCertificates/ResidueLifting.lean",
+      "lines": [
+        109,
+        144
+      ],
+      "statement_review": "Every nonzero rank-bounded field test scales to an integral primitive test with a unit entry and a nonzero residue of rank at most the probe count.",
+      "elaborated_type": "SpectralCertificates.ResidueLifting.normalize_rank_test.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}\n  {a : Type u_3} {b : Type u_4} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) (k : Type u_5)\n  [Fintype k] [Fintype a] [Fintype b] [IsPrincipalIdealRing ↥v.valuationSubring] (Z : Matrix b a K) (hNon : Z ≠ 0)\n  (hRank : Z.rank ≤ Fintype.card k) :\n  ∃ c,\n    c ≠ 0 ∧\n      ∃ H,\n        Z = c • H.map ⇑(algebraMap (↥v.valuationSubring) K) ∧\n          H.map ⇑(IsLocalRing.residue ↥v.valuationSubring) ≠ 0 ∧\n            (H.map ⇑(IsLocalRing.residue ↥v.valuationSubring)).rank ≤ Fintype.card k",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.RankTests.rank_le_iff_factor",
+        "SpectralCertificates.ResidueLifting.rank_specialization_le_fraction"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "ResidueLifting",
+      "file": "formal/SpectralCertificates/ResidueLifting.lean",
+      "lines": [
+        185,
+        233
+      ],
+      "statement_review": "A valuation-ring matrix submodule is joint-probe equivalent to the full lattice exactly when each nonzero allowed-rank residue test pairs nontrivially with some member.",
+      "elaborated_type": "SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}\n  {a : Type u_3} {b : Type u_4} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) (k : Type u_5)\n  [Fintype k] [Fintype a] [Fintype b] [IsPrincipalIdealRing ↥v.valuationSubring]\n  (N : Submodule (↥v.valuationSubring) (Matrix a b ↥v.valuationSubring)) :\n  SpectralCertificates.Compression.ModuleProbeEquiv k (SpectralCertificates.ResidueLifting.fieldModule v N)\n      (SpectralCertificates.ResidueLifting.fieldModule v ⊤) ↔\n    SpectralCertificates.ResidueLifting.ResidueSeparates v k N",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images",
+        "SpectralCertificates.ResidueLifting.ResidueSeparates",
+        "SpectralCertificates.ResidueLifting.fieldModule",
+        "SpectralCertificates.ResidueLifting.lift_rank_test",
+        "SpectralCertificates.ResidueLifting.normalize_rank_test",
+        "_private.SpectralCertificates.ResidueLifting.0.SpectralCertificates.ResidueLifting.fieldModule_fg",
+        "_private.SpectralCertificates.ResidueLifting.0.SpectralCertificates.ResidueLifting.trace_map_pair",
+        "SpectralCertificates.ResidueLifting.ResidueSeparates._proof_4",
+        "SpectralCertificates.ResidueLifting.fieldModule._proof_1",
+        "SpectralCertificates.ResidueLifting.fieldModule._proof_2",
+        "SpectralCertificates.ResidueLifting.fieldModule._proof_3"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResidueLifting.one_witness_all_precisions",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "ResidueLifting",
+      "file": "formal/SpectralCertificates/ResidueLifting.lean",
+      "lines": [
+        238,
+        253
+      ],
+      "statement_review": "For every actual integral shared probe and target operator, the residue criterion supplies one source operator matching the joint probe at every positive precision.",
+      "elaborated_type": "SpectralCertificates.ResidueLifting.one_witness_all_precisions.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}\n  {a : Type u_3} {b : Type u_4} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) (k : Type u_5)\n  [Fintype k] [Fintype a] [Fintype b] [IsPrincipalIdealRing ↥v.valuationSubring]\n  (N : Submodule (↥v.valuationSubring) (Matrix a b ↥v.valuationSubring))\n  (hr : SpectralCertificates.ResidueLifting.ResidueSeparates v k N) (X : Matrix k a ↥v.valuationSubring)\n  (A : Matrix a b ↥v.valuationSubring) :\n  ∃ B ∈ N,\n    ∀ (n : ℕ),\n      (X * B).map ⇑(Ideal.Quotient.mk (IsLocalRing.maximalIdeal ↥v.valuationSubring ^ (n + 1))) =\n        (X * A).map ⇑(Ideal.Quotient.mk (IsLocalRing.maximalIdeal ↥v.valuationSubring ^ (n + 1)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.ResidueLifting.ResidueSeparates",
+        "SpectralCertificates.ResidueLifting.fieldModule",
+        "SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue",
+        "SpectralCertificates.ResidueLifting.fieldModule._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "ResidueLifting",
+      "file": "formal/SpectralCertificates/ResidueLifting.lean",
+      "lines": [
+        260,
+        267
+      ],
+      "statement_review": "An exact mod-four counterexample shows why lifting entries of a low-rank residue matrix independently does not guarantee the required field rank.",
+      "elaborated_type": "SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample :\n  2 * 2 = 0 ∧ ∀ (a b c d : ℤ), (2 + 4 * a) * (2 + 4 * d) - 4 * b * (4 * c) ≠ 0",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample._proof_5"
       ]
     },
     {

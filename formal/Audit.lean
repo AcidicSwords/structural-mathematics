@@ -552,6 +552,19 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.PrecisionQuotient.empty_detector_basis
 #print axioms SpectralCertificates.PrecisionQuotient.empty_detector_basis
 
+#check SpectralCertificates.ResidueLifting.rank_specialization_le_fraction
+#print axioms SpectralCertificates.ResidueLifting.rank_specialization_le_fraction
+#check SpectralCertificates.ResidueLifting.lift_rank_test
+#print axioms SpectralCertificates.ResidueLifting.lift_rank_test
+#check SpectralCertificates.ResidueLifting.normalize_rank_test
+#print axioms SpectralCertificates.ResidueLifting.normalize_rank_test
+#check SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue
+#print axioms SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue
+#check SpectralCertificates.ResidueLifting.one_witness_all_precisions
+#print axioms SpectralCertificates.ResidueLifting.one_witness_all_precisions
+#check SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample
+#print axioms SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

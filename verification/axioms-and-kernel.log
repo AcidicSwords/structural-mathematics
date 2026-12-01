@@ -1519,7 +1519,64 @@ SpectralCertificates.PrecisionQuotient.empty_detector_basis.{u_1, u_2, u_3, u_4,
   (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) [IsEmpty k] (I : Ideal R) :
   Subsingleton (SpectralCertificates.PrecisionQuotient.Carrier A B b I)
 'SpectralCertificates.PrecisionQuotient.empty_detector_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kernel replay passed for 1091 project declarations over the pinned Mathlib.
+SpectralCertificates.ResidueLifting.rank_specialization_le_fraction.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1}
+  {K : Type u_2} {F : Type u_3} {a : Type u_4} {b : Type u_5} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+  [Field K] [Algebra R K] [IsFractionRing R K] [Field F] [Fintype a] (ρ : R →+* F) (H : Matrix b a R) :
+  (H.map ⇑ρ).rank ≤ (H.map ⇑(algebraMap R K)).rank
+'SpectralCertificates.ResidueLifting.rank_specialization_le_fraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ResidueLifting.lift_rank_test.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1} {F : Type u_2}
+  {K : Type u_3} {a : Type u_4} {b : Type u_5} [CommRing R] [Field F] [Field K] [Fintype a] (k : Type u_6) [Fintype k]
+  (ρ : R →+* F) (hρ : Function.Surjective ⇑ρ) (ι : R →+* K) (Z : Matrix b a F) (hRank : Z.rank ≤ Fintype.card k) :
+  ∃ H, H.map ⇑ρ = Z ∧ (H.map ⇑ι).rank ≤ Fintype.card k
+'SpectralCertificates.ResidueLifting.lift_rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResidueLifting.normalize_rank_test.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) (k : Type u_5)
+  [Fintype k] [Fintype a] [Fintype b] [IsPrincipalIdealRing ↥v.valuationSubring] (Z : Matrix b a K) (hNon : Z ≠ 0)
+  (hRank : Z.rank ≤ Fintype.card k) :
+  ∃ c,
+    c ≠ 0 ∧
+      ∃ H,
+        Z = c • H.map ⇑(algebraMap (↥v.valuationSubring) K) ∧
+          H.map ⇑(IsLocalRing.residue ↥v.valuationSubring) ≠ 0 ∧
+            (H.map ⇑(IsLocalRing.residue ↥v.valuationSubring)).rank ≤ Fintype.card k
+'SpectralCertificates.ResidueLifting.normalize_rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) (k : Type u_5)
+  [Fintype k] [Fintype a] [Fintype b] [IsPrincipalIdealRing ↥v.valuationSubring]
+  (N : Submodule (↥v.valuationSubring) (Matrix a b ↥v.valuationSubring)) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (SpectralCertificates.ResidueLifting.fieldModule v N)
+      (SpectralCertificates.ResidueLifting.fieldModule v ⊤) ↔
+    SpectralCertificates.ResidueLifting.ResidueSeparates v k N
+'SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ResidueLifting.one_witness_all_precisions.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) (k : Type u_5)
+  [Fintype k] [Fintype a] [Fintype b] [IsPrincipalIdealRing ↥v.valuationSubring]
+  (N : Submodule (↥v.valuationSubring) (Matrix a b ↥v.valuationSubring))
+  (hr : SpectralCertificates.ResidueLifting.ResidueSeparates v k N) (X : Matrix k a ↥v.valuationSubring)
+  (A : Matrix a b ↥v.valuationSubring) :
+  ∃ B ∈ N,
+    ∀ (n : ℕ),
+      (X * B).map ⇑(Ideal.Quotient.mk (IsLocalRing.maximalIdeal ↥v.valuationSubring ^ (n + 1))) =
+        (X * A).map ⇑(Ideal.Quotient.mk (IsLocalRing.maximalIdeal ↥v.valuationSubring ^ (n + 1)))
+'SpectralCertificates.ResidueLifting.one_witness_all_precisions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample :
+  2 * 2 = 0 ∧ ∀ (a b c d : ℤ), (2 + 4 * a) * (2 + 4 * d) - 4 * b * (4 * c) ≠ 0
+'SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample' depends on axioms: [propext, Quot.sound]
+Kernel replay passed for 1128 project declarations over the pinned Mathlib.
+project-deps SpectralCertificates.ResidueLifting.termO._@.SpectralCertificates.ResidueLifting._hyg.426 []
+project-deps SpectralCertificates.ResidueLifting.termO._@.SpectralCertificates.ResidueLifting._hyg.2387 []
+project-deps SpectralCertificates.ResidueLifting.termι._@.SpectralCertificates.ResidueLifting._hyg.1664 []
+project-deps SpectralCertificates.ResidueLifting.termι._@.SpectralCertificates.ResidueLifting._hyg.3482 []
+project-deps SpectralCertificates.ResidueLifting.termκ._@.SpectralCertificates.ResidueLifting._hyg.661 []
+project-deps SpectralCertificates.ResidueLifting.termκ._@.SpectralCertificates.ResidueLifting._hyg.2583 []
+project-deps SpectralCertificates.ResidueLifting.termρ._@.SpectralCertificates.ResidueLifting._hyg.1164 []
+project-deps SpectralCertificates.ResidueLifting.termρ._@.SpectralCertificates.ResidueLifting._hyg.3034 []
 project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._@.SpectralCertificates.CorpusAdmission._hyg.72 [_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_1._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_2._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_3._@.SpectralCertificates.CorpusAdmission._hyg.72,
@@ -3342,6 +3399,47 @@ project-deps SpectralCertificates.ResearchPlanCertificate.walk_replay [SpectralC
  SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
  SpectralCertificates.ResearchPlanCertificate.Walk.rec,
  SpectralCertificates.ResearchPlanCertificate.replay._proof_4]
+project-deps SpectralCertificates.ResidueLifting.ResidueSeparates [SpectralCertificates.ResidueLifting.ResidueSeparates._proof_4,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_1]
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___macroRules_SpectralCertificates_ResidueLifting_termO_1 []
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___macroRules_SpectralCertificates_ResidueLifting_termO_2 []
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___macroRules_SpectralCertificates_ResidueLifting_termι_1 []
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___macroRules_SpectralCertificates_ResidueLifting_termι_2 []
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___macroRules_SpectralCertificates_ResidueLifting_termκ_1 []
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___macroRules_SpectralCertificates_ResidueLifting_termκ_2 []
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___macroRules_SpectralCertificates_ResidueLifting_termρ_1 []
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___macroRules_SpectralCertificates_ResidueLifting_termρ_2 []
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___unexpand_IsLocalRing_ResidueField_1 []
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___unexpand_IsLocalRing_ResidueField_2 []
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___unexpand_IsLocalRing_residue_1 []
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___unexpand_IsLocalRing_residue_2 []
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___unexpand_algebraMap_1 []
+project-deps SpectralCertificates.ResidueLifting._aux_SpectralCertificates_ResidueLifting___unexpand_algebraMap_2 []
+project-deps SpectralCertificates.ResidueLifting.fieldModule [SpectralCertificates.ResidueLifting.fieldModule._proof_1,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_2,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_3]
+project-deps SpectralCertificates.ResidueLifting.lift_rank_test [SpectralCertificates.RankTests.rank_le_iff_factor]
+project-deps SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample [SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample._proof_5]
+project-deps SpectralCertificates.ResidueLifting.normalize_rank_test [SpectralCertificates.RankTests.rank_le_iff_factor,
+ SpectralCertificates.ResidueLifting.rank_specialization_le_fraction]
+project-deps SpectralCertificates.ResidueLifting.one_witness_all_precisions [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.ResidueLifting.ResidueSeparates,
+ SpectralCertificates.ResidueLifting.fieldModule,
+ SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_1]
+project-deps SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images,
+ SpectralCertificates.ResidueLifting.ResidueSeparates,
+ SpectralCertificates.ResidueLifting.fieldModule,
+ SpectralCertificates.ResidueLifting.lift_rank_test,
+ SpectralCertificates.ResidueLifting.normalize_rank_test,
+ _private.SpectralCertificates.ResidueLifting.0.SpectralCertificates.ResidueLifting.fieldModule_fg,
+ _private.SpectralCertificates.ResidueLifting.0.SpectralCertificates.ResidueLifting.trace_map_pair,
+ SpectralCertificates.ResidueLifting.ResidueSeparates._proof_4,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_1,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_2,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_3]
+project-deps SpectralCertificates.ResidueLifting.rank_specialization_le_fraction [SpectralCertificates.RankTests.rank_le_iff_factor]
 project-deps SpectralCertificates.Returns.all_word_module [SpectralCertificates.Compression.spanProduct,
  SpectralCertificates.Compression.spanProduct_iSup_left,
  SpectralCertificates.Compression.spanProduct_iSup_right,
@@ -4039,6 +4137,10 @@ project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCer
  SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
  SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
  SpectralCertificates.ResearchPlanCertificate.Walk.rec]
+project-deps _private.SpectralCertificates.ResidueLifting.0.SpectralCertificates.ResidueLifting.fieldModule_fg [SpectralCertificates.ResidueLifting.fieldModule,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_1,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_2]
+project-deps _private.SpectralCertificates.ResidueLifting.0.SpectralCertificates.ResidueLifting.trace_map_pair []
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_4 []
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_5 []
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_6 []
@@ -5210,6 +5312,11 @@ project-deps SpectralCertificates.ResearchPlanCertificate.replay.eq_2 [SpectralC
  SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
  SpectralCertificates.ResearchPlanCertificate.replay._proof_4]
 project-deps SpectralCertificates.ResearchPlanCertificate.replay.match_1 [SpectralCertificates.ResearchPlanCertificate.PaidRule]
+project-deps SpectralCertificates.ResidueLifting.ResidueSeparates._proof_4 [SpectralCertificates.ResidueLifting.fieldModule._proof_1]
+project-deps SpectralCertificates.ResidueLifting.fieldModule._proof_1 []
+project-deps SpectralCertificates.ResidueLifting.fieldModule._proof_2 [SpectralCertificates.ResidueLifting.fieldModule._proof_1]
+project-deps SpectralCertificates.ResidueLifting.fieldModule._proof_3 [SpectralCertificates.ResidueLifting.fieldModule._proof_1]
+project-deps SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample._proof_5 []
 project-deps SpectralCertificates.Returns.errors.eq_1 [SpectralCertificates.Returns.errors]
 project-deps SpectralCertificates.Returns.exactModule.eq_1 [SpectralCertificates.Returns.exactModule,
  SpectralCertificates.Returns.exactSet]

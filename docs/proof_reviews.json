@@ -319,6 +319,17 @@
         "verification/precision-quotient/axioms.log"
       ],
       "boundaries": "The carrier is the actual image modulo its intersection with coordinatewise ideal precision. The universal statement covers precision zero and the empty detector basis. A single fixed initial state has its own reachable image."
+    },
+    "ResidueLifting": {
+      "coverage": "Proved the residue annihilator criterion for full integral matrix uncertainty and supplied one common operator witness across all positive precisions.",
+      "implementation": [
+        "formal/SpectralCertificates/ResidueLifting.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/op_residue_lifting.md",
+        "verification/residue-lifting/axioms.log"
+      ],
+      "boundaries": "The two factors are lifted together. The proof scales nonzero tests by a real pivot with minimum additive valuation and preserves the zero test. Its valuation-ring PID hypotheses do not require a finite residue field. A mod-four determinant obstruction rules out naive entrywise rank lifts."
     }
   },
   "theorems": {
@@ -2330,6 +2341,54 @@
         "CO.04"
       ],
       "statement": "With no detector basis indices, the actual quotient is a singleton for every ideal."
+    },
+    "SpectralCertificates.ResidueLifting.rank_specialization_le_fraction": {
+      "module": "ResidueLifting",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "For an integral matrix over a PID valuation ring, rank after residue reduction is bounded by rank over the fraction field."
+    },
+    "SpectralCertificates.ResidueLifting.lift_rank_test": {
+      "module": "ResidueLifting",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "A rank-bounded residue matrix lifts through its two actual factors to an integral matrix with the prescribed residue and the same upper bound on field rank."
+    },
+    "SpectralCertificates.ResidueLifting.normalize_rank_test": {
+      "module": "ResidueLifting",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "Every nonzero rank-bounded field test scales to an integral primitive test with a unit entry and a nonzero residue of rank at most the probe count."
+    },
+    "SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue": {
+      "module": "ResidueLifting",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "A valuation-ring matrix submodule is joint-probe equivalent to the full lattice exactly when each nonzero allowed-rank residue test pairs nontrivially with some member."
+    },
+    "SpectralCertificates.ResidueLifting.one_witness_all_precisions": {
+      "module": "ResidueLifting",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "For every actual integral shared probe and target operator, the residue criterion supplies one source operator matching the joint probe at every positive precision."
+    },
+    "SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample": {
+      "module": "ResidueLifting",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "An exact mod-four counterexample shows why lifting entries of a low-rank residue matrix independently does not guarantee the required field rank."
     }
   }
 }

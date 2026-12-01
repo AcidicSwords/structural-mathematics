@@ -1,0 +1,54 @@
+SpectralCertificates.ResidueLifting.rank_specialization_le_fraction.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1}
+  {K : Type u_2} {F : Type u_3} {a : Type u_4} {b : Type u_5} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+  [Field K] [Algebra R K] [IsFractionRing R K] [Field F] [Fintype a] (ρ : R →+* F) (H : Matrix b a R) :
+  (H.map ⇑ρ).rank ≤ (H.map ⇑(algebraMap R K)).rank
+'SpectralCertificates.ResidueLifting.rank_specialization_le_fraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.ResidueLifting.lift_rank_test.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1} {F : Type u_2}
+  {K : Type u_3} {a : Type u_4} {b : Type u_5} [CommRing R] [Field F] [Field K] [Fintype a] (k : Type u_6) [Fintype k]
+  (ρ : R →+* F) (hρ : Function.Surjective ⇑ρ) (ι : R →+* K) (Z : Matrix b a F) (hRank : Z.rank ≤ Fintype.card k) :
+  ∃ H, H.map ⇑ρ = Z ∧ (H.map ⇑ι).rank ≤ Fintype.card k
+'SpectralCertificates.ResidueLifting.lift_rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.ResidueLifting.normalize_rank_test.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) (k : Type u_5)
+  [Fintype k] [Fintype a] [Fintype b] [IsPrincipalIdealRing ↥v.valuationSubring] (Z : Matrix b a K) (hNon : Z ≠ 0)
+  (hRank : Z.rank ≤ Fintype.card k) :
+  ∃ c,
+    c ≠ 0 ∧
+      ∃ H,
+        Z = c • H.map ⇑(algebraMap (↥v.valuationSubring) K) ∧
+          H.map ⇑(IsLocalRing.residue ↥v.valuationSubring) ≠ 0 ∧
+            (H.map ⇑(IsLocalRing.residue ↥v.valuationSubring)).rank ≤ Fintype.card k
+'SpectralCertificates.ResidueLifting.normalize_rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) (k : Type u_5)
+  [Fintype k] [Fintype a] [Fintype b] [IsPrincipalIdealRing ↥v.valuationSubring]
+  (N : Submodule (↥v.valuationSubring) (Matrix a b ↥v.valuationSubring)) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (SpectralCertificates.ResidueLifting.fieldModule v N)
+      (SpectralCertificates.ResidueLifting.fieldModule v ⊤) ↔
+    SpectralCertificates.ResidueLifting.ResidueSeparates v k N
+'SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.ResidueLifting.one_witness_all_precisions.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) (k : Type u_5)
+  [Fintype k] [Fintype a] [Fintype b] [IsPrincipalIdealRing ↥v.valuationSubring]
+  (N : Submodule (↥v.valuationSubring) (Matrix a b ↥v.valuationSubring))
+  (hr : SpectralCertificates.ResidueLifting.ResidueSeparates v k N) (X : Matrix k a ↥v.valuationSubring)
+  (A : Matrix a b ↥v.valuationSubring) :
+  ∃ B ∈ N,
+    ∀ (n : ℕ),
+      (X * B).map ⇑(Ideal.Quotient.mk (IsLocalRing.maximalIdeal ↥v.valuationSubring ^ (n + 1))) =
+        (X * A).map ⇑(Ideal.Quotient.mk (IsLocalRing.maximalIdeal ↥v.valuationSubring ^ (n + 1)))
+'SpectralCertificates.ResidueLifting.one_witness_all_precisions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample :
+  2 * 2 = 0 ∧ ∀ (a b c d : ℤ), (2 + 4 * a) * (2 + 4 * d) - 4 * b * (4 * c) ≠ 0
+'SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample' depends on axioms: [propext, Quot.sound]
