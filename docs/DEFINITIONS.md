@@ -1,6 +1,6 @@
 # Definitions used in the checked proofs
 
-The source editions reuse letters such as `D`, `H` and `C` in different roles. The tables and formulas below fix their meanings locally. The [contract index](CONTRACTS.md) covers 85 preserved source records and five successor records, CO.01–CO.05. The [declaration ledger](workbench_ledger.json) gives the actual Lean type, including all binders, for each checked theorem. The successor exposition is [Observation and operator structure](../math/OBSERVATION.md); its source binding is separate from the original registry.
+This branch records the definitions at the earlier 197-theorem checkpoint. The source editions reuse `D`, `H` and `C` in different roles, so each section fixes their meanings locally. This checkout's index includes the 85 preserved records and the ten registered CO and RC successors. Its ledger gives each checked theorem's full Lean type. [Checkpoint index](CONTRACTS.md) · [Checkpoint ledger](workbench_ledger.json) · [Current definitions and results](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/DEFINITIONS.md)
 
 ## Contextual observations and exact realizations
 
