@@ -110,6 +110,13 @@ noncomputable def read (b : Bundle d I) (i : I) : Poly d :=
 private noncomputable def gateRead (b : Bundle d I) (g : OccurrenceFlow.Gate d b.nodes) : Poly d :=
   MvPolynomial.map NNRat.coeHom (g.eval (OccurrenceFlow.polynomials b.dag))
 
+private theorem eval_leaf (a : ℚ≥0) (h : a ≠ 0) (e : Exponent d) (v : Fin n → OccurrenceFlow.Poly d) :
+    (OccurrenceFlow.Gate.leaf a h e).eval v = monomial e a := rfl
+private theorem eval_sum (i j : Fin n) (v : Fin n → OccurrenceFlow.Poly d) :
+    (OccurrenceFlow.Gate.sum i j).eval v = v i + v j := rfl
+private theorem eval_product (i j : Fin n) (v : Fin n → OccurrenceFlow.Poly d) :
+    (OccurrenceFlow.Gate.product i j).eval v = v i * v j := rfl
+
 private theorem read_relabel (b : Bundle d I) (f : K → I) (i : K) : read (relabel b f) i = read b (f i) := rfl
 
 private theorem read_old (b : Bundle d I) (p q : OccurrenceFlow.Gate d b.nodes) (i : I) :
@@ -122,12 +129,12 @@ private theorem read_positive (b : Bundle d I) (p q : OccurrenceFlow.Gate d b.no
 
 private theorem read_negative (b : Bundle d I) (p q : OccurrenceFlow.Gate d b.nodes) :
     read (two b p q) (.inr false) = gateRead b q := by
-  cases q <;> simp [read,two,gateRead,shift,OccurrenceFlow.polynomials,OccurrenceFlow.Gate.eval]
+  cases q <;> simp [read,two,gateRead,shift,OccurrenceFlow.polynomials,eval_leaf,eval_sum,eval_product]
 
 private theorem read_plus (b : Bundle d I) (u v : I) : gateRead b (plus b u v) = read b u + read b v := by
-  simp [gateRead,plus,OccurrenceFlow.Gate.eval,read]
+  simp [gateRead,plus,eval_sum,read]
 private theorem read_times (b : Bundle d I) (u v : I) : gateRead b (times b u v) = read b u * read b v := by
-  simp [gateRead,times,OccurrenceFlow.Gate.eval,read]
+  simp [gateRead,times,eval_product,read]
 
 private theorem emit_old (b : Bundle d (Fin n × Bool)) (g : Gate d n) (k : Fin n × Bool) :
     read (emit b g) (.inl k) = read b k := by
@@ -138,7 +145,7 @@ private theorem emit_pair (b : Bundle d (Fin n × Bool)) (g : Gate d n) :
       g.eval (fun i => read b (i,true) - read b (i,false)) := by
   cases g with
   | leaf q a =>
-    simp only [emit,read_positive,read_negative,gateRead,OccurrenceFlow.Gate.eval,Gate.eval,
+    simp only [emit,read_positive,read_negative,gateRead,eval_leaf,Gate.eval,
       MvPolynomial.map_monomial,← map_sub]
     congr 1
     change (max q 0 + 1) - (max (-q) 0 + 1) = q
@@ -285,10 +292,10 @@ private theorem positive_at_one {m : ℕ} (c : OccurrenceFlow.Circuit 1 m) (i : 
           intro i
           rw [Subsingleton.elim i 0]; simp
         rw [single]
-        simpa [OccurrenceFlow.Gate.eval,MvPolynomial.map_monomial,univariate_monomial,Polynomial.eval_monomial]
+        simpa [eval_leaf,MvPolynomial.map_monomial,univariate_monomial,Polynomial.eval_monomial]
           using (show 0 < (q : ℚ) by exact_mod_cast pos_iff_ne_zero.mpr h)
-      | sum i j => simpa [OccurrenceFlow.Gate.eval] using add_pos (ih i) (ih j)
-      | product i j => simpa [OccurrenceFlow.Gate.eval] using mul_pos (ih i) (ih j)
+      | sum i j => simpa [eval_sum] using add_pos (ih i) (ih j)
+      | product i j => simpa [eval_product] using mul_pos (ih i) (ih j)
 
 /-- A univariate difference of two nonzero positive DAG roots, presented to the order query. -/
 def reduction (c : Circuit d n) (i : Fin n) : Bundle 1 Bool :=

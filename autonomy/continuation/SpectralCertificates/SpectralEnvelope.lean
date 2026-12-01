@@ -1,7 +1,6 @@
-import SpectralCertificates.CriticalRate
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import SpectralCertificates.SpectralEndpoint
 
-/-! The finite spectral envelope of the original rational word matrices. -/
+/-! The finite spectral half-spaces and critical excess of the original rational source at every real query (SC.02). -/
 
 namespace SpectralCertificates.SpectralEnvelope
 
@@ -305,5 +304,115 @@ theorem lipschitz_excess (A : Fin s → Mat d) (p : ℕ) (live : (indices A).Non
   simpa only [Real.dist_eq, NNReal.coe_one, one_mul, abs_le] using
     And.intro (by have h := bound y x; rw [dist_comm y x] at h; linarith :
       -dist x y ≤ excess A p live x - excess A p live y) (bound x y)
+
+end SpectralCertificates.SpectralEnvelope
+
+namespace SpectralCertificates.SpectralEnvelope
+
+open CriticalRate RamifiedValuation Matrix SpectralEndpoint
+open scoped Matrix
+variable {s d : ℕ}
+
+open private rational_cost from SpectralCertificates.SpectralEndpoint in
+theorem critical_spectral_attainment (A : Fin s → Mat d) (p D : ℕ) [Fact p.Prime] (hD : 0 < D)
+    (n : Fin s → ℤ) (live : ¬ ∀ w : List (Fin s), w.length = d → (w.map A).prod = 0) :
+    ∃ f : ℚ, f.den ≤ D*d ∧ IsLeast {t | Admitted A p D n t} f ∧
+      (∀ (w : List (Fin s)) (k : ℕ), k ≤ d → (w.map A).prod.charpoly.coeff (d-k) ≠ 0 →
+        0 ≤ (padicValRat p ((w.map A).prod.charpoly.coeff (d-k)) : ℚ) + k*shift D n f w) ∧
+      ∃ (w : List (Fin s)) (k : ℕ), 0 < w.length ∧ w.length ≤ d^2 ∧ 0 < k ∧ k ≤ d ∧
+        (w.map A).prod.charpoly.coeff (d-k) ≠ 0 ∧
+        (padicValRat p ((w.map A).prod.charpoly.coeff (d-k)) : ℚ) + k*shift D n f w = 0 := by
+  obtain ⟨f,den,least,Q,B,chart,active⟩ := EndpointChart.source_endpoint_chart A p D hD n live
+  let K := RateField p D f
+  let v := valuation p K
+  let O := Switching.integers v
+  let emb := Rat.castHom K
+  let scale := fun a => (rateUnit p D hD f (n a) : K)
+  let original := fun a => (A a).map emb
+  have costs (a : Fin s) : v (scale a) = ((f - (n a:ℚ)/D : ℚ) : WithTop ℚ) :=
+    rateUnit_value p D hD f (n a)
+  have slack (w : List (Fin s)) (k : ℕ) (hd : k ≤ d) (nz : (w.map A).prod.charpoly.coeff (d-k) ≠ 0) :
+      0 ≤ (padicValRat p ((w.map A).prod.charpoly.coeff (d-k)) : ℚ) + k*shift D n f w ∧
+      (IsUnit ((w.map B).prod.charpoly.coeff (d-k)) ↔
+        (padicValRat p ((w.map A).prod.charpoly.coeff (d-k)) : ℚ) + k*shift D n f w = 0) := by
+    simpa only [rational_cost] using coefficient_slack v emb p (valuation_rational p K) A B scale
+      (fun a => f-(n a:ℚ)/D) costs Q chart w k hd nz
+  refine ⟨f,den,least,fun w k hd nz => (slack w k hd nz).1,?_⟩
+  obtain ⟨w,k,u,hw,bound,hk,hd,hu,actual⟩ :=
+    (SpectralReduction.chart_unit_witness (algebraMap O K) original B scale Q chart).1 active
+  have words : (w.map original).prod = ((w.map A).prod).map emb := by
+    change _ = emb.mapMatrix ((w.map A).prod)
+    rw [map_list_prod,List.map_map]
+    rfl
+  rw [words, Matrix.charpoly_map, Polynomial.coeff_map] at actual
+  have nz : (w.map A).prod.charpoly.coeff (d-k) ≠ 0 := by
+    intro zero
+    apply (u.isUnit.map (algebraMap O K)).ne_zero
+    simp [zero] at actual
+  exact ⟨w,k,hw,bound,hk,hd,nz,(slack w k hd nz).2.mp (hu ▸ u.isUnit)⟩
+
+open private common_denominator rational_charge from SpectralCertificates.CriticalRate in
+theorem rational_halfspaces (A : Fin s → Mat d) (p : ℕ) [Fact p.Prime] (r : Fin s → ℚ) :
+    VectorAdmitted A p (fun a => (r a : ℝ)) ↔ SpectralEnvelope.ShortTests A p (fun a => (r a : ℝ)) := by
+  classical
+  by_cases nil : ∀ w : List (Fin s), w.length = d → (w.map A).prod = 0
+  · refine iff_of_true ((all_rates_iff_nilpotent A p).2 nil _) ?_
+    intro w pos bound k hk hd nz
+    apply False.elim
+    exact ((SpectralWords.short_spectral_word A).2 ⟨w,pos,bound,d-k,by omega,nz⟩)
+      ((eventual_zero_iff_length_d A).2 nil)
+  obtain ⟨D,n,hD,rep⟩ := common_denominator r
+  obtain ⟨f,_,least,lower,w0,k0,wp,bound,kp,kd,wz,attains⟩ :=
+    critical_spectral_attainment A p D hD n nil
+  obtain ⟨_,g,_,_,leastG,_,realRay,_⟩ := source_critical A p D hD n nil
+  have same := least.unique leastG
+  subst g
+  have vector : (fun i => (r i : ℝ)) = (fun i => (n i:ℝ)/D - 0) := by
+    funext i
+    simp [rep i]
+  have atZero : VectorAdmitted A p (fun i => (r i : ℝ)) ↔ f ≤ 0 := by
+    rw [vector,shifted_vector_iff,realRay]
+    exact_mod_cast Iff.rfl
+  rw [atZero]
+  constructor
+  · intro hf w _ _ k hk hd nz
+    have l := lower w k hd nz
+    unfold shift at l
+    have hl : (f:ℚ)*w.length ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hf (by positivity)
+    have kk : (0:ℚ) < k := by exact_mod_cast hk
+    have answer : ((total n w : ℚ)/D) ≤ (padicValRat p ((w.map A).prod.charpoly.coeff (d-k)) : ℚ)/k := by
+      apply (le_div_iff₀ kk).2
+      nlinarith [mul_nonpos_of_nonneg_of_nonpos kk.le hl]
+    rw [rational_charge D n r rep]
+    exact_mod_cast answer
+  · intro tests
+    have atWord := tests w0 wp bound k0 kp kd wz
+    rw [rational_charge D n r rep] at atWord
+    have arith : ((total n w0 : ℚ)/D) ≤ (padicValRat p ((w0.map A).prod.charpoly.coeff (d-k0)) : ℚ)/k0 := by
+      exact_mod_cast atWord
+    have kk : (0:ℚ) < k0 := by exact_mod_cast kp
+    have ww : (0:ℚ) < w0.length := by exact_mod_cast wp
+    have left := (le_div_iff₀ kk).1 arith
+    unfold shift at attains
+    by_contra! pos
+    nlinarith [mul_pos kk (mul_pos pos ww)]
+
+/-- All real queries are decided by the short characteristic coefficients of the original
+family. All indices below dimension d occur, including in small characteristic residues. -/
+theorem spectral_halfspaces (A : Fin s → Mat d) (p : ℕ) [Fact p.Prime] (q : Fin s → ℝ) :
+    VectorAdmitted A p q ↔ SpectralEnvelope.ShortTests A p q :=
+  SpectralEnvelope.real_halfspaces A p (rational_halfspaces A p) q
+
+/-- The actual least critical excess is the attained maximum of the finite short-word
+affine forms, for every real vector of letter weights. -/
+theorem finite_spectral_excess (A : Fin s → Mat d) (p : ℕ) [Fact p.Prime]
+    (live : (SpectralEnvelope.indices A).Nonempty) (q : Fin s → ℝ) :
+    (∀ t : ℝ, VectorAdmitted A p (fun i => q i-t) ↔ SpectralEnvelope.excess A p live q ≤ t) ∧
+      IsLeast {t : ℝ | VectorAdmitted A p (fun i => q i-t)} (SpectralEnvelope.excess A p live q) :=
+  SpectralEnvelope.source_excess A p (rational_halfspaces A p) live q
+
+theorem empty_spectral_system (A : Fin s → Mat d) (p : ℕ) [Fact p.Prime] :
+    SpectralEnvelope.indices A = ∅ ↔ ∀ w : List (Fin s), w.length = d → (w.map A).prod = 0 :=
+  SpectralEnvelope.empty_iff_jointly_nilpotent A p (rational_halfspaces A p)
 
 end SpectralCertificates.SpectralEnvelope
