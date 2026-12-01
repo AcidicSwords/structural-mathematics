@@ -77,7 +77,7 @@
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 1057,
+  "kernel_replayed_library_declarations": 1091,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -87,8 +87,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "5bca37d3bde5ec45078eb52a9bf800c1dc619b95264e3124c2a79e72cb46f4ac",
-    "docs/proof_reviews.json": "33f255c3d06e3ccf33de83c873c11e966949fe465a8e7c4b1db7a16e4cc5a711",
+    "docs/contract_scope.json": "68f959513d5030a4f30842d825276b01946b37fa968b048076673df76256d622",
+    "docs/proof_reviews.json": "0f9f12157a4f96cfc28484396415f6551c6f0e8c6ec20d405d731988359811e4",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
     "evidence/corpus/mod8.request": "8c9a32a22d8d908233a1fc0fbd4b191f4ec44c563ec076a600ee69476ba2808a",
@@ -97,7 +97,7 @@
     "evidence/research_calculus_results.json": "25b638c8377937450fe0c18131a5e178345b7d08a9590409c05bf535d17730b8",
     "evidence/research_macro.co03": "417eba95a46674496a015b570ab1a5e4cc0d6046b3badabdf2e948941294c80a",
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
-    "formal/Audit.lean": "4e9c9f57d4439e352b725fe8af69ce0f796fec62b7f2c8632dea17450c2f9ffd",
+    "formal/Audit.lean": "1040b7f695e9a95ec56608b1784b2115ce43d2ad5439eb1a49a07b18c0e17eea",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
     "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
@@ -115,6 +115,7 @@
     "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
     "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
     "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+    "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
     "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
     "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
     "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
@@ -125,7 +126,7 @@
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "c5097b0b04f89dd6316bd0439554a42722896d949dfc987596735611d5dc5d25",
+    "formal/SpectralCertificates/Workbench.lean": "336bc4231d145d0b619255ae4216e418318bfd2f338d518af4771362f10720df",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1487,6 +1488,17 @@
         "verification/finite-field-probes/axioms.log"
       ],
       "boundaries": "Moore evaluation rests on an actual extension-degree and root-count proof. Attainability is equality of the entire joint images; arbitrary output matrices are available for full-row-rank probes. The executable small-field tests independently compare both rectangular orientations and reject underpowered alphabets."
+    },
+    "PrecisionQuotient": {
+      "coverage": "Identified all protected futures at each ideal with equality in the attained image quotient and proved reduced transitions, output, surjectivity, and minimality over all initial states.",
+      "implementation": [
+        "formal/SpectralCertificates/PrecisionQuotient.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/obs_precision_quotient.md",
+        "verification/precision-quotient/axioms.log"
+      ],
+      "boundaries": "The carrier is the actual image modulo its intersection with coordinatewise ideal precision. The universal statement covers precision zero and the empty detector basis. A single fixed initial state has its own reachable image."
     }
   },
   "declarations": [
@@ -7997,6 +8009,337 @@
         "SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_7",
         "SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_8",
         "SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_9"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionQuotient.coordinates_iff_future",
+      "contract_ids": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "group": "PrecisionQuotient",
+      "file": "formal/SpectralCertificates/PrecisionQuotient.lean",
+      "lines": [
+        21,
+        33
+      ],
+      "statement_review": "At every ideal, agreement of all integral detector basis coordinates is equivalent to equality modulo that ideal of every future source output.",
+      "elaborated_type": "SpectralCertificates.PrecisionQuotient.coordinates_iff_future.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}\n  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)\n  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (I : Ideal R) (x y : d → R) :\n  (∀ (i : k),\n      (SpectralCertificates.PrecisionQuotient.coordinates A B b) x i -\n          (SpectralCertificates.PrecisionQuotient.coordinates A B b) y i ∈\n        I) ↔\n    SpectralCertificates.PrecisionQuotient.Future A B I x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.DetectorLattice.action",
+        "SpectralCertificates.DetectorLattice.equivariant",
+        "SpectralCertificates.DetectorLattice.generated",
+        "SpectralCertificates.DetectorLattice.interpret",
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.DetectorLattice.seed",
+        "SpectralCertificates.Horizon.wordValues",
+        "SpectralCertificates.ObservableSpan.AgreesModulo",
+        "SpectralCertificates.ObservableSpan.agrees_detectorWords_iff_future",
+        "SpectralCertificates.ObservableSpan.detectorWords",
+        "SpectralCertificates.ObservableSpan.uniform_ideal_transfer",
+        "SpectralCertificates.PrecisionQuotient.Future",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.ObservableSpan.detectorEval._proof_1",
+        "SpectralCertificates.PrecisionQuotient.coordinates_iff_future._proof_2",
+        "SpectralCertificates.PrecisionQuotient.coordinates_iff_future._proof_3",
+        "SpectralCertificates.PrecisionQuotient.coordinates_iff_future._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionQuotient.encode_surjective",
+      "contract_ids": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "group": "PrecisionQuotient",
+      "file": "formal/SpectralCertificates/PrecisionQuotient.lean",
+      "lines": [
+        52,
+        55
+      ],
+      "statement_review": "Every element of the quotient of the attained coordinate range has a source row representative.",
+      "elaborated_type": "SpectralCertificates.PrecisionQuotient.encode_surjective.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}\n  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)\n  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (I : Ideal R) :\n  Function.Surjective ⇑(SpectralCertificates.PrecisionQuotient.encode A B b I)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.PrecisionQuotient.Carrier",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.PrecisionQuotient.encode",
+        "SpectralCertificates.PrecisionQuotient.overlap",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_5",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future",
+      "contract_ids": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "group": "PrecisionQuotient",
+      "file": "formal/SpectralCertificates/PrecisionQuotient.lean",
+      "lines": [
+        57,
+        62
+      ],
+      "statement_review": "Equality in the actual image quotient by coordinatewise precision restricted to that image is equivalent, in both directions, to agreement of every chronological source output.",
+      "elaborated_type": "SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}\n  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)\n  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (I : Ideal R) (x y : d → R) :\n  (SpectralCertificates.PrecisionQuotient.encode A B b I) x =\n      (SpectralCertificates.PrecisionQuotient.encode A B b I) y ↔\n    SpectralCertificates.PrecisionQuotient.Future A B I x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.PrecisionQuotient.Carrier",
+        "SpectralCertificates.PrecisionQuotient.Future",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.PrecisionQuotient.coordinates_iff_future",
+        "SpectralCertificates.PrecisionQuotient.encode",
+        "SpectralCertificates.PrecisionQuotient.overlap",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_5",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionQuotient.coordinates_step",
+      "contract_ids": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "group": "PrecisionQuotient",
+      "file": "formal/SpectralCertificates/PrecisionQuotient.lean",
+      "lines": [
+        68,
+        79
+      ],
+      "statement_review": "The coordinate map of the actual detector basis intertwines the original state action and the integral matrix of the restricted detector action.",
+      "elaborated_type": "SpectralCertificates.PrecisionQuotient.coordinates_step.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}\n  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)\n  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (a : ι) (x : d → R) :\n  (SpectralCertificates.PrecisionQuotient.coordinates A B b) ((A a).vecMulLinear x) =\n    (SpectralCertificates.PrecisionQuotient.reducedMatrix A B b a).mulVecLin\n      ((SpectralCertificates.PrecisionQuotient.coordinates A B b) x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DetectorLattice.action",
+        "SpectralCertificates.DetectorLattice.equivariant",
+        "SpectralCertificates.DetectorLattice.interpret",
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.ObservableSpan.detectorEval",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.PrecisionQuotient.reducedMatrix"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionQuotient.preserves_overlap",
+      "contract_ids": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "group": "PrecisionQuotient",
+      "file": "formal/SpectralCertificates/PrecisionQuotient.lean",
+      "lines": [
+        86,
+        90
+      ],
+      "statement_review": "The reduced linear action preserves the intersection of the attained image and the coordinatewise ideal-precision submodule.",
+      "elaborated_type": "SpectralCertificates.PrecisionQuotient.preserves_overlap.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}\n  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)\n  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (a : ι) (I : Ideal R) :\n  SpectralCertificates.PrecisionQuotient.overlap A B b I ≤\n    Submodule.comap (SpectralCertificates.PrecisionQuotient.imageAction A B b a)\n      (SpectralCertificates.PrecisionQuotient.overlap A B b I)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.PrecisionQuotient.imageAction",
+        "SpectralCertificates.PrecisionQuotient.overlap",
+        "SpectralCertificates.PrecisionQuotient.reducedMatrix",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_5",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionQuotient.encode_step",
+      "contract_ids": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "group": "PrecisionQuotient",
+      "file": "formal/SpectralCertificates/PrecisionQuotient.lean",
+      "lines": [
+        95,
+        99
+      ],
+      "statement_review": "Encoding after a source action gives the quotient action on the encoded state.",
+      "elaborated_type": "SpectralCertificates.PrecisionQuotient.encode_step.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}\n  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)\n  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (a : ι) (I : Ideal R)\n  (x : d → R) :\n  (SpectralCertificates.PrecisionQuotient.encode A B b I) ((A a).vecMulLinear x) =\n    (SpectralCertificates.PrecisionQuotient.step A B b a I) ((SpectralCertificates.PrecisionQuotient.encode A B b I) x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.PrecisionQuotient.Carrier",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.PrecisionQuotient.coordinates_step",
+        "SpectralCertificates.PrecisionQuotient.encode",
+        "SpectralCertificates.PrecisionQuotient.imageAction",
+        "SpectralCertificates.PrecisionQuotient.overlap",
+        "SpectralCertificates.PrecisionQuotient.step",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_5",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionQuotient.output_encode",
+      "contract_ids": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "group": "PrecisionQuotient",
+      "file": "formal/SpectralCertificates/PrecisionQuotient.lean",
+      "lines": [
+        105,
+        109
+      ],
+      "statement_review": "Output on the quotient agrees componentwise with reduction of the source output at each initial state.",
+      "elaborated_type": "SpectralCertificates.PrecisionQuotient.output_encode.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}\n  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)\n  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (I : Ideal R) (x : d → R)\n  (j : m) :\n  SpectralCertificates.PrecisionQuotient.output A B b I ((SpectralCertificates.PrecisionQuotient.encode A B b I) x) j =\n    (Ideal.Quotient.mk I) (Matrix.vecMul x B j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.PrecisionQuotient.Carrier",
+        "SpectralCertificates.PrecisionQuotient.Future",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.PrecisionQuotient.encode",
+        "SpectralCertificates.PrecisionQuotient.encode_surjective",
+        "SpectralCertificates.PrecisionQuotient.output",
+        "SpectralCertificates.PrecisionQuotient.overlap",
+        "SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_5",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionQuotient.minimal",
+      "contract_ids": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "group": "PrecisionQuotient",
+      "file": "formal/SpectralCertificates/PrecisionQuotient.lean",
+      "lines": [
+        113,
+        128
+      ],
+      "statement_review": "Every encoding whose equal values imply full future observational agreement factors uniquely and surjectively from its attained range onto the actual precision quotient.",
+      "elaborated_type": "SpectralCertificates.PrecisionQuotient.minimal.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1} {d : Type u_2}\n  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)\n  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (I : Ideal R) {M : Type u_6}\n  (e : (d → R) → M) (sound : ∀ (x y : d → R), e x = e y → SpectralCertificates.PrecisionQuotient.Future A B I x y) :\n  ∃! f, Function.Surjective f ∧ ∀ (x : d → R), f ⟨e x, ⋯⟩ = (SpectralCertificates.PrecisionQuotient.encode A B b I) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.PrecisionQuotient.Carrier",
+        "SpectralCertificates.PrecisionQuotient.Future",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.PrecisionQuotient.encode",
+        "SpectralCertificates.PrecisionQuotient.encode_surjective",
+        "SpectralCertificates.PrecisionQuotient.overlap",
+        "SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_5",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionQuotient.zero_precision",
+      "contract_ids": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "group": "PrecisionQuotient",
+      "file": "formal/SpectralCertificates/PrecisionQuotient.lean",
+      "lines": [
+        130,
+        137
+      ],
+      "statement_review": "The quotient by the zeroth power of every principal precision ideal is a singleton.",
+      "elaborated_type": "SpectralCertificates.PrecisionQuotient.zero_precision.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}\n  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)\n  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (π : R) :\n  Subsingleton (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ 0))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.PrecisionQuotient.Carrier",
+        "SpectralCertificates.PrecisionQuotient.Future",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.PrecisionQuotient.encode",
+        "SpectralCertificates.PrecisionQuotient.encode_surjective",
+        "SpectralCertificates.PrecisionQuotient.overlap",
+        "SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_5",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionQuotient.empty_detector_basis",
+      "contract_ids": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "group": "PrecisionQuotient",
+      "file": "formal/SpectralCertificates/PrecisionQuotient.lean",
+      "lines": [
+        139,
+        145
+      ],
+      "statement_review": "With no detector basis indices, the actual quotient is a singleton for every ideal.",
+      "elaborated_type": "SpectralCertificates.PrecisionQuotient.empty_detector_basis.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}\n  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)\n  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) [IsEmpty k] (I : Ideal R) :\n  Subsingleton (SpectralCertificates.PrecisionQuotient.Carrier A B b I)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.PrecisionQuotient.Carrier",
+        "SpectralCertificates.PrecisionQuotient.Future",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.PrecisionQuotient.coordinates_iff_future",
+        "SpectralCertificates.PrecisionQuotient.encode",
+        "SpectralCertificates.PrecisionQuotient.encode_surjective",
+        "SpectralCertificates.PrecisionQuotient.overlap",
+        "SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_5",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_6"
       ]
     },
     {

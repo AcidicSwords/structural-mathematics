@@ -1,0 +1,78 @@
+SpectralCertificates.PrecisionQuotient.coordinates_iff_future.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)
+  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (I : Ideal R) (x y : d → R) :
+  (∀ (i : k),
+      (SpectralCertificates.PrecisionQuotient.coordinates A B b) x i -
+          (SpectralCertificates.PrecisionQuotient.coordinates A B b) y i ∈
+        I) ↔
+    SpectralCertificates.PrecisionQuotient.Future A B I x y
+'SpectralCertificates.PrecisionQuotient.coordinates_iff_future' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.PrecisionQuotient.encode_surjective.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)
+  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (I : Ideal R) :
+  Function.Surjective ⇑(SpectralCertificates.PrecisionQuotient.encode A B b I)
+'SpectralCertificates.PrecisionQuotient.encode_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)
+  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (I : Ideal R) (x y : d → R) :
+  (SpectralCertificates.PrecisionQuotient.encode A B b I) x =
+      (SpectralCertificates.PrecisionQuotient.encode A B b I) y ↔
+    SpectralCertificates.PrecisionQuotient.Future A B I x y
+'SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.PrecisionQuotient.coordinates_step.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)
+  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (a : ι) (x : d → R) :
+  (SpectralCertificates.PrecisionQuotient.coordinates A B b) ((A a).vecMulLinear x) =
+    (SpectralCertificates.PrecisionQuotient.reducedMatrix A B b a).mulVecLin
+      ((SpectralCertificates.PrecisionQuotient.coordinates A B b) x)
+'SpectralCertificates.PrecisionQuotient.coordinates_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.PrecisionQuotient.preserves_overlap.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)
+  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (a : ι) (I : Ideal R) :
+  SpectralCertificates.PrecisionQuotient.overlap A B b I ≤
+    Submodule.comap (SpectralCertificates.PrecisionQuotient.imageAction A B b a)
+      (SpectralCertificates.PrecisionQuotient.overlap A B b I)
+'SpectralCertificates.PrecisionQuotient.preserves_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.PrecisionQuotient.encode_step.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)
+  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (a : ι) (I : Ideal R)
+  (x : d → R) :
+  (SpectralCertificates.PrecisionQuotient.encode A B b I) ((A a).vecMulLinear x) =
+    (SpectralCertificates.PrecisionQuotient.step A B b a I) ((SpectralCertificates.PrecisionQuotient.encode A B b I) x)
+'SpectralCertificates.PrecisionQuotient.encode_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.PrecisionQuotient.output_encode.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)
+  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (I : Ideal R) (x : d → R)
+  (j : m) :
+  SpectralCertificates.PrecisionQuotient.output A B b I ((SpectralCertificates.PrecisionQuotient.encode A B b I) x) j =
+    (Ideal.Quotient.mk I) (Matrix.vecMul x B j)
+'SpectralCertificates.PrecisionQuotient.output_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.PrecisionQuotient.minimal.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)
+  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (I : Ideal R) {M : Type u_6}
+  (e : (d → R) → M) (sound : ∀ (x y : d → R), e x = e y → SpectralCertificates.PrecisionQuotient.Future A B I x y) :
+  ∃! f, Function.Surjective f ∧ ∀ (x : d → R), f ⟨e x, ⋯⟩ = (SpectralCertificates.PrecisionQuotient.encode A B b I) x
+'SpectralCertificates.PrecisionQuotient.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.PrecisionQuotient.zero_precision.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)
+  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (π : R) :
+  Subsingleton (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ 0))
+'SpectralCertificates.PrecisionQuotient.zero_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.PrecisionQuotient.empty_detector_basis.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} {k : Type u_5} [CommRing R] [Fintype d] [Fintype k] (A : ι → Matrix d d R)
+  (B : Matrix d m R) (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) [IsEmpty k] (I : Ideal R) :
+  Subsingleton (SpectralCertificates.PrecisionQuotient.Carrier A B b I)
+'SpectralCertificates.PrecisionQuotient.empty_detector_basis' depends on axioms: [propext, Classical.choice, Quot.sound]

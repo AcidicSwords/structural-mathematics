@@ -17,3 +17,4 @@ import SpectralCertificates.DetectorLattice
 import SpectralCertificates.MatrixRankTests
 import SpectralCertificates.TaggedDetectors
 import SpectralCertificates.FiniteFieldProbes
+import SpectralCertificates.PrecisionQuotient

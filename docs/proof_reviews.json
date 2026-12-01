@@ -308,6 +308,17 @@
         "verification/finite-field-probes/axioms.log"
       ],
       "boundaries": "Moore evaluation rests on an actual extension-degree and root-count proof. Attainability is equality of the entire joint images; arbitrary output matrices are available for full-row-rank probes. The executable small-field tests independently compare both rectangular orientations and reject underpowered alphabets."
+    },
+    "PrecisionQuotient": {
+      "coverage": "Identified all protected futures at each ideal with equality in the attained image quotient and proved reduced transitions, output, surjectivity, and minimality over all initial states.",
+      "implementation": [
+        "formal/SpectralCertificates/PrecisionQuotient.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/obs_precision_quotient.md",
+        "verification/precision-quotient/axioms.log"
+      ],
+      "boundaries": "The carrier is the actual image modulo its intersection with coordinatewise ideal precision. The universal statement covers precision zero and the empty detector basis. A single fixed initial state has its own reachable image."
     }
   },
   "theorems": {
@@ -2229,6 +2240,96 @@
         "FI.05"
       ],
       "statement": "For every finite field and 1 ≤ k ≤ min(a,b), an injective degree-max(a,b) extension coefficient chart has dimension k*max(a,b) and realizes exactly the same joint k-row images as all a-by-b matrices."
+    },
+    "SpectralCertificates.PrecisionQuotient.coordinates_iff_future": {
+      "module": "PrecisionQuotient",
+      "contracts": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "At every ideal, agreement of all integral detector basis coordinates is equivalent to equality modulo that ideal of every future source output."
+    },
+    "SpectralCertificates.PrecisionQuotient.encode_surjective": {
+      "module": "PrecisionQuotient",
+      "contracts": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "Every element of the quotient of the attained coordinate range has a source row representative."
+    },
+    "SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future": {
+      "module": "PrecisionQuotient",
+      "contracts": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "Equality in the actual image quotient by coordinatewise precision restricted to that image is equivalent, in both directions, to agreement of every chronological source output."
+    },
+    "SpectralCertificates.PrecisionQuotient.coordinates_step": {
+      "module": "PrecisionQuotient",
+      "contracts": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "The coordinate map of the actual detector basis intertwines the original state action and the integral matrix of the restricted detector action."
+    },
+    "SpectralCertificates.PrecisionQuotient.preserves_overlap": {
+      "module": "PrecisionQuotient",
+      "contracts": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "The reduced linear action preserves the intersection of the attained image and the coordinatewise ideal-precision submodule."
+    },
+    "SpectralCertificates.PrecisionQuotient.encode_step": {
+      "module": "PrecisionQuotient",
+      "contracts": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "Encoding after a source action gives the quotient action on the encoded state."
+    },
+    "SpectralCertificates.PrecisionQuotient.output_encode": {
+      "module": "PrecisionQuotient",
+      "contracts": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "Output on the quotient agrees componentwise with reduction of the source output at each initial state."
+    },
+    "SpectralCertificates.PrecisionQuotient.minimal": {
+      "module": "PrecisionQuotient",
+      "contracts": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "Every encoding whose equal values imply full future observational agreement factors uniquely and surjectively from its attained range onto the actual precision quotient."
+    },
+    "SpectralCertificates.PrecisionQuotient.zero_precision": {
+      "module": "PrecisionQuotient",
+      "contracts": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "The quotient by the zeroth power of every principal precision ideal is a singleton."
+    },
+    "SpectralCertificates.PrecisionQuotient.empty_detector_basis": {
+      "module": "PrecisionQuotient",
+      "contracts": [
+        "CO.01",
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "With no detector basis indices, the actual quotient is a singleton for every ideal."
     }
   }
 }

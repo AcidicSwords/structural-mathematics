@@ -531,6 +531,27 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.FiniteFieldProbes.optimal_alphabet
 #print axioms SpectralCertificates.FiniteFieldProbes.optimal_alphabet
 
+#check SpectralCertificates.PrecisionQuotient.coordinates_iff_future
+#print axioms SpectralCertificates.PrecisionQuotient.coordinates_iff_future
+#check SpectralCertificates.PrecisionQuotient.encode_surjective
+#print axioms SpectralCertificates.PrecisionQuotient.encode_surjective
+#check SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future
+#print axioms SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future
+#check SpectralCertificates.PrecisionQuotient.coordinates_step
+#print axioms SpectralCertificates.PrecisionQuotient.coordinates_step
+#check SpectralCertificates.PrecisionQuotient.preserves_overlap
+#print axioms SpectralCertificates.PrecisionQuotient.preserves_overlap
+#check SpectralCertificates.PrecisionQuotient.encode_step
+#print axioms SpectralCertificates.PrecisionQuotient.encode_step
+#check SpectralCertificates.PrecisionQuotient.output_encode
+#print axioms SpectralCertificates.PrecisionQuotient.output_encode
+#check SpectralCertificates.PrecisionQuotient.minimal
+#print axioms SpectralCertificates.PrecisionQuotient.minimal
+#check SpectralCertificates.PrecisionQuotient.zero_precision
+#print axioms SpectralCertificates.PrecisionQuotient.zero_precision
+#check SpectralCertificates.PrecisionQuotient.empty_detector_basis
+#print axioms SpectralCertificates.PrecisionQuotient.empty_detector_basis
+
 open Lean in
 run_cmd
   let header := (← getEnv).header
