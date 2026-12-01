@@ -4,18 +4,15 @@
 
 Develop the campaign in [GOAL.md](GOAL.md) through substantive mathematical and executable results. The project needs exact statements, proofs, counterexamples, source-bound algorithms and reproducible evidence. A task list, a test harness, a larger theorem count, or polished documentation alone does not complete a mathematical campaign.
 
-[Using the calculus to conduct research](docs/RESEARCH_ENGINE.md) gives the operational architecture, an example of alternative theorem interfaces, and the first concrete integration gates.
+The completed compiler campaign gives worked examples of source-bound admission, macro derivation and certified planning. [Research calculus in use](docs/RESEARCH_ENGINE.md)
 
 The app controls whether a Goal is active, its model and its execution budget. Repository instructions cannot activate a mode or keep a stopped run alive. While the campaign is active and budget remains, work through useful dependencies without routine permission requests. When execution must stop, leave a usable continuation point and identify the remaining objective honestly.
 
 ## Bootstrap or resume
 
-Read the active root wrapper and the preserved `AGENTS.md` for source fidelity and proof integrity. Then read:
+For a new mathematical proof, begin with the [shared handoff](https://github.com/AcidicSwords/structural-mathematics/blob/research/proof-continuation/autonomy/STATE.md). Look up the record in the [mathematical index](docs/CONTRACTS.md) and retrieve its hash-checked source with `python -X utf8 tools/proof_index.py --show ID`. The [formalization roadmap](GOAL.md#from-these-proofs-to-the-rest-of-the-corpus) gives the routes through the remaining records. The [verified checkpoints](autonomy/STATE.md) record earlier attempts and exact boundaries. The [workbench](WORKBENCH.md) gives the pinned setup and proof gate.
 
-- `GOAL.md` and `WORKBENCH.md` for the campaign and current build;
-- `math/RESEARCH_CALCULUS.md`, `math/OBSERVATION.md` and the exact source sections relevant to the selected task;
-- `docs/workbench_ledger.json`, `docs/proof_reviews.json` and `docs/contract_scope.json` for checked scope;
-- `autonomy/tasks.json` and `autonomy/STATE.md` for dependencies, prior attempts and the next action.
+## Compiler campaign records
 
 Inspect the checkout and preserve unrelated user or agent changes. Run from the repository root:
 
@@ -25,9 +22,9 @@ python tools/research.py next
 python tools/research.py status
 ```
 
-Use the validated task schema and supported structured mutations as the queue interface. The default `next` command considers required tasks and their transitive prerequisites. It returns no next task when they are complete, leaving final review before any new optional campaign. Optional frontiers remain available for explicit selection or as a justified prerequisite. Do not invent extra command options or silently rewrite dependencies to make a task appear ready. If a dependency is missing, work on that dependency or select a genuinely independent task. A task marked completed must have its required evidence; a status label is not a mathematical premise. Acceptance of task metadata is separate from semantic review and the actual proof gate.
+The queue tracks the compiler campaign and its four named frontiers. All of those tasks have completion records. The default `next` selects eligible required tasks and their prerequisites, so it returns null for this release. Each completion record binds its evidence and reviewed scope. Independent source-record proofs continue through the mathematical index.
 
-Start the selected task, then submit a structured record at a checkpoint. Replace `TASK_ID` with its actual identifier:
+When working on a declared campaign task, the following commands start it and submit its checkpoint. Substitute the actual task ID.
 
 ```sh
 python tools/research.py start TASK_ID
@@ -52,8 +49,8 @@ Use repository-relative evidence paths. The tool checks bindings, dependencies a
 Retrieve exact source text through the active index:
 
 ```sh
-python tools/proof_index.py --show CO.03
-python tools/proof_index.py --show FI.05
+python -X utf8 tools/proof_index.py --show CO.03
+python -X utf8 tools/proof_index.py --show FI.05
 ```
 
 The index combines immutable original records with the successor registry and checks source bindings. For an original record, `python tools/catalog.py show FI.05` also exposes the historical catalog. Read the actual Lean declaration and relevant implementation before relying on an informal summary. Check recent primary literature when the claim’s status, novelty or required library API is uncertain.
@@ -64,7 +61,7 @@ Use the checked calculus to represent the research question as well as track it.
 
 When a finite premise palette is available, identify its minimal sufficient supports, using the exact reference only within its declared symbolic scope. They are outstanding obligations, not promises that the assumptions can be acquired. When a condition is proved, use the residual-support law to update affected targets under the unchanged rule/source contract. Do not sum independent subgoal costs when a capability can be shared; use an explicit acquisition/action model if making an optimality claim.
 
-Retain useful derived implications as macros only with a replayable derivation using prior admitted rules from the macro's own premises. A separately proved new theorem may expand the calculus; recompute or justify transfer of affected boundaries. Preserve signed operator information and common-witness identities inside the relevant certificates. Equality of support labels is not operator equality. The Python `admitted` flag is not the missing real-corpus admission proof: completing that bridge is the next required research task.
+Retain useful derived implications as macros only with a replayable derivation using prior admitted rules from the macro's own premises. A separately proved new theorem may expand the calculus; recompute or justify transfer of affected boundaries. Preserve signed operator information and common-witness identities inside the relevant certificates. Equality of support labels is not operator equality. For CO.03, Lean checks the shared witnesses in the parsed fixture and rule, then proves the conclusion for the admitted observation. Use the same standard for a new rule. [Corpus admission and rejected mutations](docs/RESEARCH_CORPUS.md)
 
 **Select a consequential increment.** Identify the task, exact desired statement or executable behavior, its prerequisites, its intended use, and the evidence that would establish it. Prefer an increment that removes a real obstacle in the campaign: a missing implication, a constructive witness, a checked algorithm, a necessary counterexample or an integration bridge.
 

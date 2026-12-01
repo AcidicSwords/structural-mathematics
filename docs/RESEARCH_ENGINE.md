@@ -1,6 +1,6 @@
 # Using the calculus to conduct research
 
-The goal is to make checked consequences useful during research, not only at its final audit. The foundation is [RC.01–RC.05](../math/RESEARCH_CALCULUS.md). The current implementation includes an abstract Lean calculus and a finite symbolic reference. The actual corpus admission, macro generation and executable proof bridges are the next tasks in [the queue](../autonomy/tasks.json).
+The research calculus expresses which conclusions follow from specified premises. The observation compiler gives a worked example. A parsed modulo-eight rule instantiates CO.03, a macro derives a protected-observation obligation from its declared premises, and a plan attains a matching cost lower bound. [Calculus definitions](../math/RESEARCH_CALCULUS.md) · [Corpus admission](RESEARCH_CORPUS.md) · [Macro derivation](RESEARCH_MACROS.md) · [Plan replay](RESEARCH_PLANNING.md)
 
 ## Roles and authority
 
@@ -44,22 +44,21 @@ Fix the actual deterministic system `T`, observation `q`, and states `x,y`. The 
 
 One existing route is `realization_kernel_sound`: supply an actual exact realization and equality of its encoded states. Another is `plateau_exact`: supply a global consecutive-horizon plateau and prefix agreement for this pair. The detector route can help on linear systems, but it additionally requires its finite generated free module, local-ring hypotheses, equivariant interpretation, and a proved correspondence with this exact protected observation.
 
-These routes expose different missing conditions. Their source/state/observation indices must agree before they can be compared or composed. An abstract detector result is not automatically an admission for an arbitrary `q`. The first open task, `research_corpus_bridge`, starts with a supported family of such theorem interfaces and checks the concrete instantiations.
+To compose two routes, the source, state and protected observation must agree. The CO.03 admission checks the matrices and shared witnesses of the parsed four-coordinate fixture over `ZMod 8`. Its hypotheses determine exactly which observation passes to the conclusion. [Source-bound rule and rejection cases](RESEARCH_CORPUS.md)
 
 The source-level proof can remain inside its module. A consumer needs the precise exported theorem and its justified premises. This is a formal way to transfer a consequence through an interface without duplicating the derivation's internal construction. The existing `derivation_transport` theorem specifies the corresponding rule-preservation condition and only promises a forward implication.
 
-## Run the current reference
+## Reproduce the reference and the checked example
+
+From the verified checkout, use the pinned project environment. [Workbench setup](../WORKBENCH.md#set-up-a-checkout)
 
 ```sh
 python tests/verify_research_calculus.py
-python tools/research.py check
-python tools/research.py next
+python tests/verify_corpus_admission.py
+python tests/verify_research_macros.py
+python tests/verify_research_plan_certificate.py
 ```
 
-The first command executes the finite prototype tests and emits deterministic JSON. The example with shared capability costs 5, while separately optimized prerequisites sum to 8. Another fixture has minimal missing conditions `{w}` or `{u,v}`; a cap of four subset checks returns `unresolved`, preserving `{w}` as a known support without claiming completeness. See the [retained results](../evidence/research_calculus_results.json).
+The finite symbolic suite tests alternative premise sets and the effect of search caps. In one fixture the minimal missing sets are `{w}` and `{u,v}`. A cap of four subset checks returns `unresolved` and retains the known support `{w}`. [Finite reference results](../evidence/research_calculus_results.json)
 
-The prototype excludes candidate rules, but its supplied admitted descriptors still assume semantic validity. Its replay checks feasibility and the stated cost sum; a feasible more-expensive plan also passes. The queue therefore requires a real corpus bridge and a Lean-linked plan checker before making stronger system claims. For optimality, investigate a checked lower-bound potential matched by an attained plan, reusing the project's existing potential/path mathematics through an explicit transition/cost bridge.
-
-## Next integration gates
-
-`research_corpus_bridge` binds supported real theorem interfaces to admitted rules. `research_macro_generation` constructs and replays derived capabilities, then measures their use on an actual operator obligation. `research_planner_soundness` connects serialized plans and any minimum-cost claim to the formal finite model. The original detector, rank/probe, precision, compiler and measurement tasks remain in scope. The final release requires this research layer to have been used on those mathematical tasks, rather than stopping at the abstract calculus or toy reference.
+In the modulo-eight example the checked planner replays both a cost-5 route and a feasible cost-8 route. A lower-bound certificate proves that 5 is optimal over every finite walk in the declared palette. A different price model needs its own lower bound. [Formal planner and negative cases](RESEARCH_PLANNING.md) · [Released compiler](COMPILER_RELEASE.md)
