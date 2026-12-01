@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 540 named Lean theorems mapped to 47 records. A fresh Lean environment rechecked 3058 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 617 named Lean theorems mapped to 50 records. A fresh Lean environment rechecked 3484 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-26 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+29 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -91,32 +91,35 @@ Checked proofs include [universal_quotient](../formal/SpectralCertificates/Hanke
 
 ### RR.02 · All contextual interactions are powers of one ideal
 
-**Source only.** Prove the equality of all contextual interaction ideals with the indicated powers.
+**Principal statement checked.** The generated order, two-sided contextual ideal, every actual marked power and row recurrence are identified from original relation words. All-modulus observation/gcd equality, attained finite valuations, a source-derived largest Smith offset and bounded-context surviving words are proved. A basis of the actual defect ideal transfers the RR.05 limit to both raw and observed valuations. Performance of the modular row acquisition code remains a separate implementation claim.
 
 [Written statement and proof, lines 17–39](../research/relational_reconstruction/math/THEORY.md?plain=1#L17-L39)
 Registered prerequisites include RR.01.
+Checked proofs include [contextual_powers](../formal/SpectralCertificates/ContextualInteraction.lean#L163) · [mixed_divisibility](../formal/SpectralCertificates/ContextualInteraction.lean#L312) · [attained_mixed_valuation](../formal/SpectralCertificates/ContextualInteraction.lean#L357) · [suffix_smith_offset](../formal/SpectralCertificates/ContextualInteraction.lean#L460) · [contextual_rate](../formal/SpectralCertificates/ContextualInteraction.lean#L718) · [short_context_witness](../formal/SpectralCertificates/ContextualInteraction.lean#L785).
 
 ### RR.03 · Exact interaction degree and reconstruction
 
-**Source only.** Derive exact interaction degree and reconstruction from the stated ideals, including vanishing cases.
+**Principal statement checked.** The exact signed coefficient formula, complete degree trichotomy, sharp universal reconstruction from low-cardinality subsets, binomial query count and sorted-run commutator reconstruction are established with lawful source relations. The genuine modular row chain stabilizes by r·Σvₚ(m)≤r⌊log₂m⌋; survival at this bound decides visibility at every order. The sorted-skeleton enumeration bound and HNF or binary-lifting bit complexity are separate obligations.
 
 [Written statement and proof, lines 40–56](../research/relational_reconstruction/math/THEORY.md?plain=1#L40-L56)
 Registered prerequisites include RR.01, RR.02.
+Checked proofs include [bounded_degree_decision](../formal/SpectralCertificates/ContextualInteraction.lean#L1127) · [mobius_mixed](../formal/SpectralCertificates/ContextualDegree.lean#L245) · [bounded_degree_iff_reconstruction](../formal/SpectralCertificates/ContextualDegree.lean#L351) · [modular_degree_values](../formal/SpectralCertificates/ContextualDegree.lean#L569) · [sorted_run_reconstruction](../formal/SpectralCertificates/ContextualDegree.lean#L814) · [unlisted_swap_changes_observation](../formal/SpectralCertificates/ContextualDegree.lean#L853) · [raw_cube_classification](../formal/SpectralCertificates/InteractionCollapse.lean#L646).
 
 ### RR.04 · One integer classifies all prime-relative interaction collapse
 
-**Source only.** Construct the integer invariant and prove its equivalence with collapse for each prime.
+**Principal statement checked.** For every finite integral matrix presentation the word series and its listed relations define a basis-independent integer G on the actual Hankel lattice of intrinsic rank r. The prime divisors of G are exactly the primes for which every positive-power Boolean degree is finite, with suppression from order r·e at p^e. Every other prime admits one explicit Smith precision with nonzero top cube coefficients at every order in the original system. G=0 characterizes exact finite degree. Intrinsic rank zero, redundant coordinates and composite moduli are covered.
 
 [Written statement and proof, lines 57–64](../research/relational_reconstruction/math/THEORY.md?plain=1#L57-L64)
 Registered prerequisites include RR.02.
+Checked proofs include [composite_components](../formal/SpectralCertificates/InteractionCollapse.lean#L317) · [intrinsic_classification](../formal/SpectralCertificates/InteractionCollapse.lean#L341) · [hankel_content_in_basis](../formal/SpectralCertificates/InteractionCollapse.lean#L510) · [raw_hankel_chart](../formal/SpectralCertificates/InteractionCollapse.lean#L552) · [raw_prime_classification](../formal/SpectralCertificates/InteractionCollapse.lean#L586) · [raw_rank_zero](../formal/SpectralCertificates/InteractionCollapse.lean#L615) · [raw_cube_classification](../formal/SpectralCertificates/InteractionCollapse.lean#L646).
 
 ### RR.05 · Exact worst-product valuation slope from a finite lattice horizon
 
-**Principal statement checked.** From the original rational matrices, Lean proves the exact sharp uniform slope μ, convergence and supremum of normalized exact-length orders, denominator at most d, the joint spectral radius p^(−μ), nilpotent alternative, and p-integral error estimates. The source example with βₖ₊₁=k separates supremum from finite-length attainment. Acquisition by covolumes, cost of pivot arithmetic, and application to the observed defect sequence in RR.02 retain their own obligations.
+**Principal statement checked.** The exact worst-product slope, sharp rational denominator, p-adic joint spectral radius, nilpotent alternative and sharp integral bounds are established. A basis constructed from the actual integer contextual ideal and a source-derived suffix Smith offset give the same observed and intrinsic limit on the reachable observable chart. Acquisition by covolumes and polynomial bit costs of the historical implementation remain open.
 
 [Written statement and proof, lines 65–108](../research/relational_reconstruction/math/THEORY.md?plain=1#L65-L108)
 Registered prerequisites include RR.01, RR.02.
-Checked proofs include [exact_word_rate](../formal/SpectralCertificates/CriticalRate.lean#L1598) · [nilpotent_profile](../formal/SpectralCertificates/CriticalRate.lean#L1647) · [integral_order_bounds](../formal/SpectralCertificates/CriticalRate.lean#L1723) · [strict_finite_ratios](../formal/SpectralCertificates/CriticalRate.lean#L1761).
+Checked proofs include [exact_word_rate](../formal/SpectralCertificates/CriticalRate.lean#L1598) · [nilpotent_profile](../formal/SpectralCertificates/CriticalRate.lean#L1647) · [integral_order_bounds](../formal/SpectralCertificates/CriticalRate.lean#L1723) · [strict_finite_ratios](../formal/SpectralCertificates/CriticalRate.lean#L1761) · [contextual_rate](../formal/SpectralCertificates/ContextualInteraction.lean#L718).
 
 ### RR.06 · The entire valuation profile is eventually affine-periodic (finite residue)
 

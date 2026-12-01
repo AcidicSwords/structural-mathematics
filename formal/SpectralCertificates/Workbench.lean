@@ -38,3 +38,6 @@ import SpectralCertificates.RationalPolyhedron
 import SpectralCertificates.OccurrenceFlow
 import SpectralCertificates.PositiveRate
 import SpectralCertificates.FiniteScale
+import SpectralCertificates.ContextualInteraction
+import SpectralCertificates.ContextualDegree
+import SpectralCertificates.InteractionCollapse
