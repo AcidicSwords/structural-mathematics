@@ -480,6 +480,23 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.DetectorLattice.zero_rank_outputs
 #print axioms SpectralCertificates.DetectorLattice.zero_rank_outputs
 
+#check SpectralCertificates.RankTests.rank_le_iff_factor
+#print axioms SpectralCertificates.RankTests.rank_le_iff_factor
+#check SpectralCertificates.RankTests.zero_probe_rank_test
+#print axioms SpectralCertificates.RankTests.zero_probe_rank_test
+#check SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace
+#print axioms SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace
+#check SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images
+#print axioms SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images
+#check SpectralCertificates.RankTests.probeHull_eq_of_full_rank_tests
+#print axioms SpectralCertificates.RankTests.probeHull_eq_of_full_rank_tests
+#check SpectralCertificates.RankTests.mem_probeHull_iff_rank_valuation
+#print axioms SpectralCertificates.RankTests.mem_probeHull_iff_rank_valuation
+#check SpectralCertificates.RankTests.probeEquiv_iff_rank_valuation_profiles
+#print axioms SpectralCertificates.RankTests.probeEquiv_iff_rank_valuation_profiles
+#check SpectralCertificates.RankTests.probeHull_entry_bounds_iff
+#print axioms SpectralCertificates.RankTests.probeHull_entry_bounds_iff
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

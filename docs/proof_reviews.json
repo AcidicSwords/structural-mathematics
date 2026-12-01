@@ -275,6 +275,17 @@
         "verification/detector-lattice/axioms.log"
       ],
       "boundaries": "Local PID hypotheses give finite generation and freeness of the submodule of the finite ambient module. Infinite alphabets retain the mathematical length bound; exhaustive acquisition requires the explicitly supplied finite action and output lists."
+    },
+    "MatrixRankTests": {
+      "coverage": "Proved that rank at most k is exactly rectangular factorization through k rows, including zero and padded factors. Converted finite PID trace and valuation separation to intrinsic rank tests and established hull saturation at the smaller matrix dimension.",
+      "implementation": [
+        "formal/SpectralCertificates/MatrixRankTests.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/op_rank_factorization.md",
+        "verification/matrix-rank-tests/axioms.log"
+      ],
+      "boundaries": "Both directions use the same joint probe. Rank-deficient source lattices are included, and the entrywise boundedness statement requires a nonempty probe type. The separate FI.05 orbit-horizon claim retains its own prerequisites."
     }
   },
   "theorems": {
@@ -1996,6 +2007,78 @@
         "CO.04"
       ],
       "statement": "If the constructed detector lattice over the local PID has intrinsic rank zero then every source output component is zero at every state."
+    },
+    "SpectralCertificates.RankTests.rank_le_iff_factor": {
+      "module": "MatrixRankTests",
+      "contracts": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "statement": "A matrix over a field has rank at most the cardinality of the inner index precisely when it factors through two rectangular matrices of that exact shape; padding includes zero."
+    },
+    "SpectralCertificates.RankTests.zero_probe_rank_test": {
+      "module": "MatrixRankTests",
+      "contracts": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "statement": "With no probe rows the rank predicate recognizes only the zero test matrix."
+    },
+    "SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace": {
+      "module": "MatrixRankTests",
+      "contracts": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "statement": "For any finitely generated PID operator lattice, membership in its shared-probe hull is equivalent to reproducing the trace pairing on every actual field test of rank at most the probe count."
+    },
+    "SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images": {
+      "module": "MatrixRankTests",
+      "contracts": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "statement": "Two finitely generated PID lattices have equal joint-probe images precisely when the attainable trace images coincide for every rank-bounded test."
+    },
+    "SpectralCertificates.RankTests.probeHull_eq_of_full_rank_tests": {
+      "module": "MatrixRankTests",
+      "contracts": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "statement": "Once the probe count reaches the smaller matrix dimension, the shared-probe hull of any finitely generated PID lattice equals the lattice."
+    },
+    "SpectralCertificates.RankTests.mem_probeHull_iff_rank_valuation": {
+      "module": "MatrixRankTests",
+      "contracts": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "statement": "Over the stated valued field, hull membership for a finitely generated valuation-ring lattice is equivalent to the additive-valuation witness condition for every matrix of bounded rank."
+    },
+    "SpectralCertificates.RankTests.probeEquiv_iff_rank_valuation_profiles": {
+      "module": "MatrixRankTests",
+      "contracts": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "statement": "Equality of joint probe images is equivalent to equality of every additive valuation threshold profile for all rank-bounded tests, retaining source witnesses at each test and threshold."
+    },
+    "SpectralCertificates.RankTests.probeHull_entry_bounds_iff": {
+      "module": "MatrixRankTests",
+      "contracts": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "statement": "With a nonempty probe type, entrywise valuation bounds on the entire probe hull are equivalent to the same bounds on its source."
     }
   }
 }

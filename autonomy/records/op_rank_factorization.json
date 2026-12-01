@@ -1,0 +1,24 @@
+{
+  "task_id": "op_rank_factorization",
+  "status": "done",
+  "summary": "Proved that rank at most k is exactly rectangular factorization through k rows, including zero and padded factors. Converted finite PID trace and valuation separation to intrinsic rank tests and established hull saturation at the smaller matrix dimension.",
+  "statement_review": "Both directions use the same joint probe. Rank-deficient source lattices are included, and the entrywise boundedness statement requires a nonempty probe type. The separate FI.05 orbit-horizon claim retains its own prerequisites.",
+  "evidence": [
+    {
+      "path": "verification/matrix-rank-tests/run.log"
+    },
+    {
+      "path": "verification/matrix-rank-tests/axioms.log"
+    }
+  ],
+  "declarations": [
+    "SpectralCertificates.RankTests.rank_le_iff_factor",
+    "SpectralCertificates.RankTests.zero_probe_rank_test",
+    "SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace",
+    "SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images",
+    "SpectralCertificates.RankTests.probeHull_eq_of_full_rank_tests",
+    "SpectralCertificates.RankTests.mem_probeHull_iff_rank_valuation",
+    "SpectralCertificates.RankTests.probeEquiv_iff_rank_valuation_profiles",
+    "SpectralCertificates.RankTests.probeHull_entry_bounds_iff"
+  ]
+}

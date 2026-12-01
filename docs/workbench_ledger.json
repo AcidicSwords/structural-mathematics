@@ -77,7 +77,7 @@
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 1000,
+  "kernel_replayed_library_declarations": 1009,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -87,8 +87,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "8b90259ef1585257d35016ab4444ffca5f631e39d0bfc3616ea61cd03df24b08",
-    "docs/proof_reviews.json": "194bfde8178620aca2159734832054391c52a0cee762a8f5b86c41814dfccd7b",
+    "docs/contract_scope.json": "5bca37d3bde5ec45078eb52a9bf800c1dc619b95264e3124c2a79e72cb46f4ac",
+    "docs/proof_reviews.json": "b47bc957d2020f6766480867ba4e7724fcf307094db8f537f015d423baf449b9",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
     "evidence/corpus/mod8.request": "8c9a32a22d8d908233a1fc0fbd4b191f4ec44c563ec076a600ee69476ba2808a",
@@ -97,7 +97,7 @@
     "evidence/research_calculus_results.json": "25b638c8377937450fe0c18131a5e178345b7d08a9590409c05bf535d17730b8",
     "evidence/research_macro.co03": "417eba95a46674496a015b570ab1a5e4cc0d6046b3badabdf2e948941294c80a",
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
-    "formal/Audit.lean": "a9d9d69f0d8a4c4858be3bbd669f8648f0c18bb53d27470ce779a5f5d9a9e5ff",
+    "formal/Audit.lean": "ea04799402c2b3aaad8b7a6206d94399a68af9999e0998fabdeae5b543c72370",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
     "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
@@ -110,6 +110,7 @@
     "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
     "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
     "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+    "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
     "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
     "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
     "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
@@ -122,7 +123,7 @@
     "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "d5d0f19f78f5e45f61e3e0dabb2e5b3e0ef7173246b3d39e918fa6d755c42954",
+    "formal/SpectralCertificates/Workbench.lean": "f43cd32569d1012769d50314c805afe674e829b0bf7f023ee4bfd1455f335bf5",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1450,6 +1451,17 @@
         "verification/detector-lattice/axioms.log"
       ],
       "boundaries": "Local PID hypotheses give finite generation and freeness of the submodule of the finite ambient module. Infinite alphabets retain the mathematical length bound; exhaustive acquisition requires the explicitly supplied finite action and output lists."
+    },
+    "MatrixRankTests": {
+      "coverage": "Proved that rank at most k is exactly rectangular factorization through k rows, including zero and padded factors. Converted finite PID trace and valuation separation to intrinsic rank tests and established hull saturation at the smaller matrix dimension.",
+      "implementation": [
+        "formal/SpectralCertificates/MatrixRankTests.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/op_rank_factorization.md",
+        "verification/matrix-rank-tests/axioms.log"
+      ],
+      "boundaries": "Both directions use the same joint probe. Rank-deficient source lattices are included, and the entrywise boundedness statement requires a nonempty probe type. The separate FI.05 orbit-horizon claim retains its own prerequisites."
     }
   },
   "declarations": [
@@ -7333,6 +7345,210 @@
       "project_dependencies": [
         "SpectralCertificates.DetectorLattice.lattice",
         "SpectralCertificates.DetectorLattice.seed"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.RankTests.rank_le_iff_factor",
+      "contract_ids": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "group": "MatrixRankTests",
+      "file": "formal/SpectralCertificates/MatrixRankTests.lean",
+      "lines": [
+        18,
+        52
+      ],
+      "statement_review": "A matrix over a field has rank at most the cardinality of the inner index precisely when it factors through two rectangular matrices of that exact shape; padding includes zero.",
+      "elaborated_type": "SpectralCertificates.RankTests.rank_le_iff_factor.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2} {b : Type u_3}\n  [Field K] [Fintype a] (k : Type u_4) [Fintype k] (Z : Matrix b a K) : Z.rank ≤ Fintype.card k ↔ ∃ Y X, Y * X = Z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.RankTests.zero_probe_rank_test",
+      "contract_ids": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "group": "MatrixRankTests",
+      "file": "formal/SpectralCertificates/MatrixRankTests.lean",
+      "lines": [
+        56,
+        64
+      ],
+      "statement_review": "With no probe rows the rank predicate recognizes only the zero test matrix.",
+      "elaborated_type": "SpectralCertificates.RankTests.zero_probe_rank_test.{u_1, u_2, u_3} {K : Type u_1} {a : Type u_2} {b : Type u_3}\n  [Field K] [Fintype a] (Z : Matrix b a K) : Z.rank ≤ Fintype.card (Fin 0) ↔ Z = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.RankTests.rank_le_iff_factor"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace",
+      "contract_ids": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "group": "MatrixRankTests",
+      "file": "formal/SpectralCertificates/MatrixRankTests.lean",
+      "lines": [
+        91,
+        96
+      ],
+      "statement_review": "For any finitely generated PID operator lattice, membership in its shared-probe hull is equivalent to reproducing the trace pairing on every actual field test of rank at most the probe count.",
+      "elaborated_type": "SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {a : Type u_2}\n  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] {R : Type u_5} [CommRing R] [IsDomain R]\n  [IsPrincipalIdealRing R] [Algebra R K] [IsFractionRing R K] (S : Submodule R (Matrix a b K)) (hS : S.FG)\n  (A : Matrix a b K) :\n  A ∈ SpectralCertificates.Compression.probeHull k S ↔\n    ∀ (Z : Matrix b a K), Z.rank ≤ Fintype.card k → ∃ B ∈ S, (Z * B).trace = (Z * A).trace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.probeHull",
+        "SpectralCertificates.Separation.mem_probeHull_iff_factored_trace",
+        "_private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images",
+      "contract_ids": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "group": "MatrixRankTests",
+      "file": "formal/SpectralCertificates/MatrixRankTests.lean",
+      "lines": [
+        100,
+        105
+      ],
+      "statement_review": "Two finitely generated PID lattices have equal joint-probe images precisely when the attainable trace images coincide for every rank-bounded test.",
+      "elaborated_type": "SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {a : Type u_2}\n  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] {R : Type u_5} [CommRing R] [IsDomain R]\n  [IsPrincipalIdealRing R] [Algebra R K] [IsFractionRing R K] (S T : Submodule R (Matrix a b K)) (hS : S.FG)\n  (hT : T.FG) :\n  SpectralCertificates.Compression.ModuleProbeEquiv k S T ↔\n    ∀ (Z : Matrix b a K), Z.rank ≤ Fintype.card k → ∀ (z : K), (∃ A ∈ S, (Z * A).trace = z) ↔ ∃ A ∈ T, (Z * A).trace = z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Separation.probeEquiv_iff_factored_trace_images",
+        "_private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.RankTests.probeHull_eq_of_full_rank_tests",
+      "contract_ids": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "group": "MatrixRankTests",
+      "file": "formal/SpectralCertificates/MatrixRankTests.lean",
+      "lines": [
+        109,
+        120
+      ],
+      "statement_review": "Once the probe count reaches the smaller matrix dimension, the shared-probe hull of any finitely generated PID lattice equals the lattice.",
+      "elaborated_type": "SpectralCertificates.RankTests.probeHull_eq_of_full_rank_tests.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {a : Type u_2}\n  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] {R : Type u_5} [CommRing R] [IsDomain R]\n  [IsPrincipalIdealRing R] [Algebra R K] [IsFractionRing R K] (S : Submodule R (Matrix a b K)) (hS : S.FG)\n  (hk : min (Fintype.card a) (Fintype.card b) ≤ Fintype.card k) : SpectralCertificates.Compression.probeHull k S = S",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.le_probeHull",
+        "SpectralCertificates.Compression.probeHull",
+        "SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace",
+        "SpectralCertificates.Separation.exists_matrix_trace",
+        "SpectralCertificates.Separation.mem_iff_scalar_images"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.RankTests.mem_probeHull_iff_rank_valuation",
+      "contract_ids": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "group": "MatrixRankTests",
+      "file": "formal/SpectralCertificates/MatrixRankTests.lean",
+      "lines": [
+        131,
+        137
+      ],
+      "statement_review": "Over the stated valued field, hull membership for a finitely generated valuation-ring lattice is equivalent to the additive-valuation witness condition for every matrix of bounded rank.",
+      "elaborated_type": "SpectralCertificates.RankTests.mem_probeHull_iff_rank_valuation.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2}\n  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] (v : AddValuation K (WithTop ℚ))\n  [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]\n  (S : Submodule (↥(AddValuation.toValuation v).valuationSubring) (Matrix a b K)) (hS : S.FG) (A : Matrix a b K) :\n  A ∈ SpectralCertificates.Compression.probeHull k S ↔\n    ∀ (Z : Matrix b a K), Z.rank ≤ Fintype.card k → ∃ B ∈ S, v (Z * B).trace ≤ v (Z * A).trace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.probeHull",
+        "SpectralCertificates.Separation.mem_probeHull_iff_factored_valuation",
+        "_private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.RankTests.probeEquiv_iff_rank_valuation_profiles",
+      "contract_ids": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "group": "MatrixRankTests",
+      "file": "formal/SpectralCertificates/MatrixRankTests.lean",
+      "lines": [
+        141,
+        148
+      ],
+      "statement_review": "Equality of joint probe images is equivalent to equality of every additive valuation threshold profile for all rank-bounded tests, retaining source witnesses at each test and threshold.",
+      "elaborated_type": "SpectralCertificates.RankTests.probeEquiv_iff_rank_valuation_profiles.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2}\n  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] (v : AddValuation K (WithTop ℚ))\n  [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]\n  (S T : Submodule (↥(AddValuation.toValuation v).valuationSubring) (Matrix a b K)) (hS : S.FG) (hT : T.FG) :\n  SpectralCertificates.Compression.ModuleProbeEquiv k S T ↔\n    ∀ (Z : Matrix b a K),\n      Z.rank ≤ Fintype.card k → ∀ (t : WithTop ℚ), (∃ A ∈ S, v (Z * A).trace ≤ t) ↔ ∃ A ∈ T, v (Z * A).trace ≤ t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Separation.probeEquiv_iff_factored_valuation_profiles",
+        "_private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.RankTests.probeHull_entry_bounds_iff",
+      "contract_ids": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "group": "MatrixRankTests",
+      "file": "formal/SpectralCertificates/MatrixRankTests.lean",
+      "lines": [
+        154,
+        172
+      ],
+      "statement_review": "With a nonempty probe type, entrywise valuation bounds on the entire probe hull are equivalent to the same bounds on its source.",
+      "elaborated_type": "SpectralCertificates.RankTests.probeHull_entry_bounds_iff.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2}\n  {b : Type u_3} [Field K] [Fintype a] (k : Type u_4) (v : AddValuation K (WithTop ℚ)) [Nonempty k]\n  (S : Submodule (↥(AddValuation.toValuation v).valuationSubring) (Matrix a b K)) (bound : a → b → WithTop ℚ) :\n  (∀ A ∈ SpectralCertificates.Compression.probeHull k S, ∀ (i : a) (j : b), bound i j ≤ v (A i j)) ↔\n    ∀ A ∈ S, ∀ (i : a) (j : b), bound i j ≤ v (A i j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.le_probeHull",
+        "SpectralCertificates.Compression.mem_probeHull",
+        "SpectralCertificates.Compression.probeHull"
       ]
     },
     {

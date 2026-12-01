@@ -1313,7 +1313,61 @@ SpectralCertificates.DetectorLattice.zero_rank_outputs.{u_1, u_2, u_3, u_4} {R :
   (h : Module.finrank R ↥(SpectralCertificates.DetectorLattice.lattice A B) = 0) (x : d → R) (j : m) :
   Matrix.vecMul x B j = 0
 'SpectralCertificates.DetectorLattice.zero_rank_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kernel replay passed for 1000 project declarations over the pinned Mathlib.
+SpectralCertificates.RankTests.rank_le_iff_factor.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2} {b : Type u_3}
+  [Field K] [Fintype a] (k : Type u_4) [Fintype k] (Z : Matrix b a K) : Z.rank ≤ Fintype.card k ↔ ∃ Y X, Y * X = Z
+'SpectralCertificates.RankTests.rank_le_iff_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankTests.zero_probe_rank_test.{u_1, u_2, u_3} {K : Type u_1} {a : Type u_2} {b : Type u_3}
+  [Field K] [Fintype a] (Z : Matrix b a K) : Z.rank ≤ Fintype.card (Fin 0) ↔ Z = 0
+'SpectralCertificates.RankTests.zero_probe_rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {a : Type u_2}
+  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] {R : Type u_5} [CommRing R] [IsDomain R]
+  [IsPrincipalIdealRing R] [Algebra R K] [IsFractionRing R K] (S : Submodule R (Matrix a b K)) (hS : S.FG)
+  (A : Matrix a b K) :
+  A ∈ SpectralCertificates.Compression.probeHull k S ↔
+    ∀ (Z : Matrix b a K), Z.rank ≤ Fintype.card k → ∃ B ∈ S, (Z * B).trace = (Z * A).trace
+'SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {a : Type u_2}
+  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] {R : Type u_5} [CommRing R] [IsDomain R]
+  [IsPrincipalIdealRing R] [Algebra R K] [IsFractionRing R K] (S T : Submodule R (Matrix a b K)) (hS : S.FG)
+  (hT : T.FG) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k S T ↔
+    ∀ (Z : Matrix b a K), Z.rank ≤ Fintype.card k → ∀ (z : K), (∃ A ∈ S, (Z * A).trace = z) ↔ ∃ A ∈ T, (Z * A).trace = z
+'SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.RankTests.probeHull_eq_of_full_rank_tests.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {a : Type u_2}
+  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] {R : Type u_5} [CommRing R] [IsDomain R]
+  [IsPrincipalIdealRing R] [Algebra R K] [IsFractionRing R K] (S : Submodule R (Matrix a b K)) (hS : S.FG)
+  (hk : min (Fintype.card a) (Fintype.card b) ≤ Fintype.card k) : SpectralCertificates.Compression.probeHull k S = S
+'SpectralCertificates.RankTests.probeHull_eq_of_full_rank_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.RankTests.mem_probeHull_iff_rank_valuation.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2}
+  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] (v : AddValuation K (WithTop ℚ))
+  [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]
+  (S : Submodule (↥(AddValuation.toValuation v).valuationSubring) (Matrix a b K)) (hS : S.FG) (A : Matrix a b K) :
+  A ∈ SpectralCertificates.Compression.probeHull k S ↔
+    ∀ (Z : Matrix b a K), Z.rank ≤ Fintype.card k → ∃ B ∈ S, v (Z * B).trace ≤ v (Z * A).trace
+'SpectralCertificates.RankTests.mem_probeHull_iff_rank_valuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.RankTests.probeEquiv_iff_rank_valuation_profiles.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2}
+  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] (v : AddValuation K (WithTop ℚ))
+  [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]
+  (S T : Submodule (↥(AddValuation.toValuation v).valuationSubring) (Matrix a b K)) (hS : S.FG) (hT : T.FG) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k S T ↔
+    ∀ (Z : Matrix b a K),
+      Z.rank ≤ Fintype.card k → ∀ (t : WithTop ℚ), (∃ A ∈ S, v (Z * A).trace ≤ t) ↔ ∃ A ∈ T, v (Z * A).trace ≤ t
+'SpectralCertificates.RankTests.probeEquiv_iff_rank_valuation_profiles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.RankTests.probeHull_entry_bounds_iff.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2}
+  {b : Type u_3} [Field K] [Fintype a] (k : Type u_4) (v : AddValuation K (WithTop ℚ)) [Nonempty k]
+  (S : Submodule (↥(AddValuation.toValuation v).valuationSubring) (Matrix a b K)) (bound : a → b → WithTop ℚ) :
+  (∀ A ∈ SpectralCertificates.Compression.probeHull k S, ∀ (i : a) (j : b), bound i j ≤ v (A i j)) ↔
+    ∀ A ∈ S, ∀ (i : a) (j : b), bound i j ≤ v (A i j)
+'SpectralCertificates.RankTests.probeHull_entry_bounds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 1009 project declarations over the pinned Mathlib.
 project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._@.SpectralCertificates.CorpusAdmission._hyg.72 [_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_1._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_2._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_3._@.SpectralCertificates.CorpusAdmission._hyg.72,
@@ -2266,6 +2320,28 @@ project-deps SpectralCertificates.ObservationBarrier.not_computable_all_false [S
  SpectralCertificates.ObservationBarrier.not_computable_all_false._proof_1]
 project-deps SpectralCertificates.ObservationBarrier.not_computable_all_none [SpectralCertificates.ObservationBarrier.all_none_iff_not_dom,
  SpectralCertificates.ObservationBarrier.not_computable_all_none._proof_1]
+project-deps SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace [SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Separation.mem_probeHull_iff_factored_trace,
+ _private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored]
+project-deps SpectralCertificates.RankTests.mem_probeHull_iff_rank_valuation [SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Separation.mem_probeHull_iff_factored_valuation,
+ _private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored]
+project-deps SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Separation.probeEquiv_iff_factored_trace_images,
+ _private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored]
+project-deps SpectralCertificates.RankTests.probeEquiv_iff_rank_valuation_profiles [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Separation.probeEquiv_iff_factored_valuation_profiles,
+ _private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored]
+project-deps SpectralCertificates.RankTests.probeHull_entry_bounds_iff [SpectralCertificates.Compression.le_probeHull,
+ SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull]
+project-deps SpectralCertificates.RankTests.probeHull_eq_of_full_rank_tests [SpectralCertificates.Compression.le_probeHull,
+ SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace,
+ SpectralCertificates.Separation.exists_matrix_trace,
+ SpectralCertificates.Separation.mem_iff_scalar_images]
+project-deps SpectralCertificates.RankTests.rank_le_iff_factor []
+project-deps SpectralCertificates.RankTests.zero_probe_rank_test [SpectralCertificates.RankTests.rank_le_iff_factor]
 project-deps SpectralCertificates.ResearchBoundary.MinimalSupport []
 project-deps SpectralCertificates.ResearchBoundary.accepts []
 project-deps SpectralCertificates.ResearchBoundary.accepts_product [SpectralCertificates.ResearchBoundary.accepts,
@@ -3287,6 +3363,7 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
  _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector._proof_1]
 project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.mem_wordsBelow [SpectralCertificates.DetectorLattice.wordsBelow,
  SpectralCertificates.DetectorLattice.mem_wordsBelow._proof_2]
+project-deps _private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored [SpectralCertificates.RankTests.rank_le_iff_factor]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number [_private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number.match_1]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.numbers [SpectralCertificates.CorpusReplay.fields,
  _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number]

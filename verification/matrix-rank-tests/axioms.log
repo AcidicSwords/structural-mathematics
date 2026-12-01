@@ -1,0 +1,61 @@
+SpectralCertificates.RankTests.rank_le_iff_factor.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2} {b : Type u_3}
+  [Field K] [Fintype a] (k : Type u_4) [Fintype k] (Z : Matrix b a K) : Z.rank ≤ Fintype.card k ↔ ∃ Y X, Y * X = Z
+'SpectralCertificates.RankTests.rank_le_iff_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.RankTests.zero_probe_rank_test.{u_1, u_2, u_3} {K : Type u_1} {a : Type u_2} {b : Type u_3}
+  [Field K] [Fintype a] (Z : Matrix b a K) : Z.rank ≤ Fintype.card (Fin 0) ↔ Z = 0
+'SpectralCertificates.RankTests.zero_probe_rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {a : Type u_2}
+  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] {R : Type u_5} [CommRing R] [IsDomain R]
+  [IsPrincipalIdealRing R] [Algebra R K] [IsFractionRing R K] (S : Submodule R (Matrix a b K)) (hS : S.FG)
+  (A : Matrix a b K) :
+  A ∈ SpectralCertificates.Compression.probeHull k S ↔
+    ∀ (Z : Matrix b a K), Z.rank ≤ Fintype.card k → ∃ B ∈ S, (Z * B).trace = (Z * A).trace
+'SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {a : Type u_2}
+  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] {R : Type u_5} [CommRing R] [IsDomain R]
+  [IsPrincipalIdealRing R] [Algebra R K] [IsFractionRing R K] (S T : Submodule R (Matrix a b K)) (hS : S.FG)
+  (hT : T.FG) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k S T ↔
+    ∀ (Z : Matrix b a K), Z.rank ≤ Fintype.card k → ∀ (z : K), (∃ A ∈ S, (Z * A).trace = z) ↔ ∃ A ∈ T, (Z * A).trace = z
+'SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.RankTests.probeHull_eq_of_full_rank_tests.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {a : Type u_2}
+  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] {R : Type u_5} [CommRing R] [IsDomain R]
+  [IsPrincipalIdealRing R] [Algebra R K] [IsFractionRing R K] (S : Submodule R (Matrix a b K)) (hS : S.FG)
+  (hk : min (Fintype.card a) (Fintype.card b) ≤ Fintype.card k) : SpectralCertificates.Compression.probeHull k S = S
+'SpectralCertificates.RankTests.probeHull_eq_of_full_rank_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.RankTests.mem_probeHull_iff_rank_valuation.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2}
+  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] (v : AddValuation K (WithTop ℚ))
+  [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]
+  (S : Submodule (↥(AddValuation.toValuation v).valuationSubring) (Matrix a b K)) (hS : S.FG) (A : Matrix a b K) :
+  A ∈ SpectralCertificates.Compression.probeHull k S ↔
+    ∀ (Z : Matrix b a K), Z.rank ≤ Fintype.card k → ∃ B ∈ S, v (Z * B).trace ≤ v (Z * A).trace
+'SpectralCertificates.RankTests.mem_probeHull_iff_rank_valuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.RankTests.probeEquiv_iff_rank_valuation_profiles.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2}
+  {b : Type u_3} [Field K] [Fintype a] [Fintype b] (k : Type u_4) [Fintype k] (v : AddValuation K (WithTop ℚ))
+  [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]
+  (S T : Submodule (↥(AddValuation.toValuation v).valuationSubring) (Matrix a b K)) (hS : S.FG) (hT : T.FG) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k S T ↔
+    ∀ (Z : Matrix b a K),
+      Z.rank ≤ Fintype.card k → ∀ (t : WithTop ℚ), (∃ A ∈ S, v (Z * A).trace ≤ t) ↔ ∃ A ∈ T, v (Z * A).trace ≤ t
+'SpectralCertificates.RankTests.probeEquiv_iff_rank_valuation_profiles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.RankTests.probeHull_entry_bounds_iff.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2}
+  {b : Type u_3} [Field K] [Fintype a] (k : Type u_4) (v : AddValuation K (WithTop ℚ)) [Nonempty k]
+  (S : Submodule (↥(AddValuation.toValuation v).valuationSubring) (Matrix a b K)) (bound : a → b → WithTop ℚ) :
+  (∀ A ∈ SpectralCertificates.Compression.probeHull k S, ∀ (i : a) (j : b), bound i j ≤ v (A i j)) ↔
+    ∀ A ∈ S, ∀ (i : a) (j : b), bound i j ≤ v (A i j)
+'SpectralCertificates.RankTests.probeHull_entry_bounds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

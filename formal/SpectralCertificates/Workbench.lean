@@ -14,3 +14,4 @@ import SpectralCertificates.CorpusReplay
 import SpectralCertificates.ResearchMacroReplay
 import SpectralCertificates.ResearchPlanCertificate
 import SpectralCertificates.DetectorLattice
+import SpectralCertificates.MatrixRankTests
