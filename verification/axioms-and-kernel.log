@@ -1390,7 +1390,67 @@ SpectralCertificates.TaggedDetectors.tagged_span_certificate.{u_1, u_2, u_3, u_4
 'SpectralCertificates.TaggedDetectors.tagged_span_certificate' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Kernel replay passed for 1015 project declarations over the pinned Mathlib.
+SpectralCertificates.FiniteFieldProbes.evaluation_apply.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}
+  [Field E] [Algebra F E] {k : ℕ} (c : Fin k → E) (x : E) :
+  (SpectralCertificates.FiniteFieldProbes.evaluation F c) x = ∑ i, c i * x ^ Fintype.card F ^ ↑i
+'SpectralCertificates.FiniteFieldProbes.evaluation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiniteFieldProbes.natDegree_bound.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}
+  [Field E] {k : ℕ} (c : Fin k → E) :
+  (SpectralCertificates.FiniteFieldProbes.polynomial F c).natDegree ≤ Fintype.card F ^ (k - 1)
+'SpectralCertificates.FiniteFieldProbes.natDegree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiniteFieldProbes.zero_of_vanish.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}
+  [Field E] [Algebra F E] {k : ℕ} (v : Fin k → E) (hv : LinearIndependent F v) (c : Fin k → E)
+  (hz : ∀ (i : Fin k), (SpectralCertificates.FiniteFieldProbes.evaluation F c) (v i) = 0) : c = 0
+'SpectralCertificates.FiniteFieldProbes.zero_of_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiniteFieldProbes.moore_bijective.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}
+  [Field E] [Algebra F E] {k : ℕ} (v : Fin k → E) (hv : LinearIndependent F v) :
+  Function.Bijective ⇑(SpectralCertificates.FiniteFieldProbes.moore F v)
+'SpectralCertificates.FiniteFieldProbes.moore_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiniteFieldProbes.interpolation.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}
+  [Field E] [Algebra F E] {k : ℕ} (v : Fin k → E) (hv : LinearIndependent F v) (y : Fin k → E) :
+  ∃! c, ∀ (i : Fin k), (SpectralCertificates.FiniteFieldProbes.evaluation F c) (v i) = y i
+'SpectralCertificates.FiniteFieldProbes.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiniteFieldProbes.shared_interpolation.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F]
+  {E : Type u_2} [Field E] [Algebra F E] {k : ℕ} (v : Fin k → E) (f : E →ₗ[F] E) :
+  ∃ c, ∀ (i : Fin k), (SpectralCertificates.FiniteFieldProbes.evaluation F c) (v i) = f (v i)
+'SpectralCertificates.FiniteFieldProbes.shared_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiniteFieldProbes.extension_finrank.{u_1} (F : Type u_1) [Field F] [Fintype F] {n : ℕ}
+  (hn : n ≠ 0) : Module.finrank F (SpectralCertificates.FiniteFieldProbes.Extension F n) = n
+'SpectralCertificates.FiniteFieldProbes.extension_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiniteFieldProbes.row_lower.{u_1} (F : Type u_1) [Field F] {k a b : ℕ} (h : k ≤ a)
+  (S : Submodule F (Matrix (Fin a) (Fin b) F)) (hs : SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) S ⊤) :
+  k * b ≤ Module.finrank F ↥S
+'SpectralCertificates.FiniteFieldProbes.row_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiniteFieldProbes.transpose_universal.{u_1} (F : Type u_1) [Field F] {k a b : ℕ}
+  (S : Submodule F (Matrix (Fin a) (Fin b) F)) (h : SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) S ⊤) :
+  SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)
+    (Submodule.map (SpectralCertificates.FiniteFieldProbes.transMap✝ F) S) ⊤
+'SpectralCertificates.FiniteFieldProbes.transpose_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiniteFieldProbes.dimension_lower.{u_1} (F : Type u_1) [Field F] {k a b : ℕ} (hka : k ≤ a)
+  (hkb : k ≤ b) (S : Submodule F (Matrix (Fin a) (Fin b) F))
+  (hs : SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) S ⊤) : k * max a b ≤ Module.finrank F ↥S
+'SpectralCertificates.FiniteFieldProbes.dimension_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiniteFieldProbes.basis_chart_universal.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F]
+  {E : Type u_2} [Field E] [Algebra F E] {k a b : ℕ} (hab : a ≤ b) (basis : Basis (Fin b) F E) :
+  SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)
+    (LinearMap.range
+      (SpectralCertificates.FiniteFieldProbes.parameters F (fun i => basis (Fin.castLE hab i)) ↑basis.equivFun))
+    ⊤
+'SpectralCertificates.FiniteFieldProbes.basis_chart_universal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.FiniteFieldProbes.generator_span.{u_1, u_2} (F : Type u_1) [Field F] {E : Type u_2} [Field E]
+  [Algebra F E] {k a b d : ℕ} (basis : Basis (Fin d) F E) (H : (Fin k → E) →ₗ[F] Matrix (Fin a) (Fin b) F) :
+  LinearMap.range H = Submodule.span F (Set.range fun t => H (Pi.single t.1 (basis t.2)))
+'SpectralCertificates.FiniteFieldProbes.generator_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiniteFieldProbes.optimal_alphabet.{u_1} (F : Type u_1) [Field F] [Fintype F] {k a b : ℕ}
+  (hk : 0 < k) (hka : k ≤ a) (hkb : k ≤ b) :
+  ∃ H,
+    Function.Injective ⇑H ∧
+      SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) (LinearMap.range H) ⊤ ∧
+        Module.finrank F ↥(LinearMap.range H) = k * max a b
+'SpectralCertificates.FiniteFieldProbes.optimal_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 1057 project declarations over the pinned Mathlib.
 project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._@.SpectralCertificates.CorpusAdmission._hyg.72 [_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_1._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_2._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_3._@.SpectralCertificates.CorpusAdmission._hyg.72,
@@ -2136,6 +2196,63 @@ project-deps SpectralCertificates.DetectorLattice.seed [SpectralCertificates.Det
 project-deps SpectralCertificates.DetectorLattice.wordsBelow [SpectralCertificates.DetectorLattice.wordsBelow.match_1]
 project-deps SpectralCertificates.DetectorLattice.zero_rank_outputs [SpectralCertificates.DetectorLattice.lattice,
  SpectralCertificates.DetectorLattice.seed]
+project-deps SpectralCertificates.FiniteFieldProbes.Extension []
+project-deps SpectralCertificates.FiniteFieldProbes.basis_chart_universal [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.FiniteFieldProbes.evaluation,
+ SpectralCertificates.FiniteFieldProbes.parameters,
+ SpectralCertificates.FiniteFieldProbes.shared_interpolation]
+project-deps SpectralCertificates.FiniteFieldProbes.dimension_lower [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.FiniteFieldProbes.row_lower,
+ SpectralCertificates.FiniteFieldProbes.transpose_universal,
+ _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.transMap]
+project-deps SpectralCertificates.FiniteFieldProbes.evaluation [SpectralCertificates.FiniteFieldProbes.evaluation._proof_1]
+project-deps SpectralCertificates.FiniteFieldProbes.evaluation_apply [SpectralCertificates.FiniteFieldProbes.evaluation,
+ SpectralCertificates.FiniteFieldProbes.evaluation._proof_1]
+project-deps SpectralCertificates.FiniteFieldProbes.extension_finrank [SpectralCertificates.FiniteFieldProbes.Extension,
+ SpectralCertificates.FiniteFieldProbes.extension_finrank._proof_4]
+project-deps SpectralCertificates.FiniteFieldProbes.generator_span []
+project-deps SpectralCertificates.FiniteFieldProbes.interpolation [SpectralCertificates.FiniteFieldProbes.evaluation,
+ SpectralCertificates.FiniteFieldProbes.evaluation_apply,
+ SpectralCertificates.FiniteFieldProbes.moore,
+ SpectralCertificates.FiniteFieldProbes.moore_bijective]
+project-deps SpectralCertificates.FiniteFieldProbes.moore [SpectralCertificates.FiniteFieldProbes.moore._proof_2,
+ SpectralCertificates.FiniteFieldProbes.moore._proof_3]
+project-deps SpectralCertificates.FiniteFieldProbes.moore_bijective [SpectralCertificates.FiniteFieldProbes.evaluation,
+ SpectralCertificates.FiniteFieldProbes.evaluation_apply,
+ SpectralCertificates.FiniteFieldProbes.moore,
+ SpectralCertificates.FiniteFieldProbes.zero_of_vanish]
+project-deps SpectralCertificates.FiniteFieldProbes.natDegree_bound [SpectralCertificates.FiniteFieldProbes.polynomial,
+ SpectralCertificates.FiniteFieldProbes.natDegree_bound._proof_2]
+project-deps SpectralCertificates.FiniteFieldProbes.optimal_alphabet [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.FiniteFieldProbes.Extension,
+ SpectralCertificates.FiniteFieldProbes.dimension_lower,
+ SpectralCertificates.FiniteFieldProbes.extension_finrank,
+ SpectralCertificates.FiniteFieldProbes.transpose_universal,
+ _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.transMap,
+ _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.wide_chart,
+ SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_10,
+ SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_7,
+ SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_8,
+ SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_9]
+project-deps SpectralCertificates.FiniteFieldProbes.parameters [SpectralCertificates.FiniteFieldProbes.evaluation,
+ SpectralCertificates.FiniteFieldProbes.parameters._proof_4,
+ SpectralCertificates.FiniteFieldProbes.parameters._proof_5]
+project-deps SpectralCertificates.FiniteFieldProbes.polynomial []
+project-deps SpectralCertificates.FiniteFieldProbes.row_lower [SpectralCertificates.Compression.ModuleProbeEquiv,
+ _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates,
+ _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates_mul]
+project-deps SpectralCertificates.FiniteFieldProbes.shared_interpolation [SpectralCertificates.FiniteFieldProbes.evaluation,
+ SpectralCertificates.FiniteFieldProbes.interpolation,
+ _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.pad_coefficients]
+project-deps SpectralCertificates.FiniteFieldProbes.transpose_universal [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Separation.probeEquiv_iff_factored_trace_images,
+ _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.transMap]
+project-deps SpectralCertificates.FiniteFieldProbes.zero_of_vanish [SpectralCertificates.FiniteFieldProbes.evaluation,
+ SpectralCertificates.FiniteFieldProbes.natDegree_bound,
+ SpectralCertificates.FiniteFieldProbes.polynomial,
+ _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coefficient,
+ _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.polynomial_eval,
+ SpectralCertificates.FiniteFieldProbes.zero_of_vanish._proof_2]
 project-deps SpectralCertificates.Historical.involution_breaker []
 project-deps SpectralCertificates.Historical.no_path_mass []
 project-deps SpectralCertificates.Historical.pathGain []
@@ -3416,6 +3533,20 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
  _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector._proof_1]
 project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.mem_wordsBelow [SpectralCertificates.DetectorLattice.wordsBelow,
  SpectralCertificates.DetectorLattice.mem_wordsBelow._proof_2]
+project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coefficient [SpectralCertificates.FiniteFieldProbes.polynomial]
+project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates []
+project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates_mul [_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates]
+project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.pad_coefficients [SpectralCertificates.FiniteFieldProbes.evaluation,
+ SpectralCertificates.FiniteFieldProbes.evaluation_apply]
+project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.polynomial_eval [SpectralCertificates.FiniteFieldProbes.evaluation,
+ SpectralCertificates.FiniteFieldProbes.evaluation_apply,
+ SpectralCertificates.FiniteFieldProbes.polynomial]
+project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.transMap [_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.transMap._proof_6]
+project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.wide_chart [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.FiniteFieldProbes.Extension,
+ SpectralCertificates.FiniteFieldProbes.basis_chart_universal,
+ SpectralCertificates.FiniteFieldProbes.extension_finrank,
+ SpectralCertificates.FiniteFieldProbes.parameters]
 project-deps _private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored [SpectralCertificates.RankTests.rank_le_iff_factor]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number [_private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number.match_1]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.numbers [SpectralCertificates.CorpusReplay.fields,
@@ -4113,6 +4244,27 @@ project-deps SpectralCertificates.DetectorLattice.wordsBelow._sunfold [SpectralC
 project-deps SpectralCertificates.DetectorLattice.wordsBelow.eq_1 [SpectralCertificates.DetectorLattice.wordsBelow]
 project-deps SpectralCertificates.DetectorLattice.wordsBelow.eq_2 [SpectralCertificates.DetectorLattice.wordsBelow]
 project-deps SpectralCertificates.DetectorLattice.wordsBelow.match_1 []
+project-deps SpectralCertificates.FiniteFieldProbes.evaluation._proof_1 []
+project-deps SpectralCertificates.FiniteFieldProbes.evaluation.eq_1 [SpectralCertificates.FiniteFieldProbes.evaluation,
+ SpectralCertificates.FiniteFieldProbes.evaluation._proof_1]
+project-deps SpectralCertificates.FiniteFieldProbes.extension_finrank._proof_4 []
+project-deps SpectralCertificates.FiniteFieldProbes.moore._proof_2 []
+project-deps SpectralCertificates.FiniteFieldProbes.moore._proof_3 []
+project-deps SpectralCertificates.FiniteFieldProbes.natDegree_bound._proof_2 []
+project-deps SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_10 [SpectralCertificates.FiniteFieldProbes.Extension]
+project-deps SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_7 []
+project-deps SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_8 []
+project-deps SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_9 []
+project-deps SpectralCertificates.FiniteFieldProbes.parameters._proof_4 [SpectralCertificates.FiniteFieldProbes.evaluation,
+ SpectralCertificates.FiniteFieldProbes.evaluation_apply]
+project-deps SpectralCertificates.FiniteFieldProbes.parameters._proof_5 [SpectralCertificates.FiniteFieldProbes.evaluation,
+ SpectralCertificates.FiniteFieldProbes.evaluation_apply]
+project-deps SpectralCertificates.FiniteFieldProbes.parameters.eq_1 [SpectralCertificates.FiniteFieldProbes.evaluation,
+ SpectralCertificates.FiniteFieldProbes.parameters,
+ SpectralCertificates.FiniteFieldProbes.parameters._proof_4,
+ SpectralCertificates.FiniteFieldProbes.parameters._proof_5]
+project-deps SpectralCertificates.FiniteFieldProbes.polynomial.eq_1 [SpectralCertificates.FiniteFieldProbes.polynomial]
+project-deps SpectralCertificates.FiniteFieldProbes.zero_of_vanish._proof_2 []
 project-deps SpectralCertificates.Historical.pathGain.eq_1 [SpectralCertificates.Historical.pathGain]
 project-deps SpectralCertificates.Historical.pathGain_curve._proof_1 []
 project-deps SpectralCertificates.Historical.pathGain_curve._proof_2 []
@@ -4921,6 +5073,8 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
  SpectralCertificates.CorpusReplay.parseBundle,
  SpectralCertificates.CorpusReplay.retainedBundleBytes]
 project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector._proof_1 [SpectralCertificates.CorpusAdmission.R]
+project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates.eq_1 [_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates]
+project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.transMap._proof_6 []
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number.match_1 []
 project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Capability.bit [SpectralCertificates.ResearchPlanCertificate.Capability,
  SpectralCertificates.ResearchPlanCertificate.capabilityMeaning.match_1]

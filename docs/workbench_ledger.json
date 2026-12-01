@@ -77,7 +77,7 @@
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 1015,
+  "kernel_replayed_library_declarations": 1057,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -88,7 +88,7 @@
   ],
   "reviewed_files": {
     "docs/contract_scope.json": "5bca37d3bde5ec45078eb52a9bf800c1dc619b95264e3124c2a79e72cb46f4ac",
-    "docs/proof_reviews.json": "6899ba9ba21ff2e047b4529830a59ea57ba40645ab8740bf6debf1e173ea4c04",
+    "docs/proof_reviews.json": "33f255c3d06e3ccf33de83c873c11e966949fe465a8e7c4b1db7a16e4cc5a711",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
     "evidence/corpus/mod8.request": "8c9a32a22d8d908233a1fc0fbd4b191f4ec44c563ec076a600ee69476ba2808a",
@@ -97,7 +97,7 @@
     "evidence/research_calculus_results.json": "25b638c8377937450fe0c18131a5e178345b7d08a9590409c05bf535d17730b8",
     "evidence/research_macro.co03": "417eba95a46674496a015b570ab1a5e4cc0d6046b3badabdf2e948941294c80a",
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
-    "formal/Audit.lean": "81fabbfb62863d39e993ef4b5fa8d9286ba26ac8fd260e0e75b9455ec094619b",
+    "formal/Audit.lean": "4e9c9f57d4439e352b725fe8af69ce0f796fec62b7f2c8632dea17450c2f9ffd",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
     "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
@@ -106,6 +106,7 @@
     "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
     "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
     "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+    "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
     "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
     "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
     "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
@@ -124,7 +125,7 @@
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "0506af1c2dd00ec6cd8a74ae6565f5c86288e6e5faa287b92c036825084ad216",
+    "formal/SpectralCertificates/Workbench.lean": "c5097b0b04f89dd6316bd0439554a42722896d949dfc987596735611d5dc5d25",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -132,13 +133,14 @@
     "src/research_calculus.py": "ef8d7dd648ecb0f41f91cfee6085caf678b8ce047bf61c2fd4967f7d407113e8",
     "src/research_macro.py": "a70af134e39b5394ab37bbdefe1e44f2ceb026fb38e99ab0b6af41e48db189fc",
     "tests/verify_corpus_admission.py": "7234618e36b79671c1ee86c0635a356abd9203d8e3bc19c1a44ae7db69e14413",
+    "tests/verify_finite_field_probes.py": "242e8aebfde9c68787a09ecd61ad0b3adb44d44d0630c670c6bdcde2088b08f6",
     "tests/verify_observation.py": "ad44f05610648961b98fbe8ff1939e7b85b8adbc396affa9db326111a4e070cb",
     "tests/verify_research_calculus.py": "744b04f5913c9df2a969eec9979b61565633ae18d74f767424329b82e93ee5e1",
     "tests/verify_research_macros.py": "ffb3305c84a69c50cfe452a513749ef669dd9edef1384870b079581c9f8dfe91",
     "tests/verify_research_plan_certificate.py": "a6bcb203a77e23b1312698da739a45940690289c1ac357fe83d883c8d1c1915e",
-    "tools/check_workbench.py": "253815794fd21eb1bf8178c788f427768fc79946ab7c38410c6151c7a1035b19",
+    "tools/check_workbench.py": "bdcb67f6798f243a9cff53c0a347e006209dd8ea724f58537c08dd9b88278eec",
     "tools/compile_research_corpus.py": "6e06bc1675dda5c2e0608bd15c6a5162957853469104ca70f248fa4560c5c7d3",
-    "tools/proof_index.py": "74e9e35399f6f035886723ddad9177cf934ea46c31faf47607525bc180e23f7c",
+    "tools/proof_index.py": "1ea91c87bb8b90560c287acfa19da8219c548a48690cfee2f3f299a7d3d08cc1",
     "tools/replay_research_plan.py": "ea9dc393fb357eb5c7b9c39edd776a173695baae4f1c9e26473dfd01013bbd82"
   },
   "written_contracts": {
@@ -1474,6 +1476,17 @@
         "verification/tagged-detectors/axioms.log"
       ],
       "boundaries": "Basis selection uses the residue module of the generated lattice. Zero rank gives an empty tag index. The integral membership condition detects the 4e₂ versus 8e₂ error at p=2; equality over the fraction field would miss it."
+    },
+    "FiniteFieldProbes": {
+      "coverage": "Constructed an optimal shared-probe alphabet over every finite field and proved the matching dimension lower bound, including rectangular shapes and dependent probe rows.",
+      "implementation": [
+        "formal/SpectralCertificates/FiniteFieldProbes.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/op_optimal_alphabet.md",
+        "verification/finite-field-probes/axioms.log"
+      ],
+      "boundaries": "Moore evaluation rests on an actual extension-degree and root-count proof. Attainability is equality of the entire joint images; arbitrary output matrices are available for full-row-rank probes. The executable small-field tests independently compare both rectangular orientations and reject underpowered alphabets."
     }
   },
   "declarations": [
@@ -7651,6 +7664,339 @@
         "SpectralCertificates.DetectorLattice.run_eq_product_column",
         "SpectralCertificates.DetectorLattice.seed",
         "SpectralCertificates.Horizon.wordValues"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteFieldProbes.evaluation_apply",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "FiniteFieldProbes",
+      "file": "formal/SpectralCertificates/FiniteFieldProbes.lean",
+      "lines": [
+        22,
+        25
+      ],
+      "statement_review": "Evaluating the linearized polynomial agrees pointwise with its explicit Frobenius-power sum.",
+      "elaborated_type": "SpectralCertificates.FiniteFieldProbes.evaluation_apply.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}\n  [Field E] [Algebra F E] {k : ℕ} (c : Fin k → E) (x : E) :\n  (SpectralCertificates.FiniteFieldProbes.evaluation F c) x = ∑ i, c i * x ^ Fintype.card F ^ ↑i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteFieldProbes.evaluation",
+        "SpectralCertificates.FiniteFieldProbes.evaluation._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteFieldProbes.natDegree_bound",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "FiniteFieldProbes",
+      "file": "formal/SpectralCertificates/FiniteFieldProbes.lean",
+      "lines": [
+        44,
+        51
+      ],
+      "statement_review": "The natural degree of a q-linearized polynomial with k coefficients is at most q^(k−1), with the natural truncation convention.",
+      "elaborated_type": "SpectralCertificates.FiniteFieldProbes.natDegree_bound.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}\n  [Field E] {k : ℕ} (c : Fin k → E) :\n  (SpectralCertificates.FiniteFieldProbes.polynomial F c).natDegree ≤ Fintype.card F ^ (k - 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteFieldProbes.polynomial",
+        "SpectralCertificates.FiniteFieldProbes.natDegree_bound._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteFieldProbes.zero_of_vanish",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "FiniteFieldProbes",
+      "file": "formal/SpectralCertificates/FiniteFieldProbes.lean",
+      "lines": [
+        56,
+        77
+      ],
+      "statement_review": "A q-linearized polynomial vanishing on k independent field-extension inputs has every coefficient zero, by comparing the size of their span with its root bound.",
+      "elaborated_type": "SpectralCertificates.FiniteFieldProbes.zero_of_vanish.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}\n  [Field E] [Algebra F E] {k : ℕ} (v : Fin k → E) (hv : LinearIndependent F v) (c : Fin k → E)\n  (hz : ∀ (i : Fin k), (SpectralCertificates.FiniteFieldProbes.evaluation F c) (v i) = 0) : c = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteFieldProbes.evaluation",
+        "SpectralCertificates.FiniteFieldProbes.natDegree_bound",
+        "SpectralCertificates.FiniteFieldProbes.polynomial",
+        "_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coefficient",
+        "_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.polynomial_eval",
+        "SpectralCertificates.FiniteFieldProbes.zero_of_vanish._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteFieldProbes.moore_bijective",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "FiniteFieldProbes",
+      "file": "formal/SpectralCertificates/FiniteFieldProbes.lean",
+      "lines": [
+        85,
+        95
+      ],
+      "statement_review": "For any k independent inputs, their Moore evaluation map on k coefficients is bijective.",
+      "elaborated_type": "SpectralCertificates.FiniteFieldProbes.moore_bijective.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}\n  [Field E] [Algebra F E] {k : ℕ} (v : Fin k → E) (hv : LinearIndependent F v) :\n  Function.Bijective ⇑(SpectralCertificates.FiniteFieldProbes.moore F v)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteFieldProbes.evaluation",
+        "SpectralCertificates.FiniteFieldProbes.evaluation_apply",
+        "SpectralCertificates.FiniteFieldProbes.moore",
+        "SpectralCertificates.FiniteFieldProbes.zero_of_vanish"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteFieldProbes.interpolation",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "FiniteFieldProbes",
+      "file": "formal/SpectralCertificates/FiniteFieldProbes.lean",
+      "lines": [
+        99,
+        106
+      ],
+      "statement_review": "An arbitrary prescribed output on independent inputs is attained by a coefficient tuple.",
+      "elaborated_type": "SpectralCertificates.FiniteFieldProbes.interpolation.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}\n  [Field E] [Algebra F E] {k : ℕ} (v : Fin k → E) (hv : LinearIndependent F v) (y : Fin k → E) :\n  ∃! c, ∀ (i : Fin k), (SpectralCertificates.FiniteFieldProbes.evaluation F c) (v i) = y i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteFieldProbes.evaluation",
+        "SpectralCertificates.FiniteFieldProbes.evaluation_apply",
+        "SpectralCertificates.FiniteFieldProbes.moore",
+        "SpectralCertificates.FiniteFieldProbes.moore_bijective"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteFieldProbes.shared_interpolation",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "FiniteFieldProbes",
+      "file": "formal/SpectralCertificates/FiniteFieldProbes.lean",
+      "lines": [
+        122,
+        138
+      ],
+      "statement_review": "On any k inputs, including dependent and zero inputs, one tuple interpolates their outputs under the same supplied linear operator.",
+      "elaborated_type": "SpectralCertificates.FiniteFieldProbes.shared_interpolation.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F]\n  {E : Type u_2} [Field E] [Algebra F E] {k : ℕ} (v : Fin k → E) (f : E →ₗ[F] E) :\n  ∃ c, ∀ (i : Fin k), (SpectralCertificates.FiniteFieldProbes.evaluation F c) (v i) = f (v i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteFieldProbes.evaluation",
+        "SpectralCertificates.FiniteFieldProbes.interpolation",
+        "_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.pad_coefficients"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteFieldProbes.extension_finrank",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "FiniteFieldProbes",
+      "file": "formal/SpectralCertificates/FiniteFieldProbes.lean",
+      "lines": [
+        144,
+        177
+      ],
+      "statement_review": "A genuine extension built from the splitting field of the Frobenius fixed-point polynomial has the requested positive degree over any finite base field.",
+      "elaborated_type": "SpectralCertificates.FiniteFieldProbes.extension_finrank.{u_1} (F : Type u_1) [Field F] [Fintype F] {n : ℕ}\n  (hn : n ≠ 0) : Module.finrank F (SpectralCertificates.FiniteFieldProbes.Extension F n) = n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteFieldProbes.Extension",
+        "SpectralCertificates.FiniteFieldProbes.extension_finrank._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteFieldProbes.row_lower",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "FiniteFieldProbes",
+      "file": "formal/SpectralCertificates/FiniteFieldProbes.lean",
+      "lines": [
+        207,
+        222
+      ],
+      "statement_review": "Universality for k-row probes forces dimension at least k times the output width, by choosing independent coordinate rows.",
+      "elaborated_type": "SpectralCertificates.FiniteFieldProbes.row_lower.{u_1} (F : Type u_1) [Field F] {k a b : ℕ} (h : k ≤ a)\n  (S : Submodule F (Matrix (Fin a) (Fin b) F)) (hs : SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) S ⊤) :\n  k * b ≤ Module.finrank F ↥S",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates",
+        "_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates_mul"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteFieldProbes.transpose_universal",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "FiniteFieldProbes",
+      "file": "formal/SpectralCertificates/FiniteFieldProbes.lean",
+      "lines": [
+        230,
+        249
+      ],
+      "statement_review": "A universally shared-probe-realizing subspace remains universal after transposing every operator, via the factored trace pairing.",
+      "elaborated_type": "SpectralCertificates.FiniteFieldProbes.transpose_universal.{u_1} (F : Type u_1) [Field F] {k a b : ℕ}\n  (S : Submodule F (Matrix (Fin a) (Fin b) F)) (h : SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) S ⊤) :\n  SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)\n    (Submodule.map (SpectralCertificates.FiniteFieldProbes.transMap✝ F) S) ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Separation.probeEquiv_iff_factored_trace_images",
+        "_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.transMap"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteFieldProbes.dimension_lower",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "FiniteFieldProbes",
+      "file": "formal/SpectralCertificates/FiniteFieldProbes.lean",
+      "lines": [
+        253,
+        261
+      ],
+      "statement_review": "Every universal alphabet subspace for rectangular matrices in the allowed probe range has dimension at least k times the larger dimension.",
+      "elaborated_type": "SpectralCertificates.FiniteFieldProbes.dimension_lower.{u_1} (F : Type u_1) [Field F] {k a b : ℕ} (hka : k ≤ a)\n  (hkb : k ≤ b) (S : Submodule F (Matrix (Fin a) (Fin b) F))\n  (hs : SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) S ⊤) : k * max a b ≤ Module.finrank F ↥S",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.FiniteFieldProbes.row_lower",
+        "SpectralCertificates.FiniteFieldProbes.transpose_universal",
+        "_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.transMap"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteFieldProbes.basis_chart_universal",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "FiniteFieldProbes",
+      "file": "formal/SpectralCertificates/FiniteFieldProbes.lean",
+      "lines": [
+        266,
+        290
+      ],
+      "statement_review": "For a wide rectangle and a supplied basis of a genuine field extension, the linearized coefficient chart realizes the whole attainable output set of every k-row probe.",
+      "elaborated_type": "SpectralCertificates.FiniteFieldProbes.basis_chart_universal.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F]\n  {E : Type u_2} [Field E] [Algebra F E] {k a b : ℕ} (hab : a ≤ b) (basis : Basis (Fin b) F E) :\n  SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)\n    (LinearMap.range\n      (SpectralCertificates.FiniteFieldProbes.parameters F (fun i => basis (Fin.castLE hab i)) ↑basis.equivFun))\n    ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.FiniteFieldProbes.evaluation",
+        "SpectralCertificates.FiniteFieldProbes.parameters",
+        "SpectralCertificates.FiniteFieldProbes.shared_interpolation"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteFieldProbes.generator_span",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "FiniteFieldProbes",
+      "file": "formal/SpectralCertificates/FiniteFieldProbes.lean",
+      "lines": [
+        295,
+        308
+      ],
+      "statement_review": "The range of the linear coefficient map is generated by the images of all single-coefficient basis vectors.",
+      "elaborated_type": "SpectralCertificates.FiniteFieldProbes.generator_span.{u_1, u_2} (F : Type u_1) [Field F] {E : Type u_2} [Field E]\n  [Algebra F E] {k a b d : ℕ} (basis : Basis (Fin d) F E) (H : (Fin k → E) →ₗ[F] Matrix (Fin a) (Fin b) F) :\n  LinearMap.range H = Submodule.span F (Set.range fun t => H (Pi.single t.1 (basis t.2)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteFieldProbes.optimal_alphabet",
+      "contract_ids": [
+        "OC.02",
+        "FI.05"
+      ],
+      "group": "FiniteFieldProbes",
+      "file": "formal/SpectralCertificates/FiniteFieldProbes.lean",
+      "lines": [
+        318,
+        342
+      ],
+      "statement_review": "For every finite field and 1 ≤ k ≤ min(a,b), an injective degree-max(a,b) extension coefficient chart has dimension k*max(a,b) and realizes exactly the same joint k-row images as all a-by-b matrices.",
+      "elaborated_type": "SpectralCertificates.FiniteFieldProbes.optimal_alphabet.{u_1} (F : Type u_1) [Field F] [Fintype F] {k a b : ℕ}\n  (hk : 0 < k) (hka : k ≤ a) (hkb : k ≤ b) :\n  ∃ H,\n    Function.Injective ⇑H ∧\n      SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) (LinearMap.range H) ⊤ ∧\n        Module.finrank F ↥(LinearMap.range H) = k * max a b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.FiniteFieldProbes.Extension",
+        "SpectralCertificates.FiniteFieldProbes.dimension_lower",
+        "SpectralCertificates.FiniteFieldProbes.extension_finrank",
+        "SpectralCertificates.FiniteFieldProbes.transpose_universal",
+        "_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.transMap",
+        "_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.wide_chart",
+        "SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_10",
+        "SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_7",
+        "SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_8",
+        "SpectralCertificates.FiniteFieldProbes.optimal_alphabet._proof_9"
       ]
     },
     {

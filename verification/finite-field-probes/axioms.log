@@ -1,0 +1,72 @@
+SpectralCertificates.FiniteFieldProbes.evaluation_apply.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}
+  [Field E] [Algebra F E] {k : ℕ} (c : Fin k → E) (x : E) :
+  (SpectralCertificates.FiniteFieldProbes.evaluation F c) x = ∑ i, c i * x ^ Fintype.card F ^ ↑i
+'SpectralCertificates.FiniteFieldProbes.evaluation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.FiniteFieldProbes.natDegree_bound.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}
+  [Field E] {k : ℕ} (c : Fin k → E) :
+  (SpectralCertificates.FiniteFieldProbes.polynomial F c).natDegree ≤ Fintype.card F ^ (k - 1)
+'SpectralCertificates.FiniteFieldProbes.natDegree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.FiniteFieldProbes.zero_of_vanish.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}
+  [Field E] [Algebra F E] {k : ℕ} (v : Fin k → E) (hv : LinearIndependent F v) (c : Fin k → E)
+  (hz : ∀ (i : Fin k), (SpectralCertificates.FiniteFieldProbes.evaluation F c) (v i) = 0) : c = 0
+'SpectralCertificates.FiniteFieldProbes.zero_of_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.FiniteFieldProbes.moore_bijective.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}
+  [Field E] [Algebra F E] {k : ℕ} (v : Fin k → E) (hv : LinearIndependent F v) :
+  Function.Bijective ⇑(SpectralCertificates.FiniteFieldProbes.moore F v)
+'SpectralCertificates.FiniteFieldProbes.moore_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.FiniteFieldProbes.interpolation.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F] {E : Type u_2}
+  [Field E] [Algebra F E] {k : ℕ} (v : Fin k → E) (hv : LinearIndependent F v) (y : Fin k → E) :
+  ∃! c, ∀ (i : Fin k), (SpectralCertificates.FiniteFieldProbes.evaluation F c) (v i) = y i
+'SpectralCertificates.FiniteFieldProbes.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.FiniteFieldProbes.shared_interpolation.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F]
+  {E : Type u_2} [Field E] [Algebra F E] {k : ℕ} (v : Fin k → E) (f : E →ₗ[F] E) :
+  ∃ c, ∀ (i : Fin k), (SpectralCertificates.FiniteFieldProbes.evaluation F c) (v i) = f (v i)
+'SpectralCertificates.FiniteFieldProbes.shared_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.FiniteFieldProbes.extension_finrank.{u_1} (F : Type u_1) [Field F] [Fintype F] {n : ℕ}
+  (hn : n ≠ 0) : Module.finrank F (SpectralCertificates.FiniteFieldProbes.Extension F n) = n
+'SpectralCertificates.FiniteFieldProbes.extension_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.FiniteFieldProbes.row_lower.{u_1} (F : Type u_1) [Field F] {k a b : ℕ} (h : k ≤ a)
+  (S : Submodule F (Matrix (Fin a) (Fin b) F)) (hs : SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) S ⊤) :
+  k * b ≤ Module.finrank F ↥S
+'SpectralCertificates.FiniteFieldProbes.row_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.FiniteFieldProbes.transpose_universal.{u_1} (F : Type u_1) [Field F] {k a b : ℕ}
+  (S : Submodule F (Matrix (Fin a) (Fin b) F)) (h : SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) S ⊤) :
+  SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)
+    (Submodule.map (SpectralCertificates.FiniteFieldProbes.transMap✝ F) S) ⊤
+'SpectralCertificates.FiniteFieldProbes.transpose_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.FiniteFieldProbes.dimension_lower.{u_1} (F : Type u_1) [Field F] {k a b : ℕ} (hka : k ≤ a)
+  (hkb : k ≤ b) (S : Submodule F (Matrix (Fin a) (Fin b) F))
+  (hs : SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) S ⊤) : k * max a b ≤ Module.finrank F ↥S
+'SpectralCertificates.FiniteFieldProbes.dimension_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.FiniteFieldProbes.basis_chart_universal.{u_1, u_2} (F : Type u_1) [Field F] [Fintype F]
+  {E : Type u_2} [Field E] [Algebra F E] {k a b : ℕ} (hab : a ≤ b) (basis : Basis (Fin b) F E) :
+  SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)
+    (LinearMap.range
+      (SpectralCertificates.FiniteFieldProbes.parameters F (fun i => basis (Fin.castLE hab i)) ↑basis.equivFun))
+    ⊤
+'SpectralCertificates.FiniteFieldProbes.basis_chart_universal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.FiniteFieldProbes.generator_span.{u_1, u_2} (F : Type u_1) [Field F] {E : Type u_2} [Field E]
+  [Algebra F E] {k a b d : ℕ} (basis : Basis (Fin d) F E) (H : (Fin k → E) →ₗ[F] Matrix (Fin a) (Fin b) F) :
+  LinearMap.range H = Submodule.span F (Set.range fun t => H (Pi.single t.1 (basis t.2)))
+'SpectralCertificates.FiniteFieldProbes.generator_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.FiniteFieldProbes.optimal_alphabet.{u_1} (F : Type u_1) [Field F] [Fintype F] {k a b : ℕ}
+  (hk : 0 < k) (hka : k ≤ a) (hkb : k ≤ b) :
+  ∃ H,
+    Function.Injective ⇑H ∧
+      SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) (LinearMap.range H) ⊤ ∧
+        Module.finrank F ↥(LinearMap.range H) = k * max a b
+'SpectralCertificates.FiniteFieldProbes.optimal_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -16,3 +16,4 @@ import SpectralCertificates.ResearchPlanCertificate
 import SpectralCertificates.DetectorLattice
 import SpectralCertificates.MatrixRankTests
 import SpectralCertificates.TaggedDetectors
+import SpectralCertificates.FiniteFieldProbes

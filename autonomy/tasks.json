@@ -2065,7 +2065,7 @@
       "kind": "theorem",
       "priority": 20,
       "depends_on": [],
-      "status": "pending",
+      "status": "done",
       "contracts": [
         "OC.02"
       ],
@@ -2086,12 +2086,205 @@
         "Do not claim new rank-metric code theory or rediscovery of the classical Singleton/Gabidulin result.",
         "Do not require multiplication closure of the k>1 generator space."
       ],
-      "evidence": [],
-      "declarations": [],
-      "statement_review": null,
-      "attempts": [],
+      "evidence": [
+        {
+          "path": "verification/finite-field-probes/run.log",
+          "sha256": "b7a6cb9138928817c3b63bdfc11e6d779b8e8ba201514684002f5cf8e571a410"
+        },
+        {
+          "path": "verification/finite-field-probes/axioms.log",
+          "sha256": "cbf1c64c92d42811659dbfbcaa54eac2f4a01ec6c5fddee7a40766a7e52bdd37"
+        },
+        {
+          "path": "verification/finite-field-probes/finite-field-probes.log",
+          "sha256": "6a72fe0c569c3db0e735dd86494c63711b7d9ad9d5ea8ecc14da95e125488f87"
+        }
+      ],
+      "declarations": [
+        "SpectralCertificates.FiniteFieldProbes.evaluation_apply",
+        "SpectralCertificates.FiniteFieldProbes.natDegree_bound",
+        "SpectralCertificates.FiniteFieldProbes.zero_of_vanish",
+        "SpectralCertificates.FiniteFieldProbes.moore_bijective",
+        "SpectralCertificates.FiniteFieldProbes.interpolation",
+        "SpectralCertificates.FiniteFieldProbes.shared_interpolation",
+        "SpectralCertificates.FiniteFieldProbes.extension_finrank",
+        "SpectralCertificates.FiniteFieldProbes.row_lower",
+        "SpectralCertificates.FiniteFieldProbes.transpose_universal",
+        "SpectralCertificates.FiniteFieldProbes.dimension_lower",
+        "SpectralCertificates.FiniteFieldProbes.basis_chart_universal",
+        "SpectralCertificates.FiniteFieldProbes.generator_span",
+        "SpectralCertificates.FiniteFieldProbes.optimal_alphabet"
+      ],
+      "statement_review": "Moore evaluation rests on an actual extension-degree and root-count proof. Attainability is equality of the entire joint images; arbitrary output matrices are available for full-row-rank probes. The executable small-field tests independently compare both rectangular orientations and reject underpowered alphabets.",
+      "attempts": [
+        {
+          "status": "in_progress",
+          "summary": "Started the next research attempt.",
+          "evidence": [],
+          "declarations": [],
+          "statement_review": null,
+          "blocker": null,
+          "checkpoint": null,
+          "recorded_at": "2026-12-01T06:56:25.978297+00:00"
+        },
+        {
+          "status": "done",
+          "summary": "Constructed an optimal shared-probe alphabet over every finite field and proved the matching dimension lower bound, including rectangular shapes and dependent probe rows.",
+          "evidence": [
+            {
+              "path": "verification/finite-field-probes/run.log",
+              "sha256": "b7a6cb9138928817c3b63bdfc11e6d779b8e8ba201514684002f5cf8e571a410"
+            },
+            {
+              "path": "verification/finite-field-probes/axioms.log",
+              "sha256": "cbf1c64c92d42811659dbfbcaa54eac2f4a01ec6c5fddee7a40766a7e52bdd37"
+            },
+            {
+              "path": "verification/finite-field-probes/finite-field-probes.log",
+              "sha256": "6a72fe0c569c3db0e735dd86494c63711b7d9ad9d5ea8ecc14da95e125488f87"
+            }
+          ],
+          "declarations": [
+            "SpectralCertificates.FiniteFieldProbes.evaluation_apply",
+            "SpectralCertificates.FiniteFieldProbes.natDegree_bound",
+            "SpectralCertificates.FiniteFieldProbes.zero_of_vanish",
+            "SpectralCertificates.FiniteFieldProbes.moore_bijective",
+            "SpectralCertificates.FiniteFieldProbes.interpolation",
+            "SpectralCertificates.FiniteFieldProbes.shared_interpolation",
+            "SpectralCertificates.FiniteFieldProbes.extension_finrank",
+            "SpectralCertificates.FiniteFieldProbes.row_lower",
+            "SpectralCertificates.FiniteFieldProbes.transpose_universal",
+            "SpectralCertificates.FiniteFieldProbes.dimension_lower",
+            "SpectralCertificates.FiniteFieldProbes.basis_chart_universal",
+            "SpectralCertificates.FiniteFieldProbes.generator_span",
+            "SpectralCertificates.FiniteFieldProbes.optimal_alphabet"
+          ],
+          "statement_review": "Moore evaluation rests on an actual extension-degree and root-count proof. Attainability is equality of the entire joint images; arbitrary output matrices are available for full-row-rank probes. The executable small-field tests independently compare both rectangular orientations and reject underpowered alphabets.",
+          "blocker": null,
+          "checkpoint": {
+            "specification": "8f7d73d00c274d8db3917a7f595bb73f8365c9ef1674036345c50d608b2e9825",
+            "evidence": {
+              "verification/finite-field-probes/run.log": "b7a6cb9138928817c3b63bdfc11e6d779b8e8ba201514684002f5cf8e571a410",
+              "verification/finite-field-probes/axioms.log": "cbf1c64c92d42811659dbfbcaa54eac2f4a01ec6c5fddee7a40766a7e52bdd37",
+              "verification/finite-field-probes/finite-field-probes.log": "6a72fe0c569c3db0e735dd86494c63711b7d9ad9d5ea8ecc14da95e125488f87"
+            },
+            "sources": {
+              "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+              "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+              "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+              "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+              "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+              "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+              "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+              "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+              "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+              "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+              "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+              "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+              "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+              "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+              "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+              "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+              "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+              "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+              "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+              "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+              "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+              "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+              "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+              "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+              "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+              "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+              "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+              "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+            },
+            "completion_review": "37173d936d9686e07ee03b521790473047ad4096b96b1c7d5b299bed1a41b3d2",
+            "deliverables": {
+              "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+              "docs/research/op_optimal_alphabet.md": "c875e4c17ee53013194ca6ecd48c6303b6777efdf2c9380f901f9a3cda35d7ed"
+            },
+            "declarations": {
+              "SpectralCertificates.FiniteFieldProbes.evaluation_apply": "1a0d69005488cd058dbeee9c21bf57e7916d3123ed8882df7d4ec8b2c0585188",
+              "SpectralCertificates.FiniteFieldProbes.natDegree_bound": "345681b85d29e75f9e1bea4b4c478e64ac0a61e6a8835dd09d7938eb2899ded8",
+              "SpectralCertificates.FiniteFieldProbes.zero_of_vanish": "902620481bb69e892b6ad1fe3869e65b89395aee847fd37bdfc845951f231eaa",
+              "SpectralCertificates.FiniteFieldProbes.moore_bijective": "44c13dce97450db3e0e8e9c01b8de19b1c690084c26ab590bddb594142931494",
+              "SpectralCertificates.FiniteFieldProbes.interpolation": "657608456be791ce24b8ed95153e634824a40a7123c2e96c5f09744f27b3be39",
+              "SpectralCertificates.FiniteFieldProbes.shared_interpolation": "63a4e7b290b18c882aaac740ce8df16475e6010b282f450f2f0b3cd6c69117af",
+              "SpectralCertificates.FiniteFieldProbes.extension_finrank": "961902f6da72a18d77df4fbadfa49709e0b2c28beb83e684b7dcd53792b7c26d",
+              "SpectralCertificates.FiniteFieldProbes.row_lower": "37466b58d84acbfaf28998852cb436c296bad6c1975b9ee00ddd9b785c4154da",
+              "SpectralCertificates.FiniteFieldProbes.transpose_universal": "aacae58d3d538e6d33358b3f7a17a6db0de6ff54cc7205a136afa5b79eb91eca",
+              "SpectralCertificates.FiniteFieldProbes.dimension_lower": "11f1be77c1549db049a706ea7e37d9406eafefecd7315f83841cf68af9cf5959",
+              "SpectralCertificates.FiniteFieldProbes.basis_chart_universal": "c0883eb41765ed051cd204ca62a68d66a5115ca7677151a88ad843e7d22a47ba",
+              "SpectralCertificates.FiniteFieldProbes.generator_span": "b676b7a132fc62b6f7b3b974846a5a8d059593464a6e68f59860b8ac11e0df55",
+              "SpectralCertificates.FiniteFieldProbes.optimal_alphabet": "e3adacf5a5a3a22881aa2cb38982c56043e85f8ec736f0e212f0deeb3d84e777"
+            },
+            "dependencies": {}
+          },
+          "recorded_at": "2026-12-01T07:02:49.587441+00:00"
+        }
+      ],
       "blocker": null,
-      "requires_new_declarations": true
+      "requires_new_declarations": true,
+      "summary": "Constructed an optimal shared-probe alphabet over every finite field and proved the matching dimension lower bound, including rectangular shapes and dependent probe rows.",
+      "checkpoint": {
+        "specification": "8f7d73d00c274d8db3917a7f595bb73f8365c9ef1674036345c50d608b2e9825",
+        "evidence": {
+          "verification/finite-field-probes/run.log": "b7a6cb9138928817c3b63bdfc11e6d779b8e8ba201514684002f5cf8e571a410",
+          "verification/finite-field-probes/axioms.log": "cbf1c64c92d42811659dbfbcaa54eac2f4a01ec6c5fddee7a40766a7e52bdd37",
+          "verification/finite-field-probes/finite-field-probes.log": "6a72fe0c569c3db0e735dd86494c63711b7d9ad9d5ea8ecc14da95e125488f87"
+        },
+        "sources": {
+          "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+          "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+          "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+          "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+          "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+          "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+          "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+          "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+          "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+          "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+          "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+          "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+          "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+          "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+          "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+          "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+          "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+          "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+          "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+          "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+          "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+          "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+          "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+          "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+          "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+          "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+          "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+          "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+        },
+        "completion_review": "37173d936d9686e07ee03b521790473047ad4096b96b1c7d5b299bed1a41b3d2",
+        "deliverables": {
+          "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+          "docs/research/op_optimal_alphabet.md": "c875e4c17ee53013194ca6ecd48c6303b6777efdf2c9380f901f9a3cda35d7ed"
+        },
+        "declarations": {
+          "SpectralCertificates.FiniteFieldProbes.evaluation_apply": "1a0d69005488cd058dbeee9c21bf57e7916d3123ed8882df7d4ec8b2c0585188",
+          "SpectralCertificates.FiniteFieldProbes.natDegree_bound": "345681b85d29e75f9e1bea4b4c478e64ac0a61e6a8835dd09d7938eb2899ded8",
+          "SpectralCertificates.FiniteFieldProbes.zero_of_vanish": "902620481bb69e892b6ad1fe3869e65b89395aee847fd37bdfc845951f231eaa",
+          "SpectralCertificates.FiniteFieldProbes.moore_bijective": "44c13dce97450db3e0e8e9c01b8de19b1c690084c26ab590bddb594142931494",
+          "SpectralCertificates.FiniteFieldProbes.interpolation": "657608456be791ce24b8ed95153e634824a40a7123c2e96c5f09744f27b3be39",
+          "SpectralCertificates.FiniteFieldProbes.shared_interpolation": "63a4e7b290b18c882aaac740ce8df16475e6010b282f450f2f0b3cd6c69117af",
+          "SpectralCertificates.FiniteFieldProbes.extension_finrank": "961902f6da72a18d77df4fbadfa49709e0b2c28beb83e684b7dcd53792b7c26d",
+          "SpectralCertificates.FiniteFieldProbes.row_lower": "37466b58d84acbfaf28998852cb436c296bad6c1975b9ee00ddd9b785c4154da",
+          "SpectralCertificates.FiniteFieldProbes.transpose_universal": "aacae58d3d538e6d33358b3f7a17a6db0de6ff54cc7205a136afa5b79eb91eca",
+          "SpectralCertificates.FiniteFieldProbes.dimension_lower": "11f1be77c1549db049a706ea7e37d9406eafefecd7315f83841cf68af9cf5959",
+          "SpectralCertificates.FiniteFieldProbes.basis_chart_universal": "c0883eb41765ed051cd204ca62a68d66a5115ca7677151a88ad843e7d22a47ba",
+          "SpectralCertificates.FiniteFieldProbes.generator_span": "b676b7a132fc62b6f7b3b974846a5a8d059593464a6e68f59860b8ac11e0df55",
+          "SpectralCertificates.FiniteFieldProbes.optimal_alphabet": "e3adacf5a5a3a22881aa2cb38982c56043e85f8ec736f0e212f0deeb3d84e777"
+        },
+        "dependencies": {}
+      }
     },
     {
       "id": "op_stress_transfer",

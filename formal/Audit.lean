@@ -504,6 +504,33 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.TaggedDetectors.tagged_span_certificate
 #print axioms SpectralCertificates.TaggedDetectors.tagged_span_certificate
 
+#check SpectralCertificates.FiniteFieldProbes.evaluation_apply
+#print axioms SpectralCertificates.FiniteFieldProbes.evaluation_apply
+#check SpectralCertificates.FiniteFieldProbes.natDegree_bound
+#print axioms SpectralCertificates.FiniteFieldProbes.natDegree_bound
+#check SpectralCertificates.FiniteFieldProbes.zero_of_vanish
+#print axioms SpectralCertificates.FiniteFieldProbes.zero_of_vanish
+#check SpectralCertificates.FiniteFieldProbes.moore_bijective
+#print axioms SpectralCertificates.FiniteFieldProbes.moore_bijective
+#check SpectralCertificates.FiniteFieldProbes.interpolation
+#print axioms SpectralCertificates.FiniteFieldProbes.interpolation
+#check SpectralCertificates.FiniteFieldProbes.shared_interpolation
+#print axioms SpectralCertificates.FiniteFieldProbes.shared_interpolation
+#check SpectralCertificates.FiniteFieldProbes.extension_finrank
+#print axioms SpectralCertificates.FiniteFieldProbes.extension_finrank
+#check SpectralCertificates.FiniteFieldProbes.row_lower
+#print axioms SpectralCertificates.FiniteFieldProbes.row_lower
+#check SpectralCertificates.FiniteFieldProbes.transpose_universal
+#print axioms SpectralCertificates.FiniteFieldProbes.transpose_universal
+#check SpectralCertificates.FiniteFieldProbes.dimension_lower
+#print axioms SpectralCertificates.FiniteFieldProbes.dimension_lower
+#check SpectralCertificates.FiniteFieldProbes.basis_chart_universal
+#print axioms SpectralCertificates.FiniteFieldProbes.basis_chart_universal
+#check SpectralCertificates.FiniteFieldProbes.generator_span
+#print axioms SpectralCertificates.FiniteFieldProbes.generator_span
+#check SpectralCertificates.FiniteFieldProbes.optimal_alphabet
+#print axioms SpectralCertificates.FiniteFieldProbes.optimal_alphabet
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

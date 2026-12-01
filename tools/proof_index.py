@@ -147,6 +147,9 @@ def assemble(audit, fixture):
         "tests/verify_research_plan_certificate.py",
         "tools/replay_research_plan.py",
     })
+    files.update({
+        "tests/verify_finite_field_probes.py",
+    })
     anchors = {cid: {k: r[k] for k in ("file", "lines", "sha256", "prerequisites")}
                for cid, r in by_id.items()}
     ledger = {

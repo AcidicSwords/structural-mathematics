@@ -123,6 +123,7 @@ def main():
     run("corpus-admission", [sys.executable, "tests/verify_corpus_admission.py"])
     run("research-macros", [sys.executable, "tests/verify_research_macros.py"])
     run("research-plan", [sys.executable, "tests/verify_research_plan_certificate.py"])
+    run("finite-field-probes", [sys.executable, "tests/verify_finite_field_probes.py"])
     count = len(ledger["declarations"])
     if args.regressions:
         regressions(run, ledger)

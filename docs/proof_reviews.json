@@ -297,6 +297,17 @@
         "verification/tagged-detectors/axioms.log"
       ],
       "boundaries": "Basis selection uses the residue module of the generated lattice. Zero rank gives an empty tag index. The integral membership condition detects the 4e₂ versus 8e₂ error at p=2; equality over the fraction field would miss it."
+    },
+    "FiniteFieldProbes": {
+      "coverage": "Constructed an optimal shared-probe alphabet over every finite field and proved the matching dimension lower bound, including rectangular shapes and dependent probe rows.",
+      "implementation": [
+        "formal/SpectralCertificates/FiniteFieldProbes.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/op_optimal_alphabet.md",
+        "verification/finite-field-probes/axioms.log"
+      ],
+      "boundaries": "Moore evaluation rests on an actual extension-degree and root-count proof. Attainability is equality of the entire joint images; arbitrary output matrices are available for full-row-rank probes. The executable small-field tests independently compare both rectangular orientations and reject underpowered alphabets."
     }
   },
   "theorems": {
@@ -2114,6 +2125,110 @@
         "CO.04"
       ],
       "statement": "The integral span of any finite list of actual source columns equals the detector lattice exactly when it contains every initial output column and is preserved by all one-step source matrices."
+    },
+    "SpectralCertificates.FiniteFieldProbes.evaluation_apply": {
+      "module": "FiniteFieldProbes",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "Evaluating the linearized polynomial agrees pointwise with its explicit Frobenius-power sum."
+    },
+    "SpectralCertificates.FiniteFieldProbes.natDegree_bound": {
+      "module": "FiniteFieldProbes",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "The natural degree of a q-linearized polynomial with k coefficients is at most q^(k−1), with the natural truncation convention."
+    },
+    "SpectralCertificates.FiniteFieldProbes.zero_of_vanish": {
+      "module": "FiniteFieldProbes",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "A q-linearized polynomial vanishing on k independent field-extension inputs has every coefficient zero, by comparing the size of their span with its root bound."
+    },
+    "SpectralCertificates.FiniteFieldProbes.moore_bijective": {
+      "module": "FiniteFieldProbes",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "For any k independent inputs, their Moore evaluation map on k coefficients is bijective."
+    },
+    "SpectralCertificates.FiniteFieldProbes.interpolation": {
+      "module": "FiniteFieldProbes",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "An arbitrary prescribed output on independent inputs is attained by a coefficient tuple."
+    },
+    "SpectralCertificates.FiniteFieldProbes.shared_interpolation": {
+      "module": "FiniteFieldProbes",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "On any k inputs, including dependent and zero inputs, one tuple interpolates their outputs under the same supplied linear operator."
+    },
+    "SpectralCertificates.FiniteFieldProbes.extension_finrank": {
+      "module": "FiniteFieldProbes",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "A genuine extension built from the splitting field of the Frobenius fixed-point polynomial has the requested positive degree over any finite base field."
+    },
+    "SpectralCertificates.FiniteFieldProbes.row_lower": {
+      "module": "FiniteFieldProbes",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "Universality for k-row probes forces dimension at least k times the output width, by choosing independent coordinate rows."
+    },
+    "SpectralCertificates.FiniteFieldProbes.transpose_universal": {
+      "module": "FiniteFieldProbes",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "A universally shared-probe-realizing subspace remains universal after transposing every operator, via the factored trace pairing."
+    },
+    "SpectralCertificates.FiniteFieldProbes.dimension_lower": {
+      "module": "FiniteFieldProbes",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "Every universal alphabet subspace for rectangular matrices in the allowed probe range has dimension at least k times the larger dimension."
+    },
+    "SpectralCertificates.FiniteFieldProbes.basis_chart_universal": {
+      "module": "FiniteFieldProbes",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "For a wide rectangle and a supplied basis of a genuine field extension, the linearized coefficient chart realizes the whole attainable output set of every k-row probe."
+    },
+    "SpectralCertificates.FiniteFieldProbes.generator_span": {
+      "module": "FiniteFieldProbes",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "The range of the linear coefficient map is generated by the images of all single-coefficient basis vectors."
+    },
+    "SpectralCertificates.FiniteFieldProbes.optimal_alphabet": {
+      "module": "FiniteFieldProbes",
+      "contracts": [
+        "OC.02",
+        "FI.05"
+      ],
+      "statement": "For every finite field and 1 ≤ k ≤ min(a,b), an injective degree-max(a,b) extension coefficient chart has dimension k*max(a,b) and realizes exactly the same joint k-row images as all a-by-b matrices."
     }
   }
 }
