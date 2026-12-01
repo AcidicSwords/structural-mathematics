@@ -77,7 +77,7 @@
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 1180,
+  "kernel_replayed_library_declarations": 1268,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -87,8 +87,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "68f959513d5030a4f30842d825276b01946b37fa968b048076673df76256d622",
-    "docs/proof_reviews.json": "df062e0b053507fd0bd175dd64341fef679e7a9da1fb6c24c885adf1511c61ca",
+    "docs/contract_scope.json": "824639f803a06f5118b0265045d5204c98e8945ba5b6f70fa90f5816ace6cb9c",
+    "docs/proof_reviews.json": "4462eaa773029f8c54bb00bfa6aadadf755f1ee2d9cd7ad99909879ce6decf5b",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
     "evidence/corpus/mod8.request": "8c9a32a22d8d908233a1fc0fbd4b191f4ec44c563ec076a600ee69476ba2808a",
@@ -97,7 +97,7 @@
     "evidence/research_calculus_results.json": "25b638c8377937450fe0c18131a5e178345b7d08a9590409c05bf535d17730b8",
     "evidence/research_macro.co03": "417eba95a46674496a015b570ab1a5e4cc0d6046b3badabdf2e948941294c80a",
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
-    "formal/Audit.lean": "af2a32e7b4d8367667480d030cd3d81fe0c8f3ff96557403de80dc40d157ba4f",
+    "formal/Audit.lean": "7f7100ce974bc0602c1afde71c822b65583a7b4d28a5de509c109ab8da6a9d83",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
     "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
@@ -116,6 +116,7 @@
     "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
     "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
     "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+    "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
     "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
     "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
     "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
@@ -128,7 +129,7 @@
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "92da5faa20cbe8a72bf513f19f179297ad74f78e243132c8e876eab246eefe2b",
+    "formal/SpectralCertificates/Workbench.lean": "bca290392bb32acd37467bb512f5a358b45f9743a515e3c5a1e5fbe50492075d",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1523,6 +1524,17 @@
         "verification/normalized-directions/axioms.log"
       ],
       "boundaries": "Normalization treats zero pairings separately. Finiteness is used only for the finite-direction assertion. The result is an inside optimum; a global minimum needs a separately justified maximal equivalent hull. The ambient-reduction counterexample is retained."
+    },
+    "PrecisionCardinality": {
+      "coverage": "Proved the exact Smith cardinality of the attained observation quotient at every natural precision, including zero rank and zero precision. A checked rectangular matrix chart yields the same count.",
+      "implementation": [
+        "formal/SpectralCertificates/PrecisionCardinality.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/obs_smith_count.md",
+        "verification/precision-cardinality/axioms.log"
+      ],
+      "boundaries": "The finite-residue DVR result proves full rank for the actual coordinate image while allowing proper image lattices, repeated exponents and invisible modes. The p-adic two-mode specialization gives 16 states modulo eight. Completion of the infinite precision tower is separately scoped."
     }
   },
   "declarations": [
@@ -8789,6 +8801,295 @@
       ],
       "project_dependencies": [
         "SpectralCertificates.Compression.ModuleProbeEquiv"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCardinality.chart_preserves_precision",
+      "contract_ids": [
+        "CO.04",
+        "CO.03"
+      ],
+      "group": "PrecisionCardinality",
+      "file": "formal/SpectralCertificates/PrecisionCardinality.lean",
+      "lines": [
+        31,
+        34
+      ],
+      "statement_review": "An integral linear coordinate equivalence preserves coordinatewise membership in every ideal in both directions.",
+      "elaborated_type": "SpectralCertificates.PrecisionCardinality.chart_preserves_precision.{u_1, u_2} {R : Type u_1} {k : Type u_2}\n  [CommRing R] [Fintype k] (e : (k → R) ≃ₗ[R] k → R) (I : Ideal R) (z : k → R) :\n  (∀ (i : k), z i ∈ I) ↔ ∀ (i : k), e z i ∈ I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "_private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.integral_map"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCardinality.scaled_mem_power",
+      "contract_ids": [
+        "CO.04",
+        "CO.03"
+      ],
+      "group": "PrecisionCardinality",
+      "file": "formal/SpectralCertificates/PrecisionCardinality.lean",
+      "lines": [
+        118,
+        125
+      ],
+      "statement_review": "Divisibility of a uniformizer-scaled coordinate by the nth power of the nonzero generator is equivalent to divisibility of the coordinate by its truncated difference power.",
+      "elaborated_type": "SpectralCertificates.PrecisionCardinality.scaled_mem_power.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] (π : R)\n  (nonzero : π ≠ 0) (n s : ℕ) (z : R) : π ^ s * z ∈ Ideal.span {π} ^ n ↔ z ∈ Ideal.span {π} ^ (n - s)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCardinality.scaled_mem_power._proof_11",
+        "SpectralCertificates.PrecisionCardinality.scaled_mem_power._proof_12"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCardinality.chart_exists",
+      "contract_ids": [
+        "CO.04",
+        "CO.03"
+      ],
+      "group": "PrecisionCardinality",
+      "file": "formal/SpectralCertificates/PrecisionCardinality.lean",
+      "lines": [
+        152,
+        175
+      ],
+      "statement_review": "Every full-rank submodule of a finite coordinate module over a DVR has an integral Smith chart with uniformizer-power divisibility indices.",
+      "elaborated_type": "SpectralCertificates.PrecisionCardinality.chart_exists.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R] [Fintype k]\n  [IsDomain R] [IsDiscreteValuationRing R] (L : Submodule R (k → R)) (π : R) (irr : Irreducible π)\n  (full : Module.finrank R ↥L = Module.finrank R (k → R)) :\n  ∃ s, Nonempty (SpectralCertificates.PrecisionCardinality.Chart L π s)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCardinality.Chart",
+        "SpectralCertificates.PrecisionCardinality.Chart.mk",
+        "SpectralCertificates.PrecisionCardinality.chart_exists._proof_23"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCardinality.card_image",
+      "contract_ids": [
+        "CO.04",
+        "CO.03"
+      ],
+      "group": "PrecisionCardinality",
+      "file": "formal/SpectralCertificates/PrecisionCardinality.lean",
+      "lines": [
+        179,
+        196
+      ],
+      "statement_review": "For a Smith chart and finite residue field of size q, the actual image quotient has cardinality q raised to the sum of the truncated differences n−s_i.",
+      "elaborated_type": "SpectralCertificates.PrecisionCardinality.card_image.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R] [Fintype k]\n  [IsDomain R] [IsDiscreteValuationRing R] {L : Submodule R (k → R)} {π : R} {s : k → ℕ}\n  (C : SpectralCertificates.PrecisionCardinality.Chart L π s) (irr : Irreducible π) (n : ℕ)\n  [Finite (IsLocalRing.ResidueField R)] :\n  Nat.card (↥L ⧸ SpectralCertificates.PrecisionCardinality.cut L (Ideal.span {π} ^ n)) =\n    Nat.card (IsLocalRing.ResidueField R) ^ ∑ i, (n - s i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCardinality.Chart",
+        "SpectralCertificates.PrecisionCardinality.coordinateQuotient",
+        "SpectralCertificates.PrecisionCardinality.cut"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCardinality.finite_image",
+      "contract_ids": [
+        "CO.04",
+        "CO.03"
+      ],
+      "group": "PrecisionCardinality",
+      "file": "formal/SpectralCertificates/PrecisionCardinality.lean",
+      "lines": [
+        198,
+        203
+      ],
+      "statement_review": "The actual precision quotient of a finite-coordinate Smith chart with finite residue field is finite at each precision.",
+      "elaborated_type": "SpectralCertificates.PrecisionCardinality.finite_image.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R] [Fintype k]\n  [IsDomain R] [IsDiscreteValuationRing R] {L : Submodule R (k → R)} {π : R} {s : k → ℕ}\n  (C : SpectralCertificates.PrecisionCardinality.Chart L π s) (irr : Irreducible π) (n : ℕ)\n  [Finite (IsLocalRing.ResidueField R)] :\n  Finite (↥L ⧸ SpectralCertificates.PrecisionCardinality.cut L (Ideal.span {π} ^ n))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCardinality.Chart",
+        "SpectralCertificates.PrecisionCardinality.card_image",
+        "SpectralCertificates.PrecisionCardinality.cut"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCardinality.full_rank_count",
+      "contract_ids": [
+        "CO.04",
+        "CO.03"
+      ],
+      "group": "PrecisionCardinality",
+      "file": "formal/SpectralCertificates/PrecisionCardinality.lean",
+      "lines": [
+        206,
+        213
+      ],
+      "statement_review": "One tuple of Smith exponents for a full-rank lattice determines its cardinality at every natural precision.",
+      "elaborated_type": "SpectralCertificates.PrecisionCardinality.full_rank_count.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R]\n  [Fintype k] [IsDomain R] [IsDiscreteValuationRing R] (L : Submodule R (k → R)) (π : R) (irr : Irreducible π)\n  (full : Module.finrank R ↥L = Module.finrank R (k → R)) [Finite (IsLocalRing.ResidueField R)] :\n  ∃ s,\n    ∀ (n : ℕ),\n      Finite (↥L ⧸ SpectralCertificates.PrecisionCardinality.cut L (Ideal.span {π} ^ n)) ∧\n        Nat.card (↥L ⧸ SpectralCertificates.PrecisionCardinality.cut L (Ideal.span {π} ^ n)) =\n          Nat.card (IsLocalRing.ResidueField R) ^ ∑ i, (n - s i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCardinality.Chart",
+        "SpectralCertificates.PrecisionCardinality.card_image",
+        "SpectralCertificates.PrecisionCardinality.chart_exists",
+        "SpectralCertificates.PrecisionCardinality.cut",
+        "SpectralCertificates.PrecisionCardinality.finite_image"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCardinality.coordinates_full_rank",
+      "contract_ids": [
+        "CO.04",
+        "CO.03"
+      ],
+      "group": "PrecisionCardinality",
+      "file": "formal/SpectralCertificates/PrecisionCardinality.lean",
+      "lines": [
+        219,
+        240
+      ],
+      "statement_review": "The actual image of all row-state evaluations on any basis of the source detector lattice has full rank in its coordinate ambient module.",
+      "elaborated_type": "SpectralCertificates.PrecisionCardinality.coordinates_full_rank.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {k : Type u_2}\n  [CommRing R] [Fintype k] [IsDomain R] [IsDiscreteValuationRing R] {d : Type u_3} {m : Type u_4} {ι : Type u_5}\n  [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)\n  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) :\n  Module.finrank R ↥(LinearMap.range (SpectralCertificates.PrecisionQuotient.coordinates A B b)) =\n    Module.finrank R (k → R)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.DetectorLattice.interpret._proof_3",
+        "SpectralCertificates.DetectorLattice.interpret._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCardinality.carrier_count_exists",
+      "contract_ids": [
+        "CO.04",
+        "CO.03"
+      ],
+      "group": "PrecisionCardinality",
+      "file": "formal/SpectralCertificates/PrecisionCardinality.lean",
+      "lines": [
+        244,
+        250
+      ],
+      "statement_review": "One tuple of genuine Smith exponents counts every precision of the actual all-initial-states carrier of the specified observation system.",
+      "elaborated_type": "SpectralCertificates.PrecisionCardinality.carrier_count_exists.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {k : Type u_2}\n  [CommRing R] [Fintype k] [IsDomain R] [IsDiscreteValuationRing R] {d : Type u_3} {m : Type u_4} {ι : Type u_5}\n  [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)\n  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (π : R) (irr : Irreducible π)\n  [Finite (IsLocalRing.ResidueField R)] :\n  ∃ s,\n    ∀ (n : ℕ),\n      Finite (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ n)) ∧\n        Nat.card (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ n)) =\n          Nat.card (IsLocalRing.ResidueField R) ^ ∑ i, (n - s i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.PrecisionCardinality.coordinates_full_rank",
+        "SpectralCertificates.PrecisionCardinality.full_rank_count",
+        "SpectralCertificates.PrecisionQuotient.Carrier",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_5",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCardinality.checked_carrier_count",
+      "contract_ids": [
+        "CO.04",
+        "CO.03"
+      ],
+      "group": "PrecisionCardinality",
+      "file": "formal/SpectralCertificates/PrecisionCardinality.lean",
+      "lines": [
+        255,
+        265
+      ],
+      "statement_review": "A submitted pair of inverse coordinate changes and two checked matrix inclusions on the actual coordinate matrix suffice for the stated precision quotient cardinality.",
+      "elaborated_type": "SpectralCertificates.PrecisionCardinality.checked_carrier_count.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {k : Type u_2}\n  [CommRing R] [Fintype k] [IsDomain R] [IsDiscreteValuationRing R] {d : Type u_3} {m : Type u_4} {ι : Type u_5}\n  [Fintype d] [DecidableEq d] [DecidableEq k] (A : ι → Matrix d d R) (B : Matrix d m R)\n  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (π : R) (irr : Irreducible π) (s : k → ℕ)\n  (W : SpectralCertificates.PrecisionCardinality.MatrixWitness R k d)\n  (checked : W.Checks (LinearMap.toMatrix' (SpectralCertificates.PrecisionQuotient.coordinates A B b)) π s) (n : ℕ)\n  [Finite (IsLocalRing.ResidueField R)] :\n  Finite (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ n)) ∧\n    Nat.card (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ n)) =\n      Nat.card (IsLocalRing.ResidueField R) ^ ∑ i, (n - s i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.PrecisionCardinality.Chart",
+        "SpectralCertificates.PrecisionCardinality.MatrixWitness",
+        "SpectralCertificates.PrecisionCardinality.card_image",
+        "SpectralCertificates.PrecisionCardinality.checked_chart",
+        "SpectralCertificates.PrecisionCardinality.finite_image",
+        "SpectralCertificates.PrecisionQuotient.Carrier",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.PrecisionCardinality.MatrixWitness.Checks"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCardinality.anisotropic_count",
+      "contract_ids": [
+        "CO.04",
+        "CO.03"
+      ],
+      "group": "PrecisionCardinality",
+      "file": "formal/SpectralCertificates/PrecisionCardinality.lean",
+      "lines": [
+        284,
+        290
+      ],
+      "statement_review": "At precision n a two-mode lattice with exponents zero and two has q^(n + (n−2)) classes, including n below two.",
+      "elaborated_type": "SpectralCertificates.PrecisionCardinality.anisotropic_count.{u_1} {R : Type u_1} [CommRing R] [IsDomain R]\n  [IsDiscreteValuationRing R] (π : R) (irr : Irreducible π) (n : ℕ) [Finite (IsLocalRing.ResidueField R)] :\n  Nat.card\n      (↥(LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix π).mulVecLin) ⧸\n        SpectralCertificates.PrecisionCardinality.cut\n          (LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix π).mulVecLin)\n          (Ideal.span {π} ^ n)) =\n    Nat.card (IsLocalRing.ResidueField R) ^ (n + (n - 2))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCardinality.Chart",
+        "SpectralCertificates.PrecisionCardinality.anisotropicMatrix",
+        "SpectralCertificates.PrecisionCardinality.card_image",
+        "SpectralCertificates.PrecisionCardinality.checked_chart",
+        "SpectralCertificates.PrecisionCardinality.cut",
+        "_private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.anisotropicWitness",
+        "_private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.anisotropic_checks"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCardinality.padic_anisotropic_count",
+      "contract_ids": [
+        "CO.04",
+        "CO.03"
+      ],
+      "group": "PrecisionCardinality",
+      "file": "formal/SpectralCertificates/PrecisionCardinality.lean",
+      "lines": [
+        293,
+        301
+      ],
+      "statement_review": "The corresponding p-adic integer example at every prime has exactly p^(n + (n−2)) classes.",
+      "elaborated_type": "SpectralCertificates.PrecisionCardinality.padic_anisotropic_count (p n : ℕ) [Fact (Nat.Prime p)] :\n  Nat.card\n      (↥(LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix ↑p).mulVecLin) ⧸\n        SpectralCertificates.PrecisionCardinality.cut\n          (LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix ↑p).mulVecLin)\n          (Ideal.span {↑p} ^ n)) =\n    p ^ (n + (n - 2))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCardinality.anisotropicMatrix",
+        "SpectralCertificates.PrecisionCardinality.anisotropic_count",
+        "SpectralCertificates.PrecisionCardinality.cut"
       ]
     },
     {

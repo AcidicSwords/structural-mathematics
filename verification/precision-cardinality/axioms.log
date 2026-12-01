@@ -1,0 +1,100 @@
+SpectralCertificates.PrecisionCardinality.chart_preserves_precision.{u_1, u_2} {R : Type u_1} {k : Type u_2}
+  [CommRing R] [Fintype k] (e : (k → R) ≃ₗ[R] k → R) (I : Ideal R) (z : k → R) :
+  (∀ (i : k), z i ∈ I) ↔ ∀ (i : k), e z i ∈ I
+'SpectralCertificates.PrecisionCardinality.chart_preserves_precision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.PrecisionCardinality.scaled_mem_power.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] (π : R)
+  (nonzero : π ≠ 0) (n s : ℕ) (z : R) : π ^ s * z ∈ Ideal.span {π} ^ n ↔ z ∈ Ideal.span {π} ^ (n - s)
+'SpectralCertificates.PrecisionCardinality.scaled_mem_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.PrecisionCardinality.chart_exists.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R] [Fintype k]
+  [IsDomain R] [IsDiscreteValuationRing R] (L : Submodule R (k → R)) (π : R) (irr : Irreducible π)
+  (full : Module.finrank R ↥L = Module.finrank R (k → R)) :
+  ∃ s, Nonempty (SpectralCertificates.PrecisionCardinality.Chart L π s)
+'SpectralCertificates.PrecisionCardinality.chart_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.PrecisionCardinality.card_image.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R] [Fintype k]
+  [IsDomain R] [IsDiscreteValuationRing R] {L : Submodule R (k → R)} {π : R} {s : k → ℕ}
+  (C : SpectralCertificates.PrecisionCardinality.Chart L π s) (irr : Irreducible π) (n : ℕ)
+  [Finite (IsLocalRing.ResidueField R)] :
+  Nat.card (↥L ⧸ SpectralCertificates.PrecisionCardinality.cut L (Ideal.span {π} ^ n)) =
+    Nat.card (IsLocalRing.ResidueField R) ^ ∑ i, (n - s i)
+'SpectralCertificates.PrecisionCardinality.card_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.PrecisionCardinality.finite_image.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R] [Fintype k]
+  [IsDomain R] [IsDiscreteValuationRing R] {L : Submodule R (k → R)} {π : R} {s : k → ℕ}
+  (C : SpectralCertificates.PrecisionCardinality.Chart L π s) (irr : Irreducible π) (n : ℕ)
+  [Finite (IsLocalRing.ResidueField R)] :
+  Finite (↥L ⧸ SpectralCertificates.PrecisionCardinality.cut L (Ideal.span {π} ^ n))
+'SpectralCertificates.PrecisionCardinality.finite_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.PrecisionCardinality.full_rank_count.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R]
+  [Fintype k] [IsDomain R] [IsDiscreteValuationRing R] (L : Submodule R (k → R)) (π : R) (irr : Irreducible π)
+  (full : Module.finrank R ↥L = Module.finrank R (k → R)) [Finite (IsLocalRing.ResidueField R)] :
+  ∃ s,
+    ∀ (n : ℕ),
+      Finite (↥L ⧸ SpectralCertificates.PrecisionCardinality.cut L (Ideal.span {π} ^ n)) ∧
+        Nat.card (↥L ⧸ SpectralCertificates.PrecisionCardinality.cut L (Ideal.span {π} ^ n)) =
+          Nat.card (IsLocalRing.ResidueField R) ^ ∑ i, (n - s i)
+'SpectralCertificates.PrecisionCardinality.full_rank_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.PrecisionCardinality.coordinates_full_rank.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {k : Type u_2}
+  [CommRing R] [Fintype k] [IsDomain R] [IsDiscreteValuationRing R] {d : Type u_3} {m : Type u_4} {ι : Type u_5}
+  [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)
+  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) :
+  Module.finrank R ↥(LinearMap.range (SpectralCertificates.PrecisionQuotient.coordinates A B b)) =
+    Module.finrank R (k → R)
+'SpectralCertificates.PrecisionCardinality.coordinates_full_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.PrecisionCardinality.carrier_count_exists.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {k : Type u_2}
+  [CommRing R] [Fintype k] [IsDomain R] [IsDiscreteValuationRing R] {d : Type u_3} {m : Type u_4} {ι : Type u_5}
+  [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)
+  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (π : R) (irr : Irreducible π)
+  [Finite (IsLocalRing.ResidueField R)] :
+  ∃ s,
+    ∀ (n : ℕ),
+      Finite (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ n)) ∧
+        Nat.card (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ n)) =
+          Nat.card (IsLocalRing.ResidueField R) ^ ∑ i, (n - s i)
+'SpectralCertificates.PrecisionCardinality.carrier_count_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.PrecisionCardinality.checked_carrier_count.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {k : Type u_2}
+  [CommRing R] [Fintype k] [IsDomain R] [IsDiscreteValuationRing R] {d : Type u_3} {m : Type u_4} {ι : Type u_5}
+  [Fintype d] [DecidableEq d] [DecidableEq k] (A : ι → Matrix d d R) (B : Matrix d m R)
+  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (π : R) (irr : Irreducible π) (s : k → ℕ)
+  (W : SpectralCertificates.PrecisionCardinality.MatrixWitness R k d)
+  (checked : W.Checks (LinearMap.toMatrix' (SpectralCertificates.PrecisionQuotient.coordinates A B b)) π s) (n : ℕ)
+  [Finite (IsLocalRing.ResidueField R)] :
+  Finite (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ n)) ∧
+    Nat.card (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ n)) =
+      Nat.card (IsLocalRing.ResidueField R) ^ ∑ i, (n - s i)
+'SpectralCertificates.PrecisionCardinality.checked_carrier_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.PrecisionCardinality.anisotropic_count.{u_1} {R : Type u_1} [CommRing R] [IsDomain R]
+  [IsDiscreteValuationRing R] (π : R) (irr : Irreducible π) (n : ℕ) [Finite (IsLocalRing.ResidueField R)] :
+  Nat.card
+      (↥(LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix π).mulVecLin) ⧸
+        SpectralCertificates.PrecisionCardinality.cut
+          (LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix π).mulVecLin)
+          (Ideal.span {π} ^ n)) =
+    Nat.card (IsLocalRing.ResidueField R) ^ (n + (n - 2))
+'SpectralCertificates.PrecisionCardinality.anisotropic_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.PrecisionCardinality.padic_anisotropic_count (p n : ℕ) [Fact (Nat.Prime p)] :
+  Nat.card
+      (↥(LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix ↑p).mulVecLin) ⧸
+        SpectralCertificates.PrecisionCardinality.cut
+          (LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix ↑p).mulVecLin)
+          (Ideal.span {↑p} ^ n)) =
+    p ^ (n + (n - 2))
+'SpectralCertificates.PrecisionCardinality.padic_anisotropic_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1939,7 +1939,7 @@
       "depends_on": [
         "obs_precision_quotient"
       ],
-      "status": "pending",
+      "status": "done",
       "contracts": [
         "CO.04"
       ],
@@ -1960,12 +1960,199 @@
         "Do not substitute floating singular values for Smith exponents.",
         "Do not claim inverse-limit reconstruction or runtime complexity from the cardinality theorem alone."
       ],
-      "evidence": [],
-      "declarations": [],
-      "statement_review": null,
-      "attempts": [],
+      "evidence": [
+        {
+          "path": "verification/precision-cardinality/run.log",
+          "sha256": "18927e5c09c7d1157f82eae3e01611c73619da644324f3cbd557e29adab75e29"
+        },
+        {
+          "path": "verification/precision-cardinality/axioms.log",
+          "sha256": "f76f8dc90a73e36c01c4789757bec631dc7f85eaa5b2bde59f79b44ee4d2be55"
+        }
+      ],
+      "declarations": [
+        "SpectralCertificates.PrecisionCardinality.chart_preserves_precision",
+        "SpectralCertificates.PrecisionCardinality.scaled_mem_power",
+        "SpectralCertificates.PrecisionCardinality.chart_exists",
+        "SpectralCertificates.PrecisionCardinality.card_image",
+        "SpectralCertificates.PrecisionCardinality.finite_image",
+        "SpectralCertificates.PrecisionCardinality.full_rank_count",
+        "SpectralCertificates.PrecisionCardinality.coordinates_full_rank",
+        "SpectralCertificates.PrecisionCardinality.carrier_count_exists",
+        "SpectralCertificates.PrecisionCardinality.checked_carrier_count",
+        "SpectralCertificates.PrecisionCardinality.anisotropic_count",
+        "SpectralCertificates.PrecisionCardinality.padic_anisotropic_count"
+      ],
+      "statement_review": "The finite-residue DVR result proves full rank for the actual coordinate image while allowing proper image lattices, repeated exponents and invisible modes. The p-adic two-mode specialization gives 16 states modulo eight. Completion of the infinite precision tower is separately scoped.",
+      "attempts": [
+        {
+          "status": "in_progress",
+          "summary": "Started the next research attempt.",
+          "evidence": [],
+          "declarations": [],
+          "statement_review": null,
+          "blocker": null,
+          "checkpoint": null,
+          "recorded_at": "2026-12-01T07:25:04.843688+00:00"
+        },
+        {
+          "status": "done",
+          "summary": "Proved the exact Smith cardinality of the attained observation quotient at every natural precision, including zero rank and zero precision. A checked rectangular matrix chart yields the same count.",
+          "evidence": [
+            {
+              "path": "verification/precision-cardinality/run.log",
+              "sha256": "18927e5c09c7d1157f82eae3e01611c73619da644324f3cbd557e29adab75e29"
+            },
+            {
+              "path": "verification/precision-cardinality/axioms.log",
+              "sha256": "f76f8dc90a73e36c01c4789757bec631dc7f85eaa5b2bde59f79b44ee4d2be55"
+            }
+          ],
+          "declarations": [
+            "SpectralCertificates.PrecisionCardinality.chart_preserves_precision",
+            "SpectralCertificates.PrecisionCardinality.scaled_mem_power",
+            "SpectralCertificates.PrecisionCardinality.chart_exists",
+            "SpectralCertificates.PrecisionCardinality.card_image",
+            "SpectralCertificates.PrecisionCardinality.finite_image",
+            "SpectralCertificates.PrecisionCardinality.full_rank_count",
+            "SpectralCertificates.PrecisionCardinality.coordinates_full_rank",
+            "SpectralCertificates.PrecisionCardinality.carrier_count_exists",
+            "SpectralCertificates.PrecisionCardinality.checked_carrier_count",
+            "SpectralCertificates.PrecisionCardinality.anisotropic_count",
+            "SpectralCertificates.PrecisionCardinality.padic_anisotropic_count"
+          ],
+          "statement_review": "The finite-residue DVR result proves full rank for the actual coordinate image while allowing proper image lattices, repeated exponents and invisible modes. The p-adic two-mode specialization gives 16 states modulo eight. Completion of the infinite precision tower is separately scoped.",
+          "blocker": null,
+          "checkpoint": {
+            "specification": "4fed7feaca7feb1fb91655e573e9498d1d8d9dfc877a8f4556344f1415214cf3",
+            "evidence": {
+              "verification/precision-cardinality/run.log": "18927e5c09c7d1157f82eae3e01611c73619da644324f3cbd557e29adab75e29",
+              "verification/precision-cardinality/axioms.log": "f76f8dc90a73e36c01c4789757bec631dc7f85eaa5b2bde59f79b44ee4d2be55"
+            },
+            "sources": {
+              "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+              "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+              "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+              "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+              "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+              "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+              "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+              "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+              "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+              "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+              "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+              "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+              "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+              "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+              "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+              "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+              "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+              "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+              "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+              "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+              "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+              "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+              "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+              "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+              "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+              "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+              "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+              "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+              "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+              "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+              "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+              "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+            },
+            "completion_review": "78e62854dbe932867beb5213efe54ccd192d7127f50bd785590a56ba27235641",
+            "deliverables": {
+              "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+              "docs/research/obs_smith_count.md": "f35e50abb69cfd7b1dd9f0a1eee33e7650cd010a597b0ed4e2bc40b2158501e8"
+            },
+            "declarations": {
+              "SpectralCertificates.PrecisionCardinality.chart_preserves_precision": "96e59568ab78459b6f49993fcafc0c756c236b907b4b06b1f3bd297a1a81ebf8",
+              "SpectralCertificates.PrecisionCardinality.scaled_mem_power": "137b7e288e710cfed0545212c886a63ba4376b4e193271aa7380c64c6e5ac86b",
+              "SpectralCertificates.PrecisionCardinality.chart_exists": "3b5f04f63462f9638bef111dff724c07a36edc7e85649b20324e03194ebcf7ed",
+              "SpectralCertificates.PrecisionCardinality.card_image": "2d05248e775d1af26d8f4170f9b9f7a2c4c616933ab459bf61ead21ad4cb7838",
+              "SpectralCertificates.PrecisionCardinality.finite_image": "500c155df84f2d07c003917c04b461081e8da478dd3c548a13d2bb2854d46b07",
+              "SpectralCertificates.PrecisionCardinality.full_rank_count": "e894af9d9e802e316bff04c7c15214cef19a28ddb82af2640bfdec7e3639b5b7",
+              "SpectralCertificates.PrecisionCardinality.coordinates_full_rank": "a13ed82d0257e4eca74a432e713f9fc1e55ff21bf9705d34a16dd8f1033b7a78",
+              "SpectralCertificates.PrecisionCardinality.carrier_count_exists": "02ac9b381da653a8773b5ec03c225ee9a17a5ba8136bb3aafaf2952d0689ccb4",
+              "SpectralCertificates.PrecisionCardinality.checked_carrier_count": "f40a064fcfdcbe8ce98d043879b0c43f8b82c841e65354dd0fba531a3ec3c792",
+              "SpectralCertificates.PrecisionCardinality.anisotropic_count": "22ba7ceb319bcd88528ecccdd1e7ef92185d48e28f167c460f724b67f0f91be2",
+              "SpectralCertificates.PrecisionCardinality.padic_anisotropic_count": "faf6faf1c12eb319b485ade91582b4c3e18dfa2444b7c45016d785a4f726103c"
+            },
+            "dependencies": {
+              "obs_precision_quotient": "32ceec473a721515267e32a9b7210bbf93685e2ab814914802b88a4b874d6eac"
+            }
+          },
+          "recorded_at": "2026-12-01T07:32:30.177803+00:00"
+        }
+      ],
       "blocker": null,
-      "requires_new_declarations": true
+      "requires_new_declarations": true,
+      "summary": "Proved the exact Smith cardinality of the attained observation quotient at every natural precision, including zero rank and zero precision. A checked rectangular matrix chart yields the same count.",
+      "checkpoint": {
+        "specification": "4fed7feaca7feb1fb91655e573e9498d1d8d9dfc877a8f4556344f1415214cf3",
+        "evidence": {
+          "verification/precision-cardinality/run.log": "18927e5c09c7d1157f82eae3e01611c73619da644324f3cbd557e29adab75e29",
+          "verification/precision-cardinality/axioms.log": "f76f8dc90a73e36c01c4789757bec631dc7f85eaa5b2bde59f79b44ee4d2be55"
+        },
+        "sources": {
+          "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+          "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+          "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+          "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+          "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+          "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+          "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+          "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+          "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+          "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+          "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+          "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+          "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+          "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+          "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+          "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+          "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+          "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+          "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+          "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+          "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+          "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+          "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+          "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+          "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+          "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+          "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+          "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+          "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+          "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+          "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+          "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+        },
+        "completion_review": "78e62854dbe932867beb5213efe54ccd192d7127f50bd785590a56ba27235641",
+        "deliverables": {
+          "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+          "docs/research/obs_smith_count.md": "f35e50abb69cfd7b1dd9f0a1eee33e7650cd010a597b0ed4e2bc40b2158501e8"
+        },
+        "declarations": {
+          "SpectralCertificates.PrecisionCardinality.chart_preserves_precision": "96e59568ab78459b6f49993fcafc0c756c236b907b4b06b1f3bd297a1a81ebf8",
+          "SpectralCertificates.PrecisionCardinality.scaled_mem_power": "137b7e288e710cfed0545212c886a63ba4376b4e193271aa7380c64c6e5ac86b",
+          "SpectralCertificates.PrecisionCardinality.chart_exists": "3b5f04f63462f9638bef111dff724c07a36edc7e85649b20324e03194ebcf7ed",
+          "SpectralCertificates.PrecisionCardinality.card_image": "2d05248e775d1af26d8f4170f9b9f7a2c4c616933ab459bf61ead21ad4cb7838",
+          "SpectralCertificates.PrecisionCardinality.finite_image": "500c155df84f2d07c003917c04b461081e8da478dd3c548a13d2bb2854d46b07",
+          "SpectralCertificates.PrecisionCardinality.full_rank_count": "e894af9d9e802e316bff04c7c15214cef19a28ddb82af2640bfdec7e3639b5b7",
+          "SpectralCertificates.PrecisionCardinality.coordinates_full_rank": "a13ed82d0257e4eca74a432e713f9fc1e55ff21bf9705d34a16dd8f1033b7a78",
+          "SpectralCertificates.PrecisionCardinality.carrier_count_exists": "02ac9b381da653a8773b5ec03c225ee9a17a5ba8136bb3aafaf2952d0689ccb4",
+          "SpectralCertificates.PrecisionCardinality.checked_carrier_count": "f40a064fcfdcbe8ce98d043879b0c43f8b82c841e65354dd0fba531a3ec3c792",
+          "SpectralCertificates.PrecisionCardinality.anisotropic_count": "22ba7ceb319bcd88528ecccdd1e7ef92185d48e28f167c460f724b67f0f91be2",
+          "SpectralCertificates.PrecisionCardinality.padic_anisotropic_count": "faf6faf1c12eb319b485ade91582b4c3e18dfa2444b7c45016d785a4f726103c"
+        },
+        "dependencies": {
+          "obs_precision_quotient": "32ceec473a721515267e32a9b7210bbf93685e2ab814914802b88a4b874d6eac"
+        }
+      }
     },
     {
       "id": "op_rank_factorization",

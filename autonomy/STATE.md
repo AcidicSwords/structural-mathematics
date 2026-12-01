@@ -2,7 +2,7 @@
 
 ## Current position
 
-13 of 20 required tasks have current evidence. The latest verified task is `op_normalized_directions`. The next task is `obs_smith_count`.
+14 of 20 required tasks have current evidence. The latest verified task is `obs_smith_count`. The next task is `op_stress_transfer`.
 
 Work on `research/operator-observation` starts from public main at `40b196ca7e1fddf12b9b2406ef10e874c71c9b49`, which contains the required baseline `92c5680ffe010ec4654631b7dacca86b510c63b1`. The release verifier checked all 166 original files. The pinned Lean, Mathlib and SymPy versions are unchanged.
 
@@ -17,6 +17,7 @@ Work on `research/operator-observation` starts from public main at `40b196ca7e1f
 - **obs_lattice**. Constructed the actual integral span of all source-word columns, its restricted dynamics, generation, finite search window, and equivariant interpretation. Derived its strict-rank horizon at every ideal, including rank zero. [Record](records/obs_lattice.json)
 - **obs_tagged_basis**. Selected a basis of exactly the intrinsic rank from bounded chronological source tags and proved a two-sided seed and closure criterion for the span of submitted tags. [Record](records/obs_tagged_basis.json)
 - **obs_precision_quotient**. Identified all protected futures at each ideal with equality in the attained image quotient and proved reduced transitions, output, surjectivity, and minimality over all initial states. [Record](records/obs_precision_quotient.json)
+- **obs_smith_count**. Proved the exact Smith cardinality of the attained observation quotient at every natural precision, including zero rank and zero precision. A checked rectangular matrix chart yields the same count. [Record](records/obs_smith_count.json)
 - **op_rank_factorization**. Proved that rank at most k is exactly rectangular factorization through k rows, including zero and padded factors. Converted finite PID trace and valuation separation to intrinsic rank tests and established hull saturation at the smaller matrix dimension. [Record](records/op_rank_factorization.json)
 - **op_normalized_directions**. Proved the intrinsic normalized-direction criterion, its projective invariance, and the exact minimum generator budget inside a finite free source. [Record](records/op_normalized_directions.json)
 - **op_residue_lifting**. Proved the residue annihilator criterion for full integral matrix uncertainty and supplied one common operator witness across all positive precisions. [Record](records/op_residue_lifting.json)
@@ -24,10 +25,10 @@ Work on `research/operator-observation` starts from public main at `40b196ca7e1f
 
 ## Evidence and continuation
 
-Normalization treats zero pairings separately. Finiteness is used only for the finite-direction assertion. The result is an inside optimum; a global minimum needs a separately justified maximal equivalent hull. The ambient-reduction counterexample is retained.
+The finite-residue DVR result proves full rank for the actual coordinate image while allowing proper image lattices, repeated exponents and invisible modes. The p-adic two-mode specialization gives 16 states modulo eight. Completion of the infinite precision tower is separately scoped.
 
-The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/normalized-directions/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
+The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/precision-cardinality/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
 
-Compare the precision quotient with its Smith chart and apply the full-lattice result in actual independent switching contexts.
+Use the full-lattice operator alphabet in independent tagged switching, then integrate exact certificate construction and replay.
 
 Run `python tools/research.py check` and `python tools/research.py next` for the live task and its criteria. The four optional frontiers remain separately scheduled.

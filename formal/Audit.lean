@@ -586,6 +586,29 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.NormalizedDirections.ambient_residue_counterexample
 #print axioms SpectralCertificates.NormalizedDirections.ambient_residue_counterexample
 
+#check SpectralCertificates.PrecisionCardinality.chart_preserves_precision
+#print axioms SpectralCertificates.PrecisionCardinality.chart_preserves_precision
+#check SpectralCertificates.PrecisionCardinality.scaled_mem_power
+#print axioms SpectralCertificates.PrecisionCardinality.scaled_mem_power
+#check SpectralCertificates.PrecisionCardinality.chart_exists
+#print axioms SpectralCertificates.PrecisionCardinality.chart_exists
+#check SpectralCertificates.PrecisionCardinality.card_image
+#print axioms SpectralCertificates.PrecisionCardinality.card_image
+#check SpectralCertificates.PrecisionCardinality.finite_image
+#print axioms SpectralCertificates.PrecisionCardinality.finite_image
+#check SpectralCertificates.PrecisionCardinality.full_rank_count
+#print axioms SpectralCertificates.PrecisionCardinality.full_rank_count
+#check SpectralCertificates.PrecisionCardinality.coordinates_full_rank
+#print axioms SpectralCertificates.PrecisionCardinality.coordinates_full_rank
+#check SpectralCertificates.PrecisionCardinality.carrier_count_exists
+#print axioms SpectralCertificates.PrecisionCardinality.carrier_count_exists
+#check SpectralCertificates.PrecisionCardinality.checked_carrier_count
+#print axioms SpectralCertificates.PrecisionCardinality.checked_carrier_count
+#check SpectralCertificates.PrecisionCardinality.anisotropic_count
+#print axioms SpectralCertificates.PrecisionCardinality.anisotropic_count
+#check SpectralCertificates.PrecisionCardinality.padic_anisotropic_count
+#print axioms SpectralCertificates.PrecisionCardinality.padic_anisotropic_count
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

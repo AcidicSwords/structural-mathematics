@@ -1664,7 +1664,97 @@ SpectralCertificates.NormalizedDirections.ambient_residue_counterexample.{u_1, u
 'SpectralCertificates.NormalizedDirections.ambient_residue_counterexample' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Kernel replay passed for 1180 project declarations over the pinned Mathlib.
+SpectralCertificates.PrecisionCardinality.chart_preserves_precision.{u_1, u_2} {R : Type u_1} {k : Type u_2}
+  [CommRing R] [Fintype k] (e : (k → R) ≃ₗ[R] k → R) (I : Ideal R) (z : k → R) :
+  (∀ (i : k), z i ∈ I) ↔ ∀ (i : k), e z i ∈ I
+'SpectralCertificates.PrecisionCardinality.chart_preserves_precision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCardinality.scaled_mem_power.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] (π : R)
+  (nonzero : π ≠ 0) (n s : ℕ) (z : R) : π ^ s * z ∈ Ideal.span {π} ^ n ↔ z ∈ Ideal.span {π} ^ (n - s)
+'SpectralCertificates.PrecisionCardinality.scaled_mem_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCardinality.chart_exists.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R] [Fintype k]
+  [IsDomain R] [IsDiscreteValuationRing R] (L : Submodule R (k → R)) (π : R) (irr : Irreducible π)
+  (full : Module.finrank R ↥L = Module.finrank R (k → R)) :
+  ∃ s, Nonempty (SpectralCertificates.PrecisionCardinality.Chart L π s)
+'SpectralCertificates.PrecisionCardinality.chart_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCardinality.card_image.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R] [Fintype k]
+  [IsDomain R] [IsDiscreteValuationRing R] {L : Submodule R (k → R)} {π : R} {s : k → ℕ}
+  (C : SpectralCertificates.PrecisionCardinality.Chart L π s) (irr : Irreducible π) (n : ℕ)
+  [Finite (IsLocalRing.ResidueField R)] :
+  Nat.card (↥L ⧸ SpectralCertificates.PrecisionCardinality.cut L (Ideal.span {π} ^ n)) =
+    Nat.card (IsLocalRing.ResidueField R) ^ ∑ i, (n - s i)
+'SpectralCertificates.PrecisionCardinality.card_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCardinality.finite_image.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R] [Fintype k]
+  [IsDomain R] [IsDiscreteValuationRing R] {L : Submodule R (k → R)} {π : R} {s : k → ℕ}
+  (C : SpectralCertificates.PrecisionCardinality.Chart L π s) (irr : Irreducible π) (n : ℕ)
+  [Finite (IsLocalRing.ResidueField R)] :
+  Finite (↥L ⧸ SpectralCertificates.PrecisionCardinality.cut L (Ideal.span {π} ^ n))
+'SpectralCertificates.PrecisionCardinality.finite_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCardinality.full_rank_count.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R]
+  [Fintype k] [IsDomain R] [IsDiscreteValuationRing R] (L : Submodule R (k → R)) (π : R) (irr : Irreducible π)
+  (full : Module.finrank R ↥L = Module.finrank R (k → R)) [Finite (IsLocalRing.ResidueField R)] :
+  ∃ s,
+    ∀ (n : ℕ),
+      Finite (↥L ⧸ SpectralCertificates.PrecisionCardinality.cut L (Ideal.span {π} ^ n)) ∧
+        Nat.card (↥L ⧸ SpectralCertificates.PrecisionCardinality.cut L (Ideal.span {π} ^ n)) =
+          Nat.card (IsLocalRing.ResidueField R) ^ ∑ i, (n - s i)
+'SpectralCertificates.PrecisionCardinality.full_rank_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCardinality.coordinates_full_rank.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {k : Type u_2}
+  [CommRing R] [Fintype k] [IsDomain R] [IsDiscreteValuationRing R] {d : Type u_3} {m : Type u_4} {ι : Type u_5}
+  [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)
+  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) :
+  Module.finrank R ↥(LinearMap.range (SpectralCertificates.PrecisionQuotient.coordinates A B b)) =
+    Module.finrank R (k → R)
+'SpectralCertificates.PrecisionCardinality.coordinates_full_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCardinality.carrier_count_exists.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {k : Type u_2}
+  [CommRing R] [Fintype k] [IsDomain R] [IsDiscreteValuationRing R] {d : Type u_3} {m : Type u_4} {ι : Type u_5}
+  [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)
+  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (π : R) (irr : Irreducible π)
+  [Finite (IsLocalRing.ResidueField R)] :
+  ∃ s,
+    ∀ (n : ℕ),
+      Finite (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ n)) ∧
+        Nat.card (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ n)) =
+          Nat.card (IsLocalRing.ResidueField R) ^ ∑ i, (n - s i)
+'SpectralCertificates.PrecisionCardinality.carrier_count_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCardinality.checked_carrier_count.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {k : Type u_2}
+  [CommRing R] [Fintype k] [IsDomain R] [IsDiscreteValuationRing R] {d : Type u_3} {m : Type u_4} {ι : Type u_5}
+  [Fintype d] [DecidableEq d] [DecidableEq k] (A : ι → Matrix d d R) (B : Matrix d m R)
+  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (π : R) (irr : Irreducible π) (s : k → ℕ)
+  (W : SpectralCertificates.PrecisionCardinality.MatrixWitness R k d)
+  (checked : W.Checks (LinearMap.toMatrix' (SpectralCertificates.PrecisionQuotient.coordinates A B b)) π s) (n : ℕ)
+  [Finite (IsLocalRing.ResidueField R)] :
+  Finite (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ n)) ∧
+    Nat.card (SpectralCertificates.PrecisionQuotient.Carrier A B b (Ideal.span {π} ^ n)) =
+      Nat.card (IsLocalRing.ResidueField R) ^ ∑ i, (n - s i)
+'SpectralCertificates.PrecisionCardinality.checked_carrier_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCardinality.anisotropic_count.{u_1} {R : Type u_1} [CommRing R] [IsDomain R]
+  [IsDiscreteValuationRing R] (π : R) (irr : Irreducible π) (n : ℕ) [Finite (IsLocalRing.ResidueField R)] :
+  Nat.card
+      (↥(LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix π).mulVecLin) ⧸
+        SpectralCertificates.PrecisionCardinality.cut
+          (LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix π).mulVecLin)
+          (Ideal.span {π} ^ n)) =
+    Nat.card (IsLocalRing.ResidueField R) ^ (n + (n - 2))
+'SpectralCertificates.PrecisionCardinality.anisotropic_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCardinality.padic_anisotropic_count (p n : ℕ) [Fact (Nat.Prime p)] :
+  Nat.card
+      (↥(LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix ↑p).mulVecLin) ⧸
+        SpectralCertificates.PrecisionCardinality.cut
+          (LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix ↑p).mulVecLin)
+          (Ideal.span {↑p} ^ n)) =
+    p ^ (n + (n - 2))
+'SpectralCertificates.PrecisionCardinality.padic_anisotropic_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay passed for 1268 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.NormalizedDirections.termO._@.SpectralCertificates.NormalizedDirections._hyg.42 []
 project-deps SpectralCertificates.NormalizedDirections.termι._@.SpectralCertificates.NormalizedDirections._hyg.1148 []
 project-deps SpectralCertificates.NormalizedDirections.termκ._@.SpectralCertificates.NormalizedDirections._hyg.241 []
@@ -1847,6 +1937,11 @@ project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCer
  SpectralCertificates.ResearchPlanCertificate.PaidRule,
  SpectralCertificates.ResearchPlanCertificate.PaidRule.casesOn,
  SpectralCertificates.ResearchPlanCertificate.PaidRule.mk]
+project-deps _private.SpectralCertificates.PrecisionCardinality.0._proof_11 []
+project-deps _private.SpectralCertificates.PrecisionCardinality.0._proof_12 []
+project-deps _private.SpectralCertificates.PrecisionCardinality.0._proof_13 []
+project-deps _private.SpectralCertificates.PrecisionCardinality.0._proof_14 []
+project-deps _private.SpectralCertificates.PrecisionCardinality.0._proof_15 []
 project-deps SpectralCertificates.block_violation []
 project-deps SpectralCertificates.convex_bound []
 project-deps SpectralCertificates.dimension_plateau [SpectralCertificates.dimension_plateau._proof_1,
@@ -2777,6 +2872,90 @@ project-deps SpectralCertificates.ObservationBarrier.not_computable_all_false [S
  SpectralCertificates.ObservationBarrier.not_computable_all_false._proof_1]
 project-deps SpectralCertificates.ObservationBarrier.not_computable_all_none [SpectralCertificates.ObservationBarrier.all_none_iff_not_dom,
  SpectralCertificates.ObservationBarrier.not_computable_all_none._proof_1]
+project-deps SpectralCertificates.PrecisionCardinality.Chart [SpectralCertificates.PrecisionCardinality.Chart.mk]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness [SpectralCertificates.PrecisionCardinality.MatrixWitness.mk]
+project-deps SpectralCertificates.PrecisionCardinality.anisotropicMatrix []
+project-deps SpectralCertificates.PrecisionCardinality.anisotropic_count [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.anisotropicMatrix,
+ SpectralCertificates.PrecisionCardinality.card_image,
+ SpectralCertificates.PrecisionCardinality.checked_chart,
+ SpectralCertificates.PrecisionCardinality.cut,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.anisotropicWitness,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.anisotropic_checks]
+project-deps SpectralCertificates.PrecisionCardinality.card_image [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient,
+ SpectralCertificates.PrecisionCardinality.cut]
+project-deps SpectralCertificates.PrecisionCardinality.carrier_count_exists [SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.PrecisionCardinality.coordinates_full_rank,
+ SpectralCertificates.PrecisionCardinality.full_rank_count,
+ SpectralCertificates.PrecisionQuotient.Carrier,
+ SpectralCertificates.PrecisionQuotient.coordinates,
+ SpectralCertificates.PrecisionQuotient.overlap._proof_5,
+ SpectralCertificates.PrecisionQuotient.overlap._proof_6]
+project-deps SpectralCertificates.PrecisionCardinality.chart_exists [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart.mk,
+ SpectralCertificates.PrecisionCardinality.chart_exists._proof_23]
+project-deps SpectralCertificates.PrecisionCardinality.chart_preserves_precision [_private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.integral_map]
+project-deps SpectralCertificates.PrecisionCardinality.checked_carrier_count [SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.card_image,
+ SpectralCertificates.PrecisionCardinality.checked_chart,
+ SpectralCertificates.PrecisionCardinality.finite_image,
+ SpectralCertificates.PrecisionQuotient.Carrier,
+ SpectralCertificates.PrecisionQuotient.coordinates,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.Checks]
+project-deps SpectralCertificates.PrecisionCardinality.checked_chart [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.Chart.mk,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.Checks,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.coefficients,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.forward,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.generators,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.inverse,
+ SpectralCertificates.PrecisionCardinality.checked_chart._proof_10,
+ SpectralCertificates.PrecisionCardinality.checked_chart._proof_6,
+ SpectralCertificates.PrecisionCardinality.checked_chart._proof_7,
+ SpectralCertificates.PrecisionCardinality.checked_chart._proof_8,
+ SpectralCertificates.PrecisionCardinality.checked_chart._proof_9,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_4]
+project-deps SpectralCertificates.PrecisionCardinality.coordinateQuotient [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_16,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_17,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_18,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_19,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_20,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_21,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_22,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_3,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_4]
+project-deps SpectralCertificates.PrecisionCardinality.coordinates_full_rank [SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.PrecisionQuotient.coordinates,
+ SpectralCertificates.DetectorLattice.interpret._proof_3,
+ SpectralCertificates.DetectorLattice.interpret._proof_4]
+project-deps SpectralCertificates.PrecisionCardinality.cut [SpectralCertificates.PrecisionQuotient.precision,
+ SpectralCertificates.PrecisionCardinality.cut._proof_1]
+project-deps SpectralCertificates.PrecisionCardinality.finite_image [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.card_image,
+ SpectralCertificates.PrecisionCardinality.cut]
+project-deps SpectralCertificates.PrecisionCardinality.full_rank_count [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.card_image,
+ SpectralCertificates.PrecisionCardinality.chart_exists,
+ SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCardinality.finite_image]
+project-deps SpectralCertificates.PrecisionCardinality.instDecidableChecksOfDecidableEq [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.Checks,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.coefficients,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.forward,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.generators,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.inverse]
+project-deps SpectralCertificates.PrecisionCardinality.padic_anisotropic_count [SpectralCertificates.PrecisionCardinality.anisotropicMatrix,
+ SpectralCertificates.PrecisionCardinality.anisotropic_count,
+ SpectralCertificates.PrecisionCardinality.cut]
+project-deps SpectralCertificates.PrecisionCardinality.scaled_mem_power [SpectralCertificates.PrecisionCardinality.scaled_mem_power._proof_11,
+ SpectralCertificates.PrecisionCardinality.scaled_mem_power._proof_12]
 project-deps SpectralCertificates.PrecisionQuotient.Carrier [SpectralCertificates.DetectorLattice.lattice,
  SpectralCertificates.PrecisionQuotient.coordinates,
  SpectralCertificates.PrecisionQuotient.overlap,
@@ -4086,6 +4265,14 @@ project-deps _private.SpectralCertificates.NormalizedDirections.0.SpectralCertif
  SpectralCertificates.NormalizedDirections.intrinsicResidue.eq_1,
  SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
  SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.anisotropicWitness [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.mk]
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.anisotropic_checks [SpectralCertificates.PrecisionCardinality.anisotropicMatrix,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.anisotropicWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.Checks]
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.integral_map []
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale [_private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale._proof_2]
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale_apply [_private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number [_private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number.match_1]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.numbers [SpectralCertificates.CorpusReplay.fields,
  _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number]
@@ -4777,6 +4964,13 @@ project-deps SpectralCertificates.DetectorLattice.interpret._proof_7 [SpectralCe
  SpectralCertificates.DetectorLattice.interpret._proof_6]
 project-deps SpectralCertificates.DetectorLattice.interpret._proof_8 [SpectralCertificates.DetectorLattice.lattice]
 project-deps SpectralCertificates.DetectorLattice.interpret._proof_9 [SpectralCertificates.DetectorLattice.lattice]
+project-deps SpectralCertificates.DetectorLattice.interpret.eq_1 [SpectralCertificates.DetectorLattice.interpret,
+ SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.interpret._proof_10,
+ SpectralCertificates.DetectorLattice.interpret._proof_2,
+ SpectralCertificates.DetectorLattice.interpret._proof_3,
+ SpectralCertificates.DetectorLattice.interpret._proof_4,
+ SpectralCertificates.DetectorLattice.interpret._proof_7]
 project-deps SpectralCertificates.DetectorLattice.mem_wordsBelow._proof_1 []
 project-deps SpectralCertificates.DetectorLattice.mem_wordsBelow._proof_2 []
 project-deps SpectralCertificates.DetectorLattice.seed._proof_1 [SpectralCertificates.run,
@@ -4911,7 +5105,111 @@ project-deps SpectralCertificates.ObservationBarrier.boundedObservation.eq_1 [Sp
 project-deps SpectralCertificates.ObservationBarrier.not_computable_all_false._proof_1 [SpectralCertificates.ObservationBarrier.boundedObservation,
  SpectralCertificates.ObservationBarrier.boundedObservation_false_iff]
 project-deps SpectralCertificates.ObservationBarrier.not_computable_all_none._proof_1 []
+project-deps SpectralCertificates.PrecisionCardinality.Chart._sizeOf_1 [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart.rec]
+project-deps SpectralCertificates.PrecisionCardinality.Chart._sizeOf_inst [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart._sizeOf_1]
+project-deps SpectralCertificates.PrecisionCardinality.Chart.ambient [SpectralCertificates.PrecisionCardinality.Chart]
+project-deps SpectralCertificates.PrecisionCardinality.Chart.casesOn [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart.mk,
+ SpectralCertificates.PrecisionCardinality.Chart.rec]
+project-deps SpectralCertificates.PrecisionCardinality.Chart.diagonal [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart.ambient]
+project-deps SpectralCertificates.PrecisionCardinality.Chart.mk [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart.mk]
+project-deps SpectralCertificates.PrecisionCardinality.Chart.noConfusion [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart.casesOn,
+ SpectralCertificates.PrecisionCardinality.Chart.noConfusionType]
+project-deps SpectralCertificates.PrecisionCardinality.Chart.noConfusionType [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart.casesOn]
+project-deps SpectralCertificates.PrecisionCardinality.Chart.rec [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart.mk]
+project-deps SpectralCertificates.PrecisionCardinality.Chart.recOn [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart.mk,
+ SpectralCertificates.PrecisionCardinality.Chart.rec]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.Checks [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.coefficients,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.forward,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.generators,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.inverse]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness._sizeOf_1 [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.rec]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness._sizeOf_inst [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness._sizeOf_1]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.casesOn [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.mk,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.rec]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.coefficients [SpectralCertificates.PrecisionCardinality.MatrixWitness]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.forward [SpectralCertificates.PrecisionCardinality.MatrixWitness]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.generators [SpectralCertificates.PrecisionCardinality.MatrixWitness]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.inverse [SpectralCertificates.PrecisionCardinality.MatrixWitness]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.mk [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.mk]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.noConfusion [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.casesOn,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.noConfusionType]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.noConfusionType [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.casesOn]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.rec [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.mk]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.recOn [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.mk,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.rec]
+project-deps SpectralCertificates.PrecisionCardinality.anisotropicMatrix.eq_1 [SpectralCertificates.PrecisionCardinality.anisotropicMatrix]
+project-deps SpectralCertificates.PrecisionCardinality.chart_exists._proof_23 []
+project-deps SpectralCertificates.PrecisionCardinality.checked_chart._proof_10 [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.coefficients,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.forward,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.generators,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.inverse,
+ SpectralCertificates.PrecisionCardinality.checked_chart._proof_6,
+ SpectralCertificates.PrecisionCardinality.checked_chart._proof_7,
+ SpectralCertificates.PrecisionCardinality.checked_chart._proof_8,
+ SpectralCertificates.PrecisionCardinality.checked_chart._proof_9,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_4]
+project-deps SpectralCertificates.PrecisionCardinality.checked_chart._proof_6 []
+project-deps SpectralCertificates.PrecisionCardinality.checked_chart._proof_7 []
+project-deps SpectralCertificates.PrecisionCardinality.checked_chart._proof_8 [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.forward,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.inverse]
+project-deps SpectralCertificates.PrecisionCardinality.checked_chart._proof_9 [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.forward,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.inverse]
+project-deps SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_16 []
+project-deps SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_17 []
+project-deps SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_18 [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_16,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.onto]
+project-deps SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_19 [SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_16]
+project-deps SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_20 [_private.SpectralCertificates.PrecisionCardinality.0._proof_11,
+ _private.SpectralCertificates.PrecisionCardinality.0._proof_12,
+ _private.SpectralCertificates.PrecisionCardinality.0._proof_13,
+ _private.SpectralCertificates.PrecisionCardinality.0._proof_14,
+ _private.SpectralCertificates.PrecisionCardinality.0._proof_15,
+ SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.chart_preserves_precision,
+ SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCardinality.scaled_mem_power,
+ SpectralCertificates.PrecisionCardinality.Chart.ambient,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_16,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_17,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_19,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.coordinates,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift]
+project-deps SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_21 [SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_16]
+project-deps SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof_22 []
+project-deps SpectralCertificates.PrecisionCardinality.cut._proof_1 []
+project-deps SpectralCertificates.PrecisionCardinality.scaled_mem_power._proof_11 []
+project-deps SpectralCertificates.PrecisionCardinality.scaled_mem_power._proof_12 []
 project-deps SpectralCertificates.PrecisionQuotient.coordinates._proof_1 []
+project-deps SpectralCertificates.PrecisionQuotient.coordinates.eq_1 [SpectralCertificates.DetectorLattice.interpret,
+ SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.PrecisionQuotient.coordinates,
+ SpectralCertificates.PrecisionQuotient.coordinates._proof_1]
 project-deps SpectralCertificates.PrecisionQuotient.coordinates_iff_future._proof_2 []
 project-deps SpectralCertificates.PrecisionQuotient.coordinates_iff_future._proof_3 []
 project-deps SpectralCertificates.PrecisionQuotient.coordinates_iff_future._proof_4 []
@@ -5673,6 +5971,25 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
 project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector._proof_1 [SpectralCertificates.CorpusAdmission.R]
 project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates.eq_1 [_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates]
 project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.transMap._proof_6 []
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.coordinates [SpectralCertificates.PrecisionCardinality.Chart,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale,
+ SpectralCertificates.PrecisionCardinality.Chart.ambient,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift]
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift [SpectralCertificates.PrecisionCardinality.Chart,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale,
+ SpectralCertificates.PrecisionCardinality.Chart.ambient,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_3,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_4,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_5]
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.onto [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart.ambient,
+ SpectralCertificates.PrecisionCardinality.Chart.diagonal,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.coordinates,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift]
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.anisotropicWitness.eq_1 [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.anisotropicWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.mk]
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale._proof_2 []
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number.match_1 []
 project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Capability.bit [SpectralCertificates.ResearchPlanCertificate.Capability,
  SpectralCertificates.ResearchPlanCertificate.capabilityMeaning.match_1]
@@ -5861,6 +6178,34 @@ project-deps SpectralCertificates.Observation.Realization.mk.injEq [SpectralCert
 project-deps SpectralCertificates.Observation.Realization.mk.sizeOf_spec [SpectralCertificates.Observation.Realization,
  SpectralCertificates.Observation.Realization._sizeOf_inst,
  SpectralCertificates.Observation.Realization.mk]
+project-deps SpectralCertificates.PrecisionCardinality.Chart.mk._flat_ctor [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart.mk]
+project-deps SpectralCertificates.PrecisionCardinality.Chart.mk.inj [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart.mk,
+ SpectralCertificates.PrecisionCardinality.Chart.noConfusion]
+project-deps SpectralCertificates.PrecisionCardinality.Chart.mk.injEq [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart.mk,
+ SpectralCertificates.PrecisionCardinality.Chart.noConfusion]
+project-deps SpectralCertificates.PrecisionCardinality.Chart.mk.sizeOf_spec [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.Chart._sizeOf_inst,
+ SpectralCertificates.PrecisionCardinality.Chart.mk]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.Checks.eq_1 [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.Checks,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.coefficients,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.forward,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.generators,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.inverse]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.mk._flat_ctor [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.mk]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.mk.inj [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.mk,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.noConfusion]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.mk.injEq [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.mk,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.noConfusion]
+project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.mk.sizeOf_spec [SpectralCertificates.PrecisionCardinality.MatrixWitness,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness._sizeOf_inst,
+ SpectralCertificates.PrecisionCardinality.MatrixWitness.mk]
 project-deps SpectralCertificates.ResearchCalculus.Derives.below.casesOn [SpectralCertificates.ResearchCalculus.Derives,
  SpectralCertificates.ResearchCalculus.Rule,
  SpectralCertificates.ResearchCalculus.Derives.below,
@@ -6107,6 +6452,21 @@ project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_2 [SpectralCertificates.Returns.marks.match_1]
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_3 [SpectralCertificates.Returns.marks.match_1]
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.splitter []
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_3 []
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_4 []
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_5 [SpectralCertificates.PrecisionCardinality.Chart,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale,
+ SpectralCertificates.PrecisionCardinality.Chart.ambient,
+ SpectralCertificates.PrecisionCardinality.Chart.diagonal,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_3,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_4]
+project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift.eq_1 [SpectralCertificates.PrecisionCardinality.Chart,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale,
+ SpectralCertificates.PrecisionCardinality.Chart.ambient,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_3,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_4,
+ _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_5]
 project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.eq_1 [SpectralCertificates.Compression.wordReturn.match_1]
 project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.eq_2 [SpectralCertificates.Compression.wordReturn.match_1]
 project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.splitter []
