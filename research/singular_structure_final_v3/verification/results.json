@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "elapsed_seconds": 73.161,
+  "checks": {
+    "thm01_functoriality": 30,
+    "thm02_03_11_exact_second_min_arborescence": {
+      "edge_sensitivities": 505,
+      "exact_gD_100pct": 80,
+      "exact_gN_100pct": 70,
+      "tight_cycle_mixing_closed_exactly": 21,
+      "sharpened_brackets": 140,
+      "tight_cycle_gap_1e30_exact": true
+    },
+    "thm04_05_06_newton_polyhedron_and_wedge": {
+      "2D": {
+        "matched": 25,
+        "max_delta_err": 0.0
+      },
+      "3D": {
+        "matched": 25,
+        "max_delta_err": 0.0
+      },
+      "4D": {
+        "matched": 10,
+        "max_delta_err": 0.0
+      },
+      "global_points": 240,
+      "wedge_points": 100
+    },
+    "thm07_08_09_14_cancellation": {
+      "resolvent_2_100": true,
+      "bordered_signed_2_100": true,
+      "repeated_squaring_steps": {
+        "m=2": 5,
+        "m=3": 8,
+        "m=4": 13,
+        "m=5": 22,
+        "m=6": 39
+      },
+      "involution_jump_steps": 0
+    },
+    "thm10_hahn_and_arrhenius": {
+      "hahn_3scale_exact": true,
+      "arrhenius_certified": true
+    },
+    "thm12_nonlinear_puiseux_and_coupled_T4": {
+      "scalar_brackets": 120,
+      "coupled_T4_boxes": 4
+    },
+    "thm13_path_surgery_high_dim": {
+      "3D_soundness_checks": 45,
+      "certified_in_3D": 44,
+      "d30_n15_ms": 3.24,
+      "d30_delta_lb": 29.0
+    },
+    "thm15_continuum_woodbury_schur": {
+      "scales_checked": 4,
+      "max_rel_err_down_to_1e_15": 3.1619058354787027e-52
+    },
+    "thm16_coupled_tropical_puiseux_boxes": {
+      "systems_2_to_4": 20,
+      "boxes_verified": 80,
+      "max_policy_iters": 2
+    },
+    "thm17_monomial_pivot_schur_and_breaker": {
+      "crushed_squaring_pivots": {
+        "m=5": 5,
+        "m=10": 10,
+        "m=20": 20,
+        "m=50": 50
+      },
+      "two_term_no_pivot_steps": {
+        "m=2": 5,
+        "m=3": 8,
+        "m=4": 13,
+        "m=5": 22
+      }
+    }
+  },
+  "scope": "Independent SymPy, brute-force spanning-tree LP, exact rational, and 80-100 digit mpmath verification of Theorems 1-17. Lean 4 package requires local `lake build`."
+}

@@ -1,0 +1,32 @@
+digraph IG {
+  rankdir=LR;
+  node [shape=box];
+  "IG.01" [label="IG.01"];
+  "IG.02" [label="IG.02"];
+  "IG.03" [label="IG.03"];
+  "IG.04" [label="IG.04"];
+  "IG.05" [label="IG.05"];
+  "IG.06" [label="IG.06"];
+  "IG.07" [label="IG.07"];
+  "IG.08" [label="IG.08"];
+  "IG.09" [label="IG.09"];
+  "IG.10" [label="IG.10"];
+  "IG.01" -> "IG.02" [label="uses"];
+  "IG.01" -> "IG.03" [label="uses"];
+  "IG.02" -> "IG.04" [label="uses"];
+  "IG.03" -> "IG.04" [label="uses"];
+  "IG.01" -> "IG.05" [label="uses"];
+  "IG.02" -> "IG.05" [label="uses"];
+  "IG.01" -> "IG.06" [label="uses"];
+  "IG.02" -> "IG.06" [label="uses"];
+  "IG.05" -> "IG.06" [label="scope_distinction", style=dashed];
+  "IG.02" -> "IG.08" [label="uses"];
+  "IG.07" -> "IG.08" [label="composition"];
+  "IG.08" -> "IG.09" [label="scope_distinction", style=dashed];
+  "IG.01" -> "IG.10" [label="uses"];
+  "IG.02" -> "IG.10" [label="uses"];
+  "IG.03" -> "IG.10" [label="uses"];
+  "IG.04" -> "IG.10" [label="extends"];
+  "IG.05" -> "IG.10" [label="composition"];
+  "IG.06" -> "IG.10" [label="scope_distinction", style=dashed];
+}

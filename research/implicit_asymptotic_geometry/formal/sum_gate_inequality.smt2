@@ -1,0 +1,5 @@
+(set-logic QF_NRA)
+(declare-const m Real)(declare-const p Real)(declare-const q Real)
+(declare-const a Real)(declare-const b Real)(declare-const h Real)
+(assert (and (>= p 0) (>= q 0) (= m (+ p q)) (<= h a) (<= h b)))
+(assert (> (* m h) (+ (* p a) (* q b))))(check-sat)

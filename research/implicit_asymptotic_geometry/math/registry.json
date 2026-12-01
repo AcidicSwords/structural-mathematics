@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "id": "IG.01",
+      "title": "Occurrence-flow representation of implicit Newton polytopes",
+      "source": "math/01_theory.md",
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "lines": [
+        11,
+        34
+      ],
+      "dependencies": [],
+      "implementation": [
+        "src/geometry.py"
+      ],
+      "smt": [
+        "sum_gate_inequality",
+        "product_gate_inequality"
+      ],
+      "status": "local symbolic obligations; general proof written",
+      "proof_assistant": "not checked",
+      "evidence": "evidence/results.json"
+    },
+    {
+      "id": "IG.02",
+      "title": "Sharp uniform rate by compact linear programming",
+      "source": "math/01_theory.md",
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "lines": [
+        35,
+        74
+      ],
+      "dependencies": [
+        {
+          "id": "IG.01",
+          "relation": "uses",
+          "condition": "exact projection and hypograph"
+        }
+      ],
+      "implementation": [
+        "src/geometry.py",
+        "src/discover.py"
+      ],
+      "smt": [
+        "slack_rate",
+        "ratio_bound_cross_multiply",
+        "global_rate_*"
+      ],
+      "status": "exact rate certificates and fixed-source universal SMT bounds; general proof written",
+      "proof_assistant": "not checked",
+      "evidence": "evidence/results.json"
+    },
+    {
+      "id": "IG.03",
+      "title": "Entropy retains the finite-scale magnitude discarded by tropicalization",
+      "source": "math/01_theory.md",
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "lines": [
+        75,
+        109
+      ],
+      "dependencies": [
+        {
+          "id": "IG.01",
+          "relation": "uses",
+          "condition": "same feasible flow and conservation"
+        }
+      ],
+      "implementation": [
+        "src/entropy.py"
+      ],
+      "smt": [],
+      "status": "analytic proof written; exact interval routines and regression checks",
+      "proof_assistant": "not checked",
+      "evidence": "evidence/results.json"
+    },
+    {
+      "id": "IG.04",
+      "title": "Optimal finite-scale constant for a prescribed uniform rate",
+      "source": "math/01_theory.md",
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "lines": [
+        110,
+        160
+      ],
+      "dependencies": [
+        {
+          "id": "IG.02",
+          "relation": "uses",
+          "condition": "rate feasibility and sharp exponent"
+        },
+        {
+          "id": "IG.03",
+          "relation": "uses",
+          "condition": "log-mass variational identity"
+        }
+      ],
+      "implementation": [
+        "src/entropy.py",
+        "src/replay.py"
+      ],
+      "smt": [],
+      "status": "written minimax proof; source-specific exact interval certificates",
+      "proof_assistant": "not checked",
+      "evidence": "evidence/results.json"
+    },
+    {
+      "id": "IG.05",
+      "title": "Tractable comparison of two implicit circuits with aligned topology",
+      "source": "math/01_theory.md",
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "lines": [
+        161,
+        179
+      ],
+      "dependencies": [
+        {
+          "id": "IG.01",
+          "relation": "uses",
+          "condition": "paired occurrence-tree semantics"
+        },
+        {
+          "id": "IG.02",
+          "relation": "uses",
+          "condition": "directional sharpness"
+        }
+      ],
+      "implementation": [
+        "src/geometry.py"
+      ],
+      "smt": [],
+      "status": "written sufficient route; exact directional checks",
+      "proof_assistant": "not checked",
+      "evidence": "evidence/results.json"
+    },
+    {
+      "id": "IG.06",
+      "title": "Exact hardness boundary: global implicit comparison is coNP-complete",
+      "source": "math/01_theory.md",
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "lines": [
+        180,
+        206
+      ],
+      "dependencies": [
+        {
+          "id": "IG.01",
+          "relation": "uses",
+          "condition": "polynomial-size hypograph witness"
+        },
+        {
+          "id": "IG.02",
+          "relation": "uses",
+          "condition": "uniform-ray characterization"
+        },
+        {
+          "id": "IG.05",
+          "relation": "scope_distinction",
+          "condition": "aligned tractability does not cover all implicit circuits"
+        }
+      ],
+      "implementation": [
+        "src/geometry.py"
+      ],
+      "smt": [],
+      "status": "written complexity reduction; exhaustive small CNF fixtures",
+      "proof_assistant": "not checked",
+      "evidence": "evidence/results.json"
+    },
+    {
+      "id": "IG.07",
+      "title": "Linear-size lifting of positive rational expressions",
+      "source": "math/01_theory.md",
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "lines": [
+        207,
+        216
+      ],
+      "dependencies": [],
+      "implementation": [
+        "src/cancellation.py"
+      ],
+      "smt": [],
+      "status": "written algebraic lift; exact independent evaluations",
+      "proof_assistant": "not checked",
+      "evidence": "evidence/results.json"
+    },
+    {
+      "id": "IG.08",
+      "title": "Signed residuals: a complete multivariate limit criterion and a restricted exact cancellation algorithm",
+      "source": "math/01_theory.md",
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "lines": [
+        217,
+        249
+      ],
+      "dependencies": [
+        {
+          "id": "IG.02",
+          "relation": "uses",
+          "condition": "per-exponent exact rate"
+        },
+        {
+          "id": "IG.07",
+          "relation": "composition",
+          "condition": "positive rational bridge for reinforcing edits"
+        }
+      ],
+      "implementation": [
+        "src/cancellation.py"
+      ],
+      "smt": [
+        "paired_product_identity",
+        "paired_product_nonnegative"
+      ],
+      "status": "written general signed criterion and residual proof; local identities symbolic; exact examples",
+      "proof_assistant": "not checked",
+      "evidence": "evidence/results.json"
+    },
+    {
+      "id": "IG.09",
+      "title": "Signed cancellation barrier: general valuation is at least as hard as identity testing",
+      "source": "math/01_theory.md",
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "lines": [
+        250,
+        265
+      ],
+      "dependencies": [
+        {
+          "id": "IG.08",
+          "relation": "scope_distinction",
+          "condition": "same-sign residual route is restricted"
+        }
+      ],
+      "implementation": [
+        "src/cancellation.py"
+      ],
+      "smt": [
+        "signed_product_identity",
+        "signed_sum_identity"
+      ],
+      "status": "written PIT reduction; local signed identities symbolic; exact tests",
+      "proof_assistant": "not checked",
+      "evidence": "evidence/results.json"
+    },
+    {
+      "id": "IG.10",
+      "title": "Exact coupling characterization for two fully implicit positive circuits",
+      "source": "math/01_theory.md",
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "lines": [
+        266,
+        299
+      ],
+      "dependencies": [
+        {
+          "id": "IG.01",
+          "relation": "uses",
+          "condition": "flow compactness and projection"
+        },
+        {
+          "id": "IG.02",
+          "relation": "uses",
+          "condition": "geometric rate feasibility"
+        },
+        {
+          "id": "IG.03",
+          "relation": "uses",
+          "condition": "entropy evaluation"
+        },
+        {
+          "id": "IG.04",
+          "relation": "extends",
+          "condition": "monomial optimal constant to per-flow real exponent"
+        },
+        {
+          "id": "IG.05",
+          "relation": "composition",
+          "condition": "identity flow pairing is sufficient instance"
+        },
+        {
+          "id": "IG.06",
+          "relation": "scope_distinction",
+          "condition": "general coupling acquisition faces coNP barrier"
+        }
+      ],
+      "implementation": [],
+      "smt": [],
+      "status": "written exact coupling theorem and piecewise-affine geometric selection; general acquisition unimplemented",
+      "proof_assistant": "not checked",
+      "evidence": null
+    }
+  ]
+}

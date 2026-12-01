@@ -1,0 +1,15 @@
+# References and relation to prior mathematics
+
+The following are context for established ingredients. The explicit proofs in `01_theory.md` carry the claims made here; no theorem is assumed merely because of a thematic similarity. A comprehensive priority search has not been completed.
+
+- Joshua A. Grochow, *Monotone Projection Lower Bounds from Extended Formulation Lower Bounds*, Theory of Computing 13 (2017), https://theoryofcomputing.org/articles/v013a018/ . Context: monotone polynomial representations and Newton polytope projections.
+- Pavel Hrubeš and Amir Yehudayoff, *Shadows of Newton polytopes*, ECCC TR20-189 (2020), https://eccc.weizmann.ac.il/report/2020/189/ , §5.1. Context: monotone circuit interpretations in the min-plus semiring and Newton geometry. The main proof here does not require a literature novelty claim.
+- Kai Kellner, Thorsten Theobald and Christian Trabandt, *Containment Problems for Polytopes and Spectrahedra*, https://www.math.uni-frankfurt.de/~theobald/publications/containment.pdf . Context: polytope containment complexity. IG.06 supplies an explicit different reduction for positive arithmetic circuits and uniform limit decisions.
+- See *Sum of Squares Certificates for Containment of H-Polytopes in V-Polytopes*, https://arxiv.org/abs/1409.5008 . Context: general containment decision barriers. No sum-of-squares procedure is needed for IG.02.
+- Mung Chiang and Stephen Boyd, *Geometric Programming Duals of Channel Capacity and Rate Distortion*, IEEE Transactions on Information Theory (2004), https://www.princeton.edu/~chiangm/gpdual.pdf . Context: log-sum-exp conjugacy, entropy and geometric programming. IG.03–04 give explicit compact flow formulas for shared DAGs and radial-rate normalization.
+- Stephen Boyd et al., *A Tutorial on Geometric Programming*, https://web.stanford.edu/~boyd/papers/gp_tutorial.html . Context: positive monomial/posynomial log transformations and convex optimization.
+- Maurice Sion, *On general minimax theorems*, Pacific Journal of Mathematics 8 (1958), pp. 171–176, https://doi.org/10.2140/pjm.1958.8.171 . Ingredient: compact convex-concave minimax in IG.04; the proof explicitly handles the unbounded dual coordinate domain through exhausting boxes.
+- *Polynomial Identity Testing via Evaluation of Rational Functions*, Theory of Computing 20 (2024), https://theoryofcomputing.org/articles/v020a001/ . Context: PIT and restricted derandomization.
+- *Polynomial Identity Testing for Read-4 Arithmetic Formulas*, CCC 2026, https://drops.dagstuhl.de/storage/00lipics/lipics-vol383-ccc2026/html/LIPIcs.CCC.2026.25/LIPIcs.CCC.2026.25.html . Context: current restricted-circuit advances; not a general PIT solution.
+
+Other standard ingredients used: rational LP strong duality and polynomial bit bounds; Descartes' rule of signs; nonnegative circuit parse expansion; binary entropy concavity and AM–GM; Kronecker substitution and elementary convergent power-series interval bounds. The proof notes state where each enters.

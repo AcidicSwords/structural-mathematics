@@ -1,0 +1,93 @@
+{
+  "scope": "three-run median; exact CPU arithmetic; shared chart excluded from both degree queries; ideal acquisition included; generic subset DP baseline, large n independently checked by specialized formula",
+  "degree": [
+    {
+      "precision": 16,
+      "degree": 31,
+      "linear_ms": 7.328150000006417,
+      "power_ms": 9.858035000007703,
+      "ratio": 0.7433682270351739,
+      "products": 5,
+      "actions": 6
+    },
+    {
+      "precision": 64,
+      "degree": 127,
+      "linear_ms": 28.38814300000081,
+      "power_ms": 11.258773999998084,
+      "ratio": 2.5214240022941787,
+      "products": 7,
+      "actions": 8
+    },
+    {
+      "precision": 256,
+      "degree": 511,
+      "linear_ms": 117.92128900000876,
+      "power_ms": 14.021620999983497,
+      "ratio": 8.409961230598626,
+      "products": 9,
+      "actions": 10
+    }
+  ],
+  "aggregate": [
+    {
+      "n": 6,
+      "permutations": "720",
+      "subset_states": 64,
+      "updates": 46,
+      "subset_ms": 3.7381520000110413,
+      "aggregate_ms": 0.5458450000048742,
+      "ratio": 6.848376370540466
+    },
+    {
+      "n": 8,
+      "permutations": "40320",
+      "subset_states": 256,
+      "updates": 64,
+      "subset_ms": 15.458444000017835,
+      "aggregate_ms": 0.6076580000069498,
+      "ratio": 25.439382020546155
+    },
+    {
+      "n": 10,
+      "permutations": "3628800",
+      "subset_states": 1024,
+      "updates": 84,
+      "subset_ms": 76.30041799998821,
+      "aggregate_ms": 0.8067089999883592,
+      "ratio": 94.58233142445322
+    },
+    {
+      "n": 12,
+      "permutations": "479001600",
+      "subset_states": 4096,
+      "updates": 99,
+      "subset_ms": 388.9491110000165,
+      "aggregate_ms": 0.9778360000041175,
+      "ratio": 397.76517841271817
+    }
+  ],
+  "large": [
+    {
+      "n": 100,
+      "log10_permutations": 157.97000365471575,
+      "ms": 7.357802000001357,
+      "updates": 880,
+      "mean_13": "206"
+    },
+    {
+      "n": 1000,
+      "log10_permutations": 2567.6046442221323,
+      "ms": 75.73164500001894,
+      "updates": 8862,
+      "mean_13": "2015"
+    },
+    {
+      "n": 10000,
+      "log10_permutations": 35659.45427452077,
+      "ms": 663.0890019999924,
+      "updates": 88644,
+      "mean_13": "20021"
+    }
+  ]
+}
