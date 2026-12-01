@@ -449,6 +449,16 @@
         "docs/research/frontier_homogeneous_oracle.md"
       ],
       "boundaries": "The rational gap and perturbation are derived from denominators, directions and an intercept bound. The selected piece must already be active and globally essential at finite queries. The word theorem retains that same source word and its count normalization. The spectral finite representation, word acquisition and matrix-derived intercept bounds remain independent hypotheses."
+    },
+    "PrecisionCompletion": {
+      "coverage": "Reconstructed the actual detector image over a complete DVR from its transition-compatible quotients. For ordinary word observations, proved the N−r₀ exact horizon, compact reconstruction, uniform sensitivity criterion and shortest-word behavioral distance, with explicit counterexamples.",
+      "implementation": [
+        "formal/SpectralCertificates/PrecisionCompletion.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/frontier_precision_completion.md"
+      ],
+      "boundaries": "Scalar separatedness supplies injectivity. Adic completeness and Smith divisibility give surjectivity on the original image, including Z₂ × 4Z₂. For ordinary observation towers, compactness with closed attained fibers suffices; incomplete binary streams and the half-open doubling detector give exact failures."
     }
   },
   "theorems": {
@@ -3341,6 +3351,230 @@
         "SC.03"
       ],
       "statement": "With a certified active and essential finite-query word, the homogeneous selection preserves that actual word, its normalized letter frequencies, and its signed rate term through scale zero."
+    },
+    "SpectralCertificates.PrecisionCompletion.record_injective": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.04"
+      ],
+      "statement": "Over a separated scalar adic ring, the canonical map from a submodule of coordinate vectors to all compatible image reductions is injective."
+    },
+    "SpectralCertificates.PrecisionCompletion.reconstruct_chart": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.04"
+      ],
+      "statement": "Given a Smith chart and a ring complete for the principal ideal, each compatible family is attained by exactly one vector in the specified submodule."
+    },
+    "SpectralCertificates.PrecisionCompletion.reconstruct_image": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.04"
+      ],
+      "statement": "For the actual matrix detector image with a finite basis over a complete DVR, the canonical linear map to the full precision tower is bijective."
+    },
+    "SpectralCertificates.PrecisionCompletion.bond_step": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.04"
+      ],
+      "statement": "Changing to any lower precision commutes with the action induced by each original letter on every attained class."
+    },
+    "SpectralCertificates.PrecisionCompletion.padic_unsaturated_reconstruction": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.04"
+      ],
+      "statement": "The two-adic anisotropic image has a bijective precision recording map and excludes the ambient vector (0,1)."
+    },
+    "SpectralCertificates.PrecisionCompletion.compact_closed_fibers": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "Nested compatible observations with individually attained closed fibers on a compact space have a common state."
+    },
+    "SpectralCertificates.PrecisionCompletion.compact_observation_quotient": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "For a compact source and continuous onto Hausdorff observation layers, the quotient by agreement at every level is homeomorphic to the compatible subspace."
+    },
+    "SpectralCertificates.PrecisionCompletion.eventually_zero_boundary": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "Eventually-zero streams realize all finite prefixes, and one such stream realizes every prefix of a target precisely when the target is eventually zero."
+    },
+    "SpectralCertificates.PrecisionCompletion.doubling_cell": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "The all-one n-step cells for doubling on the circle are exactly the phases greater than or equal to 1−(1/2)^n in the half-open unit interval."
+    },
+    "SpectralCertificates.PrecisionCompletion.half_open_circle_boundary": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "Every finite all-one cell on the compact doubling circle is attained, their total intersection is empty, and the upper half-circle observation fiber is not closed."
+    },
+    "SpectralCertificates.PrecisionCompletion.tower_image": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "For arbitrary observation layers the map from the semantic quotient is injective, and a family is in its image precisely when the original fibers have a common point."
+    },
+    "SpectralCertificates.PrecisionCompletion.tower_dense": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "For attained compatible observations the semantic quotient has dense image in the tower under the product topology, without compactness or continuity."
+    },
+    "SpectralCertificates.PrecisionCompletion.finite_index_horizon": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "N finite attained full behaviors and r₀ attained present outputs force all-future exactness at horizon N−r₀, with no finite alphabet requirement."
+    },
+    "SpectralCertificates.PrecisionCompletion.finite_behavior_iff_horizon": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "For finite actions and outputs, the attained behavior set is finite exactly when some finite depth determines every future."
+    },
+    "SpectralCertificates.PrecisionCompletion.horizon_classes": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "With finite actions and outputs the actual finite-word quotients are finite, agreement at all levels is equivalent to full behavior, and one original action induces a map from depth n+1 to n."
+    },
+    "SpectralCertificates.PrecisionCompletion.contextual_reconstruction": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "On a compact state space, continuous Hausdorff-valued word observations guarantee a common representative for every compatible family of original word-horizon classes."
+    },
+    "SpectralCertificates.PrecisionCompletion.finite_behavior_of_margin": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "A uniform all-context agreement radius on a compact pseudometric source bounds the set of attained behaviors by a finite cover."
+    },
+    "SpectralCertificates.PrecisionCompletion.finite_behavior_iff_margin": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "For continuous context observations into a T₁ space on a compact pseudometric source, finiteness of all behaviors is equivalent to existence of a single positive radius protecting every future."
+    },
+    "SpectralCertificates.PrecisionCompletion.behaviorDistance_zero_iff": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "Behavioral distance zero is equivalent to exact equality of every chronological future observation."
+    },
+    "SpectralCertificates.PrecisionCompletion.behaviorDistance_ultra": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "The behavioral distance on original states satisfies the strong triangle inequality."
+    },
+    "SpectralCertificates.PrecisionCompletion.behavioral_ultrametric": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "The induced pseudometric on source states satisfies the ultrametric inequality, allowing distinct but indistinguishable states."
+    },
+    "SpectralCertificates.PrecisionCompletion.range_ultrametric": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "The attained behavior space has a genuine ultrametric."
+    },
+    "SpectralCertificates.PrecisionCompletion.range_distance": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "The distance on attained behaviors agrees with the distance between any original state representatives."
+    },
+    "SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "Agreement through n is equivalent to behavioral distance at most 2 to the power −(n+1)."
+    },
+    "SpectralCertificates.PrecisionCompletion.prefix_iff_distance_lt": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "Agreement through n is equivalently behavioral distance strictly below 2 to the power −n."
+    },
+    "SpectralCertificates.PrecisionCompletion.first_distinguishing_word": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "Distinguishable states have a shortest actual distinguishing word and distance exactly two to the negative of its length."
+    },
+    "SpectralCertificates.PrecisionCompletion.behavior_convergence_iff": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "Along an arbitrary filter, behavioral distance tends to zero exactly when agreement through each fixed horizon eventually holds."
+    },
+    "SpectralCertificates.PrecisionCompletion.depth_top_iff": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "Distinguishing depth is infinite exactly for states with identical futures."
+    },
+    "SpectralCertificates.PrecisionCompletion.prefix_iff_lt_depth": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "Agreement through depth n is equivalent to the first distinction lying strictly beyond n, including infinite depth."
+    },
+    "SpectralCertificates.PrecisionCompletion.stream_spike_distance": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "An all-false binary stream and a stream spiking at coordinate n have distance exactly 2 to the power −n."
+    },
+    "SpectralCertificates.PrecisionCompletion.compact_stream_obstruction": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "The space of binary streams is compact with every word observation continuous, yet it has infinitely many attained shift behaviors."
+    },
+    "SpectralCertificates.PrecisionCompletion.closed_interval_threshold": {
+      "module": "PrecisionCompletion",
+      "contracts": [
+        "CO.02"
+      ],
+      "statement": "The half-threshold detector on the identity dynamics of the compact unit interval has exactly two behaviors, no uniform positive agreement radius and fails continuity."
     }
   }
 }

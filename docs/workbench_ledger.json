@@ -43,7 +43,13 @@
     ],
     "CO.02": [
       "SpectralCertificates.Observation.plateau_exact",
-      "SpectralCertificates.Observation.no_uniform_stream_horizon"
+      "SpectralCertificates.Observation.no_uniform_stream_horizon",
+      "SpectralCertificates.PrecisionCompletion.compact_observation_quotient",
+      "SpectralCertificates.PrecisionCompletion.half_open_circle_boundary",
+      "SpectralCertificates.PrecisionCompletion.finite_index_horizon",
+      "SpectralCertificates.PrecisionCompletion.finite_behavior_iff_margin",
+      "SpectralCertificates.PrecisionCompletion.first_distinguishing_word",
+      "SpectralCertificates.PrecisionCompletion.contextual_reconstruction"
     ],
     "CO.03": [
       "SpectralCertificates.ObservableSpan.uniform_ideal_transfer",
@@ -101,7 +107,9 @@
       "SpectralCertificates.CompilerCertificate.accepted_observation_classes",
       "SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future",
       "SpectralCertificates.PrecisionCardinality.carrier_count_exists",
-      "SpectralCertificates.PrecisionCardinality.checked_carrier_count"
+      "SpectralCertificates.PrecisionCardinality.checked_carrier_count",
+      "SpectralCertificates.PrecisionCompletion.reconstruct_image",
+      "SpectralCertificates.PrecisionCompletion.bond_step"
     ],
     "SC.01": [
       "SpectralCertificates.BoundedOrbitLattice.bounded_iff_finite",
@@ -127,7 +135,7 @@
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 2076,
+  "kernel_replayed_library_declarations": 2186,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -137,8 +145,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "0c60af66e90c03df5e138f807e630cf246911a53bbd694e01e5d9f6aad19e2c7",
-    "docs/proof_reviews.json": "3288fc2a584a5779e8d7f6baf6cc09d913b18e002a574e81319dc3aebd5af965",
+    "docs/contract_scope.json": "c9e2656cbca6e26a22205877529beeef8f341c5ea4cd765297d63b0e78c0df86",
+    "docs/proof_reviews.json": "f7e23faade7dff915ee6615f340f840a8c9d4e3da661950204dbc578692875ea",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
@@ -150,7 +158,7 @@
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
     "examples/compiler/shared_probe.json": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
     "examples/compiler/two_mode.json": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
-    "formal/Audit.lean": "3daf4a054ad61d370742778386d4f2323e040487c730d347002e46e20f6a34b6",
+    "formal/Audit.lean": "5a9c5ede27d7d332ca74feff9ebacde98a7f37322955ce17ce6d6ed8f9ba204d",
     "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
@@ -178,6 +186,7 @@
     "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
     "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
     "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+    "formal/SpectralCertificates/PrecisionCompletion.lean": "de1711d469d229000056111580479119b9c9902f0afb9e9934fd6ec569d7ea60",
     "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
     "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
     "formal/SpectralCertificates/RankOneGraph.lean": "4ccaa9548053011f7ae6fc3eef7daa06ecd1461981210d0efa98edab79d8f789",
@@ -192,7 +201,7 @@
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "8e42502ab520ce3b2bef5eec283e0e75d33dfb12bcee7c511f2256b4164cc864",
+    "formal/SpectralCertificates/Workbench.lean": "6b8d54b4793c53c0cf6c3cbd6bee79e3e7e17382afc0a5b7042ad37083987c81",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1705,6 +1714,16 @@
         "docs/research/frontier_homogeneous_oracle.md"
       ],
       "boundaries": "The rational gap and perturbation are derived from denominators, directions and an intercept bound. The selected piece must already be active and globally essential at finite queries. The word theorem retains that same source word and its count normalization. The spectral finite representation, word acquisition and matrix-derived intercept bounds remain independent hypotheses."
+    },
+    "PrecisionCompletion": {
+      "coverage": "Reconstructed the actual detector image over a complete DVR from its transition-compatible quotients. For ordinary word observations, proved the N−r₀ exact horizon, compact reconstruction, uniform sensitivity criterion and shortest-word behavioral distance, with explicit counterexamples.",
+      "implementation": [
+        "formal/SpectralCertificates/PrecisionCompletion.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/frontier_precision_completion.md"
+      ],
+      "boundaries": "Scalar separatedness supplies injectivity. Adic completeness and Smith divisibility give surjectivity on the original image, including Z₂ × 4Z₂. For ordinary observation towers, compactness with closed attained fibers suffices; incomplete binary streams and the half-open doubling detector give exact failures."
     }
   },
   "declarations": [
@@ -12310,6 +12329,850 @@
         "SpectralCertificates.HomogeneousOracle.wordPiece",
         "SpectralCertificates.HomogeneousOracle.word_family_bounds",
         "SpectralCertificates.HomogeneousOracle.Oracle.mk"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.record_injective",
+      "contract_ids": [
+        "CO.04"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        36,
+        46
+      ],
+      "statement_review": "Over a separated scalar adic ring, the canonical map from a submodule of coordinate vectors to all compatible image reductions is injective.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.record_injective.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R]\n  (L : Submodule R (k → R)) (I : Ideal R) [IsHausdorff I R] :\n  Function.Injective ⇑(SpectralCertificates.PrecisionCompletion.record L I)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCardinality.cut",
+        "SpectralCertificates.PrecisionCompletion.Level",
+        "SpectralCertificates.PrecisionCompletion.record",
+        "SpectralCertificates.PrecisionCompletion.tower",
+        "SpectralCertificates.PrecisionCompletion.Level._proof_1",
+        "SpectralCertificates.PrecisionCompletion.record_injective._proof_10",
+        "SpectralCertificates.PrecisionCompletion.record_injective._proof_9"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.reconstruct_chart",
+      "contract_ids": [
+        "CO.04"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        50,
+        81
+      ],
+      "statement_review": "Given a Smith chart and a ring complete for the principal ideal, each compatible family is attained by exactly one vector in the specified submodule.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.reconstruct_chart.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R]\n  (L : Submodule R (k → R)) (π : R) (s : k → ℕ) [Fintype k] (C : SpectralCertificates.PrecisionCardinality.Chart L π s)\n  [IsAdicComplete (Ideal.span {π}) R] :\n  Function.Bijective ⇑(SpectralCertificates.PrecisionCompletion.record L (Ideal.span {π}))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCardinality.Chart",
+        "SpectralCertificates.PrecisionCardinality.chart_preserves_precision",
+        "SpectralCertificates.PrecisionCardinality.cut",
+        "SpectralCertificates.PrecisionCompletion.Level",
+        "SpectralCertificates.PrecisionCompletion.bond",
+        "SpectralCertificates.PrecisionCompletion.record",
+        "SpectralCertificates.PrecisionCompletion.record_injective",
+        "SpectralCertificates.PrecisionCompletion.tower",
+        "SpectralCertificates.PrecisionCardinality.Chart.ambient",
+        "SpectralCertificates.PrecisionCardinality.Chart.diagonal",
+        "SpectralCertificates.PrecisionCompletion.Level._proof_1",
+        "SpectralCertificates.PrecisionCompletion.reconstruct_chart._proof_10",
+        "SpectralCertificates.PrecisionCompletion.reconstruct_chart._proof_11",
+        "SpectralCertificates.PrecisionCompletion.reconstruct_chart._proof_9"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.reconstruct_image",
+      "contract_ids": [
+        "CO.04"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        85,
+        94
+      ],
+      "statement_review": "For the actual matrix detector image with a finite basis over a complete DVR, the canonical linear map to the full precision tower is bijective.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.reconstruct_image.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {k : Type u_2}\n  [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Fintype k] {d : Type u_3} {m : Type u_4} {ι : Type u_5}\n  [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)\n  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (π : R) (hπ : Irreducible π)\n  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] :\n  Function.Bijective\n    ⇑(SpectralCertificates.PrecisionCompletion.record\n        (LinearMap.range (SpectralCertificates.PrecisionQuotient.coordinates A B b)) (Ideal.span {π}))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.PrecisionCardinality.Chart",
+        "SpectralCertificates.PrecisionCardinality.chart_exists",
+        "SpectralCertificates.PrecisionCardinality.coordinates_full_rank",
+        "SpectralCertificates.PrecisionCardinality.cut",
+        "SpectralCertificates.PrecisionCompletion.Level",
+        "SpectralCertificates.PrecisionCompletion.reconstruct_chart",
+        "SpectralCertificates.PrecisionCompletion.record",
+        "SpectralCertificates.PrecisionCompletion.tower",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.PrecisionCompletion.Level._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.bond_step",
+      "contract_ids": [
+        "CO.04"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        97,
+        104
+      ],
+      "statement_review": "Changing to any lower precision commutes with the action induced by each original letter on every attained class.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.bond_step.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {k : Type u_2} [CommRing R]\n  [Fintype k] {d : Type u_3} {m : Type u_4} {ι : Type u_5} [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)\n  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (I : Ideal R) (a : ι) {n t : ℕ} (h : n ≤ t)\n  (z : SpectralCertificates.PrecisionQuotient.Carrier A B b (I ^ t)) :\n  (SpectralCertificates.PrecisionCompletion.bond\n        (LinearMap.range (SpectralCertificates.PrecisionQuotient.coordinates A B b)) I h)\n      ((SpectralCertificates.PrecisionQuotient.step A B b a (I ^ t)) z) =\n    (SpectralCertificates.PrecisionQuotient.step A B b a (I ^ n))\n      ((SpectralCertificates.PrecisionCompletion.bond\n          (LinearMap.range (SpectralCertificates.PrecisionQuotient.coordinates A B b)) I h)\n        z)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.PrecisionCardinality.cut",
+        "SpectralCertificates.PrecisionCompletion.Level",
+        "SpectralCertificates.PrecisionCompletion.bond",
+        "SpectralCertificates.PrecisionQuotient.Carrier",
+        "SpectralCertificates.PrecisionQuotient.coordinates",
+        "SpectralCertificates.PrecisionQuotient.encode",
+        "SpectralCertificates.PrecisionQuotient.encode_step",
+        "SpectralCertificates.PrecisionQuotient.encode_surjective",
+        "SpectralCertificates.PrecisionQuotient.overlap",
+        "SpectralCertificates.PrecisionQuotient.step",
+        "SpectralCertificates.PrecisionCompletion.Level._proof_1",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_5",
+        "SpectralCertificates.PrecisionQuotient.overlap._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.padic_unsaturated_reconstruction",
+      "contract_ids": [
+        "CO.04"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        108,
+        140
+      ],
+      "statement_review": "The two-adic anisotropic image has a bijective precision recording map and excludes the ambient vector (0,1).",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.padic_unsaturated_reconstruction :\n  let L := LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix 2).mulVecLin;\n  Function.Bijective ⇑(SpectralCertificates.PrecisionCompletion.record L (Ideal.span {2})) ∧ ![0, 1] ∉ L",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCardinality.Chart",
+        "SpectralCertificates.PrecisionCardinality.anisotropicMatrix",
+        "SpectralCertificates.PrecisionCardinality.cut",
+        "SpectralCertificates.PrecisionCompletion.Level",
+        "SpectralCertificates.PrecisionCompletion.reconstruct_chart",
+        "SpectralCertificates.PrecisionCompletion.record",
+        "SpectralCertificates.PrecisionCompletion.tower",
+        "SpectralCertificates.PrecisionCardinality.Chart.mk",
+        "SpectralCertificates.PrecisionCompletion.Level._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.compact_closed_fibers",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        144,
+        157
+      ],
+      "statement_review": "Nested compatible observations with individually attained closed fibers on a compact space have a common state.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.compact_closed_fibers.{u_3, u_4} {X : Type u_3} [TopologicalSpace X]\n  [CompactSpace X] {Q : ℕ → Type u_4} (observe : (n : ℕ) → X → Q n) (forget : (n : ℕ) → Q (n + 1) → Q n)\n  (transfers : ∀ (n : ℕ) (x : X), forget n (observe (n + 1) x) = observe n x)\n  (onto : ∀ (n : ℕ), Function.Surjective (observe n)) (closed : ∀ (n : ℕ) (q : Q n), IsClosed {x | observe n x = q})\n  (z : (n : ℕ) → Q n) (hz : ∀ (n : ℕ), forget n (z (n + 1)) = z n) : ∃ x, ∀ (n : ℕ), observe n x = z n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.compact_observation_quotient",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        168,
+        186
+      ],
+      "statement_review": "For a compact source and continuous onto Hausdorff observation layers, the quotient by agreement at every level is homeomorphic to the compatible subspace.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.compact_observation_quotient.{u_3, u_4} {X : Type u_3} [TopologicalSpace X]\n  [CompactSpace X] {Q : ℕ → Type u_4} [(n : ℕ) → TopologicalSpace (Q n)] [∀ (n : ℕ), T2Space (Q n)]\n  (observe : (n : ℕ) → X → Q n) (forget : (n : ℕ) → Q (n + 1) → Q n)\n  (transfers : ∀ (n : ℕ) (x : X), forget n (observe (n + 1) x) = observe n x)\n  (onto : ∀ (n : ℕ), Function.Surjective (observe n)) (hc : ∀ (n : ℕ), Continuous (observe n)) :\n  IsHomeomorph (SpectralCertificates.PrecisionCompletion.behaviorMap observe forget transfers)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCompletion.behaviorMap",
+        "SpectralCertificates.PrecisionCompletion.compact_closed_fibers"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.eventually_zero_boundary",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        190,
+        204
+      ],
+      "statement_review": "Eventually-zero streams realize all finite prefixes, and one such stream realizes every prefix of a target precisely when the target is eventually zero.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.eventually_zero_boundary (target : ℕ → Bool) :\n  (∀ (n : ℕ), ∃ u, ∀ i < n, ↑u i = target i) ∧\n    ((∃ u, ∀ (n i : ℕ), i < n → ↑u i = target i) ↔ ∃ N, ∀ i ≥ N, target i = false)",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.doubling_cell",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        241,
+        256
+      ],
+      "statement_review": "The all-one n-step cells for doubling on the circle are exactly the phases greater than or equal to 1−(1/2)^n in the half-open unit interval.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.doubling_cell (n : ℕ) (z : SpectralCertificates.PrecisionCompletion.Circle) :\n  z ∈ SpectralCertificates.PrecisionCompletion.onesCell n ↔\n    1 - (1 / 2) ^ n ≤ SpectralCertificates.PrecisionCompletion.phase z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCompletion.Circle",
+        "SpectralCertificates.PrecisionCompletion.onesCell",
+        "SpectralCertificates.PrecisionCompletion.phase",
+        "_private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.phase_bounds",
+        "_private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.phase_double"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.half_open_circle_boundary",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        260,
+        290
+      ],
+      "statement_review": "Every finite all-one cell on the compact doubling circle is attained, their total intersection is empty, and the upper half-circle observation fiber is not closed.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.half_open_circle_boundary :\n  (∀ (n : ℕ), (SpectralCertificates.PrecisionCompletion.onesCell n).Nonempty) ∧\n    ⋂ n, SpectralCertificates.PrecisionCompletion.onesCell n = ∅ ∧\n      ¬IsClosed {z | 1 / 2 ≤ SpectralCertificates.PrecisionCompletion.phase z}",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCompletion.Circle",
+        "SpectralCertificates.PrecisionCompletion.doubling_cell",
+        "SpectralCertificates.PrecisionCompletion.onesCell",
+        "SpectralCertificates.PrecisionCompletion.phase",
+        "_private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.phase_bounds",
+        "_private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.phase_of_real",
+        "SpectralCertificates.PrecisionCompletion.half_open_circle_boundary._proof_11"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.tower_image",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        297,
+        312
+      ],
+      "statement_review": "For arbitrary observation layers the map from the semantic quotient is injective, and a family is in its image precisely when the original fibers have a common point.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.tower_image.{u_3, u_4} {X : Type u_3} {Q : ℕ → Type u_4}\n  (observe : (n : ℕ) → X → Q n) (forget : (n : ℕ) → Q (n + 1) → Q n)\n  (transfers : ∀ (n : ℕ) (x : X), forget n (observe (n + 1) x) = observe n x) :\n  Function.Injective (SpectralCertificates.PrecisionCompletion.behaviorMap observe forget transfers) ∧\n    ∀ (z : { z // ∀ (n : ℕ), forget n (z (n + 1)) = z n }),\n      z ∈ Set.range (SpectralCertificates.PrecisionCompletion.behaviorMap observe forget transfers) ↔\n        (⋂ n, {x | observe n x = ↑z n}).Nonempty",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCompletion.behaviorMap"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.tower_dense",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        316,
+        338
+      ],
+      "statement_review": "For attained compatible observations the semantic quotient has dense image in the tower under the product topology, without compactness or continuity.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.tower_dense.{u_3, u_4} {X : Type u_3} {Q : ℕ → Type u_4}\n  [(n : ℕ) → TopologicalSpace (Q n)] (observe : (n : ℕ) → X → Q n) (forget : (n : ℕ) → Q (n + 1) → Q n)\n  (transfers : ∀ (n : ℕ) (x : X), forget n (observe (n + 1) x) = observe n x)\n  (onto : ∀ (n : ℕ), Function.Surjective (observe n)) :\n  DenseRange (SpectralCertificates.PrecisionCompletion.behaviorMap observe forget transfers)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCompletion.behaviorMap"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.finite_index_horizon",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        355,
+        408
+      ],
+      "statement_review": "N finite attained full behaviors and r₀ attained present outputs force all-future exactness at horizon N−r₀, with no finite alphabet requirement.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.finite_index_horizon.{u_3, u_4, u_5} {A : Type u_3} {X : Type u_4}\n  {Y : Type u_5} (T : A → X → X) (q : X → Y) [Finite ↑(Set.range (SpectralCertificates.Observation.behavior T q))]\n  (x y : X) :\n  SpectralCertificates.Observation.PrefixEq T q\n      (Nat.card ↑(Set.range (SpectralCertificates.Observation.behavior T q)) - Nat.card ↑(Set.range q)) x y ↔\n    SpectralCertificates.Observation.Equivalent T q x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.PrefixEq",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.plateau_exact",
+        "SpectralCertificates.Observation.prefix_mono",
+        "SpectralCertificates.PrecisionCompletion.horizonRelation",
+        "_private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.factor_onto",
+        "SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_12",
+        "SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_13",
+        "SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_14",
+        "SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_15",
+        "SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_16"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.finite_behavior_iff_horizon",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        412,
+        429
+      ],
+      "statement_review": "For finite actions and outputs, the attained behavior set is finite exactly when some finite depth determines every future.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.finite_behavior_iff_horizon.{u_3, u_4, u_5} {A : Type u_3} {X : Type u_4}\n  {Y : Type u_5} [Finite A] [Finite Y] (T : A → X → X) (q : X → Y) :\n  Finite ↑(Set.range (SpectralCertificates.Observation.behavior T q)) ↔\n    ∃ n,\n      ∀ (x y : X),\n        SpectralCertificates.Observation.PrefixEq T q n x y ↔ SpectralCertificates.Observation.Equivalent T q x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.PrefixEq",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.PrecisionCompletion.finite_index_horizon"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.horizon_classes",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        433,
+        456
+      ],
+      "statement_review": "With finite actions and outputs the actual finite-word quotients are finite, agreement at all levels is equivalent to full behavior, and one original action induces a map from depth n+1 to n.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.horizon_classes.{u_3, u_4, u_5} {A : Type u_3} {X : Type u_4} {Y : Type u_5}\n  [Finite A] [Finite Y] (T : A → X → X) (q : X → Y) :\n  (∀ (n : ℕ), Finite (Quotient (SpectralCertificates.PrecisionCompletion.horizonRelation T q n))) ∧\n    (∀ (x y : X), (∀ (n : ℕ), ⟦x⟧ = ⟦y⟧) ↔ SpectralCertificates.Observation.Equivalent T q x y) ∧\n      ∀ (a : A) (n : ℕ), ∃ step, ∀ (x : X), step ⟦x⟧ = ⟦T a x⟧",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.PrefixEq",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.prefix_succ",
+        "SpectralCertificates.PrecisionCompletion.horizonRelation"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.contextual_reconstruction",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        466,
+        483
+      ],
+      "statement_review": "On a compact state space, continuous Hausdorff-valued word observations guarantee a common representative for every compatible family of original word-horizon classes.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.contextual_reconstruction.{u_3, u_4, u_5} {A : Type u_3} {X : Type u_4}\n  {Y : Type u_5} [TopologicalSpace X] [CompactSpace X] [TopologicalSpace Y] [T2Space Y] (T : A → X → X) (q : X → Y)\n  (continuousWords : ∀ (w : List A), Continuous fun x => SpectralCertificates.Observation.behavior T q x w)\n  (z : (n : ℕ) → Quotient (SpectralCertificates.PrecisionCompletion.horizonRelation T q n))\n  (compatible : ∀ (n : ℕ), SpectralCertificates.PrecisionCompletion.horizonBond T q n (z (n + 1)) = z n) :\n  ∃ x, ∀ (n : ℕ), ⟦x⟧ = z n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.PrecisionCompletion.compact_closed_fibers",
+        "SpectralCertificates.PrecisionCompletion.horizonBond",
+        "SpectralCertificates.PrecisionCompletion.horizonRelation",
+        "SpectralCertificates.PrecisionCompletion.contextual_reconstruction._proof_13",
+        "SpectralCertificates.PrecisionCompletion.contextual_reconstruction._proof_14"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.finite_behavior_of_margin",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        497,
+        505
+      ],
+      "statement_review": "A uniform all-context agreement radius on a compact pseudometric source bounds the set of attained behaviors by a finite cover.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.finite_behavior_of_margin.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}\n  {Y : Type u_5} (T : A → S → S) (o : S → Y) [PseudoMetricSpace S] [CompactSpace S]\n  (margin : SpectralCertificates.PrecisionCompletion.UniformMargin T o) :\n  (Set.range (SpectralCertificates.Observation.behavior T o)).Finite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.equivalent_iff_behavior_eq",
+        "SpectralCertificates.PrecisionCompletion.UniformMargin"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.finite_behavior_iff_margin",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        510,
+        528
+      ],
+      "statement_review": "For continuous context observations into a T₁ space on a compact pseudometric source, finiteness of all behaviors is equivalent to existence of a single positive radius protecting every future.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.finite_behavior_iff_margin.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}\n  {Y : Type u_5} (T : A → S → S) (o : S → Y) [PseudoMetricSpace S] [CompactSpace S] [TopologicalSpace Y] [T1Space Y]\n  (hc : ∀ (w : List A), Continuous fun x => SpectralCertificates.Observation.behavior T o x w) :\n  (Set.range (SpectralCertificates.Observation.behavior T o)).Finite ↔\n    SpectralCertificates.PrecisionCompletion.UniformMargin T o",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.equivalent_iff_behavior_eq",
+        "SpectralCertificates.PrecisionCompletion.UniformMargin",
+        "SpectralCertificates.PrecisionCompletion.finite_behavior_of_margin"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.behaviorDistance_zero_iff",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        550,
+        558
+      ],
+      "statement_review": "Behavioral distance zero is equivalent to exact equality of every chronological future observation.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.behaviorDistance_zero_iff.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}\n  {Y : Type u_5} (T : A → S → S) (o : S → Y) (x y : S) :\n  SpectralCertificates.PrecisionCompletion.behaviorDistance T o x y = 0 ↔\n    SpectralCertificates.Observation.Equivalent T o x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.equivalent_iff_behavior_eq",
+        "SpectralCertificates.PrecisionCompletion.behaviorDistance",
+        "SpectralCertificates.PrecisionCompletion.observationsAtLength",
+        "_private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.length_record_injective"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.behaviorDistance_ultra",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        560,
+        562
+      ],
+      "statement_review": "The behavioral distance on original states satisfies the strong triangle inequality.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.behaviorDistance_ultra.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}\n  {Y : Type u_5} (T : A → S → S) (o : S → Y) (x y z : S) :\n  SpectralCertificates.PrecisionCompletion.behaviorDistance T o x z ≤\n    max (SpectralCertificates.PrecisionCompletion.behaviorDistance T o x y)\n      (SpectralCertificates.PrecisionCompletion.behaviorDistance T o y z)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.PrecisionCompletion.behaviorDistance",
+        "SpectralCertificates.PrecisionCompletion.observationsAtLength"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.behavioral_ultrametric",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        581,
+        582
+      ],
+      "statement_review": "The induced pseudometric on source states satisfies the ultrametric inequality, allowing distinct but indistinguishable states.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.behavioral_ultrametric.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}\n  {Y : Type u_5} (T : A → S → S) (o : S → Y) : IsUltrametricDist S",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PrecisionCompletion.behaviorDistance_ultra",
+        "SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.range_ultrametric",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        584,
+        587
+      ],
+      "statement_review": "The attained behavior space has a genuine ultrametric.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.range_ultrametric.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4} {Y : Type u_5}\n  (T : A → S → S) (o : S → Y) : IsUltrametricDist ↑(Set.range (SpectralCertificates.Observation.behavior T o))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.PrecisionCompletion.behaviorRangeMetric",
+        "SpectralCertificates.PrecisionCompletion.observationsAtLength"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.range_distance",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        589,
+        591
+      ],
+      "statement_review": "The distance on attained behaviors agrees with the distance between any original state representatives.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.range_distance.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4} {Y : Type u_5}\n  (T : A → S → S) (o : S → Y) (x y : S) :\n  dist ⟨SpectralCertificates.Observation.behavior T o x, ⋯⟩ ⟨SpectralCertificates.Observation.behavior T o y, ⋯⟩ =\n    SpectralCertificates.PrecisionCompletion.behaviorDistance T o x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.PrecisionCompletion.behaviorDistance",
+        "SpectralCertificates.PrecisionCompletion.behaviorRangeMetric"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        594,
+        603
+      ],
+      "statement_review": "Agreement through n is equivalent to behavioral distance at most 2 to the power −(n+1).",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}\n  {Y : Type u_5} (T : A → S → S) (o : S → Y) (n : ℕ) (x y : S) :\n  SpectralCertificates.Observation.PrefixEq T o n x y ↔\n    SpectralCertificates.PrecisionCompletion.behaviorDistance T o x y ≤ (1 / 2) ^ (n + 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.PrefixEq",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.PrecisionCompletion.behaviorDistance",
+        "SpectralCertificates.PrecisionCompletion.observationsAtLength",
+        "SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le._proof_28",
+        "SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le._proof_29"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.prefix_iff_distance_lt",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        605,
+        613
+      ],
+      "statement_review": "Agreement through n is equivalently behavioral distance strictly below 2 to the power −n.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.prefix_iff_distance_lt.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}\n  {Y : Type u_5} (T : A → S → S) (o : S → Y) (n : ℕ) (x y : S) :\n  SpectralCertificates.Observation.PrefixEq T o n x y ↔\n    SpectralCertificates.PrecisionCompletion.behaviorDistance T o x y < (1 / 2) ^ n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.PrefixEq",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.PrecisionCompletion.behaviorDistance",
+        "SpectralCertificates.PrecisionCompletion.observationsAtLength",
+        "SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.first_distinguishing_word",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        617,
+        635
+      ],
+      "statement_review": "Distinguishable states have a shortest actual distinguishing word and distance exactly two to the negative of its length.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.first_distinguishing_word.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}\n  {Y : Type u_5} (T : A → S → S) (o : S → Y) {x y : S}\n  (different : ¬SpectralCertificates.Observation.Equivalent T o x y) :\n  ∃ w,\n    SpectralCertificates.Observation.behavior T o x w ≠ SpectralCertificates.Observation.behavior T o y w ∧\n      (∀ (u : List A),\n          u.length < w.length →\n            SpectralCertificates.Observation.behavior T o x u = SpectralCertificates.Observation.behavior T o y u) ∧\n        SpectralCertificates.PrecisionCompletion.behaviorDistance T o x y = (1 / 2) ^ w.length",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.equivalent_iff_behavior_eq",
+        "SpectralCertificates.PrecisionCompletion.behaviorDistance",
+        "SpectralCertificates.PrecisionCompletion.observationsAtLength",
+        "_private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.length_record_injective"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.behavior_convergence_iff",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        639,
+        653
+      ],
+      "statement_review": "Along an arbitrary filter, behavioral distance tends to zero exactly when agreement through each fixed horizon eventually holds.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.behavior_convergence_iff.{u_3, u_4, u_5, u_6} {S : Type u_3} {A : Type u_4}\n  {Y : Type u_5} (T : A → S → S) (o : S → Y) {ι : Type u_6} (l : Filter ι) (u : ι → S) (x : S) :\n  Filter.Tendsto (fun i => SpectralCertificates.PrecisionCompletion.behaviorDistance T o (u i) x) l (nhds 0) ↔\n    ∀ (n : ℕ), ∀ᶠ (i : ι) in l, SpectralCertificates.Observation.PrefixEq T o n (u i) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.PrefixEq",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.PrecisionCompletion.behaviorDistance",
+        "SpectralCertificates.PrecisionCompletion.observationsAtLength",
+        "SpectralCertificates.PrecisionCompletion.prefix_iff_distance_lt"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.depth_top_iff",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        663,
+        665
+      ],
+      "statement_review": "Distinguishing depth is infinite exactly for states with identical futures.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.depth_top_iff.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4} {Y : Type u_5}\n  (T : A → S → S) (o : S → Y) (x y : S) :\n  SpectralCertificates.PrecisionCompletion.distinguishingDepth T o x y = ⊤ ↔\n    SpectralCertificates.Observation.Equivalent T o x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.PrecisionCompletion.distinguishingDepth",
+        "SpectralCertificates.PrecisionCompletion.observationsAtLength"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.prefix_iff_lt_depth",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        667,
+        684
+      ],
+      "statement_review": "Agreement through depth n is equivalent to the first distinction lying strictly beyond n, including infinite depth.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.prefix_iff_lt_depth.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}\n  {Y : Type u_5} (T : A → S → S) (o : S → Y) (n : ℕ) (x y : S) :\n  SpectralCertificates.Observation.PrefixEq T o n x y ↔\n    ↑n < SpectralCertificates.PrecisionCompletion.distinguishingDepth T o x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.PrefixEq",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.equivalent_iff_behavior_eq",
+        "SpectralCertificates.PrecisionCompletion.distinguishingDepth",
+        "SpectralCertificates.PrecisionCompletion.observationsAtLength",
+        "_private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.length_record_injective"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.stream_spike_distance",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        686,
+        699
+      ],
+      "statement_review": "An all-false binary stream and a stream spiking at coordinate n have distance exactly 2 to the power −n.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.stream_spike_distance (n : ℕ) :\n  (SpectralCertificates.PrecisionCompletion.behaviorDistance SpectralCertificates.Observation.streamStep\n      SpectralCertificates.Observation.streamHead (fun x => false) fun i => decide (i = n)) =\n    (1 / 2) ^ n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.streamHead",
+        "SpectralCertificates.Observation.streamStep",
+        "SpectralCertificates.Observation.stream_behavior",
+        "SpectralCertificates.Observation.stream_equivalent_iff",
+        "SpectralCertificates.PrecisionCompletion.behaviorDistance",
+        "SpectralCertificates.PrecisionCompletion.first_distinguishing_word"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.compact_stream_obstruction",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        705,
+        719
+      ],
+      "statement_review": "The space of binary streams is compact with every word observation continuous, yet it has infinitely many attained shift behaviors.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.compact_stream_obstruction :\n  CompactSpace (ℕ → Bool) ∧\n    (∀ (w : List Unit),\n        Continuous fun x =>\n          SpectralCertificates.Observation.behavior SpectralCertificates.Observation.streamStep\n            SpectralCertificates.Observation.streamHead x w) ∧\n      (Set.range\n          (SpectralCertificates.Observation.behavior SpectralCertificates.Observation.streamStep\n            SpectralCertificates.Observation.streamHead)).Infinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.streamHead",
+        "SpectralCertificates.Observation.streamStep",
+        "SpectralCertificates.Observation.stream_behavior"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PrecisionCompletion.closed_interval_threshold",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "PrecisionCompletion",
+      "file": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "lines": [
+        741,
+        792
+      ],
+      "statement_review": "The half-threshold detector on the identity dynamics of the compact unit interval has exactly two behaviors, no uniform positive agreement radius and fails continuity.",
+      "elaborated_type": "SpectralCertificates.PrecisionCompletion.closed_interval_threshold :\n  Nat.card\n        ↑(Set.range\n            (SpectralCertificates.Observation.behavior SpectralCertificates.PrecisionCompletion.identityAction\n              SpectralCertificates.PrecisionCompletion.halfThreshold)) =\n      2 ∧\n    ¬SpectralCertificates.PrecisionCompletion.UniformMargin SpectralCertificates.PrecisionCompletion.identityAction\n          SpectralCertificates.PrecisionCompletion.halfThreshold ∧\n      ¬Continuous SpectralCertificates.PrecisionCompletion.halfThreshold",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.PrecisionCompletion.ClosedInterval",
+        "SpectralCertificates.PrecisionCompletion.UniformMargin",
+        "SpectralCertificates.PrecisionCompletion.finite_behavior_iff_margin",
+        "SpectralCertificates.PrecisionCompletion.halfThreshold",
+        "SpectralCertificates.PrecisionCompletion.identityAction",
+        "_private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.threshold_at_word",
+        "SpectralCertificates.PrecisionCompletion.onesCell._proof_10"
       ]
     },
     {

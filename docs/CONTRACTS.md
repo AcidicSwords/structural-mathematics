@@ -1,6 +1,6 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 384 named Lean theorems mapped to 41 records. A fresh Lean environment rechecked 2076 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 416 named Lean theorems mapped to 41 records. A fresh Lean environment rechecked 2186 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
@@ -630,11 +630,11 @@ Checked proofs include [canonicalFactor_surjective](../formal/SpectralCertificat
 
 ### CO.02 · Finite-horizon closure, continuous observations, and completion
 
-**Principal statement checked.** Consecutive-horizon stabilization implies exact all-future agreement, and every finite horizon misses a concrete later binary-stream distinction. The finite-index numerical bound, topological reconstruction and equicontinuity refinements in the written note remain to be formalized.
+**Principal statement checked.** The finite-index bound N−r₀, finite-alphabet converse, uniform sensitivity equivalence, compatible observation completion, shortest-word pseudoultrametric and convergence characterization are checked for the stated carriers. The proofs give explicit binary-stream, discontinuous-threshold and half-open doubling counterexamples. A stable full-context model or an effective method for discovering all classes requires its own hypotheses.
 
 [Written statement and proof, lines 87–153](../math/OBSERVATION.md?plain=1#L87-L153)
 Registered prerequisites include CO.01.
-Checked proofs include [plateau_exact](../formal/SpectralCertificates/ContextualObservation.lean#L179) · [no_uniform_stream_horizon](../formal/SpectralCertificates/ContextualObservation.lean#L229).
+Checked proofs include [plateau_exact](../formal/SpectralCertificates/ContextualObservation.lean#L179) · [no_uniform_stream_horizon](../formal/SpectralCertificates/ContextualObservation.lean#L229) · [compact_observation_quotient](../formal/SpectralCertificates/PrecisionCompletion.lean#L168) · [half_open_circle_boundary](../formal/SpectralCertificates/PrecisionCompletion.lean#L260) · [finite_index_horizon](../formal/SpectralCertificates/PrecisionCompletion.lean#L355) · [contextual_reconstruction](../formal/SpectralCertificates/PrecisionCompletion.lean#L466) · [finite_behavior_iff_margin](../formal/SpectralCertificates/PrecisionCompletion.lean#L510) · [first_distinguishing_word](../formal/SpectralCertificates/PrecisionCompletion.lean#L617).
 
 ### CO.03 · Uniform ideal observations from a finite detector span
 
@@ -646,11 +646,11 @@ Checked proofs include [uniform_ideal_transfer](../formal/SpectralCertificates/O
 
 ### CO.04 · Exact DVR precision quotients, Smith counts, and a worked system
 
-**Principal statement checked.** The attained observation quotient is minimal over all initial states; its finite-residue DVR Smith cardinality is proved at every precision, and a valid parsed finite rational certificate computes its exact state count. Inverse-limit reconstruction remains an independent frontier.
+**Principal statement checked.** The attained observation quotient is minimal over all initial states. Its finite-residue Smith count holds at every precision. Over a complete DVR, the actual image, including nonsaturated examples, is linearly isomorphic to its full precision tower and every original action commutes with bonding. The executable constructor has the separate finite rational input domain documented in the compiler release.
 
 [Written statement and proof, lines 217–339](../math/OBSERVATION.md?plain=1#L217-L339)
 Registered prerequisites include CO.01, CO.03.
-Checked proofs include [quotient_eq_iff_future](../formal/SpectralCertificates/PrecisionQuotient.lean#L57) · [carrier_count_exists](../formal/SpectralCertificates/PrecisionCardinality.lean#L244) · [checked_carrier_count](../formal/SpectralCertificates/PrecisionCardinality.lean#L255) · [accepted_count](../formal/SpectralCertificates/CompilerCertificate.lean#L292) · [accepted_observation_classes](../formal/SpectralCertificates/CompilerCertificate.lean#L314).
+Checked proofs include [quotient_eq_iff_future](../formal/SpectralCertificates/PrecisionQuotient.lean#L57) · [carrier_count_exists](../formal/SpectralCertificates/PrecisionCardinality.lean#L244) · [checked_carrier_count](../formal/SpectralCertificates/PrecisionCardinality.lean#L255) · [accepted_count](../formal/SpectralCertificates/CompilerCertificate.lean#L292) · [accepted_observation_classes](../formal/SpectralCertificates/CompilerCertificate.lean#L314) · [reconstruct_image](../formal/SpectralCertificates/PrecisionCompletion.lean#L85) · [bond_step](../formal/SpectralCertificates/PrecisionCompletion.lean#L97).
 
 ### CO.05 · Effective finite observations, eventual constancy, and undecidability
 

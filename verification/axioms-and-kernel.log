@@ -2701,7 +2701,241 @@ SpectralCertificates.HomogeneousOracle.word_oracle {s : ℕ} (W : Finset (List (
           SpectralCertificates.HomogeneousOracle.direction (fun i => ↑(List.count i w) / ↑w.length) x -
             rate w / ↑w.length * t
 'SpectralCertificates.HomogeneousOracle.word_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kernel replay passed for 2076 project declarations over the pinned Mathlib.
+SpectralCertificates.PrecisionCompletion.record_injective.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R]
+  (L : Submodule R (k → R)) (I : Ideal R) [IsHausdorff I R] :
+  Function.Injective ⇑(SpectralCertificates.PrecisionCompletion.record L I)
+'SpectralCertificates.PrecisionCompletion.record_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCompletion.reconstruct_chart.{u_1, u_2} {R : Type u_1} {k : Type u_2} [CommRing R]
+  (L : Submodule R (k → R)) (π : R) (s : k → ℕ) [Fintype k] (C : SpectralCertificates.PrecisionCardinality.Chart L π s)
+  [IsAdicComplete (Ideal.span {π}) R] :
+  Function.Bijective ⇑(SpectralCertificates.PrecisionCompletion.record L (Ideal.span {π}))
+'SpectralCertificates.PrecisionCompletion.reconstruct_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCompletion.reconstruct_image.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {k : Type u_2}
+  [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Fintype k] {d : Type u_3} {m : Type u_4} {ι : Type u_5}
+  [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)
+  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (π : R) (hπ : Irreducible π)
+  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] :
+  Function.Bijective
+    ⇑(SpectralCertificates.PrecisionCompletion.record
+        (LinearMap.range (SpectralCertificates.PrecisionQuotient.coordinates A B b)) (Ideal.span {π}))
+'SpectralCertificates.PrecisionCompletion.reconstruct_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCompletion.bond_step.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {k : Type u_2} [CommRing R]
+  [Fintype k] {d : Type u_3} {m : Type u_4} {ι : Type u_5} [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)
+  (b : Basis k R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (I : Ideal R) (a : ι) {n t : ℕ} (h : n ≤ t)
+  (z : SpectralCertificates.PrecisionQuotient.Carrier A B b (I ^ t)) :
+  (SpectralCertificates.PrecisionCompletion.bond
+        (LinearMap.range (SpectralCertificates.PrecisionQuotient.coordinates A B b)) I h)
+      ((SpectralCertificates.PrecisionQuotient.step A B b a (I ^ t)) z) =
+    (SpectralCertificates.PrecisionQuotient.step A B b a (I ^ n))
+      ((SpectralCertificates.PrecisionCompletion.bond
+          (LinearMap.range (SpectralCertificates.PrecisionQuotient.coordinates A B b)) I h)
+        z)
+'SpectralCertificates.PrecisionCompletion.bond_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCompletion.padic_unsaturated_reconstruction :
+  let L := LinearMap.range (SpectralCertificates.PrecisionCardinality.anisotropicMatrix 2).mulVecLin;
+  Function.Bijective ⇑(SpectralCertificates.PrecisionCompletion.record L (Ideal.span {2})) ∧ ![0, 1] ∉ L
+'SpectralCertificates.PrecisionCompletion.padic_unsaturated_reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.compact_closed_fibers.{u_3, u_4} {X : Type u_3} [TopologicalSpace X]
+  [CompactSpace X] {Q : ℕ → Type u_4} (observe : (n : ℕ) → X → Q n) (forget : (n : ℕ) → Q (n + 1) → Q n)
+  (transfers : ∀ (n : ℕ) (x : X), forget n (observe (n + 1) x) = observe n x)
+  (onto : ∀ (n : ℕ), Function.Surjective (observe n)) (closed : ∀ (n : ℕ) (q : Q n), IsClosed {x | observe n x = q})
+  (z : (n : ℕ) → Q n) (hz : ∀ (n : ℕ), forget n (z (n + 1)) = z n) : ∃ x, ∀ (n : ℕ), observe n x = z n
+'SpectralCertificates.PrecisionCompletion.compact_closed_fibers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.compact_observation_quotient.{u_3, u_4} {X : Type u_3} [TopologicalSpace X]
+  [CompactSpace X] {Q : ℕ → Type u_4} [(n : ℕ) → TopologicalSpace (Q n)] [∀ (n : ℕ), T2Space (Q n)]
+  (observe : (n : ℕ) → X → Q n) (forget : (n : ℕ) → Q (n + 1) → Q n)
+  (transfers : ∀ (n : ℕ) (x : X), forget n (observe (n + 1) x) = observe n x)
+  (onto : ∀ (n : ℕ), Function.Surjective (observe n)) (hc : ∀ (n : ℕ), Continuous (observe n)) :
+  IsHomeomorph (SpectralCertificates.PrecisionCompletion.behaviorMap observe forget transfers)
+'SpectralCertificates.PrecisionCompletion.compact_observation_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.eventually_zero_boundary (target : ℕ → Bool) :
+  (∀ (n : ℕ), ∃ u, ∀ i < n, ↑u i = target i) ∧
+    ((∃ u, ∀ (n i : ℕ), i < n → ↑u i = target i) ↔ ∃ N, ∀ i ≥ N, target i = false)
+'SpectralCertificates.PrecisionCompletion.eventually_zero_boundary' depends on axioms: [Quot.sound]
+SpectralCertificates.PrecisionCompletion.doubling_cell (n : ℕ) (z : SpectralCertificates.PrecisionCompletion.Circle) :
+  z ∈ SpectralCertificates.PrecisionCompletion.onesCell n ↔
+    1 - (1 / 2) ^ n ≤ SpectralCertificates.PrecisionCompletion.phase z
+'SpectralCertificates.PrecisionCompletion.doubling_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCompletion.half_open_circle_boundary :
+  (∀ (n : ℕ), (SpectralCertificates.PrecisionCompletion.onesCell n).Nonempty) ∧
+    ⋂ n, SpectralCertificates.PrecisionCompletion.onesCell n = ∅ ∧
+      ¬IsClosed {z | 1 / 2 ≤ SpectralCertificates.PrecisionCompletion.phase z}
+'SpectralCertificates.PrecisionCompletion.half_open_circle_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.tower_image.{u_3, u_4} {X : Type u_3} {Q : ℕ → Type u_4}
+  (observe : (n : ℕ) → X → Q n) (forget : (n : ℕ) → Q (n + 1) → Q n)
+  (transfers : ∀ (n : ℕ) (x : X), forget n (observe (n + 1) x) = observe n x) :
+  Function.Injective (SpectralCertificates.PrecisionCompletion.behaviorMap observe forget transfers) ∧
+    ∀ (z : { z // ∀ (n : ℕ), forget n (z (n + 1)) = z n }),
+      z ∈ Set.range (SpectralCertificates.PrecisionCompletion.behaviorMap observe forget transfers) ↔
+        (⋂ n, {x | observe n x = ↑z n}).Nonempty
+'SpectralCertificates.PrecisionCompletion.tower_image' depends on axioms: [Quot.sound]
+SpectralCertificates.PrecisionCompletion.tower_dense.{u_3, u_4} {X : Type u_3} {Q : ℕ → Type u_4}
+  [(n : ℕ) → TopologicalSpace (Q n)] (observe : (n : ℕ) → X → Q n) (forget : (n : ℕ) → Q (n + 1) → Q n)
+  (transfers : ∀ (n : ℕ) (x : X), forget n (observe (n + 1) x) = observe n x)
+  (onto : ∀ (n : ℕ), Function.Surjective (observe n)) :
+  DenseRange (SpectralCertificates.PrecisionCompletion.behaviorMap observe forget transfers)
+'SpectralCertificates.PrecisionCompletion.tower_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCompletion.finite_index_horizon.{u_3, u_4, u_5} {A : Type u_3} {X : Type u_4}
+  {Y : Type u_5} (T : A → X → X) (q : X → Y) [Finite ↑(Set.range (SpectralCertificates.Observation.behavior T q))]
+  (x y : X) :
+  SpectralCertificates.Observation.PrefixEq T q
+      (Nat.card ↑(Set.range (SpectralCertificates.Observation.behavior T q)) - Nat.card ↑(Set.range q)) x y ↔
+    SpectralCertificates.Observation.Equivalent T q x y
+'SpectralCertificates.PrecisionCompletion.finite_index_horizon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.finite_behavior_iff_horizon.{u_3, u_4, u_5} {A : Type u_3} {X : Type u_4}
+  {Y : Type u_5} [Finite A] [Finite Y] (T : A → X → X) (q : X → Y) :
+  Finite ↑(Set.range (SpectralCertificates.Observation.behavior T q)) ↔
+    ∃ n,
+      ∀ (x y : X),
+        SpectralCertificates.Observation.PrefixEq T q n x y ↔ SpectralCertificates.Observation.Equivalent T q x y
+'SpectralCertificates.PrecisionCompletion.finite_behavior_iff_horizon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.horizon_classes.{u_3, u_4, u_5} {A : Type u_3} {X : Type u_4} {Y : Type u_5}
+  [Finite A] [Finite Y] (T : A → X → X) (q : X → Y) :
+  (∀ (n : ℕ), Finite (Quotient (SpectralCertificates.PrecisionCompletion.horizonRelation T q n))) ∧
+    (∀ (x y : X), (∀ (n : ℕ), ⟦x⟧ = ⟦y⟧) ↔ SpectralCertificates.Observation.Equivalent T q x y) ∧
+      ∀ (a : A) (n : ℕ), ∃ step, ∀ (x : X), step ⟦x⟧ = ⟦T a x⟧
+'SpectralCertificates.PrecisionCompletion.horizon_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCompletion.contextual_reconstruction.{u_3, u_4, u_5} {A : Type u_3} {X : Type u_4}
+  {Y : Type u_5} [TopologicalSpace X] [CompactSpace X] [TopologicalSpace Y] [T2Space Y] (T : A → X → X) (q : X → Y)
+  (continuousWords : ∀ (w : List A), Continuous fun x => SpectralCertificates.Observation.behavior T q x w)
+  (z : (n : ℕ) → Quotient (SpectralCertificates.PrecisionCompletion.horizonRelation T q n))
+  (compatible : ∀ (n : ℕ), SpectralCertificates.PrecisionCompletion.horizonBond T q n (z (n + 1)) = z n) :
+  ∃ x, ∀ (n : ℕ), ⟦x⟧ = z n
+'SpectralCertificates.PrecisionCompletion.contextual_reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.finite_behavior_of_margin.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}
+  {Y : Type u_5} (T : A → S → S) (o : S → Y) [PseudoMetricSpace S] [CompactSpace S]
+  (margin : SpectralCertificates.PrecisionCompletion.UniformMargin T o) :
+  (Set.range (SpectralCertificates.Observation.behavior T o)).Finite
+'SpectralCertificates.PrecisionCompletion.finite_behavior_of_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.finite_behavior_iff_margin.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}
+  {Y : Type u_5} (T : A → S → S) (o : S → Y) [PseudoMetricSpace S] [CompactSpace S] [TopologicalSpace Y] [T1Space Y]
+  (hc : ∀ (w : List A), Continuous fun x => SpectralCertificates.Observation.behavior T o x w) :
+  (Set.range (SpectralCertificates.Observation.behavior T o)).Finite ↔
+    SpectralCertificates.PrecisionCompletion.UniformMargin T o
+'SpectralCertificates.PrecisionCompletion.finite_behavior_iff_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.behaviorDistance_zero_iff.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}
+  {Y : Type u_5} (T : A → S → S) (o : S → Y) (x y : S) :
+  SpectralCertificates.PrecisionCompletion.behaviorDistance T o x y = 0 ↔
+    SpectralCertificates.Observation.Equivalent T o x y
+'SpectralCertificates.PrecisionCompletion.behaviorDistance_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.behaviorDistance_ultra.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}
+  {Y : Type u_5} (T : A → S → S) (o : S → Y) (x y z : S) :
+  SpectralCertificates.PrecisionCompletion.behaviorDistance T o x z ≤
+    max (SpectralCertificates.PrecisionCompletion.behaviorDistance T o x y)
+      (SpectralCertificates.PrecisionCompletion.behaviorDistance T o y z)
+'SpectralCertificates.PrecisionCompletion.behaviorDistance_ultra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.behavioral_ultrametric.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}
+  {Y : Type u_5} (T : A → S → S) (o : S → Y) : IsUltrametricDist S
+'SpectralCertificates.PrecisionCompletion.behavioral_ultrametric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.range_ultrametric.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4} {Y : Type u_5}
+  (T : A → S → S) (o : S → Y) : IsUltrametricDist ↑(Set.range (SpectralCertificates.Observation.behavior T o))
+'SpectralCertificates.PrecisionCompletion.range_ultrametric' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCompletion.range_distance.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4} {Y : Type u_5}
+  (T : A → S → S) (o : S → Y) (x y : S) :
+  dist ⟨SpectralCertificates.Observation.behavior T o x, ⋯⟩ ⟨SpectralCertificates.Observation.behavior T o y, ⋯⟩ =
+    SpectralCertificates.PrecisionCompletion.behaviorDistance T o x y
+'SpectralCertificates.PrecisionCompletion.range_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}
+  {Y : Type u_5} (T : A → S → S) (o : S → Y) (n : ℕ) (x y : S) :
+  SpectralCertificates.Observation.PrefixEq T o n x y ↔
+    SpectralCertificates.PrecisionCompletion.behaviorDistance T o x y ≤ (1 / 2) ^ (n + 1)
+'SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.prefix_iff_distance_lt.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}
+  {Y : Type u_5} (T : A → S → S) (o : S → Y) (n : ℕ) (x y : S) :
+  SpectralCertificates.Observation.PrefixEq T o n x y ↔
+    SpectralCertificates.PrecisionCompletion.behaviorDistance T o x y < (1 / 2) ^ n
+'SpectralCertificates.PrecisionCompletion.prefix_iff_distance_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.first_distinguishing_word.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}
+  {Y : Type u_5} (T : A → S → S) (o : S → Y) {x y : S}
+  (different : ¬SpectralCertificates.Observation.Equivalent T o x y) :
+  ∃ w,
+    SpectralCertificates.Observation.behavior T o x w ≠ SpectralCertificates.Observation.behavior T o y w ∧
+      (∀ (u : List A),
+          u.length < w.length →
+            SpectralCertificates.Observation.behavior T o x u = SpectralCertificates.Observation.behavior T o y u) ∧
+        SpectralCertificates.PrecisionCompletion.behaviorDistance T o x y = (1 / 2) ^ w.length
+'SpectralCertificates.PrecisionCompletion.first_distinguishing_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.behavior_convergence_iff.{u_3, u_4, u_5, u_6} {S : Type u_3} {A : Type u_4}
+  {Y : Type u_5} (T : A → S → S) (o : S → Y) {ι : Type u_6} (l : Filter ι) (u : ι → S) (x : S) :
+  Filter.Tendsto (fun i => SpectralCertificates.PrecisionCompletion.behaviorDistance T o (u i) x) l (nhds 0) ↔
+    ∀ (n : ℕ), ∀ᶠ (i : ι) in l, SpectralCertificates.Observation.PrefixEq T o n (u i) x
+'SpectralCertificates.PrecisionCompletion.behavior_convergence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.depth_top_iff.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4} {Y : Type u_5}
+  (T : A → S → S) (o : S → Y) (x y : S) :
+  SpectralCertificates.PrecisionCompletion.distinguishingDepth T o x y = ⊤ ↔
+    SpectralCertificates.Observation.Equivalent T o x y
+'SpectralCertificates.PrecisionCompletion.depth_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PrecisionCompletion.prefix_iff_lt_depth.{u_3, u_4, u_5} {S : Type u_3} {A : Type u_4}
+  {Y : Type u_5} (T : A → S → S) (o : S → Y) (n : ℕ) (x y : S) :
+  SpectralCertificates.Observation.PrefixEq T o n x y ↔
+    ↑n < SpectralCertificates.PrecisionCompletion.distinguishingDepth T o x y
+'SpectralCertificates.PrecisionCompletion.prefix_iff_lt_depth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.stream_spike_distance (n : ℕ) :
+  (SpectralCertificates.PrecisionCompletion.behaviorDistance SpectralCertificates.Observation.streamStep
+      SpectralCertificates.Observation.streamHead (fun x => false) fun i => decide (i = n)) =
+    (1 / 2) ^ n
+'SpectralCertificates.PrecisionCompletion.stream_spike_distance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.compact_stream_obstruction :
+  CompactSpace (ℕ → Bool) ∧
+    (∀ (w : List Unit),
+        Continuous fun x =>
+          SpectralCertificates.Observation.behavior SpectralCertificates.Observation.streamStep
+            SpectralCertificates.Observation.streamHead x w) ∧
+      (Set.range
+          (SpectralCertificates.Observation.behavior SpectralCertificates.Observation.streamStep
+            SpectralCertificates.Observation.streamHead)).Infinite
+'SpectralCertificates.PrecisionCompletion.compact_stream_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PrecisionCompletion.closed_interval_threshold :
+  Nat.card
+        ↑(Set.range
+            (SpectralCertificates.Observation.behavior SpectralCertificates.PrecisionCompletion.identityAction
+              SpectralCertificates.PrecisionCompletion.halfThreshold)) =
+      2 ∧
+    ¬SpectralCertificates.PrecisionCompletion.UniformMargin SpectralCertificates.PrecisionCompletion.identityAction
+          SpectralCertificates.PrecisionCompletion.halfThreshold ∧
+      ¬Continuous SpectralCertificates.PrecisionCompletion.halfThreshold
+'SpectralCertificates.PrecisionCompletion.closed_interval_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay passed for 2186 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.BoundedOrbitLattice.termO._@.SpectralCertificates.BoundedOrbitLattice._hyg.51 []
 project-deps SpectralCertificates.NormalizedDirections.termO._@.SpectralCertificates.NormalizedDirections._hyg.42 []
 project-deps SpectralCertificates.NormalizedDirections.termι._@.SpectralCertificates.NormalizedDirections._hyg.1148 []
@@ -5523,6 +5757,245 @@ project-deps SpectralCertificates.PrecisionCardinality.padic_anisotropic_count [
  SpectralCertificates.PrecisionCardinality.cut]
 project-deps SpectralCertificates.PrecisionCardinality.scaled_mem_power [SpectralCertificates.PrecisionCardinality.scaled_mem_power._proof_11,
  SpectralCertificates.PrecisionCardinality.scaled_mem_power._proof_12]
+project-deps SpectralCertificates.PrecisionCompletion.Circle []
+project-deps SpectralCertificates.PrecisionCompletion.ClosedInterval []
+project-deps SpectralCertificates.PrecisionCompletion.Level [SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1]
+project-deps SpectralCertificates.PrecisionCompletion.UniformMargin [SpectralCertificates.Observation.Equivalent]
+project-deps SpectralCertificates.PrecisionCompletion.behaviorDistance [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.behaviorDistance_ultra [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.behaviorDistance,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.behaviorDistance_zero_iff [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.equivalent_iff_behavior_eq,
+ SpectralCertificates.PrecisionCompletion.behaviorDistance,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.length_record_injective]
+project-deps SpectralCertificates.PrecisionCompletion.behaviorMap [SpectralCertificates.PrecisionCompletion.behaviorMap._proof_9]
+project-deps SpectralCertificates.PrecisionCompletion.behaviorRangeMetric [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_20,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_21,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_22,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_23,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_24,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_25,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_26,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_27]
+project-deps SpectralCertificates.PrecisionCompletion.behavior_convergence_iff [SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.behaviorDistance,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ SpectralCertificates.PrecisionCompletion.prefix_iff_distance_lt]
+project-deps SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric [SpectralCertificates.PrecisionCompletion.behaviorDistance,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_13,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_14,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_15,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_16,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_17,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_18,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_19]
+project-deps SpectralCertificates.PrecisionCompletion.behavioral_ultrametric [SpectralCertificates.PrecisionCompletion.behaviorDistance_ultra,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric]
+project-deps SpectralCertificates.PrecisionCompletion.bond [SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1,
+ SpectralCertificates.PrecisionCompletion.bond._proof_3]
+project-deps SpectralCertificates.PrecisionCompletion.bond_step [SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level,
+ SpectralCertificates.PrecisionCompletion.bond,
+ SpectralCertificates.PrecisionQuotient.Carrier,
+ SpectralCertificates.PrecisionQuotient.coordinates,
+ SpectralCertificates.PrecisionQuotient.encode,
+ SpectralCertificates.PrecisionQuotient.encode_step,
+ SpectralCertificates.PrecisionQuotient.encode_surjective,
+ SpectralCertificates.PrecisionQuotient.overlap,
+ SpectralCertificates.PrecisionQuotient.step,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1,
+ SpectralCertificates.PrecisionQuotient.overlap._proof_5,
+ SpectralCertificates.PrecisionQuotient.overlap._proof_6]
+project-deps SpectralCertificates.PrecisionCompletion.closed_interval_threshold [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.ClosedInterval,
+ SpectralCertificates.PrecisionCompletion.UniformMargin,
+ SpectralCertificates.PrecisionCompletion.finite_behavior_iff_margin,
+ SpectralCertificates.PrecisionCompletion.halfThreshold,
+ SpectralCertificates.PrecisionCompletion.identityAction,
+ _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.threshold_at_word,
+ SpectralCertificates.PrecisionCompletion.onesCell._proof_10]
+project-deps SpectralCertificates.PrecisionCompletion.compact_closed_fibers []
+project-deps SpectralCertificates.PrecisionCompletion.compact_observation_quotient [SpectralCertificates.PrecisionCompletion.behaviorMap,
+ SpectralCertificates.PrecisionCompletion.compact_closed_fibers]
+project-deps SpectralCertificates.PrecisionCompletion.compact_stream_obstruction [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.streamHead,
+ SpectralCertificates.Observation.streamStep,
+ SpectralCertificates.Observation.stream_behavior]
+project-deps SpectralCertificates.PrecisionCompletion.contextual_reconstruction [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.compact_closed_fibers,
+ SpectralCertificates.PrecisionCompletion.horizonBond,
+ SpectralCertificates.PrecisionCompletion.horizonRelation,
+ SpectralCertificates.PrecisionCompletion.contextual_reconstruction._proof_13,
+ SpectralCertificates.PrecisionCompletion.contextual_reconstruction._proof_14]
+project-deps SpectralCertificates.PrecisionCompletion.depth_top_iff [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.distinguishingDepth,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.distinguishingDepth [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.doubling_cell [SpectralCertificates.PrecisionCompletion.Circle,
+ SpectralCertificates.PrecisionCompletion.onesCell,
+ SpectralCertificates.PrecisionCompletion.phase,
+ _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.phase_bounds,
+ _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.phase_double]
+project-deps SpectralCertificates.PrecisionCompletion.eventually_zero_boundary []
+project-deps SpectralCertificates.PrecisionCompletion.finite_behavior_iff_horizon [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.finite_index_horizon]
+project-deps SpectralCertificates.PrecisionCompletion.finite_behavior_iff_margin [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.equivalent_iff_behavior_eq,
+ SpectralCertificates.PrecisionCompletion.UniformMargin,
+ SpectralCertificates.PrecisionCompletion.finite_behavior_of_margin]
+project-deps SpectralCertificates.PrecisionCompletion.finite_behavior_of_margin [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.equivalent_iff_behavior_eq,
+ SpectralCertificates.PrecisionCompletion.UniformMargin]
+project-deps SpectralCertificates.PrecisionCompletion.finite_index_horizon [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.plateau_exact,
+ SpectralCertificates.Observation.prefix_mono,
+ SpectralCertificates.PrecisionCompletion.horizonRelation,
+ _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.factor_onto,
+ SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_12,
+ SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_13,
+ SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_14,
+ SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_15,
+ SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_16]
+project-deps SpectralCertificates.PrecisionCompletion.first_distinguishing_word [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.equivalent_iff_behavior_eq,
+ SpectralCertificates.PrecisionCompletion.behaviorDistance,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.length_record_injective]
+project-deps SpectralCertificates.PrecisionCompletion.halfThreshold [SpectralCertificates.PrecisionCompletion.ClosedInterval,
+ SpectralCertificates.PrecisionCompletion.onesCell._proof_10]
+project-deps SpectralCertificates.PrecisionCompletion.half_open_circle_boundary [SpectralCertificates.PrecisionCompletion.Circle,
+ SpectralCertificates.PrecisionCompletion.doubling_cell,
+ SpectralCertificates.PrecisionCompletion.onesCell,
+ SpectralCertificates.PrecisionCompletion.phase,
+ _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.phase_bounds,
+ _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.phase_of_real,
+ SpectralCertificates.PrecisionCompletion.half_open_circle_boundary._proof_11]
+project-deps SpectralCertificates.PrecisionCompletion.horizonBond [SpectralCertificates.PrecisionCompletion.horizonRelation,
+ SpectralCertificates.PrecisionCompletion.horizonBond._proof_12]
+project-deps SpectralCertificates.PrecisionCompletion.horizonRelation [SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.PrecisionCompletion.horizonRelation._proof_11]
+project-deps SpectralCertificates.PrecisionCompletion.horizon_classes [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.prefix_succ,
+ SpectralCertificates.PrecisionCompletion.horizonRelation]
+project-deps SpectralCertificates.PrecisionCompletion.identityAction [SpectralCertificates.PrecisionCompletion.ClosedInterval]
+project-deps SpectralCertificates.PrecisionCompletion.observationsAtLength []
+project-deps SpectralCertificates.PrecisionCompletion.onesCell [SpectralCertificates.PrecisionCompletion.Circle,
+ SpectralCertificates.PrecisionCompletion.phase,
+ SpectralCertificates.PrecisionCompletion.onesCell._proof_10,
+ SpectralCertificates.PrecisionCompletion.onesCell.match_1]
+project-deps SpectralCertificates.PrecisionCompletion.padic_unsaturated_reconstruction [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.anisotropicMatrix,
+ SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level,
+ SpectralCertificates.PrecisionCompletion.reconstruct_chart,
+ SpectralCertificates.PrecisionCompletion.record,
+ SpectralCertificates.PrecisionCompletion.tower,
+ SpectralCertificates.PrecisionCardinality.Chart.mk,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1]
+project-deps SpectralCertificates.PrecisionCompletion.phase [SpectralCertificates.PrecisionCompletion.Circle]
+project-deps SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le [SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.behaviorDistance,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le._proof_28,
+ SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le._proof_29]
+project-deps SpectralCertificates.PrecisionCompletion.prefix_iff_distance_lt [SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.behaviorDistance,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le]
+project-deps SpectralCertificates.PrecisionCompletion.prefix_iff_lt_depth [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.equivalent_iff_behavior_eq,
+ SpectralCertificates.PrecisionCompletion.distinguishingDepth,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.length_record_injective]
+project-deps SpectralCertificates.PrecisionCompletion.range_distance [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.behaviorDistance,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric]
+project-deps SpectralCertificates.PrecisionCompletion.range_ultrametric [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.reconstruct_chart [SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.chart_preserves_precision,
+ SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level,
+ SpectralCertificates.PrecisionCompletion.bond,
+ SpectralCertificates.PrecisionCompletion.record,
+ SpectralCertificates.PrecisionCompletion.record_injective,
+ SpectralCertificates.PrecisionCompletion.tower,
+ SpectralCertificates.PrecisionCardinality.Chart.ambient,
+ SpectralCertificates.PrecisionCardinality.Chart.diagonal,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1,
+ SpectralCertificates.PrecisionCompletion.reconstruct_chart._proof_10,
+ SpectralCertificates.PrecisionCompletion.reconstruct_chart._proof_11,
+ SpectralCertificates.PrecisionCompletion.reconstruct_chart._proof_9]
+project-deps SpectralCertificates.PrecisionCompletion.reconstruct_image [SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.PrecisionCardinality.Chart,
+ SpectralCertificates.PrecisionCardinality.chart_exists,
+ SpectralCertificates.PrecisionCardinality.coordinates_full_rank,
+ SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level,
+ SpectralCertificates.PrecisionCompletion.reconstruct_chart,
+ SpectralCertificates.PrecisionCompletion.record,
+ SpectralCertificates.PrecisionCompletion.tower,
+ SpectralCertificates.PrecisionQuotient.coordinates,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1]
+project-deps SpectralCertificates.PrecisionCompletion.record [SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level,
+ SpectralCertificates.PrecisionCompletion.tower,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1,
+ SpectralCertificates.PrecisionCompletion.record._proof_7,
+ SpectralCertificates.PrecisionCompletion.record._proof_8]
+project-deps SpectralCertificates.PrecisionCompletion.record_injective [SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level,
+ SpectralCertificates.PrecisionCompletion.record,
+ SpectralCertificates.PrecisionCompletion.tower,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1,
+ SpectralCertificates.PrecisionCompletion.record_injective._proof_10,
+ SpectralCertificates.PrecisionCompletion.record_injective._proof_9]
+project-deps SpectralCertificates.PrecisionCompletion.stream_spike_distance [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.streamHead,
+ SpectralCertificates.Observation.streamStep,
+ SpectralCertificates.Observation.stream_behavior,
+ SpectralCertificates.Observation.stream_equivalent_iff,
+ SpectralCertificates.PrecisionCompletion.behaviorDistance,
+ SpectralCertificates.PrecisionCompletion.first_distinguishing_word]
+project-deps SpectralCertificates.PrecisionCompletion.tower [SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level,
+ SpectralCertificates.PrecisionCompletion.bond,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1,
+ SpectralCertificates.PrecisionCompletion.tower._proof_4,
+ SpectralCertificates.PrecisionCompletion.tower._proof_5,
+ SpectralCertificates.PrecisionCompletion.tower._proof_6]
+project-deps SpectralCertificates.PrecisionCompletion.tower_dense [SpectralCertificates.PrecisionCompletion.behaviorMap]
+project-deps SpectralCertificates.PrecisionCompletion.tower_image [SpectralCertificates.PrecisionCompletion.behaviorMap]
 project-deps SpectralCertificates.PrecisionQuotient.Carrier [SpectralCertificates.DetectorLattice.lattice,
  SpectralCertificates.PrecisionQuotient.coordinates,
  SpectralCertificates.PrecisionQuotient.overlap,
@@ -7768,6 +8241,20 @@ project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertif
 project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.integral_map []
 project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale [_private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale._proof_2]
 project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale_apply [_private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale]
+project-deps _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.factor_onto []
+project-deps _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.length_record_injective [SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.phase_bounds [SpectralCertificates.PrecisionCompletion.Circle,
+ SpectralCertificates.PrecisionCompletion.phase,
+ SpectralCertificates.PrecisionCompletion.phase_bounds._proof_10]
+project-deps _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.phase_double [SpectralCertificates.PrecisionCompletion.Circle,
+ SpectralCertificates.PrecisionCompletion.phase,
+ _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.phase_bounds,
+ _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.phase_of_real]
+project-deps _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.phase_of_real [SpectralCertificates.PrecisionCompletion.phase]
+project-deps _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.threshold_at_word [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.ClosedInterval,
+ SpectralCertificates.PrecisionCompletion.halfThreshold,
+ SpectralCertificates.PrecisionCompletion.identityAction]
 project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.actual_witness [SpectralCertificates.RankOneGraph.SourceLower,
  SpectralCertificates.RankOneGraph.errorMatrix,
  SpectralCertificates.RankOneGraph.evaluate,
@@ -9643,6 +10130,124 @@ project-deps SpectralCertificates.PrecisionCardinality.coordinateQuotient._proof
 project-deps SpectralCertificates.PrecisionCardinality.cut._proof_1 []
 project-deps SpectralCertificates.PrecisionCardinality.scaled_mem_power._proof_11 []
 project-deps SpectralCertificates.PrecisionCardinality.scaled_mem_power._proof_12 []
+project-deps SpectralCertificates.PrecisionCompletion.Level._proof_1 []
+project-deps SpectralCertificates.PrecisionCompletion.behaviorMap._proof_9 []
+project-deps SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_20 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_21 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_22 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_23 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_24 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_23]
+project-deps SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_25 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_20,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_21,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_22]
+project-deps SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_26 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_21,
+ SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_22]
+project-deps SpectralCertificates.PrecisionCompletion.behaviorRangeMetric._proof_27 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.length_record_injective]
+project-deps SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_13 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_14 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_15 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_16 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.behaviorDistance,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_17 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.behaviorDistance,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_16]
+project-deps SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_18 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.behaviorDistance,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_13,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_14,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_15]
+project-deps SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_19 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.behaviorDistance,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_14,
+ SpectralCertificates.PrecisionCompletion.behavioralPseudoMetric._proof_15]
+project-deps SpectralCertificates.PrecisionCompletion.bond._proof_2 []
+project-deps SpectralCertificates.PrecisionCompletion.bond._proof_3 [SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1,
+ SpectralCertificates.PrecisionCompletion.bond._proof_2]
+project-deps SpectralCertificates.PrecisionCompletion.contextual_reconstruction._proof_13 []
+project-deps SpectralCertificates.PrecisionCompletion.contextual_reconstruction._proof_14 []
+project-deps SpectralCertificates.PrecisionCompletion.distinguishingDepth.eq_1 [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.distinguishingDepth,
+ SpectralCertificates.PrecisionCompletion.observationsAtLength]
+project-deps SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_12 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.horizonRelation]
+project-deps SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_13 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.horizonRelation]
+project-deps SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_14 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.horizonRelation]
+project-deps SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_15 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.horizonRelation]
+project-deps SpectralCertificates.PrecisionCompletion.finite_index_horizon._proof_16 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.PrecisionCompletion.horizonRelation]
+project-deps SpectralCertificates.PrecisionCompletion.halfThreshold.eq_1 [SpectralCertificates.PrecisionCompletion.ClosedInterval,
+ SpectralCertificates.PrecisionCompletion.halfThreshold,
+ SpectralCertificates.PrecisionCompletion.onesCell._proof_10]
+project-deps SpectralCertificates.PrecisionCompletion.half_open_circle_boundary._proof_11 []
+project-deps SpectralCertificates.PrecisionCompletion.horizonBond._proof_12 [SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.Observation.prefix_mono]
+project-deps SpectralCertificates.PrecisionCompletion.horizonRelation._proof_11 [SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.Observation.behavior]
+project-deps SpectralCertificates.PrecisionCompletion.onesCell._proof_10 []
+project-deps SpectralCertificates.PrecisionCompletion.onesCell._sunfold [SpectralCertificates.PrecisionCompletion.Circle,
+ SpectralCertificates.PrecisionCompletion.onesCell,
+ SpectralCertificates.PrecisionCompletion.phase,
+ SpectralCertificates.PrecisionCompletion.onesCell._proof_10,
+ SpectralCertificates.PrecisionCompletion.onesCell.match_1]
+project-deps SpectralCertificates.PrecisionCompletion.onesCell.eq_1 [SpectralCertificates.PrecisionCompletion.Circle,
+ SpectralCertificates.PrecisionCompletion.onesCell]
+project-deps SpectralCertificates.PrecisionCompletion.onesCell.eq_2 [SpectralCertificates.PrecisionCompletion.Circle,
+ SpectralCertificates.PrecisionCompletion.onesCell,
+ SpectralCertificates.PrecisionCompletion.phase,
+ SpectralCertificates.PrecisionCompletion.onesCell._proof_10]
+project-deps SpectralCertificates.PrecisionCompletion.onesCell.match_1 []
+project-deps SpectralCertificates.PrecisionCompletion.phase.eq_1 [SpectralCertificates.PrecisionCompletion.Circle,
+ SpectralCertificates.PrecisionCompletion.phase]
+project-deps SpectralCertificates.PrecisionCompletion.phase_bounds._proof_10 []
+project-deps SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le._proof_28 []
+project-deps SpectralCertificates.PrecisionCompletion.prefix_iff_distance_le._proof_29 []
+project-deps SpectralCertificates.PrecisionCompletion.reconstruct_chart._proof_10 []
+project-deps SpectralCertificates.PrecisionCompletion.reconstruct_chart._proof_11 []
+project-deps SpectralCertificates.PrecisionCompletion.reconstruct_chart._proof_9 []
+project-deps SpectralCertificates.PrecisionCompletion.record._proof_7 []
+project-deps SpectralCertificates.PrecisionCompletion.record._proof_8 [SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level,
+ SpectralCertificates.PrecisionCompletion.bond,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1,
+ SpectralCertificates.PrecisionCompletion.record._proof_7]
+project-deps SpectralCertificates.PrecisionCompletion.record_injective._proof_10 []
+project-deps SpectralCertificates.PrecisionCompletion.record_injective._proof_9 []
+project-deps SpectralCertificates.PrecisionCompletion.tower._proof_4 [SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level,
+ SpectralCertificates.PrecisionCompletion.bond,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1]
+project-deps SpectralCertificates.PrecisionCompletion.tower._proof_5 [SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level,
+ SpectralCertificates.PrecisionCompletion.bond,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1]
+project-deps SpectralCertificates.PrecisionCompletion.tower._proof_6 [SpectralCertificates.PrecisionCardinality.cut,
+ SpectralCertificates.PrecisionCompletion.Level,
+ SpectralCertificates.PrecisionCompletion.bond,
+ SpectralCertificates.PrecisionCompletion.Level._proof_1]
 project-deps SpectralCertificates.PrecisionQuotient.coordinates._proof_1 []
 project-deps SpectralCertificates.PrecisionQuotient.coordinates.eq_1 [SpectralCertificates.DetectorLattice.interpret,
  SpectralCertificates.DetectorLattice.lattice,
@@ -11401,6 +12006,9 @@ project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertif
  _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_3,
  _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_4,
  _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.lift._proof_5]
+project-deps _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.onesCell.match_1.eq_1 [SpectralCertificates.PrecisionCompletion.onesCell.match_1]
+project-deps _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.onesCell.match_1.eq_2 [SpectralCertificates.PrecisionCompletion.onesCell.match_1]
+project-deps _private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.onesCell.match_1.splitter []
 project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.eq_1 [SpectralCertificates.Compression.wordReturn.match_1]
 project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.eq_2 [SpectralCertificates.Compression.wordReturn.match_1]
 project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.splitter []
