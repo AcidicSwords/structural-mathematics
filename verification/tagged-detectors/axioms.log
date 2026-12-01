@@ -1,0 +1,25 @@
+SpectralCertificates.TaggedDetectors.replay_tag.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2} {m : Type u_3}
+  {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [DecidableEq d] (n : ℕ)
+  (t : SpectralCertificates.TaggedDetectors.Tag ι m n) :
+  ↑(SpectralCertificates.TaggedDetectors.tagged A B n t) = ((List.map A (↑t).1).prod * B).col (↑t).2
+'SpectralCertificates.TaggedDetectors.replay_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.TaggedDetectors.exists_short_basis.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [IsDomain R]
+  [IsPrincipalIdealRing R] [IsLocalRing R] :
+  ∃ tags b,
+    ∀ (i : Fin (Module.finrank R ↥(SpectralCertificates.DetectorLattice.lattice A B))),
+      b i =
+        SpectralCertificates.TaggedDetectors.tagged A B
+          (Module.finrank R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (tags i)
+'SpectralCertificates.TaggedDetectors.exists_short_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.TaggedDetectors.tagged_span_certificate.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [DecidableEq d]
+  (tags : Finset (List ι × m)) :
+  let P := Submodule.span R ((fun p => ((List.map A p.1).prod * B).col p.2) '' ↑tags);
+  P = SpectralCertificates.DetectorLattice.lattice A B ↔
+    (∀ (j : m), B.col j ∈ P) ∧ ∀ (a : ι), ∀ v ∈ P, (A a).mulVecLin v ∈ P
+'SpectralCertificates.TaggedDetectors.tagged_span_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

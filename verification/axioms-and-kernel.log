@@ -1367,7 +1367,30 @@ SpectralCertificates.RankTests.probeHull_entry_bounds_iff.{u_1, u_2, u_3, u_4} {
   (∀ A ∈ SpectralCertificates.Compression.probeHull k S, ∀ (i : a) (j : b), bound i j ≤ v (A i j)) ↔
     ∀ A ∈ S, ∀ (i : a) (j : b), bound i j ≤ v (A i j)
 'SpectralCertificates.RankTests.probeHull_entry_bounds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kernel replay passed for 1009 project declarations over the pinned Mathlib.
+SpectralCertificates.TaggedDetectors.replay_tag.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2} {m : Type u_3}
+  {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [DecidableEq d] (n : ℕ)
+  (t : SpectralCertificates.TaggedDetectors.Tag ι m n) :
+  ↑(SpectralCertificates.TaggedDetectors.tagged A B n t) = ((List.map A (↑t).1).prod * B).col (↑t).2
+'SpectralCertificates.TaggedDetectors.replay_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.TaggedDetectors.exists_short_basis.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [IsDomain R]
+  [IsPrincipalIdealRing R] [IsLocalRing R] :
+  ∃ tags b,
+    ∀ (i : Fin (Module.finrank R ↥(SpectralCertificates.DetectorLattice.lattice A B))),
+      b i =
+        SpectralCertificates.TaggedDetectors.tagged A B
+          (Module.finrank R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (tags i)
+'SpectralCertificates.TaggedDetectors.exists_short_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.TaggedDetectors.tagged_span_certificate.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [DecidableEq d]
+  (tags : Finset (List ι × m)) :
+  let P := Submodule.span R ((fun p => ((List.map A p.1).prod * B).col p.2) '' ↑tags);
+  P = SpectralCertificates.DetectorLattice.lattice A B ↔
+    (∀ (j : m), B.col j ∈ P) ∧ ∀ (a : ι), ∀ v ∈ P, (A a).mulVecLin v ∈ P
+'SpectralCertificates.TaggedDetectors.tagged_span_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay passed for 1015 project declarations over the pinned Mathlib.
 project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._@.SpectralCertificates.CorpusAdmission._hyg.72 [_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_1._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_2._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_3._@.SpectralCertificates.CorpusAdmission._hyg.72,
@@ -3221,6 +3244,36 @@ project-deps SpectralCertificates.Switching.variants_subset_actual [SpectralCert
  SpectralCertificates.Switching.variants]
 project-deps SpectralCertificates.Switching.word_span_congr [SpectralCertificates.Switching.products,
  SpectralCertificates.Switching.word_span_congr._proof_1]
+project-deps SpectralCertificates.TaggedDetectors.Tag []
+project-deps SpectralCertificates.TaggedDetectors.exists_short_basis [SpectralCertificates.run,
+ SpectralCertificates.DetectorLattice.action,
+ SpectralCertificates.DetectorLattice.generated,
+ SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.seed,
+ SpectralCertificates.Horizon.local_horizon,
+ SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.TaggedDetectors.Tag,
+ SpectralCertificates.TaggedDetectors.tagged]
+project-deps SpectralCertificates.TaggedDetectors.replay_tag [SpectralCertificates.run,
+ SpectralCertificates.DetectorLattice.action,
+ SpectralCertificates.DetectorLattice.coe_run,
+ SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.run_eq_product_column,
+ SpectralCertificates.DetectorLattice.seed,
+ SpectralCertificates.TaggedDetectors.Tag,
+ SpectralCertificates.TaggedDetectors.tagged]
+project-deps SpectralCertificates.TaggedDetectors.tagged [SpectralCertificates.run,
+ SpectralCertificates.DetectorLattice.action,
+ SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.seed,
+ SpectralCertificates.TaggedDetectors.Tag]
+project-deps SpectralCertificates.TaggedDetectors.tagged_span_certificate [SpectralCertificates.run,
+ SpectralCertificates.run_mem,
+ SpectralCertificates.DetectorLattice.invariant,
+ SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.run_eq_product_column,
+ SpectralCertificates.DetectorLattice.seed,
+ SpectralCertificates.Horizon.wordValues]
 project-deps SpectralCertificates.dimension_plateau._proof_1 []
 project-deps SpectralCertificates.dimension_plateau._proof_2 []
 project-deps SpectralCertificates.dimension_plateau._proof_3 []
@@ -4847,6 +4900,12 @@ project-deps SpectralCertificates.Switching.rationalOrder.eq_1 [SpectralCertific
  SpectralCertificates.Switching.rationalOrder._proof_4]
 project-deps SpectralCertificates.Switching.unit_power_value._proof_5 []
 project-deps SpectralCertificates.Switching.word_span_congr._proof_1 []
+project-deps SpectralCertificates.TaggedDetectors.tagged.eq_1 [SpectralCertificates.run,
+ SpectralCertificates.DetectorLattice.action,
+ SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.seed,
+ SpectralCertificates.TaggedDetectors.Tag,
+ SpectralCertificates.TaggedDetectors.tagged]
 project-deps _private.SpectralCertificates.Core.0.SpectralCertificates.run.match_1.eq_1 [SpectralCertificates.run.match_1]
 project-deps _private.SpectralCertificates.Core.0.SpectralCertificates.run.match_1.eq_2 [SpectralCertificates.run.match_1]
 project-deps _private.SpectralCertificates.Core.0.SpectralCertificates.run.match_1.splitter []

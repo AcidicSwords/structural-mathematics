@@ -1,6 +1,6 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 241 named Lean theorems mapped to 39 records. A fresh Lean environment rechecked 1009 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 244 named Lean theorems mapped to 39 records. A fresh Lean environment rechecked 1015 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
@@ -648,7 +648,7 @@ Checked proofs include [uniform_ideal_transfer](../formal/SpectralCertificates/O
 
 [Written statement and proof, lines 217–339](../math/OBSERVATION.md?plain=1#L217-L339)
 Registered prerequisites include CO.01, CO.03.
-Checked proofs include [run_eq_product_column](../formal/SpectralCertificates/DetectorLattice.lean#L18) · [lattice_eq_span_columns](../formal/SpectralCertificates/DetectorLattice.lean#L27) · [finite_columns_exact](../formal/SpectralCertificates/DetectorLattice.lean#L57) · [invariant](../formal/SpectralCertificates/DetectorLattice.lean#L69) · [coe_run](../formal/SpectralCertificates/DetectorLattice.lean#L78) · [generated](../formal/SpectralCertificates/DetectorLattice.lean#L85) · [equivariant](../formal/SpectralCertificates/DetectorLattice.lean#L108) · [actual_future_horizon](../formal/SpectralCertificates/DetectorLattice.lean#L116) · [zero_rank_outputs](../formal/SpectralCertificates/DetectorLattice.lean#L127).
+Checked proofs include [run_eq_product_column](../formal/SpectralCertificates/DetectorLattice.lean#L18) · [lattice_eq_span_columns](../formal/SpectralCertificates/DetectorLattice.lean#L27) · [finite_columns_exact](../formal/SpectralCertificates/DetectorLattice.lean#L57) · [invariant](../formal/SpectralCertificates/DetectorLattice.lean#L69) · [coe_run](../formal/SpectralCertificates/DetectorLattice.lean#L78) · [generated](../formal/SpectralCertificates/DetectorLattice.lean#L85) · [equivariant](../formal/SpectralCertificates/DetectorLattice.lean#L108) · [actual_future_horizon](../formal/SpectralCertificates/DetectorLattice.lean#L116) · [zero_rank_outputs](../formal/SpectralCertificates/DetectorLattice.lean#L127) · [replay_tag](../formal/SpectralCertificates/TaggedDetectors.lean#L19) · [exists_short_basis](../formal/SpectralCertificates/TaggedDetectors.lean#L27) · [tagged_span_certificate](../formal/SpectralCertificates/TaggedDetectors.lean#L56).
 
 ### CO.05 · Effective finite observations, eventual constancy, and undecidability
 

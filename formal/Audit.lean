@@ -497,6 +497,13 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.RankTests.probeHull_entry_bounds_iff
 #print axioms SpectralCertificates.RankTests.probeHull_entry_bounds_iff
 
+#check SpectralCertificates.TaggedDetectors.replay_tag
+#print axioms SpectralCertificates.TaggedDetectors.replay_tag
+#check SpectralCertificates.TaggedDetectors.exists_short_basis
+#print axioms SpectralCertificates.TaggedDetectors.exists_short_basis
+#check SpectralCertificates.TaggedDetectors.tagged_span_certificate
+#print axioms SpectralCertificates.TaggedDetectors.tagged_span_certificate
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

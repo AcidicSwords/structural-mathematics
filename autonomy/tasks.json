@@ -1541,7 +1541,7 @@
       "depends_on": [
         "obs_lattice"
       ],
-      "status": "pending",
+      "status": "done",
       "contracts": [
         "CO.03",
         "CO.04",
@@ -1564,12 +1564,157 @@
         "Do not replace an actual tagged basis by an unbound matrix list or sampled closure.",
         "Do not infer polynomial bit complexity from a bounded number of span-extension rounds."
       ],
-      "evidence": [],
-      "declarations": [],
-      "statement_review": null,
-      "attempts": [],
+      "evidence": [
+        {
+          "path": "verification/tagged-detectors/run.log",
+          "sha256": "9da27d13cf28664dd41e0ea55cb4a0a8eaa9c562d0f62c5de6c9b9f9e14602d0"
+        },
+        {
+          "path": "verification/tagged-detectors/axioms.log",
+          "sha256": "4f27dc444a1b3aabe3a67776ab44f8468871428cb03ff0f9c38a1a979ec1b8d5"
+        }
+      ],
+      "declarations": [
+        "SpectralCertificates.TaggedDetectors.replay_tag",
+        "SpectralCertificates.TaggedDetectors.exists_short_basis",
+        "SpectralCertificates.TaggedDetectors.tagged_span_certificate"
+      ],
+      "statement_review": "Basis selection uses the residue module of the generated lattice. Zero rank gives an empty tag index. The integral membership condition detects the 4e₂ versus 8e₂ error at p=2; equality over the fraction field would miss it.",
+      "attempts": [
+        {
+          "status": "in_progress",
+          "summary": "Started the next research attempt.",
+          "evidence": [],
+          "declarations": [],
+          "statement_review": null,
+          "blocker": null,
+          "checkpoint": null,
+          "recorded_at": "2026-12-01T06:43:11.516569+00:00"
+        },
+        {
+          "status": "done",
+          "summary": "Selected a basis of exactly the intrinsic rank from bounded chronological source tags and proved a two-sided seed and closure criterion for the span of submitted tags.",
+          "evidence": [
+            {
+              "path": "verification/tagged-detectors/run.log",
+              "sha256": "9da27d13cf28664dd41e0ea55cb4a0a8eaa9c562d0f62c5de6c9b9f9e14602d0"
+            },
+            {
+              "path": "verification/tagged-detectors/axioms.log",
+              "sha256": "4f27dc444a1b3aabe3a67776ab44f8468871428cb03ff0f9c38a1a979ec1b8d5"
+            }
+          ],
+          "declarations": [
+            "SpectralCertificates.TaggedDetectors.replay_tag",
+            "SpectralCertificates.TaggedDetectors.exists_short_basis",
+            "SpectralCertificates.TaggedDetectors.tagged_span_certificate"
+          ],
+          "statement_review": "Basis selection uses the residue module of the generated lattice. Zero rank gives an empty tag index. The integral membership condition detects the 4e₂ versus 8e₂ error at p=2; equality over the fraction field would miss it.",
+          "blocker": null,
+          "checkpoint": {
+            "specification": "acb6fe2f884dba492ac0d3a6512938d73fc25fff509b0f6550152f54745ce45f",
+            "evidence": {
+              "verification/tagged-detectors/run.log": "9da27d13cf28664dd41e0ea55cb4a0a8eaa9c562d0f62c5de6c9b9f9e14602d0",
+              "verification/tagged-detectors/axioms.log": "4f27dc444a1b3aabe3a67776ab44f8468871428cb03ff0f9c38a1a979ec1b8d5"
+            },
+            "sources": {
+              "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+              "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+              "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+              "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+              "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+              "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+              "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+              "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+              "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+              "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+              "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+              "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+              "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+              "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+              "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+              "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+              "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+              "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+              "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+              "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+              "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+              "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+              "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+              "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+              "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+              "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+              "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+            },
+            "completion_review": "ffa0f2f1b0c5179bcadb395749a758488693ece5c9f414da3f8d9e3b891bf694",
+            "deliverables": {
+              "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+              "docs/research/obs_tagged_basis.md": "d7c231a48c79912b628fef68d12159147375739ebc1aa2fcc4230b0c2e65c82e"
+            },
+            "declarations": {
+              "SpectralCertificates.TaggedDetectors.replay_tag": "e9e40880657a69365672316bcecdb2f9596b4aef3ba863eaf46f1578d81aaefc",
+              "SpectralCertificates.TaggedDetectors.exists_short_basis": "f1a791cdc3bb8882f55a16441b091228aaf9062609c6345c11061cca01dc9338",
+              "SpectralCertificates.TaggedDetectors.tagged_span_certificate": "0cfd6c88301386e3d6a106ba8098aa9987e868597d51d21e4504295f7abd0ffc"
+            },
+            "dependencies": {
+              "obs_lattice": "8bea66f2504282541c774fadddf917dbd159fa451d58d7235bffcda6b210058b"
+            }
+          },
+          "recorded_at": "2026-12-01T06:49:03.676411+00:00"
+        }
+      ],
       "blocker": null,
-      "requires_new_declarations": true
+      "requires_new_declarations": true,
+      "summary": "Selected a basis of exactly the intrinsic rank from bounded chronological source tags and proved a two-sided seed and closure criterion for the span of submitted tags.",
+      "checkpoint": {
+        "specification": "acb6fe2f884dba492ac0d3a6512938d73fc25fff509b0f6550152f54745ce45f",
+        "evidence": {
+          "verification/tagged-detectors/run.log": "9da27d13cf28664dd41e0ea55cb4a0a8eaa9c562d0f62c5de6c9b9f9e14602d0",
+          "verification/tagged-detectors/axioms.log": "4f27dc444a1b3aabe3a67776ab44f8468871428cb03ff0f9c38a1a979ec1b8d5"
+        },
+        "sources": {
+          "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+          "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+          "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+          "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+          "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+          "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+          "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+          "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+          "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+          "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+          "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+          "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+          "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+          "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+          "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+          "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+          "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+          "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+          "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+          "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+          "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+          "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+          "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+          "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+          "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+          "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+          "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+        },
+        "completion_review": "ffa0f2f1b0c5179bcadb395749a758488693ece5c9f414da3f8d9e3b891bf694",
+        "deliverables": {
+          "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+          "docs/research/obs_tagged_basis.md": "d7c231a48c79912b628fef68d12159147375739ebc1aa2fcc4230b0c2e65c82e"
+        },
+        "declarations": {
+          "SpectralCertificates.TaggedDetectors.replay_tag": "e9e40880657a69365672316bcecdb2f9596b4aef3ba863eaf46f1578d81aaefc",
+          "SpectralCertificates.TaggedDetectors.exists_short_basis": "f1a791cdc3bb8882f55a16441b091228aaf9062609c6345c11061cca01dc9338",
+          "SpectralCertificates.TaggedDetectors.tagged_span_certificate": "0cfd6c88301386e3d6a106ba8098aa9987e868597d51d21e4504295f7abd0ffc"
+        },
+        "dependencies": {
+          "obs_lattice": "8bea66f2504282541c774fadddf917dbd159fa451d58d7235bffcda6b210058b"
+        }
+      }
     },
     {
       "id": "obs_precision_quotient",

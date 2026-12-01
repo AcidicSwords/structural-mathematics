@@ -77,7 +77,7 @@
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 1009,
+  "kernel_replayed_library_declarations": 1015,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -88,7 +88,7 @@
   ],
   "reviewed_files": {
     "docs/contract_scope.json": "5bca37d3bde5ec45078eb52a9bf800c1dc619b95264e3124c2a79e72cb46f4ac",
-    "docs/proof_reviews.json": "b47bc957d2020f6766480867ba4e7724fcf307094db8f537f015d423baf449b9",
+    "docs/proof_reviews.json": "6899ba9ba21ff2e047b4529830a59ea57ba40645ab8740bf6debf1e173ea4c04",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
     "evidence/corpus/mod8.request": "8c9a32a22d8d908233a1fc0fbd4b191f4ec44c563ec076a600ee69476ba2808a",
@@ -97,7 +97,7 @@
     "evidence/research_calculus_results.json": "25b638c8377937450fe0c18131a5e178345b7d08a9590409c05bf535d17730b8",
     "evidence/research_macro.co03": "417eba95a46674496a015b570ab1a5e4cc0d6046b3badabdf2e948941294c80a",
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
-    "formal/Audit.lean": "ea04799402c2b3aaad8b7a6206d94399a68af9999e0998fabdeae5b543c72370",
+    "formal/Audit.lean": "81fabbfb62863d39e993ef4b5fa8d9286ba26ac8fd260e0e75b9455ec094619b",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
     "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
@@ -121,9 +121,10 @@
     "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
     "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
     "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+    "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "f43cd32569d1012769d50314c805afe674e829b0bf7f023ee4bfd1455f335bf5",
+    "formal/SpectralCertificates/Workbench.lean": "0506af1c2dd00ec6cd8a74ae6565f5c86288e6e5faa287b92c036825084ad216",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1462,6 +1463,17 @@
         "verification/matrix-rank-tests/axioms.log"
       ],
       "boundaries": "Both directions use the same joint probe. Rank-deficient source lattices are included, and the entrywise boundedness statement requires a nonempty probe type. The separate FI.05 orbit-horizon claim retains its own prerequisites."
+    },
+    "TaggedDetectors": {
+      "coverage": "Selected a basis of exactly the intrinsic rank from bounded chronological source tags and proved a two-sided seed and closure criterion for the span of submitted tags.",
+      "implementation": [
+        "formal/SpectralCertificates/TaggedDetectors.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/obs_tagged_basis.md",
+        "verification/tagged-detectors/axioms.log"
+      ],
+      "boundaries": "Basis selection uses the residue module of the generated lattice. Zero rank gives an empty tag index. The integral membership condition detects the 4e₂ versus 8e₂ error at p=2; equality over the fraction field would miss it."
     }
   },
   "declarations": [
@@ -7549,6 +7561,96 @@
         "SpectralCertificates.Compression.le_probeHull",
         "SpectralCertificates.Compression.mem_probeHull",
         "SpectralCertificates.Compression.probeHull"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TaggedDetectors.replay_tag",
+      "contract_ids": [
+        "CO.03",
+        "CO.04"
+      ],
+      "group": "TaggedDetectors",
+      "file": "formal/SpectralCertificates/TaggedDetectors.lean",
+      "lines": [
+        19,
+        21
+      ],
+      "statement_review": "The restricted detector at the submitted chronological tag is exactly the indicated output column of the source word product.",
+      "elaborated_type": "SpectralCertificates.TaggedDetectors.replay_tag.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2} {m : Type u_3}\n  {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [DecidableEq d] (n : ℕ)\n  (t : SpectralCertificates.TaggedDetectors.Tag ι m n) :\n  ↑(SpectralCertificates.TaggedDetectors.tagged A B n t) = ((List.map A (↑t).1).prod * B).col (↑t).2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.DetectorLattice.action",
+        "SpectralCertificates.DetectorLattice.coe_run",
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.DetectorLattice.run_eq_product_column",
+        "SpectralCertificates.DetectorLattice.seed",
+        "SpectralCertificates.TaggedDetectors.Tag",
+        "SpectralCertificates.TaggedDetectors.tagged"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TaggedDetectors.exists_short_basis",
+      "contract_ids": [
+        "CO.03",
+        "CO.04"
+      ],
+      "group": "TaggedDetectors",
+      "file": "formal/SpectralCertificates/TaggedDetectors.lean",
+      "lines": [
+        27,
+        51
+      ],
+      "statement_review": "For an integral local PID matrix family, a basis indexed by Fin of the intrinsic detector rank can be selected from actual tags strictly shorter than that rank, using the residue module of the lattice itself.",
+      "elaborated_type": "SpectralCertificates.TaggedDetectors.exists_short_basis.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}\n  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [IsDomain R]\n  [IsPrincipalIdealRing R] [IsLocalRing R] :\n  ∃ tags b,\n    ∀ (i : Fin (Module.finrank R ↥(SpectralCertificates.DetectorLattice.lattice A B))),\n      b i =\n        SpectralCertificates.TaggedDetectors.tagged A B\n          (Module.finrank R ↥(SpectralCertificates.DetectorLattice.lattice A B)) (tags i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.DetectorLattice.action",
+        "SpectralCertificates.DetectorLattice.generated",
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.DetectorLattice.seed",
+        "SpectralCertificates.Horizon.local_horizon",
+        "SpectralCertificates.Horizon.wordValues",
+        "SpectralCertificates.TaggedDetectors.Tag",
+        "SpectralCertificates.TaggedDetectors.tagged"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TaggedDetectors.tagged_span_certificate",
+      "contract_ids": [
+        "CO.03",
+        "CO.04"
+      ],
+      "group": "TaggedDetectors",
+      "file": "formal/SpectralCertificates/TaggedDetectors.lean",
+      "lines": [
+        56,
+        74
+      ],
+      "statement_review": "The integral span of any finite list of actual source columns equals the detector lattice exactly when it contains every initial output column and is preserved by all one-step source matrices.",
+      "elaborated_type": "SpectralCertificates.TaggedDetectors.tagged_span_certificate.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}\n  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [DecidableEq d]\n  (tags : Finset (List ι × m)) :\n  let P := Submodule.span R ((fun p => ((List.map A p.1).prod * B).col p.2) '' ↑tags);\n  P = SpectralCertificates.DetectorLattice.lattice A B ↔\n    (∀ (j : m), B.col j ∈ P) ∧ ∀ (a : ι), ∀ v ∈ P, (A a).mulVecLin v ∈ P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.run_mem",
+        "SpectralCertificates.DetectorLattice.invariant",
+        "SpectralCertificates.DetectorLattice.lattice",
+        "SpectralCertificates.DetectorLattice.run_eq_product_column",
+        "SpectralCertificates.DetectorLattice.seed",
+        "SpectralCertificates.Horizon.wordValues"
       ]
     },
     {

@@ -2,7 +2,7 @@
 
 ## Current position
 
-8 of 20 required tasks have current evidence. The latest verified task is `op_rank_factorization`. The next task is `obs_tagged_basis`.
+9 of 20 required tasks have current evidence. The latest verified task is `obs_tagged_basis`. The next task is `op_optimal_alphabet`.
 
 Work on `research/operator-observation` starts from public main at `40b196ca7e1fddf12b9b2406ef10e874c71c9b49`, which contains the required baseline `92c5680ffe010ec4654631b7dacca86b510c63b1`. The release verifier checked all 166 original files. The pinned Lean, Mathlib and SymPy versions are unchanged.
 
@@ -15,14 +15,15 @@ Work on `research/operator-observation` starts from public main at `40b196ca7e1f
 - **research_macro_generation**. Generated and replayed an observed two-step macro from its four declared assumptions. Proved conservative extension and the residual-support law for checked macros, and applied the serialized trace to the parsed CO.03 source. [Record](records/research_macro_generation.json)
 - **research_planner_soundness**. Established replay in both directions against paid walks, proved their semantic preservation and a global lower bound through potential_path, and connected feasible, minimum and unreachability verdicts to the actual serialized observation request. [Record](records/research_planner_soundness.json)
 - **obs_lattice**. Constructed the actual integral span of all source-word columns, its restricted dynamics, generation, finite search window, and equivariant interpretation. Derived its strict-rank horizon at every ideal, including rank zero. [Record](records/obs_lattice.json)
+- **obs_tagged_basis**. Selected a basis of exactly the intrinsic rank from bounded chronological source tags and proved a two-sided seed and closure criterion for the span of submitted tags. [Record](records/obs_tagged_basis.json)
 - **op_rank_factorization**. Proved that rank at most k is exactly rectangular factorization through k rows, including zero and padded factors. Converted finite PID trace and valuation separation to intrinsic rank tests and established hull saturation at the smaller matrix dimension. [Record](records/op_rank_factorization.json)
 
 ## Evidence and continuation
 
-Both directions use the same joint probe. Rank-deficient source lattices are included, and the entrywise boundedness statement requires a nonempty probe type. The separate FI.05 orbit-horizon claim retains its own prerequisites.
+Basis selection uses the residue module of the generated lattice. Zero rank gives an empty tag index. The integral membership condition detects the 4e₂ versus 8e₂ error at p=2; equality over the fraction field would miss it.
 
-The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/matrix-rank-tests/run.log) · [Reviewed types and axioms](../verification/matrix-rank-tests/axioms.log) · [Declaration ledger](../docs/workbench_ledger.json)
+The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/tagged-detectors/run.log) · [Reviewed types and axioms](../verification/tagged-detectors/axioms.log) · [Declaration ledger](../docs/workbench_ledger.json)
 
-Select the next live task among tagged detector bases and optimal finite-field shared-probe alphabets.
+Use this actual tagged coordinate basis in the image quotient, checking loss of information only at the requested ideal.
 
 Run `python tools/research.py check` and `python tools/research.py next` for the live task and its criteria. The four optional frontiers remain separately scheduled.
