@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 834 named Lean theorems mapped to 57 records. A fresh Lean environment rechecked 4511 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 874 named Lean theorems mapped to 57 records. A fresh Lean environment rechecked 4650 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-36 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+37 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -181,11 +181,11 @@ Checked proofs include [critical_spectral_attainment](../formal/SpectralCertific
 
 ### SC.04 · Trace-only separation and the small-characteristic obstruction
 
-**Partial.** The original pIₚ family has exact optimal rate one at every prime, its order-n+1 traces never attain this rate at finite positive length, and its determinants attain it. The full large-prime trace test, bounded all-prime zero-rate trace test and exterior-power method require separate proofs.
+**Principal statement checked.** The large-prime real trace test, its attained excess, the actual exterior-power method, the bounded all-prime trace criteria for zero and rational weights, and correctness and size of the retained-word bases are proved. The pIₚ example gives the exact D+1 lower bound at charge 1+1/D. A refinement proof for the Python pivot implementation and a complete bit-operation cost model remain separate.
 
 [Written statement and proof, lines 66–75](../research/spectral_certificates/math/THEORY.md?plain=1#L66-L75)
 Registered prerequisites include SC.02, SC.03.
-Checked proofs include [prime_scalar_live](../formal/SpectralCertificates/SpectralReduction.lean#L164) · [prime_scalar_profile](../formal/SpectralCertificates/SpectralReduction.lean#L185) · [prime_scalar_trace_gap](../formal/SpectralCertificates/SpectralReduction.lean#L200) · [prime_scalar_rate](../formal/SpectralCertificates/SpectralReduction.lean#L213).
+Checked proofs include [coefficient_trace_sum](../formal/SpectralCertificates/MatrixNewton.lean#L103) · [trace_halfspaces](../formal/SpectralCertificates/LargePrimeTrace.lean#L141) · [real_trace_attainment](../formal/SpectralCertificates/LargePrimeTrace.lean#L154) · [rational_bounded_iff_short_traces](../formal/SpectralCertificates/IntegralTrace.lean#L245) · [bounded_iff_short_traces](../formal/SpectralCertificates/IntegralTrace.lean#L269) · [prime_scalar_first_violation](../formal/SpectralCertificates/IntegralTrace.lean#L298) · [exterior_halfspaces](../formal/SpectralCertificates/ExteriorObservation.lean#L200) · [large_prime_search](../formal/SpectralCertificates/TraceSearch.lean#L302) · [exterior_search](../formal/SpectralCertificates/TraceSearch.lean#L310) · [replayed_cut](../formal/SpectralCertificates/TraceSearch.lean#L333).
 
 ### SC.05 · One prime-independent count-graded chart
 

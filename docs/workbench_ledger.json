@@ -274,11 +274,23 @@
       "SpectralCertificates.SupportingNormal.perturbation_bit_bounds",
       "SpectralCertificates.SupportingNormal.PrimitiveCounts.primitive_failure",
       "SpectralCertificates.SpectralEnvelope.critical_spectral_attainment"
+    ],
+    "SC.04": [
+      "SpectralCertificates.MatrixNewton.coefficient_trace_sum",
+      "SpectralCertificates.LargePrimeTrace.trace_halfspaces",
+      "SpectralCertificates.LargePrimeTrace.real_trace_attainment",
+      "SpectralCertificates.ExteriorObservation.exterior_halfspaces",
+      "SpectralCertificates.IntegralTrace.bounded_iff_short_traces",
+      "SpectralCertificates.IntegralTrace.rational_bounded_iff_short_traces",
+      "SpectralCertificates.IntegralTrace.prime_scalar_first_violation",
+      "SpectralCertificates.TraceSearch.large_prime_search",
+      "SpectralCertificates.TraceSearch.exterior_search",
+      "SpectralCertificates.TraceSearch.replayed_cut"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 4511,
+  "kernel_replayed_library_declarations": 4650,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -288,8 +300,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "9103aaf2454d316ee838af2c6293ec2380fb1d0de415e8f80100f974bcd99bac",
-    "docs/proof_reviews.json": "37065b2eee6aff2ab1a0eda1aee9876d2ae89dd009a9f618ed360842673b6e19",
+    "docs/contract_scope.json": "fe393a2e56c9bef78adc61f768d90e894614032bb2f99b9a0ebe01a1e8a7d84f",
+    "docs/proof_reviews.json": "331d069ecab80eae52f98f8afee21f6ec7d5a7c0d905041aa2f0d2e754896abe",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
@@ -301,7 +313,7 @@
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
     "examples/compiler/shared_probe.json": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
     "examples/compiler/two_mode.json": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
-    "formal/Audit.lean": "aa6492a87dd6c335c3e5746e19749e4c4a01d59e721dd078e44212fa41ebd4f4",
+    "formal/Audit.lean": "af0a0e624029b73e3fdd5b1045cee0e1dd26e273c0f5b48407abdb44f91c783e",
     "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
@@ -323,6 +335,7 @@
     "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
     "formal/SpectralCertificates/DigitInteractions.lean": "1868d7ac10fbfdb188384332b0cc53113f73a2f798ac59cbc43da70fc1672aac",
     "formal/SpectralCertificates/ExecutorCoordinates.lean": "e731776b56de68489ccd63dbe92ba5b9c8120191008e9e03cdd2e2361ed94d50",
+    "formal/SpectralCertificates/ExteriorObservation.lean": "89f3187855852d3d8dacaf51c52df244a6cb5f8a40641649d44199d3330e8003",
     "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
     "formal/SpectralCertificates/FiniteResidueProfile.lean": "4a0ea99e98dbc96023be232802a2e88726308ce4d34eef963c0f94b098d2673c",
     "formal/SpectralCertificates/FiniteScale.lean": "c12ebdf0ea9f1d039468bd21e0cea8e206d2809c5066905af16883b12e4d8035",
@@ -332,10 +345,13 @@
     "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
     "formal/SpectralCertificates/HomogeneousOracle.lean": "0798cd2c170c019a2b3230c465a7308ddc19bb0b1d1f5a6129feb6bad161f6ac",
     "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+    "formal/SpectralCertificates/IntegralTrace.lean": "ff3ef771ca1b96df8cb4f4b4cd775b9ce847ecdfd32f5e30e7c63483414a7e35",
     "formal/SpectralCertificates/InteractionCollapse.lean": "f5bd6ed138823dff9ab51fa75d0cfada13d7cd4814eb6546f5c37961e84166e5",
     "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
     "formal/SpectralCertificates/KroneckerIdentity.lean": "696e13826fa1d022ade421c4c546e6b7a17e9f19ea1f98cedb871b6252201669",
+    "formal/SpectralCertificates/LargePrimeTrace.lean": "eb5501314c1b9543beb6fb569c9edb3a186d2d6f900399ab142b94a466cc1ee3",
     "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+    "formal/SpectralCertificates/MatrixNewton.lean": "86730f9c3994f16fe904ed288091445221a397a0d624b036727f33fe263b1b39",
     "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
     "formal/SpectralCertificates/MatrixUnitPaths.lean": "884c016ecde4f5bbbe3d90c492dcbca18da16aae5bc9a519df896488f586b962",
     "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
@@ -369,9 +385,10 @@
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/TensorMoments.lean": "ab56c08800bfa64b022591d8a6e0f5e429a46f5ebafdea6f0d252017ba39229f",
+    "formal/SpectralCertificates/TraceSearch.lean": "50a71b6cdc9c5b92691437957305328087575b26393480dc6fd3dcb1345dd550",
     "formal/SpectralCertificates/ValuationProfile.lean": "d2a3c869ce725695c67aad67c45469488dddc5c092a00db5be477385ea8f14d6",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "031b7abe48ec2588c9c2915827b995f289cb96d022e38e926459122312372606",
+    "formal/SpectralCertificates/Workbench.lean": "bc611f923e451e0772d8d50e0be1ae4de1354491d44f4058ab911fccae665d7c",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -2168,6 +2185,56 @@
       ],
       "examples_and_checks": [
         "formal/SpectralCertificates/CriticalRecovery.lean"
+      ]
+    },
+    "MatrixNewton": {
+      "coverage": "Integral Newton identities on actual matrices and the prime-dependent valuation bounds for the ordinary power traces.",
+      "boundaries": "The short full-space trace criterion uses characteristic zero or residue characteristic greater than dimension. The logarithmic window uses an additive valuation extending the rational p-adic order.",
+      "implementation": [
+        "formal/SpectralCertificates/MatrixNewton.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/MatrixNewton.lean"
+      ]
+    },
+    "LargePrimeTrace": {
+      "coverage": "Proves the large-prime real trace halfspaces, with an actual short maximizing trace, directly from the critical chart of the original family.",
+      "boundaries": "The carrier is a finite rational matrix family at p>d. The conclusion about real attainment requires a nonnilpotent family.",
+      "implementation": [
+        "formal/SpectralCertificates/LargePrimeTrace.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/LargePrimeTrace.lean"
+      ]
+    },
+    "IntegralTrace": {
+      "coverage": "Gives explicit ordinary-trace word bounds for arbitrary primes at zero and rational weights. Proves necessary linear dependence on the denominator for a fixed source.",
+      "boundaries": "The all-prime bound with rational input grows with the numerical common denominator. No bound on the bit complexity of an acquisition implementation follows from this horizon.",
+      "implementation": [
+        "formal/SpectralCertificates/IntegralTrace.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/IntegralTrace.lean"
+      ]
+    },
+    "ExteriorObservation": {
+      "coverage": "Constructs exterior matrices from their selected minors, proves Cauchy–Binet, and recovers the original short coefficients as exterior traces at every prime.",
+      "boundaries": "The k-th exterior representation has dimension binom(d,k). Its use as a separation method is finite with an explicit representation size.",
+      "implementation": [
+        "formal/SpectralCertificates/ExteriorObservation.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/ExteriorObservation.lean"
+      ]
+    },
+    "TraceSearch": {
+      "coverage": "Proves the mathematical retained-word basis algorithm for weighted rational source separation, its tag bounds and the actual witness associated with a rejected test.",
+      "boundaries": "A step retains independent original words spanning the integral candidate module. Specific machine instructions for choosing those basis tags and the bit costs of the historical Python implementation remain outside this proof.",
+      "implementation": [
+        "formal/SpectralCertificates/TraceSearch.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/TraceSearch.lean"
       ]
     }
   },
@@ -26471,6 +26538,1114 @@
         "SpectralCertificates.CriticalRecovery.recover",
         "SpectralCertificates.CriticalRecovery.source_membership",
         "SpectralCertificates.CriticalRecovery.sharp_source_replay._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixNewton.coefficient_trace_sum",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "MatrixNewton",
+      "file": "formal/SpectralCertificates/MatrixNewton.lean",
+      "lines": [
+        103,
+        114
+      ],
+      "statement_review": "For every k≤d, the k-th lower coefficient of the actual characteristic polynomial satisfies the integral Newton identity with traces of the first k powers.",
+      "elaborated_type": "SpectralCertificates.MatrixNewton.coefficient_trace_sum.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} [Nontrivial R]\n  (A : Matrix (Fin d) (Fin d) R) (k : ℕ) (hk : k ≤ d) :\n  ↑k * A.charpoly.coeff (d - k) = -∑ j ∈ Finset.range k, A.charpoly.coeff (d - j) * (A ^ (k - j)).trace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "_private.SpectralCertificates.MatrixNewton.0.SpectralCertificates.MatrixNewton.reverse_newton"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixNewton.trace_power_iff",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "MatrixNewton",
+      "file": "formal/SpectralCertificates/MatrixNewton.lean",
+      "lines": [
+        120,
+        140
+      ],
+      "statement_review": "If each integer from one through d is nonzero in a field, a d-dimensional matrix is nonnilpotent exactly when one of its first d powers has nonzero trace.",
+      "elaborated_type": "SpectralCertificates.MatrixNewton.trace_power_iff.{u_2} {d : ℕ} {K : Type u_2} [Field K] (A : Matrix (Fin d) (Fin d) K)\n  (regular : ∀ (k : ℕ), 0 < k → k ≤ d → ↑k ≠ 0) : (∃ i, 0 < i ∧ i ≤ d ∧ (A ^ i).trace ≠ 0) ↔ ¬IsNilpotent A",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixNewton.coefficient_trace_sum",
+        "SpectralCertificates.SpectralWords.lower_coefficient_iff",
+        "SpectralCertificates.MatrixNewton.trace_power_iff._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixNewton.trace_power_of_large_characteristic",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "MatrixNewton",
+      "file": "formal/SpectralCertificates/MatrixNewton.lean",
+      "lines": [
+        144,
+        152
+      ],
+      "statement_review": "In characteristic zero or characteristic greater than d the ordinary power traces through d detect nonnilpotence.",
+      "elaborated_type": "SpectralCertificates.MatrixNewton.trace_power_of_large_characteristic.{u_2} {d : ℕ} {K : Type u_2} [Field K] (p : ℕ)\n  [CharP K p] (hd : p = 0 ∨ d < p) (A : Matrix (Fin d) (Fin d) K) :\n  (∃ i, 0 < i ∧ i ≤ d ∧ (A ^ i).trace ≠ 0) ↔ ¬IsNilpotent A",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixNewton.trace_power_iff"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixNewton.short_trace_iff",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "MatrixNewton",
+      "file": "formal/SpectralCertificates/MatrixNewton.lean",
+      "lines": [
+        156,
+        171
+      ],
+      "statement_review": "Over a field of characteristic zero or greater than d, a family fails joint nilpotence exactly when an actual word of positive length at most d² has nonzero full trace.",
+      "elaborated_type": "SpectralCertificates.MatrixNewton.short_trace_iff.{u_2, u_3} {d : ℕ} {K : Type u_2} {ι : Type u_3} [Field K] (p : ℕ)\n  [CharP K p] (hp : p = 0 ∨ d < p) (A : ι → Matrix (Fin d) (Fin d) K) :\n  (¬∃ N, ∀ (w : List ι), N ≤ w.length → (List.map A w).prod = 0) ↔\n    ∃ w, 0 < w.length ∧ w.length ≤ d ^ 2 ∧ (List.map A w).prod.trace ≠ 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixNewton.trace_power_of_large_characteristic",
+        "SpectralCertificates.SpectralWords.lower_coefficient_iff",
+        "SpectralCertificates.SpectralWords.short_spectral_word",
+        "SpectralCertificates.SpectralWords.WordHorizon.short_matrix_trace"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixNewton.Valuation.small_power_trace",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "MatrixNewton",
+      "file": "formal/SpectralCertificates/MatrixNewton.lean",
+      "lines": [
+        196,
+        228
+      ],
+      "statement_review": "If the residual matrix is nonnilpotent, some actual integral power among the first d has a trace of valuation at most floor(logₚ d).",
+      "elaborated_type": "SpectralCertificates.MatrixNewton.Valuation.small_power_trace.{u_1} {K : Type u_1} [Field K] {d : ℕ}\n  (v : AddValuation K (WithTop ℚ)) (p : ℕ) [Fact (Nat.Prime p)] (ι : ℚ →+* K)\n  (hi : ∀ (q : ℚ), v (ι q) = (SpectralCertificates.Switching.rationalOrder p) q)\n  (B : Matrix (Fin d) (Fin d) ↥(SpectralCertificates.Switching.integers v))\n  (live : ¬IsNilpotent (B.map ⇑(IsLocalRing.residue ↥(SpectralCertificates.Switching.integers v)))) :\n  ∃ j, 0 < j ∧ j ≤ d ∧ v ↑(B ^ j).trace ≤ ↑↑(Nat.log p d)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixNewton.coefficient_trace_sum",
+        "SpectralCertificates.SpectralWords.lower_coefficient_iff",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.rationalOrder",
+        "_private.SpectralCertificates.MatrixNewton.0.SpectralCertificates.MatrixNewton.Valuation.natural_order",
+        "SpectralCertificates.MatrixNewton.Valuation.small_power_trace._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixNewton.Valuation.power_trace_window",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "MatrixNewton",
+      "file": "formal/SpectralCertificates/MatrixNewton.lean",
+      "lines": [
+        250,
+        256
+      ],
+      "statement_review": "If a specified N-th matrix power survives as nonnilpotent in the residue field, the actual ambient trace of a power Nj, with 1≤j≤d, has valuation at most floor(logₚ d).",
+      "elaborated_type": "SpectralCertificates.MatrixNewton.Valuation.power_trace_window.{u_1} {K : Type u_1} [Field K] {d : ℕ}\n  (v : AddValuation K (WithTop ℚ)) (p : ℕ) [Fact (Nat.Prime p)] (ι : ℚ →+* K)\n  (hi : ∀ (q : ℚ), v (ι q) = (SpectralCertificates.Switching.rationalOrder p) q)\n  (B : Matrix (Fin d) (Fin d) ↥(SpectralCertificates.Switching.integers v)) (N : ℕ)\n  (live : ¬IsNilpotent ((B ^ N).map ⇑(IsLocalRing.residue ↥(SpectralCertificates.Switching.integers v)))) :\n  ∃ j, 0 < j ∧ j ≤ d ∧ v (B.map ⇑(SpectralCertificates.Switching.integers v).subtype ^ (N * j)).trace ≤ ↑↑(Nat.log p d)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.rationalOrder",
+        "SpectralCertificates.MatrixNewton.Valuation.small_power_trace",
+        "_private.SpectralCertificates.MatrixNewton.0.SpectralCertificates.MatrixNewton.Valuation.trace_in_field"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixNewton.Valuation.ramified_trace_window",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "MatrixNewton",
+      "file": "formal/SpectralCertificates/MatrixNewton.lean",
+      "lines": [
+        261,
+        271
+      ],
+      "statement_review": "In the specified ramified field of the rational source, the logarithmic power-trace bound holds after every N from the nonnilpotence of the original residue matrix.",
+      "elaborated_type": "SpectralCertificates.MatrixNewton.Valuation.ramified_trace_window {d : ℕ} (p : ℕ) [Fact (Nat.Prime p)] (D : ℕ) (t : ℚ)\n  (B :\n    Matrix (Fin d) (Fin d)\n      ↥(SpectralCertificates.Switching.integers\n          (SpectralCertificates.RamifiedValuation.valuation p\n            (SpectralCertificates.RamifiedValuation.RateField p D t))))\n  (live :\n    ¬IsNilpotent\n        (B.map\n          ⇑(IsLocalRing.residue\n              ↥(SpectralCertificates.Switching.integers\n                  (SpectralCertificates.RamifiedValuation.valuation p\n                    (SpectralCertificates.RamifiedValuation.RateField p D t))))))\n  (N : ℕ) :\n  let F := SpectralCertificates.RamifiedValuation.RateField p D t;\n  let u := SpectralCertificates.RamifiedValuation.valuation p F;\n  ∃ j, 0 < j ∧ j ≤ d ∧ u (B.map ⇑(SpectralCertificates.Switching.integers u).subtype ^ (N * j)).trace ≤ ↑↑(Nat.log p d)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.RamifiedValuation.RateField",
+        "SpectralCertificates.RamifiedValuation.fieldAtNumberField",
+        "SpectralCertificates.RamifiedValuation.valuation",
+        "SpectralCertificates.RamifiedValuation.valuation_rational",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.MatrixNewton.Valuation.power_trace_window",
+        "_private.SpectralCertificates.MatrixNewton.0.SpectralCertificates.MatrixNewton.Valuation.residual_power"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.LargePrimeTrace.residue_characteristic",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "LargePrimeTrace",
+      "file": "formal/SpectralCertificates/LargePrimeTrace.lean",
+      "lines": [
+        14,
+        25
+      ],
+      "statement_review": "The residue field of the specified normalized p-adic valuation on the number field has characteristic p.",
+      "elaborated_type": "SpectralCertificates.LargePrimeTrace.residue_characteristic.{u_1} (p : ℕ) [hp : Fact (Nat.Prime p)] (K : Type u_1)\n  [Field K] [NumberField K] :\n  CharP\n    (IsLocalRing.ResidueField\n      ↥(SpectralCertificates.Switching.integers (SpectralCertificates.RamifiedValuation.valuation p K)))\n    p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.RamifiedValuation.valuation",
+        "SpectralCertificates.RamifiedValuation.valuation_prime",
+        "SpectralCertificates.Switching.integers",
+        "_private.SpectralCertificates.SpectralEndpoint.0.SpectralCertificates.SpectralEndpoint.integral_unit_order"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.LargePrimeTrace.critical_trace_attainment",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "LargePrimeTrace",
+      "file": "formal/SpectralCertificates/LargePrimeTrace.lean",
+      "lines": [
+        34,
+        87
+      ],
+      "statement_review": "For p>d, a live source with rational weights admits a least shift of bounded denominator and a nonzero trace of an actual short word attaining it.",
+      "elaborated_type": "SpectralCertificates.LargePrimeTrace.critical_trace_attainment {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) [Fact (Nat.Prime p)] (large : d < p) (hD : 0 < D)\n  (n : Fin s → ℤ) (live : ¬∀ (w : List (Fin s)), w.length = d → (List.map A w).prod = 0) :\n  ∃ f,\n    f.den ≤ D * d ∧\n      IsLeast {t | SpectralCertificates.CriticalRate.Admitted A p D n t} f ∧\n        ∃ w,\n          0 < w.length ∧\n            w.length ≤ d ^ 2 ∧\n              Matrix.trace (List.map A w).prod ≠ 0 ∧\n                ↑(padicValRat p (Matrix.trace (List.map A w).prod)) + SpectralCertificates.CriticalRate.shift D n f w =\n                  0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Admitted",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.shift",
+        "SpectralCertificates.LargePrimeTrace.residue_characteristic",
+        "SpectralCertificates.MatrixNewton.short_trace_iff",
+        "SpectralCertificates.RamifiedValuation.RateField",
+        "SpectralCertificates.RamifiedValuation.fieldAtNumberField",
+        "SpectralCertificates.RamifiedValuation.rateUnit",
+        "SpectralCertificates.RamifiedValuation.rateUnit_value",
+        "SpectralCertificates.RamifiedValuation.valuation",
+        "SpectralCertificates.RamifiedValuation.valuation_rational",
+        "SpectralCertificates.SpectralEndpoint.coefficient_slack",
+        "SpectralCertificates.SpectralReduction.chart_word_coefficient",
+        "SpectralCertificates.Switching.integers",
+        "_private.SpectralCertificates.LargePrimeTrace.0.SpectralCertificates.LargePrimeTrace.first_coeff",
+        "_private.SpectralCertificates.SpectralEndpoint.0.SpectralCertificates.SpectralEndpoint.rational_cost",
+        "SpectralCertificates.LargePrimeTrace.critical_trace_attainment._proof_1",
+        "SpectralCertificates.SpectralEndpoint.EndpointChart.normalizedLetter",
+        "SpectralCertificates.SpectralEndpoint.EndpointChart.source_endpoint_chart"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.LargePrimeTrace.trace_halfspaces",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "LargePrimeTrace",
+      "file": "formal/SpectralCertificates/LargePrimeTrace.lean",
+      "lines": [
+        141,
+        148
+      ],
+      "statement_review": "At each prime greater than d and for every real q, the original family admits q exactly when all nonzero traces of original words through length d² satisfy their charged inequalities.",
+      "elaborated_type": "SpectralCertificates.LargePrimeTrace.trace_halfspaces {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) [Fact (Nat.Prime p)] (large : d < p) (q : Fin s → ℝ) :\n  SpectralCertificates.CriticalRate.VectorAdmitted A p q ↔\n    ∀ (w : List (Fin s)),\n      0 < w.length →\n        w.length ≤ d ^ 2 →\n          Matrix.trace (List.map A w).prod ≠ 0 →\n            SpectralCertificates.CriticalRate.charge q w ≤ ↑(padicValRat p (Matrix.trace (List.map A w).prod))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.CriticalRate.chartUnion",
+        "SpectralCertificates.CriticalRate.source_vector_region",
+        "SpectralCertificates.LargePrimeTrace.TraceTests",
+        "_private.SpectralCertificates.LargePrimeTrace.0.SpectralCertificates.LargePrimeTrace.necessary",
+        "_private.SpectralCertificates.LargePrimeTrace.0.SpectralCertificates.LargePrimeTrace.rational_sufficient",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.charge_mono",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.rational_below"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.LargePrimeTrace.real_trace_attainment",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "LargePrimeTrace",
+      "file": "formal/SpectralCertificates/LargePrimeTrace.lean",
+      "lines": [
+        154,
+        192
+      ],
+      "statement_review": "For any real query and live rational family with p>d, an actual nonzero short word trace realizes the full finite critical excess.",
+      "elaborated_type": "SpectralCertificates.LargePrimeTrace.real_trace_attainment {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)] (large : d < p)\n  (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (q : Fin s → ℝ) :\n  let f := SpectralCertificates.SpectralEnvelope.excess A p live q;\n  ∃ w,\n    0 < w.length ∧\n      w.length ≤ d ^ 2 ∧\n        Matrix.trace (List.map A w).prod ≠ 0 ∧\n          (SpectralCertificates.CriticalRate.charge q w - ↑(padicValRat p (Matrix.trace (List.map A w).prod))) /\n                ↑w.length =\n              f ∧\n            ∀ (u : List (Fin s)),\n              0 < u.length →\n                u.length ≤ d ^ 2 →\n                  Matrix.trace (List.map A u).prod ≠ 0 →\n                    (SpectralCertificates.CriticalRate.charge q u -\n                          ↑(padicValRat p (Matrix.trace (List.map A u).prod))) /\n                        ↑u.length ≤\n                      f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.LargePrimeTrace.trace_halfspaces",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.finite_spectral_excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.charge_shift",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.shortWords",
+        "SpectralCertificates.LargePrimeTrace.real_trace_attainment._proof_1",
+        "SpectralCertificates.LargePrimeTrace.real_trace_attainment._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.IntegralTrace.bounded_word_charge",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "IntegralTrace",
+      "file": "formal/SpectralCertificates/IntegralTrace.lean",
+      "lines": [
+        49,
+        76
+      ],
+      "statement_review": "For any admitted real weight vector and prime, every original word with nonzero trace has trace order at least its accumulated charge.",
+      "elaborated_type": "SpectralCertificates.IntegralTrace.bounded_word_charge {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) [Fact (Nat.Prime p)] (q : Fin s → ℝ) (bounded : SpectralCertificates.CriticalRate.VectorAdmitted A p q)\n  (w : List (Fin s)) (nz : Matrix.trace (List.map A w).prod ≠ 0) :\n  SpectralCertificates.CriticalRate.charge q w ≤ ↑(padicValRat p (Matrix.trace (List.map A w).prod))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.actual",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.SpectralEnvelope.ShortTests",
+        "SpectralCertificates.SpectralEnvelope.spectral_halfspaces",
+        "_private.SpectralCertificates.IntegralTrace.0.SpectralCertificates.IntegralTrace.repeat_charge",
+        "_private.SpectralCertificates.IntegralTrace.0.SpectralCertificates.IntegralTrace.repeats",
+        "_private.SpectralCertificates.IntegralTrace.0.SpectralCertificates.IntegralTrace.singleton_product",
+        "SpectralCertificates.IntegralTrace.bounded_word_charge._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.IntegralTrace.bounded_word_trace",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "IntegralTrace",
+      "file": "formal/SpectralCertificates/IntegralTrace.lean",
+      "lines": [
+        79,
+        82
+      ],
+      "statement_review": "At zero weight, boundedness implies that every nonzero original word trace has nonnegative p-adic order.",
+      "elaborated_type": "SpectralCertificates.IntegralTrace.bounded_word_trace {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) [Fact (Nat.Prime p)] (bounded : SpectralCertificates.CriticalRate.VectorAdmitted A p 0) (w : List (Fin s))\n  (nz : Matrix.trace (List.map A w).prod ≠ 0) : 0 ≤ padicValRat p (Matrix.trace (List.map A w).prod)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.IntegralTrace.bounded_word_charge",
+        "_private.SpectralCertificates.IntegralTrace.0.SpectralCertificates.IntegralTrace.zero_charge"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.IntegralTrace.weighted_offending_power",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "IntegralTrace",
+      "file": "formal/SpectralCertificates/IntegralTrace.lean",
+      "lines": [
+        147,
+        182
+      ],
+      "statement_review": "For a given matrix and violating coefficient at charge C/D, an actual power of exponent (Dd floor(logₚ d)+1)j with 1≤j≤d has a violating nonzero trace.",
+      "elaborated_type": "SpectralCertificates.IntegralTrace.weighted_offending_power {d : ℕ} (W : SpectralCertificates.CriticalRate.Mat d)\n  (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (C : ℤ) (k : ℕ) (hk : 0 < k) (kd : k ≤ d)\n  (nz : (Matrix.charpoly W).coeff (d - k) ≠ 0)\n  (broken : ↑(padicValRat p ((Matrix.charpoly W).coeff (d - k))) < ↑k * (↑C / ↑D)) :\n  let N := D * d * Nat.log p d + 1;\n  ∃ j,\n    0 < j ∧\n      j ≤ d ∧ Matrix.trace (W ^ (N * j)) ≠ 0 ∧ ↑(padicValRat p (Matrix.trace (W ^ (N * j)))) < ↑(N * j) * (↑C / ↑D)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "_private.SpectralCertificates.IntegralTrace.0.SpectralCertificates.IntegralTrace.scalar_window",
+        "SpectralCertificates.IntegralTrace.weighted_offending_power._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.IntegralTrace.offending_power",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "IntegralTrace",
+      "file": "formal/SpectralCertificates/IntegralTrace.lean",
+      "lines": [
+        186,
+        193
+      ],
+      "statement_review": "A specified characteristic coefficient with negative p-adic order forces a trace of negative order on an actual power of the same matrix with the zero-weight exponent bound.",
+      "elaborated_type": "SpectralCertificates.IntegralTrace.offending_power {d : ℕ} (W : SpectralCertificates.CriticalRate.Mat d) (p : ℕ)\n  [Fact (Nat.Prime p)] (k : ℕ) (hk : 0 < k) (kd : k ≤ d) (nz : (Matrix.charpoly W).coeff (d - k) ≠ 0)\n  (negative : padicValRat p ((Matrix.charpoly W).coeff (d - k)) < 0) :\n  let N := d * Nat.log p d + 1;\n  ∃ j, 0 < j ∧ j ≤ d ∧ Matrix.trace (W ^ (N * j)) ≠ 0 ∧ padicValRat p (Matrix.trace (W ^ (N * j))) < 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.IntegralTrace.weighted_offending_power"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.IntegralTrace.rational_unbounded_iff_short_trace",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "IntegralTrace",
+      "file": "formal/SpectralCertificates/IntegralTrace.lean",
+      "lines": [
+        202,
+        243
+      ],
+      "statement_review": "At any prime, nonadmission of signed rational weights with positive common denominator D is equivalent to a violating ordinary trace through length d³(Dd floor(logₚ d)+1).",
+      "elaborated_type": "SpectralCertificates.IntegralTrace.rational_unbounded_iff_short_trace {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ) :\n  (¬SpectralCertificates.CriticalRate.VectorAdmitted A p fun a => ↑(n a) / ↑D) ↔\n    ∃ w,\n      0 < w.length ∧\n        w.length ≤ d ^ 3 * (D * d * Nat.log p d + 1) ∧\n          Matrix.trace (List.map A w).prod ≠ 0 ∧\n            ↑(padicValRat p (Matrix.trace (List.map A w).prod)) < ↑(SpectralCertificates.CriticalRate.total n w) / ↑D",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.CriticalRate.total",
+        "SpectralCertificates.IntegralTrace.bounded_word_charge",
+        "SpectralCertificates.IntegralTrace.weighted_offending_power",
+        "SpectralCertificates.SpectralEnvelope.ShortTests",
+        "SpectralCertificates.SpectralEnvelope.spectral_halfspaces",
+        "_private.SpectralCertificates.IntegralTrace.0.SpectralCertificates.IntegralTrace.repeat_total",
+        "_private.SpectralCertificates.IntegralTrace.0.SpectralCertificates.IntegralTrace.repeats",
+        "_private.SpectralCertificates.IntegralTrace.0.SpectralCertificates.IntegralTrace.total_charge"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.IntegralTrace.rational_bounded_iff_short_traces",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "IntegralTrace",
+      "file": "formal/SpectralCertificates/IntegralTrace.lean",
+      "lines": [
+        245,
+        258
+      ],
+      "statement_review": "The bounded rational source test is exactly the set of nonzero ordinary-trace inequalities through the stated denominator-dependent horizon.",
+      "elaborated_type": "SpectralCertificates.IntegralTrace.rational_bounded_iff_short_traces {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ) :\n  (SpectralCertificates.CriticalRate.VectorAdmitted A p fun a => ↑(n a) / ↑D) ↔\n    ∀ (w : List (Fin s)),\n      0 < w.length →\n        w.length ≤ d ^ 3 * (D * d * Nat.log p d + 1) →\n          Matrix.trace (List.map A w).prod ≠ 0 →\n            ↑(SpectralCertificates.CriticalRate.total n w) / ↑D ≤ ↑(padicValRat p (Matrix.trace (List.map A w).prod))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.CriticalRate.total",
+        "SpectralCertificates.IntegralTrace.bounded_word_charge",
+        "SpectralCertificates.IntegralTrace.rational_unbounded_iff_short_trace",
+        "_private.SpectralCertificates.IntegralTrace.0.SpectralCertificates.IntegralTrace.total_charge"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.IntegralTrace.unbounded_iff_short_negative_trace",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "IntegralTrace",
+      "file": "formal/SpectralCertificates/IntegralTrace.lean",
+      "lines": [
+        262,
+        267
+      ],
+      "statement_review": "The original family fails admission at zero if and only if an actual nonempty word of length at most d³(d floor(logₚ d)+1) has nonzero trace of negative order.",
+      "elaborated_type": "SpectralCertificates.IntegralTrace.unbounded_iff_short_negative_trace {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)] :\n  ¬SpectralCertificates.CriticalRate.VectorAdmitted A p 0 ↔\n    ∃ w,\n      0 < w.length ∧\n        w.length ≤ d ^ 3 * (d * Nat.log p d + 1) ∧\n          Matrix.trace (List.map A w).prod ≠ 0 ∧ padicValRat p (Matrix.trace (List.map A w).prod) < 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.total",
+        "SpectralCertificates.IntegralTrace.rational_unbounded_iff_short_trace"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.IntegralTrace.bounded_iff_short_traces",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "IntegralTrace",
+      "file": "formal/SpectralCertificates/IntegralTrace.lean",
+      "lines": [
+        269,
+        274
+      ],
+      "statement_review": "At zero weight and every prime the finite ordinary-trace inequalities through the stated polynomial-in-d length bound suffice.",
+      "elaborated_type": "SpectralCertificates.IntegralTrace.bounded_iff_short_traces {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)] :\n  SpectralCertificates.CriticalRate.VectorAdmitted A p 0 ↔\n    ∀ (w : List (Fin s)),\n      0 < w.length →\n        w.length ≤ d ^ 3 * (d * Nat.log p d + 1) →\n          Matrix.trace (List.map A w).prod ≠ 0 → 0 ≤ padicValRat p (Matrix.trace (List.map A w).prod)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.total",
+        "SpectralCertificates.IntegralTrace.rational_bounded_iff_short_traces"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.IntegralTrace.prime_scalar_trace_violation",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "IntegralTrace",
+      "file": "formal/SpectralCertificates/IntegralTrace.lean",
+      "lines": [
+        280,
+        294
+      ],
+      "statement_review": "For the single matrix pIₚ at weight 1+1/D, its actual trace violates the rate inequality after exactly the lengths strictly greater than D.",
+      "elaborated_type": "SpectralCertificates.IntegralTrace.prime_scalar_trace_violation (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D)\n  (w : List (Fin 1)) :\n  Matrix.trace (List.map (SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar p) w).prod ≠ 0 ∧\n      ↑(padicValRat p\n            (Matrix.trace (List.map (SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar p) w).prod)) <\n        SpectralCertificates.CriticalRate.charge (fun x => 1 + 1 / ↑D) w ↔\n    D < w.length",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.IntegralTrace.prime_scalar_trace_violation._proof_1",
+        "SpectralCertificates.IntegralTrace.prime_scalar_trace_violation._proof_2",
+        "SpectralCertificates.IntegralTrace.prime_scalar_trace_violation._proof_3",
+        "SpectralCertificates.IntegralTrace.prime_scalar_trace_violation._proof_4",
+        "SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar",
+        "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_live",
+        "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_profile"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.IntegralTrace.prime_scalar_first_violation",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "IntegralTrace",
+      "file": "formal/SpectralCertificates/IntegralTrace.lean",
+      "lines": [
+        298,
+        309
+      ],
+      "statement_review": "The original prime-scalar family rejects 1+1/D and the least attained violating ordinary-trace length is D+1.",
+      "elaborated_type": "SpectralCertificates.IntegralTrace.prime_scalar_first_violation (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) :\n  let A := SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar p;\n  let q := fun x => 1 + 1 / ↑D;\n  ¬SpectralCertificates.CriticalRate.VectorAdmitted A p q ∧\n    IsLeast\n      {m |\n        ∃ w,\n          w.length = m ∧\n            Matrix.trace (List.map A w).prod ≠ 0 ∧\n              ↑(padicValRat p (Matrix.trace (List.map A w).prod)) < SpectralCertificates.CriticalRate.charge q w}\n      (D + 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.IntegralTrace.bounded_word_charge",
+        "SpectralCertificates.IntegralTrace.prime_scalar_trace_violation",
+        "SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.IntegralTrace.no_uniform_trace_horizon",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "IntegralTrace",
+      "file": "formal/SpectralCertificates/IntegralTrace.lean",
+      "lines": [
+        313,
+        322
+      ],
+      "statement_review": "For each proposed horizon H and each prime p there is a rational rate rejected by pIₚ whose ordinary traces all satisfy their inequalities through H.",
+      "elaborated_type": "SpectralCertificates.IntegralTrace.no_uniform_trace_horizon (p H : ℕ) [Fact (Nat.Prime p)] :\n  ∃ D,\n    0 < D ∧\n      (¬SpectralCertificates.CriticalRate.VectorAdmitted\n            (SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar p) p fun x => 1 + 1 / ↑D) ∧\n        ∀ (w : List (Fin 1)),\n          w.length ≤ H →\n            Matrix.trace (List.map (SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar p) w).prod ≠ 0 →\n              SpectralCertificates.CriticalRate.charge (fun x => 1 + 1 / ↑D) w ≤\n                ↑(padicValRat p\n                    (Matrix.trace (List.map (SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar p) w).prod))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.IntegralTrace.prime_scalar_first_violation",
+        "SpectralCertificates.IntegralTrace.prime_scalar_trace_violation",
+        "SpectralCertificates.IntegralTrace.no_uniform_trace_horizon._proof_1",
+        "SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ExteriorObservation.dimension",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "ExteriorObservation",
+      "file": "formal/SpectralCertificates/ExteriorObservation.lean",
+      "lines": [
+        23,
+        24
+      ],
+      "statement_review": "The type of increasing k-element row and column selections in dimension d has exactly binom(d,k) elements.",
+      "elaborated_type": "SpectralCertificates.ExteriorObservation.dimension (d k : ℕ) :\n  Fintype.card (SpectralCertificates.ExteriorObservation.Selection d k) = d.choose k",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ExteriorObservation.Selection"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ExteriorObservation.cauchy_binet",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "ExteriorObservation",
+      "file": "formal/SpectralCertificates/ExteriorObservation.lean",
+      "lines": [
+        109,
+        121
+      ],
+      "statement_review": "The determinant of a rectangular product equals the sum of the matching k-minor products over all increasing selections, including the empty selection.",
+      "elaborated_type": "SpectralCertificates.ExteriorObservation.cauchy_binet.{u_1} {R : Type u_1} [CommRing R] {d k : ℕ}\n  (M : Matrix (Fin k) (Fin d) R) (N : Matrix (Fin d) (Fin k) R) :\n  (M * N).det =\n    ∑ S,\n      (M.submatrix id ⇑(SpectralCertificates.ExteriorObservation.index S)).det *\n        (N.submatrix (⇑(SpectralCertificates.ExteriorObservation.index S)) id).det",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ExteriorObservation.Selection",
+        "SpectralCertificates.ExteriorObservation.index",
+        "_private.SpectralCertificates.ExteriorObservation.0.SpectralCertificates.ExteriorObservation.ordered_principal",
+        "_private.SpectralCertificates.ExteriorObservation.0.SpectralCertificates.ExteriorObservation.positivePolynomial",
+        "_private.SpectralCertificates.ExteriorObservation.0.SpectralCertificates.ExteriorObservation.positive_coeff",
+        "_private.SpectralCertificates.ExteriorObservation.0.SpectralCertificates.ExteriorObservation.positive_top",
+        "_private.SpectralCertificates.ExteriorObservation.0.SpectralCertificates.ExteriorObservation.principal"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ExteriorObservation.compound_mul",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "ExteriorObservation",
+      "file": "formal/SpectralCertificates/ExteriorObservation.lean",
+      "lines": [
+        123,
+        132
+      ],
+      "statement_review": "The matrix of k-by-k minors of a square product is the product of the two actual k-th compound matrices.",
+      "elaborated_type": "SpectralCertificates.ExteriorObservation.compound_mul.{u_1} {R : Type u_1} [CommRing R] {d : ℕ}\n  (A B : Matrix (Fin d) (Fin d) R) (k : ℕ) :\n  SpectralCertificates.ExteriorObservation.compound k (A * B) =\n    SpectralCertificates.ExteriorObservation.compound k A * SpectralCertificates.ExteriorObservation.compound k B",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ExteriorObservation.Selection",
+        "SpectralCertificates.ExteriorObservation.cauchy_binet",
+        "SpectralCertificates.ExteriorObservation.compound",
+        "SpectralCertificates.ExteriorObservation.index"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ExteriorObservation.compound_one",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "ExteriorObservation",
+      "file": "formal/SpectralCertificates/ExteriorObservation.lean",
+      "lines": [
+        134,
+        153
+      ],
+      "statement_review": "The compound of the identity is the identity on k-selections, including k=0.",
+      "elaborated_type": "SpectralCertificates.ExteriorObservation.compound_one.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} (k : ℕ) :\n  SpectralCertificates.ExteriorObservation.compound k 1 = 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ExteriorObservation.Selection",
+        "SpectralCertificates.ExteriorObservation.compound",
+        "SpectralCertificates.ExteriorObservation.index"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ExteriorObservation.compound_word",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "ExteriorObservation",
+      "file": "formal/SpectralCertificates/ExteriorObservation.lean",
+      "lines": [
+        157,
+        161
+      ],
+      "statement_review": "The chronological product of compound letters is the compound matrix of the same original word, including the empty word.",
+      "elaborated_type": "SpectralCertificates.ExteriorObservation.compound_word.{u_1, u_2} {R : Type u_1} [CommRing R] {d : ℕ} {ι : Type u_2}\n  (A : ι → Matrix (Fin d) (Fin d) R) (k : ℕ) (w : List ι) :\n  (List.map (fun a => SpectralCertificates.ExteriorObservation.compound k (A a)) w).prod =\n    SpectralCertificates.ExteriorObservation.compound k (List.map A w).prod",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ExteriorObservation.Selection",
+        "SpectralCertificates.ExteriorObservation.compound",
+        "SpectralCertificates.ExteriorObservation.compound_mul",
+        "SpectralCertificates.ExteriorObservation.compound_one"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ExteriorObservation.trace_coefficient",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "ExteriorObservation",
+      "file": "formal/SpectralCertificates/ExteriorObservation.lean",
+      "lines": [
+        165,
+        181
+      ],
+      "statement_review": "In every nontrivial commutative ring the trace of the k-th compound equals (−1)ᵏ times the degree d−k characteristic coefficient for k≤d.",
+      "elaborated_type": "SpectralCertificates.ExteriorObservation.trace_coefficient.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} [Nontrivial R]\n  (A : Matrix (Fin d) (Fin d) R) (k : ℕ) (hk : k ≤ d) :\n  (SpectralCertificates.ExteriorObservation.compound k A).trace = (-1) ^ k * A.charpoly.coeff (d - k)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ExteriorObservation.Selection",
+        "SpectralCertificates.ExteriorObservation.compound",
+        "SpectralCertificates.ExteriorObservation.index",
+        "_private.SpectralCertificates.ExteriorObservation.0.SpectralCertificates.ExteriorObservation.ordered_principal",
+        "_private.SpectralCertificates.ExteriorObservation.0.SpectralCertificates.ExteriorObservation.positivePolynomial",
+        "_private.SpectralCertificates.ExteriorObservation.0.SpectralCertificates.ExteriorObservation.positive_coeff",
+        "_private.SpectralCertificates.ExteriorObservation.0.SpectralCertificates.ExteriorObservation.principal"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ExteriorObservation.word_trace_coefficient",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "ExteriorObservation",
+      "file": "formal/SpectralCertificates/ExteriorObservation.lean",
+      "lines": [
+        185,
+        189
+      ],
+      "statement_review": "The trace on a chronological word of actual exterior generators equals the signed characteristic coefficient of the same original matrix word.",
+      "elaborated_type": "SpectralCertificates.ExteriorObservation.word_trace_coefficient.{u_1, u_2} {R : Type u_1} [CommRing R] {d : ℕ}\n  [Nontrivial R] {ι : Type u_2} (A : ι → Matrix (Fin d) (Fin d) R) (k : ℕ) (hk : k ≤ d) (w : List ι) :\n  (List.map (fun a => SpectralCertificates.ExteriorObservation.compound k (A a)) w).prod.trace =\n    (-1) ^ k * (List.map A w).prod.charpoly.coeff (d - k)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ExteriorObservation.Selection",
+        "SpectralCertificates.ExteriorObservation.compound",
+        "SpectralCertificates.ExteriorObservation.compound_word",
+        "SpectralCertificates.ExteriorObservation.trace_coefficient"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ExteriorObservation.exterior_halfspaces",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "ExteriorObservation",
+      "file": "formal/SpectralCertificates/ExteriorObservation.lean",
+      "lines": [
+        200,
+        227
+      ],
+      "statement_review": "For rational matrices at any prime and any real query, the tests on ordinary traces in exterior degrees 1 through d at weights kq characterize the full source region through the original d² horizon.",
+      "elaborated_type": "SpectralCertificates.ExteriorObservation.exterior_halfspaces {d s : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)] (q : Fin s → ℝ) :\n  SpectralCertificates.CriticalRate.VectorAdmitted A p q ↔\n    ∀ (w : List (Fin s)),\n      0 < w.length →\n        w.length ≤ d ^ 2 →\n          ∀ (k : ℕ),\n            0 < k →\n              k ≤ d →\n                (List.map (fun a => SpectralCertificates.ExteriorObservation.compound k (A a)) w).prod.trace ≠ 0 →\n                  SpectralCertificates.CriticalRate.charge (fun a => ↑k * q a) w ≤\n                    ↑(padicValRat p\n                        (List.map (fun a => SpectralCertificates.ExteriorObservation.compound k (A a)) w).prod.trace)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.ExteriorObservation.Selection",
+        "SpectralCertificates.ExteriorObservation.compound",
+        "SpectralCertificates.ExteriorObservation.word_trace_coefficient",
+        "SpectralCertificates.SpectralEnvelope.ShortTests",
+        "SpectralCertificates.SpectralEnvelope.spectral_halfspaces",
+        "_private.SpectralCertificates.ExteriorObservation.0.SpectralCertificates.ExteriorObservation.scale_charge"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TraceSearch.actual_basis",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "TraceSearch",
+      "file": "formal/SpectralCertificates/TraceSearch.lean",
+      "lines": [
+        69,
+        115
+      ],
+      "statement_review": "With the stated local principal ideal ring hypotheses, each finite candidate set has an integral basis selected among its actual words.",
+      "elaborated_type": "SpectralCertificates.TraceSearch.actual_basis.{u_1, u_2, u_3, u_4} {α : Type u_1} {m : Type u_2} {K : Type u_3}\n  [DecidableEq α] [Fintype m] [DecidableEq m] [Field K] (O : Type u_4) [CommRing O] [Algebra O K] (T : α → Matrix m m K)\n  [IsDomain O] [IsFractionRing O K] [IsPrincipalIdealRing O] [IsLocalRing O] (S : Finset (List α)) :\n  ∃ B, SpectralCertificates.TraceSearch.BasisStep O T S B",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.TraceSearch.BasisStep",
+        "SpectralCertificates.TraceSearch.tagSpan",
+        "_private.SpectralCertificates.TraceSearch.0.SpectralCertificates.TraceSearch.tag_mem",
+        "SpectralCertificates.TraceSearch.BasisStep.mk"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TraceSearch.replay_exists",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "TraceSearch",
+      "file": "formal/SpectralCertificates/TraceSearch.lean",
+      "lines": [
+        117,
+        121
+      ],
+      "statement_review": "Starting at the empty retained set, there exists a sequence of certified choices from each finite set of candidate extensions.",
+      "elaborated_type": "SpectralCertificates.TraceSearch.replay_exists.{u_1, u_2, u_3, u_4} {α : Type u_1} {m : Type u_2} {K : Type u_3}\n  [Fintype α] [DecidableEq α] [Fintype m] [DecidableEq m] [Field K] (O : Type u_4) [CommRing O] [Algebra O K]\n  (T : α → Matrix m m K) [IsDomain O] [IsFractionRing O K] [IsPrincipalIdealRing O] [IsLocalRing O] :\n  ∃ B, SpectralCertificates.TraceSearch.Replay O T B",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.TraceSearch.BasisStep",
+        "SpectralCertificates.TraceSearch.Replay",
+        "SpectralCertificates.TraceSearch.actual_basis",
+        "SpectralCertificates.TraceSearch.candidates",
+        "SpectralCertificates.TraceSearch.Replay.mk"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TraceSearch.card_bound",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "TraceSearch",
+      "file": "formal/SpectralCertificates/TraceSearch.lean",
+      "lines": [
+        129,
+        135
+      ],
+      "statement_review": "Over a local integral coefficient ring and its fraction field, every retained matrix-word list has cardinality at most the square of the coordinate dimension.",
+      "elaborated_type": "SpectralCertificates.TraceSearch.card_bound.{u_1, u_2, u_3, u_4} {α : Type u_1} {m : Type u_2} {K : Type u_3}\n  [Fintype α] [DecidableEq α] [Fintype m] [DecidableEq m] [Field K] (O : Type u_4) [CommRing O] [Algebra O K]\n  {T : α → Matrix m m K} [IsDomain O] [IsFractionRing O K] {B : ℕ → Finset (List α)}\n  (hb : SpectralCertificates.TraceSearch.Replay O T B) (n : ℕ) : (B n).card ≤ Fintype.card m ^ 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.TraceSearch.Replay",
+        "SpectralCertificates.TraceSearch.candidates",
+        "SpectralCertificates.TraceSearch.BasisStep.independent",
+        "SpectralCertificates.TraceSearch.Replay.start",
+        "SpectralCertificates.TraceSearch.Replay.step"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TraceSearch.replay_span",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "TraceSearch",
+      "file": "formal/SpectralCertificates/TraceSearch.lean",
+      "lines": [
+        139,
+        184
+      ],
+      "statement_review": "Every retained word at horizon n has length between one and n, and the retained integral span equals the span of all original nonempty words through n.",
+      "elaborated_type": "SpectralCertificates.TraceSearch.replay_span.{u_1, u_2, u_3, u_4} {α : Type u_1} {m : Type u_2} {K : Type u_3}\n  [Fintype α] [DecidableEq α] [Fintype m] [DecidableEq m] [Field K] (O : Type u_4) [CommRing O] [Algebra O K]\n  {T : α → Matrix m m K} {B : ℕ → Finset (List α)} (hb : SpectralCertificates.TraceSearch.Replay O T B) (n : ℕ) :\n  (∀ w ∈ B n, 0 < w.length ∧ w.length ≤ n) ∧\n    SpectralCertificates.TraceSearch.tagSpan O T (B n) = SpectralCertificates.TraceSearch.fullSpan O T n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.TraceSearch.Replay",
+        "SpectralCertificates.TraceSearch.candidates",
+        "SpectralCertificates.TraceSearch.fullSpan",
+        "SpectralCertificates.TraceSearch.tagSpan",
+        "_private.SpectralCertificates.TraceSearch.0.SpectralCertificates.TraceSearch.mem_candidates",
+        "_private.SpectralCertificates.TraceSearch.0.SpectralCertificates.TraceSearch.tag_mem",
+        "SpectralCertificates.TraceSearch.BasisStep.spans",
+        "SpectralCertificates.TraceSearch.BasisStep.subset",
+        "SpectralCertificates.TraceSearch.Replay.start",
+        "SpectralCertificates.TraceSearch.Replay.step",
+        "SpectralCertificates.TraceSearch.replay_span._proof_1",
+        "SpectralCertificates.TraceSearch.replay_span._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TraceSearch.failure_iff_retained",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "TraceSearch",
+      "file": "formal/SpectralCertificates/TraceSearch.lean",
+      "lines": [
+        188,
+        201
+      ],
+      "statement_review": "A linear functional falls outside the target submodule somewhere on the whole horizon span exactly when it does so on a retained actual word.",
+      "elaborated_type": "SpectralCertificates.TraceSearch.failure_iff_retained.{u_1, u_2, u_3, u_4} {α : Type u_1} {m : Type u_2} {K : Type u_3}\n  [Fintype α] [DecidableEq α] [Fintype m] [DecidableEq m] [Field K] (O : Type u_4) [CommRing O] [Algebra O K]\n  {T : α → Matrix m m K} {B : ℕ → Finset (List α)} (hb : SpectralCertificates.TraceSearch.Replay O T B) (n : ℕ)\n  (f : Matrix m m K →ₗ[O] K) (P : Submodule O K) :\n  (∃ X ∈ SpectralCertificates.TraceSearch.fullSpan O T n, f X ∉ P) ↔ ∃ w ∈ B n, f (List.map T w).prod ∉ P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.TraceSearch.Replay",
+        "SpectralCertificates.TraceSearch.fullSpan",
+        "SpectralCertificates.TraceSearch.replay_span",
+        "SpectralCertificates.TraceSearch.tagSpan",
+        "_private.SpectralCertificates.TraceSearch.0.SpectralCertificates.TraceSearch.tag_mem"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TraceSearch.weighted_replay",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "TraceSearch",
+      "file": "formal/SpectralCertificates/TraceSearch.lean",
+      "lines": [
+        266,
+        289
+      ],
+      "statement_review": "The actual ramified normalization of a rational weighted family transfers every certified retained sequence back to the original word-trace inequalities.",
+      "elaborated_type": "SpectralCertificates.TraceSearch.weighted_replay.{u_2} {m : Type u_2} [Fintype m] [DecidableEq m] {s : ℕ}\n  (A : Fin s → Matrix m m ℚ) (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ) (r : Fin s → ℚ)\n  (rep : ∀ (i : Fin s), r i = ↑(n i) / ↑D) {B : ℕ → Finset (List (Fin s))}\n  (hb :\n    SpectralCertificates.TraceSearch.Replay\n      (↥(SpectralCertificates.Switching.integers\n          (SpectralCertificates.RamifiedValuation.valuation p (SpectralCertificates.RamifiedValuation.FieldAt p D))))\n      (SpectralCertificates.TraceSearch.scaled A p D hD n) B) :\n  SpectralCertificates.TraceSearch.Summary A p r B",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.RamifiedValuation.FieldAt",
+        "SpectralCertificates.RamifiedValuation.fieldAtNumberField",
+        "SpectralCertificates.RamifiedValuation.valuation",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.TraceSearch.Replay",
+        "SpectralCertificates.TraceSearch.Summary",
+        "SpectralCertificates.TraceSearch.WordTest",
+        "SpectralCertificates.TraceSearch.candidates",
+        "SpectralCertificates.TraceSearch.card_bound",
+        "SpectralCertificates.TraceSearch.failure_iff_retained",
+        "SpectralCertificates.TraceSearch.fullSpan",
+        "SpectralCertificates.TraceSearch.replay_span",
+        "SpectralCertificates.TraceSearch.scaled",
+        "SpectralCertificates.TraceSearch.tagSpan",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball",
+        "_private.SpectralCertificates.TraceSearch.0.SpectralCertificates.TraceSearch.source_trace_integral",
+        "SpectralCertificates.TraceSearch.BasisStep.subset",
+        "SpectralCertificates.TraceSearch.Replay.start",
+        "SpectralCertificates.TraceSearch.Replay.step",
+        "SpectralCertificates.TraceSearch.Summary.mk"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TraceSearch.rational_summary",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "TraceSearch",
+      "file": "formal/SpectralCertificates/TraceSearch.lean",
+      "lines": [
+        294,
+        298
+      ],
+      "statement_review": "For every rational query there is a bounded sequence of actual retained tags deciding all horizon trace tests on the original input.",
+      "elaborated_type": "SpectralCertificates.TraceSearch.rational_summary.{u_2} {m : Type u_2} [Fintype m] [DecidableEq m] {s : ℕ}\n  (A : Fin s → Matrix m m ℚ) (p : ℕ) [Fact (Nat.Prime p)] (r : Fin s → ℚ) :\n  ∃ B, SpectralCertificates.TraceSearch.Summary A p r B",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.RamifiedValuation.FieldAt",
+        "SpectralCertificates.RamifiedValuation.fieldAtNumberField",
+        "SpectralCertificates.RamifiedValuation.principal",
+        "SpectralCertificates.RamifiedValuation.valuation",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.TraceSearch.Replay",
+        "SpectralCertificates.TraceSearch.Summary",
+        "SpectralCertificates.TraceSearch.replay_exists",
+        "SpectralCertificates.TraceSearch.scaled",
+        "SpectralCertificates.TraceSearch.weighted_replay",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.common_denominator"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TraceSearch.large_prime_search",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "TraceSearch",
+      "file": "formal/SpectralCertificates/TraceSearch.lean",
+      "lines": [
+        302,
+        306
+      ],
+      "statement_review": "For p>d a terminal selected basis at horizon d² suffices to decide admission at any rational query by its ordinary source traces.",
+      "elaborated_type": "SpectralCertificates.TraceSearch.large_prime_search {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) [Fact (Nat.Prime p)] (large : d < p) (r : Fin s → ℚ) :\n  ∃ B,\n    SpectralCertificates.TraceSearch.Summary A p r B ∧\n      ((SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => ↑(r i)) ↔\n        ∀ w ∈ B (d ^ 2), SpectralCertificates.TraceSearch.WordTest A p r w)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.LargePrimeTrace.trace_halfspaces",
+        "SpectralCertificates.TraceSearch.Summary",
+        "SpectralCertificates.TraceSearch.WordTest",
+        "SpectralCertificates.TraceSearch.rational_summary",
+        "SpectralCertificates.TraceSearch.Summary.tests"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TraceSearch.exterior_search",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "TraceSearch",
+      "file": "formal/SpectralCertificates/TraceSearch.lean",
+      "lines": [
+        310,
+        327
+      ],
+      "statement_review": "For every prime and rational query, actual terminal bases through d² in each exterior degree suffice, with at most binom(d,k)² tags per degree and step.",
+      "elaborated_type": "SpectralCertificates.TraceSearch.exterior_search {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ)\n  [Fact (Nat.Prime p)] (r : Fin s → ℚ) :\n  ∃ B,\n    (∀ (k : ℕ),\n        SpectralCertificates.TraceSearch.Summary (fun a => SpectralCertificates.ExteriorObservation.compound k (A a)) p\n          (fun a => ↑k * r a) (B k)) ∧\n      (∀ (k j : ℕ), (B k j).card ≤ d.choose k ^ 2) ∧\n        ((SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => ↑(r i)) ↔\n          ∀ (k : ℕ),\n            0 < k →\n              k ≤ d →\n                ∀ w ∈ B k (d ^ 2),\n                  SpectralCertificates.TraceSearch.WordTest\n                    (fun a => SpectralCertificates.ExteriorObservation.compound k (A a)) p (fun a => ↑k * r a) w)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.ExteriorObservation.Selection",
+        "SpectralCertificates.ExteriorObservation.compound",
+        "SpectralCertificates.ExteriorObservation.dimension",
+        "SpectralCertificates.ExteriorObservation.exterior_halfspaces",
+        "SpectralCertificates.TraceSearch.Summary",
+        "SpectralCertificates.TraceSearch.WordTest",
+        "SpectralCertificates.TraceSearch.rational_summary",
+        "SpectralCertificates.TraceSearch.Summary.size",
+        "SpectralCertificates.TraceSearch.Summary.tests"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TraceSearch.replayed_cut",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "TraceSearch",
+      "file": "formal/SpectralCertificates/TraceSearch.lean",
+      "lines": [
+        333,
+        352
+      ],
+      "statement_review": "A failed retained exterior-word trace yields the strict inequality with the actual chronological source word, its count vector and its original characteristic coefficient.",
+      "elaborated_type": "SpectralCertificates.TraceSearch.replayed_cut {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ)\n  [Fact (Nat.Prime p)] (r : Fin s → ℚ) (w : List (Fin s)) (k : ℕ) (hk : 0 < k) (kd : k ≤ d) :\n  ¬SpectralCertificates.TraceSearch.WordTest (fun a => SpectralCertificates.ExteriorObservation.compound k (A a)) p\n        (fun a => ↑k * r a) w ↔\n    let c := (Matrix.charpoly (List.map A w).prod).coeff (d - k);\n    c ≠ 0 ∧ ↑(padicValRat p c) / ↑k < ∑ i, ↑(List.count i w) * ↑(r i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.ExteriorObservation.Selection",
+        "SpectralCertificates.ExteriorObservation.compound",
+        "SpectralCertificates.ExteriorObservation.word_trace_coefficient",
+        "SpectralCertificates.TraceSearch.WordTest",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.charged_counts"
       ]
     },
     {

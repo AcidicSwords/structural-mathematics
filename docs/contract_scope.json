@@ -249,6 +249,18 @@
       "SpectralCertificates.SupportingNormal.perturbation_bit_bounds",
       "SpectralCertificates.SupportingNormal.PrimitiveCounts.primitive_failure",
       "SpectralCertificates.SpectralEnvelope.critical_spectral_attainment"
+    ],
+    "SC.04": [
+      "SpectralCertificates.MatrixNewton.coefficient_trace_sum",
+      "SpectralCertificates.LargePrimeTrace.trace_halfspaces",
+      "SpectralCertificates.LargePrimeTrace.real_trace_attainment",
+      "SpectralCertificates.ExteriorObservation.exterior_halfspaces",
+      "SpectralCertificates.IntegralTrace.bounded_iff_short_traces",
+      "SpectralCertificates.IntegralTrace.rational_bounded_iff_short_traces",
+      "SpectralCertificates.IntegralTrace.prime_scalar_first_violation",
+      "SpectralCertificates.TraceSearch.large_prime_search",
+      "SpectralCertificates.TraceSearch.exterior_search",
+      "SpectralCertificates.TraceSearch.replayed_cut"
     ]
   },
   "remaining_review": {
@@ -274,7 +286,7 @@
     "SC.01": "For any finite family of rational square matrices at a prime p, rational chart membership, eventual joint zero at length d, the attained critical shift of denominator at most Dd, the real chart union and the attained short-word intercept are proved directly from source products. A ramified scaling element is constructed and its normalized valuation restricts to the original rational order. The finite bound Dd is sharp. The implementation of pivot acquisition and the spectral-probe theorems have separate obligations.",
     "SC.02": "The stated real finite halfspaces, the attained critical excess, its simplex slopes, closed affine cells, convexity, and sup-norm Lipschitz bound are proved for the original rational matrix family at every prime. The nilpotent and empty cases are included. The finite inequalities use the manuscript’s characteristic-coefficient definition of the spectral rate. Identifying this quantity with an eigenvalue valuation in an algebraic extension is a separate statement.",
     "SC.03": "The exact rational critical value, two-value active supporting inequality, lexicographic tie rule, existence of an actual short attaining word, and the independent finite source-tagged basis/word certificate are proved. The kernel checks the half-open bisection bracket, nearest bounded-denominator uniqueness, explicit stopping rule after bracketing, exact decoding and perturbation bit width. The primitive-count counterexample applies at all primes and real queries. The direct Lean reconstruction scans denominators. The reference continued-fraction implementation, decomposition/backend refinement and full polynomial bit-cost analysis are separate obligations.",
-    "SC.04": "The original pIₚ family has exact optimal rate one at every prime, its order-n+1 traces never attain this rate at finite positive length, and its determinants attain it. The full large-prime trace test, bounded all-prime zero-rate trace test and exterior-power method require separate proofs.",
+    "SC.04": "The large-prime real trace test, its attained excess, the actual exterior-power method, the bounded all-prime trace criteria for zero and rational weights, and correctness and size of the retained-word bases are proved. The pIₚ example gives the exact D+1 lower bound at charge 1+1/D. A refinement proof for the Python pivot implementation and a complete bit-operation cost model remain separate.",
     "SC.05": "Construct the count-graded chart and justify prime-independent reuse, including its degree bounds.",
     "SC.06": "Prove simultaneous integral-envelope acquisition and the exact denominator conclusion.",
     "SC.07": "Build the observable reduction and derive the attained sharp scalar intercept.",

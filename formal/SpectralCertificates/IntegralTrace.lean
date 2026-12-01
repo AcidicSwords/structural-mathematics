@@ -1,4 +1,4 @@
-import SpectralCertificates.PrimeTraceBound
+import SpectralCertificates.MatrixNewton
 import SpectralCertificates.SpectralEnvelope
 
 /-! Exact all-prime trace-only boundedness tests for zero and rational charges in SC.04. -/
@@ -125,7 +125,7 @@ private theorem scalar_window (W : Mat d) (p : ℕ) [Fact p.Prime] (k : ℕ)
     refine ⟨m, fun u hu => ?_⟩
     rw [singleton_product]
     exact pow_eq_zero_of_le hu hm
-  obtain ⟨j, jpos, jd, upper⟩ := PrimeTraceBound.ramified_trace_window p 1 f (B 0) residual N
+  obtain ⟨j, jpos, jd, upper⟩ := MatrixNewton.Valuation.ramified_trace_window p 1 f (B 0) residual N
   let z := (W^(N*j)).trace
   have equality : (((B 0).map (Switching.integers v).subtype)^(N*j)).trace =
       g^(N*j) * emb z := by

@@ -58,3 +58,8 @@ import SpectralCertificates.SpectralEndpoint
 import SpectralCertificates.SpectralEnvelope
 import SpectralCertificates.SupportingNormal
 import SpectralCertificates.CriticalRecovery
+import SpectralCertificates.MatrixNewton
+import SpectralCertificates.LargePrimeTrace
+import SpectralCertificates.IntegralTrace
+import SpectralCertificates.ExteriorObservation
+import SpectralCertificates.TraceSearch
