@@ -2,7 +2,7 @@
 
 ## Current position
 
-20 of 20 required tasks have current evidence. The latest verified task is `campaign_release`. See the release review for the final status.
+20 of 20 required tasks have current evidence. The compiler release is complete. Subsequent research addresses the original source mathematics in the checkpoints below.
 
 Work on `research/operator-observation` starts from public main at `40b196ca7e1fddf12b9b2406ef10e874c71c9b49`, which contains the required baseline `92c5680ffe010ec4654631b7dacca86b510c63b1`. The release verifier checked all 166 original files. The pinned Lean, Mathlib and SymPy versions are unchanged.
 
@@ -35,6 +35,10 @@ The release gate ran from an independent checkout with its own project build and
 
 The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/compiler-release/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
 
-The required campaign is closed at its declared arithmetic and observation scope. The four optional frontiers retain their written acceptance conditions.
+The required campaign is closed at its declared arithmetic and observation scope. Subsequent entries track the mathematical frontiers.
 
-Run `python tools/research.py check` and `python tools/research.py next` for the live task and its criteria. The four optional frontiers remain separately scheduled.
+Run `python tools/research.py check` and `python tools/research.py next` for the live task and its criteria.
+
+## Mathematical checkpoints
+
+**2026-12-01 · Prove bounded orbit lattices and sharp short-word valuation witnesses.** Characterized bounded chronological row orbits by finite generation and finite short-word closure. Derived a source-word basis, full rank for identity seeds and the sharp attainable intercept at every fixed accepted signed rational rate. The original order and signed integer exponents survive a valuation-preserving embedding. The principal valuation ring, positive value of the clearing unit and positive dimension where a witness is promised are explicit. Finiteness of the alphabet is needed for the finite closure test. The variable critical shift and real-rate characterization remain open. The full regression gate passed with 1828 library declarations replayed. [Lean proof](../formal/SpectralCertificates/BoundedOrbitLattice.lean)

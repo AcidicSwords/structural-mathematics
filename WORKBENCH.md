@@ -1,8 +1,12 @@
 # Structural Mathematics · checked Lean workbench
 
-The verified compiler constructs and replays exact prime-integral rational observation models and independent rectangular probe alphabets. The four-coordinate example has 16 attained classes modulo eight. The two-by-three example needs three generators for one shared probe. [Run the compiler](docs/COMPILER.md) · [Release review and mathematical boundaries](docs/COMPILER_RELEASE.md)
+The mathematical index pairs each of the 95 written records with its source, the Lean statements that cover it, and the claims still open. Start there to follow a result from its hypotheses to its consequences. [Mathematical index](docs/CONTRACTS.md) · [Definitions](docs/DEFINITIONS.md)
 
-**Start with [Conditional research and exact boundaries](math/RESEARCH_CALCULUS.md).** Its five successor records, **RC.01–RC.05**, extend the [observation/operator contracts](math/OBSERVATION.md), CO.01–CO.05, and the 85 preserved source records to give **95 indexed records**. The [contract index](docs/CONTRACTS.md) and [proof ledger](docs/workbench_ledger.json) give the exact coverage and remaining obligations. [Definitions](docs/DEFINITIONS.md) · [Proof history and corrections](docs/PROOF_HISTORY.md) · [GitHub repository](https://github.com/AcidicSwords/structural-mathematics)
+For matrix words, a common valuation bound is equivalent to finite generation of the integral orbit. At an admissible signed rational rate the sharp intercept is witnessed by an original word shorter than the dimension. [Criterion, hypotheses and proof](docs/research/frontier_bounded_lattice.md)
+
+The verified compiler applies the observation and shared-probe theorems to prime-integral rational inputs. The four-coordinate example has 16 attained classes modulo eight. The two-by-three example needs three generators for one shared probe. [Run the compiler](docs/COMPILER.md) · [Release review](docs/COMPILER_RELEASE.md)
+
+The 85 preserved records are joined by five observation and operator records and five on conditional inference. The ledger gives each reviewed declaration's full Lean type, dependencies and axioms. [Observation and operators](math/OBSERVATION.md) · [Conditional inference](math/RESEARCH_CALCULUS.md) · [Proof ledger](docs/workbench_ledger.json) · [Proof history and corrections](docs/PROOF_HISTORY.md)
 
 The original README, AGENTS instructions and release ledger retain the status of the supplied handoff. Their original uncompiled labels are historical. This workbench, the successor registry and the generated proof ledger describe the active development; they do not alter the original source bytes. The active root instruction wrapper is [AGENTS.override.md](AGENTS.override.md); it explicitly retains the original proof-integrity requirements.
 

@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 324 named Lean theorems mapped to 39 records. A fresh Lean environment rechecked 1791 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 336 named Lean theorems mapped to 40 records. A fresh Lean environment rechecked 1828 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-14 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+15 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -80,10 +80,10 @@ Registered prerequisites include IG.01, IG.02, IG.03, IG.04, IG.05, IG.06.
 
 ### RR.01 · Finite intrinsic reconstruction lattice
 
-**Partial.** The strict rank horizon is proved on the generated free local module. Derive that module and its integral action from the original reconstruction input and bind the acquired generators to actual words.
+**Partial.** The strict local rank horizon applies to a generated module with actual seed/word basis from bounded valuation data. The global integer realization, its universal linear quotient, the Hankel-rank minimum over the rationals and integral localization require separate proofs.
 
 [Written statement and proof, lines 9–16](../research/relational_reconstruction/math/THEORY.md?plain=1#L9-L16)
-Checked proofs include [span_invariant](../formal/SpectralCertificates/Core.lean#L14) · [run_mem](../formal/SpectralCertificates/Core.lean#L28) · [run_append](../formal/SpectralCertificates/Horizon.lean#L22) · [layer_mono](../formal/SpectralCertificates/Horizon.lean#L28) · [step_mem](../formal/SpectralCertificates/Horizon.lean#L35) · [top_of_plateau](../formal/SpectralCertificates/Horizon.lean#L45) · [field_horizon](../formal/SpectralCertificates/Horizon.lean#L59) · [local_horizon](../formal/SpectralCertificates/Horizon.lean#L88).
+Checked proofs include [span_invariant](../formal/SpectralCertificates/Core.lean#L14) · [run_mem](../formal/SpectralCertificates/Core.lean#L28) · [run_append](../formal/SpectralCertificates/Horizon.lean#L22) · [layer_mono](../formal/SpectralCertificates/Horizon.lean#L28) · [step_mem](../formal/SpectralCertificates/Horizon.lean#L35) · [top_of_plateau](../formal/SpectralCertificates/Horizon.lean#L45) · [field_horizon](../formal/SpectralCertificates/Horizon.lean#L59) · [local_horizon](../formal/SpectralCertificates/Horizon.lean#L88) · [exists_short_basis](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L126).
 
 ### RR.02 · All contextual interactions are powers of one ideal
 
@@ -145,10 +145,10 @@ Checked proofs include [convex_bound](../formal/SpectralCertificates/Core.lean#L
 
 ### SC.01 · Finite lattice horizon and critical value (inherited RR, restated)
 
-**Partial.** Construct the bounded normalized orbit lattice. Relate the rank horizon to the source critical value, sharp intercept and the real-rate extension.
+**Principal statement checked.** For a fixed signed rational rate in a specified valued extension, boundedness is equivalent to finite integral generation and, for finite inputs, one-step closure of the actual short-word span. Its intrinsic-rank basis, full identity-seed rank and attained sharp intercept are proved. Variable critical shifts, their denominator bounds and the real-rate polyhedral extension remain open here.
 
 [Written statement and proof, lines 20–31](../research/spectral_certificates/math/THEORY.md?plain=1#L20-L31)
-Checked proofs include [span_invariant](../formal/SpectralCertificates/Core.lean#L14) · [run_mem](../formal/SpectralCertificates/Core.lean#L28) · [dimension_plateau](../formal/SpectralCertificates/Core.lean#L37) · [run_append](../formal/SpectralCertificates/Horizon.lean#L22) · [layer_mono](../formal/SpectralCertificates/Horizon.lean#L28) · [step_mem](../formal/SpectralCertificates/Horizon.lean#L35) · [top_of_plateau](../formal/SpectralCertificates/Horizon.lean#L45) · [field_horizon](../formal/SpectralCertificates/Horizon.lean#L59) · [local_horizon](../formal/SpectralCertificates/Horizon.lean#L88).
+Checked proofs include [exists_short_basis](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L126) · [bounded_iff_finite](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L198) · [bounded_iff_short_closure](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L253) · [sharp_tagged_intercept](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L350).
 
 ### SC.02 · Finite spectral half-spaces and the critical excess function
 
@@ -508,10 +508,11 @@ Checked proofs include [marked_word_module](../formal/SpectralCertificates/Marke
 
 ### FI.02 · Finite compilation of complete returns and strength-independent reuse
 
-**Source only.** Construct the bounded nominal word lattice and prove the actual finite return compilation, intrinsic rank bound and allowed chart reuse.
+**Partial.** Bounded row orbits over the principal valuation ring have a short actual-word basis, with strict intrinsic-rank bound. Compiling every projected matrix return, proving the r² generator bound on each marked chart and its permitted reuse remain separate obligations.
 
 [Written statement and proof, lines 29–36](../math/INTERFACES.md?plain=1#L29-L36)
 Registered prerequisites include FI.01, SC.01, RR.01.
+Checked proofs include [finite_free](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L72) · [exists_short_basis](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L126) · [short_pairing_minimum](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L166).
 
 ### FI.03 · Exact error-count spectral reduction and short ambient witnesses
 

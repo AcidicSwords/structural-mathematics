@@ -672,6 +672,31 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.ExecutorCoordinates.replayed_code_observations
 #print axioms SpectralCertificates.ExecutorCoordinates.replayed_code_observations
 
+#check SpectralCertificates.BoundedOrbitLattice.invariant
+#print axioms SpectralCertificates.BoundedOrbitLattice.invariant
+#check SpectralCertificates.BoundedOrbitLattice.clearing_scalar
+#print axioms SpectralCertificates.BoundedOrbitLattice.clearing_scalar
+#check SpectralCertificates.BoundedOrbitLattice.finite_free
+#print axioms SpectralCertificates.BoundedOrbitLattice.finite_free
+#check SpectralCertificates.BoundedOrbitLattice.exists_short_basis
+#print axioms SpectralCertificates.BoundedOrbitLattice.exists_short_basis
+#check SpectralCertificates.BoundedOrbitLattice.short_pairing_minimum
+#print axioms SpectralCertificates.BoundedOrbitLattice.short_pairing_minimum
+#check SpectralCertificates.BoundedOrbitLattice.bounded_iff_finite
+#print axioms SpectralCertificates.BoundedOrbitLattice.bounded_iff_finite
+#check SpectralCertificates.BoundedOrbitLattice.identity_seed_rank
+#print axioms SpectralCertificates.BoundedOrbitLattice.identity_seed_rank
+#check SpectralCertificates.BoundedOrbitLattice.bounded_iff_short_closure
+#print axioms SpectralCertificates.BoundedOrbitLattice.bounded_iff_short_closure
+#check SpectralCertificates.BoundedOrbitLattice.short_entry_minimum
+#print axioms SpectralCertificates.BoundedOrbitLattice.short_entry_minimum
+#check SpectralCertificates.BoundedOrbitLattice.normalized_product
+#print axioms SpectralCertificates.BoundedOrbitLattice.normalized_product
+#check SpectralCertificates.BoundedOrbitLattice.normalized_entry_value
+#print axioms SpectralCertificates.BoundedOrbitLattice.normalized_entry_value
+#check SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept
+#print axioms SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

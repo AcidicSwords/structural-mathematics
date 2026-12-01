@@ -419,6 +419,16 @@
         "verification/compiler-integration/axioms.log"
       ],
       "boundaries": "Each digit must lie in its own attained Smith interval at the declared precision. The representative pads the digits by zero and applies the supplied left change of basis."
+    },
+    "BoundedOrbitLattice": {
+      "coverage": "Chronological matrix words over a valued field, finite generation over the valuation ring, strict witness horizons and the least intercept for signed rational rates.",
+      "implementation": [
+        "formal/SpectralCertificates/BoundedOrbitLattice.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/frontier_bounded_lattice.md"
+      ],
+      "boundaries": "The original order and signed integer exponents survive a valuation-preserving embedding. The principal valuation ring, positive value of the clearing unit and positive dimension where a witness is promised are explicit. Finiteness of the alphabet is needed for the finite closure test. The variable critical shift and real-rate characterization remain open."
     }
   },
   "theorems": {
@@ -2883,6 +2893,94 @@
         "CO.04"
       ],
       "statement": "For the actual submitted state and chronological word of a checked query, each of the two supplied compact codes reconstructs a representative having the same full future-observation function as the corresponding source initial or final state."
+    },
+    "SpectralCertificates.BoundedOrbitLattice.invariant": {
+      "module": "BoundedOrbitLattice",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "The integral span of actual tagged rows is closed under each original right action by appending its letter."
+    },
+    "SpectralCertificates.BoundedOrbitLattice.clearing_scalar": {
+      "module": "BoundedOrbitLattice",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "A single natural power of a unit of positive value clears every coordinate of the whole orbit span under a common rational bound."
+    },
+    "SpectralCertificates.BoundedOrbitLattice.finite_free": {
+      "module": "BoundedOrbitLattice",
+      "contracts": [
+        "SC.01",
+        "FI.02"
+      ],
+      "statement": "Under the principal valuation-ring hypothesis a bounded orbit is finite free and its rank is at most the ambient row dimension."
+    },
+    "SpectralCertificates.BoundedOrbitLattice.exists_short_basis": {
+      "module": "BoundedOrbitLattice",
+      "contracts": [
+        "SC.01",
+        "RR.01",
+        "FI.02"
+      ],
+      "statement": "An integral orbit basis consists of actual seed and word pairs of length strictly below intrinsic rank, including the empty rank-zero basis."
+    },
+    "SpectralCertificates.BoundedOrbitLattice.short_pairing_minimum": {
+      "module": "BoundedOrbitLattice",
+      "contracts": [
+        "SC.01",
+        "FI.02"
+      ],
+      "statement": "A bounded seed row in positive dimension has an actual word shorter than the ambient dimension minimizing the valuation for any scalar output column, even when every pairing is zero."
+    },
+    "SpectralCertificates.BoundedOrbitLattice.bounded_iff_finite": {
+      "module": "BoundedOrbitLattice",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "A common rational lower bound on all actual seed-word coordinates is equivalent to finite generation of their integral span."
+    },
+    "SpectralCertificates.BoundedOrbitLattice.identity_seed_rank": {
+      "module": "BoundedOrbitLattice",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "For the identity seed rows bounded products generate an orbit of rank exactly the ambient dimension."
+    },
+    "SpectralCertificates.BoundedOrbitLattice.bounded_iff_short_closure": {
+      "module": "BoundedOrbitLattice",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "For finite seed and action families, boundedness is equivalent to containment of the seeds and of each one-letter extension of a word shorter than the ambient dimension in the tested integral span."
+    },
+    "SpectralCertificates.BoundedOrbitLattice.short_entry_minimum": {
+      "module": "BoundedOrbitLattice",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "For bounded products in nonzero dimension a short original word and one matrix entry attain the global minimum over every word and entry."
+    },
+    "SpectralCertificates.BoundedOrbitLattice.normalized_product": {
+      "module": "BoundedOrbitLattice",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "Multiplying the embedded letters with their signed unit powers gives the embedded chronological product times the unit raised to minus the sum of the original tags."
+    },
+    "SpectralCertificates.BoundedOrbitLattice.normalized_entry_value": {
+      "module": "BoundedOrbitLattice",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "In a valuation-preserving extension with a unit of value 1/D, every normalized entry valuation equals its original value minus the signed sum of the tags divided by D."
+    },
+    "SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept": {
+      "module": "BoundedOrbitLattice",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "For a fixed admissible signed rational rate in positive dimension the least intercept is nonnegative, is attained by an original short word and coordinate, and exactly characterizes all valid intercepts."
     }
   }
 }

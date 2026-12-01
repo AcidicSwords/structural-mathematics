@@ -2035,7 +2035,113 @@ SpectralCertificates.ExecutorCoordinates.replayed_code_observations
 'SpectralCertificates.ExecutorCoordinates.replayed_code_observations' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Kernel replay passed for 1791 project declarations over the pinned Mathlib.
+SpectralCertificates.BoundedOrbitLattice.invariant.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)
+  (s : J → d → K) (a : α) {x : d → K} (hx : x ∈ SpectralCertificates.BoundedOrbitLattice.orbit v A s) :
+  Matrix.vecMul x (A a) ∈ SpectralCertificates.BoundedOrbitLattice.orbit v A s
+'SpectralCertificates.BoundedOrbitLattice.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.BoundedOrbitLattice.clearing_scalar.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ))
+  (A : α → Matrix d d K) (s : J → d → K) (π : Kˣ) (q : ℚ) (hq : 0 < q) (hπ : v ↑π = ↑q)
+  (h : SpectralCertificates.BoundedOrbitLattice.Bounded v A s) :
+  ∃ m,
+    ∀ x ∈ SpectralCertificates.BoundedOrbitLattice.orbit v A s,
+      ∀ (i : d), ↑π ^ m * x i ∈ SpectralCertificates.Switching.integers v
+'SpectralCertificates.BoundedOrbitLattice.clearing_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.BoundedOrbitLattice.finite_free.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)
+  (s : J → d → K) [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] (π : Kˣ) (q : ℚ) (hq : 0 < q)
+  (hπ : v ↑π = ↑q) (h : SpectralCertificates.BoundedOrbitLattice.Bounded v A s) :
+  Module.Finite ↥(SpectralCertificates.Switching.integers v) ↥(SpectralCertificates.BoundedOrbitLattice.orbit v A s) ∧
+    Module.Free ↥(SpectralCertificates.Switching.integers v) ↥(SpectralCertificates.BoundedOrbitLattice.orbit v A s) ∧
+      Module.finrank ↥(SpectralCertificates.Switching.integers v)
+          ↥(SpectralCertificates.BoundedOrbitLattice.orbit v A s) ≤
+        Fintype.card d
+'SpectralCertificates.BoundedOrbitLattice.finite_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.BoundedOrbitLattice.exists_short_basis.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ))
+  (A : α → Matrix d d K) (s : J → d → K) [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] (π : Kˣ)
+  (q : ℚ) (hq : 0 < q) (hπ : v ↑π = ↑q) (h : SpectralCertificates.BoundedOrbitLattice.Bounded v A s) :
+  let r :=
+    Module.finrank ↥(SpectralCertificates.Switching.integers v) ↥(SpectralCertificates.BoundedOrbitLattice.orbit v A s);
+  ∃ tags b, ∀ (i : Fin r), ↑(b i) = SpectralCertificates.BoundedOrbitLattice.row A (s (↑(tags i)).1) (↑(tags i)).2
+'SpectralCertificates.BoundedOrbitLattice.exists_short_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.BoundedOrbitLattice.short_pairing_minimum.{u_1, u_2, u_3} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)
+  [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] [Nonempty d] (c b : d → K) (π : Kˣ) (q : ℚ)
+  (hq : 0 < q) (hπ : v ↑π = ↑q) (h : ∃ B, ∀ (w : List α) (i : d), ↑B ≤ v (Matrix.vecMul c (List.map A w).prod i)) :
+  ∃ w,
+    w.length < Fintype.card d ∧
+      ∀ (t : List α), v (Matrix.vecMul c (List.map A w).prod ⬝ᵥ b) ≤ v (Matrix.vecMul c (List.map A t).prod ⬝ᵥ b)
+'SpectralCertificates.BoundedOrbitLattice.short_pairing_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.BoundedOrbitLattice.bounded_iff_finite.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ))
+  (A : α → Matrix d d K) (s : J → d → K) [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] (π : Kˣ)
+  (q : ℚ) (hq : 0 < q) (hπ : v ↑π = ↑q) :
+  SpectralCertificates.BoundedOrbitLattice.Bounded v A s ↔
+    Module.Finite ↥(SpectralCertificates.Switching.integers v) ↥(SpectralCertificates.BoundedOrbitLattice.orbit v A s)
+'SpectralCertificates.BoundedOrbitLattice.bounded_iff_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.BoundedOrbitLattice.identity_seed_rank.{u_1, u_2, u_3} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)
+  [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] (π : Kˣ) (q : ℚ) (hq : 0 < q) (hπ : v ↑π = ↑q)
+  (h : SpectralCertificates.BoundedOrbitLattice.Bounded v A 1) :
+  Module.finrank ↥(SpectralCertificates.Switching.integers v) ↥(SpectralCertificates.BoundedOrbitLattice.orbit v A 1) =
+    Fintype.card d
+'SpectralCertificates.BoundedOrbitLattice.identity_seed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.BoundedOrbitLattice.bounded_iff_short_closure.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ))
+  (A : α → Matrix d d K) (s : J → d → K) [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] [Finite J]
+  [Finite α] (π : Kˣ) (q : ℚ) (hq : 0 < q) (hπ : v ↑π = ↑q) :
+  let n := Fintype.card d;
+  let P := SpectralCertificates.BoundedOrbitLattice.shortSpan v A s n;
+  SpectralCertificates.BoundedOrbitLattice.Bounded v A s ↔
+    (∀ (j : J), s j ∈ P) ∧
+      ∀ (a : α) (j : J) (w : List α), w.length < n → SpectralCertificates.BoundedOrbitLattice.row A (s j) (w ++ [a]) ∈ P
+'SpectralCertificates.BoundedOrbitLattice.bounded_iff_short_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.BoundedOrbitLattice.short_entry_minimum.{u_1, u_2, u_3} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)
+  [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] [Nonempty d] (π : Kˣ) (q : ℚ) (hq : 0 < q)
+  (hπ : v ↑π = ↑q) (h : ∃ B, ∀ (w : List α) (i j : d), ↑B ≤ v ((List.map A w).prod i j)) :
+  ∃ w i j,
+    w.length < Fintype.card d ∧ ∀ (t : List α) (k l : d), v ((List.map A w).prod i j) ≤ v ((List.map A t).prod k l)
+'SpectralCertificates.BoundedOrbitLattice.short_entry_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.BoundedOrbitLattice.normalized_product.{u_1, u_2, u_3, u_5} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] {F : Type u_5} [Field F] (ι : F →+* K) (π : Kˣ) (n : α → ℤ)
+  (T : α → Matrix d d F) (w : List α) :
+  (List.map (SpectralCertificates.BoundedOrbitLattice.normalized ι π n T) w).prod =
+    ↑(π ^ (-(List.map n w).sum)) • (List.map T w).prod.map ⇑ι
+'SpectralCertificates.BoundedOrbitLattice.normalized_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.BoundedOrbitLattice.normalized_entry_value.{u_1, u_2, u_3, u_5} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) {F : Type u_5} [Field F]
+  (ι : F →+* K) (π : Kˣ) (n : α → ℤ) (T : α → Matrix d d F) (u : AddValuation F (WithTop ℚ))
+  (hi : ∀ (x : F), v (ι x) = u x) (D : ℕ) (hD : 0 < D) (hπ : v ↑π = ↑(1 / ↑D)) (w : List α) (i j : d) :
+  v ((List.map (SpectralCertificates.BoundedOrbitLattice.normalized ι π n T) w).prod i j) =
+    ↑(-↑(List.map n w).sum / ↑D) + u ((List.map T w).prod i j)
+'SpectralCertificates.BoundedOrbitLattice.normalized_entry_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept.{u_1, u_2, u_3, u_5} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) {F : Type u_5} [Field F]
+  (ι : F →+* K) (π : Kˣ) (n : α → ℤ) (T : α → Matrix d d F)
+  [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] [Nonempty d] (u : AddValuation F (WithTop ℚ))
+  (hi : ∀ (x : F), v (ι x) = u x) (D : ℕ) (hD : 0 < D) (hπ : v ↑π = ↑(1 / ↑D)) :
+  let value := fun w i j => ↑(-↑(List.map n w).sum / ↑D) + u ((List.map T w).prod i j);
+  (∃ B, ∀ (w : List α) (i j : d), ↑B ≤ value w i j) →
+    ∃ C,
+      0 ≤ C ∧
+        (∃ w i j, w.length < Fintype.card d ∧ value w i j = ↑(-C)) ∧
+          ∀ (c : ℚ), (∀ (w : List α) (i j : d), ↑(-c) ≤ value w i j) ↔ C ≤ c
+'SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay passed for 1828 project declarations over the pinned Mathlib.
+project-deps SpectralCertificates.BoundedOrbitLattice.termO._@.SpectralCertificates.BoundedOrbitLattice._hyg.51 []
 project-deps SpectralCertificates.NormalizedDirections.termO._@.SpectralCertificates.NormalizedDirections._hyg.42 []
 project-deps SpectralCertificates.NormalizedDirections.termι._@.SpectralCertificates.NormalizedDirections._hyg.1148 []
 project-deps SpectralCertificates.NormalizedDirections.termκ._@.SpectralCertificates.NormalizedDirections._hyg.241 []
@@ -2633,6 +2739,89 @@ project-deps SpectralCertificates.separates []
 project-deps SpectralCertificates.span_invariant []
 project-deps SpectralCertificates.threshold_conserved []
 project-deps SpectralCertificates.uniform_threshold []
+project-deps SpectralCertificates.BoundedOrbitLattice.Bounded [SpectralCertificates.BoundedOrbitLattice.row]
+project-deps SpectralCertificates.BoundedOrbitLattice._aux_SpectralCertificates_BoundedOrbitLattice___macroRules_SpectralCertificates_BoundedOrbitLattice_termO_1 []
+project-deps SpectralCertificates.BoundedOrbitLattice._aux_SpectralCertificates_BoundedOrbitLattice___unexpand_SpectralCertificates_Switching_integers_1 []
+project-deps SpectralCertificates.BoundedOrbitLattice.bounded_iff_finite [SpectralCertificates.BoundedOrbitLattice.Bounded,
+ SpectralCertificates.BoundedOrbitLattice.finite_free,
+ SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.BoundedOrbitLattice.row,
+ SpectralCertificates.Switching.integers,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.tag_mem]
+project-deps SpectralCertificates.BoundedOrbitLattice.bounded_iff_short_closure [SpectralCertificates.BoundedOrbitLattice.Bounded,
+ SpectralCertificates.BoundedOrbitLattice.bounded_iff_finite,
+ SpectralCertificates.BoundedOrbitLattice.exists_short_basis,
+ SpectralCertificates.BoundedOrbitLattice.finite_free,
+ SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.BoundedOrbitLattice.row,
+ SpectralCertificates.BoundedOrbitLattice.shortSpan,
+ SpectralCertificates.Switching.integers,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.seed,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.tag_mem,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1]
+project-deps SpectralCertificates.BoundedOrbitLattice.clearing_scalar [SpectralCertificates.BoundedOrbitLattice.Bounded,
+ SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.BoundedOrbitLattice.row,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.mem_integers,
+ SpectralCertificates.Switching.unit_power_value,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1]
+project-deps SpectralCertificates.BoundedOrbitLattice.exists_short_basis [SpectralCertificates.run,
+ SpectralCertificates.BoundedOrbitLattice.Bounded,
+ SpectralCertificates.BoundedOrbitLattice.finite_free,
+ SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.BoundedOrbitLattice.row,
+ SpectralCertificates.Horizon.local_horizon,
+ SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.Switching.integers,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.action,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.coe_run,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.generated,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.seed,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.tag_mem]
+project-deps SpectralCertificates.BoundedOrbitLattice.finite_free [SpectralCertificates.BoundedOrbitLattice.Bounded,
+ SpectralCertificates.BoundedOrbitLattice.clearing_scalar,
+ SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.Switching.integers]
+project-deps SpectralCertificates.BoundedOrbitLattice.identity_seed_rank [SpectralCertificates.BoundedOrbitLattice.Bounded,
+ SpectralCertificates.BoundedOrbitLattice.finite_free,
+ SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.Switching.integers,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.seed]
+project-deps SpectralCertificates.BoundedOrbitLattice.invariant [SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.BoundedOrbitLattice.row,
+ SpectralCertificates.Switching.integers,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.tag_mem,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1]
+project-deps SpectralCertificates.BoundedOrbitLattice.normalized []
+project-deps SpectralCertificates.BoundedOrbitLattice.normalized_entry_value [SpectralCertificates.BoundedOrbitLattice.normalized,
+ SpectralCertificates.BoundedOrbitLattice.normalized_product,
+ SpectralCertificates.Switching.unit_power_value]
+project-deps SpectralCertificates.BoundedOrbitLattice.normalized_product [SpectralCertificates.BoundedOrbitLattice.normalized]
+project-deps SpectralCertificates.BoundedOrbitLattice.orbit [SpectralCertificates.BoundedOrbitLattice.row,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1]
+project-deps SpectralCertificates.BoundedOrbitLattice.row []
+project-deps SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept [SpectralCertificates.BoundedOrbitLattice.normalized,
+ SpectralCertificates.BoundedOrbitLattice.normalized_entry_value,
+ SpectralCertificates.BoundedOrbitLattice.short_entry_minimum,
+ SpectralCertificates.Switching.integers]
+project-deps SpectralCertificates.BoundedOrbitLattice.shortSpan [SpectralCertificates.BoundedOrbitLattice.row,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1]
+project-deps SpectralCertificates.BoundedOrbitLattice.short_entry_minimum [SpectralCertificates.BoundedOrbitLattice.short_pairing_minimum,
+ SpectralCertificates.Switching.integers]
+project-deps SpectralCertificates.BoundedOrbitLattice.short_pairing_minimum [SpectralCertificates.BoundedOrbitLattice.Bounded,
+ SpectralCertificates.BoundedOrbitLattice.exists_short_basis,
+ SpectralCertificates.BoundedOrbitLattice.finite_free,
+ SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.BoundedOrbitLattice.row,
+ SpectralCertificates.Switching.integers,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.pairing,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.tag_mem]
 project-deps SpectralCertificates.CompilerCertificate.Accepted [SpectralCertificates.CompilerCertificate.Certificate,
  SpectralCertificates.CompilerCertificate.OptionalOK,
  SpectralCertificates.CompilerCertificate.RawMatrix,
@@ -5826,6 +6015,42 @@ project-deps SpectralCertificates.run._sunfold [SpectralCertificates.run, Spectr
 project-deps SpectralCertificates.run.eq_1 [SpectralCertificates.run]
 project-deps SpectralCertificates.run.eq_2 [SpectralCertificates.run]
 project-deps SpectralCertificates.run.match_1 []
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.action [SpectralCertificates.BoundedOrbitLattice.invariant,
+ SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.action._proof_5]
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball [SpectralCertificates.Switching.integers,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball._proof_2,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball._proof_3,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball._proof_4]
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.coe_run [SpectralCertificates.run,
+ SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.BoundedOrbitLattice.row,
+ SpectralCertificates.Switching.integers,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.action]
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.generated [SpectralCertificates.run,
+ SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.BoundedOrbitLattice.row,
+ SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.Switching.integers,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.action,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.coe_run,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.seed,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1]
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.pairing [SpectralCertificates.Switching.integers,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.pairing._proof_7,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.pairing._proof_8]
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.seed [SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.seed._proof_6]
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.tag_mem [SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.BoundedOrbitLattice.row,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1]
 project-deps _private.SpectralCertificates.CompilerAlphabet.0.SpectralCertificates.CompilerCertificate.Construction [SpectralCertificates.CompilerCertificate.Alphabet,
  SpectralCertificates.CompilerCertificate.Uncertainty,
  _private.SpectralCertificates.CompilerAlphabet.0.SpectralCertificates.CompilerCertificate.Gen,
@@ -6643,6 +6868,9 @@ project-deps _private.SpectralCertificates.StressAlphabet.0.SpectralCertificates
  SpectralCertificates.StressAlphabet.reduceMatrix,
  SpectralCertificates.ResidueLifting.ResidueSeparates._proof_4,
  SpectralCertificates.ResidueLifting.fieldModule._proof_1]
+project-deps SpectralCertificates.BoundedOrbitLattice.normalized.eq_1 [SpectralCertificates.BoundedOrbitLattice.normalized]
+project-deps SpectralCertificates.BoundedOrbitLattice.orbit._proof_1 []
+project-deps SpectralCertificates.BoundedOrbitLattice.row.eq_1 [SpectralCertificates.BoundedOrbitLattice.row]
 project-deps SpectralCertificates.CompilerCertificate.Alphabet._sizeOf_1 [SpectralCertificates.CompilerCertificate.Alphabet,
  SpectralCertificates.CompilerCertificate.Entry,
  SpectralCertificates.CompilerCertificate.RawMatrix,
@@ -8720,6 +8948,20 @@ project-deps SpectralCertificates.TaggedDetectors.tagged.eq_1 [SpectralCertifica
  SpectralCertificates.DetectorLattice.seed,
  SpectralCertificates.TaggedDetectors.Tag,
  SpectralCertificates.TaggedDetectors.tagged]
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.action._proof_5 [SpectralCertificates.Switching.integers,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1]
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball._proof_2 []
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball._proof_3 []
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball._proof_4 [SpectralCertificates.Switching.integers,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1]
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.pairing._proof_7 []
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.pairing._proof_8 [SpectralCertificates.Switching.integers,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1]
+project-deps _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.seed._proof_6 [SpectralCertificates.BoundedOrbitLattice.orbit,
+ SpectralCertificates.BoundedOrbitLattice.row,
+ SpectralCertificates.Switching.integers,
+ _private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.tag_mem,
+ SpectralCertificates.BoundedOrbitLattice.orbit._proof_1]
 project-deps _private.SpectralCertificates.CompilerAlphabet.0.SpectralCertificates.CompilerCertificate.alphabetCheck._proof_20 []
 project-deps _private.SpectralCertificates.CompilerAlphabet.0.SpectralCertificates.CompilerCertificate.alphabetCheck.eq_1 [SpectralCertificates.CompilerCertificate.Alphabet,
  SpectralCertificates.CompilerCertificate.Uncertainty,

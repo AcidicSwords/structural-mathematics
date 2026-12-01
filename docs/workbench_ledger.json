@@ -102,11 +102,17 @@
       "SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future",
       "SpectralCertificates.PrecisionCardinality.carrier_count_exists",
       "SpectralCertificates.PrecisionCardinality.checked_carrier_count"
+    ],
+    "SC.01": [
+      "SpectralCertificates.BoundedOrbitLattice.bounded_iff_finite",
+      "SpectralCertificates.BoundedOrbitLattice.exists_short_basis",
+      "SpectralCertificates.BoundedOrbitLattice.bounded_iff_short_closure",
+      "SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 1791,
+  "kernel_replayed_library_declarations": 1828,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -116,8 +122,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "04eff5ec6926cb5ce7d0cfedb4778ada27d4366085eb9bf45104a68ae6e7f0c0",
-    "docs/proof_reviews.json": "4d26e8a25271acb0f9fbee8a44a0a999aa17ce49db57e0bd2c033f04aa77a906",
+    "docs/contract_scope.json": "659a8e98b2de9dce2e3bd8eebc7d2c8df61d032b1fe36ceb8d8df4208404ea06",
+    "docs/proof_reviews.json": "d3c63c35333c3cc20813299a5aa6709bf81df1292ee434258c56044d66543851",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
@@ -129,10 +135,11 @@
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
     "examples/compiler/shared_probe.json": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
     "examples/compiler/two_mode.json": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
-    "formal/Audit.lean": "549711bcffdb0fa28882e84aeb8223438843f92cb166d5bbff0e9efb99334c15",
+    "formal/Audit.lean": "52359d119395f20bb432ef5c1e30acb7a982b18783110dfc9f3ad77be8605b2d",
     "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
+    "formal/SpectralCertificates/BoundedOrbitLattice.lean": "173d380e128b421465fc63310c5a61109d0ca2d3a3540d7eaef8e66c3c8b1776",
     "formal/SpectralCertificates/CompilerAlphabet.lean": "ed4d6ca4f8ed7f3141fba5ee41de10d1839ff282f30552446597669b8478d4e8",
     "formal/SpectralCertificates/CompilerCertificate.lean": "3f97abb09788865fb389abfb4e6c94c16b4390a32796256b68f22ebc8d31daa2",
     "formal/SpectralCertificates/CompilerCodes.lean": "5f0c229396287f33e72bfe186f9ebba5307c2007f39beef69ea7ba16a14dfb40",
@@ -168,7 +175,7 @@
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "db6b982f82548d557c0114670980aff6784f650c1b96eb1f6cdf574657e1fa72",
+    "formal/SpectralCertificates/Workbench.lean": "51a91b7090aeb46bc2b5be9c2904bc4a88bc2e24285060fdbe9ca08ea38dc4e0",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1651,6 +1658,16 @@
         "verification/compiler-integration/axioms.log"
       ],
       "boundaries": "Each digit must lie in its own attained Smith interval at the declared precision. The representative pads the digits by zero and applies the supplied left change of basis."
+    },
+    "BoundedOrbitLattice": {
+      "coverage": "Chronological matrix words over a valued field, finite generation over the valuation ring, strict witness horizons and the least intercept for signed rational rates.",
+      "implementation": [
+        "formal/SpectralCertificates/BoundedOrbitLattice.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/frontier_bounded_lattice.md"
+      ],
+      "boundaries": "The original order and signed integer exponents survive a valuation-preserving embedding. The principal valuation ring, positive value of the clearing unit and positive dimension where a witness is promised are explicit. Finiteness of the alphabet is needed for the finite closure test. The variable critical shift and real-rate characterization remain open."
     }
   },
   "declarations": [
@@ -10405,6 +10422,334 @@
         "SpectralCertificates.CompilerCertificate.Source.precision",
         "SpectralCertificates.CompilerCertificate.Source.prime",
         "SpectralCertificates.ExecutorCoordinates.replayed_code_observations.match_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BoundedOrbitLattice.invariant",
+      "contract_ids": [
+        "SC.01"
+      ],
+      "group": "BoundedOrbitLattice",
+      "file": "formal/SpectralCertificates/BoundedOrbitLattice.lean",
+      "lines": [
+        40,
+        46
+      ],
+      "statement_review": "The integral span of actual tagged rows is closed under each original right action by appending its letter.",
+      "elaborated_type": "SpectralCertificates.BoundedOrbitLattice.invariant.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}\n  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)\n  (s : J → d → K) (a : α) {x : d → K} (hx : x ∈ SpectralCertificates.BoundedOrbitLattice.orbit v A s) :\n  Matrix.vecMul x (A a) ∈ SpectralCertificates.BoundedOrbitLattice.orbit v A s",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BoundedOrbitLattice.orbit",
+        "SpectralCertificates.BoundedOrbitLattice.row",
+        "SpectralCertificates.Switching.integers",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.tag_mem",
+        "SpectralCertificates.BoundedOrbitLattice.orbit._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BoundedOrbitLattice.clearing_scalar",
+      "contract_ids": [
+        "SC.01"
+      ],
+      "group": "BoundedOrbitLattice",
+      "file": "formal/SpectralCertificates/BoundedOrbitLattice.lean",
+      "lines": [
+        50,
+        68
+      ],
+      "statement_review": "A single natural power of a unit of positive value clears every coordinate of the whole orbit span under a common rational bound.",
+      "elaborated_type": "SpectralCertificates.BoundedOrbitLattice.clearing_scalar.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2}\n  {α : Type u_3} {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ))\n  (A : α → Matrix d d K) (s : J → d → K) (π : Kˣ) (q : ℚ) (hq : 0 < q) (hπ : v ↑π = ↑q)\n  (h : SpectralCertificates.BoundedOrbitLattice.Bounded v A s) :\n  ∃ m,\n    ∀ x ∈ SpectralCertificates.BoundedOrbitLattice.orbit v A s,\n      ∀ (i : d), ↑π ^ m * x i ∈ SpectralCertificates.Switching.integers v",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BoundedOrbitLattice.Bounded",
+        "SpectralCertificates.BoundedOrbitLattice.orbit",
+        "SpectralCertificates.BoundedOrbitLattice.row",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.mem_integers",
+        "SpectralCertificates.Switching.unit_power_value",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball",
+        "SpectralCertificates.BoundedOrbitLattice.orbit._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BoundedOrbitLattice.finite_free",
+      "contract_ids": [
+        "SC.01",
+        "FI.02"
+      ],
+      "group": "BoundedOrbitLattice",
+      "file": "formal/SpectralCertificates/BoundedOrbitLattice.lean",
+      "lines": [
+        72,
+        92
+      ],
+      "statement_review": "Under the principal valuation-ring hypothesis a bounded orbit is finite free and its rank is at most the ambient row dimension.",
+      "elaborated_type": "SpectralCertificates.BoundedOrbitLattice.finite_free.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}\n  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)\n  (s : J → d → K) [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] (π : Kˣ) (q : ℚ) (hq : 0 < q)\n  (hπ : v ↑π = ↑q) (h : SpectralCertificates.BoundedOrbitLattice.Bounded v A s) :\n  Module.Finite ↥(SpectralCertificates.Switching.integers v) ↥(SpectralCertificates.BoundedOrbitLattice.orbit v A s) ∧\n    Module.Free ↥(SpectralCertificates.Switching.integers v) ↥(SpectralCertificates.BoundedOrbitLattice.orbit v A s) ∧\n      Module.finrank ↥(SpectralCertificates.Switching.integers v)\n          ↥(SpectralCertificates.BoundedOrbitLattice.orbit v A s) ≤\n        Fintype.card d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BoundedOrbitLattice.Bounded",
+        "SpectralCertificates.BoundedOrbitLattice.clearing_scalar",
+        "SpectralCertificates.BoundedOrbitLattice.orbit",
+        "SpectralCertificates.Switching.integers"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BoundedOrbitLattice.exists_short_basis",
+      "contract_ids": [
+        "SC.01",
+        "RR.01",
+        "FI.02"
+      ],
+      "group": "BoundedOrbitLattice",
+      "file": "formal/SpectralCertificates/BoundedOrbitLattice.lean",
+      "lines": [
+        126,
+        157
+      ],
+      "statement_review": "An integral orbit basis consists of actual seed and word pairs of length strictly below intrinsic rank, including the empty rank-zero basis.",
+      "elaborated_type": "SpectralCertificates.BoundedOrbitLattice.exists_short_basis.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2}\n  {α : Type u_3} {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ))\n  (A : α → Matrix d d K) (s : J → d → K) [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] (π : Kˣ)\n  (q : ℚ) (hq : 0 < q) (hπ : v ↑π = ↑q) (h : SpectralCertificates.BoundedOrbitLattice.Bounded v A s) :\n  let r :=\n    Module.finrank ↥(SpectralCertificates.Switching.integers v) ↥(SpectralCertificates.BoundedOrbitLattice.orbit v A s);\n  ∃ tags b, ∀ (i : Fin r), ↑(b i) = SpectralCertificates.BoundedOrbitLattice.row A (s (↑(tags i)).1) (↑(tags i)).2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.BoundedOrbitLattice.Bounded",
+        "SpectralCertificates.BoundedOrbitLattice.finite_free",
+        "SpectralCertificates.BoundedOrbitLattice.orbit",
+        "SpectralCertificates.BoundedOrbitLattice.row",
+        "SpectralCertificates.Horizon.local_horizon",
+        "SpectralCertificates.Horizon.wordValues",
+        "SpectralCertificates.Switching.integers",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.action",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.coe_run",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.generated",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.seed",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.tag_mem"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BoundedOrbitLattice.short_pairing_minimum",
+      "contract_ids": [
+        "SC.01",
+        "FI.02"
+      ],
+      "group": "BoundedOrbitLattice",
+      "file": "formal/SpectralCertificates/BoundedOrbitLattice.lean",
+      "lines": [
+        166,
+        194
+      ],
+      "statement_review": "A bounded seed row in positive dimension has an actual word shorter than the ambient dimension minimizing the valuation for any scalar output column, even when every pairing is zero.",
+      "elaborated_type": "SpectralCertificates.BoundedOrbitLattice.short_pairing_minimum.{u_1, u_2, u_3} {K : Type u_1} {d : Type u_2}\n  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)\n  [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] [Nonempty d] (c b : d → K) (π : Kˣ) (q : ℚ)\n  (hq : 0 < q) (hπ : v ↑π = ↑q) (h : ∃ B, ∀ (w : List α) (i : d), ↑B ≤ v (Matrix.vecMul c (List.map A w).prod i)) :\n  ∃ w,\n    w.length < Fintype.card d ∧\n      ∀ (t : List α), v (Matrix.vecMul c (List.map A w).prod ⬝ᵥ b) ≤ v (Matrix.vecMul c (List.map A t).prod ⬝ᵥ b)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BoundedOrbitLattice.Bounded",
+        "SpectralCertificates.BoundedOrbitLattice.exists_short_basis",
+        "SpectralCertificates.BoundedOrbitLattice.finite_free",
+        "SpectralCertificates.BoundedOrbitLattice.orbit",
+        "SpectralCertificates.BoundedOrbitLattice.row",
+        "SpectralCertificates.Switching.integers",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.pairing",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.tag_mem"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BoundedOrbitLattice.bounded_iff_finite",
+      "contract_ids": [
+        "SC.01"
+      ],
+      "group": "BoundedOrbitLattice",
+      "file": "formal/SpectralCertificates/BoundedOrbitLattice.lean",
+      "lines": [
+        198,
+        216
+      ],
+      "statement_review": "A common rational lower bound on all actual seed-word coordinates is equivalent to finite generation of their integral span.",
+      "elaborated_type": "SpectralCertificates.BoundedOrbitLattice.bounded_iff_finite.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2}\n  {α : Type u_3} {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ))\n  (A : α → Matrix d d K) (s : J → d → K) [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] (π : Kˣ)\n  (q : ℚ) (hq : 0 < q) (hπ : v ↑π = ↑q) :\n  SpectralCertificates.BoundedOrbitLattice.Bounded v A s ↔\n    Module.Finite ↥(SpectralCertificates.Switching.integers v) ↥(SpectralCertificates.BoundedOrbitLattice.orbit v A s)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BoundedOrbitLattice.Bounded",
+        "SpectralCertificates.BoundedOrbitLattice.finite_free",
+        "SpectralCertificates.BoundedOrbitLattice.orbit",
+        "SpectralCertificates.BoundedOrbitLattice.row",
+        "SpectralCertificates.Switching.integers",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.ball",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.tag_mem"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BoundedOrbitLattice.identity_seed_rank",
+      "contract_ids": [
+        "SC.01"
+      ],
+      "group": "BoundedOrbitLattice",
+      "file": "formal/SpectralCertificates/BoundedOrbitLattice.lean",
+      "lines": [
+        220,
+        243
+      ],
+      "statement_review": "For the identity seed rows bounded products generate an orbit of rank exactly the ambient dimension.",
+      "elaborated_type": "SpectralCertificates.BoundedOrbitLattice.identity_seed_rank.{u_1, u_2, u_3} {K : Type u_1} {d : Type u_2} {α : Type u_3}\n  [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)\n  [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] (π : Kˣ) (q : ℚ) (hq : 0 < q) (hπ : v ↑π = ↑q)\n  (h : SpectralCertificates.BoundedOrbitLattice.Bounded v A 1) :\n  Module.finrank ↥(SpectralCertificates.Switching.integers v) ↥(SpectralCertificates.BoundedOrbitLattice.orbit v A 1) =\n    Fintype.card d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BoundedOrbitLattice.Bounded",
+        "SpectralCertificates.BoundedOrbitLattice.finite_free",
+        "SpectralCertificates.BoundedOrbitLattice.orbit",
+        "SpectralCertificates.Switching.integers",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.seed"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BoundedOrbitLattice.bounded_iff_short_closure",
+      "contract_ids": [
+        "SC.01"
+      ],
+      "group": "BoundedOrbitLattice",
+      "file": "formal/SpectralCertificates/BoundedOrbitLattice.lean",
+      "lines": [
+        253,
+        293
+      ],
+      "statement_review": "For finite seed and action families, boundedness is equivalent to containment of the seeds and of each one-letter extension of a word shorter than the ambient dimension in the tested integral span.",
+      "elaborated_type": "SpectralCertificates.BoundedOrbitLattice.bounded_iff_short_closure.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2}\n  {α : Type u_3} {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ))\n  (A : α → Matrix d d K) (s : J → d → K) [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] [Finite J]\n  [Finite α] (π : Kˣ) (q : ℚ) (hq : 0 < q) (hπ : v ↑π = ↑q) :\n  let n := Fintype.card d;\n  let P := SpectralCertificates.BoundedOrbitLattice.shortSpan v A s n;\n  SpectralCertificates.BoundedOrbitLattice.Bounded v A s ↔\n    (∀ (j : J), s j ∈ P) ∧\n      ∀ (a : α) (j : J) (w : List α), w.length < n → SpectralCertificates.BoundedOrbitLattice.row A (s j) (w ++ [a]) ∈ P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BoundedOrbitLattice.Bounded",
+        "SpectralCertificates.BoundedOrbitLattice.bounded_iff_finite",
+        "SpectralCertificates.BoundedOrbitLattice.exists_short_basis",
+        "SpectralCertificates.BoundedOrbitLattice.finite_free",
+        "SpectralCertificates.BoundedOrbitLattice.orbit",
+        "SpectralCertificates.BoundedOrbitLattice.row",
+        "SpectralCertificates.BoundedOrbitLattice.shortSpan",
+        "SpectralCertificates.Switching.integers",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.seed",
+        "_private.SpectralCertificates.BoundedOrbitLattice.0.SpectralCertificates.BoundedOrbitLattice.tag_mem",
+        "SpectralCertificates.BoundedOrbitLattice.orbit._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BoundedOrbitLattice.short_entry_minimum",
+      "contract_ids": [
+        "SC.01"
+      ],
+      "group": "BoundedOrbitLattice",
+      "file": "formal/SpectralCertificates/BoundedOrbitLattice.lean",
+      "lines": [
+        297,
+        312
+      ],
+      "statement_review": "For bounded products in nonzero dimension a short original word and one matrix entry attain the global minimum over every word and entry.",
+      "elaborated_type": "SpectralCertificates.BoundedOrbitLattice.short_entry_minimum.{u_1, u_2, u_3} {K : Type u_1} {d : Type u_2}\n  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)\n  [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] [Nonempty d] (π : Kˣ) (q : ℚ) (hq : 0 < q)\n  (hπ : v ↑π = ↑q) (h : ∃ B, ∀ (w : List α) (i j : d), ↑B ≤ v ((List.map A w).prod i j)) :\n  ∃ w i j,\n    w.length < Fintype.card d ∧ ∀ (t : List α) (k l : d), v ((List.map A w).prod i j) ≤ v ((List.map A t).prod k l)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BoundedOrbitLattice.short_pairing_minimum",
+        "SpectralCertificates.Switching.integers"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BoundedOrbitLattice.normalized_product",
+      "contract_ids": [
+        "SC.01"
+      ],
+      "group": "BoundedOrbitLattice",
+      "file": "formal/SpectralCertificates/BoundedOrbitLattice.lean",
+      "lines": [
+        323,
+        331
+      ],
+      "statement_review": "Multiplying the embedded letters with their signed unit powers gives the embedded chronological product times the unit raised to minus the sum of the original tags.",
+      "elaborated_type": "SpectralCertificates.BoundedOrbitLattice.normalized_product.{u_1, u_2, u_3, u_5} {K : Type u_1} {d : Type u_2}\n  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] {F : Type u_5} [Field F] (ι : F →+* K) (π : Kˣ) (n : α → ℤ)\n  (T : α → Matrix d d F) (w : List α) :\n  (List.map (SpectralCertificates.BoundedOrbitLattice.normalized ι π n T) w).prod =\n    ↑(π ^ (-(List.map n w).sum)) • (List.map T w).prod.map ⇑ι",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BoundedOrbitLattice.normalized"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BoundedOrbitLattice.normalized_entry_value",
+      "contract_ids": [
+        "SC.01"
+      ],
+      "group": "BoundedOrbitLattice",
+      "file": "formal/SpectralCertificates/BoundedOrbitLattice.lean",
+      "lines": [
+        335,
+        345
+      ],
+      "statement_review": "In a valuation-preserving extension with a unit of value 1/D, every normalized entry valuation equals its original value minus the signed sum of the tags divided by D.",
+      "elaborated_type": "SpectralCertificates.BoundedOrbitLattice.normalized_entry_value.{u_1, u_2, u_3, u_5} {K : Type u_1} {d : Type u_2}\n  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) {F : Type u_5} [Field F]\n  (ι : F →+* K) (π : Kˣ) (n : α → ℤ) (T : α → Matrix d d F) (u : AddValuation F (WithTop ℚ))\n  (hi : ∀ (x : F), v (ι x) = u x) (D : ℕ) (hD : 0 < D) (hπ : v ↑π = ↑(1 / ↑D)) (w : List α) (i j : d) :\n  v ((List.map (SpectralCertificates.BoundedOrbitLattice.normalized ι π n T) w).prod i j) =\n    ↑(-↑(List.map n w).sum / ↑D) + u ((List.map T w).prod i j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BoundedOrbitLattice.normalized",
+        "SpectralCertificates.BoundedOrbitLattice.normalized_product",
+        "SpectralCertificates.Switching.unit_power_value"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept",
+      "contract_ids": [
+        "SC.01"
+      ],
+      "group": "BoundedOrbitLattice",
+      "file": "formal/SpectralCertificates/BoundedOrbitLattice.lean",
+      "lines": [
+        350,
+        382
+      ],
+      "statement_review": "For a fixed admissible signed rational rate in positive dimension the least intercept is nonnegative, is attained by an original short word and coordinate, and exactly characterizes all valid intercepts.",
+      "elaborated_type": "SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept.{u_1, u_2, u_3, u_5} {K : Type u_1} {d : Type u_2}\n  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) {F : Type u_5} [Field F]\n  (ι : F →+* K) (π : Kˣ) (n : α → ℤ) (T : α → Matrix d d F)\n  [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] [Nonempty d] (u : AddValuation F (WithTop ℚ))\n  (hi : ∀ (x : F), v (ι x) = u x) (D : ℕ) (hD : 0 < D) (hπ : v ↑π = ↑(1 / ↑D)) :\n  let value := fun w i j => ↑(-↑(List.map n w).sum / ↑D) + u ((List.map T w).prod i j);\n  (∃ B, ∀ (w : List α) (i j : d), ↑B ≤ value w i j) →\n    ∃ C,\n      0 ≤ C ∧\n        (∃ w i j, w.length < Fintype.card d ∧ value w i j = ↑(-C)) ∧\n          ∀ (c : ℚ), (∀ (w : List α) (i j : d), ↑(-c) ≤ value w i j) ↔ C ≤ c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BoundedOrbitLattice.normalized",
+        "SpectralCertificates.BoundedOrbitLattice.normalized_entry_value",
+        "SpectralCertificates.BoundedOrbitLattice.short_entry_minimum",
+        "SpectralCertificates.Switching.integers"
       ]
     },
     {
