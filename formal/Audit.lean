@@ -448,6 +448,19 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.ResearchMacroReplay.retained_observation
 #print axioms SpectralCertificates.ResearchMacroReplay.retained_observation
 
+#check SpectralCertificates.ResearchPlanCertificate.replay_walk
+#print axioms SpectralCertificates.ResearchPlanCertificate.replay_walk
+#check SpectralCertificates.ResearchPlanCertificate.walk_replay
+#print axioms SpectralCertificates.ResearchPlanCertificate.walk_replay
+#check SpectralCertificates.ResearchPlanCertificate.walk_preserves
+#print axioms SpectralCertificates.ResearchPlanCertificate.walk_preserves
+#check SpectralCertificates.ResearchPlanCertificate.unreachable_of_closed
+#print axioms SpectralCertificates.ResearchPlanCertificate.unreachable_of_closed
+#check SpectralCertificates.ResearchPlanCertificate.walk_lower_bound
+#print axioms SpectralCertificates.ResearchPlanCertificate.walk_lower_bound
+#check SpectralCertificates.ResearchPlanCertificate.plan_sound
+#print axioms SpectralCertificates.ResearchPlanCertificate.plan_sound
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

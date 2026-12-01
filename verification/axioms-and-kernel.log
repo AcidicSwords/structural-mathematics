@@ -1211,7 +1211,47 @@ SpectralCertificates.ResearchMacroReplay.retained_observation :
 'SpectralCertificates.ResearchMacroReplay.retained_observation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Kernel replay passed for 710 project declarations over the pinned Mathlib.
+SpectralCertificates.ResearchPlanCertificate.replay_walk.{u_1} {F : Type u_1} [DecidableEq F]
+  {palette : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {s t : Finset F}
+  {path : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {c : ℕ}
+  (h : SpectralCertificates.ResearchPlanCertificate.replay palette s path = some (t, c)) :
+  SpectralCertificates.ResearchPlanCertificate.Walk palette s path t c
+'SpectralCertificates.ResearchPlanCertificate.replay_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchPlanCertificate.walk_replay.{u_1} {F : Type u_1} [DecidableEq F]
+  {palette : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {s t : Finset F}
+  {path : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {c : ℕ}
+  (w : SpectralCertificates.ResearchPlanCertificate.Walk palette s path t c) :
+  SpectralCertificates.ResearchPlanCertificate.replay palette s path = some (t, c)
+'SpectralCertificates.ResearchPlanCertificate.walk_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchPlanCertificate.walk_preserves.{u_1} {F : Type u_1} [DecidableEq F]
+  {palette : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {s t : Finset F}
+  {path : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {c : ℕ}
+  (w : SpectralCertificates.ResearchPlanCertificate.Walk palette s path t c) (meaning : F → Prop)
+  (actions : ∀ a ∈ palette, (∀ f ∈ a.rule.premises, meaning f) → meaning a.rule.conclusion)
+  (initial : ∀ f ∈ s, meaning f) (f : F) : f ∈ t → meaning f
+'SpectralCertificates.ResearchPlanCertificate.walk_preserves' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchPlanCertificate.unreachable_of_closed.{u_1} {F : Type u_1} [DecidableEq F]
+  {palette : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {s closed : Finset F} {goal : F}
+  (initial : s ⊆ closed) (absent : goal ∉ closed)
+  (actions : ∀ a ∈ palette, a.rule.premises ⊆ closed → a.rule.conclusion ∈ closed)
+  {path : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {t : Finset F} {c : ℕ} :
+  SpectralCertificates.ResearchPlanCertificate.Walk palette s path t c → goal ∉ t
+'SpectralCertificates.ResearchPlanCertificate.unreachable_of_closed' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchPlanCertificate.walk_lower_bound.{u_1} {F : Type u_1} [DecidableEq F]
+  {palette : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {s t : Finset F}
+  {path : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {c : ℕ}
+  (w : SpectralCertificates.ResearchPlanCertificate.Walk palette s path t c) (label : Finset F → ℕ)
+  (localBound :
+    ∀ (s : Finset F), ∀ a ∈ palette, a.rule.premises ⊆ s → label s ≤ a.cost + label (insert a.rule.conclusion s))
+  (terminal : label t = 0) : label s ≤ c
+'SpectralCertificates.ResearchPlanCertificate.walk_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ResearchPlanCertificate.plan_sound (request capability model proposal : String)
+  (h : SpectralCertificates.ResearchPlanCertificate.PlanAccepted request capability model proposal) :
+  SpectralCertificates.ResearchPlanCertificate.ParsedVerdict request capability model proposal
+'SpectralCertificates.ResearchPlanCertificate.plan_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 961 project declarations over the pinned Mathlib.
 project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._@.SpectralCertificates.CorpusAdmission._hyg.72 [_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_1._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_2._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_3._@.SpectralCertificates.CorpusAdmission._hyg.72,
@@ -1248,6 +1288,22 @@ project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificat
  _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule.match_1._@.SpectralCertificates.ResearchCalculus._hyg.34,
  SpectralCertificates.ResearchCalculus.Rule,
  SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqOffer._@.SpectralCertificates.ResearchPlanCertificate._hyg.1599 [_private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqOffer._proof_10._@.SpectralCertificates.ResearchPlanCertificate._hyg.1599,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqOffer._proof_11._@.SpectralCertificates.ResearchPlanCertificate._hyg.1599,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqOffer._proof_12._@.SpectralCertificates.ResearchPlanCertificate._hyg.1599,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqOffer.match_1._@.SpectralCertificates.ResearchPlanCertificate._hyg.1599,
+ SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqAction,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqPaidRule._@.SpectralCertificates.ResearchPlanCertificate._hyg.42 [_private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqPaidRule._proof_1._@.SpectralCertificates.ResearchPlanCertificate._hyg.42,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqPaidRule._proof_2._@.SpectralCertificates.ResearchPlanCertificate._hyg.42,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqPaidRule._proof_3._@.SpectralCertificates.ResearchPlanCertificate._hyg.42,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqPaidRule.match_1._@.SpectralCertificates.ResearchPlanCertificate._hyg.42,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.instDecidableEqRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk]
 project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_1._@.SpectralCertificates.CorpusAdmission._hyg.72 [SpectralCertificates.CorpusAdmission.R,
  SpectralCertificates.CorpusAdmission.Source,
  SpectralCertificates.CorpusAdmission.State,
@@ -1336,6 +1392,36 @@ project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificat
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule.match_1._@.SpectralCertificates.ResearchCalculus._hyg.34 [SpectralCertificates.ResearchCalculus.Rule,
  SpectralCertificates.ResearchCalculus.Rule.casesOn,
  SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqOffer._proof_10._@.SpectralCertificates.ResearchPlanCertificate._hyg.1599 [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqOffer._proof_11._@.SpectralCertificates.ResearchPlanCertificate._hyg.1599 [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk,
+ SpectralCertificates.ResearchPlanCertificate.Offer.noConfusion]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqOffer._proof_12._@.SpectralCertificates.ResearchPlanCertificate._hyg.1599 [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk,
+ SpectralCertificates.ResearchPlanCertificate.Offer.noConfusion]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqOffer.match_1._@.SpectralCertificates.ResearchPlanCertificate._hyg.1599 [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqPaidRule._proof_1._@.SpectralCertificates.ResearchPlanCertificate._hyg.42 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqPaidRule._proof_2._@.SpectralCertificates.ResearchPlanCertificate._hyg.42 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.noConfusion]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqPaidRule._proof_3._@.SpectralCertificates.ResearchPlanCertificate._hyg.42 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.noConfusion]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqPaidRule.match_1._@.SpectralCertificates.ResearchPlanCertificate._hyg.42 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk]
 project-deps SpectralCertificates.block_violation []
 project-deps SpectralCertificates.convex_bound []
 project-deps SpectralCertificates.dimension_plateau [SpectralCertificates.dimension_plateau._proof_1,
@@ -2477,6 +2563,235 @@ project-deps SpectralCertificates.ResearchMacroReplay.retained_observation [Spec
  SpectralCertificates.ResearchMacroReplay.observation_application,
  SpectralCertificates.ResearchMacroReplay.retainedBytes,
  SpectralCertificates.ResearchMacroReplay.retained_checked]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action [SpectralCertificates.ResearchPlanCertificate.Action.directA,
+ SpectralCertificates.ResearchPlanCertificate.Action.directB,
+ SpectralCertificates.ResearchPlanCertificate.Action.finish,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseA,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseB,
+ SpectralCertificates.ResearchPlanCertificate.Action.shared]
+project-deps SpectralCertificates.ResearchPlanCertificate.Attains [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Executed,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability [SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim [SpectralCertificates.ResearchPlanCertificate.Claim.feasible,
+ SpectralCertificates.ResearchPlanCertificate.Claim.minimum,
+ SpectralCertificates.ResearchPlanCertificate.Claim.unreachable]
+project-deps SpectralCertificates.ResearchPlanCertificate.Executed [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ SpectralCertificates.ResearchPlanCertificate.Model.goal,
+ SpectralCertificates.ResearchPlanCertificate.Model.palette]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model [SpectralCertificates.ResearchPlanCertificate.Model.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer [SpectralCertificates.ResearchPlanCertificate.Offer.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule [SpectralCertificates.ResearchPlanCertificate.PaidRule.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.ParsedVerdict [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Verdict,
+ SpectralCertificates.ResearchPlanCertificate.parseModel,
+ SpectralCertificates.ResearchPlanCertificate.parseProposal,
+ SpectralCertificates.CorpusReplay.Bundle.witness,
+ SpectralCertificates.ResearchPlanCertificate.ParsedVerdict.match_1,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.claim]
+project-deps SpectralCertificates.ResearchPlanCertificate.PlanAccepted [SpectralCertificates.CorpusReplay.Accepted,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.parseModel,
+ SpectralCertificates.ResearchPlanCertificate.parseProposal,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Checks,
+ SpectralCertificates.ResearchPlanCertificate.PlanAccepted.match_1,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.capabilityBytes,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.modelBytes,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.requestBytes]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal [SpectralCertificates.ResearchPlanCertificate.Proposal.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Verdict [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.ResearchPlanCertificate.Attains,
+ SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Executed,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.capabilityMeaning,
+ SpectralCertificates.ResearchPlanCertificate.Model.goal,
+ SpectralCertificates.ResearchPlanCertificate.Offer.paid,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Checks.match_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.Walk [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk.cons,
+ SpectralCertificates.ResearchPlanCertificate.Walk.nil]
+project-deps SpectralCertificates.ResearchPlanCertificate.capabilityMeaning [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.GenerationEquations,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.ResearchPlanCertificate.Capability,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.StartMeaning,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source,
+ SpectralCertificates.ResearchPlanCertificate.capabilityMeaning.match_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.initial [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidableEqAction [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.toCtorIdx,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqAction._proof_8,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqAction._proof_9]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.toCtorIdx,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability._proof_5,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability._proof_6]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidableEqOffer [_private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqOffer._@.SpectralCertificates.ResearchPlanCertificate._hyg.1599,
+ SpectralCertificates.ResearchPlanCertificate.Offer]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidableEqPaidRule [_private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.decEqPaidRule._@.SpectralCertificates.ResearchPlanCertificate._hyg.42,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidablePlanAccepted [SpectralCertificates.CorpusReplay.Accepted,
+ SpectralCertificates.CorpusReplay.instDecidableAccepted,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.PlanAccepted,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.parseModel,
+ SpectralCertificates.ResearchPlanCertificate.parseProposal,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Checks,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableChecks,
+ SpectralCertificates.ResearchPlanCertificate.PlanAccepted.match_1,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.capabilityBytes,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.modelBytes,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.requestBytes,
+ SpectralCertificates.ResearchPlanCertificate.instDecidablePlanAccepted._proof_21,
+ SpectralCertificates.ResearchPlanCertificate.instDecidablePlanAccepted._proof_22,
+ SpectralCertificates.ResearchPlanCertificate.instDecidablePlanAccepted._proof_23,
+ SpectralCertificates.ResearchPlanCertificate.instDecidablePlanAccepted._proof_24,
+ SpectralCertificates.ResearchPlanCertificate.instDecidablePlanAccepted._proof_25,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.PlanAccepted.match_1.splitter]
+project-deps SpectralCertificates.ResearchPlanCertificate.instFintypeCapability [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.enumList,
+ SpectralCertificates.ResearchPlanCertificate.Capability.enumList_nodup,
+ SpectralCertificates.ResearchPlanCertificate.instFintypeCapability._proof_7]
+project-deps SpectralCertificates.ResearchPlanCertificate.mask [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target,
+ SpectralCertificates.ResearchPlanCertificate.mask._proof_13]
+project-deps SpectralCertificates.ResearchPlanCertificate.parseModel [SpectralCertificates.CorpusReplay.fields,
+ SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqAction,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseCap,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseOffers,
+ SpectralCertificates.ResearchPlanCertificate.Model.mk,
+ SpectralCertificates.ResearchPlanCertificate.Offer.action,
+ SpectralCertificates.ResearchPlanCertificate.parseModel.match_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.parseProposal [SpectralCertificates.CorpusReplay.fields,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseClaim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.mk,
+ SpectralCertificates.ResearchPlanCertificate.parseProposal.match_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.plan_sound [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Meaning,
+ SpectralCertificates.CorpusAdmission.premiseSeeds,
+ SpectralCertificates.CorpusReplay.Accepted,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.accepted_data,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.ParsedVerdict,
+ SpectralCertificates.ResearchPlanCertificate.PlanAccepted,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Verdict,
+ SpectralCertificates.ResearchPlanCertificate.parseModel,
+ SpectralCertificates.ResearchPlanCertificate.parseProposal,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Checks,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.checks_verdict,
+ SpectralCertificates.CorpusReplay.Bundle.request,
+ SpectralCertificates.CorpusReplay.Bundle.requestBytes,
+ SpectralCertificates.CorpusReplay.Bundle.witness,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source,
+ SpectralCertificates.ResearchPlanCertificate.ParsedVerdict.match_1,
+ SpectralCertificates.ResearchPlanCertificate.PlanAccepted.match_1,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.capabilityBytes,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.modelBytes,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.requestBytes]
+project-deps SpectralCertificates.ResearchPlanCertificate.replay [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqPaidRule,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.replay._proof_4,
+ SpectralCertificates.ResearchPlanCertificate.replay.match_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.replay_walk [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqPaidRule,
+ SpectralCertificates.ResearchPlanCertificate.replay,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.Walk.cons,
+ SpectralCertificates.ResearchPlanCertificate.Walk.nil,
+ SpectralCertificates.ResearchPlanCertificate.replay._proof_4]
+project-deps SpectralCertificates.ResearchPlanCertificate.stateOfMask [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.instFintypeCapability,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Capability.bit]
+project-deps SpectralCertificates.ResearchPlanCertificate.unreachable_of_closed [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchPlanCertificate.walk_preserves,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule]
+project-deps SpectralCertificates.ResearchPlanCertificate.walk_lower_bound [SpectralCertificates.pathEnd,
+ SpectralCertificates.pathWeight,
+ SpectralCertificates.potential_path,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.dropWeight,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.visits,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.walk_drop,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule]
+project-deps SpectralCertificates.ResearchPlanCertificate.walk_preserves [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.Walk.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.walk_replay [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqPaidRule,
+ SpectralCertificates.ResearchPlanCertificate.replay,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.Walk.rec,
+ SpectralCertificates.ResearchPlanCertificate.replay._proof_4]
 project-deps SpectralCertificates.Returns.all_word_module [SpectralCertificates.Compression.spanProduct,
  SpectralCertificates.Compression.spanProduct_iSup_left,
  SpectralCertificates.Compression.spanProduct_iSup_right,
@@ -2859,6 +3174,274 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number [_private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number.match_1]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.numbers [SpectralCertificates.CorpusReplay.fields,
  _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Checks [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Closed,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Lower,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Checks.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Closed [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.Model.goal,
+ SpectralCertificates.ResearchPlanCertificate.Model.palette,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Lower [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.labelOf,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.Model.goal,
+ SpectralCertificates.ResearchPlanCertificate.Model.palette,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.StartMeaning [SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ SpectralCertificates.ResearchPlanCertificate.replay,
+ SpectralCertificates.ResearchPlanCertificate.Model.goal,
+ SpectralCertificates.ResearchPlanCertificate.Model.palette,
+ SpectralCertificates.ResearchPlanCertificate.Offer.paid,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.action_sound [SpectralCertificates.CorpusAdmission.GenerationEquations,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.checked_replay,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.capabilityMeaning,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.StartMeaning,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.Action.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Action.directA,
+ SpectralCertificates.ResearchPlanCertificate.Action.directB,
+ SpectralCertificates.ResearchPlanCertificate.Action.finish,
+ SpectralCertificates.ResearchPlanCertificate.Action.obligation,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseA,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseB,
+ SpectralCertificates.ResearchPlanCertificate.Action.shared,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.checks_verdict [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Meaning,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.premiseSeeds,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.ResearchPlanCertificate.Attains,
+ SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Executed,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Verdict,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchPlanCertificate.capabilityMeaning,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ SpectralCertificates.ResearchPlanCertificate.unreachable_of_closed,
+ SpectralCertificates.ResearchPlanCertificate.walk_lower_bound,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Checks,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Lower,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.labelOf,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.successful_sound,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.Claim.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Claim.feasible,
+ SpectralCertificates.ResearchPlanCertificate.Claim.minimum,
+ SpectralCertificates.ResearchPlanCertificate.Claim.unreachable,
+ SpectralCertificates.ResearchPlanCertificate.Model.goal,
+ SpectralCertificates.ResearchPlanCertificate.Model.palette,
+ SpectralCertificates.ResearchPlanCertificate.Offer.paid,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.dropWeight []
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableChecks [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Checks,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Closed,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Lower,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableClosed,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableLower,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableSuccessful,
+ SpectralCertificates.ResearchPlanCertificate.Claim.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Claim.feasible,
+ SpectralCertificates.ResearchPlanCertificate.Claim.minimum,
+ SpectralCertificates.ResearchPlanCertificate.Claim.unreachable,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Checks.match_1,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableChecks._proof_18,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableChecks._proof_19,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableChecks._proof_20]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableClosed [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Closed,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.Model.goal,
+ SpectralCertificates.ResearchPlanCertificate.Model.palette,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableLower [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ SpectralCertificates.ResearchPlanCertificate.instFintypeCapability,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Lower,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.labelOf,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.Model.goal,
+ SpectralCertificates.ResearchPlanCertificate.Model.palette,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableSuccessful [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ SpectralCertificates.ResearchPlanCertificate.replay,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful,
+ SpectralCertificates.ResearchPlanCertificate.Model.goal,
+ SpectralCertificates.ResearchPlanCertificate.Model.palette,
+ SpectralCertificates.ResearchPlanCertificate.Offer.paid,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful.match_1,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableSuccessful._proof_15,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableSuccessful._proof_16,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableSuccessful._proof_17,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful.match_1.splitter]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.labelOf [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.mask]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseAction [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.directA,
+ SpectralCertificates.ResearchPlanCertificate.Action.directB,
+ SpectralCertificates.ResearchPlanCertificate.Action.finish,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseA,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseB,
+ SpectralCertificates.ResearchPlanCertificate.Action.shared,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseAction.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseCap [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseCap.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseClaim [SpectralCertificates.CorpusReplay.fields,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.stateOfMask,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseNat,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseOffers,
+ SpectralCertificates.ResearchPlanCertificate.Claim.feasible,
+ SpectralCertificates.ResearchPlanCertificate.Claim.minimum,
+ SpectralCertificates.ResearchPlanCertificate.Claim.unreachable,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseClaim._proof_14,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseClaim.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseNat [_private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseNat.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseOffers [SpectralCertificates.CorpusReplay.fields,
+ SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseAction,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseNat,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseOffers.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.successful_sound [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Meaning,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact,
+ SpectralCertificates.CorpusAdmission.premiseSeeds,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Executed,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchPlanCertificate.capabilityMeaning,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ SpectralCertificates.ResearchPlanCertificate.replay,
+ SpectralCertificates.ResearchPlanCertificate.replay_walk,
+ SpectralCertificates.ResearchPlanCertificate.walk_preserves,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.action_sound,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Model.goal,
+ SpectralCertificates.ResearchPlanCertificate.Model.offers,
+ SpectralCertificates.ResearchPlanCertificate.Model.palette,
+ SpectralCertificates.ResearchPlanCertificate.Offer.action,
+ SpectralCertificates.ResearchPlanCertificate.Offer.paid,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.visits [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.replay.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.walk_drop [SpectralCertificates.pathEnd,
+ SpectralCertificates.pathWeight,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.dropWeight,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.visits,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.Walk.rec]
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_4 []
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_5 []
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_6 []
@@ -3469,6 +4052,490 @@ project-deps SpectralCertificates.ResearchMacroReplay.replay.eq_2 [SpectralCerti
  SpectralCertificates.ResearchCalculus.Rule.conclusion,
  SpectralCertificates.ResearchCalculus.Rule.premises]
 project-deps SpectralCertificates.ResearchMacroReplay.replay.match_1 []
+project-deps SpectralCertificates.ResearchPlanCertificate.Action._sizeOf_1 [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action._sizeOf_inst [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action._sizeOf_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.casesOn [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.directA,
+ SpectralCertificates.ResearchPlanCertificate.Action.directB,
+ SpectralCertificates.ResearchPlanCertificate.Action.finish,
+ SpectralCertificates.ResearchPlanCertificate.Action.rec,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseA,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseB,
+ SpectralCertificates.ResearchPlanCertificate.Action.shared]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.directA [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.directA]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.directB [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.directB]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.finish [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.finish]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.noConfusion [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.noConfusionType,
+ SpectralCertificates.ResearchPlanCertificate.Action.toCtorIdx]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.noConfusionType [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.toCtorIdx]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.obligation [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ SpectralCertificates.ResearchCalculus.Rule.mk,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target,
+ SpectralCertificates.ResearchPlanCertificate.Action.obligation.match_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.ofNat [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.directA,
+ SpectralCertificates.ResearchPlanCertificate.Action.directB,
+ SpectralCertificates.ResearchPlanCertificate.Action.finish,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseA,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseB,
+ SpectralCertificates.ResearchPlanCertificate.Action.shared]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.ofNat_toCtorIdx [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Action.directA,
+ SpectralCertificates.ResearchPlanCertificate.Action.directB,
+ SpectralCertificates.ResearchPlanCertificate.Action.finish,
+ SpectralCertificates.ResearchPlanCertificate.Action.ofNat,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseA,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseB,
+ SpectralCertificates.ResearchPlanCertificate.Action.shared,
+ SpectralCertificates.ResearchPlanCertificate.Action.toCtorIdx]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.rec [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.directA,
+ SpectralCertificates.ResearchPlanCertificate.Action.directB,
+ SpectralCertificates.ResearchPlanCertificate.Action.finish,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseA,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseB,
+ SpectralCertificates.ResearchPlanCertificate.Action.shared]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.recOn [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.directA,
+ SpectralCertificates.ResearchPlanCertificate.Action.directB,
+ SpectralCertificates.ResearchPlanCertificate.Action.finish,
+ SpectralCertificates.ResearchPlanCertificate.Action.rec,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseA,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseB,
+ SpectralCertificates.ResearchPlanCertificate.Action.shared]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.reuseA [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseA]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.reuseB [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseB]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.shared [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.shared]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.toCtorIdx [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.casesOn]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability._sizeOf_1 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability._sizeOf_inst [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability._sizeOf_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.a [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.b [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.casesOn [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.rec,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.enumList [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.enumList_getElem?_to_CtorIdx_eq [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Capability.enumList,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target,
+ SpectralCertificates.ResearchPlanCertificate.Capability.toCtorIdx]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.enumList_nodup [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.enumList,
+ SpectralCertificates.ResearchPlanCertificate.Capability.toCtorIdx]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.h [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.noConfusion [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.noConfusionType,
+ SpectralCertificates.ResearchPlanCertificate.Capability.toCtorIdx]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.noConfusionType [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.toCtorIdx]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.ofNat [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.ofNat_toCtorIdx [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.ofNat,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target,
+ SpectralCertificates.ResearchPlanCertificate.Capability.toCtorIdx]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.rec [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.recOn [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.rec,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.seed [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.target [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.toCtorIdx [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.casesOn]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim._sizeOf_1 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Capability._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Claim.rec,
+ SpectralCertificates.ResearchPlanCertificate.Offer._sizeOf_inst]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim._sizeOf_inst [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Claim._sizeOf_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.casesOn [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.feasible,
+ SpectralCertificates.ResearchPlanCertificate.Claim.minimum,
+ SpectralCertificates.ResearchPlanCertificate.Claim.rec,
+ SpectralCertificates.ResearchPlanCertificate.Claim.unreachable]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.feasible [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.feasible]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.minimum [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.minimum]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.noConfusion [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Claim.noConfusionType]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.noConfusionType [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.casesOn]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.rec [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.feasible,
+ SpectralCertificates.ResearchPlanCertificate.Claim.minimum,
+ SpectralCertificates.ResearchPlanCertificate.Claim.unreachable]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.recOn [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.feasible,
+ SpectralCertificates.ResearchPlanCertificate.Claim.minimum,
+ SpectralCertificates.ResearchPlanCertificate.Claim.rec,
+ SpectralCertificates.ResearchPlanCertificate.Claim.unreachable]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.unreachable [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Claim.unreachable]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model._sizeOf_1 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Capability._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Model.rec,
+ SpectralCertificates.ResearchPlanCertificate.Offer._sizeOf_inst]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model._sizeOf_inst [SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Model._sizeOf_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model.casesOn [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Model.mk,
+ SpectralCertificates.ResearchPlanCertificate.Model.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model.goal [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model.mk [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Model.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model.noConfusion [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Model.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Model.noConfusionType]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model.noConfusionType [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Model.casesOn]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model.offers [SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model.palette [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Model.offers,
+ SpectralCertificates.ResearchPlanCertificate.Offer.paid]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model.rec [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Model.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model.recOn [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Model.mk,
+ SpectralCertificates.ResearchPlanCertificate.Model.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer._sizeOf_1 [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Action._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Offer.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer._sizeOf_inst [SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer._sizeOf_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer.action [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer.casesOn [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk,
+ SpectralCertificates.ResearchPlanCertificate.Offer.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer.cost [SpectralCertificates.ResearchPlanCertificate.Offer]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer.mk [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer.noConfusion [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Offer.noConfusionType]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer.noConfusionType [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer.casesOn]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer.paid [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Action.obligation,
+ SpectralCertificates.ResearchPlanCertificate.Offer.action,
+ SpectralCertificates.ResearchPlanCertificate.Offer.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer.rec [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer.recOn [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk,
+ SpectralCertificates.ResearchPlanCertificate.Offer.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule._sizeOf_1 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchCalculus.Rule._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule._sizeOf_inst [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule._sizeOf_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule.casesOn [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule.cost [SpectralCertificates.ResearchPlanCertificate.PaidRule]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule.mk [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule.noConfusion [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.noConfusionType]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule.noConfusionType [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.casesOn]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule.rec [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule.recOn [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule.rule [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule]
+project-deps SpectralCertificates.ResearchPlanCertificate.ParsedVerdict.eq_1 [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.ParsedVerdict,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Verdict,
+ SpectralCertificates.ResearchPlanCertificate.parseModel,
+ SpectralCertificates.ResearchPlanCertificate.parseProposal,
+ SpectralCertificates.CorpusReplay.Bundle.witness,
+ SpectralCertificates.ResearchPlanCertificate.ParsedVerdict.match_1,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.claim]
+project-deps SpectralCertificates.ResearchPlanCertificate.ParsedVerdict.match_1 [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Proposal]
+project-deps SpectralCertificates.ResearchPlanCertificate.PlanAccepted.match_1 [SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Proposal]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal._sizeOf_1 [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Claim._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal._sizeOf_inst [SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Proposal._sizeOf_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.capabilityBytes [SpectralCertificates.ResearchPlanCertificate.Proposal]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.casesOn [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.mk,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.claim [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.mk [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.modelBytes [SpectralCertificates.ResearchPlanCertificate.Proposal]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.noConfusion [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.noConfusionType]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.noConfusionType [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.casesOn]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.rec [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.recOn [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.mk,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.requestBytes [SpectralCertificates.ResearchPlanCertificate.Proposal]
+project-deps SpectralCertificates.ResearchPlanCertificate.Walk.below [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below.cons,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below.nil]
+project-deps SpectralCertificates.ResearchPlanCertificate.Walk.brecOn [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below,
+ SpectralCertificates.ResearchPlanCertificate.Walk.rec,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below.cons,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below.nil]
+project-deps SpectralCertificates.ResearchPlanCertificate.Walk.casesOn [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.Walk.cons,
+ SpectralCertificates.ResearchPlanCertificate.Walk.nil,
+ SpectralCertificates.ResearchPlanCertificate.Walk.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.Walk.cons [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.Walk.cons]
+project-deps SpectralCertificates.ResearchPlanCertificate.Walk.nil [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchPlanCertificate.Walk.nil]
+project-deps SpectralCertificates.ResearchPlanCertificate.Walk.rec [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.Walk.cons,
+ SpectralCertificates.ResearchPlanCertificate.Walk.nil]
+project-deps SpectralCertificates.ResearchPlanCertificate.Walk.recOn [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.Walk.cons,
+ SpectralCertificates.ResearchPlanCertificate.Walk.nil,
+ SpectralCertificates.ResearchPlanCertificate.Walk.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.capabilityMeaning.match_1 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target]
+project-deps SpectralCertificates.ResearchPlanCertificate.initial.eq_1 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidableEqAction._proof_8 [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.ofNat,
+ SpectralCertificates.ResearchPlanCertificate.Action.ofNat_toCtorIdx,
+ SpectralCertificates.ResearchPlanCertificate.Action.toCtorIdx]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidableEqAction._proof_9 [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.toCtorIdx]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability._proof_5 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.ofNat,
+ SpectralCertificates.ResearchPlanCertificate.Capability.ofNat_toCtorIdx,
+ SpectralCertificates.ResearchPlanCertificate.Capability.toCtorIdx]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability._proof_6 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.toCtorIdx]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidablePlanAccepted._proof_21 [SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.parseProposal]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidablePlanAccepted._proof_22 [SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.parseProposal]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidablePlanAccepted._proof_23 [SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.parseModel]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidablePlanAccepted._proof_24 [SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.parseModel]
+project-deps SpectralCertificates.ResearchPlanCertificate.instDecidablePlanAccepted._proof_25 [SpectralCertificates.CorpusReplay.Accepted,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.parseModel,
+ SpectralCertificates.ResearchPlanCertificate.parseProposal,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Checks,
+ SpectralCertificates.ResearchPlanCertificate.PlanAccepted.match_1,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.capabilityBytes,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.modelBytes,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.requestBytes,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.PlanAccepted.match_1.eq_2]
+project-deps SpectralCertificates.ResearchPlanCertificate.instFintypeCapability._proof_7 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.enumList,
+ SpectralCertificates.ResearchPlanCertificate.Capability.enumList_getElem?_to_CtorIdx_eq,
+ SpectralCertificates.ResearchPlanCertificate.Capability.enumList_nodup,
+ SpectralCertificates.ResearchPlanCertificate.Capability.toCtorIdx]
+project-deps SpectralCertificates.ResearchPlanCertificate.mask._proof_13 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target]
+project-deps SpectralCertificates.ResearchPlanCertificate.parseModel.match_1 []
+project-deps SpectralCertificates.ResearchPlanCertificate.parseProposal.match_1 []
+project-deps SpectralCertificates.ResearchPlanCertificate.replay._proof_4 [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqPaidRule]
+project-deps SpectralCertificates.ResearchPlanCertificate.replay._sunfold [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqPaidRule,
+ SpectralCertificates.ResearchPlanCertificate.replay,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.replay._proof_4,
+ SpectralCertificates.ResearchPlanCertificate.replay.match_1]
+project-deps SpectralCertificates.ResearchPlanCertificate.replay.eq_1 [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.replay]
+project-deps SpectralCertificates.ResearchPlanCertificate.replay.eq_2 [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqPaidRule,
+ SpectralCertificates.ResearchPlanCertificate.replay,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.replay._proof_4]
+project-deps SpectralCertificates.ResearchPlanCertificate.replay.match_1 [SpectralCertificates.ResearchPlanCertificate.PaidRule]
 project-deps SpectralCertificates.Returns.errors.eq_1 [SpectralCertificates.Returns.errors]
 project-deps SpectralCertificates.Returns.exactModule.eq_1 [SpectralCertificates.Returns.exactModule,
  SpectralCertificates.Returns.exactSet]
@@ -3571,6 +4638,81 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
  SpectralCertificates.CorpusReplay.retainedBundleBytes]
 project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector._proof_1 [SpectralCertificates.CorpusAdmission.R]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number.match_1 []
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Capability.bit [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.capabilityMeaning.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Checks.match_1 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Claim.feasible,
+ SpectralCertificates.ResearchPlanCertificate.Claim.minimum,
+ SpectralCertificates.ResearchPlanCertificate.Claim.unreachable]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful.eq_1 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ SpectralCertificates.ResearchPlanCertificate.replay,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful,
+ SpectralCertificates.ResearchPlanCertificate.Model.goal,
+ SpectralCertificates.ResearchPlanCertificate.Model.palette,
+ SpectralCertificates.ResearchPlanCertificate.Offer.paid,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful.match_1 [SpectralCertificates.ResearchPlanCertificate.Capability]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableChecks._proof_18 [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.feasible]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableChecks._proof_19 [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.minimum]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableChecks._proof_20 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Claim.unreachable]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableSuccessful._proof_15 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ SpectralCertificates.ResearchPlanCertificate.replay,
+ SpectralCertificates.ResearchPlanCertificate.Model.palette,
+ SpectralCertificates.ResearchPlanCertificate.Offer.paid]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableSuccessful._proof_16 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ SpectralCertificates.ResearchPlanCertificate.replay,
+ SpectralCertificates.ResearchPlanCertificate.Model.palette,
+ SpectralCertificates.ResearchPlanCertificate.Offer.paid]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.instDecidableSuccessful._proof_17 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.initial,
+ SpectralCertificates.ResearchPlanCertificate.instDecidableEqCapability,
+ SpectralCertificates.ResearchPlanCertificate.replay,
+ SpectralCertificates.ResearchPlanCertificate.Model.palette,
+ SpectralCertificates.ResearchPlanCertificate.Offer.paid]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseAction.match_1 []
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseCap.match_1 []
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseClaim._proof_14 []
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseClaim.match_1 []
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseNat.match_1 []
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.parseOffers.match_1 []
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.visits._sunfold [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.visits,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.replay.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.visits.eq_1 [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.visits]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.visits.eq_2 [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.visits,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule]
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_1 [SpectralCertificates.pathWeight.match_1]
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_2 [SpectralCertificates.pathWeight.match_1]
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.splitter []
@@ -3725,6 +4867,192 @@ project-deps SpectralCertificates.ResearchCalculus.Rule.mk.injEq [SpectralCertif
 project-deps SpectralCertificates.ResearchCalculus.Rule.mk.sizeOf_spec [SpectralCertificates.ResearchCalculus.Rule,
  SpectralCertificates.ResearchCalculus.Rule._sizeOf_inst,
  SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.directA.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Action.directA]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.directB.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Action.directB]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.finish.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Action.finish]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.obligation.match_1 [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action.casesOn,
+ SpectralCertificates.ResearchPlanCertificate.Action.directA,
+ SpectralCertificates.ResearchPlanCertificate.Action.directB,
+ SpectralCertificates.ResearchPlanCertificate.Action.finish,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseA,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseB,
+ SpectralCertificates.ResearchPlanCertificate.Action.shared]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.reuseA.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseA]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.reuseB.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Action.reuseB]
+project-deps SpectralCertificates.ResearchPlanCertificate.Action.shared.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Action._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Action.shared]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.a.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Capability.a]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.b.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Capability.b]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.h.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Capability.h]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.seed.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Capability.seed]
+project-deps SpectralCertificates.ResearchPlanCertificate.Capability.target.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Capability._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Capability.target]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.feasible.inj [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.feasible,
+ SpectralCertificates.ResearchPlanCertificate.Claim.noConfusion]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.feasible.injEq [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.feasible,
+ SpectralCertificates.ResearchPlanCertificate.Claim.noConfusion]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.feasible.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Claim.feasible,
+ SpectralCertificates.ResearchPlanCertificate.Offer._sizeOf_inst]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.minimum.inj [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.minimum,
+ SpectralCertificates.ResearchPlanCertificate.Claim.noConfusion]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.minimum.injEq [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim.minimum,
+ SpectralCertificates.ResearchPlanCertificate.Claim.noConfusion]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.minimum.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Claim._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Claim.minimum,
+ SpectralCertificates.ResearchPlanCertificate.Offer._sizeOf_inst]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.unreachable.inj [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Claim.noConfusion,
+ SpectralCertificates.ResearchPlanCertificate.Claim.unreachable]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.unreachable.injEq [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Claim.noConfusion,
+ SpectralCertificates.ResearchPlanCertificate.Claim.unreachable]
+project-deps SpectralCertificates.ResearchPlanCertificate.Claim.unreachable.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Capability._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Claim._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Claim.unreachable]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model.mk._flat_ctor [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Model.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model.mk.inj [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Model.mk,
+ SpectralCertificates.ResearchPlanCertificate.Model.noConfusion]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model.mk.injEq [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Model.mk,
+ SpectralCertificates.ResearchPlanCertificate.Model.noConfusion]
+project-deps SpectralCertificates.ResearchPlanCertificate.Model.mk.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Capability,
+ SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Capability._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Model._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Model.mk,
+ SpectralCertificates.ResearchPlanCertificate.Offer._sizeOf_inst]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer.mk._flat_ctor [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer.mk.inj [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk,
+ SpectralCertificates.ResearchPlanCertificate.Offer.noConfusion]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer.mk.injEq [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk,
+ SpectralCertificates.ResearchPlanCertificate.Offer.noConfusion]
+project-deps SpectralCertificates.ResearchPlanCertificate.Offer.mk.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Action,
+ SpectralCertificates.ResearchPlanCertificate.Offer,
+ SpectralCertificates.ResearchPlanCertificate.Action._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Offer._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Offer.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule.mk._flat_ctor [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule.mk.inj [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.noConfusion]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule.mk.injEq [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.noConfusion]
+project-deps SpectralCertificates.ResearchPlanCertificate.PaidRule.mk.sizeOf_spec [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchCalculus.Rule._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.mk._flat_ctor [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.mk.inj [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.mk,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.noConfusion]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.mk.injEq [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.mk,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.noConfusion]
+project-deps SpectralCertificates.ResearchPlanCertificate.Proposal.mk.sizeOf_spec [SpectralCertificates.ResearchPlanCertificate.Claim,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.Claim._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Proposal._sizeOf_inst,
+ SpectralCertificates.ResearchPlanCertificate.Proposal.mk]
+project-deps SpectralCertificates.ResearchPlanCertificate.Walk.below.casesOn [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below,
+ SpectralCertificates.ResearchPlanCertificate.Walk.cons,
+ SpectralCertificates.ResearchPlanCertificate.Walk.nil,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below.cons,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below.nil,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below.rec]
+project-deps SpectralCertificates.ResearchPlanCertificate.Walk.below.cons [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below,
+ SpectralCertificates.ResearchPlanCertificate.Walk.cons,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below.cons]
+project-deps SpectralCertificates.ResearchPlanCertificate.Walk.below.nil [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below,
+ SpectralCertificates.ResearchPlanCertificate.Walk.nil,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below.nil]
+project-deps SpectralCertificates.ResearchPlanCertificate.Walk.below.rec [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.Walk,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.cost,
+ SpectralCertificates.ResearchPlanCertificate.PaidRule.rule,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below,
+ SpectralCertificates.ResearchPlanCertificate.Walk.cons,
+ SpectralCertificates.ResearchPlanCertificate.Walk.nil,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below.cons,
+ SpectralCertificates.ResearchPlanCertificate.Walk.below.nil]
 project-deps _private.SpectralCertificates.ContextualObservation.0.SpectralCertificates.Observation.run.match_1.eq_1 [SpectralCertificates.Observation.run.match_1]
 project-deps _private.SpectralCertificates.ContextualObservation.0.SpectralCertificates.Observation.run.match_1.eq_2 [SpectralCertificates.Observation.run.match_1]
 project-deps _private.SpectralCertificates.ContextualObservation.0.SpectralCertificates.Observation.run.match_1.splitter []
@@ -3749,6 +5077,24 @@ project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificat
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.replay.match_1.eq_1 [SpectralCertificates.ResearchMacroReplay.replay.match_1]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.replay.match_1.eq_2 [SpectralCertificates.ResearchMacroReplay.replay.match_1]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.replay.match_1.splitter []
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.PlanAccepted.match_1.eq_1 [SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.PlanAccepted.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.PlanAccepted.match_1.eq_2 [SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Proposal,
+ SpectralCertificates.ResearchPlanCertificate.PlanAccepted.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.PlanAccepted.match_1.splitter [SpectralCertificates.ResearchPlanCertificate.Model,
+ SpectralCertificates.ResearchPlanCertificate.Proposal]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful.match_1.eq_1 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful.match_1.eq_2 [SpectralCertificates.ResearchPlanCertificate.Capability,
+ _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Successful.match_1.splitter [SpectralCertificates.ResearchPlanCertificate.Capability]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.replay.match_1.eq_1 [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.replay.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.replay.match_1.eq_2 [SpectralCertificates.ResearchPlanCertificate.PaidRule,
+ SpectralCertificates.ResearchPlanCertificate.replay.match_1]
+project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.replay.match_1.splitter [SpectralCertificates.ResearchPlanCertificate.PaidRule]
 project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.eq_1 [SpectralCertificates.Switching.products.match_1]
 project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.eq_2 [SpectralCertificates.Switching.products.match_1]
 project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.splitter []

@@ -122,6 +122,7 @@ def main():
     apply_outputs(assemble(audit, replay))
     run("corpus-admission", [sys.executable, "tests/verify_corpus_admission.py"])
     run("research-macros", [sys.executable, "tests/verify_research_macros.py"])
+    run("research-plan", [sys.executable, "tests/verify_research_plan_certificate.py"])
     count = len(ledger["declarations"])
     if args.regressions:
         regressions(run, ledger)

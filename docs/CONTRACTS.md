@@ -1,6 +1,6 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 218 named Lean theorems mapped to 35 records. A fresh Lean environment rechecked 710 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 224 named Lean theorems mapped to 36 records. A fresh Lean environment rechecked 961 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
@@ -682,10 +682,11 @@ Checked proofs include [future_boundary_characterizes](../formal/SpectralCertifi
 
 ### RC.04 · Finite capability cost planning and symbolic replay
 
-**Source only.** Finite symbolic Dijkstra construction, source-bound plan replay and support enumeration are implemented and compared against exact finite oracles. Replay certifies combinatorial feasibility and the declared cost sum, not global optimality or the truth of supplied admitted rules. General executable correctness, a Lean-linked serialized checker and actual research speedup remain open.
+**Partial.** Paid-walk replay is equivalent to the transition relation, with all natural step charges. Global edge-potential checks and a matching feasible walk certify optimality; a closed invariant proves palette-relative unreachability. Serialized five-fact CO.03 planning uses these theorems, including the cost-5 versus cost-8 case. These prices describe the declared model.
 
 [Written statement and proof, lines 140–159](../math/RESEARCH_CALCULUS.md?plain=1#L140-L159)
 Registered prerequisites include RC.01, RC.02, RC.03.
+Checked proofs include [replay_walk](../formal/SpectralCertificates/ResearchPlanCertificate.lean#L39) · [walk_replay](../formal/SpectralCertificates/ResearchPlanCertificate.lean#L58) · [walk_preserves](../formal/SpectralCertificates/ResearchPlanCertificate.lean#L65) · [unreachable_of_closed](../formal/SpectralCertificates/ResearchPlanCertificate.lean#L79) · [walk_lower_bound](../formal/SpectralCertificates/ResearchPlanCertificate.lean#L114) · [plan_sound](../formal/SpectralCertificates/ResearchPlanCertificate.lean#L363).
 
 ### RC.05 · Rule-preserving transfer and research architecture boundaries
 

@@ -1,0 +1,45 @@
+SpectralCertificates.ResearchPlanCertificate.replay_walk.{u_1} {F : Type u_1} [DecidableEq F]
+  {palette : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {s t : Finset F}
+  {path : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {c : ℕ}
+  (h : SpectralCertificates.ResearchPlanCertificate.replay palette s path = some (t, c)) :
+  SpectralCertificates.ResearchPlanCertificate.Walk palette s path t c
+'SpectralCertificates.ResearchPlanCertificate.replay_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.ResearchPlanCertificate.walk_replay.{u_1} {F : Type u_1} [DecidableEq F]
+  {palette : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {s t : Finset F}
+  {path : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {c : ℕ}
+  (w : SpectralCertificates.ResearchPlanCertificate.Walk palette s path t c) :
+  SpectralCertificates.ResearchPlanCertificate.replay palette s path = some (t, c)
+'SpectralCertificates.ResearchPlanCertificate.walk_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.ResearchPlanCertificate.walk_preserves.{u_1} {F : Type u_1} [DecidableEq F]
+  {palette : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {s t : Finset F}
+  {path : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {c : ℕ}
+  (w : SpectralCertificates.ResearchPlanCertificate.Walk palette s path t c) (meaning : F → Prop)
+  (actions : ∀ a ∈ palette, (∀ f ∈ a.rule.premises, meaning f) → meaning a.rule.conclusion)
+  (initial : ∀ f ∈ s, meaning f) (f : F) : f ∈ t → meaning f
+'SpectralCertificates.ResearchPlanCertificate.walk_preserves' depends on axioms: [propext, Quot.sound]
+
+SpectralCertificates.ResearchPlanCertificate.unreachable_of_closed.{u_1} {F : Type u_1} [DecidableEq F]
+  {palette : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {s closed : Finset F} {goal : F}
+  (initial : s ⊆ closed) (absent : goal ∉ closed)
+  (actions : ∀ a ∈ palette, a.rule.premises ⊆ closed → a.rule.conclusion ∈ closed)
+  {path : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {t : Finset F} {c : ℕ} :
+  SpectralCertificates.ResearchPlanCertificate.Walk palette s path t c → goal ∉ t
+'SpectralCertificates.ResearchPlanCertificate.unreachable_of_closed' depends on axioms: [propext, Quot.sound]
+
+SpectralCertificates.ResearchPlanCertificate.walk_lower_bound.{u_1} {F : Type u_1} [DecidableEq F]
+  {palette : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {s t : Finset F}
+  {path : List (SpectralCertificates.ResearchPlanCertificate.PaidRule F)} {c : ℕ}
+  (w : SpectralCertificates.ResearchPlanCertificate.Walk palette s path t c) (label : Finset F → ℕ)
+  (localBound :
+    ∀ (s : Finset F), ∀ a ∈ palette, a.rule.premises ⊆ s → label s ≤ a.cost + label (insert a.rule.conclusion s))
+  (terminal : label t = 0) : label s ≤ c
+'SpectralCertificates.ResearchPlanCertificate.walk_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.ResearchPlanCertificate.plan_sound (request capability model proposal : String)
+  (h : SpectralCertificates.ResearchPlanCertificate.PlanAccepted request capability model proposal) :
+  SpectralCertificates.ResearchPlanCertificate.ParsedVerdict request capability model proposal
+'SpectralCertificates.ResearchPlanCertificate.plan_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

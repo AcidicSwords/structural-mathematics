@@ -252,6 +252,18 @@
         "evidence/research_macro_results.json"
       ],
       "boundaries": "A bounded search over the fixed old rules. Semantic reuse preserves derivability. Each cost model and each change of independent rules has its own search and support consequences."
+    },
+    "ResearchPlanCertificate": {
+      "coverage": "Paid monotone plan replay, finite lower-bound certificates and source-bound observation semantics",
+      "implementation": [
+        "tools/replay_research_plan.py",
+        "formal/SpectralCertificates/ResearchPlanCertificate.lean"
+      ],
+      "examples_and_checks": [
+        "tests/verify_research_plan_certificate.py",
+        "docs/RESEARCH_PLANNING.md"
+      ],
+      "boundaries": "Natural prices on a declared finite palette. The source-specific executable adapter uses the five named acquisition facts. Universal walk lemmas apply to arbitrary finite rule lists."
     }
   },
   "theorems": {
@@ -1847,6 +1859,60 @@
         "CO.03"
       ],
       "statement": "Replaying the retained macro with the retained corpus capability proves protected all-word equality for the actual parsed state pair."
+    },
+    "SpectralCertificates.ResearchPlanCertificate.replay_walk": {
+      "module": "ResearchPlanCertificate",
+      "contracts": [
+        "RC.04",
+        "RC.05",
+        "CO.03"
+      ],
+      "statement": "Successful replay of the submitted priced steps yields an enabled walk in the declared palette with exactly the returned final state and total."
+    },
+    "SpectralCertificates.ResearchPlanCertificate.walk_replay": {
+      "module": "ResearchPlanCertificate",
+      "contracts": [
+        "RC.04",
+        "RC.05",
+        "CO.03"
+      ],
+      "statement": "Every legal paid walk, including repeated and zero-cost actions, replays to the same final state and declared natural charge."
+    },
+    "SpectralCertificates.ResearchPlanCertificate.walk_preserves": {
+      "module": "ResearchPlanCertificate",
+      "contracts": [
+        "RC.04",
+        "RC.05",
+        "CO.03"
+      ],
+      "statement": "All facts reached by any paid walk have their common mathematical interpretation whenever its initial facts and active rules do."
+    },
+    "SpectralCertificates.ResearchPlanCertificate.unreachable_of_closed": {
+      "module": "ResearchPlanCertificate",
+      "contracts": [
+        "RC.04",
+        "RC.05",
+        "CO.03"
+      ],
+      "statement": "A rule-closed set containing the true initial state and omitting the goal proves unreachability along every legal palette walk."
+    },
+    "SpectralCertificates.ResearchPlanCertificate.walk_lower_bound": {
+      "module": "ResearchPlanCertificate",
+      "contracts": [
+        "RC.04",
+        "RC.05",
+        "CO.03"
+      ],
+      "statement": "A potential zero at target states and bounded along all enabled edges supplies a lower bound on every successful walk, through the actual edge costs and the total rational potential-path inequality."
+    },
+    "SpectralCertificates.ResearchPlanCertificate.plan_sound": {
+      "module": "ResearchPlanCertificate",
+      "contracts": [
+        "RC.04",
+        "RC.05",
+        "CO.03"
+      ],
+      "statement": "The independently parsed source, capability, acquisition model and certificate yield the stated feasibility, exact optimality or palette-relative unreachability verdict. Reached facts include the selected capability's meaning on the same parsed observation data."
     }
   }
 }
