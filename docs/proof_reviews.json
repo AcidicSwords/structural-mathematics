@@ -363,6 +363,50 @@
         "verification/stress-transfer/axioms.log"
       ],
       "boundaries": "Every occurrence chooses one whole matrix. The normalization keeps signed rates and strengths, and every reported threshold is on the same allowed language. The mod-two two-letter counterexample rules out extending the result to a reused unknown matrix."
+    },
+    "CompilerInput": {
+      "coverage": "Checked exact prime-power reduction of the parsed signed rational coefficients and all matrix entries.",
+      "implementation": [
+        "formal/SpectralCertificates/CompilerInput.lean"
+      ],
+      "examples_and_checks": [
+        "tests/verify_compiler_rejections.py",
+        "verification/compiler-checker/axioms.log"
+      ],
+      "boundaries": "An explicit Euclidean inverse witness must satisfy the modular unit equation. Coprimality then identifies the computed residue with ordinary rational reduction modulo the chosen power."
+    },
+    "CompilerAlphabet": {
+      "coverage": "Proved all-precision independent affine joint-probe agreement for the source's actual nominal matrix and submitted rectangular generators.",
+      "implementation": [
+        "formal/SpectralCertificates/CompilerAlphabet.lean"
+      ],
+      "examples_and_checks": [
+        "tests/verify_compiler_rejections.py",
+        "verification/compiler-checker/axioms.log"
+      ],
+      "boundaries": "The finite decision checks the declared polynomial against its actual residue generators and exhausts factored rank tests. The valuation-ring lift preserves full joint outputs even for dependent rows or precision zero."
+    },
+    "CompilerCodes": {
+      "coverage": "Proved uniqueness of bounded Smith digits and bound their replay to the full initial and final source states for the submitted chronological word.",
+      "implementation": [
+        "formal/SpectralCertificates/CompilerCodes.lean"
+      ],
+      "examples_and_checks": [
+        "tests/verify_compiler_rejections.py",
+        "verification/compiler-checker/axioms.log"
+      ],
+      "boundaries": "The digit bounds use the actual precision minus each supplied Smith exponent, with truncated subtraction. Rank zero and invisible modes are included."
+    },
+    "CompilerCertificate": {
+      "coverage": "Proved exact and finite all-word preservation, observational equivalence, Smith attainability and cardinality, and ground output replay from the supplied matrix equations and actual tags.",
+      "implementation": [
+        "formal/SpectralCertificates/CompilerCertificate.lean"
+      ],
+      "examples_and_checks": [
+        "tests/verify_compiler_rejections.py",
+        "verification/compiler-checker/axioms.log"
+      ],
+      "boundaries": "The protected map and dynamics come from the independent serialized source. Finite results refer to the declared prime power; each non-null affine alphabet has its own proved all-precision scope. The checker accepts no arbitrary normalized-direction chart."
     }
   },
   "theorems": {
@@ -2677,6 +2721,140 @@
         "OC.03"
       ],
       "statement": "A square full-lattice source has kd integral generators of a shared alphabet and a finite attaining variant for every normalized independently switched word."
+    },
+    "SpectralCertificates.CompilerCertificate.entry_residue_eq": {
+      "module": "CompilerInput",
+      "contracts": [
+        "CO.03",
+        "CO.04",
+        "OC.02"
+      ],
+      "statement": "A checked denominator inverse times the numerator agrees with the canonical modular fraction of the parsed coefficient when the denominator is coprime to the modulus."
+    },
+    "SpectralCertificates.CompilerCertificate.matrix_residue_eq": {
+      "module": "CompilerInput",
+      "contracts": [
+        "CO.03",
+        "CO.04",
+        "OC.02"
+      ],
+      "statement": "A well-shaped matrix of integral parsed rational coefficients, each with a checked denominator inverse, interprets entrywise as ordinary modular fractions."
+    },
+    "SpectralCertificates.CompilerCertificate.alphabet_sound": {
+      "module": "CompilerAlphabet",
+      "contracts": [
+        "OC.02",
+        "OC.03",
+        "FI.05"
+      ],
+      "statement": "Acceptance gives the parsed generator count, lower bounds on every universally probe-equivalent residue subspace and spanning family, and equality of the full affine output sets at every precision for every finite family of independent shared probes."
+    },
+    "SpectralCertificates.CompilerCertificate.compact_unique": {
+      "module": "CompilerCodes",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "At positive base, two vectors of in-range digits representing the same scaled Smith vector coincide coordinate by coordinate."
+    },
+    "SpectralCertificates.CompilerCertificate.codes_sound": {
+      "module": "CompilerCodes",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "Accepted source, certificate and query together with checked initial and final compact digits prove the two digit vectors uniquely represent the corresponding initial and final full source states in the canonical residue interpretation."
+    },
+    "SpectralCertificates.CompilerCertificate.future_outputs": {
+      "module": "CompilerCertificate",
+      "contracts": [
+        "CO.03"
+      ],
+      "statement": "Seed and one-step intertwining equations imply equality of the transported output matrices for all chronological words over any commutative ring."
+    },
+    "SpectralCertificates.CompilerCertificate.future_iff_coordinates": {
+      "module": "CompilerCertificate",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "When every acquired basis column is an actual tagged source observation, agreement of all words is equivalent to equality of acquired coordinates for all pairs of states."
+    },
+    "SpectralCertificates.CompilerCertificate.smith_carrier": {
+      "module": "CompilerCertificate",
+      "contracts": [
+        "CO.04"
+      ],
+      "statement": "Invertible left and right changes with the submitted diagonal identify the precise attained image with divisibility of its Smith coordinates, including zero rank."
+    },
+    "SpectralCertificates.CompilerCertificate.interpret_residue_eq": {
+      "module": "CompilerCertificate",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "All source, reduced, basis and Smith matrices of a well-formed certificate evaluate to the same matrices under reflected and canonical prime-power fraction arithmetic."
+    },
+    "SpectralCertificates.CompilerCertificate.accepted_sound": {
+      "module": "CompilerCertificate",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "Acceptance establishes the all-word intertwining equations, exact future-coordinate equivalence and image characterization both over the rationals and on computed residues at the declared precision."
+    },
+    "SpectralCertificates.CompilerCertificate.accepted_canonical": {
+      "module": "CompilerCertificate",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "The complete checked finite observation and image claims hold for the ordinary reductions of the actual rational coefficient matrices."
+    },
+    "SpectralCertificates.CompilerCertificate.accepted_uncertainty": {
+      "module": "CompilerCertificate",
+      "contracts": [
+        "FI.05",
+        "OC.02",
+        "OC.03"
+      ],
+      "statement": "The parsed optional uncertainty and submitted alphabet jointly establish their precise independent affine operator conclusion when present."
+    },
+    "SpectralCertificates.CompilerCertificate.multiple_count": {
+      "module": "CompilerCertificate",
+      "contracts": [
+        "CO.04"
+      ],
+      "statement": "For every positive base p, the multiples of p^e in the ring modulo p^n have exactly p^(n−e) elements, with truncated subtraction."
+    },
+    "SpectralCertificates.CompilerCertificate.accepted_count": {
+      "module": "CompilerCertificate",
+      "contracts": [
+        "CO.04"
+      ],
+      "statement": "The attained coordinate image of the actual submitted source at the declared precision has exactly p to the sum of the truncated precision-minus-exponent differences elements."
+    },
+    "SpectralCertificates.CompilerCertificate.accepted_observation_classes": {
+      "module": "CompilerCertificate",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "The quotient of the original state space by agreement of all chronological protected source outputs has the certified Smith cardinality; the equivalence relation itself depends only on the independent source."
+    },
+    "SpectralCertificates.CompilerCertificate.query_sound": {
+      "module": "CompilerCertificate",
+      "contracts": [
+        "CO.03"
+      ],
+      "statement": "For a valid submitted state, word and reported output, checking the reduced action word proves that executing the same word on the full source yields the reported residues."
+    },
+    "SpectralCertificates.CompilerCertificate.optional_query_sound": {
+      "module": "CompilerCertificate",
+      "contracts": [
+        "CO.03"
+      ],
+      "statement": "Acceptance of a certificate and a supplied optional query yields the corresponding source-bound conclusion, with a ground output claim exactly when a query is supplied."
     }
   }
 }

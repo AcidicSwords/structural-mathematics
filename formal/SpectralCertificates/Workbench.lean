@@ -22,3 +22,7 @@ import SpectralCertificates.ResidueLifting
 import SpectralCertificates.NormalizedDirections
 import SpectralCertificates.PrecisionCardinality
 import SpectralCertificates.StressAlphabet
+import SpectralCertificates.CompilerInput
+import SpectralCertificates.CompilerAlphabet
+import SpectralCertificates.CompilerCodes
+import SpectralCertificates.CompilerCertificate

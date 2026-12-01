@@ -3362,7 +3362,7 @@
         "obs_precision_quotient",
         "op_normalized_directions"
       ],
-      "status": "pending",
+      "status": "done",
       "contracts": [
         "CO.03",
         "CO.04",
@@ -3391,12 +3391,253 @@
         "Do not use sampled probes or vanishing-minor heuristics as a complete residue test.",
         "Do not introduce custom axioms, sorry/admit, or an unaudited native oracle to close universal soundness."
       ],
-      "evidence": [],
-      "declarations": [],
-      "statement_review": null,
-      "attempts": [],
+      "evidence": [
+        {
+          "path": "verification/compiler-checker/run.log",
+          "sha256": "4227b90bca1777ac93755d97e4d766d434eca282f54dcfd966f07f4b414212f4"
+        },
+        {
+          "path": "verification/compiler-checker/axioms.log",
+          "sha256": "fa24b83055344dc4f814895a4b0c96e4672369338e6a3e7eaba0ef47de76d0e1"
+        },
+        {
+          "path": "verification/compiler-checker/compiler-rejections.log",
+          "sha256": "80d28499c76f5e223d047f11e09d52be161a563b950be514b37bc8c5a8f86a14"
+        }
+      ],
+      "declarations": [
+        "SpectralCertificates.CompilerCertificate.entry_residue_eq",
+        "SpectralCertificates.CompilerCertificate.matrix_residue_eq",
+        "SpectralCertificates.CompilerCertificate.alphabet_sound",
+        "SpectralCertificates.CompilerCertificate.compact_unique",
+        "SpectralCertificates.CompilerCertificate.codes_sound",
+        "SpectralCertificates.CompilerCertificate.future_outputs",
+        "SpectralCertificates.CompilerCertificate.future_iff_coordinates",
+        "SpectralCertificates.CompilerCertificate.smith_carrier",
+        "SpectralCertificates.CompilerCertificate.interpret_residue_eq",
+        "SpectralCertificates.CompilerCertificate.accepted_sound",
+        "SpectralCertificates.CompilerCertificate.accepted_canonical",
+        "SpectralCertificates.CompilerCertificate.accepted_uncertainty",
+        "SpectralCertificates.CompilerCertificate.multiple_count",
+        "SpectralCertificates.CompilerCertificate.accepted_count",
+        "SpectralCertificates.CompilerCertificate.accepted_observation_classes",
+        "SpectralCertificates.CompilerCertificate.query_sound",
+        "SpectralCertificates.CompilerCertificate.optional_query_sound"
+      ],
+      "statement_review": "The frontend reads the separately supplied source, certificate and requested query, and the interpreted data instantiate the soundness theorems. Source equality, invertible denominators, actual tags, matrix identities, Smith changes, whole joint probe images and the conditional operator scope each have independent checks. A semantic refusal requires a successful proof of rejection.",
+      "attempts": [
+        {
+          "status": "in_progress",
+          "summary": "Started the next research attempt.",
+          "evidence": [],
+          "declarations": [],
+          "statement_review": null,
+          "blocker": null,
+          "checkpoint": null,
+          "recorded_at": "2026-12-01T07:48:04.961772+00:00"
+        },
+        {
+          "status": "done",
+          "summary": "Implemented source-bound Lean replay of rational matrix certificates, finite-precision all-word observations, actual state counts, ground queries and independently chosen rectangular affine uncertainty at every precision.",
+          "evidence": [
+            {
+              "path": "verification/compiler-checker/run.log",
+              "sha256": "4227b90bca1777ac93755d97e4d766d434eca282f54dcfd966f07f4b414212f4"
+            },
+            {
+              "path": "verification/compiler-checker/axioms.log",
+              "sha256": "fa24b83055344dc4f814895a4b0c96e4672369338e6a3e7eaba0ef47de76d0e1"
+            },
+            {
+              "path": "verification/compiler-checker/compiler-rejections.log",
+              "sha256": "80d28499c76f5e223d047f11e09d52be161a563b950be514b37bc8c5a8f86a14"
+            }
+          ],
+          "declarations": [
+            "SpectralCertificates.CompilerCertificate.entry_residue_eq",
+            "SpectralCertificates.CompilerCertificate.matrix_residue_eq",
+            "SpectralCertificates.CompilerCertificate.alphabet_sound",
+            "SpectralCertificates.CompilerCertificate.compact_unique",
+            "SpectralCertificates.CompilerCertificate.codes_sound",
+            "SpectralCertificates.CompilerCertificate.future_outputs",
+            "SpectralCertificates.CompilerCertificate.future_iff_coordinates",
+            "SpectralCertificates.CompilerCertificate.smith_carrier",
+            "SpectralCertificates.CompilerCertificate.interpret_residue_eq",
+            "SpectralCertificates.CompilerCertificate.accepted_sound",
+            "SpectralCertificates.CompilerCertificate.accepted_canonical",
+            "SpectralCertificates.CompilerCertificate.accepted_uncertainty",
+            "SpectralCertificates.CompilerCertificate.multiple_count",
+            "SpectralCertificates.CompilerCertificate.accepted_count",
+            "SpectralCertificates.CompilerCertificate.accepted_observation_classes",
+            "SpectralCertificates.CompilerCertificate.query_sound",
+            "SpectralCertificates.CompilerCertificate.optional_query_sound"
+          ],
+          "statement_review": "The frontend reads the separately supplied source, certificate and requested query, and the interpreted data instantiate the soundness theorems. Source equality, invertible denominators, actual tags, matrix identities, Smith changes, whole joint probe images and the conditional operator scope each have independent checks. A semantic refusal requires a successful proof of rejection.",
+          "blocker": null,
+          "checkpoint": {
+            "specification": "d1c1b3658ccddc1832db407b9123f62d5909fd8898045bed9106631e9abd0241",
+            "evidence": {
+              "verification/compiler-checker/run.log": "4227b90bca1777ac93755d97e4d766d434eca282f54dcfd966f07f4b414212f4",
+              "verification/compiler-checker/axioms.log": "fa24b83055344dc4f814895a4b0c96e4672369338e6a3e7eaba0ef47de76d0e1",
+              "verification/compiler-checker/compiler-rejections.log": "80d28499c76f5e223d047f11e09d52be161a563b950be514b37bc8c5a8f86a14"
+            },
+            "sources": {
+              "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
+              "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+              "formal/SpectralCertificates/CompilerAlphabet.lean": "ed4d6ca4f8ed7f3141fba5ee41de10d1839ff282f30552446597669b8478d4e8",
+              "formal/SpectralCertificates/CompilerCertificate.lean": "3f97abb09788865fb389abfb4e6c94c16b4390a32796256b68f22ebc8d31daa2",
+              "formal/SpectralCertificates/CompilerCodes.lean": "5f0c229396287f33e72bfe186f9ebba5307c2007f39beef69ea7ba16a14dfb40",
+              "formal/SpectralCertificates/CompilerInput.lean": "7c3676f13973622e25ca55425b8da6f27baf41c017c63805a077bc84a2bc6319",
+              "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+              "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+              "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+              "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+              "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+              "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+              "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+              "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+              "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+              "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+              "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+              "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+              "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+              "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+              "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+              "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+              "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+              "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+              "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+              "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+              "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+              "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+              "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+              "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+              "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+              "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
+              "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+              "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+              "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+              "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+              "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+              "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+            },
+            "completion_review": "7b66ed69fbba49e2fb63af51aca87f3cc4496469b2d64c25bf0fd727e78d6153",
+            "deliverables": {
+              "formal/SpectralCertificates/CompilerCertificate.lean": "3f97abb09788865fb389abfb4e6c94c16b4390a32796256b68f22ebc8d31daa2",
+              "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
+              "tools/replay_compiler.py": "9ca35d378cf594164d6ac5c565fcfd5308da5f871e703bdd99f5c859488c7de8",
+              "tests/verify_compiler_rejections.py": "a8aacd75df0f74a73a39c7d136601b1df41da8fdd1c6b587de78dc7c54ef7bb7"
+            },
+            "declarations": {
+              "SpectralCertificates.CompilerCertificate.entry_residue_eq": "557159635d2a9021b6aa123b0e883b06e003b008382e3c4cac02ba8fc2ca5baa",
+              "SpectralCertificates.CompilerCertificate.matrix_residue_eq": "a107b795f4626668d28bece05aaad30bfe826b6e9ea1a2543e7984a96791d4e9",
+              "SpectralCertificates.CompilerCertificate.alphabet_sound": "d48ac38d7ddc96699a2f6a6a2b2a10cacedbdf6269df71fd0efa7da5d5096640",
+              "SpectralCertificates.CompilerCertificate.compact_unique": "7dac87a596d9ce264ef069e3420f357273b51ad597b6cae503847eb4f221a3f3",
+              "SpectralCertificates.CompilerCertificate.codes_sound": "0ae5a303f2946c0c237b51b82a737ba4f42fd6b32c4db5a88b3ea5557c2d8eaa",
+              "SpectralCertificates.CompilerCertificate.future_outputs": "6271afe1c14c6b5d80037be5cb741e1f5969dfb8d007fe42f61b5afea148ec7b",
+              "SpectralCertificates.CompilerCertificate.future_iff_coordinates": "29c2c5ab54e2efde89f97d293314ea60a9c29eef20937a7aecce1c93e545525d",
+              "SpectralCertificates.CompilerCertificate.smith_carrier": "a4f22a9f8f1850a1f0efa769e6f50f68dd0a8fe85464e4ced3a6ef46eda23185",
+              "SpectralCertificates.CompilerCertificate.interpret_residue_eq": "753def2c5b852b5d068b84b123a5a26f97831c4119ec43f77def169235802fce",
+              "SpectralCertificates.CompilerCertificate.accepted_sound": "a4ff0cfa8805532013b2ea9548ab8b2abc4b8f41c256025880566d58dca645f9",
+              "SpectralCertificates.CompilerCertificate.accepted_canonical": "7c6e6d1f5c6949b782b11b097d2a1f4d9089a821dbb75a90b677de1a403b856c",
+              "SpectralCertificates.CompilerCertificate.accepted_uncertainty": "cf33cc6d2d9b2dc733f86a543d4f4b2152899bbe0fc5d8c27ed33c1ea2c24bc8",
+              "SpectralCertificates.CompilerCertificate.multiple_count": "9c9286c27d5d893876a08b93f598b8aa1796361006b0316dd66b8a27560c839e",
+              "SpectralCertificates.CompilerCertificate.accepted_count": "2ef26889ee4d7df5d386a0890ecb87f2ed25da7d4b606514cd3e45afe2261356",
+              "SpectralCertificates.CompilerCertificate.accepted_observation_classes": "0056ac61d4b1bdd1b81a53bbf1aff0b93c2934fceba7821951e6e323ee1ad143",
+              "SpectralCertificates.CompilerCertificate.query_sound": "2b04bf2eb4f2a52f4f3defd8c045b59aa46284f450877d302d806efe3437a3d5",
+              "SpectralCertificates.CompilerCertificate.optional_query_sound": "420a2715e7f51d4f8eab4931ac54cf1dd8df7b0502531c0990a4f6d898343933"
+            },
+            "dependencies": {
+              "compiler_reference": "5dc09ff79556119f2c053e2d01130d1fd8a2c26c7cc6f9f3802549ea8e167ba1",
+              "obs_precision_quotient": "32ceec473a721515267e32a9b7210bbf93685e2ab814914802b88a4b874d6eac",
+              "op_normalized_directions": "f08a772ecc20249be4528d2975f6fef264bc241fe09db02c07cab1568ed16063"
+            }
+          },
+          "recorded_at": "2026-12-01T08:01:40.196170+00:00"
+        }
+      ],
       "blocker": null,
-      "requires_new_declarations": true
+      "requires_new_declarations": true,
+      "summary": "Implemented source-bound Lean replay of rational matrix certificates, finite-precision all-word observations, actual state counts, ground queries and independently chosen rectangular affine uncertainty at every precision.",
+      "checkpoint": {
+        "specification": "d1c1b3658ccddc1832db407b9123f62d5909fd8898045bed9106631e9abd0241",
+        "evidence": {
+          "verification/compiler-checker/run.log": "4227b90bca1777ac93755d97e4d766d434eca282f54dcfd966f07f4b414212f4",
+          "verification/compiler-checker/axioms.log": "fa24b83055344dc4f814895a4b0c96e4672369338e6a3e7eaba0ef47de76d0e1",
+          "verification/compiler-checker/compiler-rejections.log": "80d28499c76f5e223d047f11e09d52be161a563b950be514b37bc8c5a8f86a14"
+        },
+        "sources": {
+          "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
+          "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+          "formal/SpectralCertificates/CompilerAlphabet.lean": "ed4d6ca4f8ed7f3141fba5ee41de10d1839ff282f30552446597669b8478d4e8",
+          "formal/SpectralCertificates/CompilerCertificate.lean": "3f97abb09788865fb389abfb4e6c94c16b4390a32796256b68f22ebc8d31daa2",
+          "formal/SpectralCertificates/CompilerCodes.lean": "5f0c229396287f33e72bfe186f9ebba5307c2007f39beef69ea7ba16a14dfb40",
+          "formal/SpectralCertificates/CompilerInput.lean": "7c3676f13973622e25ca55425b8da6f27baf41c017c63805a077bc84a2bc6319",
+          "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+          "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+          "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+          "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+          "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+          "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+          "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+          "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+          "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+          "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+          "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+          "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+          "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+          "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+          "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+          "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+          "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+          "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+          "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+          "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+          "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+          "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+          "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+          "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+          "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+          "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
+          "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+          "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+          "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+          "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+          "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+          "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+        },
+        "completion_review": "7b66ed69fbba49e2fb63af51aca87f3cc4496469b2d64c25bf0fd727e78d6153",
+        "deliverables": {
+          "formal/SpectralCertificates/CompilerCertificate.lean": "3f97abb09788865fb389abfb4e6c94c16b4390a32796256b68f22ebc8d31daa2",
+          "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
+          "tools/replay_compiler.py": "9ca35d378cf594164d6ac5c565fcfd5308da5f871e703bdd99f5c859488c7de8",
+          "tests/verify_compiler_rejections.py": "a8aacd75df0f74a73a39c7d136601b1df41da8fdd1c6b587de78dc7c54ef7bb7"
+        },
+        "declarations": {
+          "SpectralCertificates.CompilerCertificate.entry_residue_eq": "557159635d2a9021b6aa123b0e883b06e003b008382e3c4cac02ba8fc2ca5baa",
+          "SpectralCertificates.CompilerCertificate.matrix_residue_eq": "a107b795f4626668d28bece05aaad30bfe826b6e9ea1a2543e7984a96791d4e9",
+          "SpectralCertificates.CompilerCertificate.alphabet_sound": "d48ac38d7ddc96699a2f6a6a2b2a10cacedbdf6269df71fd0efa7da5d5096640",
+          "SpectralCertificates.CompilerCertificate.compact_unique": "7dac87a596d9ce264ef069e3420f357273b51ad597b6cae503847eb4f221a3f3",
+          "SpectralCertificates.CompilerCertificate.codes_sound": "0ae5a303f2946c0c237b51b82a737ba4f42fd6b32c4db5a88b3ea5557c2d8eaa",
+          "SpectralCertificates.CompilerCertificate.future_outputs": "6271afe1c14c6b5d80037be5cb741e1f5969dfb8d007fe42f61b5afea148ec7b",
+          "SpectralCertificates.CompilerCertificate.future_iff_coordinates": "29c2c5ab54e2efde89f97d293314ea60a9c29eef20937a7aecce1c93e545525d",
+          "SpectralCertificates.CompilerCertificate.smith_carrier": "a4f22a9f8f1850a1f0efa769e6f50f68dd0a8fe85464e4ced3a6ef46eda23185",
+          "SpectralCertificates.CompilerCertificate.interpret_residue_eq": "753def2c5b852b5d068b84b123a5a26f97831c4119ec43f77def169235802fce",
+          "SpectralCertificates.CompilerCertificate.accepted_sound": "a4ff0cfa8805532013b2ea9548ab8b2abc4b8f41c256025880566d58dca645f9",
+          "SpectralCertificates.CompilerCertificate.accepted_canonical": "7c6e6d1f5c6949b782b11b097d2a1f4d9089a821dbb75a90b677de1a403b856c",
+          "SpectralCertificates.CompilerCertificate.accepted_uncertainty": "cf33cc6d2d9b2dc733f86a543d4f4b2152899bbe0fc5d8c27ed33c1ea2c24bc8",
+          "SpectralCertificates.CompilerCertificate.multiple_count": "9c9286c27d5d893876a08b93f598b8aa1796361006b0316dd66b8a27560c839e",
+          "SpectralCertificates.CompilerCertificate.accepted_count": "2ef26889ee4d7df5d386a0890ecb87f2ed25da7d4b606514cd3e45afe2261356",
+          "SpectralCertificates.CompilerCertificate.accepted_observation_classes": "0056ac61d4b1bdd1b81a53bbf1aff0b93c2934fceba7821951e6e323ee1ad143",
+          "SpectralCertificates.CompilerCertificate.query_sound": "2b04bf2eb4f2a52f4f3defd8c045b59aa46284f450877d302d806efe3437a3d5",
+          "SpectralCertificates.CompilerCertificate.optional_query_sound": "420a2715e7f51d4f8eab4931ac54cf1dd8df7b0502531c0990a4f6d898343933"
+        },
+        "dependencies": {
+          "compiler_reference": "5dc09ff79556119f2c053e2d01130d1fd8a2c26c7cc6f9f3802549ea8e167ba1",
+          "obs_precision_quotient": "32ceec473a721515267e32a9b7210bbf93685e2ab814914802b88a4b874d6eac",
+          "op_normalized_directions": "f08a772ecc20249be4528d2975f6fef264bc241fe09db02c07cab1568ed16063"
+        }
+      }
     },
     {
       "id": "compiler_integration",

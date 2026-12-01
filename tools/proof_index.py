@@ -158,6 +158,14 @@ def assemble(audit, fixture):
         "tests/verify_compiler_reference.py",
         "tools/compile_observation.py",
     })
+    files.update({
+        "formal/ReplayCompiler.lean",
+        "formal/SpectralCertificates/CompilerAlphabet.lean",
+        "formal/SpectralCertificates/CompilerCodes.lean",
+        "formal/SpectralCertificates/CompilerInput.lean",
+        "tests/verify_compiler_rejections.py",
+        "tools/replay_compiler.py",
+    })
     anchors = {cid: {k: r[k] for k in ("file", "lines", "sha256", "prerequisites")}
                for cid, r in by_id.items()}
     ledger = {

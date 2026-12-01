@@ -125,6 +125,7 @@ def main():
     run("research-plan", [sys.executable, "tests/verify_research_plan_certificate.py"])
     run("finite-field-probes", [sys.executable, "tests/verify_finite_field_probes.py"])
     run("compiler-reference", [sys.executable, "tests/verify_compiler_reference.py"])
+    run("compiler-rejections", [sys.executable, "tests/verify_compiler_rejections.py"])
     count = len(ledger["declarations"])
     if args.regressions:
         regressions(run, ledger)

@@ -632,6 +632,41 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.StressAlphabet.optimal_tagged_stress
 #print axioms SpectralCertificates.StressAlphabet.optimal_tagged_stress
 
+#check SpectralCertificates.CompilerCertificate.entry_residue_eq
+#print axioms SpectralCertificates.CompilerCertificate.entry_residue_eq
+#check SpectralCertificates.CompilerCertificate.matrix_residue_eq
+#print axioms SpectralCertificates.CompilerCertificate.matrix_residue_eq
+#check SpectralCertificates.CompilerCertificate.alphabet_sound
+#print axioms SpectralCertificates.CompilerCertificate.alphabet_sound
+#check SpectralCertificates.CompilerCertificate.compact_unique
+#print axioms SpectralCertificates.CompilerCertificate.compact_unique
+#check SpectralCertificates.CompilerCertificate.codes_sound
+#print axioms SpectralCertificates.CompilerCertificate.codes_sound
+#check SpectralCertificates.CompilerCertificate.future_outputs
+#print axioms SpectralCertificates.CompilerCertificate.future_outputs
+#check SpectralCertificates.CompilerCertificate.future_iff_coordinates
+#print axioms SpectralCertificates.CompilerCertificate.future_iff_coordinates
+#check SpectralCertificates.CompilerCertificate.smith_carrier
+#print axioms SpectralCertificates.CompilerCertificate.smith_carrier
+#check SpectralCertificates.CompilerCertificate.interpret_residue_eq
+#print axioms SpectralCertificates.CompilerCertificate.interpret_residue_eq
+#check SpectralCertificates.CompilerCertificate.accepted_sound
+#print axioms SpectralCertificates.CompilerCertificate.accepted_sound
+#check SpectralCertificates.CompilerCertificate.accepted_canonical
+#print axioms SpectralCertificates.CompilerCertificate.accepted_canonical
+#check SpectralCertificates.CompilerCertificate.accepted_uncertainty
+#print axioms SpectralCertificates.CompilerCertificate.accepted_uncertainty
+#check SpectralCertificates.CompilerCertificate.multiple_count
+#print axioms SpectralCertificates.CompilerCertificate.multiple_count
+#check SpectralCertificates.CompilerCertificate.accepted_count
+#print axioms SpectralCertificates.CompilerCertificate.accepted_count
+#check SpectralCertificates.CompilerCertificate.accepted_observation_classes
+#print axioms SpectralCertificates.CompilerCertificate.accepted_observation_classes
+#check SpectralCertificates.CompilerCertificate.query_sound
+#print axioms SpectralCertificates.CompilerCertificate.query_sound
+#check SpectralCertificates.CompilerCertificate.optional_query_sound
+#print axioms SpectralCertificates.CompilerCertificate.optional_query_sound
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

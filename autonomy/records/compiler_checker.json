@@ -1,0 +1,36 @@
+{
+  "task_id": "compiler_checker",
+  "status": "done",
+  "summary": "Implemented source-bound Lean replay of rational matrix certificates, finite-precision all-word observations, actual state counts, ground queries and independently chosen rectangular affine uncertainty at every precision.",
+  "statement_review": "The frontend reads the separately supplied source, certificate and requested query, and the interpreted data instantiate the soundness theorems. Source equality, invertible denominators, actual tags, matrix identities, Smith changes, whole joint probe images and the conditional operator scope each have independent checks. A semantic refusal requires a successful proof of rejection.",
+  "evidence": [
+    {
+      "path": "verification/compiler-checker/run.log"
+    },
+    {
+      "path": "verification/compiler-checker/axioms.log"
+    },
+    {
+      "path": "verification/compiler-checker/compiler-rejections.log"
+    }
+  ],
+  "declarations": [
+    "SpectralCertificates.CompilerCertificate.entry_residue_eq",
+    "SpectralCertificates.CompilerCertificate.matrix_residue_eq",
+    "SpectralCertificates.CompilerCertificate.alphabet_sound",
+    "SpectralCertificates.CompilerCertificate.compact_unique",
+    "SpectralCertificates.CompilerCertificate.codes_sound",
+    "SpectralCertificates.CompilerCertificate.future_outputs",
+    "SpectralCertificates.CompilerCertificate.future_iff_coordinates",
+    "SpectralCertificates.CompilerCertificate.smith_carrier",
+    "SpectralCertificates.CompilerCertificate.interpret_residue_eq",
+    "SpectralCertificates.CompilerCertificate.accepted_sound",
+    "SpectralCertificates.CompilerCertificate.accepted_canonical",
+    "SpectralCertificates.CompilerCertificate.accepted_uncertainty",
+    "SpectralCertificates.CompilerCertificate.multiple_count",
+    "SpectralCertificates.CompilerCertificate.accepted_count",
+    "SpectralCertificates.CompilerCertificate.accepted_observation_classes",
+    "SpectralCertificates.CompilerCertificate.query_sound",
+    "SpectralCertificates.CompilerCertificate.optional_query_sound"
+  ]
+}

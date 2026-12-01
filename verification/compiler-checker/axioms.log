@@ -1,0 +1,137 @@
+SpectralCertificates.CompilerCertificate.entry_residue_eq (q : ℕ) (x : SpectralCertificates.CompilerCertificate.Entry)
+  (h : SpectralCertificates.CompilerCertificate.Entry.inverseOK q x) (hc : x.den.Coprime q) :
+  SpectralCertificates.CompilerCertificate.Entry.residue q x =
+    SpectralCertificates.CompilerCertificate.Entry.fraction q x
+'SpectralCertificates.CompilerCertificate.entry_residue_eq' depends on axioms: [propext, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.matrix_residue_eq (p n d r : ℕ)
+  (rows : SpectralCertificates.CompilerCertificate.RawMatrix)
+  (ok : SpectralCertificates.CompilerCertificate.entriesOK p d r rows = true)
+  (hinv : SpectralCertificates.CompilerCertificate.inversesOK (p ^ n) rows = true) :
+  SpectralCertificates.CompilerCertificate.matrix (SpectralCertificates.CompilerCertificate.Entry.residue (p ^ n))
+      rows =
+    SpectralCertificates.CompilerCertificate.matrix (SpectralCertificates.CompilerCertificate.Entry.fraction (p ^ n))
+      rows
+'SpectralCertificates.CompilerCertificate.matrix_residue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.alphabet_sound (p : ℕ)
+  (u : SpectralCertificates.CompilerCertificate.Uncertainty) (a : SpectralCertificates.CompilerCertificate.Alphabet)
+  (h : SpectralCertificates.CompilerCertificate.AlphabetOK p u a) :
+  SpectralCertificates.CompilerCertificate.AlphabetConclusion p u a
+'SpectralCertificates.CompilerCertificate.alphabet_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.compact_unique (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate) (z : Fin c.rank → ZMod s.modulus) (v w : Fin c.rank → ℕ)
+  (hp : 0 < s.prime) (hv : SpectralCertificates.CompilerCertificate.Represents s c z v)
+  (hw : SpectralCertificates.CompilerCertificate.Represents s c z w) : v = w
+'SpectralCertificates.CompilerCertificate.compact_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.codes_sound (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate) (q : SpectralCertificates.CompilerCertificate.Query)
+  (codes : SpectralCertificates.CompilerCertificate.Codes)
+  (accepted : SpectralCertificates.CompilerCertificate.Accepted s c)
+  (queryProof : SpectralCertificates.CompilerCertificate.QueryAccepted s c q)
+  (h : SpectralCertificates.CompilerCertificate.CodesOK s c q codes) :
+  SpectralCertificates.CompilerCertificate.CodesConclusion s c q codes
+'SpectralCertificates.CompilerCertificate.codes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.future_outputs.{u_1, u_2} {R : Type u_1} [CommRing R] {d r m : ℕ}
+  {Action : Type u_2} (A : Action → Matrix (Fin d) (Fin d) R) (B : Matrix (Fin d) (Fin m) R)
+  (P : Matrix (Fin d) (Fin r) R) (T : Action → Matrix (Fin r) (Fin r) R) (C : Matrix (Fin r) (Fin m) R) (hB : P * C = B)
+  (hStep : ∀ (a : Action), A a * P = P * T a) (w : List Action) :
+  SpectralCertificates.CompilerCertificate.product A w * B =
+    P * (SpectralCertificates.CompilerCertificate.product T w * C)
+'SpectralCertificates.CompilerCertificate.future_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.future_iff_coordinates.{u_1, u_2} {R : Type u_1} [CommRing R] {d r m : ℕ}
+  {Action : Type u_2} (A : Action → Matrix (Fin d) (Fin d) R) (B : Matrix (Fin d) (Fin m) R)
+  (P : Matrix (Fin d) (Fin r) R) (T : Action → Matrix (Fin r) (Fin r) R) (C : Matrix (Fin r) (Fin m) R) (hB : P * C = B)
+  (hStep : ∀ (a : Action), A a * P = P * T a)
+  (hTag : ∀ (j : Fin r), ∃ w c, P.col j = (SpectralCertificates.CompilerCertificate.product A w * B).col c)
+  (x y : Fin d → R) :
+  (∀ (w : List Action),
+      Matrix.vecMul x (SpectralCertificates.CompilerCertificate.product A w * B) =
+        Matrix.vecMul y (SpectralCertificates.CompilerCertificate.product A w * B)) ↔
+    Matrix.vecMul x P = Matrix.vecMul y P
+'SpectralCertificates.CompilerCertificate.future_iff_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.CompilerCertificate.smith_carrier.{u_1} {R : Type u_1} [CommRing R] {d r : ℕ} (h : r ≤ d)
+  (P : Matrix (Fin d) (Fin r) R) (U Ui : Matrix (Fin d) (Fin d) R) (V Vi : Matrix (Fin r) (Fin r) R) (s : Fin r → R)
+  (hU : Ui * U = 1) (hV : V * Vi = 1) (smith : U * P * V = SpectralCertificates.CompilerCertificate.diagonal s)
+  (z : Fin r → R) : (∃ x, Matrix.vecMul x P = z) ↔ ∀ (j : Fin r), s j ∣ Matrix.vecMul z V j
+'SpectralCertificates.CompilerCertificate.smith_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.interpret_residue_eq (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate)
+  (h : SpectralCertificates.CompilerCertificate.wellFormed s c = true) :
+  SpectralCertificates.CompilerCertificate.interpret (SpectralCertificates.CompilerCertificate.Entry.residue s.modulus)
+      s c =
+    SpectralCertificates.CompilerCertificate.interpret
+      (SpectralCertificates.CompilerCertificate.Entry.fraction s.modulus) s c
+'SpectralCertificates.CompilerCertificate.interpret_residue_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.CompilerCertificate.accepted_sound (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate)
+  (h : SpectralCertificates.CompilerCertificate.Accepted s c) :
+  SpectralCertificates.CompilerCertificate.Conclusion ℚ s c SpectralCertificates.CompilerCertificate.Entry.rational ∧
+    SpectralCertificates.CompilerCertificate.Conclusion (ZMod s.modulus) s c
+      (SpectralCertificates.CompilerCertificate.Entry.residue s.modulus)
+'SpectralCertificates.CompilerCertificate.accepted_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.accepted_canonical (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate)
+  (h : SpectralCertificates.CompilerCertificate.Accepted s c) :
+  SpectralCertificates.CompilerCertificate.Conclusion (ZMod s.modulus) s c
+    (SpectralCertificates.CompilerCertificate.Entry.fraction s.modulus)
+'SpectralCertificates.CompilerCertificate.accepted_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.accepted_uncertainty (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate)
+  (h : SpectralCertificates.CompilerCertificate.Accepted s c) :
+  SpectralCertificates.CompilerCertificate.OptionalConclusion s c
+'SpectralCertificates.CompilerCertificate.accepted_uncertainty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.CompilerCertificate.multiple_count {p : ℕ} (hp : 0 < p) (n e : ℕ) :
+  Nat.card { z // ↑p ^ e ∣ z } = p ^ (n - e)
+'SpectralCertificates.CompilerCertificate.multiple_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.accepted_count (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate)
+  (h : SpectralCertificates.CompilerCertificate.Accepted s c) :
+  let M :=
+    SpectralCertificates.CompilerCertificate.interpret
+      (SpectralCertificates.CompilerCertificate.Entry.residue s.modulus) s c;
+  Nat.card { z // ∃ x, Matrix.vecMul x M.P = z } =
+    s.prime ^ ∑ i, (s.precision - SpectralCertificates.CompilerCertificate.exponent c i)
+'SpectralCertificates.CompilerCertificate.accepted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.accepted_observation_classes
+  (s : SpectralCertificates.CompilerCertificate.Source) (c : SpectralCertificates.CompilerCertificate.Certificate)
+  (h : SpectralCertificates.CompilerCertificate.Accepted s c) :
+  Nat.card (Quotient (Setoid.ker (SpectralCertificates.CompilerCertificate.sourceObservations s))) =
+    s.prime ^ ∑ i, (s.precision - SpectralCertificates.CompilerCertificate.exponent c i)
+'SpectralCertificates.CompilerCertificate.accepted_observation_classes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.CompilerCertificate.query_sound (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate) (q : SpectralCertificates.CompilerCertificate.Query)
+  (h : SpectralCertificates.CompilerCertificate.Accepted s c)
+  (hq : SpectralCertificates.CompilerCertificate.QueryAccepted s c q) :
+  SpectralCertificates.CompilerCertificate.QueryConclusion s c q
+'SpectralCertificates.CompilerCertificate.query_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.optional_query_sound (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate) (q : Option SpectralCertificates.CompilerCertificate.Query)
+  (h : SpectralCertificates.CompilerCertificate.Accepted s c)
+  (hq : SpectralCertificates.CompilerCertificate.QueryOK s c q) :
+  SpectralCertificates.CompilerCertificate.QueryClaim s c q
+'SpectralCertificates.CompilerCertificate.optional_query_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
