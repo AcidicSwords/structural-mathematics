@@ -2140,7 +2140,418 @@ SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept.{u_1, u_2, u_3, 
 'SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Kernel replay passed for 1828 project declarations over the pinned Mathlib.
+SpectralCertificates.RankOneGraph.simplify_path.{u_1} {J : Type u_1} (W : J → J → WithTop ℚ)
+  (hn : SpectralCertificates.RankOneGraph.NoNegativeCycle W) (j : J) (s : List J) :
+  ∃ t,
+    (j :: t).Nodup ∧
+      SpectralCertificates.pathEnd j t = SpectralCertificates.pathEnd j s ∧
+        SpectralCertificates.RankOneGraph.edgeSum W j t ≤ SpectralCertificates.RankOneGraph.edgeSum W j s
+'SpectralCertificates.RankOneGraph.simplify_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.noNegative_iff_simple.{u_1} {J : Type u_1} (W : J → J → WithTop ℚ) :
+  SpectralCertificates.RankOneGraph.NoNegativeCycle W ↔ SpectralCertificates.RankOneGraph.NonnegativeSimpleCycles W
+'SpectralCertificates.RankOneGraph.noNegative_iff_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.shortest.{u_1} {J : Type u_1} [Fintype J] (W : J → J → WithTop ℚ)
+  (hn : SpectralCertificates.RankOneGraph.NoNegativeCycle W) (P : J → ℚ) (last : J) :
+  ∃ j s,
+    (j :: s).Nodup ∧
+      SpectralCertificates.pathEnd j s = last ∧
+        ∀ (k : J) (t : List J),
+          SpectralCertificates.pathEnd k t = last →
+            ↑(P j) + SpectralCertificates.RankOneGraph.edgeSum W j s ≤
+              ↑(P k) + SpectralCertificates.RankOneGraph.edgeSum W k t
+'SpectralCertificates.RankOneGraph.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.shortest_distances.{u_1} {J : Type u_1} [Fintype J] (W : J → J → WithTop ℚ)
+  (hn : SpectralCertificates.RankOneGraph.NoNegativeCycle W) (P : J → ℚ) :
+  ∃ D,
+    (∀ (j : J), D j ≤ P j) ∧
+      (∀ (j k : J), ↑(D k) ≤ ↑(D j) + W j k) ∧
+        (∀ (j : J) (s : List J),
+            ↑(D (SpectralCertificates.pathEnd j s)) ≤ ↑(P j) + SpectralCertificates.RankOneGraph.edgeSum W j s) ∧
+          ∀ (k : J),
+            ∃ j s,
+              (j :: s).Nodup ∧
+                SpectralCertificates.pathEnd j s = k ∧ ↑(D k) = ↑(P j) + SpectralCertificates.RankOneGraph.edgeSum W j s
+'SpectralCertificates.RankOneGraph.shortest_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.noNegative_iff_potential.{u_1} {J : Type u_1} [Fintype J] (W : J → J → WithTop ℚ) :
+  SpectralCertificates.RankOneGraph.NoNegativeCycle W ↔ ∃ z, ∀ (j k : J), ↑(z k) ≤ ↑(z j) + W j k
+'SpectralCertificates.RankOneGraph.noNegative_iff_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.vecOrder_attained.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]
+  [Nonempty d] (v : AddValuation K (WithTop ℚ)) (x : d → K) :
+  ∃ i, SpectralCertificates.RankOneGraph.vecOrder v x = v (x i)
+'SpectralCertificates.RankOneGraph.vecOrder_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.outer_order.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]
+  [Nonempty d] (v : AddValuation K (WithTop ℚ)) (t : K) (b c : d → K) :
+  SpectralCertificates.Switching.entryOrder v (t • SpectralCertificates.rankOne b c) =
+    v t + SpectralCertificates.RankOneGraph.vecOrder v b + SpectralCertificates.RankOneGraph.vecOrder v c
+'SpectralCertificates.RankOneGraph.outer_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.product_factor.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (A : α → Matrix d d K) (t : J → K) (b c : J → d → K) (j : J)
+  (rest : List (List α × J)) (U V : Matrix d d K) :
+  U * SpectralCertificates.RankOneGraph.tailProduct A t b c j rest V =
+    SpectralCertificates.RankOneGraph.portScalar A t b c j rest •
+      SpectralCertificates.rankOne (U.mulVec (b j))
+        (Matrix.vecMul (c (SpectralCertificates.pathEnd j (List.map Prod.snd rest))) V)
+'SpectralCertificates.RankOneGraph.product_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.path_lower.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)
+  (t : J → K) (b c : J → d → K) (ell : J → ℚ) (ht : ∀ (j : J), v (t j) = ↑(ell j))
+  (m : SpectralCertificates.RankOneGraph.PortMinima v A b c) [Nonempty d] (u : List α) (j : J)
+  (rest : List (List α × J)) (w : List α) :
+  SpectralCertificates.RankOneGraph.pathCost m.initial (fun k => ell k + m.terminal k)
+      (SpectralCertificates.RankOneGraph.weights ell m.coupling) j (List.map Prod.snd rest) ≤
+    SpectralCertificates.RankOneGraph.contextOrder v A t b c u j rest w
+'SpectralCertificates.RankOneGraph.path_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.path_attained.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)
+  (t : J → K) (b c : J → d → K) (ell : J → ℚ) (ht : ∀ (j : J), v (t j) = ↑(ell j))
+  (m : SpectralCertificates.RankOneGraph.PortMinima v A b c) [Nonempty d] (j : J) (ports : List J) :
+  ∃ u rest w,
+    List.map Prod.snd rest = ports ∧
+      u.length < Fintype.card d ∧
+        (∀ e ∈ rest, e.1.length < Fintype.card d) ∧
+          w.length < Fintype.card d ∧
+            SpectralCertificates.RankOneGraph.contextOrder v A t b c u j rest w =
+              SpectralCertificates.RankOneGraph.pathCost m.initial (fun k => ell k + m.terminal k)
+                (SpectralCertificates.RankOneGraph.weights ell m.coupling) j ports
+'SpectralCertificates.RankOneGraph.path_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.noNegative_of_lower.{u_1} {J : Type u_1} (P F : J → ℚ) (W : J → J → WithTop ℚ) (L : ℚ)
+  (lower : ∀ (j : J) (s : List J), ↑L ≤ SpectralCertificates.RankOneGraph.pathCost P F W j s) :
+  SpectralCertificates.RankOneGraph.NoNegativeCycle W
+'SpectralCertificates.RankOneGraph.noNegative_of_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.least_path_cost.{u_1} {J : Type u_1} [Fintype J] [Nonempty J] (P F : J → ℚ)
+  (W : J → J → WithTop ℚ) (hn : SpectralCertificates.RankOneGraph.NoNegativeCycle W) :
+  ∃ L j s,
+    (j :: s).Nodup ∧
+      SpectralCertificates.RankOneGraph.pathCost P F W j s = ↑L ∧
+        ∀ (k : J) (t : List J), ↑L ≤ SpectralCertificates.RankOneGraph.pathCost P F W k t
+'SpectralCertificates.RankOneGraph.least_path_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.graph_bounded_iff.{u_1} {J : Type u_1} [Fintype J] (P F : J → ℚ)
+  (W : J → J → WithTop ℚ) :
+  (∃ L, ∀ (j : J) (s : List J), ↑L ≤ SpectralCertificates.RankOneGraph.pathCost P F W j s) ↔
+    SpectralCertificates.RankOneGraph.NoNegativeCycle W
+'SpectralCertificates.RankOneGraph.graph_bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.path_epigraph_iff.{u_1} {J : Type u_1} [Fintype J] (P F : J → ℚ)
+  (W : J → J → WithTop ℚ) (L : ℚ) :
+  (∀ (j : J) (s : List J), ↑L ≤ SpectralCertificates.RankOneGraph.pathCost P F W j s) ↔
+    ∃ D, (∀ (j : J), D j ≤ P j) ∧ (∀ (j k : J), ↑(D k) ≤ ↑(D j) + W j k) ∧ ∀ (j : J), L ≤ D j + F j
+'SpectralCertificates.RankOneGraph.path_epigraph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.acquire.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] [Nonempty d] (v : AddValuation K (WithTop ℚ))
+  (A : α → Matrix d d K) [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] (π : Kˣ) (q : ℚ)
+  (hq : 0 < q) (hπ : v ↑π = ↑q) (H : SpectralCertificates.RankOneGraph.NominalBounded v A) (b c : J → d → K)
+  (hb : ∀ (j : J), b j ≠ 0) (hc : ∀ (j : J), c j ≠ 0) : Nonempty (SpectralCertificates.RankOneGraph.PortMinima v A b c)
+'SpectralCertificates.RankOneGraph.acquire' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.nominal_minimum.{u_1, u_2, u_3} {K : Type u_1} {d : Type u_2} {α : Type u_3} [Field K]
+  [Fintype d] [DecidableEq d] [Nonempty d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)
+  [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] (π : Kˣ) (q : ℚ) (hq : 0 < q) (hπ : v ↑π = ↑q)
+  (H : SpectralCertificates.RankOneGraph.NominalBounded v A) :
+  ∃ z,
+    SpectralCertificates.RankOneGraph.ShortMinimum (Fintype.card d)
+      (fun w => SpectralCertificates.Switching.entryOrder v (SpectralCertificates.RankOneGraph.nominal A w)) ↑z
+'SpectralCertificates.RankOneGraph.nominal_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.graph_lower_iff.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] [Nonempty d] (v : AddValuation K (WithTop ℚ))
+  (A : α → Matrix d d K) (t : J → K) (b c : J → d → K) (ell : J → ℚ) (ht : ∀ (j : J), v (t j) = ↑(ell j))
+  (m : SpectralCertificates.RankOneGraph.PortMinima v A b c) (L : WithTop ℚ) :
+  (∀ (l : List (α ⊕ J)),
+      L ≤
+        SpectralCertificates.Switching.entryOrder v
+          (SpectralCertificates.RankOneGraph.evaluate A (SpectralCertificates.RankOneGraph.errorMatrix t b c) l)) ↔
+    (∀ (w : List α), L ≤ SpectralCertificates.Switching.entryOrder v (SpectralCertificates.RankOneGraph.nominal A w)) ∧
+      ∀ (j : J) (s : List J),
+        L ≤
+          SpectralCertificates.RankOneGraph.pathCost m.initial (fun k => ell k + m.terminal k)
+            (SpectralCertificates.RankOneGraph.weights ell m.coupling) j s
+'SpectralCertificates.RankOneGraph.graph_lower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.actual_lower_iff.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] [Fintype J] [DecidableEq α] (v : AddValuation K (WithTop ℚ))
+  (parent : J → α) (A : α → Matrix d d K) (t : J → K) (b c : J → d → K) (ell : J → ℚ)
+  (ht : ∀ (j : J), v (t j) = ↑(ell j)) (S : α → Set (Matrix d d K))
+  (small :
+    ∀ (a : α),
+      SpectralCertificates.Switching.variants (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c)
+            a) ⊆
+        S a)
+  (large :
+    ∀ (a : α),
+      S a ⊆
+        SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c) a))
+  [Nonempty d] (m : SpectralCertificates.RankOneGraph.PortMinima v A b c) (z : WithTop ℚ) :
+  SpectralCertificates.RankOneGraph.SourceLower v S z ↔
+    (∀ (w : List α), z ≤ SpectralCertificates.Switching.entryOrder v (SpectralCertificates.RankOneGraph.nominal A w)) ∧
+      ∀ (j : J) (s : List J),
+        z ≤
+          SpectralCertificates.RankOneGraph.pathCost m.initial (fun k => ell k + m.terminal k)
+            (SpectralCertificates.RankOneGraph.weights ell m.coupling) j s
+'SpectralCertificates.RankOneGraph.actual_lower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.actual_epigraph.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] [Fintype J] [DecidableEq α] (v : AddValuation K (WithTop ℚ))
+  (parent : J → α) (A : α → Matrix d d K) (t : J → K) (b c : J → d → K) (ell : J → ℚ)
+  (ht : ∀ (j : J), v (t j) = ↑(ell j)) (S : α → Set (Matrix d d K))
+  (small :
+    ∀ (a : α),
+      SpectralCertificates.Switching.variants (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c)
+            a) ⊆
+        S a)
+  (large :
+    ∀ (a : α),
+      S a ⊆
+        SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c) a))
+  [Nonempty d] (m : SpectralCertificates.RankOneGraph.PortMinima v A b c) (C : ℚ) :
+  SpectralCertificates.RankOneGraph.SourceLower v S ↑(-C) ↔
+    (∀ (w : List α),
+        ↑(-C) ≤ SpectralCertificates.Switching.entryOrder v (SpectralCertificates.RankOneGraph.nominal A w)) ∧
+      ∃ D,
+        (∀ (j : J), D j ≤ m.initial j) ∧
+          (∀ (j k : J), ↑(D k) ≤ ↑(D j) + SpectralCertificates.RankOneGraph.weights ell m.coupling j k) ∧
+            ∀ (j : J), -C ≤ D j + (ell j + m.terminal j)
+'SpectralCertificates.RankOneGraph.actual_epigraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.bounded_iff.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] [Fintype J] [DecidableEq α] (v : AddValuation K (WithTop ℚ))
+  (parent : J → α) (A : α → Matrix d d K) (t : J → K) (b c : J → d → K) (ell : J → ℚ)
+  (ht : ∀ (j : J), v (t j) = ↑(ell j)) (S : α → Set (Matrix d d K))
+  (small :
+    ∀ (a : α),
+      SpectralCertificates.Switching.variants (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c)
+            a) ⊆
+        S a)
+  (large :
+    ∀ (a : α),
+      S a ⊆
+        SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c) a))
+  [Nonempty d] (m : SpectralCertificates.RankOneGraph.PortMinima v A b c) :
+  (∃ z, SpectralCertificates.RankOneGraph.SourceLower v S ↑z) ↔
+    SpectralCertificates.RankOneGraph.NominalBounded v A ∧
+      SpectralCertificates.RankOneGraph.NoNegativeCycle (SpectralCertificates.RankOneGraph.weights ell m.coupling)
+'SpectralCertificates.RankOneGraph.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.source_bounded_iff.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] [Fintype J] [DecidableEq α] (v : AddValuation K (WithTop ℚ))
+  (parent : J → α) (A : α → Matrix d d K) (t : J → K) (b c : J → d → K) (ell : J → ℚ)
+  (ht : ∀ (j : J), v (t j) = ↑(ell j)) (S : α → Set (Matrix d d K))
+  (small :
+    ∀ (a : α),
+      SpectralCertificates.Switching.variants (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c)
+            a) ⊆
+        S a)
+  (large :
+    ∀ (a : α),
+      S a ⊆
+        SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c) a))
+  [Nonempty d] [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] (π : Kˣ) (q : ℚ) (hq : 0 < q)
+  (hπ : v ↑π = ↑q) (hb : ∀ (j : J), b j ≠ 0) (hc : ∀ (j : J), c j ≠ 0) :
+  (∃ z, SpectralCertificates.RankOneGraph.SourceLower v S ↑z) ↔
+    SpectralCertificates.RankOneGraph.NominalBounded v A ∧
+      ∃ m, SpectralCertificates.RankOneGraph.NoNegativeCycle (SpectralCertificates.RankOneGraph.weights ell m.coupling)
+'SpectralCertificates.RankOneGraph.source_bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.sharp_actual.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] [Fintype J] [DecidableEq α] (v : AddValuation K (WithTop ℚ))
+  (parent : J → α) (A : α → Matrix d d K) (t : J → K) (b c : J → d → K) (ell : J → ℚ)
+  (ht : ∀ (j : J), v (t j) = ↑(ell j)) (S : α → Set (Matrix d d K))
+  (small :
+    ∀ (a : α),
+      SpectralCertificates.Switching.variants (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c)
+            a) ⊆
+        S a)
+  (large :
+    ∀ (a : α),
+      S a ⊆
+        SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c) a))
+  [Nonempty d] [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)]
+  (m : SpectralCertificates.RankOneGraph.PortMinima v A b c) (π : Kˣ) (q : ℚ) (hq : 0 < q) (hπ : v ↑π = ↑q)
+  (H : SpectralCertificates.RankOneGraph.NominalBounded v A)
+  (hn : SpectralCertificates.RankOneGraph.NoNegativeCycle (SpectralCertificates.RankOneGraph.weights ell m.coupling)) :
+  ∃ C,
+    IsLeast {B | SpectralCertificates.RankOneGraph.SourceLower v S ↑(-B)} C ∧
+      ∃ w,
+        w.length < (Fintype.card J + 1) * Fintype.card d ∧
+          ∃
+            u ∈
+              SpectralCertificates.Switching.products
+                (fun a =>
+                  SpectralCertificates.Switching.variants (A a)
+                    (SpectralCertificates.RankOneGraph.restricted parent
+                      (SpectralCertificates.RankOneGraph.errorMatrix t b c) a))
+                w,
+            u ∈ SpectralCertificates.Switching.products S w ∧ SpectralCertificates.Switching.entryOrder v u = ↑(-C)
+'SpectralCertificates.RankOneGraph.sharp_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.endpoint_formula.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] [Fintype J] [DecidableEq α] (v : AddValuation K (WithTop ℚ))
+  (parent : J → α) (A : α → Matrix d d K) (t : J → K) (b c : J → d → K) (ell : J → ℚ)
+  (ht : ∀ (j : J), v (t j) = ↑(ell j)) (S : α → Set (Matrix d d K))
+  (small :
+    ∀ (a : α),
+      SpectralCertificates.Switching.variants (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c)
+            a) ⊆
+        S a)
+  (large :
+    ∀ (a : α),
+      S a ⊆
+        SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c) a))
+  [Nonempty d] (m : SpectralCertificates.RankOneGraph.PortMinima v A b c) (N : ℚ)
+  (nom :
+    SpectralCertificates.RankOneGraph.ShortMinimum (Fintype.card d)
+      (fun w => SpectralCertificates.Switching.entryOrder v (SpectralCertificates.RankOneGraph.nominal A w)) ↑N)
+  (hn : SpectralCertificates.RankOneGraph.NoNegativeCycle (SpectralCertificates.RankOneGraph.weights ell m.coupling)) :
+  ∃ D,
+    (∀ (k : J),
+        ∃ j s,
+          (j :: s).Nodup ∧
+            SpectralCertificates.pathEnd j s = k ∧
+              ↑(D k) =
+                ↑(m.initial j) +
+                  SpectralCertificates.RankOneGraph.edgeSum (SpectralCertificates.RankOneGraph.weights ell m.coupling) j
+                    s) ∧
+      ∀ (C : ℚ),
+        SpectralCertificates.RankOneGraph.SourceLower v S ↑(-C) ↔
+          -N ≤ C ∧ ∀ (k : J), -(D k + (ell k + m.terminal k)) ≤ C
+'SpectralCertificates.RankOneGraph.endpoint_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.cycle_product.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)
+  (t : J → K) (b c : J → d → K) (ell : J → ℚ) (ht : ∀ (j : J), v (t j) = ↑(ell j))
+  (m : SpectralCertificates.RankOneGraph.PortMinima v A b c) (j : J) (s : List J) :
+  ∃ l,
+    l.length ≤ (s.length + 1) * Fintype.card d ∧
+      v (SpectralCertificates.RankOneGraph.evaluate A (SpectralCertificates.RankOneGraph.errorMatrix t b c) l).trace =
+          SpectralCertificates.RankOneGraph.edgeSum (SpectralCertificates.RankOneGraph.weights ell m.coupling) j
+            (s ++ [j]) ∧
+        let X := SpectralCertificates.RankOneGraph.evaluate A (SpectralCertificates.RankOneGraph.errorMatrix t b c) l;
+        X * X = X.trace • X
+'SpectralCertificates.RankOneGraph.cycle_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.negative_period.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)
+  (t : J → K) (b c : J → d → K) (ell : J → ℚ) (ht : ∀ (j : J), v (t j) = ↑(ell j))
+  (m : SpectralCertificates.RankOneGraph.PortMinima v A b c) [Fintype J] [Nonempty d]
+  (neg :
+    ¬SpectralCertificates.RankOneGraph.NoNegativeCycle (SpectralCertificates.RankOneGraph.weights ell m.coupling)) :
+  ∃ l,
+    l.length ≤ Fintype.card J * Fintype.card d ∧
+      let X := SpectralCertificates.RankOneGraph.evaluate A (SpectralCertificates.RankOneGraph.errorMatrix t b c) l;
+      v X.trace < 0 ∧
+        (∀ (n : ℕ), X ^ (n + 1) = X.trace ^ n • X) ∧
+          ∀ (L : ℚ), ∃ n, SpectralCertificates.Switching.entryOrder v (X ^ (n + 1)) < ↑L
+'SpectralCertificates.RankOneGraph.negative_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.negative_actual.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (A : α → Matrix d d K)
+  (t : J → K) (b c : J → d → K) (ell : J → ℚ) (ht : ∀ (j : J), v (t j) = ↑(ell j))
+  (m : SpectralCertificates.RankOneGraph.PortMinima v A b c) [Fintype J] [DecidableEq α] [Nonempty d] (parent : J → α)
+  (S : α → Set (Matrix d d K))
+  (small :
+    ∀ (a : α),
+      SpectralCertificates.Switching.variants (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c)
+            a) ⊆
+        S a)
+  (large :
+    ∀ (a : α),
+      S a ⊆
+        SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (A a)
+          (SpectralCertificates.RankOneGraph.restricted parent (SpectralCertificates.RankOneGraph.errorMatrix t b c) a))
+  (neg :
+    ¬SpectralCertificates.RankOneGraph.NoNegativeCycle (SpectralCertificates.RankOneGraph.weights ell m.coupling)) :
+  ∃ l,
+    l.length ≤ Fintype.card J * Fintype.card d ∧
+      v (SpectralCertificates.RankOneGraph.evaluate A (SpectralCertificates.RankOneGraph.errorMatrix t b c) l).trace <
+          0 ∧
+        ∀ (L : ℚ),
+          ∃ n,
+            let w := List.map (Sum.elim id parent) (SpectralCertificates.RankOneGraph.repeatEdges l (n + 1));
+            ∃
+              u ∈
+                SpectralCertificates.Switching.products
+                  (fun a =>
+                    SpectralCertificates.Switching.variants (A a)
+                      (SpectralCertificates.RankOneGraph.restricted parent
+                        (SpectralCertificates.RankOneGraph.errorMatrix t b c) a))
+                  w,
+              u ∈ SpectralCertificates.Switching.products S w ∧ SpectralCertificates.Switching.entryOrder v u < ↑L
+'SpectralCertificates.RankOneGraph.negative_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.physical_between.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} {J : Type u_4} {R : Type u_5} [Field K] [Fintype d] [DecidableEq d] [Fintype J] [DecidableEq α]
+  [CommRing R] (v : AddValuation K (WithTop ℚ)) (φ : R →+* ↥(SpectralCertificates.Switching.integers v)) (π p : Kˣ)
+  (parent : J → α) (n : α → ℤ) (M : J → ℤ) (T : α → Matrix d d K) (b c : J → d → K) (a : α) :
+  SpectralCertificates.Switching.variants (SpectralCertificates.RankOneGraph.normalizedNominal π n T a)
+        (SpectralCertificates.RankOneGraph.restricted parent
+          (SpectralCertificates.RankOneGraph.errorMatrix (SpectralCertificates.RankOneGraph.portScale π p parent n M) b
+            c)
+          a) ⊆
+      SpectralCertificates.RankOneGraph.physicalLetters φ π p parent n M T b c a ∧
+    SpectralCertificates.RankOneGraph.physicalLetters φ π p parent n M T b c a ⊆
+      SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v))
+        (SpectralCertificates.RankOneGraph.normalizedNominal π n T a)
+        (SpectralCertificates.RankOneGraph.restricted parent
+          (SpectralCertificates.RankOneGraph.errorMatrix (SpectralCertificates.RankOneGraph.portScale π p parent n M) b
+            c)
+          a)
+'SpectralCertificates.RankOneGraph.physical_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.physical_bounded_iff.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} {J : Type u_4} {R : Type u_5} [Field K] [Fintype d] [DecidableEq d] [Nonempty d] [Fintype J]
+  [DecidableEq α] [CommRing R] (v : AddValuation K (WithTop ℚ)) (φ : R →+* ↥(SpectralCertificates.Switching.integers v))
+  (π p : Kˣ) (parent : J → α) (n : α → ℤ) (M : J → ℤ) (T : α → Matrix d d K) (b c : J → d → K)
+  [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] (D : ℕ) (hD : D ≠ 0) (hp : π ^ D = p)
+  (hπ : v ↑π = ↑(1 / ↑D)) (hb : ∀ (j : J), b j ≠ 0) (hc : ∀ (j : J), c j ≠ 0) :
+  (∃ z,
+      SpectralCertificates.RankOneGraph.SourceLower v
+        (SpectralCertificates.RankOneGraph.physicalLetters φ π p parent n M T b c) ↑z) ↔
+    SpectralCertificates.RankOneGraph.NominalBounded v (SpectralCertificates.RankOneGraph.normalizedNominal π n T) ∧
+      ∃ m,
+        SpectralCertificates.RankOneGraph.NoNegativeCycle
+          (SpectralCertificates.RankOneGraph.weights (fun j => ↑(M j) - ↑(n (parent j)) / ↑D) m.coupling)
+'SpectralCertificates.RankOneGraph.physical_bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.physical_sharp.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  {J : Type u_4} {R : Type u_5} [Field K] [Fintype d] [DecidableEq d] [Nonempty d] [Fintype J] [DecidableEq α]
+  [CommRing R] (v : AddValuation K (WithTop ℚ)) (φ : R →+* ↥(SpectralCertificates.Switching.integers v)) (π p : Kˣ)
+  (parent : J → α) (n : α → ℤ) (M : J → ℤ) (T : α → Matrix d d K) (b c : J → d → K)
+  [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)] (D : ℕ) (hD : D ≠ 0) (hp : π ^ D = p)
+  (hπ : v ↑π = ↑(1 / ↑D))
+  (m : SpectralCertificates.RankOneGraph.PortMinima v (SpectralCertificates.RankOneGraph.normalizedNominal π n T) b c)
+  (H : SpectralCertificates.RankOneGraph.NominalBounded v (SpectralCertificates.RankOneGraph.normalizedNominal π n T))
+  (hn :
+    SpectralCertificates.RankOneGraph.NoNegativeCycle
+      (SpectralCertificates.RankOneGraph.weights (fun j => ↑(M j) - ↑(n (parent j)) / ↑D) m.coupling)) :
+  ∃ C,
+    IsLeast
+        {B |
+          SpectralCertificates.RankOneGraph.SourceLower v
+            (SpectralCertificates.RankOneGraph.physicalLetters φ π p parent n M T b c) ↑(-B)}
+        C ∧
+      ∃ w,
+        w.length < (Fintype.card J + 1) * Fintype.card d ∧
+          ∃
+            u ∈
+              SpectralCertificates.Switching.products
+                (fun a =>
+                  SpectralCertificates.Switching.variants (SpectralCertificates.RankOneGraph.normalizedNominal π n T a)
+                    (SpectralCertificates.RankOneGraph.restricted parent
+                      (SpectralCertificates.RankOneGraph.errorMatrix
+                        (SpectralCertificates.RankOneGraph.portScale π p parent n M) b c)
+                      a))
+                w,
+            u ∈
+                SpectralCertificates.Switching.products
+                  (SpectralCertificates.RankOneGraph.physicalLetters φ π p parent n M T b c) w ∧
+              SpectralCertificates.Switching.entryOrder v u = ↑(-C)
+'SpectralCertificates.RankOneGraph.physical_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RankOneGraph.rank_two_cancellation :
+  ∃ X,
+    X.rank = 2 ∧
+      X * X = 0 ∧
+        (∀ (i j : Fin 4), X i j = 1 ∨ X i j = -1) ∧
+          ∀ (v : AddValuation ℚ (WithTop ℚ)),
+            SpectralCertificates.Switching.entryOrder v X = 0 ∧ SpectralCertificates.Switching.entryOrder v (X * X) = ⊤
+'SpectralCertificates.RankOneGraph.rank_two_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 1969 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.BoundedOrbitLattice.termO._@.SpectralCertificates.BoundedOrbitLattice._hyg.51 []
 project-deps SpectralCertificates.NormalizedDirections.termO._@.SpectralCertificates.NormalizedDirections._hyg.42 []
 project-deps SpectralCertificates.NormalizedDirections.termι._@.SpectralCertificates.NormalizedDirections._hyg.1148 []
@@ -4922,6 +5333,412 @@ project-deps SpectralCertificates.PrecisionQuotient.zero_precision [SpectralCert
  SpectralCertificates.PrecisionQuotient.quotient_eq_iff_future,
  SpectralCertificates.PrecisionQuotient.overlap._proof_5,
  SpectralCertificates.PrecisionQuotient.overlap._proof_6]
+project-deps SpectralCertificates.RankOneGraph.NoNegativeCycle [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.edgeSum]
+project-deps SpectralCertificates.RankOneGraph.NominalBounded [SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.Switching.entryOrder]
+project-deps SpectralCertificates.RankOneGraph.NonnegativeSimpleCycles [SpectralCertificates.RankOneGraph.edgeSum]
+project-deps SpectralCertificates.RankOneGraph.PortMinima [SpectralCertificates.RankOneGraph.PortMinima.mk]
+project-deps SpectralCertificates.RankOneGraph.ShortMinimum []
+project-deps SpectralCertificates.RankOneGraph.SourceLower [SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.products]
+project-deps SpectralCertificates.RankOneGraph.acquire [SpectralCertificates.RankOneGraph.NominalBounded,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.Switching.integers,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.finite_min_words,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.finite_value,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.short_scalar,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.vec_ne_top,
+ SpectralCertificates.RankOneGraph.PortMinima.mk,
+ SpectralCertificates.RankOneGraph.acquire._proof_1]
+project-deps SpectralCertificates.RankOneGraph.actual_epigraph [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.SourceLower,
+ SpectralCertificates.RankOneGraph.actual_lower_iff,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.pathCost,
+ SpectralCertificates.RankOneGraph.path_epigraph_iff,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.variants,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling,
+ SpectralCertificates.RankOneGraph.PortMinima.initial,
+ SpectralCertificates.RankOneGraph.PortMinima.terminal]
+project-deps SpectralCertificates.RankOneGraph.actual_lower_iff [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.SourceLower,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.graph_lower_iff,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.pathCost,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.variants,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.actual_words,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling,
+ SpectralCertificates.RankOneGraph.PortMinima.initial,
+ SpectralCertificates.RankOneGraph.PortMinima.terminal]
+project-deps SpectralCertificates.RankOneGraph.bounded_iff [SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.NominalBounded,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.SourceLower,
+ SpectralCertificates.RankOneGraph.actual_lower_iff,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.graph_bounded_iff,
+ SpectralCertificates.RankOneGraph.noNegative_of_lower,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.pathCost,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.variants,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling,
+ SpectralCertificates.RankOneGraph.PortMinima.initial,
+ SpectralCertificates.RankOneGraph.PortMinima.terminal]
+project-deps SpectralCertificates.RankOneGraph.contextOrder [SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.tailProduct,
+ SpectralCertificates.Switching.entryOrder]
+project-deps SpectralCertificates.RankOneGraph.cycle_product [SpectralCertificates.pathEnd,
+ SpectralCertificates.rankOne,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.portScalar,
+ SpectralCertificates.RankOneGraph.product_factor,
+ SpectralCertificates.RankOneGraph.spellTail,
+ SpectralCertificates.RankOneGraph.tailProduct,
+ SpectralCertificates.RankOneGraph.weights,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.cost_append,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_tail,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.length_tail,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.scalar_attained,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.square_outer,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.trace_outer,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling_min]
+project-deps SpectralCertificates.RankOneGraph.edgeSum [SpectralCertificates.RankOneGraph.edgeSum.match_1]
+project-deps SpectralCertificates.RankOneGraph.endpoint_formula [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.SourceLower,
+ SpectralCertificates.RankOneGraph.actual_lower_iff,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.pathCost,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.RankOneGraph.shortest_distances,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.variants,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling,
+ SpectralCertificates.RankOneGraph.PortMinima.initial,
+ SpectralCertificates.RankOneGraph.PortMinima.terminal,
+ SpectralCertificates.RankOneGraph.pathCost.eq_1]
+project-deps SpectralCertificates.RankOneGraph.errorMatrix [SpectralCertificates.rankOne]
+project-deps SpectralCertificates.RankOneGraph.evaluate []
+project-deps SpectralCertificates.RankOneGraph.graph_bounded_iff [SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.least_path_cost,
+ SpectralCertificates.RankOneGraph.noNegative_of_lower,
+ SpectralCertificates.RankOneGraph.pathCost]
+project-deps SpectralCertificates.RankOneGraph.graph_lower_iff [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.contextOrder,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.pathCost,
+ SpectralCertificates.RankOneGraph.path_attained,
+ SpectralCertificates.RankOneGraph.path_lower,
+ SpectralCertificates.RankOneGraph.spellTail,
+ SpectralCertificates.RankOneGraph.tailProduct,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.Switching.entryOrder,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_nom,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_segments,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.split_word,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling,
+ SpectralCertificates.RankOneGraph.PortMinima.initial,
+ SpectralCertificates.RankOneGraph.PortMinima.terminal]
+project-deps SpectralCertificates.RankOneGraph.least_path_cost [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.pathCost,
+ SpectralCertificates.RankOneGraph.shortest_distances,
+ SpectralCertificates.RankOneGraph.pathCost.eq_1]
+project-deps SpectralCertificates.RankOneGraph.negative_actual [SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.negative_period,
+ SpectralCertificates.RankOneGraph.repeatEdges,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.augmented,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.products,
+ SpectralCertificates.Switching.products_mono,
+ SpectralCertificates.Switching.switching_minimum_between,
+ SpectralCertificates.Switching.variants,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_mem,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_repeated,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling]
+project-deps SpectralCertificates.RankOneGraph.negative_period [SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.NonnegativeSimpleCycles,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.cycle_product,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.noNegative_iff_simple,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.entryOrder_eq_top,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.scale_order,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling]
+project-deps SpectralCertificates.RankOneGraph.noNegative_iff_potential [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.shortest_distances,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.potential_path_bound]
+project-deps SpectralCertificates.RankOneGraph.noNegative_iff_simple [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.NonnegativeSimpleCycles,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.end_append,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.end_mem,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.simplify_of_simple]
+project-deps SpectralCertificates.RankOneGraph.noNegative_of_lower [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.pathCost,
+ SpectralCertificates.RankOneGraph.repeatEdges,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.repeated_cost,
+ SpectralCertificates.RankOneGraph.pathCost.eq_1]
+project-deps SpectralCertificates.RankOneGraph.nominal []
+project-deps SpectralCertificates.RankOneGraph.nominal_minimum [SpectralCertificates.RankOneGraph.NominalBounded,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.finite_min_words,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.finite_value,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.short_scalar,
+ SpectralCertificates.RankOneGraph.nominal_minimum._proof_1]
+project-deps SpectralCertificates.RankOneGraph.normalizedNominal []
+project-deps SpectralCertificates.RankOneGraph.outer_order [SpectralCertificates.rankOne,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.vecOrder_attained,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.le_entryOrder_iff]
+project-deps SpectralCertificates.RankOneGraph.pathCost [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.edgeSum]
+project-deps SpectralCertificates.RankOneGraph.path_attained [SpectralCertificates.pathEnd,
+ SpectralCertificates.rankOne,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.contextOrder,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.outer_order,
+ SpectralCertificates.RankOneGraph.pathCost,
+ SpectralCertificates.RankOneGraph.portScalar,
+ SpectralCertificates.RankOneGraph.product_factor,
+ SpectralCertificates.RankOneGraph.tailProduct,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.Switching.entryOrder,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.scalar_attained,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling,
+ SpectralCertificates.RankOneGraph.PortMinima.initial,
+ SpectralCertificates.RankOneGraph.PortMinima.initial_min,
+ SpectralCertificates.RankOneGraph.PortMinima.terminal,
+ SpectralCertificates.RankOneGraph.PortMinima.terminal_min,
+ SpectralCertificates.RankOneGraph.contextOrder.eq_1]
+project-deps SpectralCertificates.RankOneGraph.path_epigraph_iff [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.noNegative_of_lower,
+ SpectralCertificates.RankOneGraph.pathCost,
+ SpectralCertificates.RankOneGraph.shortest_distances,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.potential_path_bound,
+ SpectralCertificates.RankOneGraph.pathCost.eq_1]
+project-deps SpectralCertificates.RankOneGraph.path_lower [SpectralCertificates.pathEnd,
+ SpectralCertificates.rankOne,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.contextOrder,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.outer_order,
+ SpectralCertificates.RankOneGraph.pathCost,
+ SpectralCertificates.RankOneGraph.portScalar,
+ SpectralCertificates.RankOneGraph.product_factor,
+ SpectralCertificates.RankOneGraph.tailProduct,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.Switching.entryOrder,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.scalar_lower,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling,
+ SpectralCertificates.RankOneGraph.PortMinima.initial,
+ SpectralCertificates.RankOneGraph.PortMinima.initial_min,
+ SpectralCertificates.RankOneGraph.PortMinima.terminal,
+ SpectralCertificates.RankOneGraph.PortMinima.terminal_min,
+ SpectralCertificates.RankOneGraph.contextOrder.eq_1]
+project-deps SpectralCertificates.RankOneGraph.physicalLetters [SpectralCertificates.rankOne,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.restrictedActual,
+ SpectralCertificates.RankOneGraph.physicalLetters._proof_1]
+project-deps SpectralCertificates.RankOneGraph.physical_between [SpectralCertificates.rankOne,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.normalizedNominal,
+ SpectralCertificates.RankOneGraph.physicalLetters,
+ SpectralCertificates.RankOneGraph.portScale,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.restrictedActual,
+ SpectralCertificates.Switching.restricted_between,
+ SpectralCertificates.Switching.scale_restricted,
+ SpectralCertificates.Switching.variants]
+project-deps SpectralCertificates.RankOneGraph.physical_bounded_iff [SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.NominalBounded,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.SourceLower,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.normalizedNominal,
+ SpectralCertificates.RankOneGraph.physicalLetters,
+ SpectralCertificates.RankOneGraph.physical_between,
+ SpectralCertificates.RankOneGraph.portScale,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.RankOneGraph.source_bounded_iff,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.parent_and_port_values,
+ SpectralCertificates.Switching.variants,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling]
+project-deps SpectralCertificates.RankOneGraph.physical_sharp [SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.NominalBounded,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.SourceLower,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.normalizedNominal,
+ SpectralCertificates.RankOneGraph.physicalLetters,
+ SpectralCertificates.RankOneGraph.physical_between,
+ SpectralCertificates.RankOneGraph.portScale,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.RankOneGraph.sharp_actual,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.parent_and_port_values,
+ SpectralCertificates.Switching.products,
+ SpectralCertificates.Switching.variants,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling]
+project-deps SpectralCertificates.RankOneGraph.portScalar [SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.tailProduct.match_1]
+project-deps SpectralCertificates.RankOneGraph.portScale []
+project-deps SpectralCertificates.RankOneGraph.product_factor [SpectralCertificates.pathEnd,
+ SpectralCertificates.rankOne,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.portScalar,
+ SpectralCertificates.RankOneGraph.tailProduct,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.ambient_left,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.ambient_right,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.outer_pair]
+project-deps SpectralCertificates.RankOneGraph.rank_two_cancellation [SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.entryOrder_eq_top,
+ SpectralCertificates.Switching.le_entryOrder_iff]
+project-deps SpectralCertificates.RankOneGraph.repeatEdges [SpectralCertificates.RankOneGraph.repeatEdges.match_1]
+project-deps SpectralCertificates.RankOneGraph.restricted []
+project-deps SpectralCertificates.RankOneGraph.sharp_actual [SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.NominalBounded,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.SourceLower,
+ SpectralCertificates.RankOneGraph.actual_lower_iff,
+ SpectralCertificates.RankOneGraph.contextOrder,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.least_path_cost,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.nominal_minimum,
+ SpectralCertificates.RankOneGraph.pathCost,
+ SpectralCertificates.RankOneGraph.path_attained,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.RankOneGraph.spellTail,
+ SpectralCertificates.RankOneGraph.tailProduct,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.products,
+ SpectralCertificates.Switching.variants,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.actual_witness,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_nom,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_segments,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.length_segments,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling,
+ SpectralCertificates.RankOneGraph.PortMinima.initial,
+ SpectralCertificates.RankOneGraph.PortMinima.terminal,
+ SpectralCertificates.RankOneGraph.sharp_actual._proof_1]
+project-deps SpectralCertificates.RankOneGraph.shortest [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.simplify_path,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.finite_simple]
+project-deps SpectralCertificates.RankOneGraph.shortest_distances [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.shortest,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.cost_append,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.end_append]
+project-deps SpectralCertificates.RankOneGraph.simplify_path [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.end_append,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.simplify_of_simple]
+project-deps SpectralCertificates.RankOneGraph.source_bounded_iff [SpectralCertificates.RankOneGraph.NoNegativeCycle,
+ SpectralCertificates.RankOneGraph.NominalBounded,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.SourceLower,
+ SpectralCertificates.RankOneGraph.acquire,
+ SpectralCertificates.RankOneGraph.bounded_iff,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.variants,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.actual_words,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_nom,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling]
+project-deps SpectralCertificates.RankOneGraph.spellTail [SpectralCertificates.RankOneGraph.tailProduct.match_1]
+project-deps SpectralCertificates.RankOneGraph.tailProduct [SpectralCertificates.rankOne,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.tailProduct.match_1]
+project-deps SpectralCertificates.RankOneGraph.vecOrder []
+project-deps SpectralCertificates.RankOneGraph.vecOrder_attained [SpectralCertificates.RankOneGraph.vecOrder]
+project-deps SpectralCertificates.RankOneGraph.weights []
 project-deps SpectralCertificates.RankTests.mem_probeHull_iff_rank_trace [SpectralCertificates.Compression.probeHull,
  SpectralCertificates.Separation.mem_probeHull_iff_factored_trace,
  _private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored]
@@ -6575,6 +7392,125 @@ project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertif
 project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.integral_map []
 project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale [_private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale._proof_2]
 project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale_apply [_private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.actual_witness [SpectralCertificates.RankOneGraph.SourceLower,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.augmented,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.products,
+ SpectralCertificates.Switching.products_mono,
+ SpectralCertificates.Switching.switching_minimum_between,
+ SpectralCertificates.Switching.variants,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_mem]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.actual_words [SpectralCertificates.RankOneGraph.SourceLower,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.augmented,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.products,
+ SpectralCertificates.Switching.uniform_bounds_between,
+ SpectralCertificates.Switching.variants,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.augmented_word,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_mem]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.ambient_left [SpectralCertificates.rankOne]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.ambient_right [SpectralCertificates.rankOne]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.augmented_word [SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.Switching.augmented,
+ SpectralCertificates.Switching.products]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.cost_append [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.edgeSum]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.end_append [SpectralCertificates.pathEnd]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.end_mem [SpectralCertificates.pathEnd]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_append [SpectralCertificates.RankOneGraph.evaluate]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_mem [SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.restricted,
+ SpectralCertificates.Switching.augmented,
+ SpectralCertificates.Switching.products]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_nom [SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.nominal]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_repeated [SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.repeatEdges,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_append,
+ SpectralCertificates.RankOneGraph.repeatEdges.eq_2]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_segments [SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.spellTail,
+ SpectralCertificates.RankOneGraph.tailProduct,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_append,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_nom,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_tail]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_tail [SpectralCertificates.rankOne,
+ SpectralCertificates.RankOneGraph.errorMatrix,
+ SpectralCertificates.RankOneGraph.evaluate,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.spellTail,
+ SpectralCertificates.RankOneGraph.tailProduct,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_append,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.eval_nom]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.finite_min_words []
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.finite_simple [_private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.finite_simple._proof_1]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.finite_value [SpectralCertificates.RankOneGraph.ShortMinimum]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.length_segments [SpectralCertificates.RankOneGraph.spellTail,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.length_tail,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.length_segments._proof_1]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.length_tail [SpectralCertificates.RankOneGraph.spellTail,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.length_tail._proof_1]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.outer_pair [SpectralCertificates.rankOne,
+ SpectralCertificates.rankOne_mul_entry]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.potential_path_bound [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.edgeSum]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.repeated_cost [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.repeatEdges,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.cost_append,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.end_append]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.row_lower [SpectralCertificates.RankOneGraph.NominalBounded,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.le_entryOrder_iff]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.scalar_attained [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.portScalar,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling_min]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.scalar_lower [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.portScalar,
+ SpectralCertificates.RankOneGraph.weights,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling_min]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.scale_order [SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.le_entryOrder_iff]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.short_scalar [SpectralCertificates.BoundedOrbitLattice.short_pairing_minimum,
+ SpectralCertificates.RankOneGraph.NominalBounded,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.Switching.integers,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.row_lower]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.simplify_of_simple [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.NonnegativeSimpleCycles,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.cost_append,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.end_append]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.split_word [SpectralCertificates.RankOneGraph.spellTail]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.square_outer [SpectralCertificates.rankOne,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.outer_pair,
+ _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.trace_outer]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.trace_outer [SpectralCertificates.rankOne]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.vec_ne_top [SpectralCertificates.RankOneGraph.vecOrder]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number [_private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number.match_1]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.numbers [SpectralCertificates.CorpusReplay.fields,
  _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number]
@@ -8217,6 +9153,109 @@ project-deps SpectralCertificates.PrecisionQuotient.precision._proof_2 []
 project-deps SpectralCertificates.PrecisionQuotient.precision._proof_3 []
 project-deps SpectralCertificates.PrecisionQuotient.precision._proof_4 []
 project-deps SpectralCertificates.PrecisionQuotient.reducedMatrix._proof_9 []
+project-deps SpectralCertificates.RankOneGraph.PortMinima._sizeOf_1 [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.PortMinima.rec]
+project-deps SpectralCertificates.RankOneGraph.PortMinima._sizeOf_inst [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.PortMinima._sizeOf_1]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.casesOn [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.PortMinima.mk,
+ SpectralCertificates.RankOneGraph.PortMinima.rec]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.coupling [SpectralCertificates.RankOneGraph.PortMinima]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.coupling_min [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.PortMinima.coupling]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.initial [SpectralCertificates.RankOneGraph.PortMinima]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.initial_min [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.PortMinima.initial]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.mk [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.PortMinima.mk]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.noConfusion [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.PortMinima.casesOn,
+ SpectralCertificates.RankOneGraph.PortMinima.noConfusionType]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.noConfusionType [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.PortMinima.casesOn]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.rec [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.PortMinima.mk]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.recOn [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.PortMinima.mk,
+ SpectralCertificates.RankOneGraph.PortMinima.rec]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.terminal [SpectralCertificates.RankOneGraph.PortMinima]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.terminal_min [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.PortMinima.terminal]
+project-deps SpectralCertificates.RankOneGraph.acquire._proof_1 []
+project-deps SpectralCertificates.RankOneGraph.contextOrder.eq_1 [SpectralCertificates.RankOneGraph.contextOrder,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.tailProduct,
+ SpectralCertificates.Switching.entryOrder]
+project-deps SpectralCertificates.RankOneGraph.edgeSum._sunfold [SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.edgeSum.match_1]
+project-deps SpectralCertificates.RankOneGraph.edgeSum.eq_1 [SpectralCertificates.RankOneGraph.edgeSum]
+project-deps SpectralCertificates.RankOneGraph.edgeSum.eq_2 [SpectralCertificates.RankOneGraph.edgeSum]
+project-deps SpectralCertificates.RankOneGraph.edgeSum.match_1 []
+project-deps SpectralCertificates.RankOneGraph.errorMatrix.eq_1 [SpectralCertificates.rankOne,
+ SpectralCertificates.RankOneGraph.errorMatrix]
+project-deps SpectralCertificates.RankOneGraph.nominal_minimum._proof_1 [SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.entryOrder_eq_top]
+project-deps SpectralCertificates.RankOneGraph.pathCost.eq_1 [SpectralCertificates.pathEnd,
+ SpectralCertificates.RankOneGraph.edgeSum,
+ SpectralCertificates.RankOneGraph.pathCost]
+project-deps SpectralCertificates.RankOneGraph.physicalLetters._proof_1 []
+project-deps SpectralCertificates.RankOneGraph.portScalar._sunfold [SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.portScalar,
+ SpectralCertificates.RankOneGraph.tailProduct.match_1]
+project-deps SpectralCertificates.RankOneGraph.portScalar.eq_1 [SpectralCertificates.RankOneGraph.portScalar]
+project-deps SpectralCertificates.RankOneGraph.portScalar.eq_2 [SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.portScalar]
+project-deps SpectralCertificates.RankOneGraph.portScale.eq_1 [SpectralCertificates.RankOneGraph.portScale]
+project-deps SpectralCertificates.RankOneGraph.repeatEdges._sunfold [SpectralCertificates.RankOneGraph.repeatEdges,
+ SpectralCertificates.RankOneGraph.repeatEdges.match_1]
+project-deps SpectralCertificates.RankOneGraph.repeatEdges.eq_1 [SpectralCertificates.RankOneGraph.repeatEdges]
+project-deps SpectralCertificates.RankOneGraph.repeatEdges.eq_2 [SpectralCertificates.RankOneGraph.repeatEdges]
+project-deps SpectralCertificates.RankOneGraph.repeatEdges.match_1 []
+project-deps SpectralCertificates.RankOneGraph.sharp_actual._proof_1 []
+project-deps SpectralCertificates.RankOneGraph.spellTail._sunfold [SpectralCertificates.RankOneGraph.spellTail,
+ SpectralCertificates.RankOneGraph.tailProduct.match_1]
+project-deps SpectralCertificates.RankOneGraph.spellTail.eq_1 [SpectralCertificates.RankOneGraph.spellTail]
+project-deps SpectralCertificates.RankOneGraph.spellTail.eq_2 [SpectralCertificates.RankOneGraph.spellTail]
+project-deps SpectralCertificates.RankOneGraph.tailProduct._sunfold [SpectralCertificates.rankOne,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.tailProduct,
+ SpectralCertificates.RankOneGraph.tailProduct.match_1]
+project-deps SpectralCertificates.RankOneGraph.tailProduct.eq_1 [SpectralCertificates.rankOne,
+ SpectralCertificates.RankOneGraph.tailProduct]
+project-deps SpectralCertificates.RankOneGraph.tailProduct.eq_2 [SpectralCertificates.rankOne,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.tailProduct]
+project-deps SpectralCertificates.RankOneGraph.tailProduct.match_1 []
+project-deps SpectralCertificates.RankOneGraph.weights.eq_1 [SpectralCertificates.RankOneGraph.weights]
 project-deps SpectralCertificates.ResearchBoundary.gathered.eq_1 [SpectralCertificates.ResearchBoundary.gathered]
 project-deps SpectralCertificates.ResearchBoundary.minimal_support_exists._proof_1 []
 project-deps SpectralCertificates.ResearchBoundary.revocation_iff_hits.match_1 [SpectralCertificates.ResearchBoundary.accepts,
@@ -9078,6 +10117,9 @@ project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertif
  _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.anisotropicWitness,
  SpectralCertificates.PrecisionCardinality.MatrixWitness.mk]
 project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale._proof_2 []
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.finite_simple._proof_1 []
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.length_segments._proof_1 [SpectralCertificates.RankOneGraph.spellTail]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.length_tail._proof_1 [SpectralCertificates.RankOneGraph.spellTail]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number.match_1 []
 project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCertificates.ResearchPlanCertificate.Capability.bit [SpectralCertificates.ResearchPlanCertificate.Capability,
  SpectralCertificates.ResearchPlanCertificate.capabilityMeaning.match_1]
@@ -9477,6 +10519,29 @@ project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.mk.injEq [S
 project-deps SpectralCertificates.PrecisionCardinality.MatrixWitness.mk.sizeOf_spec [SpectralCertificates.PrecisionCardinality.MatrixWitness,
  SpectralCertificates.PrecisionCardinality.MatrixWitness._sizeOf_inst,
  SpectralCertificates.PrecisionCardinality.MatrixWitness.mk]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.mk._flat_ctor [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.PortMinima.mk]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.mk.inj [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.PortMinima.mk,
+ SpectralCertificates.RankOneGraph.PortMinima.noConfusion]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.mk.injEq [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.PortMinima.mk,
+ SpectralCertificates.RankOneGraph.PortMinima.noConfusion]
+project-deps SpectralCertificates.RankOneGraph.PortMinima.mk.sizeOf_spec [SpectralCertificates.RankOneGraph.PortMinima,
+ SpectralCertificates.RankOneGraph.ShortMinimum,
+ SpectralCertificates.RankOneGraph.nominal,
+ SpectralCertificates.RankOneGraph.vecOrder,
+ SpectralCertificates.RankOneGraph.PortMinima._sizeOf_inst,
+ SpectralCertificates.RankOneGraph.PortMinima.mk]
 project-deps SpectralCertificates.ResearchCalculus.Derives.below.casesOn [SpectralCertificates.ResearchCalculus.Derives,
  SpectralCertificates.ResearchCalculus.Rule,
  SpectralCertificates.ResearchCalculus.Derives.below,
@@ -9779,6 +10844,15 @@ project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertif
 project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.eq_1 [SpectralCertificates.Compression.wordReturn.match_1]
 project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.eq_2 [SpectralCertificates.Compression.wordReturn.match_1]
 project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.splitter []
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.edgeSum.match_1.eq_1 [SpectralCertificates.RankOneGraph.edgeSum.match_1]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.edgeSum.match_1.eq_2 [SpectralCertificates.RankOneGraph.edgeSum.match_1]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.edgeSum.match_1.splitter []
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.repeatEdges.match_1.eq_1 [SpectralCertificates.RankOneGraph.repeatEdges.match_1]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.repeatEdges.match_1.eq_2 [SpectralCertificates.RankOneGraph.repeatEdges.match_1]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.repeatEdges.match_1.splitter []
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.tailProduct.match_1.eq_1 [SpectralCertificates.RankOneGraph.tailProduct.match_1]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.tailProduct.match_1.eq_2 [SpectralCertificates.RankOneGraph.tailProduct.match_1]
+project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.tailProduct.match_1.splitter []
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.stage.match_1.eq_1 [SpectralCertificates.ResearchCalculus.stage.match_1]
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.stage.match_1.eq_2 [SpectralCertificates.ResearchCalculus.stage.match_1]
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.stage.match_1.splitter []

@@ -429,6 +429,16 @@
         "docs/research/frontier_bounded_lattice.md"
       ],
       "boundaries": "The original order and signed integer exponents survive a valuation-preserving embedding. The principal valuation ring, positive value of the clearing unit and positive dimension where a witness is promised are explicit. Finiteness of the alphabet is needed for the finite closure test. The variable critical shift and real-rate characterization remain open."
+    },
+    "RankOneGraph": {
+      "coverage": "Proved that actual independently varying rank-one perturbations are bounded exactly when the nominal system is bounded and the acquired port graph has no negative cycle. Derived the least intercept, endpoint inequalities, short attaining variants and a repeated negative-cycle witness.",
+      "implementation": [
+        "formal/SpectralCertificates/RankOneGraph.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/frontier_rank_one_graph.md"
+      ],
+      "boundaries": "The signed coupling of actual nominal words determines each edge. Factors and strengths belong to their physical parent letters. Independent occurrence choices realize the short variants. Identically zero couplings have infinite weight; the theorem allows zero ports. The rational rank-two square-zero matrix tests the boundary beyond rank one."
     }
   },
   "theorems": {
@@ -2981,6 +2991,218 @@
         "SC.01"
       ],
       "statement": "For a fixed admissible signed rational rate in positive dimension the least intercept is nonnegative, is attained by an original short word and coordinate, and exactly characterizes all valid intercepts."
+    },
+    "SpectralCertificates.RankOneGraph.simplify_path": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "When every closed walk has nonnegative weight, deleting cycles from a path leaves its endpoints and cannot increase the cost."
+    },
+    "SpectralCertificates.RankOneGraph.noNegative_iff_simple": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "Nonnegative weight on simple directed cycles is equivalent to nonnegative weight on all closed walks, with infinite edges allowed."
+    },
+    "SpectralCertificates.RankOneGraph.shortest": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.03"
+      ],
+      "statement": "Finite rational initial costs and no negative cycle yield a minimum-cost simple path to each specified terminal port."
+    },
+    "SpectralCertificates.RankOneGraph.shortest_distances": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.03"
+      ],
+      "statement": "Actual shortest distances satisfy the initial and one-edge inequalities and are attained by simple paths."
+    },
+    "SpectralCertificates.RankOneGraph.noNegative_iff_potential": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "On a finite port set absence of a negative cycle is equivalent to the existence of a finite rational difference potential."
+    },
+    "SpectralCertificates.RankOneGraph.vecOrder_attained": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "A nonempty finite coordinate family attains its minimum entry valuation, including the all-zero vector."
+    },
+    "SpectralCertificates.RankOneGraph.outer_order": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "The entry order of a scalar multiple of a rank-one outer product is the sum of the scalar and both vector orders, with infinity at zero."
+    },
+    "SpectralCertificates.RankOneGraph.product_factor": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "Every signed product with marked rank-one ports factors exactly into its ordered scalar couplings and its two nominal endpoint vectors."
+    },
+    "SpectralCertificates.RankOneGraph.path_lower": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "The graph path expression bounds the order from below for every choice of the actual intervening source words."
+    },
+    "SpectralCertificates.RankOneGraph.path_attained": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "Each chosen port sequence has actual chronological prefix, suffix and intervening words of length below d attaining its path cost."
+    },
+    "SpectralCertificates.RankOneGraph.noNegative_of_lower": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "A uniform finite lower bound on all endpoint-corrected path costs excludes every negative cycle."
+    },
+    "SpectralCertificates.RankOneGraph.least_path_cost": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.03"
+      ],
+      "statement": "For a nonempty finite graph with no negative cycle, some simple path attains the least endpoint-corrected cost."
+    },
+    "SpectralCertificates.RankOneGraph.graph_bounded_iff": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "A finite graph with rational initial and terminal costs has a common lower bound on all path costs exactly when it has no negative cycle."
+    },
+    "SpectralCertificates.RankOneGraph.path_epigraph_iff": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.03"
+      ],
+      "statement": "A bound for all endpoint-corrected paths is equivalent to finite rational potentials satisfying the source, edge and terminal inequalities."
+    },
+    "SpectralCertificates.RankOneGraph.acquire": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "Valuation boundedness of the actual nominal matrix orbit yields attaining short words for all source prefix, suffix and signed coupling minima."
+    },
+    "SpectralCertificates.RankOneGraph.nominal_minimum": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "A short nominal word attains the global minimum of entry orders under the source's nominal bound."
+    },
+    "SpectralCertificates.RankOneGraph.graph_lower_iff": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "All augmented source words satisfy an entry-order bound exactly when all nominal words and all acquired port paths satisfy it."
+    },
+    "SpectralCertificates.RankOneGraph.actual_lower_iff": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "For every admissible independent family lying between the variants and integral affine letters, a common entry bound equals the nominal and acquired path inequalities."
+    },
+    "SpectralCertificates.RankOneGraph.actual_epigraph": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.03"
+      ],
+      "statement": "The intercept works on every actual source word exactly when the nominal bound and finite source, difference and terminal inequalities hold."
+    },
+    "SpectralCertificates.RankOneGraph.bounded_iff": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "Given correctly bound minima, actual source boundedness is equivalent to nominal boundedness and absence of negative cycles."
+    },
+    "SpectralCertificates.RankOneGraph.source_bounded_iff": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "The criterion obtains its port minima from the nominal source under boundedness; unbounded nominal products preclude actual boundedness."
+    },
+    "SpectralCertificates.RankOneGraph.sharp_actual": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.03"
+      ],
+      "statement": "Under the nominal bound and no negative cycle a least actual intercept exists, with a source variant on a word shorter than (h+1)d attaining it."
+    },
+    "SpectralCertificates.RankOneGraph.endpoint_formula": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.03"
+      ],
+      "statement": "The exact valid intercepts satisfy the nominal inequality and every terminal inequality obtained from attained shortest distances."
+    },
+    "SpectralCertificates.RankOneGraph.cycle_product": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "A closed port sequence has a bounded-length augmented product whose trace has the exact cycle valuation and whose square equals its trace times itself."
+    },
+    "SpectralCertificates.RankOneGraph.negative_period": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "A negative cycle gives an augmented period of length at most hd whose powers cross every proposed finite lower bound."
+    },
+    "SpectralCertificates.RankOneGraph.negative_actual": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.01",
+        "RS.02"
+      ],
+      "statement": "For each proposed lower bound, an actual switching variant violates it on a repetition of the same short parent period."
+    },
+    "SpectralCertificates.RankOneGraph.physical_between": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.01",
+        "RS.02"
+      ],
+      "statement": "Normalized physical affine uncertainty with coefficients from the declared source ring contains the finite variants and is contained in the full integral family."
+    },
+    "SpectralCertificates.RankOneGraph.physical_bounded_iff": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "With π^D=p and v(π)=1/D, the actual physical robust family is bounded precisely for a bounded nominal family and no negative cycle with weights from the signed rates and original strengths."
+    },
+    "SpectralCertificates.RankOneGraph.physical_sharp": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.03"
+      ],
+      "statement": "The least intercept on the physical normalized source is attained by an actual independently varying variant on a short original parent word."
+    },
+    "SpectralCertificates.RankOneGraph.rank_two_cancellation": {
+      "module": "RankOneGraph",
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "An explicit rank-two rational four-dimensional matrix has every entry ±1 but has square zero, with entry orders zero and infinity under any stated additive valuation."
     }
   }
 }

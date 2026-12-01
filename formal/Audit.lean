@@ -697,6 +697,67 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept
 #print axioms SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept
 
+#check SpectralCertificates.RankOneGraph.simplify_path
+#print axioms SpectralCertificates.RankOneGraph.simplify_path
+#check SpectralCertificates.RankOneGraph.noNegative_iff_simple
+#print axioms SpectralCertificates.RankOneGraph.noNegative_iff_simple
+#check SpectralCertificates.RankOneGraph.shortest
+#print axioms SpectralCertificates.RankOneGraph.shortest
+#check SpectralCertificates.RankOneGraph.shortest_distances
+#print axioms SpectralCertificates.RankOneGraph.shortest_distances
+#check SpectralCertificates.RankOneGraph.noNegative_iff_potential
+#print axioms SpectralCertificates.RankOneGraph.noNegative_iff_potential
+#check SpectralCertificates.RankOneGraph.vecOrder_attained
+#print axioms SpectralCertificates.RankOneGraph.vecOrder_attained
+#check SpectralCertificates.RankOneGraph.outer_order
+#print axioms SpectralCertificates.RankOneGraph.outer_order
+#check SpectralCertificates.RankOneGraph.product_factor
+#print axioms SpectralCertificates.RankOneGraph.product_factor
+#check SpectralCertificates.RankOneGraph.path_lower
+#print axioms SpectralCertificates.RankOneGraph.path_lower
+#check SpectralCertificates.RankOneGraph.path_attained
+#print axioms SpectralCertificates.RankOneGraph.path_attained
+#check SpectralCertificates.RankOneGraph.noNegative_of_lower
+#print axioms SpectralCertificates.RankOneGraph.noNegative_of_lower
+#check SpectralCertificates.RankOneGraph.least_path_cost
+#print axioms SpectralCertificates.RankOneGraph.least_path_cost
+#check SpectralCertificates.RankOneGraph.graph_bounded_iff
+#print axioms SpectralCertificates.RankOneGraph.graph_bounded_iff
+#check SpectralCertificates.RankOneGraph.path_epigraph_iff
+#print axioms SpectralCertificates.RankOneGraph.path_epigraph_iff
+#check SpectralCertificates.RankOneGraph.acquire
+#print axioms SpectralCertificates.RankOneGraph.acquire
+#check SpectralCertificates.RankOneGraph.nominal_minimum
+#print axioms SpectralCertificates.RankOneGraph.nominal_minimum
+#check SpectralCertificates.RankOneGraph.graph_lower_iff
+#print axioms SpectralCertificates.RankOneGraph.graph_lower_iff
+#check SpectralCertificates.RankOneGraph.actual_lower_iff
+#print axioms SpectralCertificates.RankOneGraph.actual_lower_iff
+#check SpectralCertificates.RankOneGraph.actual_epigraph
+#print axioms SpectralCertificates.RankOneGraph.actual_epigraph
+#check SpectralCertificates.RankOneGraph.bounded_iff
+#print axioms SpectralCertificates.RankOneGraph.bounded_iff
+#check SpectralCertificates.RankOneGraph.source_bounded_iff
+#print axioms SpectralCertificates.RankOneGraph.source_bounded_iff
+#check SpectralCertificates.RankOneGraph.sharp_actual
+#print axioms SpectralCertificates.RankOneGraph.sharp_actual
+#check SpectralCertificates.RankOneGraph.endpoint_formula
+#print axioms SpectralCertificates.RankOneGraph.endpoint_formula
+#check SpectralCertificates.RankOneGraph.cycle_product
+#print axioms SpectralCertificates.RankOneGraph.cycle_product
+#check SpectralCertificates.RankOneGraph.negative_period
+#print axioms SpectralCertificates.RankOneGraph.negative_period
+#check SpectralCertificates.RankOneGraph.negative_actual
+#print axioms SpectralCertificates.RankOneGraph.negative_actual
+#check SpectralCertificates.RankOneGraph.physical_between
+#print axioms SpectralCertificates.RankOneGraph.physical_between
+#check SpectralCertificates.RankOneGraph.physical_bounded_iff
+#print axioms SpectralCertificates.RankOneGraph.physical_bounded_iff
+#check SpectralCertificates.RankOneGraph.physical_sharp
+#print axioms SpectralCertificates.RankOneGraph.physical_sharp
+#check SpectralCertificates.RankOneGraph.rank_two_cancellation
+#print axioms SpectralCertificates.RankOneGraph.rank_two_cancellation
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

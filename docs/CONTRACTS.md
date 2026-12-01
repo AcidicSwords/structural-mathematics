@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 336 named Lean theorems mapped to 40 records. A fresh Lean environment rechecked 1828 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 366 named Lean theorems mapped to 41 records. A fresh Lean environment rechecked 1969 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-15 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+17 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -434,18 +434,19 @@ Checked proofs include [tagged_rankOne_minimum](../formal/SpectralCertificates/T
 
 ### RS.02 · Finite rank-one port graph, exact robust boundedness
 
-**Partial.** Derive attained prefix, suffix and coupling minima from the bounded nominal lattice. Prove the absent-edge cases, both cycle directions and reconstruction of actual witnesses.
+**Principal statement checked.** For physical signed rank-one ports, short actual nominal words acquire the prefix, suffix and coupling data. Boundedness of independently varying perturbations is equivalent to nominal boundedness and no negative cycle. Negative cycles produce augmented trace periods and actual violation on their repeated parent words. The rational rank-two cancellation example rules out an entry-order extension to arbitrary ranks.
 
 [Written statement and proof, lines 19–49](../math/THEORY.md?plain=1#L19-L49)
 Registered prerequisites include RS.01, RR.01, SC.01.
-Checked proofs include [rankOne_mul_entry](../formal/SpectralCertificates/Robust.lean#L16) · [potential_path](../formal/SpectralCertificates/Robust.lean#L37) · [potential_cycle](../formal/SpectralCertificates/Robust.lean#L49).
+Checked proofs include [negative_actual](../formal/SpectralCertificates/RankOneGraph.lean#L943) · [physical_bounded_iff](../formal/SpectralCertificates/RankOneGraph.lean#L1009) · [rank_two_cancellation](../formal/SpectralCertificates/RankOneGraph.lean#L1048).
 
 ### RS.03 · Sharp transient, actual witness, finite port-strength geometry
 
-**Source only.** Prove the least transient, finite shortest-path length bound and actual witness using the complete RS.02 graph theorem.
+**Principal statement checked.** With acquired source costs and no negative cycle, the rational least intercept is given by the nominal and endpoint-corrected shortest paths. An actual changing variant attains it below (h+1)d letters. The finite potential formulation includes absent edges and zero ports. Real strength geometry, integer optimization and running-time bounds require their own arguments.
 
 [Written statement and proof, lines 50–65](../math/THEORY.md?plain=1#L50-L65)
 Registered prerequisites include RS.02, SC.01.
+Checked proofs include [actual_epigraph](../formal/SpectralCertificates/RankOneGraph.lean#L688) · [endpoint_formula](../formal/SpectralCertificates/RankOneGraph.lean#L799) · [physical_sharp](../formal/SpectralCertificates/RankOneGraph.lean#L1026).
 
 ### RS.04 · Sharp unrestricted entrywise switching threshold and critical excess
 
