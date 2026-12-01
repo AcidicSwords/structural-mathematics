@@ -1,0 +1,320 @@
+SpectralCertificates.span_invariant.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {A : Type u_3} [Semiring R]
+  [AddCommMonoid M] [Module R M] (T : A → M →ₗ[R] M) (S : Set M) (h : ∀ (a : A), ∀ x ∈ S, (T a) x ∈ Submodule.span R S)
+  (a : A) (x : M) : x ∈ Submodule.span R S → (T a) x ∈ Submodule.span R S
+'SpectralCertificates.span_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.run_mem.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {A : Type u_3} [Semiring R] [AddCommMonoid M]
+  [Module R M] (T : A → M →ₗ[R] M) (L : Submodule R M) (h : ∀ (a : A), ∀ x ∈ L, (T a) x ∈ L) (w : List A) (x : M)
+  (hx : x ∈ L) : SpectralCertificates.run T x w ∈ L
+'SpectralCertificates.run_mem' does not depend on any axioms
+SpectralCertificates.dimension_plateau (f : ℕ → ℕ) (r : ℕ) (hr : 0 < r) (hseed : 1 ≤ f 0) (hbound : ∀ i ≤ r, f i ≤ r)
+  (hmono : ∀ i < r, f i ≤ f (i + 1)) : ∃ i < r, f i = f (i + 1)
+'SpectralCertificates.dimension_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.inactive_cannot_win.{u_3} {A : Type u_3} {f p : A → ℚ} {i j : A} {g : ℚ} (hg : 0 < g)
+  (hgap : f i + g ≤ f j) (hpi : p i < g) (hpj : 0 ≤ p j) : f i + p i < f j + p j
+'SpectralCertificates.inactive_cannot_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.matching_bounds {lo hi x : ℚ} (hlo : lo ≤ x) (hhi : x ≤ hi) (heq : lo = hi) : x = lo
+'SpectralCertificates.matching_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.separates.{u_4} {X : Type u_4} (P : Set X) (a : X → ℚ) (b : ℚ) (q : X) (valid : ∀ x ∈ P, a x ≤ b)
+  (viol : b < a q) : q ∉ P
+'SpectralCertificates.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.convex_bound {a b c d t : ℚ} (ht : 0 ≤ t) (ht1 : t ≤ 1) (ha : a ≤ b) (hc : c ≤ d) :
+  t * a + (1 - t) * c ≤ t * b + (1 - t) * d
+'SpectralCertificates.convex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.block_violation {n j m a lam K ctx v : ℚ} (hj : 0 ≤ j) (hjmax : j ≤ m) (hv : v ≤ n * lam + K) :
+  ctx + (n + j) * a - v ≥ n * (a - lam) + ctx - K + min 0 (m * a)
+'SpectralCertificates.block_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.threshold_conserved {x y t e : ℚ} (he : t < e) (hxy : min x e ≤ y) (hyx : min y e ≤ x) :
+  t ≤ x ↔ t ≤ y
+'SpectralCertificates.threshold_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.rankOne_mul_entry.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [Fintype ι] [DecidableEq ι] [CommRing R]
+  (b c d e : ι → R) (i j : ι) :
+  (SpectralCertificates.rankOne b c * SpectralCertificates.rankOne d e) i j = (b i * ∑ k, c k * d k) * e j
+'SpectralCertificates.rankOne_mul_entry' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.potential_path.{u_1} {V : Type u_1} (W : V → V → ℚ) (z : V → ℚ)
+  (h : ∀ (a b : V), z b - z a ≤ W a b) (a : V) (l : List V) :
+  z (SpectralCertificates.pathEnd a l) - z a ≤ SpectralCertificates.pathWeight W a l
+'SpectralCertificates.potential_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.potential_cycle.{u_1} {V : Type u_1} (W : V → V → ℚ) (z : V → ℚ)
+  (h : ∀ (a b : V), z b - z a ≤ W a b) (a : V) (l : List V) (hend : SpectralCertificates.pathEnd a l = a) :
+  0 ≤ SpectralCertificates.pathWeight W a l
+'SpectralCertificates.potential_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.uniform_threshold {Q q m C M : ℚ} {d : ℕ} (hq : q ≤ Q) (hC : C ≤ ↑d * max 0 (Q - m))
+  (hM : Q + ↑d * max 0 (Q - m) ≤ M) : q + C ≤ M
+'SpectralCertificates.uniform_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.homogenize_scalar {a x b t : ℚ} (ht : t ≠ 0) : t * (a * (x / t) - b) = a * x - b * t
+'SpectralCertificates.homogenize_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.gap_survives {u y z e g : ℚ} (hg : u - y ≥ g) (he : 2 * e < g) (hz : u - e ≤ z) : y + e < z
+'SpectralCertificates.gap_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.return_factor.{u_1, u_2, u_3} {d : Type u_1} {r : Type u_2} [Fintype d] [Fintype r] {K : Type u_3}
+  [CommRing K] (B : Matrix d r K) (C D : Matrix r d K) (A : Matrix d d K) : B * C * A * (B * D) = B * (C * A * B) * D
+'SpectralCertificates.return_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.port_trace.{u_1, u_2, u_3} {d : Type u_1} {r : Type u_2} [Fintype d] [Fintype r] {K : Type u_3}
+  [CommRing K] (L : Matrix d d K) (P : Matrix d r K) (H : Matrix r r K) (Q : Matrix r d K) :
+  (L * P * H * Q).trace = (Q * L * P * H).trace
+'SpectralCertificates.port_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.probe_postcompose.{u_1, u_2, u_3, u_4, u_5} {a : Type u_1} {b : Type u_2} {c : Type u_3}
+  {k : Type u_4} [Fintype a] [Fintype b] [Fintype c] [Fintype k] {K : Type u_5} [CommRing K] (X : Matrix k a K)
+  (A A' : Matrix a b K) (B : Matrix b c K) (h : X * A = X * A') : X * (A * B) = X * (A' * B)
+'SpectralCertificates.probe_postcompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.product_forward.{u_1, u_2, u_3, u_4, u_5} {a : Type u_1} {b : Type u_2} {c : Type u_3}
+  {k : Type u_4} [Fintype a] [Fintype b] [Fintype c] [Fintype k] {K : Type u_5} [CommRing K] (S S' : Set (Matrix a b K))
+  (T T' : Set (Matrix b c K)) (hS : SpectralCertificates.Compression.ProbeEquiv S S')
+  (hT : SpectralCertificates.Compression.ProbeEquiv T T') (X : Matrix k a K) (Y : Matrix k c K)
+  (h : ∃ Z ∈ SpectralCertificates.Compression.rawProd S T, X * Z = Y) :
+  ∃ Z ∈ SpectralCertificates.Compression.rawProd S' T', X * Z = Y
+'SpectralCertificates.Compression.product_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.product_equiv.{u_1, u_2, u_3, u_4, u_5} {a : Type u_1} {b : Type u_2} {c : Type u_3}
+  {k : Type u_4} [Fintype a] [Fintype b] [Fintype c] [Fintype k] {K : Type u_5} [CommRing K] (S S' : Set (Matrix a b K))
+  (T T' : Set (Matrix b c K)) (hS : SpectralCertificates.Compression.ProbeEquiv S S')
+  (hT : SpectralCertificates.Compression.ProbeEquiv T T') :
+  SpectralCertificates.Compression.ProbeEquiv (SpectralCertificates.Compression.rawProd S T)
+    (SpectralCertificates.Compression.rawProd S' T')
+'SpectralCertificates.Compression.product_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.nonzero_convolution.{u_1} {F : Type u_1} [Field F] (u v : Polynomial F) (hu : u ≠ 0)
+  (hv : v ≠ 0) : u * v ≠ 0
+'SpectralCertificates.Compression.nonzero_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Horizon.run_append.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [Semiring R]
+  [AddCommMonoid M] [Module R M] (T : ι → M →ₗ[R] M) (x : M) (u v : List ι) :
+  SpectralCertificates.run T x (u ++ v) = SpectralCertificates.run T (SpectralCertificates.run T x u) v
+'SpectralCertificates.Horizon.run_append' does not depend on any axioms
+SpectralCertificates.Horizon.layer_mono.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [Semiring R]
+  [AddCommMonoid M] [Module R M] (T : ι → M →ₗ[R] M) (S : Set M) : Monotone (SpectralCertificates.Horizon.layer T S)
+'SpectralCertificates.Horizon.layer_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Horizon.step_mem.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [Semiring R]
+  [AddCommMonoid M] [Module R M] (T : ι → M →ₗ[R] M) (S : Set M) (n : ℕ) (a : ι) {x : M}
+  (hx : x ∈ SpectralCertificates.Horizon.layer T S n) : (T a) x ∈ SpectralCertificates.Horizon.layer T S (n + 1)
+'SpectralCertificates.Horizon.step_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Horizon.top_of_plateau.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [Semiring R]
+  [AddCommMonoid M] [Module R M] (T : ι → M →ₗ[R] M) (S : Set M) (n : ℕ)
+  (hGen : Submodule.span R (SpectralCertificates.Horizon.wordValues T S fun x => True) = ⊤)
+  (hEq : SpectralCertificates.Horizon.layer T S n = SpectralCertificates.Horizon.layer T S (n + 1)) :
+  SpectralCertificates.Horizon.layer T S n = ⊤
+'SpectralCertificates.Horizon.top_of_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Horizon.field_horizon.{u_1, u_2, u_3} {F : Type u_1} {V : Type u_2} {ι : Type u_3} [Field F]
+  [AddCommGroup V] [Module F V] [FiniteDimensional F V] (T : ι → V →ₗ[F] V) (S : Set V)
+  (hGen : Submodule.span F (SpectralCertificates.Horizon.wordValues T S fun x => True) = ⊤) :
+  SpectralCertificates.Horizon.layer T S (Module.finrank F V) = ⊤
+'SpectralCertificates.Horizon.field_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Horizon.local_horizon.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [CommRing R]
+  [IsLocalRing R] [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.Free R M] (T : ι → M →ₗ[R] M) (S : Set M)
+  (hGen : Submodule.span R (SpectralCertificates.Horizon.wordValues T S fun x => True) = ⊤) :
+  SpectralCertificates.Horizon.layer T S (Module.finrank R M) = ⊤
+'SpectralCertificates.Horizon.local_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeEquiv_iff_map_eq.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2}
+  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a]
+  (S T : Submodule O (Matrix a b K)) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k S T ↔
+    ∀ (X : Matrix k a K), Submodule.map (mulLeftLinearMap b O X) S = Submodule.map (mulLeftLinearMap b O X) T
+'SpectralCertificates.Compression.probeEquiv_iff_map_eq' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.Compression.probeEquiv_span.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] (S T : Set (Matrix a b K))
+  (h : SpectralCertificates.Compression.ProbeEquiv S T) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (Submodule.span O S) (Submodule.span O T)
+'SpectralCertificates.Compression.probeEquiv_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeEquiv_spanProduct.{u_1, u_2, u_3, u_4, u_5, u_6} {O : Type u_1} {K : Type u_2}
+  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {c : Type u_5} {k : Type u_6} [Fintype a]
+  [Fintype b] [Fintype c] [Fintype k] (S S' : Submodule O (Matrix a b K)) (T T' : Submodule O (Matrix b c K))
+  (hS : SpectralCertificates.Compression.ModuleProbeEquiv k S S')
+  (hT : SpectralCertificates.Compression.ModuleProbeEquiv k T T') :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (SpectralCertificates.Compression.spanProduct S T)
+    (SpectralCertificates.Compression.spanProduct S' T')
+'SpectralCertificates.Compression.probeEquiv_spanProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeEquiv_sup.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a]
+  (S S' T T' : Submodule O (Matrix a b K)) (hS : SpectralCertificates.Compression.ModuleProbeEquiv k S S')
+  (hT : SpectralCertificates.Compression.ModuleProbeEquiv k T T') :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (S ⊔ T) (S' ⊔ T')
+'SpectralCertificates.Compression.probeEquiv_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeEquiv_iSup.{u_1, u_2, u_3, u_4, u_6, u_7} {O : Type u_1} {K : Type u_2}
+  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] {ι : Type u_7}
+  (S T : ι → Submodule O (Matrix a b K))
+  (h : ∀ (i : ι), SpectralCertificates.Compression.ModuleProbeEquiv k (S i) (T i)) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (⨆ i, S i) (⨆ i, T i)
+'SpectralCertificates.Compression.probeEquiv_iSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.mem_probeHull.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] {S : Submodule O (Matrix a b K)}
+  {A : Matrix a b K} : A ∈ SpectralCertificates.Compression.probeHull k S ↔ ∀ (X : Matrix k a K), ∃ B ∈ S, X * B = X * A
+'SpectralCertificates.Compression.mem_probeHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.le_probeHull.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] (S : Submodule O (Matrix a b K)) :
+  S ≤ SpectralCertificates.Compression.probeHull k S
+'SpectralCertificates.Compression.le_probeHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeHull_equiv.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] (S : Submodule O (Matrix a b K)) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (SpectralCertificates.Compression.probeHull k S) S
+'SpectralCertificates.Compression.probeHull_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.le_probeHull_of_equiv.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2}
+  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a]
+  {S T : Submodule O (Matrix a b K)} (h : SpectralCertificates.Compression.ModuleProbeEquiv k T S) :
+  T ≤ SpectralCertificates.Compression.probeHull k S
+'SpectralCertificates.Compression.le_probeHull_of_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeHull_idem.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] (S : Submodule O (Matrix a b K)) :
+  SpectralCertificates.Compression.probeHull k (SpectralCertificates.Compression.probeHull k S) =
+    SpectralCertificates.Compression.probeHull k S
+'SpectralCertificates.Compression.probeHull_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeHull_zeroRows.{u_1, u_2, u_3, u_4} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} [Fintype a] (S : Submodule O (Matrix a b K)) :
+  SpectralCertificates.Compression.probeHull (Fin 0) S = ⊤
+'SpectralCertificates.Compression.probeHull_zeroRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.direct_context_of_words.{u_1, u_2, u_3, u_4, u_6, u_7} {O : Type u_1} {K : Type u_2}
+  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] {ι : Type u_7}
+  (T : ι → Matrix a a K) (B : Matrix a b K) (tags : Set (List ι)) (N : Submodule O (Matrix a b K))
+  (hTags : N = Submodule.span O (SpectralCertificates.Compression.wordReturn T B '' tags))
+  (hSeed : B ∈ SpectralCertificates.Compression.probeHull k N)
+  (hStep : ∀ (i : ι), ∀ A ∈ N, T i * A ∈ SpectralCertificates.Compression.probeHull k N) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k N
+    (Submodule.span O (Set.range (SpectralCertificates.Compression.wordReturn T B)))
+'SpectralCertificates.Compression.direct_context_of_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 90 project declarations over the pinned Mathlib.
+project-deps SpectralCertificates.block_violation []
+project-deps SpectralCertificates.convex_bound []
+project-deps SpectralCertificates.dimension_plateau [SpectralCertificates.dimension_plateau._proof_1,
+ SpectralCertificates.dimension_plateau._proof_2,
+ SpectralCertificates.dimension_plateau._proof_3,
+ SpectralCertificates.dimension_plateau._proof_4]
+project-deps SpectralCertificates.gap_survives []
+project-deps SpectralCertificates.homogenize_scalar []
+project-deps SpectralCertificates.inactive_cannot_win []
+project-deps SpectralCertificates.matching_bounds []
+project-deps SpectralCertificates.pathEnd [SpectralCertificates.pathWeight.match_1]
+project-deps SpectralCertificates.pathWeight [SpectralCertificates.pathWeight.match_1]
+project-deps SpectralCertificates.port_trace []
+project-deps SpectralCertificates.potential_cycle [SpectralCertificates.pathEnd,
+ SpectralCertificates.pathWeight,
+ SpectralCertificates.potential_path]
+project-deps SpectralCertificates.potential_path [SpectralCertificates.pathEnd, SpectralCertificates.pathWeight]
+project-deps SpectralCertificates.probe_postcompose []
+project-deps SpectralCertificates.rankOne []
+project-deps SpectralCertificates.rankOne_mul_entry [SpectralCertificates.rankOne]
+project-deps SpectralCertificates.return_factor []
+project-deps SpectralCertificates.run [SpectralCertificates.run.match_1]
+project-deps SpectralCertificates.run_mem [SpectralCertificates.run]
+project-deps SpectralCertificates.separates []
+project-deps SpectralCertificates.span_invariant []
+project-deps SpectralCertificates.threshold_conserved []
+project-deps SpectralCertificates.uniform_threshold []
+project-deps SpectralCertificates.Compression.ModuleProbeEquiv [SpectralCertificates.Compression.ProbeEquiv]
+project-deps SpectralCertificates.Compression.ProbeEquiv []
+project-deps SpectralCertificates.Compression.direct_context_of_words [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Compression.wordReturn]
+project-deps SpectralCertificates.Compression.le_probeHull [SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull]
+project-deps SpectralCertificates.Compression.le_probeHull_of_equiv [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull]
+project-deps SpectralCertificates.Compression.mem_probeHull [SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Compression.mem_probeHull._proof_4,
+ SpectralCertificates.Compression.mem_probeHull._proof_5,
+ SpectralCertificates.Compression.mem_probeHull._proof_6,
+ SpectralCertificates.Compression.probeHull._proof_1,
+ SpectralCertificates.Compression.probeHull._proof_2,
+ SpectralCertificates.Compression.probeHull._proof_3]
+project-deps SpectralCertificates.Compression.nonzero_convolution []
+project-deps SpectralCertificates.Compression.probeEquiv_iSup [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.probeEquiv_iff_map_eq]
+project-deps SpectralCertificates.Compression.probeEquiv_iff_map_eq [SpectralCertificates.Compression.ModuleProbeEquiv]
+project-deps SpectralCertificates.Compression.probeEquiv_span [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.ProbeEquiv,
+ SpectralCertificates.Compression.probeEquiv_iff_map_eq]
+project-deps SpectralCertificates.Compression.probeEquiv_spanProduct [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.probeEquiv_span,
+ SpectralCertificates.Compression.product_equiv,
+ SpectralCertificates.Compression.rawProd,
+ SpectralCertificates.Compression.spanProduct]
+project-deps SpectralCertificates.Compression.probeEquiv_sup [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.probeEquiv_iff_map_eq]
+project-deps SpectralCertificates.Compression.probeHull [SpectralCertificates.Compression.probeHull._proof_1,
+ SpectralCertificates.Compression.probeHull._proof_2,
+ SpectralCertificates.Compression.probeHull._proof_3]
+project-deps SpectralCertificates.Compression.probeHull_equiv [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.le_probeHull,
+ SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull]
+project-deps SpectralCertificates.Compression.probeHull_idem [SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Compression.probeHull_equiv]
+project-deps SpectralCertificates.Compression.probeHull_zeroRows [SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull]
+project-deps SpectralCertificates.Compression.product_equiv [SpectralCertificates.Compression.ProbeEquiv,
+ SpectralCertificates.Compression.product_forward,
+ SpectralCertificates.Compression.rawProd]
+project-deps SpectralCertificates.Compression.product_forward [SpectralCertificates.Compression.ProbeEquiv,
+ SpectralCertificates.Compression.rawProd]
+project-deps SpectralCertificates.Compression.rawProd []
+project-deps SpectralCertificates.Compression.spanProduct [SpectralCertificates.Compression.rawProd]
+project-deps SpectralCertificates.Compression.wordReturn [SpectralCertificates.Compression.wordReturn.match_1]
+project-deps SpectralCertificates.Horizon.field_horizon [SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.layer_mono,
+ SpectralCertificates.Horizon.top_of_plateau,
+ SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.Horizon.field_horizon._proof_1,
+ SpectralCertificates.Horizon.field_horizon._proof_2]
+project-deps SpectralCertificates.Horizon.layer [SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.Horizon.layer_mono [SpectralCertificates.run,
+ SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.Horizon.local_horizon [SpectralCertificates.run,
+ SpectralCertificates.Horizon.field_horizon,
+ SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.Horizon.layer.eq_1]
+project-deps SpectralCertificates.Horizon.run_append [SpectralCertificates.run]
+project-deps SpectralCertificates.Horizon.step_mem [SpectralCertificates.run,
+ SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.run_append,
+ SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.Horizon.top_of_plateau [SpectralCertificates.run,
+ SpectralCertificates.run_mem,
+ SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.step_mem,
+ SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.Horizon.wordValues [SpectralCertificates.run]
+project-deps SpectralCertificates.dimension_plateau._proof_1 []
+project-deps SpectralCertificates.dimension_plateau._proof_2 []
+project-deps SpectralCertificates.dimension_plateau._proof_3 []
+project-deps SpectralCertificates.dimension_plateau._proof_4 []
+project-deps SpectralCertificates.pathEnd._sunfold [SpectralCertificates.pathEnd,
+ SpectralCertificates.pathWeight.match_1]
+project-deps SpectralCertificates.pathEnd.eq_1 [SpectralCertificates.pathEnd]
+project-deps SpectralCertificates.pathEnd.eq_2 [SpectralCertificates.pathEnd]
+project-deps SpectralCertificates.pathWeight._sunfold [SpectralCertificates.pathWeight,
+ SpectralCertificates.pathWeight.match_1]
+project-deps SpectralCertificates.pathWeight.eq_1 [SpectralCertificates.pathWeight]
+project-deps SpectralCertificates.pathWeight.eq_2 [SpectralCertificates.pathWeight]
+project-deps SpectralCertificates.pathWeight.match_1 []
+project-deps SpectralCertificates.rankOne.eq_1 [SpectralCertificates.rankOne]
+project-deps SpectralCertificates.run._sunfold [SpectralCertificates.run, SpectralCertificates.run.match_1]
+project-deps SpectralCertificates.run.eq_1 [SpectralCertificates.run]
+project-deps SpectralCertificates.run.eq_2 [SpectralCertificates.run]
+project-deps SpectralCertificates.run.match_1 []
+project-deps SpectralCertificates.Compression.mem_probeHull._proof_4 []
+project-deps SpectralCertificates.Compression.mem_probeHull._proof_5 []
+project-deps SpectralCertificates.Compression.mem_probeHull._proof_6 []
+project-deps SpectralCertificates.Compression.probeHull._proof_1 []
+project-deps SpectralCertificates.Compression.probeHull._proof_2 []
+project-deps SpectralCertificates.Compression.probeHull._proof_3 []
+project-deps SpectralCertificates.Compression.probeHull.eq_1 [SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Compression.probeHull._proof_1,
+ SpectralCertificates.Compression.probeHull._proof_2,
+ SpectralCertificates.Compression.probeHull._proof_3]
+project-deps SpectralCertificates.Compression.wordReturn._sunfold [SpectralCertificates.Compression.wordReturn,
+ SpectralCertificates.Compression.wordReturn.match_1]
+project-deps SpectralCertificates.Compression.wordReturn.eq_1 [SpectralCertificates.Compression.wordReturn]
+project-deps SpectralCertificates.Compression.wordReturn.eq_2 [SpectralCertificates.Compression.wordReturn]
+project-deps SpectralCertificates.Compression.wordReturn.match_1 []
+project-deps SpectralCertificates.Horizon.field_horizon._proof_1 []
+project-deps SpectralCertificates.Horizon.field_horizon._proof_2 []
+project-deps SpectralCertificates.Horizon.layer.eq_1 [SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.wordValues]
+project-deps _private.SpectralCertificates.Core.0.SpectralCertificates.run.match_1.eq_1 [SpectralCertificates.run.match_1]
+project-deps _private.SpectralCertificates.Core.0.SpectralCertificates.run.match_1.eq_2 [SpectralCertificates.run.match_1]
+project-deps _private.SpectralCertificates.Core.0.SpectralCertificates.run.match_1.splitter []
+project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_1 [SpectralCertificates.pathWeight.match_1]
+project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_2 [SpectralCertificates.pathWeight.match_1]
+project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.splitter []
+project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.eq_1 [SpectralCertificates.Compression.wordReturn.match_1]
+project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.eq_2 [SpectralCertificates.Compression.wordReturn.match_1]
+project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.splitter []

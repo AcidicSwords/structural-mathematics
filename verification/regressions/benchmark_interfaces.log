@@ -1,0 +1,61 @@
+{
+  "scope": "Python SymPy CPU, medians of 3 runs for stability; same decisions and sharp intercepts. Generic producer vs cached producer (reduced invariant check included); independent bounded-only replay cost separately, no unbounded witness acquisition timed. Source acquisition and checker setup both charged. Count timing single run, structured identity returns, formal scalar exponents.",
+  "rows": [
+    {
+      "dimension": 4,
+      "queries": 12,
+      "rank": 2,
+      "operator_rank": 8,
+      "return_generators": 6,
+      "compile_ms": 11.7128,
+      "check_ms": 11.1859,
+      "generic_ms": 9.8626,
+      "cached_query_ms": 22.1259,
+      "bounded_replay_ms": 12.6118,
+      "bounded_queries": 10
+    },
+    {
+      "dimension": 8,
+      "queries": 12,
+      "rank": 2,
+      "operator_rank": 16,
+      "return_generators": 8,
+      "compile_ms": 38.954,
+      "check_ms": 26.8143,
+      "generic_ms": 117.2086,
+      "cached_query_ms": 23.8234,
+      "bounded_replay_ms": 12.4669,
+      "bounded_queries": 8
+    },
+    {
+      "dimension": 12,
+      "queries": 12,
+      "rank": 2,
+      "operator_rank": 24,
+      "return_generators": 8,
+      "compile_ms": 114.5101,
+      "check_ms": 55.7102,
+      "generic_ms": 482.1361,
+      "cached_query_ms": 30.9686,
+      "bounded_replay_ms": 18.8396,
+      "bounded_queries": 8
+    }
+  ],
+  "counts": [
+    {
+      "errors": 32,
+      "sequential_ms": 2.418,
+      "binary_ms": 0.5995
+    },
+    {
+      "errors": 256,
+      "sequential_ms": 18.8468,
+      "binary_ms": 0.9877
+    },
+    {
+      "errors": 1024,
+      "sequential_ms": 71.7061,
+      "binary_ms": 1.1373
+    }
+  ]
+}

@@ -1,0 +1,1337 @@
+{
+  "schema": 1,
+  "original_release_zip_sha256": "8f2ee11ab114a69d3aaad1508856fe309245b9f16531ae49b9474ffff7e77744",
+  "original_manifest_sha256": "8d6d0289ac805abb14b98a13c27de876a1b98df274ce7de0bfa5a4c2ef6ae7d2",
+  "release_ledger": "docs/formalization_ledger.json",
+  "indexed_contracts": 85,
+  "complete_indexed_contracts_verified": [],
+  "scope": "This ledger records local lemmas, general subtheorems and a finite certificate instance. All full contract statuses belong to the preserved release ledger.",
+  "build_evidence": [
+    "verification/starter-build.log",
+    "verification/workbench-build.log"
+  ],
+  "type_and_axiom_evidence": [
+    "verification/axioms-and-kernel.log",
+    "verification/lean-fixture.log"
+  ],
+  "reviewed_files": {
+    "formal/Audit.lean": "b00c967eb9200cfc1bbfd47ba15ac8b82701b5bb36826c193e7933a51c07d453",
+    "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+    "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
+    "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+    "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+    "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+    "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+    "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+    "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+    "formal/SpectralCertificates/Workbench.lean": "7be64ee38a173ac170f664067196562a2d9c302ad492ac8bded888e6b74aa9c5",
+    "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+    "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+  },
+  "written_contracts": {
+    "RR.01": {
+      "file": "research/relational_reconstruction/math/THEORY.md",
+      "lines": [
+        9,
+        16
+      ],
+      "sha256": "af48ded7d10a8b3654754128bd17bd3958325e1a89d98babcc38c6ec2592431e",
+      "prerequisites": []
+    },
+    "RR.09": {
+      "file": "research/relational_reconstruction/math/THEORY.md",
+      "lines": [
+        153,
+        177
+      ],
+      "sha256": "af48ded7d10a8b3654754128bd17bd3958325e1a89d98babcc38c6ec2592431e",
+      "prerequisites": [
+        "RR.01",
+        "RR.05"
+      ]
+    },
+    "SC.01": {
+      "file": "research/spectral_certificates/math/THEORY.md",
+      "lines": [
+        20,
+        31
+      ],
+      "sha256": "d6118776f2a0bc174f1351f1e744744f84942bb176ffe70eb0f681cfdcda7268",
+      "prerequisites": []
+    },
+    "SC.03": {
+      "file": "research/spectral_certificates/math/THEORY.md",
+      "lines": [
+        52,
+        65
+      ],
+      "sha256": "d6118776f2a0bc174f1351f1e744744f84942bb176ffe70eb0f681cfdcda7268",
+      "prerequisites": [
+        "SC.01",
+        "SC.02"
+      ]
+    },
+    "SC.08": {
+      "file": "research/spectral_certificates/math/THEORY.md",
+      "lines": [
+        118,
+        131
+      ],
+      "sha256": "d6118776f2a0bc174f1351f1e744744f84942bb176ffe70eb0f681cfdcda7268",
+      "prerequisites": [
+        "SC.03",
+        "SC.07"
+      ]
+    },
+    "SC.09": {
+      "file": "research/spectral_certificates/math/THEORY.md",
+      "lines": [
+        132,
+        149
+      ],
+      "sha256": "d6118776f2a0bc174f1351f1e744744f84942bb176ffe70eb0f681cfdcda7268",
+      "prerequisites": [
+        "SC.02",
+        "SC.03"
+      ]
+    },
+    "RS.02": {
+      "file": "math/THEORY.md",
+      "lines": [
+        19,
+        49
+      ],
+      "sha256": "3b807f56de50e5f340453b79dc2e2df98325da80d07cd3c6883d27a133172531",
+      "prerequisites": [
+        "RS.01",
+        "RR.01",
+        "SC.01"
+      ]
+    },
+    "RS.04": {
+      "file": "math/THEORY.md",
+      "lines": [
+        66,
+        83
+      ],
+      "sha256": "3b807f56de50e5f340453b79dc2e2df98325da80d07cd3c6883d27a133172531",
+      "prerequisites": [
+        "RS.01",
+        "SC.01",
+        "SC.02"
+      ]
+    },
+    "RS.05": {
+      "file": "math/THEORY.md",
+      "lines": [
+        84,
+        101
+      ],
+      "sha256": "3b807f56de50e5f340453b79dc2e2df98325da80d07cd3c6883d27a133172531",
+      "prerequisites": [
+        "RS.04",
+        "SC.02"
+      ]
+    },
+    "OR.01": {
+      "file": "math/THEORY.md",
+      "lines": [
+        108,
+        115
+      ],
+      "sha256": "3b807f56de50e5f340453b79dc2e2df98325da80d07cd3c6883d27a133172531",
+      "prerequisites": [
+        "SC.02",
+        "SC.03"
+      ]
+    },
+    "OR.02": {
+      "file": "math/THEORY.md",
+      "lines": [
+        116,
+        123
+      ],
+      "sha256": "3b807f56de50e5f340453b79dc2e2df98325da80d07cd3c6883d27a133172531",
+      "prerequisites": [
+        "OR.01"
+      ]
+    },
+    "OR.03": {
+      "file": "math/THEORY.md",
+      "lines": [
+        124,
+        135
+      ],
+      "sha256": "3b807f56de50e5f340453b79dc2e2df98325da80d07cd3c6883d27a133172531",
+      "prerequisites": [
+        "OR.01",
+        "OR.02",
+        "SC.01",
+        "SC.02",
+        "SC.03"
+      ]
+    },
+    "FI.01": {
+      "file": "math/INTERFACES.md",
+      "lines": [
+        5,
+        28
+      ],
+      "sha256": "2141b6e1a853d5be4b626a31a9666f14a2afb0ea390f33ee94514b1d2e7e3b04",
+      "prerequisites": [
+        "RS.01"
+      ]
+    },
+    "FI.05": {
+      "file": "math/INTERFACES.md",
+      "lines": [
+        63,
+        86
+      ],
+      "sha256": "2141b6e1a853d5be4b626a31a9666f14a2afb0ea390f33ee94514b1d2e7e3b04",
+      "prerequisites": [
+        "FI.02",
+        "SC.01"
+      ]
+    },
+    "FI.06": {
+      "file": "math/INTERFACES.md",
+      "lines": [
+        87,
+        98
+      ],
+      "sha256": "2141b6e1a853d5be4b626a31a9666f14a2afb0ea390f33ee94514b1d2e7e3b04",
+      "prerequisites": [
+        "FI.01",
+        "FI.02",
+        "FI.04",
+        "FI.05"
+      ]
+    },
+    "OC.03": {
+      "file": "math/COMPRESSION.md",
+      "lines": [
+        45,
+        54
+      ],
+      "sha256": "e09da73115e9c8c7fa2a01009178bb245888e6ce58c4996798f3ea429f0c5a18",
+      "prerequisites": [
+        "FI.05",
+        "OC.02",
+        "RS.01"
+      ]
+    },
+    "OC.04": {
+      "file": "math/COMPRESSION.md",
+      "lines": [
+        55,
+        64
+      ],
+      "sha256": "e09da73115e9c8c7fa2a01009178bb245888e6ce58c4996798f3ea429f0c5a18",
+      "prerequisites": [
+        "OC.01"
+      ]
+    },
+    "OC.05": {
+      "file": "math/COMPRESSION.md",
+      "lines": [
+        65,
+        74
+      ],
+      "sha256": "e09da73115e9c8c7fa2a01009178bb245888e6ce58c4996798f3ea429f0c5a18",
+      "prerequisites": [
+        "FI.05",
+        "OC.01",
+        "OC.04"
+      ]
+    },
+    "OC.07": {
+      "file": "math/COMPRESSION.md",
+      "lines": [
+        84,
+        99
+      ],
+      "sha256": "e09da73115e9c8c7fa2a01009178bb245888e6ce58c4996798f3ea429f0c5a18",
+      "prerequisites": [
+        "OC.02",
+        "OC.03"
+      ]
+    }
+  },
+  "groups": {
+    "Core": {
+      "coverage": "inherited local lemma",
+      "implementation": [
+        "research/spectral_certificates/src/spectral.py",
+        "research/relational_reconstruction/src/reconstruct.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify.py",
+        "tests/verify_geometry.py"
+      ],
+      "boundaries": "The formal hypotheses already supply the span, rational bounds or gap. Full valuation and source-acquisition results require further proofs."
+    },
+    "Robust": {
+      "coverage": "inherited local lemma",
+      "implementation": [
+        "src/robust.py",
+        "src/polyhedron.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify.py",
+        "tests/verify_geometry.py"
+      ],
+      "boundaries": "The graph lemmas take a feasible potential and a total rational weight function. Missing edges, negative-cycle construction and sharpness require separate proofs."
+    },
+    "Interfaces": {
+      "coverage": "inherited local lemma",
+      "implementation": [
+        "src/operator_ports.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_interfaces.py"
+      ],
+      "boundaries": "The correlated-error and two-probe counterexamples distinguish the full operator from separate scalar or row choices."
+    },
+    "Compression": {
+      "coverage": "inherited local lemma",
+      "implementation": [
+        "src/probe_compression.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_compression.py"
+      ],
+      "boundaries": "A raw product is one independent choice from each factor. A repeated unknown matrix in a nonlinear expression can distinguish equivalent modules."
+    },
+    "Horizon": {
+      "coverage": "general subtheorem",
+      "implementation": [
+        "research/relational_reconstruction/src/reconstruct.py",
+        "research/spectral_certificates/src/inherited_rr.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify.py",
+        "tests/verify_interfaces.py"
+      ],
+      "boundaries": "A rank-two shift e1 ↦ e2 ↦ 0 with seed e1 needs length one. A zero action on a rank-two space with only seed e1 violates the generation hypothesis. Rank zero and arbitrary seeds are included in the theorem."
+    },
+    "ProbeModules": {
+      "coverage": "general subtheorem",
+      "implementation": [
+        "src/operator_ports.py",
+        "src/probe_compression.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_interfaces.py",
+        "tests/verify_compression.py"
+      ],
+      "boundaries": "Over the 2-adics the identity and quadratic multiplication matrix reproduce every single-row image of the full matrix module. Two simultaneous rows can distinguish them. The tests also exercise the direct context chart and tied-choice breaker."
+    },
+    "ReplayCompression": {
+      "coverage": "finite source instance",
+      "implementation": [
+        "tools/replay_compression.py",
+        "formal/ReplayCompression.lean"
+      ],
+      "examples_and_checks": [
+        "evidence/compression_certificates.json",
+        "tests/verify_compression.py",
+        "tools/check_workbench.py --regressions"
+      ],
+      "boundaries": "The full source and hull are read from record 8 along with the reported chart and candidates. Deleting a direction, a candidate row or a hull row is checked as a rejection in a temporary copy."
+    }
+  },
+  "declarations": [
+    {
+      "declaration": "SpectralCertificates.span_invariant",
+      "contract_ids": [
+        "RR.01",
+        "SC.01"
+      ],
+      "group": "Core",
+      "file": "formal/SpectralCertificates/Core.lean",
+      "lines": [
+        14,
+        20
+      ],
+      "statement_review": "Linearity extends closure on each seed generator to closure of its entire span.",
+      "elaborated_type": "SpectralCertificates.span_invariant.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {A : Type u_3} [Semiring R]\n  [AddCommMonoid M] [Module R M] (T : A → M →ₗ[R] M) (S : Set M) (h : ∀ (a : A), ∀ x ∈ S, (T a) x ∈ Submodule.span R S)\n  (a : A) (x : M) : x ∈ Submodule.span R S → (T a) x ∈ Submodule.span R S",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.run_mem",
+      "contract_ids": [
+        "RR.01",
+        "SC.01"
+      ],
+      "group": "Core",
+      "file": "formal/SpectralCertificates/Core.lean",
+      "lines": [
+        28,
+        33
+      ],
+      "statement_review": "An invariant submodule contains every chronological run starting at any of its elements, including the empty run.",
+      "elaborated_type": "SpectralCertificates.run_mem.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {A : Type u_3} [Semiring R] [AddCommMonoid M]\n  [Module R M] (T : A → M →ₗ[R] M) (L : Submodule R M) (h : ∀ (a : A), ∀ x ∈ L, (T a) x ∈ L) (w : List A) (x : M)\n  (hx : x ∈ L) : SpectralCertificates.run T x w ∈ L",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.run"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.dimension_plateau",
+      "contract_ids": [
+        "SC.01"
+      ],
+      "group": "Core",
+      "file": "formal/SpectralCertificates/Core.lean",
+      "lines": [
+        37,
+        56
+      ],
+      "statement_review": "A monotone natural-number sequence starting at one or higher and bounded by r through index r has an equal adjacent pair before r.",
+      "elaborated_type": "SpectralCertificates.dimension_plateau (f : ℕ → ℕ) (r : ℕ) (hr : 0 < r) (hseed : 1 ≤ f 0) (hbound : ∀ i ≤ r, f i ≤ r)\n  (hmono : ∀ i < r, f i ≤ f (i + 1)) : ∃ i < r, f i = f (i + 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.dimension_plateau._proof_1",
+        "SpectralCertificates.dimension_plateau._proof_2",
+        "SpectralCertificates.dimension_plateau._proof_3",
+        "SpectralCertificates.dimension_plateau._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.inactive_cannot_win",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "Core",
+      "file": "formal/SpectralCertificates/Core.lean",
+      "lines": [
+        60,
+        63
+      ],
+      "statement_review": "An inactive rational value stays strictly above the comparison value under the stated one-sided perturbation and gap bounds.",
+      "elaborated_type": "SpectralCertificates.inactive_cannot_win.{u_3} {A : Type u_3} {f p : A → ℚ} {i j : A} {g : ℚ} (hg : 0 < g)\n  (hgap : f i + g ≤ f j) (hpi : p i < g) (hpj : 0 ≤ p j) : f i + p i < f j + p j",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.matching_bounds",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "Core",
+      "file": "formal/SpectralCertificates/Core.lean",
+      "lines": [
+        66,
+        67
+      ],
+      "statement_review": "Coincident rational upper and lower bounds determine the enclosed value.",
+      "elaborated_type": "SpectralCertificates.matching_bounds {lo hi x : ℚ} (hlo : lo ≤ x) (hhi : x ≤ hi) (heq : lo = hi) : x = lo",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.separates",
+      "contract_ids": [
+        "SC.03",
+        "OR.03"
+      ],
+      "group": "Core",
+      "file": "formal/SpectralCertificates/Core.lean",
+      "lines": [
+        70,
+        73
+      ],
+      "statement_review": "A strict violation of an inequality valid throughout a set excludes the point from that set.",
+      "elaborated_type": "SpectralCertificates.separates.{u_4} {X : Type u_4} (P : Set X) (a : X → ℚ) (b : ℚ) (q : X) (valid : ∀ x ∈ P, a x ≤ b)\n  (viol : b < a q) : q ∉ P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.convex_bound",
+      "contract_ids": [
+        "RR.09",
+        "OR.02"
+      ],
+      "group": "Core",
+      "file": "formal/SpectralCertificates/Core.lean",
+      "lines": [
+        77,
+        81
+      ],
+      "statement_review": "Two scalar inequalities are preserved under a convex combination with rational weight in [0,1].",
+      "elaborated_type": "SpectralCertificates.convex_bound {a b c d t : ℚ} (ht : 0 ≤ t) (ht1 : t ≤ 1) (ha : a ≤ b) (hc : c ≤ d) :\n  t * a + (1 - t) * c ≤ t * b + (1 - t) * d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.block_violation",
+      "contract_ids": [
+        "SC.08"
+      ],
+      "group": "Core",
+      "file": "formal/SpectralCertificates/Core.lean",
+      "lines": [
+        84,
+        91
+      ],
+      "statement_review": "The displayed rational lasso inequality follows from the index window and the assumed affine upper bound for v.",
+      "elaborated_type": "SpectralCertificates.block_violation {n j m a lam K ctx v : ℚ} (hj : 0 ≤ j) (hjmax : j ≤ m) (hv : v ≤ n * lam + K) :\n  ctx + (n + j) * a - v ≥ n * (a - lam) + ctx - K + min 0 (m * a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.threshold_conserved",
+      "contract_ids": [
+        "SC.09"
+      ],
+      "group": "Core",
+      "file": "formal/SpectralCertificates/Core.lean",
+      "lines": [
+        96,
+        103
+      ],
+      "statement_review": "Two rational values satisfying the two truncated comparison inequalities have the same threshold decision strictly below e.",
+      "elaborated_type": "SpectralCertificates.threshold_conserved {x y t e : ℚ} (he : t < e) (hxy : min x e ≤ y) (hyx : min y e ≤ x) :\n  t ≤ x ↔ t ≤ y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.rankOne_mul_entry",
+      "contract_ids": [
+        "RS.02"
+      ],
+      "group": "Robust",
+      "file": "formal/SpectralCertificates/Robust.lean",
+      "lines": [
+        16,
+        22
+      ],
+      "statement_review": "Multiplying two outer products factors each entry through the single inner scalar sum, over a commutative ring.",
+      "elaborated_type": "SpectralCertificates.rankOne_mul_entry.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [Fintype ι] [DecidableEq ι] [CommRing R]\n  (b c d e : ι → R) (i j : ι) :\n  (SpectralCertificates.rankOne b c * SpectralCertificates.rankOne d e) i j = (b i * ∑ k, c k * d k) * e j",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.rankOne"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.potential_path",
+      "contract_ids": [
+        "RS.02"
+      ],
+      "group": "Robust",
+      "file": "formal/SpectralCertificates/Robust.lean",
+      "lines": [
+        37,
+        46
+      ],
+      "statement_review": "A feasible rational difference potential lower-bounds every finite walk in the given total-weight graph.",
+      "elaborated_type": "SpectralCertificates.potential_path.{u_1} {V : Type u_1} (W : V → V → ℚ) (z : V → ℚ)\n  (h : ∀ (a b : V), z b - z a ≤ W a b) (a : V) (l : List V) :\n  z (SpectralCertificates.pathEnd a l) - z a ≤ SpectralCertificates.pathWeight W a l",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.pathEnd",
+        "SpectralCertificates.pathWeight"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.potential_cycle",
+      "contract_ids": [
+        "RS.02"
+      ],
+      "group": "Robust",
+      "file": "formal/SpectralCertificates/Robust.lean",
+      "lines": [
+        49,
+        53
+      ],
+      "statement_review": "A closed walk has nonnegative total weight when the supplied potential satisfies every edge inequality.",
+      "elaborated_type": "SpectralCertificates.potential_cycle.{u_1} {V : Type u_1} (W : V → V → ℚ) (z : V → ℚ)\n  (h : ∀ (a b : V), z b - z a ≤ W a b) (a : V) (l : List V) (hend : SpectralCertificates.pathEnd a l = a) :\n  0 ≤ SpectralCertificates.pathWeight W a l",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.pathEnd",
+        "SpectralCertificates.pathWeight",
+        "SpectralCertificates.potential_path"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.uniform_threshold",
+      "contract_ids": [
+        "RS.04",
+        "RS.05"
+      ],
+      "group": "Robust",
+      "file": "formal/SpectralCertificates/Robust.lean",
+      "lines": [
+        58,
+        60
+      ],
+      "statement_review": "The assumed intercept and worst-rate estimates imply q+C ≤ M. Derivation and optimality of the estimates are separate obligations.",
+      "elaborated_type": "SpectralCertificates.uniform_threshold {Q q m C M : ℚ} {d : ℕ} (hq : q ≤ Q) (hC : C ≤ ↑d * max 0 (Q - m))\n  (hM : Q + ↑d * max 0 (Q - m) ≤ M) : q + C ≤ M",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.homogenize_scalar",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "Robust",
+      "file": "formal/SpectralCertificates/Robust.lean",
+      "lines": [
+        63,
+        66
+      ],
+      "statement_review": "For nonzero rational t, scalar homogenization clears the denominator and gives a*x-b*t.",
+      "elaborated_type": "SpectralCertificates.homogenize_scalar {a x b t : ℚ} (ht : t ≠ 0) : t * (a * (x / t) - b) = a * x - b * t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.gap_survives",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "Robust",
+      "file": "formal/SpectralCertificates/Robust.lean",
+      "lines": [
+        70,
+        71
+      ],
+      "statement_review": "A rational gap exceeding twice the error remains strict after the stated one-sided displacement.",
+      "elaborated_type": "SpectralCertificates.gap_survives {u y z e g : ℚ} (hg : u - y ≥ g) (he : 2 * e < g) (hz : u - e ≤ z) : y + e < z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.return_factor",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "Interfaces",
+      "file": "formal/SpectralCertificates/Interfaces.lean",
+      "lines": [
+        12,
+        15
+      ],
+      "statement_review": "Matrix associativity factors two correlated errors through their common rectangular image and the intervening ambient matrix.",
+      "elaborated_type": "SpectralCertificates.return_factor.{u_1, u_2, u_3} {d : Type u_1} {r : Type u_2} [Fintype d] [Fintype r] {K : Type u_3}\n  [CommRing K] (B : Matrix d r K) (C D : Matrix r d K) (A : Matrix d d K) : B * C * A * (B * D) = B * (C * A * B) * D",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.port_trace",
+      "contract_ids": [
+        "FI.06"
+      ],
+      "group": "Interfaces",
+      "file": "formal/SpectralCertificates/Interfaces.lean",
+      "lines": [
+        18,
+        22
+      ],
+      "statement_review": "The rectangular cyclic trace identity transfers the complete endpoint operator to the smaller trace.",
+      "elaborated_type": "SpectralCertificates.port_trace.{u_1, u_2, u_3} {d : Type u_1} {r : Type u_2} [Fintype d] [Fintype r] {K : Type u_3}\n  [CommRing K] (L : Matrix d d K) (P : Matrix d r K) (H : Matrix r r K) (Q : Matrix r d K) :\n  (L * P * H * Q).trace = (Q * L * P * H).trace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.probe_postcompose",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "Interfaces",
+      "file": "formal/SpectralCertificates/Interfaces.lean",
+      "lines": [
+        31,
+        34
+      ],
+      "statement_review": "If two operators agree on one shared probe, postcomposition by the same compatible matrix preserves that equality.",
+      "elaborated_type": "SpectralCertificates.probe_postcompose.{u_1, u_2, u_3, u_4, u_5} {a : Type u_1} {b : Type u_2} {c : Type u_3}\n  {k : Type u_4} [Fintype a] [Fintype b] [Fintype c] [Fintype k] {K : Type u_5} [CommRing K] (X : Matrix k a K)\n  (A A' : Matrix a b K) (B : Matrix b c K) (h : X * A = X * A') : X * (A * B) = X * (A' * B)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.product_forward",
+      "contract_ids": [
+        "FI.05",
+        "OC.03"
+      ],
+      "group": "Compression",
+      "file": "formal/SpectralCertificates/Compression.lean",
+      "lines": [
+        21,
+        32
+      ],
+      "statement_review": "Forward replacement in both factors preserves the observed value of an independently chosen raw product.",
+      "elaborated_type": "SpectralCertificates.Compression.product_forward.{u_1, u_2, u_3, u_4, u_5} {a : Type u_1} {b : Type u_2} {c : Type u_3}\n  {k : Type u_4} [Fintype a] [Fintype b] [Fintype c] [Fintype k] {K : Type u_5} [CommRing K] (S S' : Set (Matrix a b K))\n  (T T' : Set (Matrix b c K)) (hS : SpectralCertificates.Compression.ProbeEquiv S S')\n  (hT : SpectralCertificates.Compression.ProbeEquiv T T') (X : Matrix k a K) (Y : Matrix k c K)\n  (h : ∃ Z ∈ SpectralCertificates.Compression.rawProd S T, X * Z = Y) :\n  ∃ Z ∈ SpectralCertificates.Compression.rawProd S' T', X * Z = Y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ProbeEquiv",
+        "SpectralCertificates.Compression.rawProd"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.product_equiv",
+      "contract_ids": [
+        "FI.05",
+        "OC.03"
+      ],
+      "group": "Compression",
+      "file": "formal/SpectralCertificates/Compression.lean",
+      "lines": [
+        36,
+        44
+      ],
+      "statement_review": "Equivalence in both directions on raw rectangular product sets follows from the two factor equivalences.",
+      "elaborated_type": "SpectralCertificates.Compression.product_equiv.{u_1, u_2, u_3, u_4, u_5} {a : Type u_1} {b : Type u_2} {c : Type u_3}\n  {k : Type u_4} [Fintype a] [Fintype b] [Fintype c] [Fintype k] {K : Type u_5} [CommRing K] (S S' : Set (Matrix a b K))\n  (T T' : Set (Matrix b c K)) (hS : SpectralCertificates.Compression.ProbeEquiv S S')\n  (hT : SpectralCertificates.Compression.ProbeEquiv T T') :\n  SpectralCertificates.Compression.ProbeEquiv (SpectralCertificates.Compression.rawProd S T)\n    (SpectralCertificates.Compression.rawProd S' T')",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ProbeEquiv",
+        "SpectralCertificates.Compression.product_forward",
+        "SpectralCertificates.Compression.rawProd"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.nonzero_convolution",
+      "contract_ids": [
+        "OC.07"
+      ],
+      "group": "Compression",
+      "file": "formal/SpectralCertificates/Compression.lean",
+      "lines": [
+        52,
+        53
+      ],
+      "statement_review": "The product of two nonzero univariate polynomials over a field is nonzero. Identifying its coefficients with matrix pairings is a separate step.",
+      "elaborated_type": "SpectralCertificates.Compression.nonzero_convolution.{u_1} {F : Type u_1} [Field F] (u v : Polynomial F) (hu : u ≠ 0)\n  (hv : v ≠ 0) : u * v ≠ 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.Horizon.run_append",
+      "contract_ids": [
+        "RR.01",
+        "SC.01"
+      ],
+      "group": "Horizon",
+      "file": "formal/SpectralCertificates/Horizon.lean",
+      "lines": [
+        22,
+        26
+      ],
+      "statement_review": "Running the concatenation u ++ v equals running u and then v on the resulting seed.",
+      "elaborated_type": "SpectralCertificates.Horizon.run_append.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [Semiring R]\n  [AddCommMonoid M] [Module R M] (T : ι → M →ₗ[R] M) (x : M) (u v : List ι) :\n  SpectralCertificates.run T x (u ++ v) = SpectralCertificates.run T (SpectralCertificates.run T x u) v",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.run"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Horizon.layer_mono",
+      "contract_ids": [
+        "RR.01",
+        "SC.01"
+      ],
+      "group": "Horizon",
+      "file": "formal/SpectralCertificates/Horizon.lean",
+      "lines": [
+        28,
+        32
+      ],
+      "statement_review": "Word spans with the strict length bound increase monotonically as the bound increases.",
+      "elaborated_type": "SpectralCertificates.Horizon.layer_mono.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [Semiring R]\n  [AddCommMonoid M] [Module R M] (T : ι → M →ₗ[R] M) (S : Set M) : Monotone (SpectralCertificates.Horizon.layer T S)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.Horizon.layer",
+        "SpectralCertificates.Horizon.wordValues"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Horizon.step_mem",
+      "contract_ids": [
+        "RR.01",
+        "SC.01"
+      ],
+      "group": "Horizon",
+      "file": "formal/SpectralCertificates/Horizon.lean",
+      "lines": [
+        35,
+        42
+      ],
+      "statement_review": "Every action sends the full layer with length < n into the layer with length < n+1.",
+      "elaborated_type": "SpectralCertificates.Horizon.step_mem.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [Semiring R]\n  [AddCommMonoid M] [Module R M] (T : ι → M →ₗ[R] M) (S : Set M) (n : ℕ) (a : ι) {x : M}\n  (hx : x ∈ SpectralCertificates.Horizon.layer T S n) : (T a) x ∈ SpectralCertificates.Horizon.layer T S (n + 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.Horizon.layer",
+        "SpectralCertificates.Horizon.run_append",
+        "SpectralCertificates.Horizon.wordValues"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Horizon.top_of_plateau",
+      "contract_ids": [
+        "RR.01",
+        "SC.01"
+      ],
+      "group": "Horizon",
+      "file": "formal/SpectralCertificates/Horizon.lean",
+      "lines": [
+        45,
+        54
+      ],
+      "statement_review": "If actual word values generate the module, equality of adjacent layers forces the earlier layer to be the whole module.",
+      "elaborated_type": "SpectralCertificates.Horizon.top_of_plateau.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [Semiring R]\n  [AddCommMonoid M] [Module R M] (T : ι → M →ₗ[R] M) (S : Set M) (n : ℕ)\n  (hGen : Submodule.span R (SpectralCertificates.Horizon.wordValues T S fun x => True) = ⊤)\n  (hEq : SpectralCertificates.Horizon.layer T S n = SpectralCertificates.Horizon.layer T S (n + 1)) :\n  SpectralCertificates.Horizon.layer T S n = ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.run_mem",
+        "SpectralCertificates.Horizon.layer",
+        "SpectralCertificates.Horizon.step_mem",
+        "SpectralCertificates.Horizon.wordValues"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Horizon.field_horizon",
+      "contract_ids": [
+        "RR.01",
+        "SC.01"
+      ],
+      "group": "Horizon",
+      "file": "formal/SpectralCertificates/Horizon.lean",
+      "lines": [
+        59,
+        81
+      ],
+      "statement_review": "In a finite-dimensional vector space generated by word values from the supplied seeds, the words of length < dimension span the space.",
+      "elaborated_type": "SpectralCertificates.Horizon.field_horizon.{u_1, u_2, u_3} {F : Type u_1} {V : Type u_2} {ι : Type u_3} [Field F]\n  [AddCommGroup V] [Module F V] [FiniteDimensional F V] (T : ι → V →ₗ[F] V) (S : Set V)\n  (hGen : Submodule.span F (SpectralCertificates.Horizon.wordValues T S fun x => True) = ⊤) :\n  SpectralCertificates.Horizon.layer T S (Module.finrank F V) = ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Horizon.layer",
+        "SpectralCertificates.Horizon.layer_mono",
+        "SpectralCertificates.Horizon.top_of_plateau",
+        "SpectralCertificates.Horizon.wordValues",
+        "SpectralCertificates.Horizon.field_horizon._proof_1",
+        "SpectralCertificates.Horizon.field_horizon._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Horizon.local_horizon",
+      "contract_ids": [
+        "RR.01",
+        "SC.01"
+      ],
+      "group": "Horizon",
+      "file": "formal/SpectralCertificates/Horizon.lean",
+      "lines": [
+        88,
+        118
+      ],
+      "statement_review": "In a finite free module over a commutative local ring, if all word values span the module then the words of length < its rank span it. The rank may be zero and the seed set is arbitrary.",
+      "elaborated_type": "SpectralCertificates.Horizon.local_horizon.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [CommRing R]\n  [IsLocalRing R] [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.Free R M] (T : ι → M →ₗ[R] M) (S : Set M)\n  (hGen : Submodule.span R (SpectralCertificates.Horizon.wordValues T S fun x => True) = ⊤) :\n  SpectralCertificates.Horizon.layer T S (Module.finrank R M) = ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.Horizon.field_horizon",
+        "SpectralCertificates.Horizon.layer",
+        "SpectralCertificates.Horizon.wordValues",
+        "SpectralCertificates.Horizon.layer.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.probeEquiv_iff_map_eq",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ProbeModules",
+      "file": "formal/SpectralCertificates/ProbeModules.lean",
+      "lines": [
+        22,
+        31
+      ],
+      "statement_review": "Equality of attainable matrices for every shared k-row probe is exactly equality of the O-linear images under left multiplication by each probe.",
+      "elaborated_type": "SpectralCertificates.Compression.probeEquiv_iff_map_eq.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2}\n  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a]\n  (S T : Submodule O (Matrix a b K)) :\n  SpectralCertificates.Compression.ModuleProbeEquiv k S T ↔\n    ∀ (X : Matrix k a K), Submodule.map (mulLeftLinearMap b O X) S = Submodule.map (mulLeftLinearMap b O X) T",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.probeEquiv_span",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ProbeModules",
+      "file": "formal/SpectralCertificates/ProbeModules.lean",
+      "lines": [
+        34,
+        41
+      ],
+      "statement_review": "Probe-equivalent generating sets have probe-equivalent O-spans, even when the matrix entries belong to a different O-algebra.",
+      "elaborated_type": "SpectralCertificates.Compression.probeEquiv_span.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]\n  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] (S T : Set (Matrix a b K))\n  (h : SpectralCertificates.Compression.ProbeEquiv S T) :\n  SpectralCertificates.Compression.ModuleProbeEquiv k (Submodule.span O S) (Submodule.span O T)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Compression.ProbeEquiv",
+        "SpectralCertificates.Compression.probeEquiv_iff_map_eq"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.probeEquiv_spanProduct",
+      "contract_ids": [
+        "FI.01",
+        "FI.05"
+      ],
+      "group": "ProbeModules",
+      "file": "formal/SpectralCertificates/ProbeModules.lean",
+      "lines": [
+        44,
+        48
+      ],
+      "statement_review": "Replacing both rectangular module factors by shared-probe equivalents preserves the probe images of the O-span of their independent compatible products.",
+      "elaborated_type": "SpectralCertificates.Compression.probeEquiv_spanProduct.{u_1, u_2, u_3, u_4, u_5, u_6} {O : Type u_1} {K : Type u_2}\n  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {c : Type u_5} {k : Type u_6} [Fintype a]\n  [Fintype b] [Fintype c] [Fintype k] (S S' : Submodule O (Matrix a b K)) (T T' : Submodule O (Matrix b c K))\n  (hS : SpectralCertificates.Compression.ModuleProbeEquiv k S S')\n  (hT : SpectralCertificates.Compression.ModuleProbeEquiv k T T') :\n  SpectralCertificates.Compression.ModuleProbeEquiv k (SpectralCertificates.Compression.spanProduct S T)\n    (SpectralCertificates.Compression.spanProduct S' T')",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Compression.probeEquiv_span",
+        "SpectralCertificates.Compression.product_equiv",
+        "SpectralCertificates.Compression.rawProd",
+        "SpectralCertificates.Compression.spanProduct"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.probeEquiv_sup",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ProbeModules",
+      "file": "formal/SpectralCertificates/ProbeModules.lean",
+      "lines": [
+        51,
+        57
+      ],
+      "statement_review": "The module sum of two pairs of probe-equivalent submodules preserves all shared k-row images.",
+      "elaborated_type": "SpectralCertificates.Compression.probeEquiv_sup.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]\n  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a]\n  (S S' T T' : Submodule O (Matrix a b K)) (hS : SpectralCertificates.Compression.ModuleProbeEquiv k S S')\n  (hT : SpectralCertificates.Compression.ModuleProbeEquiv k T T') :\n  SpectralCertificates.Compression.ModuleProbeEquiv k (S ⊔ T) (S' ⊔ T')",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Compression.probeEquiv_iff_map_eq"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.probeEquiv_iSup",
+      "contract_ids": [
+        "FI.05",
+        "OC.03"
+      ],
+      "group": "ProbeModules",
+      "file": "formal/SpectralCertificates/ProbeModules.lean",
+      "lines": [
+        60,
+        66
+      ],
+      "statement_review": "Replacing every member of an indexed family by a probe-equivalent submodule preserves the probe images of the full sum, including an empty family.",
+      "elaborated_type": "SpectralCertificates.Compression.probeEquiv_iSup.{u_1, u_2, u_3, u_4, u_6, u_7} {O : Type u_1} {K : Type u_2}\n  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] {ι : Type u_7}\n  (S T : ι → Submodule O (Matrix a b K))\n  (h : ∀ (i : ι), SpectralCertificates.Compression.ModuleProbeEquiv k (S i) (T i)) :\n  SpectralCertificates.Compression.ModuleProbeEquiv k (⨆ i, S i) (⨆ i, T i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Compression.probeEquiv_iff_map_eq"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.mem_probeHull",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ProbeModules",
+      "file": "formal/SpectralCertificates/ProbeModules.lean",
+      "lines": [
+        73,
+        76
+      ],
+      "statement_review": "An operator is in the hull exactly when each shared probe can match its full output using one operator of the source.",
+      "elaborated_type": "SpectralCertificates.Compression.mem_probeHull.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]\n  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] {S : Submodule O (Matrix a b K)}\n  {A : Matrix a b K} : A ∈ SpectralCertificates.Compression.probeHull k S ↔ ∀ (X : Matrix k a K), ∃ B ∈ S, X * B = X * A",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.probeHull",
+        "SpectralCertificates.Compression.mem_probeHull._proof_4",
+        "SpectralCertificates.Compression.mem_probeHull._proof_5",
+        "SpectralCertificates.Compression.mem_probeHull._proof_6",
+        "SpectralCertificates.Compression.probeHull._proof_1",
+        "SpectralCertificates.Compression.probeHull._proof_2",
+        "SpectralCertificates.Compression.probeHull._proof_3"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.le_probeHull",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ProbeModules",
+      "file": "formal/SpectralCertificates/ProbeModules.lean",
+      "lines": [
+        78,
+        79
+      ],
+      "statement_review": "Every source operator belongs to its shared-probe hull.",
+      "elaborated_type": "SpectralCertificates.Compression.le_probeHull.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]\n  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] (S : Submodule O (Matrix a b K)) :\n  S ≤ SpectralCertificates.Compression.probeHull k S",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.mem_probeHull",
+        "SpectralCertificates.Compression.probeHull"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.probeHull_equiv",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ProbeModules",
+      "file": "formal/SpectralCertificates/ProbeModules.lean",
+      "lines": [
+        82,
+        89
+      ],
+      "statement_review": "The hull and source have equal sets of attainable matrices at every shared probe.",
+      "elaborated_type": "SpectralCertificates.Compression.probeHull_equiv.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]\n  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] (S : Submodule O (Matrix a b K)) :\n  SpectralCertificates.Compression.ModuleProbeEquiv k (SpectralCertificates.Compression.probeHull k S) S",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Compression.le_probeHull",
+        "SpectralCertificates.Compression.mem_probeHull",
+        "SpectralCertificates.Compression.probeHull"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.le_probeHull_of_equiv",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ProbeModules",
+      "file": "formal/SpectralCertificates/ProbeModules.lean",
+      "lines": [
+        92,
+        95
+      ],
+      "statement_review": "Any submodule with the same shared-probe action as the source is contained in the source hull.",
+      "elaborated_type": "SpectralCertificates.Compression.le_probeHull_of_equiv.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2}\n  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a]\n  {S T : Submodule O (Matrix a b K)} (h : SpectralCertificates.Compression.ModuleProbeEquiv k T S) :\n  T ≤ SpectralCertificates.Compression.probeHull k S",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Compression.mem_probeHull",
+        "SpectralCertificates.Compression.probeHull"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.probeHull_idem",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ProbeModules",
+      "file": "formal/SpectralCertificates/ProbeModules.lean",
+      "lines": [
+        97,
+        102
+      ],
+      "statement_review": "Taking the shared-probe hull twice gives the same submodule as taking it once.",
+      "elaborated_type": "SpectralCertificates.Compression.probeHull_idem.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]\n  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] (S : Submodule O (Matrix a b K)) :\n  SpectralCertificates.Compression.probeHull k (SpectralCertificates.Compression.probeHull k S) =\n    SpectralCertificates.Compression.probeHull k S",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.mem_probeHull",
+        "SpectralCertificates.Compression.probeHull",
+        "SpectralCertificates.Compression.probeHull_equiv"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.probeHull_zeroRows",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ProbeModules",
+      "file": "formal/SpectralCertificates/ProbeModules.lean",
+      "lines": [
+        106,
+        113
+      ],
+      "statement_review": "With zero probe rows every source has the whole matrix space as its hull, including the zero source. An entrywise boundedness conclusion over a nontrivially valued field of positive matrix dimensions requires a positive number of probe rows.",
+      "elaborated_type": "SpectralCertificates.Compression.probeHull_zeroRows.{u_1, u_2, u_3, u_4} {O : Type u_1} {K : Type u_2} [CommRing O]\n  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} [Fintype a] (S : Submodule O (Matrix a b K)) :\n  SpectralCertificates.Compression.probeHull (Fin 0) S = ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.mem_probeHull",
+        "SpectralCertificates.Compression.probeHull"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.direct_context_of_words",
+      "contract_ids": [
+        "OC.03"
+      ],
+      "group": "ProbeModules",
+      "file": "formal/SpectralCertificates/ProbeModules.lean",
+      "lines": [
+        123,
+        150
+      ],
+      "statement_review": "A chart spanned by actual tagged left word returns has the probe images of the full orbit when the seed belongs to its hull and every letter maps the chart into that hull. Each probe ranges over the entry algebra.",
+      "elaborated_type": "SpectralCertificates.Compression.direct_context_of_words.{u_1, u_2, u_3, u_4, u_6, u_7} {O : Type u_1} {K : Type u_2}\n  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] {ι : Type u_7}\n  (T : ι → Matrix a a K) (B : Matrix a b K) (tags : Set (List ι)) (N : Submodule O (Matrix a b K))\n  (hTags : N = Submodule.span O (SpectralCertificates.Compression.wordReturn T B '' tags))\n  (hSeed : B ∈ SpectralCertificates.Compression.probeHull k N)\n  (hStep : ∀ (i : ι), ∀ A ∈ N, T i * A ∈ SpectralCertificates.Compression.probeHull k N) :\n  SpectralCertificates.Compression.ModuleProbeEquiv k N\n    (Submodule.span O (Set.range (SpectralCertificates.Compression.wordReturn T B)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Compression.mem_probeHull",
+        "SpectralCertificates.Compression.probeHull",
+        "SpectralCertificates.Compression.wordReturn"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Fixture.fixture_bases",
+      "contract_ids": [
+        "OC.04",
+        "OC.05"
+      ],
+      "group": "ReplayCompression",
+      "file": "formal/ReplayCompression.lean",
+      "lines": [
+        58,
+        59
+      ],
+      "statement_review": "For retained record 8 the source and hull both have row-major coordinate basis diag(1,2,2,2), giving the required full-rank sandwich.",
+      "elaborated_type": "SpectralCertificates.Fixture.fixture_bases :\n  source = [(1, 0, 0, 0), (0, 2, 0, 0), (0, 0, 2, 0), (0, 0, 0, 2)] ∧ hull = source",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.Fixture.Row",
+        "SpectralCertificates.Fixture.hull",
+        "SpectralCertificates.Fixture.source"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Fixture.fixture_directions",
+      "contract_ids": [
+        "OC.04"
+      ],
+      "group": "ReplayCompression",
+      "file": "formal/ReplayCompression.lean",
+      "lines": [
+        66,
+        78
+      ],
+      "statement_review": "For every pair of length-two factor vectors modulo four with primitive product, the normalized source pairings yield a listed nonzero direction. Each listed direction has an actual factor witness.",
+      "elaborated_type": "SpectralCertificates.Fixture.fixture_directions :\n  (∀ (x y : Fin 4 × Fin 4),\n      primitive (test x y) = true →\n        direction (test x y) ≠ SpectralCertificates.Fixture.zeroRow ∧ direction (test x y) ∈ directions) ∧\n    ∀ (i : Fin directions.length), ∃ x y, primitive (test x y) = true ∧ direction (test x y) = directions[i]",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Fixture.Row",
+        "SpectralCertificates.Fixture.direction",
+        "SpectralCertificates.Fixture.directions",
+        "SpectralCertificates.Fixture.primitive",
+        "SpectralCertificates.Fixture.test"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Fixture.fixture_minimum",
+      "contract_ids": [
+        "OC.04",
+        "OC.05"
+      ],
+      "group": "ReplayCompression",
+      "file": "formal/ReplayCompression.lean",
+      "lines": [
+        89,
+        92
+      ],
+      "statement_review": "The reported two coefficient rows hit every listed direction. The global and inside candidates coincide. The empty family and each of the 16 possible single binary rows fail.",
+      "elaborated_type": "SpectralCertificates.Fixture.fixture_minimum :\n  inside.length = 2 ∧\n    hitsEveryDirection inside = true ∧\n      globalRows = inside ∧ hitsEveryDirection [] = false ∧ ∀ (t : Bits), hitsEveryDirection [representative t] = false",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Fixture.Bits",
+        "SpectralCertificates.Fixture.Row",
+        "SpectralCertificates.Fixture.globalRows",
+        "SpectralCertificates.Fixture.hitsEveryDirection",
+        "SpectralCertificates.Fixture.inside",
+        "SpectralCertificates.Fixture.representative"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Fixture.fixture_hull",
+      "contract_ids": [
+        "OC.05"
+      ],
+      "group": "ReplayCompression",
+      "file": "formal/ReplayCompression.lean",
+      "lines": [
+        109,
+        112
+      ],
+      "statement_review": "For each of the 16 binary matrix residues, membership in the reported hull residue span is equivalent to passing every shared binary row image test against the source.",
+      "elaborated_type": "SpectralCertificates.Fixture.fixture_hull (t : Bits) :\n  representative t ∈ residueSpan hull ↔\n    ∀ (x : Fin 2 × Fin 2), probe x (representative t) ∈ List.map (probe x) (residueSpan source)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Fixture.Bits",
+        "SpectralCertificates.Fixture.Row",
+        "SpectralCertificates.Fixture.hull",
+        "SpectralCertificates.Fixture.probe",
+        "SpectralCertificates.Fixture.representative",
+        "SpectralCertificates.Fixture.residueSpan",
+        "SpectralCertificates.Fixture.source"
+      ]
+    }
+  ]
+}
