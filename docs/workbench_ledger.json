@@ -251,11 +251,23 @@
       "SpectralCertificates.SignedCircuit.identityTest_correct",
       "SpectralCertificates.SignedCircuit.reduction_bit_bounds",
       "SpectralCertificates.KroneckerIdentity.guarded_order_test"
+    ],
+    "SC.02": [
+      "SpectralCertificates.SpectralWords.short_spectral_word",
+      "SpectralCertificates.SpectralEndpoint.EndpointChart.source_endpoint_chart",
+      "SpectralCertificates.SpectralEnvelope.critical_spectral_attainment",
+      "SpectralCertificates.SpectralEnvelope.spectral_halfspaces",
+      "SpectralCertificates.SpectralEnvelope.finite_spectral_excess",
+      "SpectralCertificates.SpectralEnvelope.empty_spectral_system",
+      "SpectralCertificates.SpectralEnvelope.simplex_piece",
+      "SpectralCertificates.SpectralEnvelope.active_cell_cover",
+      "SpectralCertificates.SpectralEnvelope.convex_excess",
+      "SpectralCertificates.SpectralEnvelope.lipschitz_excess"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 4263,
+  "kernel_replayed_library_declarations": 4397,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -265,8 +277,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "f99565c6ce832ea0380ee612d5dbffc80caa83f59e860fdef32fffeb5f9d1a61",
-    "docs/proof_reviews.json": "1d7e9cc92b19f5d49134c2e061a2a1da0bba10101f1eade6f4cbbf798319cfd3",
+    "docs/contract_scope.json": "0f7b6f491733e1e3f22e1db90b413b1d1536816d0ea9e2f0a619f0c772e0d55b",
+    "docs/proof_reviews.json": "065a02aa8f3dd9cc73eaa139a89e5a0f3430996d72d00b2b36e9c1b7fe52de15",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
@@ -278,7 +290,7 @@
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
     "examples/compiler/shared_probe.json": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
     "examples/compiler/two_mode.json": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
-    "formal/Audit.lean": "849175ad48842ad0ab144a0765468e81558414c898e1dde7db6bb76fd5868e7a",
+    "formal/Audit.lean": "12350c4b19c22c429fbd1b49dc2f61a8baf7c87d5e8cc1b18fa710917da2370b",
     "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
@@ -335,6 +347,10 @@
     "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
     "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
     "formal/SpectralCertificates/SignedCircuit.lean": "6c5ee6a600b6631013cee7213ab1cefb5c5219b7c12edf1116fcc09fe2201fcf",
+    "formal/SpectralCertificates/SpectralEndpoint.lean": "55f34d6c214ea73c77203f9288074c60045bea13433f824f78570ddc51e02297",
+    "formal/SpectralCertificates/SpectralEnvelope.lean": "9b45f9572d2bc4f985f8b405f84d622b75d074827a1048028d8cb1f0e88acc65",
+    "formal/SpectralCertificates/SpectralReduction.lean": "75123cc8a60e48163b7d52ea24b47891ab97d6239a6bdf334fa6660344f14d9d",
+    "formal/SpectralCertificates/SpectralWords.lean": "7437ebda29edcc95127006cc7448d0e471e8171125eb0043ae1a3c216a22c9ed",
     "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
     "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
@@ -342,7 +358,7 @@
     "formal/SpectralCertificates/TensorMoments.lean": "ab56c08800bfa64b022591d8a6e0f5e429a46f5ebafdea6f0d252017ba39229f",
     "formal/SpectralCertificates/ValuationProfile.lean": "d2a3c869ce725695c67aad67c45469488dddc5c092a00db5be477385ea8f14d6",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "8ff16ff9cec6ecb30cbb8f7c27192c0c8466446449cd4d3825297e218fba8b5a",
+    "formal/SpectralCertificates/Workbench.lean": "c8cc49219cbd4f00c0dcc4af5783bcb9ae88c25c0cbb23502b0cbc6a4a351012",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -2079,6 +2095,46 @@
       ],
       "examples_and_checks": [
         "formal/SpectralCertificates/SignedCircuit.lean"
+      ]
+    },
+    "SpectralWords": {
+      "coverage": "Proves the dimension-squared nonnilpotent word criterion over every field. The irreducible witness is built over the algebraic closure and returned to the same matrix word over the original field.",
+      "boundaries": "A full-space nonzero trace is a sufficient witness over any field. In small positive characteristic its necessity requires extra assumptions.",
+      "implementation": [
+        "formal/SpectralCertificates/SpectralWords.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/SpectralWords.lean"
+      ]
+    },
+    "SpectralReduction": {
+      "coverage": "Tracks each characteristic coefficient through scaling, conjugation and residue reduction of the given word. Computes exactly the prime-scalar example where finite traces miss the optimum.",
+      "boundaries": "The unit criterion uses a local coefficient ring and the submitted integral chart. The prime-scalar obstruction distinguishes trace from the full spectral test.",
+      "implementation": [
+        "formal/SpectralCertificates/SpectralReduction.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/SpectralReduction.lean"
+      ]
+    },
+    "SpectralEndpoint": {
+      "coverage": "Builds the critical integral chart of the actual input, obtains a strict rate improvement from residue vanishing, and identifies its unit coefficients by their source valuation slack.",
+      "boundaries": "The rational input has a finite alphabet and a positive common denominator. The abstract positive-block gain uses a finite set of blocks.",
+      "implementation": [
+        "formal/SpectralCertificates/SpectralEndpoint.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/SpectralEndpoint.lean"
+      ]
+    },
+    "SpectralEnvelope": {
+      "coverage": "Establishes every real spectral halfspace on the original rational matrices and the attained convex piecewise-affine, 1-Lipschitz excess, including the empty criterion.",
+      "boundaries": "The excess as a finite real maximum requires a live family. Jointly nilpotent families admit every rate. The theorem applies at every prime and permits empty alphabets and zero dimension.",
+      "implementation": [
+        "formal/SpectralCertificates/SpectralEnvelope.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/SpectralEnvelope.lean"
       ]
     }
   },
@@ -24176,6 +24232,1288 @@
       "project_dependencies": [
         "SpectralCertificates.SignedCircuit.raisedCoefficient",
         "SpectralCertificates.SignedCircuit.positive_leaf_bits._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralWords.WordHorizon.nonempty_word_span",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralWords",
+      "file": "formal/SpectralCertificates/SpectralWords.lean",
+      "lines": [
+        33,
+        73
+      ],
+      "statement_review": "Nonempty words through the dimension of their span span the entire nonunital word space.",
+      "elaborated_type": "SpectralCertificates.SpectralWords.WordHorizon.nonempty_word_span.{u_1, u_2, u_3} (K : Type u_1) [Field K]\n  {A : Type u_2} {ι : Type u_3} [Ring A] [Algebra K A] [FiniteDimensional K A] (T : ι → A) :\n  Submodule.span K\n      {x |\n        ∃ w,\n          0 < w.length ∧\n            w.length ≤ Module.finrank K ↥(SpectralCertificates.SpectralWords.WordHorizon.wordSpan K T) ∧\n              (List.map T w).prod = x} =\n    SpectralCertificates.SpectralWords.WordHorizon.wordSpan K T",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.span_invariant",
+        "SpectralCertificates.Horizon.field_horizon",
+        "SpectralCertificates.Horizon.layer",
+        "SpectralCertificates.Horizon.wordValues",
+        "SpectralCertificates.Horizon.layer.eq_1",
+        "SpectralCertificates.SpectralWords.WordHorizon.wordSpan"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralWords.WordHorizon.intrinsic_short_word",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralWords",
+      "file": "formal/SpectralCertificates/SpectralWords.lean",
+      "lines": [
+        77,
+        91
+      ],
+      "statement_review": "Every nonzero linear functional on the actual word space detects a nonempty word of length at most its dimension.",
+      "elaborated_type": "SpectralCertificates.SpectralWords.WordHorizon.intrinsic_short_word.{u_1, u_2, u_3} (K : Type u_1) [Field K]\n  {A : Type u_2} {ι : Type u_3} [Ring A] [Algebra K A] [FiniteDimensional K A] (T : ι → A)\n  (f : ↥(SpectralCertificates.SpectralWords.WordHorizon.wordSpan K T) →ₗ[K] K) (hf : f ≠ 0) :\n  ∃ w,\n    ∃ (hw : 0 < w.length),\n      w.length ≤ Module.finrank K ↥(SpectralCertificates.SpectralWords.WordHorizon.wordSpan K T) ∧\n        f ⟨(List.map T w).prod, ⋯⟩ ≠ 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralWords.WordHorizon.nonempty_word_span",
+        "SpectralCertificates.SpectralWords.WordHorizon.wordSpan",
+        "_private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.WordHorizon.product_mem"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralWords.WordHorizon.short_algebra_word",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralWords",
+      "file": "formal/SpectralCertificates/SpectralWords.lean",
+      "lines": [
+        95,
+        104
+      ],
+      "statement_review": "A linear functional that detects any nonempty word in a finite-dimensional algebra detects one through the ambient dimension.",
+      "elaborated_type": "SpectralCertificates.SpectralWords.WordHorizon.short_algebra_word.{u_1, u_2, u_3} (K : Type u_1) [Field K]\n  {A : Type u_2} {ι : Type u_3} [Ring A] [Algebra K A] [FiniteDimensional K A] (T : ι → A) (f : A →ₗ[K] K)\n  (hit : ∃ w, 0 < w.length ∧ f (List.map T w).prod ≠ 0) :\n  ∃ w, 0 < w.length ∧ w.length ≤ Module.finrank K A ∧ f (List.map T w).prod ≠ 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralWords.WordHorizon.intrinsic_short_word",
+        "SpectralCertificates.SpectralWords.WordHorizon.wordSpan",
+        "_private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.WordHorizon.product_mem"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralWords.WordHorizon.short_endomorphism_word",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralWords",
+      "file": "formal/SpectralCertificates/SpectralWords.lean",
+      "lines": [
+        106,
+        110
+      ],
+      "statement_review": "For endomorphisms of a finite-dimensional vector space, a detecting word for a linear functional can be chosen of length at most the square of its dimension.",
+      "elaborated_type": "SpectralCertificates.SpectralWords.WordHorizon.short_endomorphism_word.{u_1, u_3, u_4} (K : Type u_1) [Field K]\n  {ι : Type u_3} {V : Type u_4} [AddCommGroup V] [Module K V] [FiniteDimensional K V] (T : ι → Module.End K V)\n  (f : Module.End K V →ₗ[K] K) (hit : ∃ w, 0 < w.length ∧ f (List.map T w).prod ≠ 0) :\n  ∃ w, 0 < w.length ∧ w.length ≤ Module.finrank K V ^ 2 ∧ f (List.map T w).prod ≠ 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralWords.WordHorizon.short_algebra_word"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralWords.WordHorizon.short_matrix_trace",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralWords",
+      "file": "formal/SpectralCertificates/SpectralWords.lean",
+      "lines": [
+        114,
+        118
+      ],
+      "statement_review": "If a nonempty matrix word has nonzero trace, one of length at most d² has nonzero trace on the full space.",
+      "elaborated_type": "SpectralCertificates.SpectralWords.WordHorizon.short_matrix_trace.{u_1, u_3} (K : Type u_1) [Field K] {ι : Type u_3}\n  {d : ℕ} (T : ι → Matrix (Fin d) (Fin d) K) (hit : ∃ w, 0 < w.length ∧ (List.map T w).prod.trace ≠ 0) :\n  ∃ w, 0 < w.length ∧ w.length ≤ d ^ 2 ∧ (List.map T w).prod.trace ≠ 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralWords.WordHorizon.short_algebra_word"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralWords.IrreducibleTrace.exists_trace_word",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralWords",
+      "file": "formal/SpectralCertificates/SpectralWords.lean",
+      "lines": [
+        269,
+        279
+      ],
+      "statement_review": "A nonzero irreducible family of endomorphisms over an algebraically closed field has an actual nonempty word of nonzero trace.",
+      "elaborated_type": "SpectralCertificates.SpectralWords.IrreducibleTrace.exists_trace_word.{u_1, u_2, u_3} {K : Type u_1} {V : Type u_2}\n  {α : Type u_3} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] [IsAlgClosed K]\n  (A : α → Module.End K V) (irr : ∀ (W : Submodule K V), (∀ (a : α), W ≤ Submodule.comap (A a) W) → W = ⊥ ∨ W = ⊤)\n  (active : ∃ a, A a ≠ 0) : ∃ w, w ≠ [] ∧ (LinearMap.trace K V) (List.map A w).prod ≠ 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "_private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.IrreducibleTrace.span_trace_one",
+        "_private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.IrreducibleTrace.wordSet",
+        "_private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.IrreducibleTrace.wordSpan",
+        "_private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.IrreducibleTrace.wordSpan._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralWords.SimpleFactor.word_transport",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralWords",
+      "file": "formal/SpectralCertificates/SpectralWords.lean",
+      "lines": [
+        302,
+        317
+      ],
+      "statement_review": "The product for a given word restricts to an invariant subspace and induces that same word on its quotient.",
+      "elaborated_type": "SpectralCertificates.SpectralWords.SimpleFactor.word_transport.{u, v, z} {K : Type u} [Field K] {α : Type z}\n  {V : Type v} [AddCommGroup V] [Module K V] (A : α → Module.End K V) (U : Submodule K V)\n  (inv : SpectralCertificates.SpectralWords.SimpleFactor.Invariant A U) (w : List α) :\n  (∀ (x : ↥U),\n      ↑((List.map (SpectralCertificates.SpectralWords.SimpleFactor.restriction A U inv) w).prod x) =\n        (List.map A w).prod ↑x) ∧\n    ∀ (x : V),\n      (List.map (SpectralCertificates.SpectralWords.SimpleFactor.quotientAction A U inv) w).prod (U.mkQ x) =\n        U.mkQ ((List.map A w).prod x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralWords.SimpleFactor.Invariant",
+        "SpectralCertificates.SpectralWords.SimpleFactor.quotientAction",
+        "SpectralCertificates.SpectralWords.SimpleFactor.restriction"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralWords.SimpleFactor.nilpotent_word_factors",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralWords",
+      "file": "formal/SpectralCertificates/SpectralWords.lean",
+      "lines": [
+        327,
+        342
+      ],
+      "statement_review": "Nilpotence of a specified matrix word descends to its actions on an invariant subspace and the corresponding quotient.",
+      "elaborated_type": "SpectralCertificates.SpectralWords.SimpleFactor.nilpotent_word_factors.{u, v, z} {K : Type u} [Field K] {α : Type z}\n  {V : Type v} [AddCommGroup V] [Module K V] (A : α → Module.End K V) (U : Submodule K V)\n  (inv : SpectralCertificates.SpectralWords.SimpleFactor.Invariant A U) (w : List α)\n  (nil : IsNilpotent (List.map A w).prod) :\n  IsNilpotent (List.map (SpectralCertificates.SpectralWords.SimpleFactor.restriction A U inv) w).prod ∧\n    IsNilpotent (List.map (SpectralCertificates.SpectralWords.SimpleFactor.quotientAction A U inv) w).prod",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralWords.SimpleFactor.Invariant",
+        "SpectralCertificates.SpectralWords.SimpleFactor.quotientAction",
+        "SpectralCertificates.SpectralWords.SimpleFactor.restriction",
+        "SpectralCertificates.SpectralWords.SimpleFactor.word_transport",
+        "_private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.SimpleFactor.powers_transport"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralWords.SimpleFactor.joint_nilpotence_extension",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralWords",
+      "file": "formal/SpectralCertificates/SpectralWords.lean",
+      "lines": [
+        347,
+        367
+      ],
+      "statement_review": "Uniform vanishing after r letters on a subspace and q letters on the quotient forces vanishing after r+q letters on the full space.",
+      "elaborated_type": "SpectralCertificates.SpectralWords.SimpleFactor.joint_nilpotence_extension.{u, v, z} {K : Type u} [Field K] {α : Type z}\n  {V : Type v} [AddCommGroup V] [Module K V] (A : α → Module.End K V) (U : Submodule K V)\n  (inv : SpectralCertificates.SpectralWords.SimpleFactor.Invariant A U) (r q : ℕ)\n  (hr :\n    ∀ (w : List α),\n      r ≤ w.length → (List.map (SpectralCertificates.SpectralWords.SimpleFactor.restriction A U inv) w).prod = 0)\n  (hq :\n    ∀ (w : List α),\n      q ≤ w.length → (List.map (SpectralCertificates.SpectralWords.SimpleFactor.quotientAction A U inv) w).prod = 0)\n  (w : List α) (len : r + q ≤ w.length) : (List.map A w).prod = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralWords.SimpleFactor.Invariant",
+        "SpectralCertificates.SpectralWords.SimpleFactor.quotientAction",
+        "SpectralCertificates.SpectralWords.SimpleFactor.restriction",
+        "SpectralCertificates.SpectralWords.SimpleFactor.word_transport",
+        "SpectralCertificates.SpectralWords.SimpleFactor.joint_nilpotence_extension._proof_3",
+        "SpectralCertificates.SpectralWords.SimpleFactor.joint_nilpotence_extension._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralWords.SimpleFactor.short_witness_from_irreducibles",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralWords",
+      "file": "formal/SpectralCertificates/SpectralWords.lean",
+      "lines": [
+        381,
+        423
+      ],
+      "statement_review": "A dimension-squared witness on each active irreducible factor suffices for a nonnilpotent word within that horizon on the full space.",
+      "elaborated_type": "SpectralCertificates.SpectralWords.SimpleFactor.short_witness_from_irreducibles.{u, v, z} {K : Type u} [Field K]\n  {α : Type z} {V : Type v} [AddCommGroup V] [Module K V]\n  (irreducibleCase :\n    ∀ (W : Type v) [inst : AddCommGroup W] [inst_1 : Module K W] [inst_2 : FiniteDimensional K W]\n      (F : α → Module.End K W),\n      0 < Module.finrank K W →\n        (∀ (S : Submodule K W), SpectralCertificates.SpectralWords.SimpleFactor.Invariant F S → S = ⊥ ∨ S = ⊤) →\n          (∃ i, F i ≠ 0) → ∃ w, 0 < w.length ∧ w.length ≤ Module.finrank K W ^ 2 ∧ ¬IsNilpotent (List.map F w).prod)\n  [FiniteDimensional K V] (A : α → Module.End K V)\n  (live : ¬SpectralCertificates.SpectralWords.SimpleFactor.JointlyNilpotent A) :\n  ∃ w, 0 < w.length ∧ w.length ≤ Module.finrank K V ^ 2 ∧ ¬IsNilpotent (List.map A w).prod",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralWords.SimpleFactor.Invariant",
+        "SpectralCertificates.SpectralWords.SimpleFactor.JointlyNilpotent",
+        "SpectralCertificates.SpectralWords.SimpleFactor.joint_nilpotence_extension",
+        "SpectralCertificates.SpectralWords.SimpleFactor.nilpotent_word_factors",
+        "SpectralCertificates.SpectralWords.SimpleFactor.quotientAction",
+        "SpectralCertificates.SpectralWords.SimpleFactor.restriction",
+        "_private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.SimpleFactor.has_generator",
+        "SpectralCertificates.SpectralWords.SimpleFactor.short_witness_from_irreducibles._proof_3"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralWords.lower_coefficient_iff",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralWords",
+      "file": "formal/SpectralCertificates/SpectralWords.lean",
+      "lines": [
+        445,
+        461
+      ],
+      "statement_review": "A square matrix over a field has a nonzero characteristic coefficient strictly below degree d exactly when it is nonnilpotent.",
+      "elaborated_type": "SpectralCertificates.SpectralWords.lower_coefficient_iff.{u_2} {K : Type u_2} [Field K] {d : ℕ}\n  (A : Matrix (Fin d) (Fin d) K) : (∃ j < d, A.charpoly.coeff j ≠ 0) ↔ ¬IsNilpotent A",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "_private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.nilpotent_iff_charpoly"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralWords.short_spectral_word",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralWords",
+      "file": "formal/SpectralCertificates/SpectralWords.lean",
+      "lines": [
+        483,
+        517
+      ],
+      "statement_review": "Over any field, failure of joint nilpotence is equivalent to a nonzero lower characteristic coefficient of a nonempty original word of length at most d².",
+      "elaborated_type": "SpectralCertificates.SpectralWords.short_spectral_word.{u_1, u_2} {ι : Type u_1} {K : Type u_2} [Field K] {d : ℕ}\n  (A : ι → Matrix (Fin d) (Fin d) K) :\n  (¬∃ N, ∀ (w : List ι), N ≤ w.length → (List.map A w).prod = 0) ↔\n    ∃ w, 0 < w.length ∧ w.length ≤ d ^ 2 ∧ ∃ j < d, (List.map A w).prod.charpoly.coeff j ≠ 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralWords.lower_coefficient_iff",
+        "_private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.extend_word",
+        "SpectralCertificates.SpectralWords.IrreducibleTrace.exists_trace_word",
+        "SpectralCertificates.SpectralWords.SimpleFactor.Invariant",
+        "SpectralCertificates.SpectralWords.SimpleFactor.JointlyNilpotent",
+        "SpectralCertificates.SpectralWords.SimpleFactor.short_witness_from_irreducibles",
+        "SpectralCertificates.SpectralWords.WordHorizon.short_endomorphism_word"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralReduction.scaled_coefficient",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralReduction",
+      "file": "formal/SpectralCertificates/SpectralReduction.lean",
+      "lines": [
+        15,
+        34
+      ],
+      "statement_review": "Scaling a matrix by q scales its degree d−k characteristic coefficient by qᵏ for every k≤d.",
+      "elaborated_type": "SpectralCertificates.SpectralReduction.scaled_coefficient.{u_3} {d : ℕ} {R : Type u_3} [CommRing R] [Nontrivial R]\n  (q : R) (A : Matrix (Fin d) (Fin d) R) (k : ℕ) (hk : k ≤ d) :\n  (q • A).charpoly.coeff (d - k) = A.charpoly.coeff (d - k) * q ^ k",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralReduction.scaled_coefficient._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralReduction.integral_word_coefficient",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralReduction",
+      "file": "formal/SpectralCertificates/SpectralReduction.lean",
+      "lines": [
+        56,
+        65
+      ],
+      "statement_review": "A nonleading coefficient of a given integral word survives the ring map to a field exactly when the mapped word is nonnilpotent.",
+      "elaborated_type": "SpectralCertificates.SpectralReduction.integral_word_coefficient.{u_1, u_2, u_3} {ι : Type u_1} {K : Type u_2} [Field K]\n  {d : ℕ} {R : Type u_3} [CommRing R] (res : R →+* K) (A : ι → Matrix (Fin d) (Fin d) R) (w : List ι) :\n  (∃ j < d, res ((List.map A w).prod.charpoly.coeff j) ≠ 0) ↔ ¬IsNilpotent (List.map (fun a => (A a).map ⇑res) w).prod",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralWords.lower_coefficient_iff"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralReduction.chart_word_coefficient",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralReduction",
+      "file": "formal/SpectralCertificates/SpectralReduction.lean",
+      "lines": [
+        69,
+        93
+      ],
+      "statement_review": "The embedded integral coefficient of a given word equals the original coefficient multiplied by the k-th power of its scalar word weight in the submitted simultaneous chart.",
+      "elaborated_type": "SpectralCertificates.SpectralReduction.chart_word_coefficient.{u_1, u_2, u_3} {ι : Type u_1} {K : Type u_2} [Field K]\n  {d : ℕ} {O : Type u_3} [CommRing O] (embed : O →+* K) (A : ι → Matrix (Fin d) (Fin d) K)\n  (B : ι → Matrix (Fin d) (Fin d) O) (q : ι → K) (Q : (Matrix (Fin d) (Fin d) K)ˣ)\n  (chart : ∀ (a : ι), (B a).map ⇑embed = ↑Q * q a • A a * Q.inv) (w : List ι) (k : ℕ) (hk : k ≤ d) :\n  embed ((List.map B w).prod.charpoly.coeff (d - k)) =\n    (List.map A w).prod.charpoly.coeff (d - k) * (List.map q w).prod ^ k",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralReduction.scaled_coefficient",
+        "_private.SpectralCertificates.SpectralReduction.0.SpectralCertificates.SpectralReduction.conjugate_charpoly"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralReduction.nilpotent_residue_gain",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralReduction",
+      "file": "formal/SpectralCertificates/SpectralReduction.lean",
+      "lines": [
+        97,
+        119
+      ],
+      "statement_review": "If every length-m product vanishes modulo I, all entries of words of length at least mn lie in Iⁿ.",
+      "elaborated_type": "SpectralCertificates.SpectralReduction.nilpotent_residue_gain.{u_1, u_3} {ι : Type u_1} {d : ℕ} {O : Type u_3}\n  [CommRing O] (I : Ideal O) (A : ι → Matrix (Fin d) (Fin d) O) (m : ℕ)\n  (vanishes : ∀ (u : List ι), u.length = m → (List.map (fun a => (A a).map ⇑(Ideal.Quotient.mk I)) u).prod = 0) (n : ℕ)\n  (w : List ι) (length : m * n ≤ w.length) (i j : Fin d) : (List.map A w).prod i j ∈ I ^ n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralReduction.nilpotent_residue_gain._proof_1",
+        "SpectralCertificates.SpectralReduction.nilpotent_residue_gain._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralReduction.chart_unit_witness",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralReduction",
+      "file": "formal/SpectralCertificates/SpectralReduction.lean",
+      "lines": [
+        123,
+        147
+      ],
+      "statement_review": "Failure of joint nilpotence in the submitted residue representation is equivalent to a short unit coefficient identified with the scaled characteristic coefficient of the same original word.",
+      "elaborated_type": "SpectralCertificates.SpectralReduction.chart_unit_witness.{u_1, u_2, u_3} {ι : Type u_1} {K : Type u_2} [Field K]\n  {d : ℕ} {O : Type u_3} [CommRing O] [IsLocalRing O] (embed : O →+* K) (A : ι → Matrix (Fin d) (Fin d) K)\n  (B : ι → Matrix (Fin d) (Fin d) O) (q : ι → K) (Q : (Matrix (Fin d) (Fin d) K)ˣ)\n  (chart : ∀ (a : ι), (B a).map ⇑embed = ↑Q * q a • A a * Q.inv) :\n  (¬∃ N, ∀ (w : List ι), N ≤ w.length → (List.map (fun a => (B a).map ⇑(IsLocalRing.residue O)) w).prod = 0) ↔\n    ∃ w k u,\n      0 < w.length ∧\n        w.length ≤ d ^ 2 ∧\n          0 < k ∧\n            k ≤ d ∧\n              ↑u = (List.map B w).prod.charpoly.coeff (d - k) ∧\n                embed ↑u = (List.map A w).prod.charpoly.coeff (d - k) * (List.map q w).prod ^ k",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralReduction.chart_word_coefficient",
+        "SpectralCertificates.SpectralReduction.integral_word_coefficient",
+        "SpectralCertificates.SpectralWords.lower_coefficient_iff",
+        "SpectralCertificates.SpectralWords.short_spectral_word",
+        "SpectralCertificates.SpectralReduction.chart_unit_witness._proof_1",
+        "SpectralCertificates.SpectralReduction.chart_unit_witness._proof_2",
+        "SpectralCertificates.SpectralReduction.chart_unit_witness._proof_3",
+        "SpectralCertificates.SpectralReduction.chart_unit_witness._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_live",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "SpectralReduction",
+      "file": "formal/SpectralCertificates/SpectralReduction.lean",
+      "lines": [
+        164,
+        171
+      ],
+      "statement_review": "For the single input pIₚ over the rationals the family fails the length-p joint zero test.",
+      "elaborated_type": "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_live (p : ℕ) [hp : Fact (Nat.Prime p)] :\n  ¬∀ (w : List (Fin 1)),\n      w.length = p → (List.map (SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar p) w).prod = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar",
+        "_private.SpectralCertificates.SpectralReduction.0.SpectralCertificates.SpectralReduction.ScalarTrace.prime_product"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_profile",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "SpectralReduction",
+      "file": "formal/SpectralCertificates/SpectralReduction.lean",
+      "lines": [
+        185,
+        197
+      ],
+      "statement_review": "For every word of length n in the family pIₚ, the least entry order is n, the trace order is n+1, and the determinant order is pn.",
+      "elaborated_type": "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_profile (p : ℕ) [hp : Fact (Nat.Prime p)]\n  (w : List (Fin 1)) :\n  SpectralCertificates.CriticalRate.finiteBeta (SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar p) p ⋯\n        w.length =\n      ↑w.length ∧\n    padicValRat p (Matrix.trace (List.map (SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar p) w).prod) =\n        ↑w.length + 1 ∧\n      padicValRat p (Matrix.det (List.map (SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar p) w).prod) =\n        ↑w.length * ↑p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.actual",
+        "SpectralCertificates.CriticalRate.beta_attained",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.CriticalRate.wordOrder",
+        "SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar",
+        "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_live",
+        "_private.SpectralCertificates.SpectralReduction.0.SpectralCertificates.SpectralReduction.ScalarTrace.prime_entry",
+        "_private.SpectralCertificates.SpectralReduction.0.SpectralCertificates.SpectralReduction.ScalarTrace.prime_product"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_trace_gap",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "SpectralReduction",
+      "file": "formal/SpectralCertificates/SpectralReduction.lean",
+      "lines": [
+        200,
+        210
+      ],
+      "statement_review": "For every positive length, the trace of the actual word gives a normalized order strictly above one, and its determinant gives exactly one.",
+      "elaborated_type": "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_trace_gap (p : ℕ) [hp : Fact (Nat.Prime p)]\n  (w : List (Fin 1)) (hw : 0 < w.length) :\n  1 <\n      ↑(padicValRat p\n            (Matrix.trace (List.map (SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar p) w).prod)) /\n        ↑w.length ∧\n    ↑(padicValRat p (Matrix.det (List.map (SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar p) w).prod)) /\n        (↑p * ↑w.length) =\n      1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar",
+        "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_live",
+        "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_profile"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_rate",
+      "contract_ids": [
+        "SC.04"
+      ],
+      "group": "SpectralReduction",
+      "file": "formal/SpectralCertificates/SpectralReduction.lean",
+      "lines": [
+        213,
+        231
+      ],
+      "statement_review": "The common real rates admitted by the family pIₚ are exactly the numbers at most one.",
+      "elaborated_type": "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_rate (p : ℕ) [hp : Fact (Nat.Prime p)] (a : ℝ) :\n  SpectralCertificates.CriticalRate.CommonRate (SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar p) p a ↔\n    a ≤ 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.CommonRate",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.actual",
+        "SpectralCertificates.SpectralReduction.ScalarTrace.primeScalar",
+        "_private.SpectralCertificates.SpectralReduction.0.SpectralCertificates.SpectralReduction.ScalarTrace.prime_entry",
+        "_private.SpectralCertificates.SpectralReduction.0.SpectralCertificates.SpectralReduction.ScalarTrace.prime_product"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEndpoint.RateImprovement.positive_block_gain",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEndpoint",
+      "file": "formal/SpectralCertificates/SpectralEndpoint.lean",
+      "lines": [
+        60,
+        93
+      ],
+      "statement_review": "When every m-letter word vanishes on the residue field, some common rational c>0 bounds the entry orders below by Nc on every word of length at least mN.",
+      "elaborated_type": "SpectralCertificates.SpectralEndpoint.RateImprovement.positive_block_gain.{u_1} {K : Type u_1} [Field K] {s d : ℕ}\n  (v : AddValuation K (WithTop ℚ)) (B : Fin s → Matrix (Fin d) (Fin d) ↥(SpectralCertificates.Switching.integers v))\n  (m : ℕ)\n  (vanish :\n    ∀ (w : List (Fin s)),\n      w.length = m →\n        (List.map (fun a => (B a).map ⇑(IsLocalRing.residue ↥(SpectralCertificates.Switching.integers v))) w).prod =\n          0) :\n  ∃ c,\n    0 < c ∧ ∀ (N : ℕ) (w : List (Fin s)), m * N ≤ w.length → ∀ (i j : Fin d), ↑(↑N * c) ≤ v ↑((List.map B w).prod i j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralReduction.nilpotent_residue_gain",
+        "SpectralCertificates.Switching.integers",
+        "_private.SpectralCertificates.SpectralEndpoint.0.SpectralCertificates.SpectralEndpoint.RateImprovement.finite_positive_floor",
+        "_private.SpectralCertificates.SpectralEndpoint.0.SpectralCertificates.SpectralEndpoint.RateImprovement.orderIdeal",
+        "_private.SpectralCertificates.SpectralEndpoint.0.SpectralCertificates.SpectralEndpoint.RateImprovement.orderIdeal_pow"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEndpoint.RateImprovement.nilpotent_improves_rate",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEndpoint",
+      "file": "formal/SpectralCertificates/SpectralEndpoint.lean",
+      "lines": [
+        116,
+        169
+      ],
+      "statement_review": "Joint residue vanishing at positive block length in a submitted integral chart makes a strictly smaller rational shift admissible for the original matrices.",
+      "elaborated_type": "SpectralCertificates.SpectralEndpoint.RateImprovement.nilpotent_improves_rate.{u_1} {K : Type u_1} [Field K] {s d : ℕ}\n  (v : AddValuation K (WithTop ℚ)) (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) [Fact (Nat.Prime p)]\n  (n : Fin s → ℤ) (t : ℚ) (ι : ℚ →+* K) (hi : ∀ (x : ℚ), v (ι x) = (SpectralCertificates.Switching.rationalOrder p) x)\n  (γ : Fin s → Kˣ) (hγ : ∀ (a : Fin s), v ↑(γ a) = ↑(t - ↑(n a) / ↑D)) (Q : (Matrix (Fin d) (Fin d) K)ˣ)\n  (B : Fin s → Matrix (Fin d) (Fin d) ↥(SpectralCertificates.Switching.integers v))\n  (chart :\n    ∀ (a : Fin s),\n      (B a).map ⇑(SpectralCertificates.Switching.integers v).subtype = ↑Q * ↑(γ a) • Matrix.map (A a) ⇑ι * Q.inv)\n  (m : ℕ) (hm : 0 < m)\n  (vanish :\n    ∀ (w : List (Fin s)),\n      w.length = m →\n        (List.map (fun a => (B a).map ⇑(IsLocalRing.residue ↥(SpectralCertificates.Switching.integers v))) w).prod =\n          0) :\n  ∃ ε, 0 < ε ∧ SpectralCertificates.CriticalRate.Admitted A p D n (t - ε)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Admitted",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.actual",
+        "SpectralCertificates.CriticalRate.shift",
+        "SpectralCertificates.CriticalRate.total",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.rationalOrder",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.letterMatrix",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.scalar",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.scalar_value",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.scaled_action",
+        "SpectralCertificates.SpectralEndpoint.RateImprovement.positive_block_gain",
+        "_private.SpectralCertificates.SpectralEndpoint.0.SpectralCertificates.SpectralEndpoint.RateImprovement.matrix_floor",
+        "_private.SpectralCertificates.SpectralEndpoint.0.SpectralCertificates.SpectralEndpoint.RateImprovement.matrix_product_floor"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEndpoint.RateImprovement.minimal_residue_survives",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEndpoint",
+      "file": "formal/SpectralCertificates/SpectralEndpoint.lean",
+      "lines": [
+        174,
+        190
+      ],
+      "statement_review": "In any normalized chart at an actual least rational shift, the residue family fails joint nilpotence.",
+      "elaborated_type": "SpectralCertificates.SpectralEndpoint.RateImprovement.minimal_residue_survives {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ)\n  (t : ℚ) (least : IsLeast {r | SpectralCertificates.CriticalRate.Admitted A p D n r} t)\n  (Q : (Matrix (Fin d) (Fin d) (SpectralCertificates.RamifiedValuation.RateField p D t))ˣ)\n  (B :\n    Fin s →\n      Matrix (Fin d) (Fin d)\n        ↥(SpectralCertificates.Switching.integers\n            (SpectralCertificates.RamifiedValuation.valuation p\n              (SpectralCertificates.RamifiedValuation.RateField p D t))))\n  (chart :\n    ∀ (a : Fin s),\n      (B a).map\n          ⇑(SpectralCertificates.Switching.integers\n                (SpectralCertificates.RamifiedValuation.valuation p\n                  (SpectralCertificates.RamifiedValuation.RateField p D t))).subtype =\n        ↑Q *\n            ↑(SpectralCertificates.RamifiedValuation.rateUnit p D hD t (n a)) •\n              Matrix.map (A a) ⇑(Rat.castHom (SpectralCertificates.RamifiedValuation.RateField p D t)) *\n          Q.inv)\n  (m : ℕ) (hm : 0 < m) :\n  ∃ w,\n    w.length = m ∧\n      (List.map\n            (fun a =>\n              (B a).map\n                ⇑(IsLocalRing.residue\n                    ↥(SpectralCertificates.Switching.integers\n                        (SpectralCertificates.RamifiedValuation.valuation p\n                          (SpectralCertificates.RamifiedValuation.RateField p D t)))))\n            w).prod ≠\n        0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Admitted",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.RamifiedValuation.RateField",
+        "SpectralCertificates.RamifiedValuation.fieldAtNumberField",
+        "SpectralCertificates.RamifiedValuation.rateUnit",
+        "SpectralCertificates.RamifiedValuation.rateUnit_value",
+        "SpectralCertificates.RamifiedValuation.valuation",
+        "SpectralCertificates.RamifiedValuation.valuation_rational",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.SpectralEndpoint.RateImprovement.nilpotent_improves_rate"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEndpoint.EndpointChart.normalized_word_valuation",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEndpoint",
+      "file": "formal/SpectralCertificates/SpectralEndpoint.lean",
+      "lines": [
+        211,
+        222
+      ],
+      "statement_review": "The valuation of each entry of the actual normalized matrix word equals the original rational entry order plus that word’s rational charge shift.",
+      "elaborated_type": "SpectralCertificates.SpectralEndpoint.EndpointChart.normalized_word_valuation {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ)\n  (t : ℚ) (w : List (Fin s)) (i j : Fin d) :\n  (SpectralCertificates.RamifiedValuation.valuation p (SpectralCertificates.RamifiedValuation.RateField p D t))\n      ((List.map (SpectralCertificates.SpectralEndpoint.EndpointChart.normalizedLetter A p D hD n t) w).prod i j) =\n    ↑(SpectralCertificates.CriticalRate.shift D n t w) +\n      (SpectralCertificates.Switching.rationalOrder p) (SpectralCertificates.CriticalRate.actual A w i j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.actual",
+        "SpectralCertificates.CriticalRate.shift",
+        "SpectralCertificates.RamifiedValuation.RateField",
+        "SpectralCertificates.RamifiedValuation.fieldAtNumberField",
+        "SpectralCertificates.RamifiedValuation.rateUnit",
+        "SpectralCertificates.RamifiedValuation.rateUnit_value",
+        "SpectralCertificates.RamifiedValuation.valuation",
+        "SpectralCertificates.RamifiedValuation.valuation_rational",
+        "SpectralCertificates.Switching.rationalOrder",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.letterMatrix",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.scalar",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.scalar_value",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.scaled_action",
+        "SpectralCertificates.SpectralEndpoint.EndpointChart.normalizedLetter"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEndpoint.EndpointChart.bounded_integral_chart",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEndpoint",
+      "file": "formal/SpectralCertificates/SpectralEndpoint.lean",
+      "lines": [
+        226,
+        273
+      ],
+      "statement_review": "Over a valued field with principal valuation ring and a positive-valued unit of the field, a bounded full matrix orbit lies in one simultaneous integral chart.",
+      "elaborated_type": "SpectralCertificates.SpectralEndpoint.EndpointChart.bounded_integral_chart.{u_1} {s d : ℕ} {K : Type u_1} [Field K]\n  (v : AddValuation K (WithTop ℚ)) [IsPrincipalIdealRing ↥(SpectralCertificates.Switching.integers v)]\n  (Y : Fin s → Matrix (Fin d) (Fin d) K) (π : Kˣ) (q : ℚ) (hq : 0 < q) (hπ : v ↑π = ↑q)\n  (bounded : SpectralCertificates.BoundedOrbitLattice.Bounded v Y 1) :\n  ∃ Q B, ∀ (a : Fin s), (B a).map ⇑(SpectralCertificates.Switching.integers v).subtype = ↑Q * Y a * Q.inv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BoundedOrbitLattice.Bounded",
+        "SpectralCertificates.BoundedOrbitLattice.exists_short_basis",
+        "SpectralCertificates.BoundedOrbitLattice.identity_seed_rank",
+        "SpectralCertificates.BoundedOrbitLattice.invariant",
+        "SpectralCertificates.BoundedOrbitLattice.orbit",
+        "SpectralCertificates.BoundedOrbitLattice.row",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.BoundedOrbitLattice.orbit._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEndpoint.EndpointChart.admitted_chart",
+      "contract_ids": [
+        "SC.01",
+        "SC.02"
+      ],
+      "group": "SpectralEndpoint",
+      "file": "formal/SpectralCertificates/SpectralEndpoint.lean",
+      "lines": [
+        277,
+        296
+      ],
+      "statement_review": "A rational shift admitted by the original rational matrix family gives a simultaneous integral chart over its specified ramified field.",
+      "elaborated_type": "SpectralCertificates.SpectralEndpoint.EndpointChart.admitted_chart {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ)\n  (t : ℚ) (admitted : SpectralCertificates.CriticalRate.Admitted A p D n t) :\n  ∃ Q B,\n    ∀ (a : Fin s),\n      (B a).map\n          ⇑(SpectralCertificates.Switching.integers\n                (SpectralCertificates.RamifiedValuation.valuation p\n                  (SpectralCertificates.RamifiedValuation.RateField p D t))).subtype =\n        ↑Q * SpectralCertificates.SpectralEndpoint.EndpointChart.normalizedLetter A p D hD n t a * Q.inv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BoundedOrbitLattice.Bounded",
+        "SpectralCertificates.BoundedOrbitLattice.row",
+        "SpectralCertificates.CriticalRate.Admitted",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.actual",
+        "SpectralCertificates.CriticalRate.shift",
+        "SpectralCertificates.RamifiedValuation.RateField",
+        "SpectralCertificates.RamifiedValuation.fieldAtNumberField",
+        "SpectralCertificates.RamifiedValuation.principal",
+        "SpectralCertificates.RamifiedValuation.valuation",
+        "SpectralCertificates.RamifiedValuation.valuation_prime",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.rationalOrder",
+        "SpectralCertificates.SpectralEndpoint.EndpointChart.bounded_integral_chart",
+        "SpectralCertificates.SpectralEndpoint.EndpointChart.normalizedLetter",
+        "SpectralCertificates.SpectralEndpoint.EndpointChart.normalized_word_valuation"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEndpoint.EndpointChart.source_endpoint_chart",
+      "contract_ids": [
+        "SC.01",
+        "SC.02",
+        "SC.03"
+      ],
+      "group": "SpectralEndpoint",
+      "file": "formal/SpectralCertificates/SpectralEndpoint.lean",
+      "lines": [
+        301,
+        317
+      ],
+      "statement_review": "For a live rational family and positive common denominator D the least shift has denominator at most Dd and an integral chart with non-jointly-nilpotent residue.",
+      "elaborated_type": "SpectralCertificates.SpectralEndpoint.EndpointChart.source_endpoint_chart {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ)\n  (nonzero : ¬∀ (w : List (Fin s)), w.length = d → (List.map A w).prod = 0) :\n  ∃ f,\n    f.den ≤ D * d ∧\n      IsLeast {t | SpectralCertificates.CriticalRate.Admitted A p D n t} f ∧\n        ∃ Q B,\n          (∀ (a : Fin s),\n              (B a).map\n                  ⇑(SpectralCertificates.Switching.integers\n                        (SpectralCertificates.RamifiedValuation.valuation p\n                          (SpectralCertificates.RamifiedValuation.RateField p D f))).subtype =\n                ↑Q * SpectralCertificates.SpectralEndpoint.EndpointChart.normalizedLetter A p D hD n f a * Q.inv) ∧\n            ¬∃ N,\n                ∀ (w : List (Fin s)),\n                  N ≤ w.length →\n                    (List.map\n                          (fun a =>\n                            (B a).map\n                              ⇑(IsLocalRing.residue\n                                  ↥(SpectralCertificates.Switching.integers\n                                      (SpectralCertificates.RamifiedValuation.valuation p\n                                        (SpectralCertificates.RamifiedValuation.RateField p D f)))))\n                          w).prod =\n                      0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Admitted",
+        "SpectralCertificates.CriticalRate.Chart",
+        "SpectralCertificates.CriticalRate.ChartAdmits",
+        "SpectralCertificates.CriticalRate.LongTag",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.RealAdmitted",
+        "SpectralCertificates.CriticalRate.Valid",
+        "SpectralCertificates.CriticalRate.coordinate",
+        "SpectralCertificates.CriticalRate.cut",
+        "SpectralCertificates.CriticalRate.source_critical",
+        "SpectralCertificates.RamifiedValuation.RateField",
+        "SpectralCertificates.RamifiedValuation.fieldAtNumberField",
+        "SpectralCertificates.RamifiedValuation.valuation",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.SpectralEndpoint.EndpointChart.admitted_chart",
+        "SpectralCertificates.SpectralEndpoint.EndpointChart.normalizedLetter",
+        "SpectralCertificates.SpectralEndpoint.RateImprovement.minimal_residue_survives",
+        "SpectralCertificates.SpectralEndpoint.EndpointChart.source_endpoint_chart._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEndpoint.coefficient_slack",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEndpoint",
+      "file": "formal/SpectralCertificates/SpectralEndpoint.lean",
+      "lines": [
+        344,
+        375
+      ],
+      "statement_review": "In a submitted simultaneous chart with the specified valuations, the slack for each nonzero source characteristic coefficient is nonnegative and vanishes exactly when its integral coefficient is a unit.",
+      "elaborated_type": "SpectralCertificates.SpectralEndpoint.coefficient_slack.{u_1, u_2} {K : Type u_1} {ι : Type u_2} [Field K] {d : ℕ}\n  (v : AddValuation K (WithTop ℚ)) (emb : ℚ →+* K) (p : ℕ) [Fact (Nat.Prime p)]\n  (rational : ∀ (x : ℚ), v (emb x) = (SpectralCertificates.Switching.rationalOrder p) x)\n  (A : ι → Matrix (Fin d) (Fin d) ℚ) (B : ι → Matrix (Fin d) (Fin d) ↥(SpectralCertificates.Switching.integers v))\n  (q : ι → K) (c : ι → ℚ) (cost : ∀ (a : ι), v (q a) = ↑(c a)) (Q : (Matrix (Fin d) (Fin d) K)ˣ)\n  (chart :\n    ∀ (a : ι),\n      (B a).map ⇑(algebraMap (↥(SpectralCertificates.Switching.integers v)) K) = ↑Q * q a • (A a).map ⇑emb * Q.inv)\n  (w : List ι) (k : ℕ) (hk : k ≤ d) (nz : (List.map A w).prod.charpoly.coeff (d - k) ≠ 0) :\n  let slack := ↑(padicValRat p ((List.map A w).prod.charpoly.coeff (d - k))) + ↑k * (List.map c w).sum;\n  0 ≤ slack ∧ (IsUnit ((List.map B w).prod.charpoly.coeff (d - k)) ↔ slack = 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralReduction.chart_word_coefficient",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.mem_integers",
+        "SpectralCertificates.Switching.rationalOrder",
+        "_private.SpectralCertificates.SpectralEndpoint.0.SpectralCertificates.SpectralEndpoint.integral_unit_order",
+        "_private.SpectralCertificates.SpectralEndpoint.0.SpectralCertificates.SpectralEndpoint.scalar_sum"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.real_halfspaces",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        47,
+        63
+      ],
+      "statement_review": "Agreement of rational-source admission with the short inequalities at rational queries extends to every real query by closedness and downward monotonicity.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.real_halfspaces {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) [Fact (Nat.Prime p)]\n  (bridge :\n    ∀ (r : Fin s → ℚ),\n      (SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => ↑(r i)) ↔\n        SpectralCertificates.SpectralEnvelope.ShortTests A p fun i => ↑(r i))\n  (q : Fin s → ℝ) :\n  SpectralCertificates.CriticalRate.VectorAdmitted A p q ↔ SpectralCertificates.SpectralEnvelope.ShortTests A p q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.CriticalRate.chartUnion",
+        "SpectralCertificates.CriticalRate.convex_downward_rates",
+        "SpectralCertificates.CriticalRate.source_vector_region",
+        "SpectralCertificates.SpectralEnvelope.ShortTests",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.charge_mono",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.continuous_charge",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.rational_below"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.mem_indices",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        89,
+        95
+      ],
+      "statement_review": "The finite index set consists exactly of nonempty words through length d² paired with positive indices at most d having nonzero source coefficient.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.mem_indices {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (z : SpectralCertificates.SpectralEnvelope.WordIndex s) :\n  z ∈ SpectralCertificates.SpectralEnvelope.indices A ↔\n    (0 < z.1.length ∧ z.1.length ≤ d ^ 2) ∧\n      (0 < z.2 ∧ z.2 ≤ d) ∧ SpectralCertificates.SpectralEnvelope.coefficient A z ≠ 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.shortWords",
+        "SpectralCertificates.SpectralEnvelope.mem_indices._proof_1",
+        "SpectralCertificates.SpectralEnvelope.mem_indices._proof_2",
+        "SpectralCertificates.SpectralEnvelope.mem_indices._proof_3"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.attained",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        116,
+        118
+      ],
+      "statement_review": "For any real query on a nonempty finite system, one of its actual word/coefficient pairs attains the maximum.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.attained {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ)\n  (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (q : Fin s → ℝ) :\n  ∃ z ∈ SpectralCertificates.SpectralEnvelope.indices A,\n    SpectralCertificates.SpectralEnvelope.excess A p live q = SpectralCertificates.SpectralEnvelope.piece A p z q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.piece"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.shift_tests",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        132,
+        139
+      ],
+      "statement_review": "Uniformly shifting all coordinates by t makes the short inequalities hold exactly when t is at least their finite excess.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.shift_tests {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (q : Fin s → ℝ) (t : ℝ) :\n  (SpectralCertificates.SpectralEnvelope.ShortTests A p fun a => q a - t) ↔\n    SpectralCertificates.SpectralEnvelope.excess A p live q ≤ t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.SpectralEnvelope.ShortTests",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.mem_indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.charge_shift",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.test_indices",
+        "SpectralCertificates.SpectralEnvelope.excess.eq_1",
+        "SpectralCertificates.SpectralEnvelope.piece.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.source_excess",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        142,
+        149
+      ],
+      "statement_review": "Given rational-query equivalence, the excess is the least real shift admitted by the original family at any query with a nonempty spectral system.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.source_excess {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) [Fact (Nat.Prime p)]\n  (bridge :\n    ∀ (r : Fin s → ℚ),\n      (SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => ↑(r i)) ↔\n        SpectralCertificates.SpectralEnvelope.ShortTests A p fun i => ↑(r i))\n  (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (q : Fin s → ℝ) :\n  (∀ (t : ℝ),\n      (SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => q i - t) ↔\n        SpectralCertificates.SpectralEnvelope.excess A p live q ≤ t) ∧\n    IsLeast {t | SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => q i - t}\n      (SpectralCertificates.SpectralEnvelope.excess A p live q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.SpectralEnvelope.ShortTests",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.real_halfspaces",
+        "SpectralCertificates.SpectralEnvelope.shift_tests"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.empty_iff_jointly_nilpotent",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        153,
+        167
+      ],
+      "statement_review": "Under the rational-query equivalence, the index set is empty exactly when all d-letter source words vanish.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.empty_iff_jointly_nilpotent {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)]\n  (bridge :\n    ∀ (r : Fin s → ℚ),\n      (SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => ↑(r i)) ↔\n        SpectralCertificates.SpectralEnvelope.ShortTests A p fun i => ↑(r i)) :\n  SpectralCertificates.SpectralEnvelope.indices A = ∅ ↔ ∀ (w : List (Fin s)), w.length = d → (List.map A w).prod = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.all_rates_iff_nilpotent",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.SpectralEnvelope.ShortTests",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.real_halfspaces",
+        "SpectralCertificates.SpectralEnvelope.source_excess",
+        "SpectralCertificates.SpectralEnvelope.empty_iff_jointly_nilpotent._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.simplex_piece",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        184,
+        200
+      ],
+      "statement_review": "Each affine form has slope given by its word’s normalized letter counts, with nonnegative coordinates summing to one.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.simplex_piece {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) {z : SpectralCertificates.SpectralEnvelope.WordIndex s}\n  (hz : z ∈ SpectralCertificates.SpectralEnvelope.indices A) :\n  (∀ (i : Fin s), 0 ≤ SpectralCertificates.SpectralEnvelope.slope z i) ∧\n    ∑ i, SpectralCertificates.SpectralEnvelope.slope z i = 1 ∧\n      ∀ (q : Fin s → ℝ),\n        SpectralCertificates.SpectralEnvelope.piece A p z q =\n          ∑ i, SpectralCertificates.SpectralEnvelope.slope z i * q i -\n            ↑(padicValRat p (SpectralCertificates.SpectralEnvelope.coefficient A z)) / ↑z.2 / ↑z.1.length",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.mem_indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "SpectralCertificates.SpectralEnvelope.slope",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.charge_sum",
+        "SpectralCertificates.SpectralEnvelope.simplex_piece._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.active_cell_cover",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        226,
+        249
+      ],
+      "statement_review": "The regions where a particular word/coefficient pair attains the maximum are closed convex sets covering all queries, with its exact affine formula throughout each region.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.active_cell_cover {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) :\n  ⋃ z, SpectralCertificates.SpectralEnvelope.activeCell A p ↑z = Set.univ ∧\n    ∀ z ∈ SpectralCertificates.SpectralEnvelope.indices A,\n      IsClosed (SpectralCertificates.SpectralEnvelope.activeCell A p z) ∧\n        Convex ℝ (SpectralCertificates.SpectralEnvelope.activeCell A p z) ∧\n          Set.EqOn (SpectralCertificates.SpectralEnvelope.excess A p live)\n            (SpectralCertificates.SpectralEnvelope.piece A p z) (SpectralCertificates.SpectralEnvelope.activeCell A p z)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.activeCell",
+        "SpectralCertificates.SpectralEnvelope.attained",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.continuous_charge",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.piece_mix"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.convex_excess",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        252,
+        260
+      ],
+      "statement_review": "The actual finite maximum of the spectral affine forms is convex on all real weight vectors.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.convex_excess {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) :\n  ConvexOn ℝ Set.univ (SpectralCertificates.SpectralEnvelope.excess A p live)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.piece_mix"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.excess_shift",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        270,
+        280
+      ],
+      "statement_review": "Subtracting t from each letter weight subtracts exactly t from the excess.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.excess_shift {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (q : Fin s → ℝ) (t : ℝ) :\n  (SpectralCertificates.SpectralEnvelope.excess A p live fun a => q a - t) =\n    SpectralCertificates.SpectralEnvelope.excess A p live q - t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.attained",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.piece_shift"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.lipschitz_excess",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        284,
+        306
+      ],
+      "statement_review": "The absolute change in the spectral excess is bounded by the sup-norm distance between the real queries.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.lipschitz_excess {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) :\n  LipschitzWith 1 (SpectralCertificates.SpectralEnvelope.excess A p live)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.excess_shift",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.charge_mono",
+        "SpectralCertificates.SpectralEnvelope.lipschitz_excess._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.critical_spectral_attainment",
+      "contract_ids": [
+        "SC.02",
+        "SC.03"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        317,
+        352
+      ],
+      "statement_review": "For a live source with rational charges, a least shift of denominator at most Dd makes every surviving coefficient slack nonnegative and gives exact equality for an actual short word and positive coefficient index.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.critical_spectral_attainment {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ)\n  (live : ¬∀ (w : List (Fin s)), w.length = d → (List.map A w).prod = 0) :\n  ∃ f,\n    f.den ≤ D * d ∧\n      IsLeast {t | SpectralCertificates.CriticalRate.Admitted A p D n t} f ∧\n        (∀ (w : List (Fin s)),\n            ∀ k ≤ d,\n              (Matrix.charpoly (List.map A w).prod).coeff (d - k) ≠ 0 →\n                0 ≤\n                  ↑(padicValRat p ((Matrix.charpoly (List.map A w).prod).coeff (d - k))) +\n                    ↑k * SpectralCertificates.CriticalRate.shift D n f w) ∧\n          ∃ w k,\n            0 < w.length ∧\n              w.length ≤ d ^ 2 ∧\n                0 < k ∧\n                  k ≤ d ∧\n                    (Matrix.charpoly (List.map A w).prod).coeff (d - k) ≠ 0 ∧\n                      ↑(padicValRat p ((Matrix.charpoly (List.map A w).prod).coeff (d - k))) +\n                          ↑k * SpectralCertificates.CriticalRate.shift D n f w =\n                        0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Admitted",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.shift",
+        "SpectralCertificates.RamifiedValuation.RateField",
+        "SpectralCertificates.RamifiedValuation.fieldAtNumberField",
+        "SpectralCertificates.RamifiedValuation.rateUnit",
+        "SpectralCertificates.RamifiedValuation.rateUnit_value",
+        "SpectralCertificates.RamifiedValuation.valuation",
+        "SpectralCertificates.RamifiedValuation.valuation_rational",
+        "SpectralCertificates.SpectralEndpoint.coefficient_slack",
+        "SpectralCertificates.SpectralReduction.chart_unit_witness",
+        "SpectralCertificates.Switching.integers",
+        "_private.SpectralCertificates.SpectralEndpoint.0.SpectralCertificates.SpectralEndpoint.rational_cost",
+        "SpectralCertificates.SpectralEndpoint.EndpointChart.normalizedLetter",
+        "SpectralCertificates.SpectralEndpoint.EndpointChart.source_endpoint_chart"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.rational_halfspaces",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        355,
+        398
+      ],
+      "statement_review": "For any finite rational matrix family at a prime, rational weight admission is equivalent to all short spectral inequalities of that very family.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.rational_halfspaces {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)] (r : Fin s → ℚ) :\n  (SpectralCertificates.CriticalRate.VectorAdmitted A p fun a => ↑(r a)) ↔\n    SpectralCertificates.SpectralEnvelope.ShortTests A p fun a => ↑(r a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Admitted",
+        "SpectralCertificates.CriticalRate.Chart",
+        "SpectralCertificates.CriticalRate.ChartAdmits",
+        "SpectralCertificates.CriticalRate.LongTag",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.RealAdmitted",
+        "SpectralCertificates.CriticalRate.Valid",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.all_rates_iff_nilpotent",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.CriticalRate.coordinate",
+        "SpectralCertificates.CriticalRate.cut",
+        "SpectralCertificates.CriticalRate.eventual_zero_iff_length_d",
+        "SpectralCertificates.CriticalRate.shift",
+        "SpectralCertificates.CriticalRate.shifted_vector_iff",
+        "SpectralCertificates.CriticalRate.source_critical",
+        "SpectralCertificates.CriticalRate.total",
+        "SpectralCertificates.SpectralEnvelope.ShortTests",
+        "SpectralCertificates.SpectralEnvelope.critical_spectral_attainment",
+        "SpectralCertificates.SpectralWords.short_spectral_word",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.common_denominator",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.rational_charge",
+        "SpectralCertificates.SpectralEnvelope.rational_halfspaces._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.spectral_halfspaces",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        402,
+        404
+      ],
+      "statement_review": "For every real weight vector at any prime, the original family admits the vector exactly when every nonzero characteristic coefficient through the d² word horizon satisfies its inequality.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.spectral_halfspaces {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)] (q : Fin s → ℝ) :\n  SpectralCertificates.CriticalRate.VectorAdmitted A p q ↔ SpectralCertificates.SpectralEnvelope.ShortTests A p q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.SpectralEnvelope.ShortTests",
+        "SpectralCertificates.SpectralEnvelope.rational_halfspaces",
+        "SpectralCertificates.SpectralEnvelope.real_halfspaces"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.finite_spectral_excess",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        408,
+        412
+      ],
+      "statement_review": "For every real query on a nonempty spectral system the finite maximum is the least uniform shift admitted by the original family, and all shifts above it are admitted.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.finite_spectral_excess {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)]\n  (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (q : Fin s → ℝ) :\n  (∀ (t : ℝ),\n      (SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => q i - t) ↔\n        SpectralCertificates.SpectralEnvelope.excess A p live q ≤ t) ∧\n    IsLeast {t | SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => q i - t}\n      (SpectralCertificates.SpectralEnvelope.excess A p live q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.rational_halfspaces",
+        "SpectralCertificates.SpectralEnvelope.source_excess"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SpectralEnvelope.empty_spectral_system",
+      "contract_ids": [
+        "SC.02"
+      ],
+      "group": "SpectralEnvelope",
+      "file": "formal/SpectralCertificates/SpectralEnvelope.lean",
+      "lines": [
+        414,
+        416
+      ],
+      "statement_review": "At any prime the short spectral system is empty exactly when every length-d word in the original family vanishes.",
+      "elaborated_type": "SpectralCertificates.SpectralEnvelope.empty_spectral_system {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)] :\n  SpectralCertificates.SpectralEnvelope.indices A = ∅ ↔ ∀ (w : List (Fin s)), w.length = d → (List.map A w).prod = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.empty_iff_jointly_nilpotent",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.rational_halfspaces"
       ]
     },
     {

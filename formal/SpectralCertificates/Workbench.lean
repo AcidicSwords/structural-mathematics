@@ -52,3 +52,7 @@ import SpectralCertificates.HamiltonianAggregate
 import SpectralCertificates.FormalMagnitude
 import SpectralCertificates.KroneckerIdentity
 import SpectralCertificates.SignedCircuit
+import SpectralCertificates.SpectralWords
+import SpectralCertificates.SpectralReduction
+import SpectralCertificates.SpectralEndpoint
+import SpectralCertificates.SpectralEnvelope

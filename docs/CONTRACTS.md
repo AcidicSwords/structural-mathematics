@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 759 named Lean theorems mapped to 55 records. A fresh Lean environment rechecked 4263 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 804 named Lean theorems mapped to 57 records. A fresh Lean environment rechecked 4397 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-34 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+35 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -165,25 +165,27 @@ Checked proofs include [exists_short_basis](../formal/SpectralCertificates/Bound
 
 ### SC.02 · Finite spectral half-spaces and the critical excess function
 
-**Source only.** Prove the short spectral witness and all finite half-space and critical-excess conclusions under the non-Archimedean hypotheses.
+**Principal statement checked.** The stated real finite halfspaces, the attained critical excess, its simplex slopes, closed affine cells, convexity, and sup-norm Lipschitz bound are proved for the original rational matrix family at every prime. The nilpotent and empty cases are included. The finite inequalities use the manuscript’s characteristic-coefficient definition of the spectral rate. Identifying this quantity with an eigenvalue valuation in an algebraic extension is a separate statement.
 
 [Written statement and proof, lines 32–51](../research/spectral_certificates/math/THEORY.md?plain=1#L32-L51)
 Registered prerequisites include SC.01.
+Checked proofs include [short_spectral_word](../formal/SpectralCertificates/SpectralWords.lean#L483) · [source_endpoint_chart](../formal/SpectralCertificates/SpectralEndpoint.lean#L301) · [simplex_piece](../formal/SpectralCertificates/SpectralEnvelope.lean#L184) · [active_cell_cover](../formal/SpectralCertificates/SpectralEnvelope.lean#L226) · [convex_excess](../formal/SpectralCertificates/SpectralEnvelope.lean#L252) · [lipschitz_excess](../formal/SpectralCertificates/SpectralEnvelope.lean#L284) · [critical_spectral_attainment](../formal/SpectralCertificates/SpectralEnvelope.lean#L317) · [spectral_halfspaces](../formal/SpectralCertificates/SpectralEnvelope.lean#L402) · [finite_spectral_excess](../formal/SpectralCertificates/SpectralEnvelope.lean#L408) · [empty_spectral_system](../formal/SpectralCertificates/SpectralEnvelope.lean#L414).
 
 ### SC.03 · Exact critical value, supporting inequality and attaining-word certificate
 
-**Partial.** The homogeneous continuation preserves an already certified finite-query spectral word if the finite word representation and rate bounds are supplied. Exact acquisition of the active supporting inequality and the essential attaining word from the input matrices remains open.
+**Partial.** At every rational query a live family has an actual short word and nonzero coefficient realizing the least critical shift. The denominator bound and the simultaneous integral chart are proved. The proof of two-value active-normal extraction is being developed separately. Bit complexity and the executable acquisition and certificate-checking procedures have separate obligations.
 
 [Written statement and proof, lines 52–65](../research/spectral_certificates/math/THEORY.md?plain=1#L52-L65)
 Registered prerequisites include SC.01, SC.02.
-Checked proofs include [inactive_cannot_win](../formal/SpectralCertificates/Core.lean#L60) · [matching_bounds](../formal/SpectralCertificates/Core.lean#L66) · [separates](../formal/SpectralCertificates/Core.lean#L70) · [word_family_bounds](../formal/SpectralCertificates/HomogeneousOracle.lean#L389) · [word_oracle](../formal/SpectralCertificates/HomogeneousOracle.lean#L418).
+Checked proofs include [inactive_cannot_win](../formal/SpectralCertificates/Core.lean#L60) · [matching_bounds](../formal/SpectralCertificates/Core.lean#L66) · [separates](../formal/SpectralCertificates/Core.lean#L70) · [word_family_bounds](../formal/SpectralCertificates/HomogeneousOracle.lean#L389) · [word_oracle](../formal/SpectralCertificates/HomogeneousOracle.lean#L418) · [source_endpoint_chart](../formal/SpectralCertificates/SpectralEndpoint.lean#L301) · [critical_spectral_attainment](../formal/SpectralCertificates/SpectralEnvelope.lean#L317).
 
 ### SC.04 · Trace-only separation and the small-characteristic obstruction
 
-**Source only.** Establish the complete trace-separation criterion and verify its small-characteristic obstruction.
+**Partial.** The original pIₚ family has exact optimal rate one at every prime, its order-n+1 traces never attain this rate at finite positive length, and its determinants attain it. The full large-prime trace test, bounded all-prime zero-rate trace test and exterior-power method require separate proofs.
 
 [Written statement and proof, lines 66–75](../research/spectral_certificates/math/THEORY.md?plain=1#L66-L75)
 Registered prerequisites include SC.02, SC.03.
+Checked proofs include [prime_scalar_live](../formal/SpectralCertificates/SpectralReduction.lean#L164) · [prime_scalar_profile](../formal/SpectralCertificates/SpectralReduction.lean#L185) · [prime_scalar_trace_gap](../formal/SpectralCertificates/SpectralReduction.lean#L200) · [prime_scalar_rate](../formal/SpectralCertificates/SpectralReduction.lean#L213).
 
 ### SC.05 · One prime-independent count-graded chart
 
