@@ -624,7 +624,7 @@ Checked proofs include [nonzero_convolution](../formal/SpectralCertificates/Comp
 **Principal statement checked.** The canonical attained-behavior representation, unique surjective factorization from every exact realization, finite-state cardinal bound and finite-realization equivalence are checked. An executable procedure to acquire the behavioral range and a general optimization of program length or runtime are not asserted.
 
 [Written statement and proof, lines 28–86](../math/OBSERVATION.md?plain=1#L28-L86)
-Checked proofs include [canonicalFactor_surjective](../formal/SpectralCertificates/ContextualObservation.lean#L100) · [canonicalFactor_unique](../formal/SpectralCertificates/ContextualObservation.lean#L108) · [finite_realization_iff](../formal/SpectralCertificates/ContextualObservation.lean#L140).
+Checked proofs include [canonicalFactor_surjective](../formal/SpectralCertificates/ContextualObservation.lean#L100) · [canonicalFactor_unique](../formal/SpectralCertificates/ContextualObservation.lean#L108) · [finite_realization_iff](../formal/SpectralCertificates/ContextualObservation.lean#L140) · [minimal](../formal/SpectralCertificates/PrecisionQuotient.lean#L113).
 
 ### CO.02 · Finite-horizon closure, continuous observations, and completion
 
@@ -640,7 +640,7 @@ Checked proofs include [plateau_exact](../formal/SpectralCertificates/Contextual
 
 [Written statement and proof, lines 154–216](../math/OBSERVATION.md?plain=1#L154-L216)
 Registered prerequisites include RR.01.
-Checked proofs include [uniform_ideal_transfer](../formal/SpectralCertificates/ObservableSpan.lean#L37) · [uniform_future_horizon](../formal/SpectralCertificates/ObservableSpan.lean#L141) · [accepted_canonical](../formal/SpectralCertificates/CompilerCertificate.lean#L239).
+Checked proofs include [uniform_ideal_transfer](../formal/SpectralCertificates/ObservableSpan.lean#L37) · [uniform_future_horizon](../formal/SpectralCertificates/ObservableSpan.lean#L141) · [actual_future_horizon](../formal/SpectralCertificates/DetectorLattice.lean#L116) · [exists_short_basis](../formal/SpectralCertificates/TaggedDetectors.lean#L27) · [accepted_canonical](../formal/SpectralCertificates/CompilerCertificate.lean#L239).
 
 ### CO.04 · Exact DVR precision quotients, Smith counts, and a worked system
 
@@ -648,7 +648,7 @@ Checked proofs include [uniform_ideal_transfer](../formal/SpectralCertificates/O
 
 [Written statement and proof, lines 217–339](../math/OBSERVATION.md?plain=1#L217-L339)
 Registered prerequisites include CO.01, CO.03.
-Checked proofs include [accepted_count](../formal/SpectralCertificates/CompilerCertificate.lean#L292) · [accepted_observation_classes](../formal/SpectralCertificates/CompilerCertificate.lean#L314).
+Checked proofs include [quotient_eq_iff_future](../formal/SpectralCertificates/PrecisionQuotient.lean#L57) · [carrier_count_exists](../formal/SpectralCertificates/PrecisionCardinality.lean#L244) · [checked_carrier_count](../formal/SpectralCertificates/PrecisionCardinality.lean#L255) · [accepted_count](../formal/SpectralCertificates/CompilerCertificate.lean#L292) · [accepted_observation_classes](../formal/SpectralCertificates/CompilerCertificate.lean#L314).
 
 ### CO.05 · Effective finite observations, eventual constancy, and undecidability
 

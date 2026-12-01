@@ -1,0 +1,52 @@
+SpectralCertificates.ResearchPlanCertificate.plan_sound (request capability model proposal : String)
+  (h : SpectralCertificates.ResearchPlanCertificate.PlanAccepted request capability model proposal) :
+  SpectralCertificates.ResearchPlanCertificate.ParsedVerdict request capability model proposal
+'SpectralCertificates.ResearchPlanCertificate.plan_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.alphabet_sound (p : ℕ)
+  (u : SpectralCertificates.CompilerCertificate.Uncertainty) (a : SpectralCertificates.CompilerCertificate.Alphabet)
+  (h : SpectralCertificates.CompilerCertificate.AlphabetOK p u a) :
+  SpectralCertificates.CompilerCertificate.AlphabetConclusion p u a
+'SpectralCertificates.CompilerCertificate.alphabet_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.codes_sound (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate) (q : SpectralCertificates.CompilerCertificate.Query)
+  (codes : SpectralCertificates.CompilerCertificate.Codes)
+  (accepted : SpectralCertificates.CompilerCertificate.Accepted s c)
+  (queryProof : SpectralCertificates.CompilerCertificate.QueryAccepted s c q)
+  (h : SpectralCertificates.CompilerCertificate.CodesOK s c q codes) :
+  SpectralCertificates.CompilerCertificate.CodesConclusion s c q codes
+'SpectralCertificates.CompilerCertificate.codes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.accepted_canonical (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate)
+  (h : SpectralCertificates.CompilerCertificate.Accepted s c) :
+  SpectralCertificates.CompilerCertificate.Conclusion (ZMod s.modulus) s c
+    (SpectralCertificates.CompilerCertificate.Entry.fraction s.modulus)
+'SpectralCertificates.CompilerCertificate.accepted_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.accepted_count (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate)
+  (h : SpectralCertificates.CompilerCertificate.Accepted s c) :
+  let M :=
+    SpectralCertificates.CompilerCertificate.interpret
+      (SpectralCertificates.CompilerCertificate.Entry.residue s.modulus) s c;
+  Nat.card { z // ∃ x, Matrix.vecMul x M.P = z } =
+    s.prime ^ ∑ i, (s.precision - SpectralCertificates.CompilerCertificate.exponent c i)
+'SpectralCertificates.CompilerCertificate.accepted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CompilerCertificate.accepted_observation_classes
+  (s : SpectralCertificates.CompilerCertificate.Source) (c : SpectralCertificates.CompilerCertificate.Certificate)
+  (h : SpectralCertificates.CompilerCertificate.Accepted s c) :
+  Nat.card (Quotient (Setoid.ker (SpectralCertificates.CompilerCertificate.sourceObservations s))) =
+    s.prime ^ ∑ i, (s.precision - SpectralCertificates.CompilerCertificate.exponent c i)
+'SpectralCertificates.CompilerCertificate.accepted_observation_classes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.CompilerCertificate.query_sound (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate) (q : SpectralCertificates.CompilerCertificate.Query)
+  (h : SpectralCertificates.CompilerCertificate.Accepted s c)
+  (hq : SpectralCertificates.CompilerCertificate.QueryAccepted s c q) :
+  SpectralCertificates.CompilerCertificate.QueryConclusion s c q
+'SpectralCertificates.CompilerCertificate.query_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

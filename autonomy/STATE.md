@@ -2,7 +2,7 @@
 
 ## Current position
 
-19 of 20 required tasks have current evidence. The latest verified task is `lifecycle_benchmarks`. The next task is `campaign_release`.
+20 of 20 required tasks have current evidence. The latest verified task is `campaign_release`. See the release review for the final status.
 
 Work on `research/operator-observation` starts from public main at `40b196ca7e1fddf12b9b2406ef10e874c71c9b49`, which contains the required baseline `92c5680ffe010ec4654631b7dacca86b510c63b1`. The release verifier checked all 166 original files. The pinned Lean, Mathlib and SymPy versions are unchanged.
 
@@ -27,13 +27,14 @@ Work on `research/operator-observation` starts from public main at `40b196ca7e1f
 - **compiler_checker**. Implemented source-bound Lean replay of rational matrix certificates, finite-precision all-word observations, actual state counts, ground queries and independently chosen rectangular affine uncertainty at every precision. [Record](records/compiler_checker.json)
 - **compiler_integration**. Joined exact construction, source-bound certificate replay, compact Smith-coordinate execution and a second checked replay of the submitted state, word and output. [Record](records/compiler_integration.json)
 - **lifecycle_benchmarks**. Measured construction, kernel replay, retained queries, richer probes, invalid certificates and repairs on the exact same inputs. Retained two-mode execution was faster on the measured batch, while the rectangular observation was slower; the analytic unrestricted-entry RS.04 method was fastest on the square workload. [Record](records/lifecycle_benchmarks.json)
+- **campaign_release**. Released the checked compiler for explicit prime-integral rational observation systems and optional independent rectangular full-matrix uncertainty, with reproducible construction, source-bound replay, exact arithmetic, scoped counterexamples and workload measurements. [Record](records/campaign_release.json)
 
 ## Evidence and continuation
 
-The retained record uses five repetitions of in-process arithmetic and one of each kernel path. It checks 4,096 and 64 states, all 64 one-row rectangular probes, a two-row breaker, 128 queries per observation source and four square strengths. A temporary fresh run compares exact outcomes and input digests separately from timing variability.
+The release gate ran from an independent checkout with its own project build and pinned dependencies. Both examples were replayed there, including a state with coordinate 1/3. The evidence binds accepted soundness statements, a global price lower bound, the supported finite arithmetic domain, and the all-initial-states image. Optional completion, spectral, graph and geometry obligations retain their own frontier status.
 
-The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/compiler-benchmarks/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
+The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/compiler-release/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
 
-Reproduce both examples and the full regression and axiom gate from the independent clean checkout, reconcile current proof scopes and finalize the required release.
+The required campaign is closed at its declared arithmetic and observation scope. The four optional frontiers retain their written acceptance conditions.
 
 Run `python tools/research.py check` and `python tools/research.py next` for the live task and its criteria. The four optional frontiers remain separately scheduled.
