@@ -1787,6 +1787,71 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.TraceSearch.replayed_cut
 #print axioms SpectralCertificates.TraceSearch.replayed_cut
 
+#check SpectralCertificates.ClearedWords.canonical_clearing
+#print axioms SpectralCertificates.ClearedWords.canonical_clearing
+#check SpectralCertificates.ClearedWords.trace_normalization
+#print axioms SpectralCertificates.ClearedWords.trace_normalization
+#check SpectralCertificates.ClearedWords.trace_zero_iff
+#print axioms SpectralCertificates.ClearedWords.trace_zero_iff
+#check SpectralCertificates.ClearedWords.order_normalization
+#print axioms SpectralCertificates.ClearedWords.order_normalization
+#check SpectralCertificates.ClearedWords.normalized_coefficient_order
+#print axioms SpectralCertificates.ClearedWords.normalized_coefficient_order
+#check SpectralCertificates.ClearedWords.coefficient_recovery
+#print axioms SpectralCertificates.ClearedWords.coefficient_recovery
+#check SpectralCertificates.ClearedWords.empty_trace
+#print axioms SpectralCertificates.ClearedWords.empty_trace
+#check SpectralCertificates.ClearedWords.degree_zero_trace
+#print axioms SpectralCertificates.ClearedWords.degree_zero_trace
+#check SpectralCertificates.ClearedWords.above_dimension_trace
+#print axioms SpectralCertificates.ClearedWords.above_dimension_trace
+#check SpectralCertificates.GradedLayers.layer_zero
+#print axioms SpectralCertificates.GradedLayers.layer_zero
+#check SpectralCertificates.GradedLayers.layer_rec
+#print axioms SpectralCertificates.GradedLayers.layer_rec
+#check SpectralCertificates.GradedLayers.layer_basis
+#print axioms SpectralCertificates.GradedLayers.layer_basis
+#check SpectralCertificates.GradedLayers.spanning_trace_ideal
+#print axioms SpectralCertificates.GradedLayers.spanning_trace_ideal
+#check SpectralCertificates.GradedLayers.visible_iff_word
+#print axioms SpectralCertificates.GradedLayers.visible_iff_word
+#check SpectralCertificates.GradedLayers.suffix_step
+#print axioms SpectralCertificates.GradedLayers.suffix_step
+#check SpectralCertificates.GradedLayers.descent_sound
+#print axioms SpectralCertificates.GradedLayers.descent_sound
+#check SpectralCertificates.GradedLayers.modular_descent
+#print axioms SpectralCertificates.GradedLayers.modular_descent
+#check SpectralCertificates.GradedLayers.unattained_trace_content
+#print axioms SpectralCertificates.GradedLayers.unattained_trace_content
+#check SpectralCertificates.PrimeChart.content_divisibility
+#print axioms SpectralCertificates.PrimeChart.content_divisibility
+#check SpectralCertificates.PrimeChart.content_zero
+#print axioms SpectralCertificates.PrimeChart.content_zero
+#check SpectralCertificates.PrimeChart.content_minimum
+#print axioms SpectralCertificates.PrimeChart.content_minimum
+#check SpectralCertificates.PrimeChart.mem_keys
+#print axioms SpectralCertificates.PrimeChart.mem_keys
+#check SpectralCertificates.PrimeChart.count_layers
+#print axioms SpectralCertificates.PrimeChart.count_layers
+#check SpectralCertificates.PrimeChart.count_chart
+#print axioms SpectralCertificates.PrimeChart.count_chart
+#check SpectralCertificates.PrimeChart.universal_chart
+#print axioms SpectralCertificates.PrimeChart.universal_chart
+#check SpectralCertificates.PrimeChart.large_prime_chart
+#print axioms SpectralCertificates.PrimeChart.large_prime_chart
+#check SpectralCertificates.PrimeChart.exceptional_positive
+#print axioms SpectralCertificates.PrimeChart.exceptional_positive
+#check SpectralCertificates.PrimeChart.generic_cuts
+#print axioms SpectralCertificates.PrimeChart.generic_cuts
+#check SpectralCertificates.PrimeChart.generic_region
+#print axioms SpectralCertificates.PrimeChart.generic_region
+#check SpectralCertificates.PrimeChart.large_prime_generic_region
+#print axioms SpectralCertificates.PrimeChart.large_prime_generic_region
+#check SpectralCertificates.PrimeChart.attaining_descent
+#print axioms SpectralCertificates.PrimeChart.attaining_descent
+#check SpectralCertificates.PrimeChart.free_nilpotent_direction
+#print axioms SpectralCertificates.PrimeChart.free_nilpotent_direction
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

@@ -63,3 +63,6 @@ import SpectralCertificates.LargePrimeTrace
 import SpectralCertificates.IntegralTrace
 import SpectralCertificates.ExteriorObservation
 import SpectralCertificates.TraceSearch
+import SpectralCertificates.ClearedWords
+import SpectralCertificates.GradedLayers
+import SpectralCertificates.PrimeChart

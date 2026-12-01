@@ -1,6 +1,8 @@
 # Astra: continue the Structural Mathematics research campaign
 
-## Instruction
+For the current handoff across agents, start with the [research branch and proof ledger](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/autonomy/STATE.md) and the [working proofs and exact restart point](https://github.com/AcidicSwords/structural-mathematics/blob/research/proof-continuation/autonomy/STATE.md).
+
+## Original launch instructions
 
 Obtain the project below and continue its existing research campaign autonomously. This file is the handoff; all source, proofs, evidence and task records are in GitHub. Start substantive work from the verified checkpoint, and continue through justified prerequisites and independent tasks. The aim is to use the project's checked consequence calculus to conduct research, then complete the verified operator and observation compiler described in `GOAL.md`.
 
