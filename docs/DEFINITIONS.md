@@ -1,6 +1,14 @@
 # Definitions used in the checked proofs
 
-The source editions reuse letters such as `D`, `H` and `C` in different roles. The tables and formulas below fix their meanings locally. The [contract index](CONTRACTS.md) covers 85 preserved source records and five successor records, CO.01–CO.05. The [declaration ledger](workbench_ledger.json) gives the actual Lean type, including all binders, for each checked theorem. The successor exposition is [Observation and operator structure](../math/OBSERVATION.md); its source binding is separate from the original registry.
+The source editions reuse letters such as `D`, `H` and `C` in different roles. The tables and formulas below fix their meanings locally. The index covers 85 preserved records and ten successor records, CO.01–CO.05 and RC.01–RC.05. Each ledger entry gives the Lean type with all its binders. [Contract index](CONTRACTS.md) · [Declaration ledger](workbench_ledger.json)
+
+## Additive realization and Hankel rank
+
+For integer matrices $T_a$, a row $c$ and a column $b$, let $F(w)=cT_w b$. The reachable lattice $R$ is the integer span of the rows $cT_u$, and the suffix lattice $S$ is the integer span of the columns $T_v b$. The pairing sends $x$ in $R$ to the linear functional $s\mapsto xs$ on $S$. Its image is linearly isomorphic to the span of the actual Hankel rows $v\mapsto F(uv)$. The isomorphism respects each letter action and the output at the empty word. Every word-generated additive realization of $F$ maps onto this image by a unique linear map preserving words, actions and output. The map is injective precisely when the realization's suffix observations separate its states. [Source RR.01](../research/relational_reconstruction/math/THEORY.md) · [Universal quotient and realization](../formal/SpectralCertificates/HankelRealization.lean)
+
+The integer rank of the pairing image equals the least dimension of a rational linear realization. The conclusion includes the zero series. Short words below the respective intrinsic ranks generate both integral lattices. A global integer basis can require combinations of tags. For example, $2e_1,3e_1,e_2$ span $\mathbb Z^2$, and none of the three pairs spans it. [Integral horizon and basis obstruction](../formal/SpectralCertificates/HankelRealization.lean)
+
+Let $s_i$ be the positive Smith factors of the inclusion of the pairing image in the integral dual of $S$. At every positive modulus $m$, the number of distinct additive suffix profiles is $\prod_i m/\gcd(m,s_i)$. With identity action, $c=1$, $b=2$, and $m=6$, the additive profiles have the three constant values $0,2,4$, while every word realizes the constant value $2$. This example fixes the quantifier over states in the counting law. [Modular rank theorem and example](../formal/SpectralCertificates/HankelRealization.lean)
 
 ## Contextual observations and exact realizations
 
@@ -149,8 +157,10 @@ $$
 
 For each fixed $u$, no `ComputablePred` on codes recognizes the left-hand property. The existence of a classical `DecidablePred` instance is not an effective decision procedure. The eventual-constancy theorem supplies an existential bound, not a computable method for finding it. CO.05 derives the broader acquisition obstruction in prose; the Lean module checks the exact bounded-evaluator reduction to Mathlib's halting theorem. [Eight checked theorems](../formal/SpectralCertificates/ObservationBarrier.lean)
 
-## Topology and the written precision tower
+## Topology and precision
 
-Contextual equivalence depends on the specified actions and observations. It does not identify discrete and continuous topologies. A finite behavior image is a finite set of distinguishable futures, not a proof that the original carrier is a discrete space. CO.04's Smith-form precision tower and inverse-limit reconstruction state additional algebraic and topological hypotheses in the [successor note](../math/OBSERVATION.md). They remain written results with exact finite reference examples, not completed Lean formalizations. The package also distinguishes this computability obstruction from incompleteness of a formal proof theory.
+A behavior records the protected output after every finite action word. Finite prefixes give its observation tower. Two distinct behaviors have distance $2^{-m}$ when $m$ is the length of their shortest distinguishing word. For finitely many actions and outputs, a behavior image of size $N$ stabilizes by depth $N-r_0$, where $r_0$ is the number of distinct outputs at depth zero. On a compact state space, closed fibers ensure that every compatible sequence of attained prefixes comes from a state. The doubling map with a half-open detector exhibits the failure when the fibers lose closedness. [Word distance, horizon and reconstruction](../formal/SpectralCertificates/PrecisionCompletion.lean)
+
+For a Smith image over a complete discrete valuation ring, taking compatible residues at every precision reconstructs that same image. For example, the second coordinate in $\mathbb Z_2\times4\mathbb Z_2$ remains divisible by four at the limit, so $(0,1)$ cannot be reconstructed. Scalar separatedness gives uniqueness. [Precision tower and its hypotheses](research/frontier_precision_completion.md)
 
 The positive-circuit, signed asymptotic, reconstructed arithmetic and historical singular-structure families retain the carriers and quantifiers in their own written sources. The source register provides a line range and a file digest for each. [Project notation](../math/NOTATION.md) · [Historical register](registry.json)

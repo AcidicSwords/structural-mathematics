@@ -860,6 +860,43 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.PrecisionCompletion.closed_interval_threshold
 #print axioms SpectralCertificates.PrecisionCompletion.closed_interval_threshold
 
+#check SpectralCertificates.HankelRealization.reachable_image
+#print axioms SpectralCertificates.HankelRealization.reachable_image
+#check SpectralCertificates.HankelRealization.canonical_exact
+#print axioms SpectralCertificates.HankelRealization.canonical_exact
+#check SpectralCertificates.HankelRealization.canonical_generated
+#print axioms SpectralCertificates.HankelRealization.canonical_generated
+#check SpectralCertificates.HankelRealization.rowSpan_zero_iff
+#print axioms SpectralCertificates.HankelRealization.rowSpan_zero_iff
+#check SpectralCertificates.HankelRealization.universal_quotient
+#print axioms SpectralCertificates.HankelRealization.universal_quotient
+#check SpectralCertificates.HankelRealization.unreachable_observable_direction
+#print axioms SpectralCertificates.HankelRealization.unreachable_observable_direction
+#check SpectralCertificates.HankelRealization.minimal_dimension
+#print axioms SpectralCertificates.HankelRealization.minimal_dimension
+#check SpectralCertificates.HankelRealization.matrix_future
+#print axioms SpectralCertificates.HankelRealization.matrix_future
+#check SpectralCertificates.HankelRealization.pairing_realizes_rows
+#print axioms SpectralCertificates.HankelRealization.pairing_realizes_rows
+#check SpectralCertificates.HankelRealization.finite_free_integral
+#print axioms SpectralCertificates.HankelRealization.finite_free_integral
+#check SpectralCertificates.HankelRealization.rational_hankel_rank
+#print axioms SpectralCertificates.HankelRealization.rational_hankel_rank
+#check SpectralCertificates.HankelRealization.integer_matrix_rank
+#print axioms SpectralCertificates.HankelRealization.integer_matrix_rank
+#check SpectralCertificates.HankelRealization.global_horizon
+#print axioms SpectralCertificates.HankelRealization.global_horizon
+#check SpectralCertificates.HankelRealization.integer_word_bounds
+#print axioms SpectralCertificates.HankelRealization.integer_word_bounds
+#check SpectralCertificates.HankelRealization.integer_basis_obstruction
+#print axioms SpectralCertificates.HankelRealization.integer_basis_obstruction
+#check SpectralCertificates.HankelRealization.smith_modular_count
+#print axioms SpectralCertificates.HankelRealization.smith_modular_count
+#check SpectralCertificates.HankelRealization.modular_hankel_count
+#print axioms SpectralCertificates.HankelRealization.modular_hankel_count
+#check SpectralCertificates.HankelRealization.modular_word_orbit_boundary
+#print axioms SpectralCertificates.HankelRealization.modular_word_orbit_boundary
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

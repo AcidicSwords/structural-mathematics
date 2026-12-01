@@ -2935,7 +2935,177 @@ SpectralCertificates.PrecisionCompletion.closed_interval_threshold :
 'SpectralCertificates.PrecisionCompletion.closed_interval_threshold' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Kernel replay passed for 2186 project declarations over the pinned Mathlib.
+SpectralCertificates.HankelRealization.reachable_image.{u_1, u_2, u_3} {R : Type u_1} {α : Type u_2} {V : Type u_3}
+  [CommRing R] [AddCommGroup V] [Module R V] (P : SpectralCertificates.HankelRealization.System R α V) :
+  Submodule.map (SpectralCertificates.HankelRealization.future P) (SpectralCertificates.HankelRealization.reachable P) =
+    SpectralCertificates.HankelRealization.rowSpan (SpectralCertificates.HankelRealization.series P)
+'SpectralCertificates.HankelRealization.reachable_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.canonical_exact.{u_1, u_2} {R : Type u_1} {α : Type u_2} [CommRing R]
+  (F : List α → R) :
+  SpectralCertificates.HankelRealization.series (SpectralCertificates.HankelRealization.canonical F) = F ∧
+    ∀ (x : ↥(SpectralCertificates.HankelRealization.rowSpan F)),
+      (SpectralCertificates.HankelRealization.future (SpectralCertificates.HankelRealization.canonical F)) x = ↑x
+'SpectralCertificates.HankelRealization.canonical_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.canonical_generated.{u_1, u_2} {R : Type u_1} {α : Type u_2} [CommRing R]
+  (F : List α → R) :
+  SpectralCertificates.HankelRealization.reachable (SpectralCertificates.HankelRealization.canonical F) = ⊤
+'SpectralCertificates.HankelRealization.canonical_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.rowSpan_zero_iff.{u_1, u_2} {R : Type u_1} {α : Type u_2} [CommRing R]
+  (F : List α → R) : SpectralCertificates.HankelRealization.rowSpan F = ⊥ ↔ F = 0
+'SpectralCertificates.HankelRealization.rowSpan_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.universal_quotient.{u_1, u_2, u_3} {R : Type u_1} {α : Type u_2} {V : Type u_3}
+  [CommRing R] [AddCommGroup V] [Module R V] (P : SpectralCertificates.HankelRealization.System R α V) (F : List α → R)
+  (hF : SpectralCertificates.HankelRealization.series P = F)
+  (generated : SpectralCertificates.HankelRealization.reachable P = ⊤) :
+  ∃! q,
+    Function.Surjective ⇑q ∧
+      (∀ (u : List α),
+          ↑(q (SpectralCertificates.run P.step P.initial u)) = SpectralCertificates.HankelRealization.row F u) ∧
+        (∀ (a : α) (x : V), q ((P.step a) x) = ((SpectralCertificates.HankelRealization.canonical F).step a) (q x)) ∧
+          (∀ (x : V), (SpectralCertificates.HankelRealization.canonical F).output (q x) = P.output x) ∧
+            (Function.Injective ⇑q ↔ Function.Injective ⇑(SpectralCertificates.HankelRealization.future P))
+'SpectralCertificates.HankelRealization.universal_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.unreachable_observable_direction :
+  let P := { step := fun x => LinearMap.id, initial := 0, output := LinearMap.id };
+  SpectralCertificates.HankelRealization.series P = 0 ∧
+    Function.Injective ⇑(SpectralCertificates.HankelRealization.future P) ∧
+      ¬∃ q, ∀ (x : ℚ), (SpectralCertificates.HankelRealization.canonical 0).output (q x) = P.output x
+'SpectralCertificates.HankelRealization.unreachable_observable_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.HankelRealization.minimal_dimension.{u_2, u_4, u_5} {α : Type u_2} {K : Type u_4} {W : Type u_5}
+  [Field K] [AddCommGroup W] [Module K W] [FiniteDimensional K W] (F : List α → K)
+  (P : SpectralCertificates.HankelRealization.System K α W) (hF : SpectralCertificates.HankelRealization.series P = F) :
+  Module.Finite K ↥(SpectralCertificates.HankelRealization.rowSpan F) ∧
+    SpectralCertificates.HankelRealization.series (SpectralCertificates.HankelRealization.canonical F) = F ∧
+      Module.finrank K ↥(SpectralCertificates.HankelRealization.rowSpan F) ≤ Module.finrank K W
+'SpectralCertificates.HankelRealization.minimal_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.matrix_future.{u_1, u_2, u_4} {R : Type u_1} {α : Type u_2} [CommRing R]
+  {d : Type u_4} [Fintype d] [DecidableEq d] (T : α → Matrix d d R) (c b x : d → R) (w : List α) :
+  (SpectralCertificates.HankelRealization.future (SpectralCertificates.HankelRealization.matrixSystem T c b)) x w =
+    x ⬝ᵥ (List.map T w).prod.mulVec b
+'SpectralCertificates.HankelRealization.matrix_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.pairing_realizes_rows.{u_1, u_2, u_4} {R : Type u_1} {α : Type u_2} [CommRing R]
+  {d : Type u_4} [Fintype d] [DecidableEq d] (T : α → Matrix d d R) (c b : d → R) :
+  ∃ e,
+    (∀
+        (x :
+          ↥(SpectralCertificates.HankelRealization.reachable
+              (SpectralCertificates.HankelRealization.matrixSystem T c b))),
+        ↑(e ((SpectralCertificates.HankelRealization.pairing T c b).rangeRestrict x)) =
+          (SpectralCertificates.HankelRealization.future (SpectralCertificates.HankelRealization.matrixSystem T c b))
+            ↑x) ∧
+      (∀ (a : α)
+          (x :
+            ↥(SpectralCertificates.HankelRealization.reachable
+                (SpectralCertificates.HankelRealization.matrixSystem T c b))),
+          e
+              ((SpectralCertificates.HankelRealization.pairing T c b).rangeRestrict
+                ((SpectralCertificates.HankelRealization.reachableStep
+                    (SpectralCertificates.HankelRealization.matrixSystem T c b) a)
+                  x)) =
+            ((SpectralCertificates.HankelRealization.canonical
+                    (SpectralCertificates.HankelRealization.series
+                      (SpectralCertificates.HankelRealization.matrixSystem T c b))).step
+                a)
+              (e ((SpectralCertificates.HankelRealization.pairing T c b).rangeRestrict x))) ∧
+        ∀
+          (x :
+            ↥(SpectralCertificates.HankelRealization.reachable
+                (SpectralCertificates.HankelRealization.matrixSystem T c b))),
+          (SpectralCertificates.HankelRealization.canonical
+                  (SpectralCertificates.HankelRealization.series
+                    (SpectralCertificates.HankelRealization.matrixSystem T c b))).output
+              (e ((SpectralCertificates.HankelRealization.pairing T c b).rangeRestrict x)) =
+            ↑x ⬝ᵥ b
+'SpectralCertificates.HankelRealization.pairing_realizes_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.HankelRealization.finite_free_integral.{u_2, u_5} {α : Type u_2} {d : Type u_5} [Fintype d]
+  [DecidableEq d] (T : α → Matrix d d ℤ) (c b : d → ℤ) :
+  Module.Finite ℤ
+      ↥(SpectralCertificates.HankelRealization.reachable (SpectralCertificates.HankelRealization.matrixSystem T c b)) ∧
+    Module.Free ℤ
+        ↥(SpectralCertificates.HankelRealization.reachable
+            (SpectralCertificates.HankelRealization.matrixSystem T c b)) ∧
+      Module.Finite ℤ ↥(SpectralCertificates.HankelRealization.suffixModule T b) ∧
+        Module.Free ℤ ↥(SpectralCertificates.HankelRealization.suffixModule T b) ∧
+          Module.Finite ℤ ↥(LinearMap.range (SpectralCertificates.HankelRealization.pairing T c b)) ∧
+            Module.Free ℤ ↥(LinearMap.range (SpectralCertificates.HankelRealization.pairing T c b))
+'SpectralCertificates.HankelRealization.finite_free_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.rational_hankel_rank.{u_2} {α : Type u_2} (F : List α → ℤ)
+  [Module.Finite ℤ ↥(SpectralCertificates.HankelRealization.rowSpan F)] :
+  Module.Finite ℚ ↥(SpectralCertificates.HankelRealization.rowSpan fun w => ↑(F w)) ∧
+    Module.finrank ℤ ↥(SpectralCertificates.HankelRealization.rowSpan F) =
+      Module.finrank ℚ ↥(SpectralCertificates.HankelRealization.rowSpan fun w => ↑(F w))
+'SpectralCertificates.HankelRealization.rational_hankel_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.integer_matrix_rank.{u_2, u_4} {α : Type u_2} {d : Type u_4} [Fintype d]
+  [DecidableEq d] (T : α → Matrix d d ℤ) (c b : d → ℤ) :
+  let F := SpectralCertificates.HankelRealization.series (SpectralCertificates.HankelRealization.matrixSystem T c b);
+  Module.Finite ℚ ↥(SpectralCertificates.HankelRealization.rowSpan fun w => ↑(F w)) ∧
+    Module.finrank ℤ ↥(LinearMap.range (SpectralCertificates.HankelRealization.pairing T c b)) =
+      Module.finrank ℚ ↥(SpectralCertificates.HankelRealization.rowSpan fun w => ↑(F w))
+'SpectralCertificates.HankelRealization.integer_matrix_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.global_horizon.{u_4, u_5, u_6} {R : Type u_4} {M : Type u_5} {α : Type u_6}
+  [CommRing R] [Nontrivial R] [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M] (T : α → M →ₗ[R] M)
+  (S : Set M) (gen : Submodule.span R (SpectralCertificates.Horizon.wordValues T S fun x => True) = ⊤) :
+  SpectralCertificates.Horizon.layer T S (Module.finrank R M) = ⊤
+'SpectralCertificates.HankelRealization.global_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.integer_word_bounds.{u_2, u_4} {α : Type u_2} {d : Type u_4} [Fintype d]
+  [DecidableEq d] (T : α → Matrix d d ℤ) (c b : d → ℤ) :
+  Submodule.span ℤ
+        {x |
+          ∃ w,
+            w.length <
+                Module.finrank ℤ
+                  ↥(SpectralCertificates.HankelRealization.reachable
+                      (SpectralCertificates.HankelRealization.matrixSystem T c b)) ∧
+              Matrix.vecMul c (List.map T w).prod = x} =
+      SpectralCertificates.HankelRealization.reachable (SpectralCertificates.HankelRealization.matrixSystem T c b) ∧
+    Submodule.span ℤ
+        {x |
+          ∃ w,
+            w.length < Module.finrank ℤ ↥(SpectralCertificates.HankelRealization.suffixModule T b) ∧
+              (List.map T w).prod.mulVec b = x} =
+      SpectralCertificates.HankelRealization.suffixModule T b
+'SpectralCertificates.HankelRealization.integer_word_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.integer_basis_obstruction :
+  let a := ![![2, 0], ![3, 0], ![0, 1]];
+  Submodule.span ℤ (Set.range a) = ⊤ ∧ ∀ (i j : Fin 3), Submodule.span ℤ {a i, a j} ≠ ⊤
+'SpectralCertificates.HankelRealization.integer_basis_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.HankelRealization.smith_modular_count.{u_4, u_5, u_6, u_7} {S : Type u_4} {J : Type u_5}
+  {W : Type u_6} {K : Type u_7} [AddCommGroup S] [Module ℤ S] [Fintype J] [Fintype K] (B : Basis J ℤ S) (g : W → S)
+  (spans : Submodule.span ℤ (Set.range g) = ⊤) (L : Submodule ℤ (Module.Dual ℤ S)) {r : ℕ}
+  (C : Basis.SmithNormalForm L K r) (m : ℕ) (hm : 0 < m) :
+  let profile := fun x w => ↑(↑x (g w));
+  Finite ↑(Set.range profile) ∧ Nat.card ↑(Set.range profile) = ∏ i, m / m.gcd (C.a i).natAbs
+'SpectralCertificates.HankelRealization.smith_modular_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.modular_hankel_count.{u_2, u_4} {α : Type u_2} {d : Type u_4} [Fintype d]
+  [DecidableEq d] (T : α → Matrix d d ℤ) (c b : d → ℤ) :
+  ∃ r s,
+    r = Module.finrank ℤ ↥(LinearMap.range (SpectralCertificates.HankelRealization.pairing T c b)) ∧
+      (∀ (i : Fin r), 0 < s i) ∧
+        ∀ (m : ℕ),
+          0 < m →
+            Finite ↑(Set.range (SpectralCertificates.HankelRealization.modularObservation T c b m)) ∧
+              Nat.card ↑(Set.range (SpectralCertificates.HankelRealization.modularObservation T c b m)) =
+                ∏ i, m / m.gcd (s i)
+'SpectralCertificates.HankelRealization.modular_hankel_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HankelRealization.modular_word_orbit_boundary :
+  let T := fun x => 1;
+  let c := ![1];
+  let b := ![2];
+  let P := SpectralCertificates.HankelRealization.matrixSystem T c b;
+  let words := fun u v => ↑(SpectralCertificates.HankelRealization.series P (u ++ v));
+  Nat.card ↑(Set.range (SpectralCertificates.HankelRealization.modularObservation T c b 6)) = 3 ∧
+    Nat.card ↑(Set.range words) = 1 ∧
+      (fun x => 1) ∉ Set.range (SpectralCertificates.HankelRealization.modularObservation T c b 6)
+'SpectralCertificates.HankelRealization.modular_word_orbit_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay passed for 2290 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.BoundedOrbitLattice.termO._@.SpectralCertificates.BoundedOrbitLattice._hyg.51 []
 project-deps SpectralCertificates.NormalizedDirections.termO._@.SpectralCertificates.NormalizedDirections._hyg.42 []
 project-deps SpectralCertificates.NormalizedDirections.termι._@.SpectralCertificates.NormalizedDirections._hyg.1148 []
@@ -5201,6 +5371,204 @@ project-deps SpectralCertificates.FiniteFieldProbes.zero_of_vanish [SpectralCert
  _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coefficient,
  _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.polynomial_eval,
  SpectralCertificates.FiniteFieldProbes.zero_of_vanish._proof_2]
+project-deps SpectralCertificates.HankelRealization.System [SpectralCertificates.HankelRealization.System.mk]
+project-deps SpectralCertificates.HankelRealization.canonical [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.rowSpan,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.shift,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordRow,
+ SpectralCertificates.HankelRealization.System.mk,
+ SpectralCertificates.HankelRealization.canonical._proof_4,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear._proof_1]
+project-deps SpectralCertificates.HankelRealization.canonical_exact [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.canonical,
+ SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.rowSpan,
+ SpectralCertificates.HankelRealization.series,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.canonical_suffix,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_apply,
+ SpectralCertificates.HankelRealization.System.initial,
+ SpectralCertificates.HankelRealization.System.output,
+ SpectralCertificates.HankelRealization.System.step]
+project-deps SpectralCertificates.HankelRealization.canonical_generated [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.canonical,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.row,
+ SpectralCertificates.HankelRealization.rowSpan,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.canonical_suffix,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.spanned_generators,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordRow,
+ SpectralCertificates.HankelRealization.System.initial,
+ SpectralCertificates.HankelRealization.System.step]
+project-deps SpectralCertificates.HankelRealization.finite_free_integral [SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.pairing,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.suffixModule]
+project-deps SpectralCertificates.HankelRealization.future [SpectralCertificates.HankelRealization.System,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear,
+ SpectralCertificates.HankelRealization.System.output,
+ SpectralCertificates.HankelRealization.System.step,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear._proof_1]
+project-deps SpectralCertificates.HankelRealization.global_horizon [SpectralCertificates.run,
+ SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.local_horizon,
+ SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.Horizon.layer.eq_1]
+project-deps SpectralCertificates.HankelRealization.integer_basis_obstruction []
+project-deps SpectralCertificates.HankelRealization.integer_matrix_rank [SpectralCertificates.HankelRealization.canonical,
+ SpectralCertificates.HankelRealization.finite_free_integral,
+ SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.pairing,
+ SpectralCertificates.HankelRealization.pairing_realizes_rows,
+ SpectralCertificates.HankelRealization.rational_hankel_rank,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.reachableStep,
+ SpectralCertificates.HankelRealization.rowSpan,
+ SpectralCertificates.HankelRealization.series,
+ SpectralCertificates.HankelRealization.suffixModule,
+ SpectralCertificates.HankelRealization.System.output,
+ SpectralCertificates.HankelRealization.System.step]
+project-deps SpectralCertificates.HankelRealization.integer_word_bounds [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.suffixModule,
+ SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.wordValues,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.column_run,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.matrix_word,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.pid_orbit_bound,
+ SpectralCertificates.HankelRealization.System.step,
+ SpectralCertificates.HankelRealization.integer_word_bounds.match_1,
+ SpectralCertificates.HankelRealization.integer_word_bounds.match_2]
+project-deps SpectralCertificates.HankelRealization.matrixSystem [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System.mk,
+ SpectralCertificates.HankelRealization.matrixSystem._proof_5,
+ SpectralCertificates.HankelRealization.matrixSystem._proof_6]
+project-deps SpectralCertificates.HankelRealization.matrix_future [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.matrixSystem,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_apply,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.matrix_word,
+ SpectralCertificates.HankelRealization.System.output,
+ SpectralCertificates.HankelRealization.System.step]
+project-deps SpectralCertificates.HankelRealization.minimal_dimension [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.canonical,
+ SpectralCertificates.HankelRealization.canonical_exact,
+ SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.reachable_image,
+ SpectralCertificates.HankelRealization.rowSpan,
+ SpectralCertificates.HankelRealization.series]
+project-deps SpectralCertificates.HankelRealization.modularObservation [SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.reachable]
+project-deps SpectralCertificates.HankelRealization.modular_hankel_count [SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.matrix_future,
+ SpectralCertificates.HankelRealization.modularObservation,
+ SpectralCertificates.HankelRealization.pairing,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.smith_modular_count,
+ SpectralCertificates.HankelRealization.suffixModule,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.spanned_generators,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.suffixWord]
+project-deps SpectralCertificates.HankelRealization.modular_word_orbit_boundary [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.matrix_future,
+ SpectralCertificates.HankelRealization.modularObservation,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.series,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.multiples_count,
+ SpectralCertificates.HankelRealization.System.initial,
+ SpectralCertificates.HankelRealization.System.step]
+project-deps SpectralCertificates.HankelRealization.pairing [SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.suffixModule,
+ SpectralCertificates.HankelRealization.pairing._proof_10,
+ SpectralCertificates.HankelRealization.pairing._proof_13,
+ SpectralCertificates.HankelRealization.pairing._proof_16,
+ SpectralCertificates.HankelRealization.pairing._proof_8,
+ SpectralCertificates.HankelRealization.pairing._proof_9]
+project-deps SpectralCertificates.HankelRealization.pairing_realizes_rows [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.canonical,
+ SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.matrix_future,
+ SpectralCertificates.HankelRealization.pairing,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.reachableStep,
+ SpectralCertificates.HankelRealization.reachable_image,
+ SpectralCertificates.HankelRealization.rowSpan,
+ SpectralCertificates.HankelRealization.series,
+ SpectralCertificates.HankelRealization.suffixModule,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_apply,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.readSuffix,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.read_injective,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.shift,
+ SpectralCertificates.HankelRealization.System.output,
+ SpectralCertificates.HankelRealization.System.step]
+project-deps SpectralCertificates.HankelRealization.rational_hankel_rank [SpectralCertificates.HankelRealization.row,
+ SpectralCertificates.HankelRealization.rowSpan,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.spanned_generators,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordRow]
+project-deps SpectralCertificates.HankelRealization.reachable [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System.initial,
+ SpectralCertificates.HankelRealization.System.step]
+project-deps SpectralCertificates.HankelRealization.reachableStep [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.System.step,
+ SpectralCertificates.HankelRealization.reachableStep._proof_2]
+project-deps SpectralCertificates.HankelRealization.reachable_image [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.row,
+ SpectralCertificates.HankelRealization.rowSpan,
+ SpectralCertificates.HankelRealization.series,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_word,
+ SpectralCertificates.HankelRealization.System.initial,
+ SpectralCertificates.HankelRealization.System.step,
+ SpectralCertificates.HankelRealization.reachable.eq_1,
+ SpectralCertificates.HankelRealization.rowSpan.eq_1]
+project-deps SpectralCertificates.HankelRealization.row []
+project-deps SpectralCertificates.HankelRealization.rowSpan [SpectralCertificates.HankelRealization.row]
+project-deps SpectralCertificates.HankelRealization.rowSpan_zero_iff [SpectralCertificates.HankelRealization.row,
+ SpectralCertificates.HankelRealization.rowSpan,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordRow]
+project-deps SpectralCertificates.HankelRealization.series [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.System.initial]
+project-deps SpectralCertificates.HankelRealization.smith_modular_count [_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.basis_congruence,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.generated_congruence,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.multiples_count]
+project-deps SpectralCertificates.HankelRealization.suffixModule []
+project-deps SpectralCertificates.HankelRealization.universal_quotient [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.canonical,
+ SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.reachable_image,
+ SpectralCertificates.HankelRealization.row,
+ SpectralCertificates.HankelRealization.rowSpan,
+ SpectralCertificates.HankelRealization.series,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_apply,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_word,
+ SpectralCertificates.HankelRealization.System.initial,
+ SpectralCertificates.HankelRealization.System.output,
+ SpectralCertificates.HankelRealization.System.step]
+project-deps SpectralCertificates.HankelRealization.unreachable_observable_direction [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.canonical,
+ SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.rowSpan,
+ SpectralCertificates.HankelRealization.rowSpan_zero_iff,
+ SpectralCertificates.HankelRealization.series,
+ SpectralCertificates.HankelRealization.System.mk,
+ SpectralCertificates.HankelRealization.System.output]
 project-deps SpectralCertificates.Historical.involution_breaker []
 project-deps SpectralCertificates.Historical.no_path_mass []
 project-deps SpectralCertificates.Historical.pathGain []
@@ -8168,6 +8536,78 @@ project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertifica
  SpectralCertificates.FiniteFieldProbes.basis_chart_universal,
  SpectralCertificates.FiniteFieldProbes.extension_finrank,
  SpectralCertificates.FiniteFieldProbes.parameters]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.basis_congruence []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.canonical_suffix [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.canonical,
+ SpectralCertificates.HankelRealization.rowSpan,
+ SpectralCertificates.HankelRealization.System.step]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.column_run [SpectralCertificates.run]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_apply [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.future,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.word_apply,
+ SpectralCertificates.HankelRealization.System.output,
+ SpectralCertificates.HankelRealization.System.step]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_word [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.row,
+ SpectralCertificates.HankelRealization.series,
+ SpectralCertificates.Horizon.run_append,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_apply,
+ SpectralCertificates.HankelRealization.System.initial,
+ SpectralCertificates.HankelRealization.System.output,
+ SpectralCertificates.HankelRealization.System.step,
+ SpectralCertificates.HankelRealization.row.eq_1,
+ SpectralCertificates.HankelRealization.series.eq_1]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.generated_congruence [_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.basis_congruence,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.reduceInt]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.matrix_word [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.System.step]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.multiples_count []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.orbit_stable [SpectralCertificates.run,
+ SpectralCertificates.Horizon.run_append]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.pid_orbit_bound [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.global_horizon,
+ SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.wordValues,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.orbit_stable,
+ SpectralCertificates.Horizon.layer.eq_1,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.pid_orbit_bound.match_1,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.pid_orbit_bound.match_2]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize [SpectralCertificates.HankelRealization.rowSpan,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_19,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_20,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_21,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_22,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_23,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_24,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_25]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.readSuffix [SpectralCertificates.HankelRealization.suffixModule,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.suffixWord,
+ SpectralCertificates.HankelRealization.pairing._proof_8,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.readSuffix._proof_17,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.readSuffix._proof_18]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.read_injective [SpectralCertificates.HankelRealization.suffixModule,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.readSuffix,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.spanned_generators]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.reduceInt [_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.reduceInt._proof_26,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.reduceInt._proof_27]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.shift []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.shift_row [SpectralCertificates.HankelRealization.row,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.shift]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.spanned_generators []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.suffixWord [SpectralCertificates.HankelRealization.suffixModule,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.suffixWord._proof_7]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear [_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear._proof_1,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear.match_1]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordRow [SpectralCertificates.HankelRealization.row,
+ SpectralCertificates.HankelRealization.rowSpan,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordRow._proof_3]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.word_apply [SpectralCertificates.run,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear]
 project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.active_value [SpectralCertificates.HomogeneousOracle.Active,
  SpectralCertificates.HomogeneousOracle.Piece,
  SpectralCertificates.HomogeneousOracle.score,
@@ -9784,6 +10224,89 @@ project-deps SpectralCertificates.FiniteFieldProbes.parameters.eq_1 [SpectralCer
  SpectralCertificates.FiniteFieldProbes.parameters._proof_5]
 project-deps SpectralCertificates.FiniteFieldProbes.polynomial.eq_1 [SpectralCertificates.FiniteFieldProbes.polynomial]
 project-deps SpectralCertificates.FiniteFieldProbes.zero_of_vanish._proof_2 []
+project-deps SpectralCertificates.HankelRealization.System._sizeOf_1 [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System.rec]
+project-deps SpectralCertificates.HankelRealization.System._sizeOf_inst [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System._sizeOf_1]
+project-deps SpectralCertificates.HankelRealization.System.casesOn [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System.mk,
+ SpectralCertificates.HankelRealization.System.rec]
+project-deps SpectralCertificates.HankelRealization.System.initial [SpectralCertificates.HankelRealization.System]
+project-deps SpectralCertificates.HankelRealization.System.mk [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System.mk]
+project-deps SpectralCertificates.HankelRealization.System.noConfusion [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System.casesOn,
+ SpectralCertificates.HankelRealization.System.noConfusionType]
+project-deps SpectralCertificates.HankelRealization.System.noConfusionType [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System.casesOn]
+project-deps SpectralCertificates.HankelRealization.System.output [SpectralCertificates.HankelRealization.System]
+project-deps SpectralCertificates.HankelRealization.System.rec [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System.mk]
+project-deps SpectralCertificates.HankelRealization.System.recOn [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System.mk,
+ SpectralCertificates.HankelRealization.System.rec]
+project-deps SpectralCertificates.HankelRealization.System.step [SpectralCertificates.HankelRealization.System]
+project-deps SpectralCertificates.HankelRealization.canonical._proof_4 [SpectralCertificates.HankelRealization.row,
+ SpectralCertificates.HankelRealization.rowSpan,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.shift,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.shift_row,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordRow]
+project-deps SpectralCertificates.HankelRealization.integer_word_bounds.match_1 [SpectralCertificates.run,
+ SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.HankelRealization.integer_word_bounds.match_2 []
+project-deps SpectralCertificates.HankelRealization.matrixSystem._proof_5 []
+project-deps SpectralCertificates.HankelRealization.matrixSystem._proof_6 []
+project-deps SpectralCertificates.HankelRealization.pairing._proof_10 [SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.suffixModule]
+project-deps SpectralCertificates.HankelRealization.pairing._proof_11 [SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.suffixModule]
+project-deps SpectralCertificates.HankelRealization.pairing._proof_12 [SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.suffixModule]
+project-deps SpectralCertificates.HankelRealization.pairing._proof_13 [SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.suffixModule,
+ SpectralCertificates.HankelRealization.pairing._proof_10,
+ SpectralCertificates.HankelRealization.pairing._proof_11,
+ SpectralCertificates.HankelRealization.pairing._proof_12,
+ SpectralCertificates.HankelRealization.pairing._proof_9]
+project-deps SpectralCertificates.HankelRealization.pairing._proof_14 [SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.suffixModule]
+project-deps SpectralCertificates.HankelRealization.pairing._proof_15 [SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.suffixModule]
+project-deps SpectralCertificates.HankelRealization.pairing._proof_16 [SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.suffixModule,
+ SpectralCertificates.HankelRealization.pairing._proof_10,
+ SpectralCertificates.HankelRealization.pairing._proof_14,
+ SpectralCertificates.HankelRealization.pairing._proof_15,
+ SpectralCertificates.HankelRealization.pairing._proof_8,
+ SpectralCertificates.HankelRealization.pairing._proof_9]
+project-deps SpectralCertificates.HankelRealization.pairing._proof_8 []
+project-deps SpectralCertificates.HankelRealization.pairing._proof_9 [SpectralCertificates.HankelRealization.matrixSystem,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.suffixModule]
+project-deps SpectralCertificates.HankelRealization.reachable.eq_1 [SpectralCertificates.run,
+ SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.reachable,
+ SpectralCertificates.HankelRealization.System.initial,
+ SpectralCertificates.HankelRealization.System.step]
+project-deps SpectralCertificates.HankelRealization.reachableStep._proof_2 [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.reachable,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.orbit_stable,
+ SpectralCertificates.HankelRealization.System.initial,
+ SpectralCertificates.HankelRealization.System.step]
+project-deps SpectralCertificates.HankelRealization.row.eq_1 [SpectralCertificates.HankelRealization.row]
+project-deps SpectralCertificates.HankelRealization.rowSpan.eq_1 [SpectralCertificates.HankelRealization.row,
+ SpectralCertificates.HankelRealization.rowSpan]
+project-deps SpectralCertificates.HankelRealization.series.eq_1 [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.future,
+ SpectralCertificates.HankelRealization.series,
+ SpectralCertificates.HankelRealization.System.initial]
 project-deps SpectralCertificates.Historical.pathGain.eq_1 [SpectralCertificates.Historical.pathGain]
 project-deps SpectralCertificates.Historical.pathGain_curve._proof_1 []
 project-deps SpectralCertificates.Historical.pathGain_curve._proof_2 []
@@ -11221,6 +11744,41 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
 project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector._proof_1 [SpectralCertificates.CorpusAdmission.R]
 project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates.eq_1 [_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates]
 project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.transMap._proof_6 []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.pid_orbit_bound.match_1 [SpectralCertificates.run,
+ SpectralCertificates.Horizon.wordValues]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.pid_orbit_bound.match_2 [SpectralCertificates.run]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_19 []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_20 []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_21 []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_22 []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_23 [SpectralCertificates.HankelRealization.row,
+ SpectralCertificates.HankelRealization.rowSpan,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordRow,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_19,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_20,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_21,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_22]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_24 []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_25 [SpectralCertificates.HankelRealization.rowSpan,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_19,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_20,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_21,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize._proof_22]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.readSuffix._proof_17 [SpectralCertificates.HankelRealization.suffixModule,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.suffixWord]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.readSuffix._proof_18 [SpectralCertificates.HankelRealization.suffixModule,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.suffixWord,
+ SpectralCertificates.HankelRealization.pairing._proof_8]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.reduceInt._proof_26 []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.reduceInt._proof_27 []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.shift.eq_1 [_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.shift]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.suffixWord._proof_7 []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear._proof_1 []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear._sunfold [_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear._proof_1,
+ _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear.match_1]
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordLinear.match_1 []
+project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordRow._proof_3 [SpectralCertificates.HankelRealization.row]
 project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clip.eq_1 [_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clip]
 project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.embed.eq_1 [_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.embed]
 project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.coordinates [SpectralCertificates.PrecisionCardinality.Chart,
@@ -11605,6 +12163,17 @@ project-deps SpectralCertificates.CorpusReplay.Request.mk.sizeOf_spec [SpectralC
  SpectralCertificates.CorpusAdmission.Source._sizeOf_inst,
  SpectralCertificates.CorpusReplay.Request._sizeOf_inst,
  SpectralCertificates.CorpusReplay.Request.mk]
+project-deps SpectralCertificates.HankelRealization.System.mk._flat_ctor [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System.mk]
+project-deps SpectralCertificates.HankelRealization.System.mk.inj [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System.mk,
+ SpectralCertificates.HankelRealization.System.noConfusion]
+project-deps SpectralCertificates.HankelRealization.System.mk.injEq [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System.mk,
+ SpectralCertificates.HankelRealization.System.noConfusion]
+project-deps SpectralCertificates.HankelRealization.System.mk.sizeOf_spec [SpectralCertificates.HankelRealization.System,
+ SpectralCertificates.HankelRealization.System._sizeOf_inst,
+ SpectralCertificates.HankelRealization.System.mk]
 project-deps SpectralCertificates.HomogeneousOracle.Bounds.mk._flat_ctor [SpectralCertificates.HomogeneousOracle.Bounds,
  SpectralCertificates.HomogeneousOracle.Piece,
  SpectralCertificates.HomogeneousOracle.denominator,

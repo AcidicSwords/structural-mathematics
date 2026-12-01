@@ -131,11 +131,22 @@
       "SpectralCertificates.HomogeneousOracle.homogeneous_oracle",
       "SpectralCertificates.HomogeneousOracle.global_determines_homogeneous",
       "SpectralCertificates.HomogeneousOracle.word_oracle"
+    ],
+    "RR.01": [
+      "SpectralCertificates.HankelRealization.universal_quotient",
+      "SpectralCertificates.HankelRealization.pairing_realizes_rows",
+      "SpectralCertificates.HankelRealization.integer_matrix_rank",
+      "SpectralCertificates.HankelRealization.integer_word_bounds",
+      "SpectralCertificates.HankelRealization.modular_hankel_count"
+    ],
+    "AC.02": [
+      "SpectralCertificates.HankelRealization.integer_word_bounds",
+      "SpectralCertificates.HankelRealization.integer_basis_obstruction"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 2186,
+  "kernel_replayed_library_declarations": 2290,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -145,8 +156,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "c9e2656cbca6e26a22205877529beeef8f341c5ea4cd765297d63b0e78c0df86",
-    "docs/proof_reviews.json": "f7e23faade7dff915ee6615f340f840a8c9d4e3da661950204dbc578692875ea",
+    "docs/contract_scope.json": "d4b1378656e650bdb5083e6f5de0bf94f7b9f0d5f3698af7cffc8406f35ce053",
+    "docs/proof_reviews.json": "d3fb16734f4066fe467c0972ca2a82f23c8e406c65db8d7356d94595d6d4bef7",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
@@ -158,7 +169,7 @@
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
     "examples/compiler/shared_probe.json": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
     "examples/compiler/two_mode.json": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
-    "formal/Audit.lean": "5a9c5ede27d7d332ca74feff9ebacde98a7f37322955ce17ce6d6ed8f9ba204d",
+    "formal/Audit.lean": "e4a7a892a948ad2da5560b387937625406375d290bacabe5f94beb90ee7e85d0",
     "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
@@ -175,6 +186,7 @@
     "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
     "formal/SpectralCertificates/ExecutorCoordinates.lean": "e731776b56de68489ccd63dbe92ba5b9c8120191008e9e03cdd2e2361ed94d50",
     "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+    "formal/SpectralCertificates/HankelRealization.lean": "443944fcc9f62be0927ad304ce94d51851bdf8dd83daf04c99403932057f4315",
     "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
     "formal/SpectralCertificates/HomogeneousOracle.lean": "0798cd2c170c019a2b3230c465a7308ddc19bb0b1d1f5a6129feb6bad161f6ac",
     "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
@@ -201,7 +213,7 @@
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "6b8d54b4793c53c0cf6c3cbd6bee79e3e7e17382afc0a5b7042ad37083987c81",
+    "formal/SpectralCertificates/Workbench.lean": "b2b2db773dd520155fd7fcfa038deda33e17312890c7e9d4be9098354d46d4cf",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1724,6 +1736,16 @@
         "docs/research/frontier_precision_completion.md"
       ],
       "boundaries": "Scalar separatedness supplies injectivity. Adic completeness and Smith divisibility give surjectivity on the original image, including Z₂ × 4Z₂. For ordinary observation towers, compactness with closed attained fibers suffices; incomplete binary streams and the half-open doubling detector give exact failures."
+    },
+    "HankelRealization": {
+      "coverage": "Identified the integral reachable/suffix pairing with the span of the actual word Hankel rows. Proved the universal additive quotient, the attained least rational dimension, the strict integral horizons and the exact all-modulus Smith count for additive observations.",
+      "implementation": [
+        "formal/SpectralCertificates/HankelRealization.lean"
+      ],
+      "examples_and_checks": [
+        "docs/DEFINITIONS.md"
+      ],
+      "boundaries": "Word generation is required for the universal surjection from the whole state space. Unreachable observable states give a checked obstruction. Short integral words generate both lattices; a global integer basis can require combinations. The rectangular Smith chart comes from the original pairing, and the modulus-six example distinguishes additive profiles from individual word profiles. HNF implementation correctness is independent."
     }
   },
   "declarations": [
@@ -13173,6 +13195,540 @@
         "SpectralCertificates.PrecisionCompletion.identityAction",
         "_private.SpectralCertificates.PrecisionCompletion.0.SpectralCertificates.PrecisionCompletion.threshold_at_word",
         "SpectralCertificates.PrecisionCompletion.onesCell._proof_10"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.reachable_image",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        69,
+        72
+      ],
+      "statement_review": "The image of the additive reachable module under the full suffix observation map is the span of the word Hankel rows F(u++v).",
+      "elaborated_type": "SpectralCertificates.HankelRealization.reachable_image.{u_1, u_2, u_3} {R : Type u_1} {α : Type u_2} {V : Type u_3}\n  [CommRing R] [AddCommGroup V] [Module R V] (P : SpectralCertificates.HankelRealization.System R α V) :\n  Submodule.map (SpectralCertificates.HankelRealization.future P) (SpectralCertificates.HankelRealization.reachable P) =\n    SpectralCertificates.HankelRealization.rowSpan (SpectralCertificates.HankelRealization.series P)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.HankelRealization.System",
+        "SpectralCertificates.HankelRealization.future",
+        "SpectralCertificates.HankelRealization.reachable",
+        "SpectralCertificates.HankelRealization.row",
+        "SpectralCertificates.HankelRealization.rowSpan",
+        "SpectralCertificates.HankelRealization.series",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_word",
+        "SpectralCertificates.HankelRealization.System.initial",
+        "SpectralCertificates.HankelRealization.System.step",
+        "SpectralCertificates.HankelRealization.reachable.eq_1",
+        "SpectralCertificates.HankelRealization.rowSpan.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.canonical_exact",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        101,
+        107
+      ],
+      "statement_review": "The canonical linear system on word Hankel rows realizes F and every element of its row space is its own complete suffix behavior.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.canonical_exact.{u_1, u_2} {R : Type u_1} {α : Type u_2} [CommRing R]\n  (F : List α → R) :\n  SpectralCertificates.HankelRealization.series (SpectralCertificates.HankelRealization.canonical F) = F ∧\n    ∀ (x : ↥(SpectralCertificates.HankelRealization.rowSpan F)),\n      (SpectralCertificates.HankelRealization.future (SpectralCertificates.HankelRealization.canonical F)) x = ↑x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.HankelRealization.canonical",
+        "SpectralCertificates.HankelRealization.future",
+        "SpectralCertificates.HankelRealization.rowSpan",
+        "SpectralCertificates.HankelRealization.series",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.canonical_suffix",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_apply",
+        "SpectralCertificates.HankelRealization.System.initial",
+        "SpectralCertificates.HankelRealization.System.output",
+        "SpectralCertificates.HankelRealization.System.step"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.canonical_generated",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        117,
+        124
+      ],
+      "statement_review": "The rows obtained by actually reaching the canonical initial state along words span the whole canonical additive state space.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.canonical_generated.{u_1, u_2} {R : Type u_1} {α : Type u_2} [CommRing R]\n  (F : List α → R) :\n  SpectralCertificates.HankelRealization.reachable (SpectralCertificates.HankelRealization.canonical F) = ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.HankelRealization.canonical",
+        "SpectralCertificates.HankelRealization.reachable",
+        "SpectralCertificates.HankelRealization.row",
+        "SpectralCertificates.HankelRealization.rowSpan",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.canonical_suffix",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.spanned_generators",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordRow",
+        "SpectralCertificates.HankelRealization.System.initial",
+        "SpectralCertificates.HankelRealization.System.step"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.rowSpan_zero_iff",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        127,
+        137
+      ],
+      "statement_review": "The Hankel row submodule is zero exactly for the identically zero word series.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.rowSpan_zero_iff.{u_1, u_2} {R : Type u_1} {α : Type u_2} [CommRing R]\n  (F : List α → R) : SpectralCertificates.HankelRealization.rowSpan F = ⊥ ↔ F = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HankelRealization.row",
+        "SpectralCertificates.HankelRealization.rowSpan",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordRow"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.universal_quotient",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        141,
+        168
+      ],
+      "statement_review": "Every word-generated additive realization of the same series admits a unique surjective linear map matching reachable word rows, transitions and output. Injectivity is equivalent to observability of the source.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.universal_quotient.{u_1, u_2, u_3} {R : Type u_1} {α : Type u_2} {V : Type u_3}\n  [CommRing R] [AddCommGroup V] [Module R V] (P : SpectralCertificates.HankelRealization.System R α V) (F : List α → R)\n  (hF : SpectralCertificates.HankelRealization.series P = F)\n  (generated : SpectralCertificates.HankelRealization.reachable P = ⊤) :\n  ∃! q,\n    Function.Surjective ⇑q ∧\n      (∀ (u : List α),\n          ↑(q (SpectralCertificates.run P.step P.initial u)) = SpectralCertificates.HankelRealization.row F u) ∧\n        (∀ (a : α) (x : V), q ((P.step a) x) = ((SpectralCertificates.HankelRealization.canonical F).step a) (q x)) ∧\n          (∀ (x : V), (SpectralCertificates.HankelRealization.canonical F).output (q x) = P.output x) ∧\n            (Function.Injective ⇑q ↔ Function.Injective ⇑(SpectralCertificates.HankelRealization.future P))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.HankelRealization.System",
+        "SpectralCertificates.HankelRealization.canonical",
+        "SpectralCertificates.HankelRealization.future",
+        "SpectralCertificates.HankelRealization.reachable",
+        "SpectralCertificates.HankelRealization.reachable_image",
+        "SpectralCertificates.HankelRealization.row",
+        "SpectralCertificates.HankelRealization.rowSpan",
+        "SpectralCertificates.HankelRealization.series",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_apply",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_word",
+        "SpectralCertificates.HankelRealization.System.initial",
+        "SpectralCertificates.HankelRealization.System.output",
+        "SpectralCertificates.HankelRealization.System.step"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.unreachable_observable_direction",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        172,
+        185
+      ],
+      "statement_review": "A one-dimensional rational identity system with zero seed and nonzero output has zero word series and observable unreachable states, with no output-preserving map of the entire state space to the zero realization.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.unreachable_observable_direction :\n  let P := { step := fun x => LinearMap.id, initial := 0, output := LinearMap.id };\n  SpectralCertificates.HankelRealization.series P = 0 ∧\n    Function.Injective ⇑(SpectralCertificates.HankelRealization.future P) ∧\n      ¬∃ q, ∀ (x : ℚ), (SpectralCertificates.HankelRealization.canonical 0).output (q x) = P.output x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HankelRealization.System",
+        "SpectralCertificates.HankelRealization.canonical",
+        "SpectralCertificates.HankelRealization.future",
+        "SpectralCertificates.HankelRealization.rowSpan",
+        "SpectralCertificates.HankelRealization.rowSpan_zero_iff",
+        "SpectralCertificates.HankelRealization.series",
+        "SpectralCertificates.HankelRealization.System.mk",
+        "SpectralCertificates.HankelRealization.System.output"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.minimal_dimension",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        189,
+        200
+      ],
+      "statement_review": "For every finite-dimensional field realization the canonical Hankel row span is finite dimensional, realizes the same series and has dimension at most that of the competitor.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.minimal_dimension.{u_2, u_4, u_5} {α : Type u_2} {K : Type u_4} {W : Type u_5}\n  [Field K] [AddCommGroup W] [Module K W] [FiniteDimensional K W] (F : List α → K)\n  (P : SpectralCertificates.HankelRealization.System K α W) (hF : SpectralCertificates.HankelRealization.series P = F) :\n  Module.Finite K ↥(SpectralCertificates.HankelRealization.rowSpan F) ∧\n    SpectralCertificates.HankelRealization.series (SpectralCertificates.HankelRealization.canonical F) = F ∧\n      Module.finrank K ↥(SpectralCertificates.HankelRealization.rowSpan F) ≤ Module.finrank K W",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HankelRealization.System",
+        "SpectralCertificates.HankelRealization.canonical",
+        "SpectralCertificates.HankelRealization.canonical_exact",
+        "SpectralCertificates.HankelRealization.future",
+        "SpectralCertificates.HankelRealization.reachable",
+        "SpectralCertificates.HankelRealization.reachable_image",
+        "SpectralCertificates.HankelRealization.rowSpan",
+        "SpectralCertificates.HankelRealization.series"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.matrix_future",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        223,
+        226
+      ],
+      "statement_review": "In the original row-matrix system the future value along a chronological word pairs the actual row with the corresponding product applied to the output column.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.matrix_future.{u_1, u_2, u_4} {R : Type u_1} {α : Type u_2} [CommRing R]\n  {d : Type u_4} [Fintype d] [DecidableEq d] (T : α → Matrix d d R) (c b x : d → R) (w : List α) :\n  (SpectralCertificates.HankelRealization.future (SpectralCertificates.HankelRealization.matrixSystem T c b)) x w =\n    x ⬝ᵥ (List.map T w).prod.mulVec b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.HankelRealization.future",
+        "SpectralCertificates.HankelRealization.matrixSystem",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_apply",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.matrix_word",
+        "SpectralCertificates.HankelRealization.System.output",
+        "SpectralCertificates.HankelRealization.System.step"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.pairing_realizes_rows",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        254,
+        285
+      ],
+      "statement_review": "The range of the actual integral reachable/suffix pairing is linearly isomorphic to the Hankel row span, preserving all reachable observations, every letter and the output at the empty word.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.pairing_realizes_rows.{u_1, u_2, u_4} {R : Type u_1} {α : Type u_2} [CommRing R]\n  {d : Type u_4} [Fintype d] [DecidableEq d] (T : α → Matrix d d R) (c b : d → R) :\n  ∃ e,\n    (∀\n        (x :\n          ↥(SpectralCertificates.HankelRealization.reachable\n              (SpectralCertificates.HankelRealization.matrixSystem T c b))),\n        ↑(e ((SpectralCertificates.HankelRealization.pairing T c b).rangeRestrict x)) =\n          (SpectralCertificates.HankelRealization.future (SpectralCertificates.HankelRealization.matrixSystem T c b))\n            ↑x) ∧\n      (∀ (a : α)\n          (x :\n            ↥(SpectralCertificates.HankelRealization.reachable\n                (SpectralCertificates.HankelRealization.matrixSystem T c b))),\n          e\n              ((SpectralCertificates.HankelRealization.pairing T c b).rangeRestrict\n                ((SpectralCertificates.HankelRealization.reachableStep\n                    (SpectralCertificates.HankelRealization.matrixSystem T c b) a)\n                  x)) =\n            ((SpectralCertificates.HankelRealization.canonical\n                    (SpectralCertificates.HankelRealization.series\n                      (SpectralCertificates.HankelRealization.matrixSystem T c b))).step\n                a)\n              (e ((SpectralCertificates.HankelRealization.pairing T c b).rangeRestrict x))) ∧\n        ∀\n          (x :\n            ↥(SpectralCertificates.HankelRealization.reachable\n                (SpectralCertificates.HankelRealization.matrixSystem T c b))),\n          (SpectralCertificates.HankelRealization.canonical\n                  (SpectralCertificates.HankelRealization.series\n                    (SpectralCertificates.HankelRealization.matrixSystem T c b))).output\n              (e ((SpectralCertificates.HankelRealization.pairing T c b).rangeRestrict x)) =\n            ↑x ⬝ᵥ b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.HankelRealization.System",
+        "SpectralCertificates.HankelRealization.canonical",
+        "SpectralCertificates.HankelRealization.future",
+        "SpectralCertificates.HankelRealization.matrixSystem",
+        "SpectralCertificates.HankelRealization.matrix_future",
+        "SpectralCertificates.HankelRealization.pairing",
+        "SpectralCertificates.HankelRealization.reachable",
+        "SpectralCertificates.HankelRealization.reachableStep",
+        "SpectralCertificates.HankelRealization.reachable_image",
+        "SpectralCertificates.HankelRealization.rowSpan",
+        "SpectralCertificates.HankelRealization.series",
+        "SpectralCertificates.HankelRealization.suffixModule",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.future_apply",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.readSuffix",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.read_injective",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.shift",
+        "SpectralCertificates.HankelRealization.System.output",
+        "SpectralCertificates.HankelRealization.System.step"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.finite_free_integral",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        288,
+        295
+      ],
+      "statement_review": "For any finite-dimensional integer matrix input the reachable lattice, suffix lattice and image of their original pairing are finite free integer modules.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.finite_free_integral.{u_2, u_5} {α : Type u_2} {d : Type u_5} [Fintype d]\n  [DecidableEq d] (T : α → Matrix d d ℤ) (c b : d → ℤ) :\n  Module.Finite ℤ\n      ↥(SpectralCertificates.HankelRealization.reachable (SpectralCertificates.HankelRealization.matrixSystem T c b)) ∧\n    Module.Free ℤ\n        ↥(SpectralCertificates.HankelRealization.reachable\n            (SpectralCertificates.HankelRealization.matrixSystem T c b)) ∧\n      Module.Finite ℤ ↥(SpectralCertificates.HankelRealization.suffixModule T b) ∧\n        Module.Free ℤ ↥(SpectralCertificates.HankelRealization.suffixModule T b) ∧\n          Module.Finite ℤ ↥(LinearMap.range (SpectralCertificates.HankelRealization.pairing T c b)) ∧\n            Module.Free ℤ ↥(LinearMap.range (SpectralCertificates.HankelRealization.pairing T c b))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HankelRealization.matrixSystem",
+        "SpectralCertificates.HankelRealization.pairing",
+        "SpectralCertificates.HankelRealization.reachable",
+        "SpectralCertificates.HankelRealization.suffixModule"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.rational_hankel_rank",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        314,
+        338
+      ],
+      "statement_review": "For an integer word series with finitely generated integral row span, embedding the actual values in the rationals yields a finite rational row space of the same rank.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.rational_hankel_rank.{u_2} {α : Type u_2} (F : List α → ℤ)\n  [Module.Finite ℤ ↥(SpectralCertificates.HankelRealization.rowSpan F)] :\n  Module.Finite ℚ ↥(SpectralCertificates.HankelRealization.rowSpan fun w => ↑(F w)) ∧\n    Module.finrank ℤ ↥(SpectralCertificates.HankelRealization.rowSpan F) =\n      Module.finrank ℚ ↥(SpectralCertificates.HankelRealization.rowSpan fun w => ↑(F w))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HankelRealization.row",
+        "SpectralCertificates.HankelRealization.rowSpan",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.rationalize",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.spanned_generators",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordRow"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.integer_matrix_rank",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        343,
+        354
+      ],
+      "statement_review": "The integer rank of the matrix pairing image equals the rational Hankel rank for the original word series, giving its least rational realization dimension with the canonical realization.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.integer_matrix_rank.{u_2, u_4} {α : Type u_2} {d : Type u_4} [Fintype d]\n  [DecidableEq d] (T : α → Matrix d d ℤ) (c b : d → ℤ) :\n  let F := SpectralCertificates.HankelRealization.series (SpectralCertificates.HankelRealization.matrixSystem T c b);\n  Module.Finite ℚ ↥(SpectralCertificates.HankelRealization.rowSpan fun w => ↑(F w)) ∧\n    Module.finrank ℤ ↥(LinearMap.range (SpectralCertificates.HankelRealization.pairing T c b)) =\n      Module.finrank ℚ ↥(SpectralCertificates.HankelRealization.rowSpan fun w => ↑(F w))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HankelRealization.canonical",
+        "SpectralCertificates.HankelRealization.finite_free_integral",
+        "SpectralCertificates.HankelRealization.future",
+        "SpectralCertificates.HankelRealization.matrixSystem",
+        "SpectralCertificates.HankelRealization.pairing",
+        "SpectralCertificates.HankelRealization.pairing_realizes_rows",
+        "SpectralCertificates.HankelRealization.rational_hankel_rank",
+        "SpectralCertificates.HankelRealization.reachable",
+        "SpectralCertificates.HankelRealization.reachableStep",
+        "SpectralCertificates.HankelRealization.rowSpan",
+        "SpectralCertificates.HankelRealization.series",
+        "SpectralCertificates.HankelRealization.suffixModule",
+        "SpectralCertificates.HankelRealization.System.output",
+        "SpectralCertificates.HankelRealization.System.step"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.global_horizon",
+      "contract_ids": [
+        "RR.01",
+        "AC.02"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        361,
+        401
+      ],
+      "statement_review": "Word generation on a finite free module over a nontrivial commutative ring is achieved strictly below its intrinsic rank, by localization at every maximal ideal.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.global_horizon.{u_4, u_5, u_6} {R : Type u_4} {M : Type u_5} {α : Type u_6}\n  [CommRing R] [Nontrivial R] [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M] (T : α → M →ₗ[R] M)\n  (S : Set M) (gen : Submodule.span R (SpectralCertificates.Horizon.wordValues T S fun x => True) = ⊤) :\n  SpectralCertificates.Horizon.layer T S (Module.finrank R M) = ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.Horizon.layer",
+        "SpectralCertificates.Horizon.local_horizon",
+        "SpectralCertificates.Horizon.wordValues",
+        "SpectralCertificates.Horizon.layer.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.integer_word_bounds",
+      "contract_ids": [
+        "RR.01",
+        "AC.02"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        445,
+        482
+      ],
+      "statement_review": "In a finite integer matrix system the actual source reachable rows and actual suffix columns, each at words shorter than its own rank, span the full corresponding lattice.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.integer_word_bounds.{u_2, u_4} {α : Type u_2} {d : Type u_4} [Fintype d]\n  [DecidableEq d] (T : α → Matrix d d ℤ) (c b : d → ℤ) :\n  Submodule.span ℤ\n        {x |\n          ∃ w,\n            w.length <\n                Module.finrank ℤ\n                  ↥(SpectralCertificates.HankelRealization.reachable\n                      (SpectralCertificates.HankelRealization.matrixSystem T c b)) ∧\n              Matrix.vecMul c (List.map T w).prod = x} =\n      SpectralCertificates.HankelRealization.reachable (SpectralCertificates.HankelRealization.matrixSystem T c b) ∧\n    Submodule.span ℤ\n        {x |\n          ∃ w,\n            w.length < Module.finrank ℤ ↥(SpectralCertificates.HankelRealization.suffixModule T b) ∧\n              (List.map T w).prod.mulVec b = x} =\n      SpectralCertificates.HankelRealization.suffixModule T b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.HankelRealization.matrixSystem",
+        "SpectralCertificates.HankelRealization.reachable",
+        "SpectralCertificates.HankelRealization.suffixModule",
+        "SpectralCertificates.Horizon.layer",
+        "SpectralCertificates.Horizon.wordValues",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.column_run",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.matrix_word",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.pid_orbit_bound",
+        "SpectralCertificates.HankelRealization.System.step",
+        "SpectralCertificates.HankelRealization.integer_word_bounds.match_1",
+        "SpectralCertificates.HankelRealization.integer_word_bounds.match_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.integer_basis_obstruction",
+      "contract_ids": [
+        "AC.02"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        486,
+        522
+      ],
+      "statement_review": "The three integer vectors 2e₁, 3e₁ and e₂ span the square integer lattice, yet every choice of two has proper span.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.integer_basis_obstruction :\n  let a := ![![2, 0], ![3, 0], ![0, 1]];\n  Submodule.span ℤ (Set.range a) = ⊤ ∧ ∀ (i j : Fin 3), Submodule.span ℤ {a i, a j} ≠ ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.smith_modular_count",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        581,
+        618
+      ],
+      "statement_review": "For a Smith chart of an integral submodule of a finite free dual and a spanning set of suffixes, the attained set of joint evaluations mod m has cardinality the product of m divided by gcd(m, each Smith factor).",
+      "elaborated_type": "SpectralCertificates.HankelRealization.smith_modular_count.{u_4, u_5, u_6, u_7} {S : Type u_4} {J : Type u_5}\n  {W : Type u_6} {K : Type u_7} [AddCommGroup S] [Module ℤ S] [Fintype J] [Fintype K] (B : Basis J ℤ S) (g : W → S)\n  (spans : Submodule.span ℤ (Set.range g) = ⊤) (L : Submodule ℤ (Module.Dual ℤ S)) {r : ℕ}\n  (C : Basis.SmithNormalForm L K r) (m : ℕ) (hm : 0 < m) :\n  let profile := fun x w => ↑(↑x (g w));\n  Finite ↑(Set.range profile) ∧ Nat.card ↑(Set.range profile) = ∏ i, m / m.gcd (C.a i).natAbs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.basis_congruence",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.generated_congruence",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.multiples_count"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.modular_hankel_count",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        628,
+        652
+      ],
+      "statement_review": "The actual integer matrix pairing yields one positive Smith tuple whose product-of-quotients formula counts the joint additive suffix profiles at every positive modulus.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.modular_hankel_count.{u_2, u_4} {α : Type u_2} {d : Type u_4} [Fintype d]\n  [DecidableEq d] (T : α → Matrix d d ℤ) (c b : d → ℤ) :\n  ∃ r s,\n    r = Module.finrank ℤ ↥(LinearMap.range (SpectralCertificates.HankelRealization.pairing T c b)) ∧\n      (∀ (i : Fin r), 0 < s i) ∧\n        ∀ (m : ℕ),\n          0 < m →\n            Finite ↑(Set.range (SpectralCertificates.HankelRealization.modularObservation T c b m)) ∧\n              Nat.card ↑(Set.range (SpectralCertificates.HankelRealization.modularObservation T c b m)) =\n                ∏ i, m / m.gcd (s i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HankelRealization.future",
+        "SpectralCertificates.HankelRealization.matrixSystem",
+        "SpectralCertificates.HankelRealization.matrix_future",
+        "SpectralCertificates.HankelRealization.modularObservation",
+        "SpectralCertificates.HankelRealization.pairing",
+        "SpectralCertificates.HankelRealization.reachable",
+        "SpectralCertificates.HankelRealization.smith_modular_count",
+        "SpectralCertificates.HankelRealization.suffixModule",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.spanned_generators",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.suffixWord"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HankelRealization.modular_word_orbit_boundary",
+      "contract_ids": [
+        "RR.01"
+      ],
+      "group": "HankelRealization",
+      "file": "formal/SpectralCertificates/HankelRealization.lean",
+      "lines": [
+        656,
+        701
+      ],
+      "statement_review": "At modulus six a specified one-dimensional identity system has three additive suffix profiles, only one word-reachable profile, and no constant odd profile.",
+      "elaborated_type": "SpectralCertificates.HankelRealization.modular_word_orbit_boundary :\n  let T := fun x => 1;\n  let c := ![1];\n  let b := ![2];\n  let P := SpectralCertificates.HankelRealization.matrixSystem T c b;\n  let words := fun u v => ↑(SpectralCertificates.HankelRealization.series P (u ++ v));\n  Nat.card ↑(Set.range (SpectralCertificates.HankelRealization.modularObservation T c b 6)) = 3 ∧\n    Nat.card ↑(Set.range words) = 1 ∧\n      (fun x => 1) ∉ Set.range (SpectralCertificates.HankelRealization.modularObservation T c b 6)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.HankelRealization.System",
+        "SpectralCertificates.HankelRealization.future",
+        "SpectralCertificates.HankelRealization.matrixSystem",
+        "SpectralCertificates.HankelRealization.matrix_future",
+        "SpectralCertificates.HankelRealization.modularObservation",
+        "SpectralCertificates.HankelRealization.reachable",
+        "SpectralCertificates.HankelRealization.series",
+        "_private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.multiples_count",
+        "SpectralCertificates.HankelRealization.System.initial",
+        "SpectralCertificates.HankelRealization.System.step"
       ]
     },
     {

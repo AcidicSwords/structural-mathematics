@@ -1,0 +1,705 @@
+import SpectralCertificates.DetectorLattice
+import SpectralCertificates.Horizon
+import Mathlib.Algebra.Module.Lattice
+
+/-! Reachable additive realizations of a word series and its scalar Hankel rows (RR.01). -/
+namespace SpectralCertificates.HankelRealization
+
+open Matrix
+open scoped Matrix
+
+variable {R α V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
+
+/-- An additive row-state realization with a distinguished input state and scalar output. -/
+structure System (R α V : Type*) [CommRing R] [AddCommGroup V] [Module R V] where
+  step : α → V →ₗ[R] V
+  initial : V
+  output : V →ₗ[R] R
+
+private def wordLinear (T : α → V →ₗ[R] V) : List α → V →ₗ[R] V
+  | [] => LinearMap.id
+  | a :: w => (wordLinear T w).comp (T a)
+
+private theorem word_apply (T : α → V →ₗ[R] V) (w : List α) (x : V) :
+    wordLinear T w x = run T x w := by
+  induction w generalizing x with
+  | nil => rfl
+  | cons a w ih => exact ih (T a x)
+
+/-- The entire suffix behavior, as a linear observation of arbitrary additive states. -/
+def future (P : System R α V) : V →ₗ[R] (List α → R) :=
+  LinearMap.pi fun w => P.output.comp (wordLinear P.step w)
+
+def series (P : System R α V) : List α → R := future P P.initial
+
+def reachable (P : System R α V) : Submodule R V :=
+  Submodule.span R (Set.range (run P.step P.initial))
+
+private theorem orbit_stable (T : α → V →ₗ[R] V) (x : V) (a : α) :
+    let L := Submodule.span R (Set.range (run T x))
+    L ≤ L.comap (T a) := by
+  apply Submodule.span_le.mpr
+  rintro _ ⟨w,rfl⟩
+  exact Submodule.subset_span ⟨w++[a], by simp [Horizon.run_append, run]⟩
+
+/-- Acting on a reachable additive state still belongs to the actual word-generated module. -/
+def reachableStep (P : System R α V) (a : α) : reachable P →ₗ[R] reachable P :=
+  (P.step a).restrict (by
+    change reachable P ≤ (reachable P).comap (P.step a)
+    exact orbit_stable P.step P.initial a)
+
+def row (F : List α → R) (u v : List α) : R := F (u ++ v)
+
+def rowSpan (F : List α → R) : Submodule R (List α → R) := Submodule.span R (Set.range (row F))
+
+private def wordRow (F : List α → R) (u : List α) : rowSpan F := ⟨row F u, Submodule.subset_span ⟨u,rfl⟩⟩
+
+private theorem future_apply (P : System R α V) (x : V) (w : List α) :
+    future P x w = P.output (run P.step x w) := by
+  change P.output (wordLinear P.step w x) = _
+  rw [word_apply]
+
+private theorem future_word (P : System R α V) (u : List α) :
+    future P (run P.step P.initial u) = row (series P) u := by
+  funext v
+  rw [future_apply, row, series, future_apply, Horizon.run_append]
+
+/-- Mapping the additive span of actual word states to suffix observations gives *exactly*
+the span of the rows (u,v) ↦ F(u ++ v). -/
+theorem reachable_image (P : System R α V) : (reachable P).map (future P) = rowSpan (series P) := by
+  rw [reachable, Submodule.map_span, ← Set.range_comp', rowSpan]
+  apply congrArg (Submodule.span R)
+  exact congrArg Set.range (funext (future_word P))
+
+private def shift (a : α) : (List α → R) →ₗ[R] (List α → R) :=
+  LinearMap.pi fun v => LinearMap.proj (a :: v)
+
+private theorem shift_row (F : List α → R) (a : α) (u : List α) :
+    shift a (row F u) = row F (u ++ [a]) := by funext v; simp [shift, row]
+
+/-- The canonical realization lives on the additive Hankel row span. Its action
+takes a left derivative and its output tests the empty suffix. -/
+def canonical (F : List α → R) : System R α (rowSpan F) where
+  step a := (shift a).restrict (by
+    change rowSpan F ≤ (rowSpan F).comap (shift a)
+    apply Submodule.span_le.mpr
+    rintro _ ⟨u, rfl⟩
+    change shift a (row F u) ∈ rowSpan F
+    rw [shift_row]
+    exact (wordRow F _).property)
+  initial := wordRow F []
+  output := (LinearMap.proj []).comp (rowSpan F).subtype
+
+private theorem canonical_suffix (F : List α → R) (x : rowSpan F) (u v : List α) :
+    (run (canonical F).step x u).val v = x.val (u++v) := by
+  induction u generalizing x with
+  | nil => rfl
+  | cons a w ih => exact ih ((canonical F).step a x)
+
+/-- Every word series is realized by its canonical row span, even the zero series,
+and all suffixes separate its additive states. -/
+theorem canonical_exact (F : List α → R) :
+    series (canonical F) = F ∧ ∀ x : rowSpan F, future (canonical F) x = x.val := by
+  have sep (x : rowSpan F) : future (canonical F) x = x.val := by
+    funext w
+    rw [future_apply]
+    simpa using canonical_suffix F x w []
+  exact ⟨sep (canonical F).initial, sep⟩
+
+private theorem spanned_generators {M : Type*} [AddCommGroup M] [Module R M] {ι : Type*} (g : ι → M) :
+    Submodule.span R (Set.range (fun i => (⟨g i, Submodule.subset_span ⟨i,rfl⟩⟩ :
+      Submodule.span R (Set.range g)))) = ⊤ := by
+  apply Submodule.map_injective_of_injective (f := (Submodule.span R (Set.range g)).subtype) Subtype.val_injective
+  rw [Submodule.map_span, ← Set.range_comp', Submodule.map_top, Submodule.range_subtype]
+  rfl
+
+/-- Every canonical additive state is generated by the actual reachable word rows. -/
+theorem canonical_generated (F : List α → R) : reachable (canonical F) = ⊤ := by
+  have states (u : List α) : run (canonical F).step (canonical F).initial u = wordRow F u := by
+    apply Subtype.ext
+    funext v
+    exact canonical_suffix F (canonical F).initial u v
+  unfold reachable
+  rw [funext states]
+  exact spanned_generators (row F)
+
+/-- The empty-dimensional case is exactly the zero word series. -/
+theorem rowSpan_zero_iff (F : List α → R) : rowSpan F = ⊥ ↔ F = 0 := by
+  constructor
+  · intro h
+    have hz : F ∈ rowSpan F := (wordRow F []).property
+    rw [h] at hz
+    simpa [row] using hz
+  · rintro rfl
+    apply le_antisymm _ bot_le
+    apply Submodule.span_le.mpr
+    rintro _ ⟨u, rfl⟩
+    rfl
+
+/-- For any linear realization generated by its initial word states there is a unique
+surjection preserving words, transitions and output. Its injectivity is precisely observability. -/
+theorem universal_quotient (P : System R α V) (F : List α → R) (hF : series P = F)
+    (generated : reachable P = ⊤) :
+    ∃! q : V →ₗ[R] rowSpan F, Function.Surjective q ∧
+      (∀ u, (q (run P.step P.initial u)).val = row F u) ∧
+      (∀ a x, q (P.step a x) = (canonical F).step a (q x)) ∧
+      (∀ x, (canonical F).output (q x) = P.output x) ∧
+      (Function.Injective q ↔ Function.Injective (future P)) := by
+  have im := reachable_image P
+  rw [generated, Submodule.map_top, hF] at im
+  let q := (future P).codRestrict (rowSpan F) (fun x => im ▸ LinearMap.mem_range_self _ x)
+  have onword (u : List α) : (q (run P.step P.initial u)).val = row F u := hF ▸ future_word P u
+  refine ⟨q, ⟨?_, onword, ?_, ?_, ?_⟩, ?_⟩
+  · rintro ⟨y, hy⟩
+    obtain ⟨x, hx⟩ := im.symm ▸ hy
+    exact ⟨x, Subtype.ext hx⟩
+  · intro a x
+    apply Subtype.ext
+    funext v
+    change future P (P.step a x) v = future P x (a :: v)
+    rw [future_apply, future_apply]
+    rfl
+  · intro x
+    exact future_apply P x []
+  · exact ⟨fun h _ _ eq => h (Subtype.ext eq), fun h _ _ eq => h (congrArg Subtype.val eq)⟩
+  · intro g hg
+    apply LinearMap.ext_on_range generated
+    intro u
+    exact Subtype.ext ((hg.2.1 u).trans (onword u).symm)
+
+/-- Without word generation, an observable but unreachable direction can prevent
+a global output-preserving morphism to the minimal realization of the series. -/
+theorem unreachable_observable_direction :
+    let P : System ℚ Unit ℚ := ⟨fun _ => LinearMap.id, 0, LinearMap.id⟩
+    series P = 0 ∧ Function.Injective (future P) ∧
+      ¬ ∃ q : ℚ →ₗ[ℚ] rowSpan (0 : List Unit → ℚ),
+        ∀ x, (canonical (0 : List Unit → ℚ)).output (q x) = P.output x := by
+  intro P
+  refine ⟨(future P).map_zero, fun x y h => congrFun h [], ?_⟩
+  rintro ⟨q, h⟩
+  have zero : (q 1).val = 0 := by
+    have incl : rowSpan (0 : List Unit → ℚ) ≤ ⊥ := ((rowSpan_zero_iff _).2 rfl).le
+    exact incl (q 1).property
+  have one : (q 1).val [] = 1 := h 1
+  rw [zero] at one
+  norm_num at one
+
+/-- The least dimension of a finite-dimensional field realization is the actual row rank
+of the possibly infinite word-indexed Hankel matrix, attained by its canonical realization. -/
+theorem minimal_dimension {K W : Type*} [Field K] [AddCommGroup W] [Module K W] [FiniteDimensional K W]
+    (F : List α → K) (P : System K α W) (hF : series P = F) :
+    Module.Finite K (rowSpan F) ∧ series (canonical F) = F ∧
+    Module.finrank K (rowSpan F) ≤ Module.finrank K W := by
+  have im := reachable_image P
+  rw [hF] at im
+  have dim : Module.finrank K ((reachable P).map (future P)) ≤ Module.finrank K (reachable P) :=
+    Submodule.finrank_map_le _ _
+  rw [im] at dim
+  refine ⟨?_, (canonical_exact F).1, dim.trans (Submodule.finrank_le _)⟩
+  rw [← im]
+  infer_instance
+
+section Matrices
+
+variable {d : Type*} [Fintype d] [DecidableEq d]
+variable (T : α → Matrix d d R) (c b : d → R)
+
+/-- The original RR.01 convention is x ↦ xTₐ followed by the scalar output x·b. -/
+def matrixSystem : System R α (d → R) where
+  step a := (T a).vecMulLinear
+  initial := c
+  output := { toFun := fun x => x ⬝ᵥ b, map_add' := fun x y => add_dotProduct x y b,
+              map_smul' := fun a x => smul_dotProduct a x b }
+
+private theorem matrix_word (x : d → R) (w : List α) :
+    run (matrixSystem T c b).step x w = x ᵥ* (w.map T).prod := by
+  induction w generalizing x with
+  | nil => simp [run]
+  | cons a w ih =>
+    simp only [run, ih, List.map_cons, List.prod_cons]
+    exact Matrix.vecMul_vecMul x (T a) _
+
+/-- Evaluating a word uses the matrices in their written chronological order. -/
+theorem matrix_future (x : d → R) (w : List α) :
+    future (matrixSystem T c b) x w = x ⬝ᵥ ((w.map T).prod *ᵥ b) := by
+  rw [future_apply, matrix_word]
+  exact (Matrix.dotProduct_mulVec _ _ _).symm
+
+def suffixModule := Submodule.span R (Set.range fun w : List α => (w.map T).prod *ᵥ b)
+
+private def suffixWord (w : List α) : suffixModule T b :=
+  ⟨(w.map T).prod *ᵥ b, Submodule.subset_span ⟨w, rfl⟩⟩
+
+/-- The intrinsic pairing E(x)(s) = x·s on the actual generated rows and columns. -/
+def pairing : reachable (matrixSystem T c b) →ₗ[R] Module.Dual R (suffixModule T b) where
+  toFun x :=
+    { toFun := fun s => x.val ⬝ᵥ s.val
+      map_add' := fun s t => dotProduct_add x.val s.val t.val
+      map_smul' := fun a s => dotProduct_smul a x.val s.val }
+  map_add' x y := LinearMap.ext fun z => add_dotProduct x.val y.val z.val
+  map_smul' a x := LinearMap.ext fun z => smul_dotProduct a x.val z.val
+
+private def readSuffix : Module.Dual R (suffixModule T b) →ₗ[R] (List α → R) where
+  toFun f w := f (suffixWord T b w)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+private theorem read_injective : Function.Injective (readSuffix T b) := by
+  intro x y h
+  exact LinearMap.ext_on_range (spanned_generators (fun w : List α => (w.map T).prod *ᵥ b))
+    (fun w => congrFun h w)
+
+/-- The intrinsic integral image E(R) is canonically the stated Hankel row span.
+Its equivalence sends every actual reachable row to its own complete suffix behavior. -/
+theorem pairing_realizes_rows :
+    ∃ e : LinearMap.range (pairing T c b) ≃ₗ[R] rowSpan (series (matrixSystem T c b)),
+      (∀ x : reachable (matrixSystem T c b), (e ((pairing T c b).rangeRestrict x)).val =
+        future (matrixSystem T c b) x.val) ∧
+      (∀ a x, e ((pairing T c b).rangeRestrict (reachableStep (matrixSystem T c b) a x)) =
+        (canonical (series (matrixSystem T c b))).step a (e ((pairing T c b).rangeRestrict x))) ∧
+      (∀ x, (canonical (series (matrixSystem T c b))).output (e ((pairing T c b).rangeRestrict x)) =
+        x.val ⬝ᵥ b) := by
+  let P := matrixSystem T c b
+  let E := pairing T c b
+  let read := readSuffix T b
+  have eq : read.comp E = (future P).comp (reachable P).subtype := by
+    ext x v
+    exact (matrix_future T c b x.val v).symm
+  have im : (LinearMap.range E).map read = rowSpan (series P) := by
+    rw [← LinearMap.range_comp, eq, LinearMap.range_comp, Submodule.range_subtype, reachable_image]
+  let e := ((LinearMap.range E).equivMapOfInjective read (read_injective T b)).trans
+    (LinearEquiv.ofEq _ _ im)
+  have values (x : reachable P) : (e (E.rangeRestrict x)).val = future P x.val := LinearMap.congr_fun eq x
+  refine ⟨e, values, ?_, ?_⟩
+  · intro a x
+    apply Subtype.ext
+    change (e (E.rangeRestrict (reachableStep P a x))).val = shift a (e (E.rangeRestrict x)).val
+    rw [values, values]
+    funext v
+    change future P (P.step a x.val) v = future P x.val (a::v)
+    rw [future_apply, future_apply]
+    rfl
+  · intro x
+    change (e (E.rangeRestrict x)).val [] = _
+    rw [values, future_apply]
+    rfl
+
+/-- All three integral objects in RR.01 are finite free, including a zero pairing image. -/
+theorem finite_free_integral {d : Type*} [Fintype d] [DecidableEq d]
+    (T : α → Matrix d d ℤ) (c b : d → ℤ) :
+    Module.Finite ℤ (reachable (matrixSystem T c b)) ∧ Module.Free ℤ (reachable (matrixSystem T c b)) ∧
+    Module.Finite ℤ (suffixModule T b) ∧ Module.Free ℤ (suffixModule T b) ∧
+    Module.Finite ℤ (LinearMap.range (pairing T c b)) ∧ Module.Free ℤ (LinearMap.range (pairing T c b)) := by
+  letI : Module.Finite ℤ (LinearMap.range (pairing T c b)) :=
+    Module.Finite.of_surjective (pairing T c b).rangeRestrict (pairing T c b).surjective_rangeRestrict
+  exact ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
+
+end Matrices
+
+private def rationalize (F : List α → ℤ) :
+    rowSpan F →ₗ[ℤ] rowSpan (fun w => (F w : ℚ)) := by
+  let castRows : (List α → ℤ) →ₗ[ℤ] (List α → ℚ) := {
+    toFun := fun x w => (x w : ℚ)
+    map_add' := fun x y => by funext i; simp
+    map_smul' := fun a x => by funext i; simp [zsmul_eq_mul] }
+  let H := rowSpan (fun w => (F w : ℚ))
+  have incl : rowSpan F ≤ (H.restrictScalars ℤ).comap castRows := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨u,rfl⟩
+    exact (wordRow (fun w => (F w : ℚ)) u).property
+  exact (castRows.comp (rowSpan F).subtype).codRestrict (H.restrictScalars ℤ) (fun x => incl x.property)
+
+/-- Pointwise rationalization embeds the unsaturated integer Hankel lattice as a spanning
+lattice of the rational Hankel row space. Consequently it preserves its rank, including zero. -/
+theorem rational_hankel_rank (F : List α → ℤ) [Module.Finite ℤ (rowSpan F)] :
+    Module.Finite ℚ (rowSpan (fun w => (F w : ℚ))) ∧
+    Module.finrank ℤ (rowSpan F) = Module.finrank ℚ (rowSpan (fun w => (F w : ℚ))) := by
+  let H := rowSpan (fun w => (F w : ℚ))
+  let C := rationalize F
+  have hinj : Function.Injective C := by
+    intro x y h
+    apply Subtype.ext
+    funext w
+    have eq := congrArg (fun z : H => z.val w) h
+    change (x.val w : ℚ) = (y.val w : ℚ) at eq
+    exact_mod_cast eq
+  let e := LinearEquiv.ofInjective C hinj
+  letI : Module.Finite ℤ (LinearMap.range C) := Module.Finite.of_surjective e.toLinearMap e.surjective
+  letI : Submodule.IsLattice ℚ (LinearMap.range C) := {
+    fg := Module.Finite.iff_fg.mp inferInstance
+    span_eq_top := by
+      apply top_unique
+      rw [← spanned_generators (row (fun w => (F w : ℚ)))]
+      apply Submodule.span_mono
+      rintro _ ⟨u,rfl⟩
+      exact ⟨wordRow F u,rfl⟩ }
+  let b := (Module.finBasis ℤ (LinearMap.range C)).extendOfIsLattice ℚ
+  exact ⟨Module.Finite.of_basis b, e.finrank_eq.trans (congrArg Cardinal.toNat
+    (Submodule.IsLattice.rank' ℚ (LinearMap.range C)))⟩
+
+/-- For the original integer matrices, the rank of the image of the integral pairing is
+the minimal rational dimension. Together with minimal_dimension this compares all finite
+rational realizations, including competitors whose ambient states are not word-generated. -/
+theorem integer_matrix_rank {d : Type*} [Fintype d] [DecidableEq d]
+    (T : α → Matrix d d ℤ) (c b : d → ℤ) :
+    let F := series (matrixSystem T c b)
+    Module.Finite ℚ (rowSpan (fun w => (F w : ℚ))) ∧
+    Module.finrank ℤ (LinearMap.range (pairing T c b)) =
+      Module.finrank ℚ (rowSpan (fun w => (F w : ℚ))) := by
+  let F := series (matrixSystem T c b)
+  obtain ⟨e, _⟩ := pairing_realizes_rows T c b
+  letI : Module.Finite ℤ (LinearMap.range (pairing T c b)) := (finite_free_integral T c b).2.2.2.2.1
+  letI : Module.Finite ℤ (rowSpan F) := Module.Finite.of_surjective e.toLinearMap e.surjective
+  have h := rational_hankel_rank F
+  exact ⟨h.1, e.finrank_eq.trans h.2⟩
+
+open Horizon
+
+/-- Finite free word generation has the strict intrinsic horizon over a global
+commutative ring, including the integers. Localizing preserves actual word values
+and the rank, and equality of submodules is detected at all maximal ideals. -/
+theorem global_horizon {R M α : Type*} [CommRing R] [Nontrivial R]
+    [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M]
+    (T : α → M →ₗ[R] M) (S : Set M)
+    (gen : Submodule.span R (wordValues T S (fun _ => True)) = ⊤) :
+    layer T S (Module.finrank R M) = ⊤ := by
+  classical
+  apply Submodule.eq_top_of_localization_maximal
+    (fun P _ => Localization.AtPrime P)
+    (fun P _ => LocalizedModule P.primeCompl M)
+    (fun P _ => LocalizedModule.mkLinearMap P.primeCompl M)
+  intro P hP
+  let Q := Localization.AtPrime P
+  let N := LocalizedModule P.primeCompl M
+  let f := LocalizedModule.mkLinearMap P.primeCompl M
+  let U := fun a => LocalizedModule.map P.primeCompl (T a)
+  let b := (Module.finBasis R M).ofIsLocalizedModule Q P.primeCompl f
+  letI : Module.Free Q N := Module.Free.of_basis b
+  letI : Module.Finite Q N := Module.Finite.of_basis b
+  have rank : Module.finrank Q N = Module.finrank R M := by
+    simpa using Module.finrank_eq_card_basis b
+  have values (pred : List α → Prop) : wordValues U (f '' S) pred = f '' wordValues T S pred := by
+    have runs (x : M) (w : List α) : run U (f x) w = f (run T x w) := by
+      induction w generalizing x with
+      | nil => rfl
+      | cons a w ih =>
+        change run U ((LocalizedModule.map P.primeCompl (T a)) (.mk x 1)) w = _
+        rw [LocalizedModule.map_mk]
+        exact ih (T a x)
+    ext y
+    constructor
+    · rintro ⟨_,⟨x,hx,rfl⟩,w,hw,rfl⟩
+      exact ⟨_,⟨x,hx,w,hw,rfl⟩,(runs x w).symm⟩
+    · rintro ⟨_,⟨x,hx,w,hw,rfl⟩,rfl⟩
+      exact ⟨_,⟨x,hx,rfl⟩,w,hw,runs x w⟩
+  have localGen : Submodule.span Q (wordValues U (f '' S) (fun _ => True)) = ⊤ := by
+    rw [values]
+    exact span_eq_top_of_isLocalizedModule Q P.primeCompl f gen
+  have localShort := local_horizon U (f '' S) localGen
+  rw [rank,layer,values] at localShort
+  rw [layer,Submodule.localized'_span]
+  exact localShort
+
+private theorem pid_orbit_bound {N : Type*} [IsDomain R] [IsPrincipalIdealRing R] [AddCommGroup N] [Module R N]
+    [Module.Finite R N] [NoZeroSMulDivisors R N] (T : α → N →ₗ[R] N) (x : N) :
+    let L := Submodule.span R (Set.range (run T x))
+    layer T {x} (Module.finrank R L) = L := by
+  let L := Submodule.span R (Set.range (run T x))
+  let U (a : α) : L →ₗ[R] L :=
+    (T a).restrict (p := L) (q := L) fun _ hy => orbit_stable T x a hy
+  let seed : L := ⟨x, Submodule.subset_span ⟨[],rfl⟩⟩
+  have runs (y : L) (w : List α) : (run U y w).val = run T y.val w := by
+    induction w generalizing y with
+    | nil => rfl
+    | cons a w ih => exact ih (U a y)
+  have transport (pred : List α → Prop) :
+      L.subtype '' wordValues U {seed} pred = wordValues T {x} pred := by
+    ext y
+    constructor
+    · rintro ⟨_, ⟨_, rfl, w, hw, rfl⟩, rfl⟩
+      exact ⟨x, rfl, w, hw, (runs seed w).symm⟩
+    · rintro ⟨_,rfl,w,hw,rfl⟩
+      exact ⟨run U seed w, ⟨seed, rfl, w, hw, rfl⟩, runs seed w⟩
+  have full : Submodule.span R (wordValues U {seed} (fun _ => True)) = ⊤ := by
+    apply Submodule.map_injective_of_injective (f := L.subtype) Subtype.val_injective
+    rw [Submodule.map_span, transport, Submodule.map_top, Submodule.range_subtype]
+    apply congrArg (Submodule.span R)
+    ext y
+    exact ⟨fun ⟨_,rfl,w,_,hw⟩ => ⟨w,hw⟩, fun ⟨w,hw⟩ => ⟨x,rfl,w,trivial,hw⟩⟩
+  have short := congrArg (Submodule.map L.subtype) (global_horizon U {seed} full)
+  rw [layer, Submodule.map_span, transport, Submodule.map_top, Submodule.range_subtype] at short
+  exact short
+
+private theorem column_run {d : Type*} [Fintype d] [DecidableEq d]
+    (T : α → Matrix d d ℤ) (b : d → ℤ) (w : List α) :
+    run (fun a => (T a).mulVecLin) b w = (w.reverse.map T).prod *ᵥ b := by
+  induction w generalizing b with
+  | nil => simp [run]
+  | cons a w ih =>
+    simp only [run, ih, List.reverse_cons, List.map_append, List.prod_append,
+      List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
+    exact Matrix.mulVec_mulVec _ _ _
+
+/-- Both the integer row lattice and the integer suffix lattice have the strict bound
+of their own ranks. Reversing words for column propagation preserves their lengths. -/
+theorem integer_word_bounds {d : Type*} [Fintype d] [DecidableEq d]
+    (T : α → Matrix d d ℤ) (c b : d → ℤ) :
+    Submodule.span ℤ {x | ∃ w : List α, w.length < Module.finrank ℤ (reachable (matrixSystem T c b)) ∧
+      c ᵥ* (w.map T).prod = x} =
+      reachable (matrixSystem T c b) ∧
+    Submodule.span ℤ {x | ∃ w : List α, w.length < Module.finrank ℤ (suffixModule T b) ∧
+      (w.map T).prod *ᵥ b = x} = suffixModule T b := by
+  have rows (n : ℕ) : layer (fun a => (T a).vecMulLinear) {c} n =
+      Submodule.span ℤ {x | ∃ w : List α, w.length < n ∧ c ᵥ* (w.map T).prod = x} := by
+    apply congrArg (Submodule.span ℤ)
+    ext x
+    exact ⟨fun ⟨_, rfl, w, hw, eq⟩ => ⟨w, hw, (matrix_word T c b c w).symm.trans eq⟩,
+      fun ⟨w, hw, eq⟩ => ⟨c, rfl, w, hw, (matrix_word T c b c w).trans eq⟩⟩
+  have cols (n : ℕ) : layer (fun a => (T a).mulVecLin) {b} n =
+      Submodule.span ℤ {x | ∃ w : List α, w.length < n ∧ (w.map T).prod *ᵥ b = x} := by
+    apply congrArg (Submodule.span ℤ)
+    ext x
+    constructor
+    · rintro ⟨b', hb, w, hw, eq⟩
+      have origin : b' = b := hb
+      subst b'
+      exact ⟨w.reverse, by simpa using hw, (column_run T b w).symm.trans eq⟩
+    · rintro ⟨w, hw, eq⟩
+      have rev : run (fun a => (T a).mulVecLin) b w.reverse = (w.map T).prod *ᵥ b := by
+        simpa using column_run T b w.reverse
+      exact ⟨b, rfl, w.reverse, by simpa using hw, rev.trans eq⟩
+  rw [← rows, ← cols]
+  refine ⟨pid_orbit_bound (fun a => (T a).vecMulLinear) c, ?_⟩
+  have sub : Submodule.span ℤ (Set.range (run (fun a => (T a).mulVecLin) b)) = suffixModule T b := by
+    apply congrArg (Submodule.span ℤ)
+    ext y
+    constructor
+    · rintro ⟨w,rfl⟩
+      exact ⟨w.reverse,(column_run T b w).symm⟩
+    · rintro ⟨w,rfl⟩
+      exact ⟨w.reverse, by simpa using column_run T b w.reverse⟩
+  rw [← sub]
+  exact pid_orbit_bound (fun a => (T a).mulVecLin) b
+
+/-- The exact AC.02 obstruction to selecting a global integer basis from its
+word generators: 2 e₁, 3 e₁, e₂ span ℤ², while every pair has proper span. -/
+theorem integer_basis_obstruction :
+    let a : Fin 3 → Fin 2 → ℤ := ![![2,0],![3,0],![0,1]]
+    Submodule.span ℤ (Set.range a) = ⊤ ∧
+      ∀ i j, Submodule.span ℤ {a i,a j} ≠ ⊤ := by
+  classical
+  intro a
+  constructor
+  · let L := Submodule.span ℤ (Set.range a)
+    have member (i : Fin 3) : a i ∈ L := Submodule.subset_span ⟨i,rfl⟩
+    have e0 : a 1 - a 0 = Pi.single (0 : Fin 2) (1 : ℤ) := by decide
+    have e1 : a 2 = Pi.single (1 : Fin 2) (1 : ℤ) := by decide
+    apply top_unique
+    rw [← (Pi.basisFun ℤ (Fin 2)).span_eq]
+    apply Submodule.span_le.mpr
+    rintro _ ⟨i,rfl⟩
+    fin_cases i
+    · simpa [Pi.basisFun_apply, ← e0] using L.sub_mem (member 1) (member 0)
+    · simpa [Pi.basisFun_apply, ← e1] using member 2
+  · intro i j heq
+    have obstruction : ∃ (p : ℤ) (k : Fin 2), ¬p ∣ 1 ∧ p ∣ a i k ∧ p ∣ a j k := by
+      fin_cases i <;> fin_cases j <;> first
+        | exact ⟨2,0,by decide,by decide,by decide⟩
+        | exact ⟨3,0,by decide,by decide,by decide⟩
+        | exact ⟨2,1,by decide,by decide,by decide⟩
+    obtain ⟨p,k,hp,hi,hj⟩ := obstruction
+    let P := Submodule.comap (LinearMap.proj k : (Fin 2 → ℤ) →ₗ[ℤ] ℤ) (Ideal.span ({p} : Set ℤ))
+    have h : Submodule.span ℤ {a i,a j} ≤ P := by
+      apply Submodule.span_le.mpr
+      intro x hx
+      rcases hx with rfl | hx
+      · exact Ideal.mem_span_singleton.mpr hi
+      · have eq : x = a j := hx
+        exact eq ▸ Ideal.mem_span_singleton.mpr hj
+    rw [heq] at h
+    have hk : (Pi.single k (1 : ℤ) : Fin 2 → ℤ) k ∈ Ideal.span ({p} : Set ℤ) :=
+      h (x := Pi.single k 1) Submodule.mem_top
+    exact hp (by simpa using Ideal.mem_span_singleton.mp hk)
+
+section ModularPairing
+
+private def reduceInt (m : ℕ) : ℤ →ₗ[ℤ] ZMod m where
+  toFun x := x
+  map_add' := Int.cast_add
+  map_smul' a x := by simp [zsmul_eq_mul]
+
+private theorem basis_congruence {J N : Type*} [Fintype J] [AddCommGroup N] [Module ℤ N]
+    (B : Basis J ℤ N) (m : ℕ) (x y : N) :
+    (∀ i, (B.repr x i : ZMod m) = (B.repr y i : ZMod m)) ↔
+      ∃ z : N, y-x = (m : ℤ) • z := by
+  constructor
+  · intro h
+    choose c hc using fun i => (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ m).mp (h i)
+    refine ⟨B.equivFun.symm c, B.ext_elem fun i => ?_⟩
+    have coord : B.repr (B.equivFun.symm c) i = c i := congrFun (B.equivFun.apply_symm_apply c) i
+    simpa only [map_sub, Finsupp.sub_apply, map_zsmul, Finsupp.smul_apply, zsmul_eq_mul, coord] using hc i
+  · rintro ⟨z, hz⟩ i
+    apply (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ m).mpr
+    refine ⟨B.repr z i, ?_⟩
+    simpa only [map_sub, Finsupp.sub_apply, map_zsmul, Finsupp.smul_apply, zsmul_eq_mul] using
+      congrArg (fun t => B.repr t i) hz
+
+private theorem generated_congruence {S J W : Type*} [AddCommGroup S] [Module ℤ S] [Fintype J]
+    (B : Basis J ℤ S) (g : W → S) (spans : Submodule.span ℤ (Set.range g) = ⊤)
+    (m : ℕ) (x y : Module.Dual ℤ S) :
+    (fun w => (x (g w) : ZMod m)) = (fun w => (y (g w) : ZMod m)) ↔
+      ∃ f : Module.Dual ℤ S, y-x = (m : ℤ) • f := by
+  classical
+  rw [← basis_congruence B.dualBasis m x y]
+  simp only [Basis.dualBasis_repr]
+  constructor
+  · intro e i
+    have onAll : (reduceInt m).comp x = (reduceInt m).comp y :=
+      LinearMap.ext_on_range spans (congrFun e)
+    exact LinearMap.congr_fun onAll (B i)
+  · intro h
+    have onAll : (reduceInt m).comp x = (reduceInt m).comp y := B.ext h
+    exact funext fun w => LinearMap.congr_fun onAll (g w)
+
+private theorem multiples_count (m : ℕ) (hm : 0 < m) (s : ℤ) :
+    Nat.card (AddSubgroup.zmultiples (s : ZMod m)) = m / m.gcd s.natAbs := by
+  rw [Nat.card_zmultiples]
+  cases s with
+  | ofNat s =>
+    change addOrderOf ((s : ℤ) : ZMod m) = m / m.gcd s
+    rw [Int.cast_natCast]
+    exact ZMod.addOrderOf_coe s hm.ne'
+  | negSucc s =>
+    have neg : ((Int.negSucc s : ℤ) : ZMod m) = -((s+1 : ℕ) : ZMod m) := by
+      simp only [Int.cast_negSucc, Nat.cast_add, Nat.cast_one]
+    rw [neg, addOrderOf_neg]
+    exact ZMod.addOrderOf_coe (s+1) hm.ne'
+
+/-- A rectangular integer Smith chart on the actual image in the suffix dual gives the
+cardinality of its entire modular observation image. The observations are tested jointly
+at the original spanning suffixes. Each diagonal contributes its cyclic subgroup order. -/
+theorem smith_modular_count {S J W K : Type*} [AddCommGroup S] [Module ℤ S] [Fintype J] [Fintype K]
+    (B : Basis J ℤ S) (g : W → S) (spans : Submodule.span ℤ (Set.range g) = ⊤)
+    (L : Submodule ℤ (Module.Dual ℤ S)) {r : ℕ} (C : Basis.SmithNormalForm L K r)
+    (m : ℕ) (hm : 0 < m) :
+    let profile := fun (x : L) (w : W) => (x.val (g w) : ZMod m)
+    Finite (Set.range profile) ∧
+      Nat.card (Set.range profile) = ∏ i, m / m.gcd (C.a i).natAbs := by
+  classical
+  letI : NeZero m := ⟨hm.ne'⟩
+  let profile (x : L) (w : W) : ZMod m := x.val (g w)
+  let modes (i : Fin r) := AddSubgroup.zmultiples (C.a i : ZMod m)
+  let code (x : L) (i : Fin r) : modes i :=
+    ⟨C.bN.repr x i • (C.a i : ZMod m), AddSubgroup.mem_zmultiples_iff.mpr ⟨_,rfl⟩⟩
+  have onto : Function.Surjective code := by
+    intro y
+    choose c hc using fun i => AddSubgroup.mem_zmultiples_iff.mp (y i).property
+    refine ⟨C.bN.equivFun.symm c, funext fun i => Subtype.ext ?_⟩
+    have coord : C.bN.repr (C.bN.equivFun.symm c) i = c i := congrFun (C.bN.equivFun.apply_symm_apply c) i
+    exact (congrArg (fun a : ℤ => a • (C.a i : ZMod m)) coord).trans (hc i)
+  have embedded (x : L) (i : Fin r) : (code x i).val = (C.bM.repr x.val (C.f i) : ZMod m) := by
+    simp [code, zsmul_eq_mul, C.repr_apply_embedding_eq_repr_smul, mul_comm]
+  have ker : Setoid.ker profile = Setoid.ker code := by
+    ext x y
+    change (fun w => (x.val (g w) : ZMod m)) = (fun w => (y.val (g w) : ZMod m)) ↔ code x = code y
+    rw [generated_congruence B g spans, ← basis_congruence C.bM]
+    constructor
+    · intro h
+      exact funext fun i => Subtype.ext ((embedded x i).trans ((h _).trans (embedded y i).symm))
+    · intro h j
+      by_cases hj : j ∈ Set.range C.f
+      · obtain ⟨i,rfl⟩ := hj
+        exact (embedded x i).symm.trans ((congrArg Subtype.val (congrFun h i)).trans (embedded y i))
+      · rw [C.repr_eq_zero_of_nmem_range x hj, C.repr_eq_zero_of_nmem_range y hj]
+  let e := (Setoid.quotientKerEquivRange profile).symm.trans
+    ((Equiv.cast (congrArg Quotient ker)).trans (Setoid.quotientKerEquivOfSurjective code onto))
+  refine ⟨Finite.of_equiv _ e.symm, (Nat.card_congr e).trans ?_⟩
+  rw [Nat.card_pi]
+  exact Finset.prod_congr rfl fun i _ => multiples_count m hm (C.a i)
+
+/-- Joint modular suffix observations of an actual additive combination of original word states. -/
+def modularObservation {d : Type*} [Fintype d] [DecidableEq d]
+    (T : α → Matrix d d ℤ) (c b : d → ℤ) (m : ℕ)
+    (x : reachable (matrixSystem T c b)) (w : List α) : ZMod m :=
+  (future (matrixSystem T c b) x.val w : ZMod m)
+
+/-- The integral suffix pairing itself supplies one fixed Smith profile counting every
+positive modulus. Rank zero gives the empty product, including at modulus one. -/
+theorem modular_hankel_count {d : Type*} [Fintype d] [DecidableEq d]
+    (T : α → Matrix d d ℤ) (c b : d → ℤ) :
+    ∃ (r : ℕ) (s : Fin r → ℕ), r = Module.finrank ℤ (LinearMap.range (pairing T c b)) ∧
+      (∀ i, 0 < s i) ∧ ∀ m : ℕ, 0 < m →
+      Finite (Set.range (modularObservation T c b m)) ∧
+        Nat.card (Set.range (modularObservation T c b m)) = ∏ i, m / m.gcd (s i) := by
+  classical
+  let L := LinearMap.range (pairing T c b)
+  let B := Module.finBasis ℤ (suffixModule T b)
+  obtain ⟨r, C⟩ := L.smithNormalForm B.dualBasis
+  refine ⟨r, fun i => (C.a i).natAbs, ?_, ?_, ?_⟩
+  · simpa using (Module.finrank_eq_card_basis C.bN).symm
+  · intro i
+    apply Int.natAbs_pos.mpr
+    intro h
+    apply C.bN.ne_zero i
+    apply Subtype.ext
+    simp [C.snf i, h]
+  · intro m hm
+    let profile := fun (x : L) (w : List α) => (x.val (suffixWord T b w) : ZMod m)
+    have factor : modularObservation T c b m = profile ∘ (pairing T c b).rangeRestrict := by
+      funext x w
+      exact congrArg (fun z : ℤ => (z : ZMod m)) (matrix_future T c b x.val w)
+    rw [factor, Set.range_comp, Set.range_eq_univ.mpr (pairing T c b).surjective_rangeRestrict, Set.image_univ]
+    exact smith_modular_count B (suffixWord T b) (spanned_generators _) L C m hm
+
+/-- With identity action, initial row 1 and detector 2, modulus six has three
+additive observation profiles and one actual word profile. The constant odd profile is missing. -/
+theorem modular_word_orbit_boundary :
+    let T : Unit → Matrix (Fin 1) (Fin 1) ℤ := fun _ => 1
+    let c : Fin 1 → ℤ := ![1]
+    let b : Fin 1 → ℤ := ![2]
+    let P : System ℤ Unit (Fin 1 → ℤ) := matrixSystem T c b
+    let words := fun (u v : List Unit) => ((series P (u++v) : ℤ) : ZMod 6)
+    Nat.card (Set.range (modularObservation T c b 6)) = 3 ∧
+      Nat.card (Set.range words) = 1 ∧ (fun _ => (1 : ZMod 6)) ∉ Set.range (modularObservation T c b 6) := by
+  intro T c b P words
+  have prod (w : List Unit) : (w.map T).prod = 1 := by induction w <;> simp [T, *]
+  have output (x : Fin 1 → ℤ) (w : List Unit) : future P x w = x 0 * 2 := by
+    rw [matrix_future, prod, Matrix.one_mulVec]
+    simp [dotProduct, b, Fin.sum_univ_succ]
+  have value (x : reachable P) (w : List Unit) :
+      modularObservation T c b 6 x w = (x.val 0 : ZMod 6) * 2 := by
+    change (future P x.val w : ZMod 6) = _
+    rw [output, Int.cast_mul]
+    rfl
+  let H := AddSubgroup.zmultiples (2 : ZMod 6)
+  let constant (z : H) : List Unit → ZMod 6 := fun _ => z.val
+  have image : Set.range (modularObservation T c b 6) = Set.range constant := by
+    ext z
+    constructor
+    · rintro ⟨x,rfl⟩
+      let y : H := ⟨(x.val 0) • (2 : ZMod 6), AddSubgroup.mem_zmultiples_iff.mpr ⟨_,rfl⟩⟩
+      exact ⟨y, funext fun w => by simpa [constant, y, zsmul_eq_mul] using (value x w).symm⟩
+    · rintro ⟨y,rfl⟩
+      obtain ⟨t,ht⟩ := AddSubgroup.mem_zmultiples_iff.mp y.property
+      let start : reachable P := ⟨c, Submodule.subset_span ⟨[],rfl⟩⟩
+      refine ⟨t • start, funext fun w => ?_⟩
+      rw [value]
+      simpa [constant, start, c, zsmul_eq_mul] using ht
+  have inj : Function.Injective constant := fun _ _ h => Subtype.ext (congrFun h [])
+  have hwords : words = fun _ _ => (2 : ZMod 6) := by
+    funext u v
+    change (future P c (u++v) : ZMod 6) = _
+    rw [output]
+    norm_num [c]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [image, ← Nat.card_congr (Equiv.ofInjective constant inj)]
+    simpa [H] using multiples_count 6 (by decide) 2
+  · rw [hwords, Set.range_const]
+    simp
+  · rintro ⟨x,hx⟩
+    have bad : (x.val 0 : ZMod 6) * 2 = 1 := (value x []).symm.trans (congrFun hx [])
+    exact (by decide : ∀ a : ZMod 6, a * 2 ≠ 1) _ bad
+
+end ModularPairing
+
+end SpectralCertificates.HankelRealization

@@ -459,6 +459,16 @@
         "docs/research/frontier_precision_completion.md"
       ],
       "boundaries": "Scalar separatedness supplies injectivity. Adic completeness and Smith divisibility give surjectivity on the original image, including Z₂ × 4Z₂. For ordinary observation towers, compactness with closed attained fibers suffices; incomplete binary streams and the half-open doubling detector give exact failures."
+    },
+    "HankelRealization": {
+      "coverage": "Identified the integral reachable/suffix pairing with the span of the actual word Hankel rows. Proved the universal additive quotient, the attained least rational dimension, the strict integral horizons and the exact all-modulus Smith count for additive observations.",
+      "implementation": [
+        "formal/SpectralCertificates/HankelRealization.lean"
+      ],
+      "examples_and_checks": [
+        "docs/DEFINITIONS.md"
+      ],
+      "boundaries": "Word generation is required for the universal surjection from the whole state space. Unreachable observable states give a checked obstruction. Short integral words generate both lattices; a global integer basis can require combinations. The rectangular Smith chart comes from the original pairing, and the modulus-six example distinguishes additive profiles from individual word profiles. HNF implementation correctness is independent."
     }
   },
   "theorems": {
@@ -3575,6 +3585,134 @@
         "CO.02"
       ],
       "statement": "The half-threshold detector on the identity dynamics of the compact unit interval has exactly two behaviors, no uniform positive agreement radius and fails continuity."
+    },
+    "SpectralCertificates.HankelRealization.reachable_image": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "The image of the additive reachable module under the full suffix observation map is the span of the word Hankel rows F(u++v)."
+    },
+    "SpectralCertificates.HankelRealization.canonical_exact": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "The canonical linear system on word Hankel rows realizes F and every element of its row space is its own complete suffix behavior."
+    },
+    "SpectralCertificates.HankelRealization.canonical_generated": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "The rows obtained by actually reaching the canonical initial state along words span the whole canonical additive state space."
+    },
+    "SpectralCertificates.HankelRealization.rowSpan_zero_iff": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "The Hankel row submodule is zero exactly for the identically zero word series."
+    },
+    "SpectralCertificates.HankelRealization.universal_quotient": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "Every word-generated additive realization of the same series admits a unique surjective linear map matching reachable word rows, transitions and output. Injectivity is equivalent to observability of the source."
+    },
+    "SpectralCertificates.HankelRealization.unreachable_observable_direction": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "A one-dimensional rational identity system with zero seed and nonzero output has zero word series and observable unreachable states, with no output-preserving map of the entire state space to the zero realization."
+    },
+    "SpectralCertificates.HankelRealization.minimal_dimension": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "For every finite-dimensional field realization the canonical Hankel row span is finite dimensional, realizes the same series and has dimension at most that of the competitor."
+    },
+    "SpectralCertificates.HankelRealization.matrix_future": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "In the original row-matrix system the future value along a chronological word pairs the actual row with the corresponding product applied to the output column."
+    },
+    "SpectralCertificates.HankelRealization.pairing_realizes_rows": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "The range of the actual integral reachable/suffix pairing is linearly isomorphic to the Hankel row span, preserving all reachable observations, every letter and the output at the empty word."
+    },
+    "SpectralCertificates.HankelRealization.finite_free_integral": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "For any finite-dimensional integer matrix input the reachable lattice, suffix lattice and image of their original pairing are finite free integer modules."
+    },
+    "SpectralCertificates.HankelRealization.rational_hankel_rank": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "For an integer word series with finitely generated integral row span, embedding the actual values in the rationals yields a finite rational row space of the same rank."
+    },
+    "SpectralCertificates.HankelRealization.integer_matrix_rank": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "The integer rank of the matrix pairing image equals the rational Hankel rank for the original word series, giving its least rational realization dimension with the canonical realization."
+    },
+    "SpectralCertificates.HankelRealization.global_horizon": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01",
+        "AC.02"
+      ],
+      "statement": "Word generation on a finite free module over a nontrivial commutative ring is achieved strictly below its intrinsic rank, by localization at every maximal ideal."
+    },
+    "SpectralCertificates.HankelRealization.integer_word_bounds": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01",
+        "AC.02"
+      ],
+      "statement": "In a finite integer matrix system the actual source reachable rows and actual suffix columns, each at words shorter than its own rank, span the full corresponding lattice."
+    },
+    "SpectralCertificates.HankelRealization.integer_basis_obstruction": {
+      "module": "HankelRealization",
+      "contracts": [
+        "AC.02"
+      ],
+      "statement": "The three integer vectors 2e₁, 3e₁ and e₂ span the square integer lattice, yet every choice of two has proper span."
+    },
+    "SpectralCertificates.HankelRealization.smith_modular_count": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "For a Smith chart of an integral submodule of a finite free dual and a spanning set of suffixes, the attained set of joint evaluations mod m has cardinality the product of m divided by gcd(m, each Smith factor)."
+    },
+    "SpectralCertificates.HankelRealization.modular_hankel_count": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "The actual integer matrix pairing yields one positive Smith tuple whose product-of-quotients formula counts the joint additive suffix profiles at every positive modulus."
+    },
+    "SpectralCertificates.HankelRealization.modular_word_orbit_boundary": {
+      "module": "HankelRealization",
+      "contracts": [
+        "RR.01"
+      ],
+      "statement": "At modulus six a specified one-dimensional identity system has three additive suffix profiles, only one word-reachable profile, and no constant odd profile."
     }
   }
 }

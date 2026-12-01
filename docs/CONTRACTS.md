@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 416 named Lean theorems mapped to 41 records. A fresh Lean environment rechecked 2186 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 434 named Lean theorems mapped to 42 records. A fresh Lean environment rechecked 2290 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-18 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+20 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -80,10 +80,10 @@ Registered prerequisites include IG.01, IG.02, IG.03, IG.04, IG.05, IG.06.
 
 ### RR.01 · Finite intrinsic reconstruction lattice
 
-**Partial.** The strict local rank horizon applies to a generated module with actual seed/word basis from bounded valuation data. The global integer realization, its universal linear quotient, the Hankel-rank minimum over the rationals and integral localization require separate proofs.
+**Principal statement checked.** The original integer reachable and suffix lattices and their pairing yield the canonical word realization, universal additive quotient, minimal rational dimension, strict integral horizons, and the product m/gcd(m,sᵢ) cardinality for every positive modulus. The modulus-six example distinguishes all additive profiles from profiles of actually reached words. The source's HNF acquisition and finite-modulus preimage algorithm have separate implementation obligations.
 
 [Written statement and proof, lines 9–16](../research/relational_reconstruction/math/THEORY.md?plain=1#L9-L16)
-Checked proofs include [span_invariant](../formal/SpectralCertificates/Core.lean#L14) · [run_mem](../formal/SpectralCertificates/Core.lean#L28) · [run_append](../formal/SpectralCertificates/Horizon.lean#L22) · [layer_mono](../formal/SpectralCertificates/Horizon.lean#L28) · [step_mem](../formal/SpectralCertificates/Horizon.lean#L35) · [top_of_plateau](../formal/SpectralCertificates/Horizon.lean#L45) · [field_horizon](../formal/SpectralCertificates/Horizon.lean#L59) · [local_horizon](../formal/SpectralCertificates/Horizon.lean#L88) · [exists_short_basis](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L126).
+Checked proofs include [universal_quotient](../formal/SpectralCertificates/HankelRealization.lean#L141) · [pairing_realizes_rows](../formal/SpectralCertificates/HankelRealization.lean#L254) · [integer_matrix_rank](../formal/SpectralCertificates/HankelRealization.lean#L343) · [integer_word_bounds](../formal/SpectralCertificates/HankelRealization.lean#L445) · [modular_hankel_count](../formal/SpectralCertificates/HankelRealization.lean#L628).
 
 ### RR.02 · All contextual interactions are powers of one ideal
 
@@ -369,9 +369,10 @@ Checked proofs include [involution_breaker](../formal/SpectralCertificates/Histo
 
 ### AC.02 · Integral suffix horizon
 
-**Source only.** Derive the integral suffix horizon for the reconstructed carrier and identify its relation to RR.01.
+**Principal statement checked.** Actual integer suffix columns generate their whole lattice by lengths below its rank. The proof localizes at every maximal ideal and includes rank zero. The local actual-tag basis is available under the local valuation hypotheses; the explicit family 2e₁, 3e₁, e₂ demonstrates why its global integer counterpart fails.
 
 [Written statement and proof, lines 8–10](../research/reconstructed/AC_and_positive.md?plain=1#L8-L10)
+Checked proofs include [integer_word_bounds](../formal/SpectralCertificates/HankelRealization.lean#L445) · [integer_basis_obstruction](../formal/SpectralCertificates/HankelRealization.lean#L486).
 
 ### AC.03 · All-modulus content and widths
 
