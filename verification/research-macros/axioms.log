@@ -1,0 +1,64 @@
+SpectralCertificates.ResearchMacroReplay.replay_derives {F : Type} [DecidableEq F]
+  (old : List (SpectralCertificates.ResearchCalculus.Rule F)) (seeds : Set F) (known final : Finset F) (trace : List ℕ)
+  (hKnown : ∀ p ∈ known, SpectralCertificates.ResearchCalculus.Derives {r | r ∈ old} seeds p)
+  (hReplay : SpectralCertificates.ResearchMacroReplay.replay old known trace = some final) (p : F) :
+  p ∈ final → SpectralCertificates.ResearchCalculus.Derives {r | r ∈ old} seeds p
+'SpectralCertificates.ResearchMacroReplay.replay_derives' depends on axioms: [propext, Quot.sound]
+
+SpectralCertificates.ResearchMacroReplay.checked_derivation {F : Type} [DecidableEq F]
+  (old : List (SpectralCertificates.ResearchCalculus.Rule F)) (facts : List F) (source capability text : String)
+  (requested : SpectralCertificates.ResearchCalculus.Rule F)
+  (h : SpectralCertificates.ResearchMacroReplay.check old facts source capability text requested = true) :
+  SpectralCertificates.ResearchCalculus.Derives {r | r ∈ old} (↑requested.premises) requested.conclusion
+'SpectralCertificates.ResearchMacroReplay.checked_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.ResearchMacroReplay.checked_conservative {F : Type} [DecidableEq F]
+  (old : List (SpectralCertificates.ResearchCalculus.Rule F)) (facts : List F) (source capability text : String)
+  (requested : SpectralCertificates.ResearchCalculus.Rule F)
+  (h : SpectralCertificates.ResearchMacroReplay.check old facts source capability text requested = true) (seeds : Set F)
+  (q : F) :
+  SpectralCertificates.ResearchCalculus.Derives ({r | r ∈ old} ∪ {requested}) seeds q ↔
+    SpectralCertificates.ResearchCalculus.Derives {r | r ∈ old} seeds q
+'SpectralCertificates.ResearchMacroReplay.checked_conservative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.ResearchMacroReplay.checked_residual {F : Type} [DecidableEq F]
+  (old : List (SpectralCertificates.ResearchCalculus.Rule F)) (facts : List F) (source capability text : String)
+  (requested : SpectralCertificates.ResearchCalculus.Rule F)
+  (h : SpectralCertificates.ResearchMacroReplay.check old facts source capability text requested = true)
+  (corpus : Set F) (q : F) (P K B : Finset F) (hk : K ⊆ P) (hb : B ⊆ P) :
+  SpectralCertificates.ResearchBoundary.accepts
+      (SpectralCertificates.ResearchBoundary.residual
+        (SpectralCertificates.ResearchBoundary.supports P
+          (SpectralCertificates.ResearchBoundary.consequence ({r | r ∈ old} ∪ {requested}) corpus q))
+        K)
+      B ↔
+    SpectralCertificates.ResearchCalculus.Derives {r | r ∈ old} (corpus ∪ ↑(K ∪ B)) q
+'SpectralCertificates.ResearchMacroReplay.checked_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.ResearchMacroReplay.observation_application (source capability text : String)
+  (hCorpus : SpectralCertificates.CorpusReplay.Accepted source capability)
+  (hMacro :
+    SpectralCertificates.ResearchMacroReplay.check SpectralCertificates.ResearchMacroReplay.observationRules
+        SpectralCertificates.ResearchMacroReplay.observationFacts source capability text
+        SpectralCertificates.ResearchMacroReplay.observationMacro =
+      true) :
+  SpectralCertificates.CorpusReplay.Conclusion source
+'SpectralCertificates.ResearchMacroReplay.observation_application' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.ResearchMacroReplay.retained_checked :
+  SpectralCertificates.ResearchMacroReplay.check SpectralCertificates.ResearchMacroReplay.observationRules
+      SpectralCertificates.ResearchMacroReplay.observationFacts SpectralCertificates.CorpusReplay.retainedRequestBytes
+      SpectralCertificates.CorpusReplay.retainedBundleBytes SpectralCertificates.ResearchMacroReplay.retainedBytes
+      SpectralCertificates.ResearchMacroReplay.observationMacro =
+    true
+'SpectralCertificates.ResearchMacroReplay.retained_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.ResearchMacroReplay.retained_observation :
+  SpectralCertificates.CorpusReplay.Conclusion SpectralCertificates.CorpusReplay.retainedRequestBytes
+'SpectralCertificates.ResearchMacroReplay.retained_observation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -11,3 +11,4 @@ import SpectralCertificates.ValuedSeparation
 import SpectralCertificates.ResearchCalculus
 import SpectralCertificates.ResearchBoundary
 import SpectralCertificates.CorpusReplay
+import SpectralCertificates.ResearchMacroReplay

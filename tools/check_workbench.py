@@ -121,6 +121,7 @@ def main():
     replay = run("lean-fixture", ["lake", "env", "lean", "ReplayCompression.lean"], FORMAL)
     apply_outputs(assemble(audit, replay))
     run("corpus-admission", [sys.executable, "tests/verify_corpus_admission.py"])
+    run("research-macros", [sys.executable, "tests/verify_research_macros.py"])
     count = len(ledger["declarations"])
     if args.regressions:
         regressions(run, ledger)

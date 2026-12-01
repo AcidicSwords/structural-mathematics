@@ -1,6 +1,6 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 211 named Lean theorems mapped to 35 records. A fresh Lean environment rechecked 680 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 218 named Lean theorems mapped to 35 records. A fresh Lean environment rechecked 710 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
@@ -659,14 +659,14 @@ Checked proofs include [boundedObservation_prim](../formal/SpectralCertificates/
 
 ### RC.01 · Certified consequence, finite saturation and conservative macro extension
 
-**Principal statement checked.** Semantic soundness, all-interpretation completeness, cut, least closure, conservative derived-macro extension, sound unions, finite support-cardinality saturation and a correct Boolean Horn derivability evaluator are checked. General rule discovery and a parser/corpus loader are not implied.
+**Principal statement checked.** Semantic soundness, conservative extension, finite saturation and derivability are checked. A finite old-rule trace now yields a checked macro from its own indexed premises.
 
 [Written statement and proof, lines 7–49](../math/RESEARCH_CALCULUS.md?plain=1#L7-L49)
 Checked proofs include [semantic_soundness](../formal/SpectralCertificates/ResearchCalculus.lean#L34) · [derived_extension_conservative](../formal/SpectralCertificates/ResearchCalculus.lean#L142) · [decideDerives_correct](../formal/SpectralCertificates/ResearchCalculus.lean#L336).
 
 ### RC.02 · Minimal conditional supports, residual queries and revocation
 
-**Principal statement checked.** Minimal-support existence, finite antichain uniqueness, exact query representation, conjunction/disjunction, residual updates, and revocation/hitting-set equivalence are checked. Explicit support compilation may be exponential. The Python enumerator is separately tested; no Lean parser or executable refinement proof connects it to these generic definitions yet.
+**Principal statement checked.** Minimal-support and residual boundary laws are checked. Replaying a source-bound conservative macro preserves residual answers for the stated fixed calculus. New independent rules require recomputation or a separate transfer proof.
 
 [Written statement and proof, lines 50–108](../math/RESEARCH_CALCULUS.md?plain=1#L50-L108)
 Registered prerequisites include RC.01.
@@ -689,7 +689,7 @@ Registered prerequisites include RC.01, RC.02, RC.03.
 
 ### RC.05 · Rule-preserving transfer and research architecture boundaries
 
-**Principal statement checked.** Rule transport and the shared-witness counterexample are checked. The corpus bridge admits two actual CO.03 rules on parsed sources, proves their joint semantic soundness and proves the all-pairs mod-8 fixture characterization. Other arithmetic carriers, FI adapters and general discovery and refinement remain outside this interface.
+**Principal statement checked.** The supported CO.03 corpus rules and checked, source-bound macro replay apply to real parsed inputs. Extensions to other arithmetic carriers and FI interfaces, unrestricted discovery and independent rule refinement require further proofs.
 
 [Written statement and proof, lines 160–206](../math/RESEARCH_CALCULUS.md?plain=1#L160-L206)
 Registered prerequisites include RC.01, RC.02, RC.03, FI.05.

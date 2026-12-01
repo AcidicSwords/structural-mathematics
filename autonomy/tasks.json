@@ -908,7 +908,7 @@
       "depends_on": [
         "research_corpus_bridge"
       ],
-      "status": "pending",
+      "status": "done",
       "contracts": [
         "RC.01",
         "RC.02",
@@ -934,11 +934,198 @@
         "Do not infer cheaper cost solely from semantic conservativity."
       ],
       "requires_new_declarations": true,
-      "declarations": [],
-      "statement_review": null,
-      "evidence": [],
-      "attempts": [],
-      "blocker": null
+      "declarations": [
+        "SpectralCertificates.ResearchMacroReplay.replay_derives",
+        "SpectralCertificates.ResearchMacroReplay.checked_derivation",
+        "SpectralCertificates.ResearchMacroReplay.checked_conservative",
+        "SpectralCertificates.ResearchMacroReplay.checked_residual",
+        "SpectralCertificates.ResearchMacroReplay.observation_application",
+        "SpectralCertificates.ResearchMacroReplay.retained_checked",
+        "SpectralCertificates.ResearchMacroReplay.retained_observation"
+      ],
+      "statement_review": "The macro has a derivation in the original palette from its own hypotheses. Ground use rechecks the parsed source and common chart. Across all 16 optional-input subsets, retained queries used 16 premise-set tests against 36; unrestricted search inspections increased from four to six. Conservation of derivability alone provides no cost guarantee.",
+      "evidence": [
+        {
+          "path": "verification/research-macros/run.log",
+          "sha256": "8ceaaebc07de81977743305e9cdd1a219cfd33bf5c5be8dd89f9484c13784b6b"
+        },
+        {
+          "path": "verification/research-macros/axioms.log",
+          "sha256": "1f8509c64023068712000ead48236aadb0c6034c3147795731cfa62acced9b8b"
+        },
+        {
+          "path": "verification/research-macros/research-macros.log",
+          "sha256": "71a7a4015da8d192b6aac913da1dd61bbdb30b94ba092258cef904f26a799bfd"
+        },
+        {
+          "path": "evidence/research_macro.co03",
+          "sha256": "417eba95a46674496a015b570ab1a5e4cc0d6046b3badabdf2e948941294c80a"
+        },
+        {
+          "path": "evidence/research_macro_results.json",
+          "sha256": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da"
+        }
+      ],
+      "attempts": [
+        {
+          "status": "in_progress",
+          "summary": "Started the next research attempt.",
+          "evidence": [],
+          "declarations": [],
+          "statement_review": null,
+          "blocker": null,
+          "checkpoint": null,
+          "recorded_at": "2026-12-01T06:16:33.879504+00:00"
+        },
+        {
+          "status": "done",
+          "summary": "Generated and replayed an observed two-step macro from its four declared assumptions. Proved conservative extension and the residual-support law for checked macros, and applied the serialized trace to the parsed CO.03 source.",
+          "evidence": [
+            {
+              "path": "verification/research-macros/run.log",
+              "sha256": "8ceaaebc07de81977743305e9cdd1a219cfd33bf5c5be8dd89f9484c13784b6b"
+            },
+            {
+              "path": "verification/research-macros/axioms.log",
+              "sha256": "1f8509c64023068712000ead48236aadb0c6034c3147795731cfa62acced9b8b"
+            },
+            {
+              "path": "verification/research-macros/research-macros.log",
+              "sha256": "71a7a4015da8d192b6aac913da1dd61bbdb30b94ba092258cef904f26a799bfd"
+            },
+            {
+              "path": "evidence/research_macro.co03",
+              "sha256": "417eba95a46674496a015b570ab1a5e4cc0d6046b3badabdf2e948941294c80a"
+            },
+            {
+              "path": "evidence/research_macro_results.json",
+              "sha256": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da"
+            }
+          ],
+          "declarations": [
+            "SpectralCertificates.ResearchMacroReplay.replay_derives",
+            "SpectralCertificates.ResearchMacroReplay.checked_derivation",
+            "SpectralCertificates.ResearchMacroReplay.checked_conservative",
+            "SpectralCertificates.ResearchMacroReplay.checked_residual",
+            "SpectralCertificates.ResearchMacroReplay.observation_application",
+            "SpectralCertificates.ResearchMacroReplay.retained_checked",
+            "SpectralCertificates.ResearchMacroReplay.retained_observation"
+          ],
+          "statement_review": "The macro has a derivation in the original palette from its own hypotheses. Ground use rechecks the parsed source and common chart. Across all 16 optional-input subsets, retained queries used 16 premise-set tests against 36; unrestricted search inspections increased from four to six. Conservation of derivability alone provides no cost guarantee.",
+          "blocker": null,
+          "checkpoint": {
+            "specification": "f26dd37c98ac49ab75fc5ec803d4fd2d7993f09ee552a142efea62f8f68b4706",
+            "evidence": {
+              "verification/research-macros/run.log": "8ceaaebc07de81977743305e9cdd1a219cfd33bf5c5be8dd89f9484c13784b6b",
+              "verification/research-macros/axioms.log": "1f8509c64023068712000ead48236aadb0c6034c3147795731cfa62acced9b8b",
+              "verification/research-macros/research-macros.log": "71a7a4015da8d192b6aac913da1dd61bbdb30b94ba092258cef904f26a799bfd",
+              "evidence/research_macro.co03": "417eba95a46674496a015b570ab1a5e4cc0d6046b3badabdf2e948941294c80a",
+              "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da"
+            },
+            "sources": {
+              "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+              "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+              "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+              "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+              "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+              "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+              "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+              "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+              "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+              "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+              "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+              "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+              "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+              "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+              "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+              "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+              "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+              "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+              "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+              "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+              "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+              "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+              "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+            },
+            "completion_review": "015e3b5b2d7595fc64e9a4f7dce4d10af2c034fbccfec25a8bac27fbd4b9808c",
+            "deliverables": {
+              "src/research_macro.py": "a70af134e39b5394ab37bbdefe1e44f2ceb026fb38e99ab0b6af41e48db189fc",
+              "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+              "tests/verify_research_macros.py": "ffb3305c84a69c50cfe452a513749ef669dd9edef1384870b079581c9f8dfe91",
+              "docs/RESEARCH_MACROS.md": "abd22b36aa4d2f5b08107cd04d306bd40dc6b2c17146b4fe9e54cb610dfdd4bc"
+            },
+            "declarations": {
+              "SpectralCertificates.ResearchMacroReplay.replay_derives": "860c0bd9912b8d7db18113d540c3f2fa3d8dde54d4d16403190b8bc769a811ec",
+              "SpectralCertificates.ResearchMacroReplay.checked_derivation": "86d7d3eb4c879f663669101dd6a56fee7e38ccded225049e23f1ee5cd1c360fd",
+              "SpectralCertificates.ResearchMacroReplay.checked_conservative": "67d747c4988a2dadf777b545c97a6918d313b268d792b755197ec363db336d9c",
+              "SpectralCertificates.ResearchMacroReplay.checked_residual": "82a8591634b54b91859e49239704ed4e05e89c4fb549858c964c24d693412e02",
+              "SpectralCertificates.ResearchMacroReplay.observation_application": "429f75c34eb328d03d03032f0bdae10bb1537a1d799dc7dcd951d567bb2d56bb",
+              "SpectralCertificates.ResearchMacroReplay.retained_checked": "51e37938b900d5f13bcea807317e78c8ee3affa7fa6ffd39ef772d4f0ed92c1f",
+              "SpectralCertificates.ResearchMacroReplay.retained_observation": "601a98146ae50edfcb9a5f061849d0912529ad377f40e70b25cc7f6356a31aa9"
+            },
+            "dependencies": {
+              "research_corpus_bridge": "837a376b78e85b8436c68852989439badf75df80c3458f285f9eecd6e388b8e3"
+            }
+          },
+          "recorded_at": "2026-12-01T06:24:33.817592+00:00"
+        }
+      ],
+      "blocker": null,
+      "summary": "Generated and replayed an observed two-step macro from its four declared assumptions. Proved conservative extension and the residual-support law for checked macros, and applied the serialized trace to the parsed CO.03 source.",
+      "checkpoint": {
+        "specification": "f26dd37c98ac49ab75fc5ec803d4fd2d7993f09ee552a142efea62f8f68b4706",
+        "evidence": {
+          "verification/research-macros/run.log": "8ceaaebc07de81977743305e9cdd1a219cfd33bf5c5be8dd89f9484c13784b6b",
+          "verification/research-macros/axioms.log": "1f8509c64023068712000ead48236aadb0c6034c3147795731cfa62acced9b8b",
+          "verification/research-macros/research-macros.log": "71a7a4015da8d192b6aac913da1dd61bbdb30b94ba092258cef904f26a799bfd",
+          "evidence/research_macro.co03": "417eba95a46674496a015b570ab1a5e4cc0d6046b3badabdf2e948941294c80a",
+          "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da"
+        },
+        "sources": {
+          "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+          "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+          "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+          "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+          "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+          "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+          "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+          "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+          "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+          "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+          "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+          "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+          "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+          "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+          "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+          "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+          "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+          "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+          "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+          "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+          "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+          "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+          "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+        },
+        "completion_review": "015e3b5b2d7595fc64e9a4f7dce4d10af2c034fbccfec25a8bac27fbd4b9808c",
+        "deliverables": {
+          "src/research_macro.py": "a70af134e39b5394ab37bbdefe1e44f2ceb026fb38e99ab0b6af41e48db189fc",
+          "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+          "tests/verify_research_macros.py": "ffb3305c84a69c50cfe452a513749ef669dd9edef1384870b079581c9f8dfe91",
+          "docs/RESEARCH_MACROS.md": "abd22b36aa4d2f5b08107cd04d306bd40dc6b2c17146b4fe9e54cb610dfdd4bc"
+        },
+        "declarations": {
+          "SpectralCertificates.ResearchMacroReplay.replay_derives": "860c0bd9912b8d7db18113d540c3f2fa3d8dde54d4d16403190b8bc769a811ec",
+          "SpectralCertificates.ResearchMacroReplay.checked_derivation": "86d7d3eb4c879f663669101dd6a56fee7e38ccded225049e23f1ee5cd1c360fd",
+          "SpectralCertificates.ResearchMacroReplay.checked_conservative": "67d747c4988a2dadf777b545c97a6918d313b268d792b755197ec363db336d9c",
+          "SpectralCertificates.ResearchMacroReplay.checked_residual": "82a8591634b54b91859e49239704ed4e05e89c4fb549858c964c24d693412e02",
+          "SpectralCertificates.ResearchMacroReplay.observation_application": "429f75c34eb328d03d03032f0bdae10bb1537a1d799dc7dcd951d567bb2d56bb",
+          "SpectralCertificates.ResearchMacroReplay.retained_checked": "51e37938b900d5f13bcea807317e78c8ee3affa7fa6ffd39ef772d4f0ed92c1f",
+          "SpectralCertificates.ResearchMacroReplay.retained_observation": "601a98146ae50edfcb9a5f061849d0912529ad377f40e70b25cc7f6356a31aa9"
+        },
+        "dependencies": {
+          "research_corpus_bridge": "837a376b78e85b8436c68852989439badf75df80c3458f285f9eecd6e388b8e3"
+        }
+      }
     },
     {
       "id": "research_planner_soundness",

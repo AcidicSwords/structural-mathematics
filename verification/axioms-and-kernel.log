@@ -1153,7 +1153,65 @@ SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails :
 'SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Kernel replay passed for 680 project declarations over the pinned Mathlib.
+SpectralCertificates.ResearchMacroReplay.replay_derives {F : Type} [DecidableEq F]
+  (old : List (SpectralCertificates.ResearchCalculus.Rule F)) (seeds : Set F) (known final : Finset F) (trace : List ℕ)
+  (hKnown : ∀ p ∈ known, SpectralCertificates.ResearchCalculus.Derives {r | r ∈ old} seeds p)
+  (hReplay : SpectralCertificates.ResearchMacroReplay.replay old known trace = some final) (p : F) :
+  p ∈ final → SpectralCertificates.ResearchCalculus.Derives {r | r ∈ old} seeds p
+'SpectralCertificates.ResearchMacroReplay.replay_derives' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchMacroReplay.checked_derivation {F : Type} [DecidableEq F]
+  (old : List (SpectralCertificates.ResearchCalculus.Rule F)) (facts : List F) (source capability text : String)
+  (requested : SpectralCertificates.ResearchCalculus.Rule F)
+  (h : SpectralCertificates.ResearchMacroReplay.check old facts source capability text requested = true) :
+  SpectralCertificates.ResearchCalculus.Derives {r | r ∈ old} (↑requested.premises) requested.conclusion
+'SpectralCertificates.ResearchMacroReplay.checked_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchMacroReplay.checked_conservative {F : Type} [DecidableEq F]
+  (old : List (SpectralCertificates.ResearchCalculus.Rule F)) (facts : List F) (source capability text : String)
+  (requested : SpectralCertificates.ResearchCalculus.Rule F)
+  (h : SpectralCertificates.ResearchMacroReplay.check old facts source capability text requested = true) (seeds : Set F)
+  (q : F) :
+  SpectralCertificates.ResearchCalculus.Derives ({r | r ∈ old} ∪ {requested}) seeds q ↔
+    SpectralCertificates.ResearchCalculus.Derives {r | r ∈ old} seeds q
+'SpectralCertificates.ResearchMacroReplay.checked_conservative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ResearchMacroReplay.checked_residual {F : Type} [DecidableEq F]
+  (old : List (SpectralCertificates.ResearchCalculus.Rule F)) (facts : List F) (source capability text : String)
+  (requested : SpectralCertificates.ResearchCalculus.Rule F)
+  (h : SpectralCertificates.ResearchMacroReplay.check old facts source capability text requested = true)
+  (corpus : Set F) (q : F) (P K B : Finset F) (hk : K ⊆ P) (hb : B ⊆ P) :
+  SpectralCertificates.ResearchBoundary.accepts
+      (SpectralCertificates.ResearchBoundary.residual
+        (SpectralCertificates.ResearchBoundary.supports P
+          (SpectralCertificates.ResearchBoundary.consequence ({r | r ∈ old} ∪ {requested}) corpus q))
+        K)
+      B ↔
+    SpectralCertificates.ResearchCalculus.Derives {r | r ∈ old} (corpus ∪ ↑(K ∪ B)) q
+'SpectralCertificates.ResearchMacroReplay.checked_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchMacroReplay.observation_application (source capability text : String)
+  (hCorpus : SpectralCertificates.CorpusReplay.Accepted source capability)
+  (hMacro :
+    SpectralCertificates.ResearchMacroReplay.check SpectralCertificates.ResearchMacroReplay.observationRules
+        SpectralCertificates.ResearchMacroReplay.observationFacts source capability text
+        SpectralCertificates.ResearchMacroReplay.observationMacro =
+      true) :
+  SpectralCertificates.CorpusReplay.Conclusion source
+'SpectralCertificates.ResearchMacroReplay.observation_application' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ResearchMacroReplay.retained_checked :
+  SpectralCertificates.ResearchMacroReplay.check SpectralCertificates.ResearchMacroReplay.observationRules
+      SpectralCertificates.ResearchMacroReplay.observationFacts SpectralCertificates.CorpusReplay.retainedRequestBytes
+      SpectralCertificates.CorpusReplay.retainedBundleBytes SpectralCertificates.ResearchMacroReplay.retainedBytes
+      SpectralCertificates.ResearchMacroReplay.observationMacro =
+    true
+'SpectralCertificates.ResearchMacroReplay.retained_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchMacroReplay.retained_observation :
+  SpectralCertificates.CorpusReplay.Conclusion SpectralCertificates.CorpusReplay.retainedRequestBytes
+'SpectralCertificates.ResearchMacroReplay.retained_observation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay passed for 710 project declarations over the pinned Mathlib.
 project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._@.SpectralCertificates.CorpusAdmission._hyg.72 [_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_1._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_2._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_3._@.SpectralCertificates.CorpusAdmission._hyg.72,
@@ -2296,6 +2354,129 @@ project-deps SpectralCertificates.ResearchCalculus.support_horizon [SpectralCert
  SpectralCertificates.ResearchCalculus.support,
  SpectralCertificates.ResearchCalculus.support_horizon._proof_4,
  SpectralCertificates.ResearchCalculus.support_horizon._proof_5]
+project-deps SpectralCertificates.ResearchMacroReplay.check [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.instDecidableEqRule,
+ SpectralCertificates.ResearchMacroReplay.decode,
+ SpectralCertificates.ResearchMacroReplay.replay,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchMacroReplay.check.match_1,
+ SpectralCertificates.ResearchMacroReplay.check.match_2]
+project-deps SpectralCertificates.ResearchMacroReplay.checked_conservative [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.derived_extension_conservative,
+ SpectralCertificates.ResearchMacroReplay.check,
+ SpectralCertificates.ResearchMacroReplay.checked_derivation,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchMacroReplay.checked_derivation [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.instDecidableEqRule,
+ SpectralCertificates.ResearchMacroReplay.check,
+ SpectralCertificates.ResearchMacroReplay.decode,
+ SpectralCertificates.ResearchMacroReplay.replay,
+ SpectralCertificates.ResearchMacroReplay.replay_derives,
+ SpectralCertificates.ResearchCalculus.Derives.seed,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchMacroReplay.check.match_1,
+ SpectralCertificates.ResearchMacroReplay.check.match_2]
+project-deps SpectralCertificates.ResearchMacroReplay.checked_residual [SpectralCertificates.ResearchBoundary.accepts,
+ SpectralCertificates.ResearchBoundary.consequence,
+ SpectralCertificates.ResearchBoundary.consequence_monotone,
+ SpectralCertificates.ResearchBoundary.residual,
+ SpectralCertificates.ResearchBoundary.residual_supports_correct,
+ SpectralCertificates.ResearchBoundary.supports,
+ SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchMacroReplay.check,
+ SpectralCertificates.ResearchMacroReplay.checked_conservative]
+project-deps SpectralCertificates.ResearchMacroReplay.decode [SpectralCertificates.CorpusReplay.fields,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchMacroReplay.delimiter,
+ _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number,
+ _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.numbers,
+ SpectralCertificates.ResearchCalculus.Rule.mk,
+ SpectralCertificates.ResearchMacroReplay.decode.match_1]
+project-deps SpectralCertificates.ResearchMacroReplay.delimiter []
+project-deps SpectralCertificates.ResearchMacroReplay.observationFacts [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.short]
+project-deps SpectralCertificates.ResearchMacroReplay.observationMacro [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.premiseSeeds,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps SpectralCertificates.ResearchMacroReplay.observationRules [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.horizonRule,
+ SpectralCertificates.CorpusAdmission.prefixRule,
+ SpectralCertificates.ResearchCalculus.Rule]
+project-deps SpectralCertificates.ResearchMacroReplay.observation_application [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Meaning,
+ SpectralCertificates.CorpusAdmission.horizonRule,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact,
+ SpectralCertificates.CorpusAdmission.prefixRule,
+ SpectralCertificates.CorpusAdmission.premiseSeeds,
+ SpectralCertificates.CorpusAdmission.primitiveRules,
+ SpectralCertificates.CorpusAdmission.primitive_sound,
+ SpectralCertificates.CorpusReplay.Accepted,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Conclusion,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.accepted_data,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.instDecidableEqRule,
+ SpectralCertificates.ResearchCalculus.semantic_soundness,
+ SpectralCertificates.ResearchMacroReplay.check,
+ SpectralCertificates.ResearchMacroReplay.checked_derivation,
+ SpectralCertificates.ResearchMacroReplay.observationFacts,
+ SpectralCertificates.ResearchMacroReplay.observationMacro,
+ SpectralCertificates.ResearchMacroReplay.observationRules,
+ SpectralCertificates.CorpusReplay.Bundle.request,
+ SpectralCertificates.CorpusReplay.Bundle.requestBytes,
+ SpectralCertificates.CorpusReplay.Bundle.witness,
+ SpectralCertificates.CorpusReplay.Conclusion.eq_1,
+ SpectralCertificates.CorpusReplay.Conclusion.match_1,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchMacroReplay.replay [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchMacroReplay.replay.match_1]
+project-deps SpectralCertificates.ResearchMacroReplay.replay_derives [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchMacroReplay.replay,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchMacroReplay.retainedBytes []
+project-deps SpectralCertificates.ResearchMacroReplay.retained_checked [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact,
+ SpectralCertificates.CorpusReplay.retainedBundleBytes,
+ SpectralCertificates.CorpusReplay.retainedRequestBytes,
+ SpectralCertificates.ResearchMacroReplay.check,
+ SpectralCertificates.ResearchMacroReplay.observationFacts,
+ SpectralCertificates.ResearchMacroReplay.observationMacro,
+ SpectralCertificates.ResearchMacroReplay.observationRules,
+ SpectralCertificates.ResearchMacroReplay.retainedBytes]
+project-deps SpectralCertificates.ResearchMacroReplay.retained_observation [SpectralCertificates.CorpusReplay.Conclusion,
+ SpectralCertificates.CorpusReplay.retainedBundleBytes,
+ SpectralCertificates.CorpusReplay.retainedRequestBytes,
+ SpectralCertificates.CorpusReplay.retained_accepted,
+ SpectralCertificates.ResearchMacroReplay.observation_application,
+ SpectralCertificates.ResearchMacroReplay.retainedBytes,
+ SpectralCertificates.ResearchMacroReplay.retained_checked]
 project-deps SpectralCertificates.Returns.all_word_module [SpectralCertificates.Compression.spanProduct,
  SpectralCertificates.Compression.spanProduct_iSup_left,
  SpectralCertificates.Compression.spanProduct_iSup_right,
@@ -2675,6 +2856,9 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
 project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector [SpectralCertificates.CorpusAdmission.R,
  _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.digit,
  _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector._proof_1]
+project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number [_private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number.match_1]
+project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.numbers [SpectralCertificates.CorpusReplay.fields,
+ _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number]
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_4 []
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_5 []
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_6 []
@@ -3256,6 +3440,35 @@ project-deps SpectralCertificates.ResearchCalculus.support_horizon._proof_4 [Spe
  SpectralCertificates.ResearchCalculus.support]
 project-deps SpectralCertificates.ResearchCalculus.support_horizon._proof_5 [SpectralCertificates.ResearchCalculus.Rule,
  SpectralCertificates.ResearchCalculus.support]
+project-deps SpectralCertificates.ResearchMacroReplay.check.eq_1 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.instDecidableEqRule,
+ SpectralCertificates.ResearchMacroReplay.check,
+ SpectralCertificates.ResearchMacroReplay.decode,
+ SpectralCertificates.ResearchMacroReplay.replay,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchMacroReplay.check.match_1,
+ SpectralCertificates.ResearchMacroReplay.check.match_2]
+project-deps SpectralCertificates.ResearchMacroReplay.check.match_1 []
+project-deps SpectralCertificates.ResearchMacroReplay.check.match_2 [SpectralCertificates.ResearchCalculus.Rule]
+project-deps SpectralCertificates.ResearchMacroReplay.decode.match_1 []
+project-deps SpectralCertificates.ResearchMacroReplay.observationRules.eq_1 [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.horizonRule,
+ SpectralCertificates.CorpusAdmission.prefixRule,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchMacroReplay.observationRules]
+project-deps SpectralCertificates.ResearchMacroReplay.replay._sunfold [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchMacroReplay.replay,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchMacroReplay.replay.match_1]
+project-deps SpectralCertificates.ResearchMacroReplay.replay.eq_1 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchMacroReplay.replay]
+project-deps SpectralCertificates.ResearchMacroReplay.replay.eq_2 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchMacroReplay.replay,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchMacroReplay.replay.match_1 []
 project-deps SpectralCertificates.Returns.errors.eq_1 [SpectralCertificates.Returns.errors]
 project-deps SpectralCertificates.Returns.exactModule.eq_1 [SpectralCertificates.Returns.exactModule,
  SpectralCertificates.Returns.exactSet]
@@ -3357,6 +3570,7 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
  SpectralCertificates.CorpusReplay.parseBundle,
  SpectralCertificates.CorpusReplay.retainedBundleBytes]
 project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector._proof_1 [SpectralCertificates.CorpusAdmission.R]
+project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number.match_1 []
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_1 [SpectralCertificates.pathWeight.match_1]
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_2 [SpectralCertificates.pathWeight.match_1]
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.splitter []
@@ -3532,6 +3746,9 @@ project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.C
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.stage.match_1.eq_1 [SpectralCertificates.ResearchCalculus.stage.match_1]
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.stage.match_1.eq_2 [SpectralCertificates.ResearchCalculus.stage.match_1]
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.stage.match_1.splitter []
+project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.replay.match_1.eq_1 [SpectralCertificates.ResearchMacroReplay.replay.match_1]
+project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.replay.match_1.eq_2 [SpectralCertificates.ResearchMacroReplay.replay.match_1]
+project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.replay.match_1.splitter []
 project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.eq_1 [SpectralCertificates.Switching.products.match_1]
 project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.eq_2 [SpectralCertificates.Switching.products.match_1]
 project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.splitter []

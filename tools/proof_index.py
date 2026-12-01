@@ -141,6 +141,8 @@ def assemble(audit, fixture):
                       "evidence/research_calculus_results.json"})
     files.update({"evidence/corpus/mod8.request", "evidence/corpus/mod8.rule",
                   "tools/compile_research_corpus.py", "tests/verify_corpus_admission.py"})
+    files.update({"src/research_macro.py", "tests/verify_research_macros.py",
+                  "evidence/research_macro.co03", "evidence/research_macro_results.json"})
     anchors = {cid: {k: r[k] for k in ("file", "lines", "sha256", "prerequisites")}
                for cid, r in by_id.items()}
     ledger = {

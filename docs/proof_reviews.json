@@ -239,6 +239,19 @@
         "evidence/corpus/mod8.rule"
       ],
       "boundaries": "An accepted ground pair has equal chart coordinates. The same witness also supplies an all-pairs theorem. Other observers, proof interfaces and arithmetic carriers require their own scoped proof."
+    },
+    "ResearchMacroReplay": {
+      "coverage": "Source-bound replay of conditional macro traces and their application to the parsed CO.03 obligation",
+      "implementation": [
+        "src/research_macro.py",
+        "formal/SpectralCertificates/ResearchMacroReplay.lean"
+      ],
+      "examples_and_checks": [
+        "tests/verify_research_macros.py",
+        "evidence/research_macro.co03",
+        "evidence/research_macro_results.json"
+      ],
+      "boundaries": "A bounded search over the fixed old rules. Semantic reuse preserves derivability. Each cost model and each change of independent rules has its own search and support consequences."
     }
   },
   "theorems": {
@@ -1764,6 +1777,76 @@
         "RC.05"
       ],
       "statement": "The independently supplied retained ground pair agrees on every protected future but has distinct second coordinates."
+    },
+    "SpectralCertificates.ResearchMacroReplay.replay_derives": {
+      "module": "ResearchMacroReplay",
+      "contracts": [
+        "RC.01",
+        "RC.02",
+        "RC.05",
+        "CO.03"
+      ],
+      "statement": "Every fact in the final set of a successfully replayed sequence of old rule indices has an old-palette derivation from the originally supplied seeds, if every starting fact has one."
+    },
+    "SpectralCertificates.ResearchMacroReplay.checked_derivation": {
+      "module": "ResearchMacroReplay",
+      "contracts": [
+        "RC.01",
+        "RC.02",
+        "RC.05",
+        "CO.03"
+      ],
+      "statement": "A source-bound checked serialized macro derives its requested conclusion using only the old rules and its own declared premises."
+    },
+    "SpectralCertificates.ResearchMacroReplay.checked_conservative": {
+      "module": "ResearchMacroReplay",
+      "contracts": [
+        "RC.01",
+        "RC.02",
+        "RC.05",
+        "CO.03"
+      ],
+      "statement": "Adjoining a checked serialized macro to the old palette preserves derivability in both directions for all outer seed sets and goals."
+    },
+    "SpectralCertificates.ResearchMacroReplay.checked_residual": {
+      "module": "ResearchMacroReplay",
+      "contracts": [
+        "RC.01",
+        "RC.02",
+        "RC.05",
+        "CO.03"
+      ],
+      "statement": "After a checked macro is added, the residual boundary obtained by discharging K in the allowed finite premise palette answers exactly the old-palette derivability query from the ambient seeds, K and the remaining assumptions."
+    },
+    "SpectralCertificates.ResearchMacroReplay.observation_application": {
+      "module": "ResearchMacroReplay",
+      "contracts": [
+        "RC.01",
+        "RC.02",
+        "RC.05",
+        "CO.03"
+      ],
+      "statement": "A checked serialized macro on the parsed CO.03 request and capability yields actual protected all-word equality of the requested pair by applying its primitive proof to the four individually checked premises."
+    },
+    "SpectralCertificates.ResearchMacroReplay.retained_checked": {
+      "module": "ResearchMacroReplay",
+      "contracts": [
+        "RC.01",
+        "RC.02",
+        "RC.05",
+        "CO.03"
+      ],
+      "statement": "The retained serialized macro passes the exact checker for the actual corpus request, source-bound capability, original rule palette and requested observation rule."
+    },
+    "SpectralCertificates.ResearchMacroReplay.retained_observation": {
+      "module": "ResearchMacroReplay",
+      "contracts": [
+        "RC.01",
+        "RC.02",
+        "RC.05",
+        "CO.03"
+      ],
+      "statement": "Replaying the retained macro with the retained corpus capability proves protected all-word equality for the actual parsed state pair."
     }
   }
 }
