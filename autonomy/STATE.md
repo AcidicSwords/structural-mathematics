@@ -2,7 +2,7 @@
 
 ## Current position
 
-18 of 20 required tasks have current evidence. The latest verified task is `compiler_integration`. The next task is `lifecycle_benchmarks`.
+19 of 20 required tasks have current evidence. The latest verified task is `lifecycle_benchmarks`. The next task is `campaign_release`.
 
 Work on `research/operator-observation` starts from public main at `40b196ca7e1fddf12b9b2406ef10e874c71c9b49`, which contains the required baseline `92c5680ffe010ec4654631b7dacca86b510c63b1`. The release verifier checked all 166 original files. The pinned Lean, Mathlib and SymPy versions are unchanged.
 
@@ -26,13 +26,14 @@ Work on `research/operator-observation` starts from public main at `40b196ca7e1f
 - **compiler_reference**. Built an exact candidate constructor on finite prime-integral rational matrices. It selects actual source tags, checks integral closure, exports invertible Smith changes, and constructs rectangular linearized-polynomial alphabets. [Record](records/compiler_reference.json)
 - **compiler_checker**. Implemented source-bound Lean replay of rational matrix certificates, finite-precision all-word observations, actual state counts, ground queries and independently chosen rectangular affine uncertainty at every precision. [Record](records/compiler_checker.json)
 - **compiler_integration**. Joined exact construction, source-bound certificate replay, compact Smith-coordinate execution and a second checked replay of the submitted state, word and output. [Record](records/compiler_integration.json)
+- **lifecycle_benchmarks**. Measured construction, kernel replay, retained queries, richer probes, invalid certificates and repairs on the exact same inputs. Retained two-mode execution was faster on the measured batch, while the rectangular observation was slower; the analytic unrestricted-entry RS.04 method was fastest on the square workload. [Record](records/lifecycle_benchmarks.json)
 
 ## Evidence and continuation
 
-Chronological orders separate on the mod-eight example. The kernel checks compact digits against the actual full source states, including a deliberately mistranslated compact input. Tests cover invalid digits, rational reduction, the independent rectangular operator, tied choices, a corrupted current-output-only reduction and precision zero. Both published examples run from a clean, independently provisioned checkout.
+The retained record uses five repetitions of in-process arithmetic and one of each kernel path. It checks 4,096 and 64 states, all 64 one-row rectangular probes, a two-row breaker, 128 queries per observation source and four square strengths. A temporary fresh run compares exact outcomes and input digests separately from timing variability.
 
-The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/compiler-integration/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
+The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/compiler-benchmarks/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
 
-Measure acquisition, replay and retained query costs, including exact-result baselines and certified-route losses.
+Reproduce both examples and the full regression and axiom gate from the independent clean checkout, reconcile current proof scopes and finalize the required release.
 
 Run `python tools/research.py check` and `python tools/research.py next` for the live task and its criteria. The four optional frontiers remain separately scheduled.

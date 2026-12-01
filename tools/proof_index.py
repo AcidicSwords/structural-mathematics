@@ -170,6 +170,11 @@ def assemble(audit, fixture):
         "tests/verify_compiler_integration.py",
         "tools/run_verified_compiler.py",
     })
+    files.update({
+        "evidence/compiler_benchmark.json",
+        "tests/benchmark_verified_compiler.py",
+        "tests/verify_compiler_benchmark.py",
+    })
     anchors = {cid: {k: r[k] for k in ("file", "lines", "sha256", "prerequisites")}
                for cid, r in by_id.items()}
     ledger = {

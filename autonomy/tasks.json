@@ -3882,7 +3882,7 @@
       "depends_on": [
         "compiler_integration"
       ],
-      "status": "pending",
+      "status": "done",
       "contracts": [
         "CO.04",
         "FI.02",
@@ -3909,12 +3909,197 @@
         "Do not omit proof acquisition or replay from lifecycle economics.",
         "Do not alter workload semantics or precision to manufacture a favorable comparison."
       ],
-      "evidence": [],
-      "declarations": [],
-      "statement_review": null,
-      "attempts": [],
+      "evidence": [
+        {
+          "path": "verification/compiler-benchmarks/run.log",
+          "sha256": "7cec4681ac5fa36e3921a50e34c5765427eddfa113800fb61ee2f2e805bb7011"
+        },
+        {
+          "path": "verification/compiler-benchmarks/axioms.log",
+          "sha256": "8df9f8d5551ce67a4cf2f400ef4e186720bfdcfc77fba6d99f74d8c1b78fbf5c"
+        },
+        {
+          "path": "verification/compiler-benchmarks/compiler-benchmark.log",
+          "sha256": "a8f9f92037772ec96bac14ee6284f108cea82b0cc6c589dad3d77518f73aacd2"
+        }
+      ],
+      "declarations": [
+        "SpectralCertificates.StressAlphabet.rejects_larger_probe",
+        "SpectralCertificates.CompilerCertificate.alphabet_sound",
+        "SpectralCertificates.CompilerCertificate.codes_sound",
+        "SpectralCertificates.CompilerCertificate.accepted_observation_classes"
+      ],
+      "statement_review": "The retained record uses five repetitions of in-process arithmetic and one of each kernel path. It checks 4,096 and 64 states, all 64 one-row rectangular probes, a two-row breaker, 128 queries per observation source and four square strengths. A temporary fresh run compares exact outcomes and input digests separately from timing variability.",
+      "attempts": [
+        {
+          "status": "in_progress",
+          "summary": "Started the next research attempt.",
+          "evidence": [],
+          "declarations": [],
+          "statement_review": null,
+          "blocker": null,
+          "checkpoint": null,
+          "recorded_at": "2026-12-01T08:19:11.675845+00:00"
+        },
+        {
+          "status": "done",
+          "summary": "Measured construction, kernel replay, retained queries, richer probes, invalid certificates and repairs on the exact same inputs. Retained two-mode execution was faster on the measured batch, while the rectangular observation was slower; the analytic unrestricted-entry RS.04 method was fastest on the square workload.",
+          "evidence": [
+            {
+              "path": "verification/compiler-benchmarks/run.log",
+              "sha256": "7cec4681ac5fa36e3921a50e34c5765427eddfa113800fb61ee2f2e805bb7011"
+            },
+            {
+              "path": "verification/compiler-benchmarks/axioms.log",
+              "sha256": "8df9f8d5551ce67a4cf2f400ef4e186720bfdcfc77fba6d99f74d8c1b78fbf5c"
+            },
+            {
+              "path": "verification/compiler-benchmarks/compiler-benchmark.log",
+              "sha256": "a8f9f92037772ec96bac14ee6284f108cea82b0cc6c589dad3d77518f73aacd2"
+            }
+          ],
+          "declarations": [
+            "SpectralCertificates.StressAlphabet.rejects_larger_probe",
+            "SpectralCertificates.CompilerCertificate.alphabet_sound",
+            "SpectralCertificates.CompilerCertificate.codes_sound",
+            "SpectralCertificates.CompilerCertificate.accepted_observation_classes"
+          ],
+          "statement_review": "The retained record uses five repetitions of in-process arithmetic and one of each kernel path. It checks 4,096 and 64 states, all 64 one-row rectangular probes, a two-row breaker, 128 queries per observation source and four square strengths. A temporary fresh run compares exact outcomes and input digests separately from timing variability.",
+          "blocker": null,
+          "checkpoint": {
+            "specification": "1613ff8c5809b9b6b2ed860438d616aca5a910191c49c5790a2035c692840584",
+            "evidence": {
+              "verification/compiler-benchmarks/run.log": "7cec4681ac5fa36e3921a50e34c5765427eddfa113800fb61ee2f2e805bb7011",
+              "verification/compiler-benchmarks/axioms.log": "8df9f8d5551ce67a4cf2f400ef4e186720bfdcfc77fba6d99f74d8c1b78fbf5c",
+              "verification/compiler-benchmarks/compiler-benchmark.log": "a8f9f92037772ec96bac14ee6284f108cea82b0cc6c589dad3d77518f73aacd2"
+            },
+            "sources": {
+              "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
+              "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+              "formal/SpectralCertificates/CompilerAlphabet.lean": "ed4d6ca4f8ed7f3141fba5ee41de10d1839ff282f30552446597669b8478d4e8",
+              "formal/SpectralCertificates/CompilerCertificate.lean": "3f97abb09788865fb389abfb4e6c94c16b4390a32796256b68f22ebc8d31daa2",
+              "formal/SpectralCertificates/CompilerCodes.lean": "5f0c229396287f33e72bfe186f9ebba5307c2007f39beef69ea7ba16a14dfb40",
+              "formal/SpectralCertificates/CompilerInput.lean": "7c3676f13973622e25ca55425b8da6f27baf41c017c63805a077bc84a2bc6319",
+              "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+              "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+              "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+              "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+              "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+              "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+              "formal/SpectralCertificates/ExecutorCoordinates.lean": "e731776b56de68489ccd63dbe92ba5b9c8120191008e9e03cdd2e2361ed94d50",
+              "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+              "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+              "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+              "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+              "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+              "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+              "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+              "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+              "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+              "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+              "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+              "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+              "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+              "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+              "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+              "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+              "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+              "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+              "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+              "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
+              "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+              "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+              "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+              "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+              "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+              "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+            },
+            "completion_review": "395a7ecf296b1d98fc7dae0680fa8f48d2d981f9513abbe5e0fb897dce0c5184",
+            "deliverables": {
+              "tests/benchmark_verified_compiler.py": "2a0652a8971281c1fa031199d0f2131714820c2e3163e5adfb205e0fba402413",
+              "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
+              "docs/COMPILER_PERFORMANCE.md": "4f86bbdbda76a61ef841c122a2a7a6b48f56d1c6ac470e8aaa7682fdae5b6059"
+            },
+            "declarations": {
+              "SpectralCertificates.StressAlphabet.rejects_larger_probe": "822659bf449cbb21c7d35bef958bc7bfa5481636a652f5112bafcf09f26f320d",
+              "SpectralCertificates.CompilerCertificate.alphabet_sound": "d48ac38d7ddc96699a2f6a6a2b2a10cacedbdf6269df71fd0efa7da5d5096640",
+              "SpectralCertificates.CompilerCertificate.codes_sound": "0ae5a303f2946c0c237b51b82a737ba4f42fd6b32c4db5a88b3ea5557c2d8eaa",
+              "SpectralCertificates.CompilerCertificate.accepted_observation_classes": "0056ac61d4b1bdd1b81a53bbf1aff0b93c2934fceba7821951e6e323ee1ad143"
+            },
+            "dependencies": {
+              "compiler_integration": "7fbbc166e1043e1a7a2af64df6adbe7d4f5b2b4e2de14d3318dfab272accbe65"
+            }
+          },
+          "recorded_at": "2026-12-01T08:37:11.469404+00:00"
+        }
+      ],
       "blocker": null,
-      "requires_new_declarations": false
+      "requires_new_declarations": false,
+      "summary": "Measured construction, kernel replay, retained queries, richer probes, invalid certificates and repairs on the exact same inputs. Retained two-mode execution was faster on the measured batch, while the rectangular observation was slower; the analytic unrestricted-entry RS.04 method was fastest on the square workload.",
+      "checkpoint": {
+        "specification": "1613ff8c5809b9b6b2ed860438d616aca5a910191c49c5790a2035c692840584",
+        "evidence": {
+          "verification/compiler-benchmarks/run.log": "7cec4681ac5fa36e3921a50e34c5765427eddfa113800fb61ee2f2e805bb7011",
+          "verification/compiler-benchmarks/axioms.log": "8df9f8d5551ce67a4cf2f400ef4e186720bfdcfc77fba6d99f74d8c1b78fbf5c",
+          "verification/compiler-benchmarks/compiler-benchmark.log": "a8f9f92037772ec96bac14ee6284f108cea82b0cc6c589dad3d77518f73aacd2"
+        },
+        "sources": {
+          "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
+          "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+          "formal/SpectralCertificates/CompilerAlphabet.lean": "ed4d6ca4f8ed7f3141fba5ee41de10d1839ff282f30552446597669b8478d4e8",
+          "formal/SpectralCertificates/CompilerCertificate.lean": "3f97abb09788865fb389abfb4e6c94c16b4390a32796256b68f22ebc8d31daa2",
+          "formal/SpectralCertificates/CompilerCodes.lean": "5f0c229396287f33e72bfe186f9ebba5307c2007f39beef69ea7ba16a14dfb40",
+          "formal/SpectralCertificates/CompilerInput.lean": "7c3676f13973622e25ca55425b8da6f27baf41c017c63805a077bc84a2bc6319",
+          "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+          "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+          "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+          "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+          "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+          "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+          "formal/SpectralCertificates/ExecutorCoordinates.lean": "e731776b56de68489ccd63dbe92ba5b9c8120191008e9e03cdd2e2361ed94d50",
+          "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+          "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+          "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+          "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+          "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+          "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+          "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+          "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+          "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+          "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+          "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+          "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+          "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+          "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+          "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+          "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+          "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+          "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+          "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+          "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
+          "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+          "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+          "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+          "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+          "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+          "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+        },
+        "completion_review": "395a7ecf296b1d98fc7dae0680fa8f48d2d981f9513abbe5e0fb897dce0c5184",
+        "deliverables": {
+          "tests/benchmark_verified_compiler.py": "2a0652a8971281c1fa031199d0f2131714820c2e3163e5adfb205e0fba402413",
+          "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
+          "docs/COMPILER_PERFORMANCE.md": "4f86bbdbda76a61ef841c122a2a7a6b48f56d1c6ac470e8aaa7682fdae5b6059"
+        },
+        "declarations": {
+          "SpectralCertificates.StressAlphabet.rejects_larger_probe": "822659bf449cbb21c7d35bef958bc7bfa5481636a652f5112bafcf09f26f320d",
+          "SpectralCertificates.CompilerCertificate.alphabet_sound": "d48ac38d7ddc96699a2f6a6a2b2a10cacedbdf6269df71fd0efa7da5d5096640",
+          "SpectralCertificates.CompilerCertificate.codes_sound": "0ae5a303f2946c0c237b51b82a737ba4f42fd6b32c4db5a88b3ea5557c2d8eaa",
+          "SpectralCertificates.CompilerCertificate.accepted_observation_classes": "0056ac61d4b1bdd1b81a53bbf1aff0b93c2934fceba7821951e6e323ee1ad143"
+        },
+        "dependencies": {
+          "compiler_integration": "7fbbc166e1043e1a7a2af64df6adbe7d4f5b2b4e2de14d3318dfab272accbe65"
+        }
+      }
     },
     {
       "id": "campaign_release",

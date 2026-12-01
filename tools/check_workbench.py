@@ -129,6 +129,7 @@ def main():
     run("compiler-integration", [sys.executable, "tests/verify_compiler_integration.py"])
     count = len(ledger["declarations"])
     if args.regressions:
+        run("compiler-benchmark", [sys.executable, "tests/verify_compiler_benchmark.py"])
         regressions(run, ledger)
     print(f"PASS. Audited {count} named theorems, including the source-bound finite fixture.")
 

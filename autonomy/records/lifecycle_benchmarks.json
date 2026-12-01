@@ -1,0 +1,23 @@
+{
+  "task_id": "lifecycle_benchmarks",
+  "status": "done",
+  "summary": "Measured construction, kernel replay, retained queries, richer probes, invalid certificates and repairs on the exact same inputs. Retained two-mode execution was faster on the measured batch, while the rectangular observation was slower; the analytic unrestricted-entry RS.04 method was fastest on the square workload.",
+  "statement_review": "The retained record uses five repetitions of in-process arithmetic and one of each kernel path. It checks 4,096 and 64 states, all 64 one-row rectangular probes, a two-row breaker, 128 queries per observation source and four square strengths. A temporary fresh run compares exact outcomes and input digests separately from timing variability.",
+  "evidence": [
+    {
+      "path": "verification/compiler-benchmarks/run.log"
+    },
+    {
+      "path": "verification/compiler-benchmarks/axioms.log"
+    },
+    {
+      "path": "verification/compiler-benchmarks/compiler-benchmark.log"
+    }
+  ],
+  "declarations": [
+    "SpectralCertificates.StressAlphabet.rejects_larger_probe",
+    "SpectralCertificates.CompilerCertificate.alphabet_sound",
+    "SpectralCertificates.CompilerCertificate.codes_sound",
+    "SpectralCertificates.CompilerCertificate.accepted_observation_classes"
+  ]
+}
