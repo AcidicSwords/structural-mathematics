@@ -609,6 +609,29 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.PrecisionCardinality.padic_anisotropic_count
 #print axioms SpectralCertificates.PrecisionCardinality.padic_anisotropic_count
 
+#check SpectralCertificates.StressAlphabet.reduce_universal
+#print axioms SpectralCertificates.StressAlphabet.reduce_universal
+#check SpectralCertificates.StressAlphabet.generator_lower
+#print axioms SpectralCertificates.StressAlphabet.generator_lower
+#check SpectralCertificates.StressAlphabet.rejects_larger_probe
+#print axioms SpectralCertificates.StressAlphabet.rejects_larger_probe
+#check SpectralCertificates.StressAlphabet.optimal_lifted_alphabet
+#print axioms SpectralCertificates.StressAlphabet.optimal_lifted_alphabet
+#check SpectralCertificates.StressAlphabet.affine_probe
+#print axioms SpectralCertificates.StressAlphabet.affine_probe
+#check SpectralCertificates.StressAlphabet.word_probe
+#print axioms SpectralCertificates.StressAlphabet.word_probe
+#check SpectralCertificates.StressAlphabet.language_spans
+#print axioms SpectralCertificates.StressAlphabet.language_spans
+#check SpectralCertificates.StressAlphabet.word_rank_trace
+#print axioms SpectralCertificates.StressAlphabet.word_rank_trace
+#check SpectralCertificates.StressAlphabet.tagged_stress_minimum
+#print axioms SpectralCertificates.StressAlphabet.tagged_stress_minimum
+#check SpectralCertificates.StressAlphabet.tagged_word_bounds
+#print axioms SpectralCertificates.StressAlphabet.tagged_word_bounds
+#check SpectralCertificates.StressAlphabet.optimal_tagged_stress
+#print axioms SpectralCertificates.StressAlphabet.optimal_tagged_stress
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

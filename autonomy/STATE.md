@@ -2,7 +2,7 @@
 
 ## Current position
 
-14 of 20 required tasks have current evidence. The latest verified task is `obs_smith_count`. The next task is `op_stress_transfer`.
+15 of 20 required tasks have current evidence. The latest verified task is `op_stress_transfer`. The next task is `compiler_reference`.
 
 Work on `research/operator-observation` starts from public main at `40b196ca7e1fddf12b9b2406ef10e874c71c9b49`, which contains the required baseline `92c5680ffe010ec4654631b7dacca86b510c63b1`. The release verifier checked all 166 original files. The pinned Lean, Mathlib and SymPy versions are unchanged.
 
@@ -22,13 +22,14 @@ Work on `research/operator-observation` starts from public main at `40b196ca7e1f
 - **op_normalized_directions**. Proved the intrinsic normalized-direction criterion, its projective invariance, and the exact minimum generator budget inside a finite free source. [Record](records/op_normalized_directions.json)
 - **op_residue_lifting**. Proved the residue annihilator criterion for full integral matrix uncertainty and supplied one common operator witness across all positive precisions. [Record](records/op_residue_lifting.json)
 - **op_optimal_alphabet**. Constructed an optimal shared-probe alphabet over every finite field and proved the matching dimension lower bound, including rectangular shapes and dependent probe rows. [Record](records/op_optimal_alphabet.json)
+- **op_stress_transfer**. Lifted the optimal rectangular field alphabet to the full integral uncertainty lattice and proved a matching generator bound. For normalized square systems, one finite variant attains the full affine worst entry valuation on every fixed parent word. [Record](records/op_stress_transfer.json)
 
 ## Evidence and continuation
 
-The finite-residue DVR result proves full rank for the actual coordinate image while allowing proper image lattices, repeated exponents and invisible modes. The p-adic two-mode specialization gives 16 states modulo eight. Completion of the infinite precision tower is separately scoped.
+Every occurrence chooses one whole matrix. The normalization keeps signed rates and strengths, and every reported threshold is on the same allowed language. The mod-two two-letter counterexample rules out extending the result to a reused unknown matrix.
 
-The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/precision-cardinality/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
+The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/stress-transfer/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
 
-Use the full-lattice operator alphabet in independent tagged switching, then integrate exact certificate construction and replay.
+Apply the proved source and operator criteria to exact acquisition on finite prime-integral rational inputs.
 
 Run `python tools/research.py check` and `python tools/research.py next` for the live task and its criteria. The four optional frontiers remain separately scheduled.

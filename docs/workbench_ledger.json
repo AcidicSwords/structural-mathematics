@@ -28,7 +28,8 @@
     "RS.01": [
       "SpectralCertificates.Switching.tagged_rankOne_minimum",
       "SpectralCertificates.Switching.uniform_bounds_between",
-      "SpectralCertificates.Switching.replace_marked_word"
+      "SpectralCertificates.Switching.replace_marked_word",
+      "SpectralCertificates.StressAlphabet.tagged_word_bounds"
     ],
     "FI.01": [
       "SpectralCertificates.Returns.marked_word_module",
@@ -73,11 +74,27 @@
       "SpectralCertificates.ResearchBoundary.independent_witness_breaker",
       "SpectralCertificates.CorpusAdmission.primitive_sound",
       "SpectralCertificates.CorpusReplay.replay_sound"
+    ],
+    "OC.01": [
+      "SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids",
+      "SpectralCertificates.NormalizedDirections.inside_optimum"
+    ],
+    "OC.02": [
+      "SpectralCertificates.FiniteFieldProbes.optimal_alphabet",
+      "SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue",
+      "SpectralCertificates.ResidueLifting.one_witness_all_precisions",
+      "SpectralCertificates.StressAlphabet.generator_lower",
+      "SpectralCertificates.StressAlphabet.optimal_lifted_alphabet"
+    ],
+    "OC.03": [
+      "SpectralCertificates.StressAlphabet.word_probe",
+      "SpectralCertificates.StressAlphabet.tagged_stress_minimum",
+      "SpectralCertificates.StressAlphabet.optimal_tagged_stress"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 1268,
+  "kernel_replayed_library_declarations": 1314,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -87,8 +104,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "824639f803a06f5118b0265045d5204c98e8945ba5b6f70fa90f5816ace6cb9c",
-    "docs/proof_reviews.json": "4462eaa773029f8c54bb00bfa6aadadf755f1ee2d9cd7ad99909879ce6decf5b",
+    "docs/contract_scope.json": "484777b3d41248406f39dd1700429f7b4e631ed7506a4d9c0b9a57a95d926bb8",
+    "docs/proof_reviews.json": "67641de74c6bfc8bd24d35488ece9b2d525064110feb126ebba1ff869b5a5256",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
     "evidence/corpus/mod8.request": "8c9a32a22d8d908233a1fc0fbd4b191f4ec44c563ec076a600ee69476ba2808a",
@@ -97,7 +114,7 @@
     "evidence/research_calculus_results.json": "25b638c8377937450fe0c18131a5e178345b7d08a9590409c05bf535d17730b8",
     "evidence/research_macro.co03": "417eba95a46674496a015b570ab1a5e4cc0d6046b3badabdf2e948941294c80a",
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
-    "formal/Audit.lean": "7f7100ce974bc0602c1afde71c822b65583a7b4d28a5de509c109ab8da6a9d83",
+    "formal/Audit.lean": "5cdfb6d401fe9be403b8038e0733cb366c9701802c8647de486d910af0e7f629",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
     "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
@@ -125,11 +142,12 @@
     "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
     "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
     "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+    "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
     "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "bca290392bb32acd37467bb512f5a358b45f9743a515e3c5a1e5fbe50492075d",
+    "formal/SpectralCertificates/Workbench.lean": "f94b9eb2d700acce97f35a527f5c0dd319958b5399616e9f465c381f7479bd4e",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1535,6 +1553,17 @@
         "verification/precision-cardinality/axioms.log"
       ],
       "boundaries": "The finite-residue DVR result proves full rank for the actual coordinate image while allowing proper image lattices, repeated exponents and invisible modes. The p-adic two-mode specialization gives 16 states modulo eight. Completion of the infinite precision tower is separately scoped."
+    },
+    "StressAlphabet": {
+      "coverage": "Lifted the optimal rectangular field alphabet to the full integral uncertainty lattice and proved a matching generator bound. For normalized square systems, one finite variant attains the full affine worst entry valuation on every fixed parent word.",
+      "implementation": [
+        "formal/SpectralCertificates/StressAlphabet.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/op_stress_transfer.md",
+        "verification/stress-transfer/axioms.log"
+      ],
+      "boundaries": "Every occurrence chooses one whole matrix. The normalization keeps signed rates and strengths, and every reported threshold is on the same allowed language. The mod-two two-letter counterexample rules out extending the result to a reused unknown matrix."
     }
   },
   "declarations": [
@@ -9090,6 +9119,327 @@
         "SpectralCertificates.PrecisionCardinality.anisotropicMatrix",
         "SpectralCertificates.PrecisionCardinality.anisotropic_count",
         "SpectralCertificates.PrecisionCardinality.cut"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.StressAlphabet.reduce_universal",
+      "contract_ids": [
+        "FI.05",
+        "OC.02"
+      ],
+      "group": "StressAlphabet",
+      "file": "formal/SpectralCertificates/StressAlphabet.lean",
+      "lines": [
+        39,
+        59
+      ],
+      "statement_review": "Integral probe equivalence with the full matrix lattice implies probe equivalence of the image of that same source under residue reduction.",
+      "elaborated_type": "SpectralCertificates.StressAlphabet.reduce_universal.{u_1, u_2} {K : Type u_1} {Γ : Type u_2} [Field K]\n  [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) {a b k : ℕ}\n  (N : Submodule (↥v.valuationSubring) (Matrix (Fin a) (Fin b) ↥v.valuationSubring))\n  (hN :\n    SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) (SpectralCertificates.ResidueLifting.fieldModule v N)\n      (SpectralCertificates.ResidueLifting.fieldModule v ⊤)) :\n  SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)\n    (Submodule.map (SpectralCertificates.StressAlphabet.reduceMatrix v) N) ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.ResidueLifting.fieldModule",
+        "SpectralCertificates.StressAlphabet.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates",
+        "SpectralCertificates.StressAlphabet.reduceMatrix",
+        "_private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.lift_entries",
+        "SpectralCertificates.ResidueLifting.fieldModule._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.StressAlphabet.generator_lower",
+      "contract_ids": [
+        "OC.02"
+      ],
+      "group": "StressAlphabet",
+      "file": "formal/SpectralCertificates/StressAlphabet.lean",
+      "lines": [
+        63,
+        73
+      ],
+      "statement_review": "Any integral generating family with the full joint-probe image has at least k times the larger rectangular dimension, for k at most either side.",
+      "elaborated_type": "SpectralCertificates.StressAlphabet.generator_lower.{u_1, u_2} {K : Type u_1} {Γ : Type u_2} [Field K]\n  [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) {a b k : ℕ} (hka : k ≤ a) (hkb : k ≤ b) {n : ℕ}\n  (g : Fin n → Matrix (Fin a) (Fin b) ↥v.valuationSubring)\n  (hN :\n    SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)\n      (SpectralCertificates.ResidueLifting.fieldModule v (Submodule.span (↥v.valuationSubring) (Set.range g)))\n      (SpectralCertificates.ResidueLifting.fieldModule v ⊤)) :\n  k * max a b ≤ n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.FiniteFieldProbes.dimension_lower",
+        "SpectralCertificates.ResidueLifting.fieldModule",
+        "SpectralCertificates.StressAlphabet.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates",
+        "SpectralCertificates.StressAlphabet.reduceMatrix",
+        "SpectralCertificates.StressAlphabet.reduce_universal"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.StressAlphabet.rejects_larger_probe",
+      "contract_ids": [
+        "FI.05",
+        "OC.02",
+        "OC.03"
+      ],
+      "group": "StressAlphabet",
+      "file": "formal/SpectralCertificates/StressAlphabet.lean",
+      "lines": [
+        77,
+        84
+      ],
+      "statement_review": "An integral family of optimal size for a smaller probe width cannot be universal for a strictly larger permitted shared probe.",
+      "elaborated_type": "SpectralCertificates.StressAlphabet.rejects_larger_probe.{u_1, u_2} {K : Type u_1} {Γ : Type u_2} [Field K]\n  [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) {a b k k' : ℕ} (hkk : k < k') (ha : k' ≤ a) (hb : k' ≤ b)\n  (g : Fin (k * max a b) → Matrix (Fin a) (Fin b) ↥v.valuationSubring) :\n  ¬SpectralCertificates.Compression.ModuleProbeEquiv (Fin k')\n      (SpectralCertificates.ResidueLifting.fieldModule v (Submodule.span (↥v.valuationSubring) (Set.range g)))\n      (SpectralCertificates.ResidueLifting.fieldModule v ⊤)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.ResidueLifting.fieldModule",
+        "SpectralCertificates.StressAlphabet.generator_lower",
+        "SpectralCertificates.StressAlphabet.rejects_larger_probe._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.StressAlphabet.optimal_lifted_alphabet",
+      "contract_ids": [
+        "OC.02",
+        "OC.03"
+      ],
+      "group": "StressAlphabet",
+      "file": "formal/SpectralCertificates/StressAlphabet.lean",
+      "lines": [
+        111,
+        129
+      ],
+      "statement_review": "Lifts of an optimal residue family give exactly k max(a,b) integral generators with the full field joint-probe image over a PID valuation ring with finite residue field.",
+      "elaborated_type": "SpectralCertificates.StressAlphabet.optimal_lifted_alphabet.{u_1, u_2} {K : Type u_1} {Γ : Type u_2} [Field K]\n  [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) {a b k : ℕ} [IsPrincipalIdealRing ↥v.valuationSubring]\n  [Finite (IsLocalRing.ResidueField ↥v.valuationSubring)] (hk : 0 < k) (hka : k ≤ a) (hkb : k ≤ b) :\n  ∃ g,\n    SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)\n      (SpectralCertificates.ResidueLifting.fieldModule v (Submodule.span (↥v.valuationSubring) (Set.range g)))\n      (SpectralCertificates.ResidueLifting.fieldModule v ⊤)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.FiniteFieldProbes.Extension",
+        "SpectralCertificates.FiniteFieldProbes.optimal_alphabet",
+        "SpectralCertificates.ResidueLifting.ResidueSeparates",
+        "SpectralCertificates.ResidueLifting.fieldModule",
+        "SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue",
+        "SpectralCertificates.StressAlphabet.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates",
+        "SpectralCertificates.StressAlphabet.reduceMatrix",
+        "_private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.lift_entries",
+        "_private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.residue_test_detects",
+        "SpectralCertificates.StressAlphabet.optimal_lifted_alphabet._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.StressAlphabet.affine_probe",
+      "contract_ids": [
+        "OC.03"
+      ],
+      "group": "StressAlphabet",
+      "file": "formal/SpectralCertificates/StressAlphabet.lean",
+      "lines": [
+        140,
+        152
+      ],
+      "statement_review": "Common affine translation and scaling of probe-equivalent square-matrix sets preserve their actual joint-probe images.",
+      "elaborated_type": "SpectralCertificates.StressAlphabet.affine_probe.{u_1, u_2, u_3} {K : Type u_1} {d : Type u_2} {k : Type u_3} [Field K]\n  [Fintype d] (S T : Set (Matrix d d K)) (h : SpectralCertificates.Compression.ProbeEquiv S T) (A : Matrix d d K)\n  (c : K) : SpectralCertificates.Compression.ProbeEquiv ((fun B => A + c • B) '' S) ((fun B => A + c • B) '' T)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ProbeEquiv"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.StressAlphabet.word_probe",
+      "contract_ids": [
+        "FI.05",
+        "OC.03"
+      ],
+      "group": "StressAlphabet",
+      "file": "formal/SpectralCertificates/StressAlphabet.lean",
+      "lines": [
+        158,
+        163
+      ],
+      "statement_review": "Replacing each eligible letter by a probe-equivalent independent choice preserves the complete probe image for the fixed chronological word.",
+      "elaborated_type": "SpectralCertificates.StressAlphabet.word_probe.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {k : Type u_3}\n  {α : Type u_4} [Field K] [Fintype d] [Fintype k] [DecidableEq d] {L L' : α → Set (Matrix d d K)}\n  (h : ∀ (a : α), SpectralCertificates.Compression.ProbeEquiv (L a) (L' a)) (w : List α) :\n  SpectralCertificates.Compression.ProbeEquiv (SpectralCertificates.Switching.products L w)\n    (SpectralCertificates.Switching.products L' w)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ProbeEquiv",
+        "SpectralCertificates.Compression.product_equiv",
+        "SpectralCertificates.Switching.products"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.StressAlphabet.language_spans",
+      "contract_ids": [
+        "FI.05",
+        "OC.03"
+      ],
+      "group": "StressAlphabet",
+      "file": "formal/SpectralCertificates/StressAlphabet.lean",
+      "lines": [
+        167,
+        173
+      ],
+      "statement_review": "Spans summed over a supplied language of independently chosen parent words preserve joint-probe equivalence.",
+      "elaborated_type": "SpectralCertificates.StressAlphabet.language_spans.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2}\n  {k : Type u_3} {α : Type u_4} [Field K] [Fintype d] [Fintype k] [DecidableEq d] {O : Type u_5} [CommRing O]\n  [Algebra O K] {L L' : α → Set (Matrix d d K)}\n  (h : ∀ (a : α), SpectralCertificates.Compression.ProbeEquiv (L a) (L' a)) (allowed : Set (List α)) :\n  SpectralCertificates.Compression.ModuleProbeEquiv k\n    (⨆ w, Submodule.span O (SpectralCertificates.Switching.products L ↑w))\n    (⨆ w, Submodule.span O (SpectralCertificates.Switching.products L' ↑w))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Compression.ProbeEquiv",
+        "SpectralCertificates.Compression.probeEquiv_iSup",
+        "SpectralCertificates.Compression.probeEquiv_span",
+        "SpectralCertificates.StressAlphabet.word_probe",
+        "SpectralCertificates.Switching.products"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.StressAlphabet.word_rank_trace",
+      "contract_ids": [
+        "FI.05",
+        "OC.03"
+      ],
+      "group": "StressAlphabet",
+      "file": "formal/SpectralCertificates/StressAlphabet.lean",
+      "lines": [
+        177,
+        189
+      ],
+      "statement_review": "On the prescribed independently chosen word, the attainable scalar values agree for each trace test of rank at most the probe width.",
+      "elaborated_type": "SpectralCertificates.StressAlphabet.word_rank_trace.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {k : Type u_3}\n  {α : Type u_4} [Field K] [Fintype d] [Fintype k] [DecidableEq d] {L L' : α → Set (Matrix d d K)}\n  (h : ∀ (a : α), SpectralCertificates.Compression.ProbeEquiv (L a) (L' a)) (w : List α) (Z : Matrix d d K)\n  (hRank : Z.rank ≤ Fintype.card k) (z : K) :\n  (∃ B ∈ SpectralCertificates.Switching.products L w, (Z * B).trace = z) ↔\n    ∃ B ∈ SpectralCertificates.Switching.products L' w, (Z * B).trace = z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ProbeEquiv",
+        "SpectralCertificates.RankTests.rank_le_iff_factor",
+        "SpectralCertificates.StressAlphabet.word_probe",
+        "SpectralCertificates.Switching.products"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.StressAlphabet.tagged_stress_minimum",
+      "contract_ids": [
+        "RS.01",
+        "OC.03"
+      ],
+      "group": "StressAlphabet",
+      "file": "formal/SpectralCertificates/StressAlphabet.lean",
+      "lines": [
+        257,
+        304
+      ],
+      "statement_review": "For the actual signed-normalization data and a nonempty probe, one finite parent-word variant attains both the unrestricted affine and finite minima of entry valuation.",
+      "elaborated_type": "SpectralCertificates.StressAlphabet.tagged_stress_minimum.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2}\n  {α : Type u_3} {J : Type u_4} {k : Type u_5} [Field K] [Fintype d] [DecidableEq d] [Fintype J]\n  (v : AddValuation K (WithTop ℚ)) [Fintype k] [Nonempty k] (π p : Kˣ) (D : ℕ) (hp : π ^ D = p) (n M : α → ℤ)\n  (T : α → Matrix d d K) (g : J → Matrix d d ↥(SpectralCertificates.Switching.integers v))\n  (hProbe :\n    SpectralCertificates.Compression.ModuleProbeEquiv k\n      (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v)\n        (Submodule.span (↥(SpectralCertificates.Switching.integers v)) (Set.range g)))\n      (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v) ⊤))\n  (w : List α) :\n  ∃ u ∈ SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g) w,\n    IsLeast\n        (SpectralCertificates.Switching.entryOrder v ''\n          SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.fullParent v π p n M T) w)\n        (SpectralCertificates.Switching.entryOrder v u) ∧\n      IsLeast\n        (SpectralCertificates.Switching.entryOrder v ''\n          SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g) w)\n        (SpectralCertificates.Switching.entryOrder v u)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Compression.ProbeEquiv",
+        "SpectralCertificates.ResidueLifting.fieldModule",
+        "SpectralCertificates.StressAlphabet.affine_probe",
+        "SpectralCertificates.StressAlphabet.finiteParent",
+        "SpectralCertificates.StressAlphabet.fullParent",
+        "SpectralCertificates.StressAlphabet.word_probe",
+        "SpectralCertificates.Switching.actual",
+        "SpectralCertificates.Switching.augmented",
+        "SpectralCertificates.Switching.entryOrder",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.products",
+        "SpectralCertificates.Switching.products_mono",
+        "SpectralCertificates.Switching.switching_minimum_between",
+        "SpectralCertificates.Switching.tag_normalization",
+        "SpectralCertificates.Switching.variants",
+        "SpectralCertificates.Switching.variants_subset_actual",
+        "_private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.actual_image",
+        "_private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.entry_bounds_iff",
+        "SpectralCertificates.ResidueLifting.fieldModule._proof_1",
+        "SpectralCertificates.ResidueLifting.fieldModule._proof_2",
+        "SpectralCertificates.ResidueLifting.fieldModule._proof_3"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.StressAlphabet.tagged_word_bounds",
+      "contract_ids": [
+        "RS.01",
+        "OC.03"
+      ],
+      "group": "StressAlphabet",
+      "file": "formal/SpectralCertificates/StressAlphabet.lean",
+      "lines": [
+        309,
+        325
+      ],
+      "statement_review": "Any word-dependent bound holds for every permitted unrestricted parent product if and only if it holds for every finite variant on the same language.",
+      "elaborated_type": "SpectralCertificates.StressAlphabet.tagged_word_bounds.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2}\n  {α : Type u_3} {J : Type u_4} {k : Type u_5} [Field K] [Fintype d] [DecidableEq d] [Fintype J]\n  (v : AddValuation K (WithTop ℚ)) [Fintype k] [Nonempty k] (π p : Kˣ) (D : ℕ) (hp : π ^ D = p) (n M : α → ℤ)\n  (T : α → Matrix d d K) (g : J → Matrix d d ↥(SpectralCertificates.Switching.integers v))\n  (hProbe :\n    SpectralCertificates.Compression.ModuleProbeEquiv k\n      (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v)\n        (Submodule.span (↥(SpectralCertificates.Switching.integers v)) (Set.range g)))\n      (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v) ⊤))\n  (allowed : Set (List α)) (t : List α → WithTop ℚ) :\n  (∀ w ∈ allowed,\n      ∀ Q ∈ SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.fullParent v π p n M T) w,\n        t w ≤ SpectralCertificates.Switching.entryOrder v Q) ↔\n    ∀ w ∈ allowed,\n      ∀ Q ∈ SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g) w,\n        t w ≤ SpectralCertificates.Switching.entryOrder v Q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.ResidueLifting.fieldModule",
+        "SpectralCertificates.StressAlphabet.finiteParent",
+        "SpectralCertificates.StressAlphabet.fullParent",
+        "SpectralCertificates.StressAlphabet.tagged_stress_minimum",
+        "SpectralCertificates.Switching.entryOrder",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.products"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.StressAlphabet.optimal_tagged_stress",
+      "contract_ids": [
+        "RS.01",
+        "OC.03"
+      ],
+      "group": "StressAlphabet",
+      "file": "formal/SpectralCertificates/StressAlphabet.lean",
+      "lines": [
+        338,
+        358
+      ],
+      "statement_review": "A square full-lattice source has kd integral generators of a shared alphabet and a finite attaining variant for every normalized independently switched word.",
+      "elaborated_type": "SpectralCertificates.StressAlphabet.optimal_tagged_stress.{u_1, u_2} {K : Type u_1} {α : Type u_2} [Field K]\n  (v : AddValuation K (WithTop ℚ)) [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]\n  [Finite (IsLocalRing.ResidueField ↥(AddValuation.toValuation v).valuationSubring)] {d k : ℕ} (hk : 0 < k)\n  (hkd : k ≤ d) (π p : Kˣ) (D : ℕ) (hp : π ^ D = p) (n M : α → ℤ) (T : α → Matrix (Fin d) (Fin d) K) :\n  ∃ g,\n    SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)\n        (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v)\n          (Submodule.span (↥(SpectralCertificates.Switching.integers v)) (Set.range g)))\n        (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v) ⊤) ∧\n      ∀ (w : List α),\n        ∃\n          u ∈\n            SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g) w,\n          IsLeast\n              (SpectralCertificates.Switching.entryOrder v ''\n                SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.fullParent v π p n M T) w)\n              (SpectralCertificates.Switching.entryOrder v u) ∧\n            IsLeast\n              (SpectralCertificates.Switching.entryOrder v ''\n                SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g)\n                  w)\n              (SpectralCertificates.Switching.entryOrder v u)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.ResidueLifting.fieldModule",
+        "SpectralCertificates.StressAlphabet.finiteParent",
+        "SpectralCertificates.StressAlphabet.fullParent",
+        "SpectralCertificates.StressAlphabet.optimal_lifted_alphabet",
+        "SpectralCertificates.StressAlphabet.tagged_stress_minimum",
+        "SpectralCertificates.Switching.entryOrder",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.products"
       ]
     },
     {

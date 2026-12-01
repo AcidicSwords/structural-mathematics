@@ -352,6 +352,17 @@
         "verification/precision-cardinality/axioms.log"
       ],
       "boundaries": "The finite-residue DVR result proves full rank for the actual coordinate image while allowing proper image lattices, repeated exponents and invisible modes. The p-adic two-mode specialization gives 16 states modulo eight. Completion of the infinite precision tower is separately scoped."
+    },
+    "StressAlphabet": {
+      "coverage": "Lifted the optimal rectangular field alphabet to the full integral uncertainty lattice and proved a matching generator bound. For normalized square systems, one finite variant attains the full affine worst entry valuation on every fixed parent word.",
+      "implementation": [
+        "formal/SpectralCertificates/StressAlphabet.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/op_stress_transfer.md",
+        "verification/stress-transfer/axioms.log"
+      ],
+      "boundaries": "Every occurrence chooses one whole matrix. The normalization keeps signed rates and strengths, and every reported threshold is on the same allowed language. The mod-two two-letter counterexample rules out extending the result to a reused unknown matrix."
     }
   },
   "theorems": {
@@ -2579,6 +2590,93 @@
         "CO.03"
       ],
       "statement": "The corresponding p-adic integer example at every prime has exactly p^(n + (n−2)) classes."
+    },
+    "SpectralCertificates.StressAlphabet.reduce_universal": {
+      "module": "StressAlphabet",
+      "contracts": [
+        "FI.05",
+        "OC.02"
+      ],
+      "statement": "Integral probe equivalence with the full matrix lattice implies probe equivalence of the image of that same source under residue reduction."
+    },
+    "SpectralCertificates.StressAlphabet.generator_lower": {
+      "module": "StressAlphabet",
+      "contracts": [
+        "OC.02"
+      ],
+      "statement": "Any integral generating family with the full joint-probe image has at least k times the larger rectangular dimension, for k at most either side."
+    },
+    "SpectralCertificates.StressAlphabet.rejects_larger_probe": {
+      "module": "StressAlphabet",
+      "contracts": [
+        "FI.05",
+        "OC.02",
+        "OC.03"
+      ],
+      "statement": "An integral family of optimal size for a smaller probe width cannot be universal for a strictly larger permitted shared probe."
+    },
+    "SpectralCertificates.StressAlphabet.optimal_lifted_alphabet": {
+      "module": "StressAlphabet",
+      "contracts": [
+        "OC.02",
+        "OC.03"
+      ],
+      "statement": "Lifts of an optimal residue family give exactly k max(a,b) integral generators with the full field joint-probe image over a PID valuation ring with finite residue field."
+    },
+    "SpectralCertificates.StressAlphabet.affine_probe": {
+      "module": "StressAlphabet",
+      "contracts": [
+        "OC.03"
+      ],
+      "statement": "Common affine translation and scaling of probe-equivalent square-matrix sets preserve their actual joint-probe images."
+    },
+    "SpectralCertificates.StressAlphabet.word_probe": {
+      "module": "StressAlphabet",
+      "contracts": [
+        "FI.05",
+        "OC.03"
+      ],
+      "statement": "Replacing each eligible letter by a probe-equivalent independent choice preserves the complete probe image for the fixed chronological word."
+    },
+    "SpectralCertificates.StressAlphabet.language_spans": {
+      "module": "StressAlphabet",
+      "contracts": [
+        "FI.05",
+        "OC.03"
+      ],
+      "statement": "Spans summed over a supplied language of independently chosen parent words preserve joint-probe equivalence."
+    },
+    "SpectralCertificates.StressAlphabet.word_rank_trace": {
+      "module": "StressAlphabet",
+      "contracts": [
+        "FI.05",
+        "OC.03"
+      ],
+      "statement": "On the prescribed independently chosen word, the attainable scalar values agree for each trace test of rank at most the probe width."
+    },
+    "SpectralCertificates.StressAlphabet.tagged_stress_minimum": {
+      "module": "StressAlphabet",
+      "contracts": [
+        "RS.01",
+        "OC.03"
+      ],
+      "statement": "For the actual signed-normalization data and a nonempty probe, one finite parent-word variant attains both the unrestricted affine and finite minima of entry valuation."
+    },
+    "SpectralCertificates.StressAlphabet.tagged_word_bounds": {
+      "module": "StressAlphabet",
+      "contracts": [
+        "RS.01",
+        "OC.03"
+      ],
+      "statement": "Any word-dependent bound holds for every permitted unrestricted parent product if and only if it holds for every finite variant on the same language."
+    },
+    "SpectralCertificates.StressAlphabet.optimal_tagged_stress": {
+      "module": "StressAlphabet",
+      "contracts": [
+        "RS.01",
+        "OC.03"
+      ],
+      "statement": "A square full-lattice source has kd integral generators of a shared alphabet and a finite attaining variant for every normalized independently switched word."
     }
   }
 }

@@ -3003,7 +3003,7 @@
         "op_residue_lifting",
         "op_optimal_alphabet"
       ],
-      "status": "pending",
+      "status": "done",
       "contracts": [
         "OC.02",
         "OC.03",
@@ -3027,12 +3027,203 @@
         "Do not change the allowed language of source words when inserting contexts.",
         "Do not claim this explicit alphabet beats the analytic RS.04 route without measured lifecycle comparison."
       ],
-      "evidence": [],
-      "declarations": [],
-      "statement_review": null,
-      "attempts": [],
+      "evidence": [
+        {
+          "path": "verification/stress-transfer/run.log",
+          "sha256": "cea296935e6510f2d6cffd6cafb9ad84a330de37d915ad41aa56c57a2b2fef40"
+        },
+        {
+          "path": "verification/stress-transfer/axioms.log",
+          "sha256": "6811bd08a309b5ac173b1f4d9b0b380ee9b332033c587e7e20273fd76a75eed4"
+        }
+      ],
+      "declarations": [
+        "SpectralCertificates.StressAlphabet.reduce_universal",
+        "SpectralCertificates.StressAlphabet.generator_lower",
+        "SpectralCertificates.StressAlphabet.rejects_larger_probe",
+        "SpectralCertificates.StressAlphabet.optimal_lifted_alphabet",
+        "SpectralCertificates.StressAlphabet.affine_probe",
+        "SpectralCertificates.StressAlphabet.word_probe",
+        "SpectralCertificates.StressAlphabet.language_spans",
+        "SpectralCertificates.StressAlphabet.word_rank_trace",
+        "SpectralCertificates.StressAlphabet.tagged_stress_minimum",
+        "SpectralCertificates.StressAlphabet.tagged_word_bounds",
+        "SpectralCertificates.StressAlphabet.optimal_tagged_stress"
+      ],
+      "statement_review": "Every occurrence chooses one whole matrix. The normalization keeps signed rates and strengths, and every reported threshold is on the same allowed language. The mod-two two-letter counterexample rules out extending the result to a reused unknown matrix.",
+      "attempts": [
+        {
+          "status": "in_progress",
+          "summary": "Started the next research attempt.",
+          "evidence": [],
+          "declarations": [],
+          "statement_review": null,
+          "blocker": null,
+          "checkpoint": null,
+          "recorded_at": "2026-12-01T07:32:36.176482+00:00"
+        },
+        {
+          "status": "done",
+          "summary": "Lifted the optimal rectangular field alphabet to the full integral uncertainty lattice and proved a matching generator bound. For normalized square systems, one finite variant attains the full affine worst entry valuation on every fixed parent word.",
+          "evidence": [
+            {
+              "path": "verification/stress-transfer/run.log",
+              "sha256": "cea296935e6510f2d6cffd6cafb9ad84a330de37d915ad41aa56c57a2b2fef40"
+            },
+            {
+              "path": "verification/stress-transfer/axioms.log",
+              "sha256": "6811bd08a309b5ac173b1f4d9b0b380ee9b332033c587e7e20273fd76a75eed4"
+            }
+          ],
+          "declarations": [
+            "SpectralCertificates.StressAlphabet.reduce_universal",
+            "SpectralCertificates.StressAlphabet.generator_lower",
+            "SpectralCertificates.StressAlphabet.rejects_larger_probe",
+            "SpectralCertificates.StressAlphabet.optimal_lifted_alphabet",
+            "SpectralCertificates.StressAlphabet.affine_probe",
+            "SpectralCertificates.StressAlphabet.word_probe",
+            "SpectralCertificates.StressAlphabet.language_spans",
+            "SpectralCertificates.StressAlphabet.word_rank_trace",
+            "SpectralCertificates.StressAlphabet.tagged_stress_minimum",
+            "SpectralCertificates.StressAlphabet.tagged_word_bounds",
+            "SpectralCertificates.StressAlphabet.optimal_tagged_stress"
+          ],
+          "statement_review": "Every occurrence chooses one whole matrix. The normalization keeps signed rates and strengths, and every reported threshold is on the same allowed language. The mod-two two-letter counterexample rules out extending the result to a reused unknown matrix.",
+          "blocker": null,
+          "checkpoint": {
+            "specification": "7708651bd74e1cfa54016290cd6a34bd28f150e999eaa144090beb63035a3d78",
+            "evidence": {
+              "verification/stress-transfer/run.log": "cea296935e6510f2d6cffd6cafb9ad84a330de37d915ad41aa56c57a2b2fef40",
+              "verification/stress-transfer/axioms.log": "6811bd08a309b5ac173b1f4d9b0b380ee9b332033c587e7e20273fd76a75eed4"
+            },
+            "sources": {
+              "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+              "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+              "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+              "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+              "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+              "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+              "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+              "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+              "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+              "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+              "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+              "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+              "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+              "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+              "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+              "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+              "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+              "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+              "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+              "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+              "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+              "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+              "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+              "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+              "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+              "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+              "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
+              "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+              "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+              "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+              "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+              "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+              "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+            },
+            "completion_review": "a5f3a81d557b6bb3ae0fb15f9cdf59726039752388c2ac3f9c5c495c8bc05442",
+            "deliverables": {
+              "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
+              "docs/research/op_stress_transfer.md": "0bab44e3319cd178e4edc6bd96621c1a6bed176e420e1a90606ee943c98590e6"
+            },
+            "declarations": {
+              "SpectralCertificates.StressAlphabet.reduce_universal": "e7a3d9e61896ead7be6bbf6fde1037f1e88c8b1371b5ecd8467db0803de3b9af",
+              "SpectralCertificates.StressAlphabet.generator_lower": "5749a430f626097617efc390533718ab69a884668025220be4f517fd50828e8b",
+              "SpectralCertificates.StressAlphabet.rejects_larger_probe": "822659bf449cbb21c7d35bef958bc7bfa5481636a652f5112bafcf09f26f320d",
+              "SpectralCertificates.StressAlphabet.optimal_lifted_alphabet": "39907baeed075595b1ae978e89a2acbd52db143bbe59b104abfbe0ca151de38b",
+              "SpectralCertificates.StressAlphabet.affine_probe": "df91f3c92b397ee321b984f6a4257a5bb9dff0f3fa39ac56a20eb2c3b804ae4c",
+              "SpectralCertificates.StressAlphabet.word_probe": "87ab75ba13ea293536a9c1a459e86719bc4ccc872cacf279817f249fc6fe5ac0",
+              "SpectralCertificates.StressAlphabet.language_spans": "e247889929f00983c85741e9f13b8bcc6d4ffebc2c6b06b2d5af489420bde5be",
+              "SpectralCertificates.StressAlphabet.word_rank_trace": "d1ccb9d95da9706183ba417b53212240f161f010375a4a4b1a5a84a1d0b31be0",
+              "SpectralCertificates.StressAlphabet.tagged_stress_minimum": "f83c94fd9244a0cfdf6421f04dbe9a7d10c628cfcc1bd7fc43531da8a0b97460",
+              "SpectralCertificates.StressAlphabet.tagged_word_bounds": "a4b9c9f04d3defa0ea79587ed197d277a4f34645652a214d6e3b5c22d9dd75a2",
+              "SpectralCertificates.StressAlphabet.optimal_tagged_stress": "32a0e0ff0e04c079b239651d8ceb4c0d6aa1bca6754819c3081d13199cf6a7e7"
+            },
+            "dependencies": {
+              "op_residue_lifting": "43d3c28735e6d7a3fc7860338937cd3e2e011c682bf85538f19e3e47ce9abaf5",
+              "op_optimal_alphabet": "19756966367dd07f8e979c03d975e0d710d673e610e28d861da2e03732a44de8"
+            }
+          },
+          "recorded_at": "2026-12-01T07:39:58.750181+00:00"
+        }
+      ],
       "blocker": null,
-      "requires_new_declarations": true
+      "requires_new_declarations": true,
+      "summary": "Lifted the optimal rectangular field alphabet to the full integral uncertainty lattice and proved a matching generator bound. For normalized square systems, one finite variant attains the full affine worst entry valuation on every fixed parent word.",
+      "checkpoint": {
+        "specification": "7708651bd74e1cfa54016290cd6a34bd28f150e999eaa144090beb63035a3d78",
+        "evidence": {
+          "verification/stress-transfer/run.log": "cea296935e6510f2d6cffd6cafb9ad84a330de37d915ad41aa56c57a2b2fef40",
+          "verification/stress-transfer/axioms.log": "6811bd08a309b5ac173b1f4d9b0b380ee9b332033c587e7e20273fd76a75eed4"
+        },
+        "sources": {
+          "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+          "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+          "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+          "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+          "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+          "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+          "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+          "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+          "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+          "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+          "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+          "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+          "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+          "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+          "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+          "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+          "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+          "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+          "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+          "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+          "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+          "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+          "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+          "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+          "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+          "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+          "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
+          "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+          "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+          "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+          "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+          "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+          "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+        },
+        "completion_review": "a5f3a81d557b6bb3ae0fb15f9cdf59726039752388c2ac3f9c5c495c8bc05442",
+        "deliverables": {
+          "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
+          "docs/research/op_stress_transfer.md": "0bab44e3319cd178e4edc6bd96621c1a6bed176e420e1a90606ee943c98590e6"
+        },
+        "declarations": {
+          "SpectralCertificates.StressAlphabet.reduce_universal": "e7a3d9e61896ead7be6bbf6fde1037f1e88c8b1371b5ecd8467db0803de3b9af",
+          "SpectralCertificates.StressAlphabet.generator_lower": "5749a430f626097617efc390533718ab69a884668025220be4f517fd50828e8b",
+          "SpectralCertificates.StressAlphabet.rejects_larger_probe": "822659bf449cbb21c7d35bef958bc7bfa5481636a652f5112bafcf09f26f320d",
+          "SpectralCertificates.StressAlphabet.optimal_lifted_alphabet": "39907baeed075595b1ae978e89a2acbd52db143bbe59b104abfbe0ca151de38b",
+          "SpectralCertificates.StressAlphabet.affine_probe": "df91f3c92b397ee321b984f6a4257a5bb9dff0f3fa39ac56a20eb2c3b804ae4c",
+          "SpectralCertificates.StressAlphabet.word_probe": "87ab75ba13ea293536a9c1a459e86719bc4ccc872cacf279817f249fc6fe5ac0",
+          "SpectralCertificates.StressAlphabet.language_spans": "e247889929f00983c85741e9f13b8bcc6d4ffebc2c6b06b2d5af489420bde5be",
+          "SpectralCertificates.StressAlphabet.word_rank_trace": "d1ccb9d95da9706183ba417b53212240f161f010375a4a4b1a5a84a1d0b31be0",
+          "SpectralCertificates.StressAlphabet.tagged_stress_minimum": "f83c94fd9244a0cfdf6421f04dbe9a7d10c628cfcc1bd7fc43531da8a0b97460",
+          "SpectralCertificates.StressAlphabet.tagged_word_bounds": "a4b9c9f04d3defa0ea79587ed197d277a4f34645652a214d6e3b5c22d9dd75a2",
+          "SpectralCertificates.StressAlphabet.optimal_tagged_stress": "32a0e0ff0e04c079b239651d8ceb4c0d6aa1bca6754819c3081d13199cf6a7e7"
+        },
+        "dependencies": {
+          "op_residue_lifting": "43d3c28735e6d7a3fc7860338937cd3e2e011c682bf85538f19e3e47ce9abaf5",
+          "op_optimal_alphabet": "19756966367dd07f8e979c03d975e0d710d673e610e28d861da2e03732a44de8"
+        }
+      }
     },
     {
       "id": "compiler_reference",

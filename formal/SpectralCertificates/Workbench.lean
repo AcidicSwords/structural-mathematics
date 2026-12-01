@@ -21,3 +21,4 @@ import SpectralCertificates.PrecisionQuotient
 import SpectralCertificates.ResidueLifting
 import SpectralCertificates.NormalizedDirections
 import SpectralCertificates.PrecisionCardinality
+import SpectralCertificates.StressAlphabet

@@ -1,0 +1,128 @@
+SpectralCertificates.StressAlphabet.reduce_universal.{u_1, u_2} {K : Type u_1} {Γ : Type u_2} [Field K]
+  [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) {a b k : ℕ}
+  (N : Submodule (↥v.valuationSubring) (Matrix (Fin a) (Fin b) ↥v.valuationSubring))
+  (hN :
+    SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) (SpectralCertificates.ResidueLifting.fieldModule v N)
+      (SpectralCertificates.ResidueLifting.fieldModule v ⊤)) :
+  SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)
+    (Submodule.map (SpectralCertificates.StressAlphabet.reduceMatrix v) N) ⊤
+'SpectralCertificates.StressAlphabet.reduce_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.StressAlphabet.generator_lower.{u_1, u_2} {K : Type u_1} {Γ : Type u_2} [Field K]
+  [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) {a b k : ℕ} (hka : k ≤ a) (hkb : k ≤ b) {n : ℕ}
+  (g : Fin n → Matrix (Fin a) (Fin b) ↥v.valuationSubring)
+  (hN :
+    SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)
+      (SpectralCertificates.ResidueLifting.fieldModule v (Submodule.span (↥v.valuationSubring) (Set.range g)))
+      (SpectralCertificates.ResidueLifting.fieldModule v ⊤)) :
+  k * max a b ≤ n
+'SpectralCertificates.StressAlphabet.generator_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.StressAlphabet.rejects_larger_probe.{u_1, u_2} {K : Type u_1} {Γ : Type u_2} [Field K]
+  [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) {a b k k' : ℕ} (hkk : k < k') (ha : k' ≤ a) (hb : k' ≤ b)
+  (g : Fin (k * max a b) → Matrix (Fin a) (Fin b) ↥v.valuationSubring) :
+  ¬SpectralCertificates.Compression.ModuleProbeEquiv (Fin k')
+      (SpectralCertificates.ResidueLifting.fieldModule v (Submodule.span (↥v.valuationSubring) (Set.range g)))
+      (SpectralCertificates.ResidueLifting.fieldModule v ⊤)
+'SpectralCertificates.StressAlphabet.rejects_larger_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.StressAlphabet.optimal_lifted_alphabet.{u_1, u_2} {K : Type u_1} {Γ : Type u_2} [Field K]
+  [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) {a b k : ℕ} [IsPrincipalIdealRing ↥v.valuationSubring]
+  [Finite (IsLocalRing.ResidueField ↥v.valuationSubring)] (hk : 0 < k) (hka : k ≤ a) (hkb : k ≤ b) :
+  ∃ g,
+    SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)
+      (SpectralCertificates.ResidueLifting.fieldModule v (Submodule.span (↥v.valuationSubring) (Set.range g)))
+      (SpectralCertificates.ResidueLifting.fieldModule v ⊤)
+'SpectralCertificates.StressAlphabet.optimal_lifted_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.StressAlphabet.affine_probe.{u_1, u_2, u_3} {K : Type u_1} {d : Type u_2} {k : Type u_3} [Field K]
+  [Fintype d] (S T : Set (Matrix d d K)) (h : SpectralCertificates.Compression.ProbeEquiv S T) (A : Matrix d d K)
+  (c : K) : SpectralCertificates.Compression.ProbeEquiv ((fun B => A + c • B) '' S) ((fun B => A + c • B) '' T)
+'SpectralCertificates.StressAlphabet.affine_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.StressAlphabet.word_probe.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {k : Type u_3}
+  {α : Type u_4} [Field K] [Fintype d] [Fintype k] [DecidableEq d] {L L' : α → Set (Matrix d d K)}
+  (h : ∀ (a : α), SpectralCertificates.Compression.ProbeEquiv (L a) (L' a)) (w : List α) :
+  SpectralCertificates.Compression.ProbeEquiv (SpectralCertificates.Switching.products L w)
+    (SpectralCertificates.Switching.products L' w)
+'SpectralCertificates.StressAlphabet.word_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.StressAlphabet.language_spans.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2}
+  {k : Type u_3} {α : Type u_4} [Field K] [Fintype d] [Fintype k] [DecidableEq d] {O : Type u_5} [CommRing O]
+  [Algebra O K] {L L' : α → Set (Matrix d d K)}
+  (h : ∀ (a : α), SpectralCertificates.Compression.ProbeEquiv (L a) (L' a)) (allowed : Set (List α)) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k
+    (⨆ w, Submodule.span O (SpectralCertificates.Switching.products L ↑w))
+    (⨆ w, Submodule.span O (SpectralCertificates.Switching.products L' ↑w))
+'SpectralCertificates.StressAlphabet.language_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.StressAlphabet.word_rank_trace.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {k : Type u_3}
+  {α : Type u_4} [Field K] [Fintype d] [Fintype k] [DecidableEq d] {L L' : α → Set (Matrix d d K)}
+  (h : ∀ (a : α), SpectralCertificates.Compression.ProbeEquiv (L a) (L' a)) (w : List α) (Z : Matrix d d K)
+  (hRank : Z.rank ≤ Fintype.card k) (z : K) :
+  (∃ B ∈ SpectralCertificates.Switching.products L w, (Z * B).trace = z) ↔
+    ∃ B ∈ SpectralCertificates.Switching.products L' w, (Z * B).trace = z
+'SpectralCertificates.StressAlphabet.word_rank_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.StressAlphabet.tagged_stress_minimum.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} {J : Type u_4} {k : Type u_5} [Field K] [Fintype d] [DecidableEq d] [Fintype J]
+  (v : AddValuation K (WithTop ℚ)) [Fintype k] [Nonempty k] (π p : Kˣ) (D : ℕ) (hp : π ^ D = p) (n M : α → ℤ)
+  (T : α → Matrix d d K) (g : J → Matrix d d ↥(SpectralCertificates.Switching.integers v))
+  (hProbe :
+    SpectralCertificates.Compression.ModuleProbeEquiv k
+      (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v)
+        (Submodule.span (↥(SpectralCertificates.Switching.integers v)) (Set.range g)))
+      (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v) ⊤))
+  (w : List α) :
+  ∃ u ∈ SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g) w,
+    IsLeast
+        (SpectralCertificates.Switching.entryOrder v ''
+          SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.fullParent v π p n M T) w)
+        (SpectralCertificates.Switching.entryOrder v u) ∧
+      IsLeast
+        (SpectralCertificates.Switching.entryOrder v ''
+          SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g) w)
+        (SpectralCertificates.Switching.entryOrder v u)
+'SpectralCertificates.StressAlphabet.tagged_stress_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.StressAlphabet.tagged_word_bounds.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} {J : Type u_4} {k : Type u_5} [Field K] [Fintype d] [DecidableEq d] [Fintype J]
+  (v : AddValuation K (WithTop ℚ)) [Fintype k] [Nonempty k] (π p : Kˣ) (D : ℕ) (hp : π ^ D = p) (n M : α → ℤ)
+  (T : α → Matrix d d K) (g : J → Matrix d d ↥(SpectralCertificates.Switching.integers v))
+  (hProbe :
+    SpectralCertificates.Compression.ModuleProbeEquiv k
+      (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v)
+        (Submodule.span (↥(SpectralCertificates.Switching.integers v)) (Set.range g)))
+      (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v) ⊤))
+  (allowed : Set (List α)) (t : List α → WithTop ℚ) :
+  (∀ w ∈ allowed,
+      ∀ Q ∈ SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.fullParent v π p n M T) w,
+        t w ≤ SpectralCertificates.Switching.entryOrder v Q) ↔
+    ∀ w ∈ allowed,
+      ∀ Q ∈ SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g) w,
+        t w ≤ SpectralCertificates.Switching.entryOrder v Q
+'SpectralCertificates.StressAlphabet.tagged_word_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.StressAlphabet.optimal_tagged_stress.{u_1, u_2} {K : Type u_1} {α : Type u_2} [Field K]
+  (v : AddValuation K (WithTop ℚ)) [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]
+  [Finite (IsLocalRing.ResidueField ↥(AddValuation.toValuation v).valuationSubring)] {d k : ℕ} (hk : 0 < k)
+  (hkd : k ≤ d) (π p : Kˣ) (D : ℕ) (hp : π ^ D = p) (n M : α → ℤ) (T : α → Matrix (Fin d) (Fin d) K) :
+  ∃ g,
+    SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)
+        (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v)
+          (Submodule.span (↥(SpectralCertificates.Switching.integers v)) (Set.range g)))
+        (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v) ⊤) ∧
+      ∀ (w : List α),
+        ∃
+          u ∈
+            SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g) w,
+          IsLeast
+              (SpectralCertificates.Switching.entryOrder v ''
+                SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.fullParent v π p n M T) w)
+              (SpectralCertificates.Switching.entryOrder v u) ∧
+            IsLeast
+              (SpectralCertificates.Switching.entryOrder v ''
+                SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g)
+                  w)
+              (SpectralCertificates.Switching.entryOrder v u)
+'SpectralCertificates.StressAlphabet.optimal_tagged_stress' depends on axioms: [propext, Classical.choice, Quot.sound]

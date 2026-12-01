@@ -1754,7 +1754,125 @@ SpectralCertificates.PrecisionCardinality.padic_anisotropic_count (p n : ℕ) [F
 'SpectralCertificates.PrecisionCardinality.padic_anisotropic_count' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Kernel replay passed for 1268 project declarations over the pinned Mathlib.
+SpectralCertificates.StressAlphabet.reduce_universal.{u_1, u_2} {K : Type u_1} {Γ : Type u_2} [Field K]
+  [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) {a b k : ℕ}
+  (N : Submodule (↥v.valuationSubring) (Matrix (Fin a) (Fin b) ↥v.valuationSubring))
+  (hN :
+    SpectralCertificates.Compression.ModuleProbeEquiv (Fin k) (SpectralCertificates.ResidueLifting.fieldModule v N)
+      (SpectralCertificates.ResidueLifting.fieldModule v ⊤)) :
+  SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)
+    (Submodule.map (SpectralCertificates.StressAlphabet.reduceMatrix v) N) ⊤
+'SpectralCertificates.StressAlphabet.reduce_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.StressAlphabet.generator_lower.{u_1, u_2} {K : Type u_1} {Γ : Type u_2} [Field K]
+  [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) {a b k : ℕ} (hka : k ≤ a) (hkb : k ≤ b) {n : ℕ}
+  (g : Fin n → Matrix (Fin a) (Fin b) ↥v.valuationSubring)
+  (hN :
+    SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)
+      (SpectralCertificates.ResidueLifting.fieldModule v (Submodule.span (↥v.valuationSubring) (Set.range g)))
+      (SpectralCertificates.ResidueLifting.fieldModule v ⊤)) :
+  k * max a b ≤ n
+'SpectralCertificates.StressAlphabet.generator_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.StressAlphabet.rejects_larger_probe.{u_1, u_2} {K : Type u_1} {Γ : Type u_2} [Field K]
+  [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) {a b k k' : ℕ} (hkk : k < k') (ha : k' ≤ a) (hb : k' ≤ b)
+  (g : Fin (k * max a b) → Matrix (Fin a) (Fin b) ↥v.valuationSubring) :
+  ¬SpectralCertificates.Compression.ModuleProbeEquiv (Fin k')
+      (SpectralCertificates.ResidueLifting.fieldModule v (Submodule.span (↥v.valuationSubring) (Set.range g)))
+      (SpectralCertificates.ResidueLifting.fieldModule v ⊤)
+'SpectralCertificates.StressAlphabet.rejects_larger_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.StressAlphabet.optimal_lifted_alphabet.{u_1, u_2} {K : Type u_1} {Γ : Type u_2} [Field K]
+  [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) {a b k : ℕ} [IsPrincipalIdealRing ↥v.valuationSubring]
+  [Finite (IsLocalRing.ResidueField ↥v.valuationSubring)] (hk : 0 < k) (hka : k ≤ a) (hkb : k ≤ b) :
+  ∃ g,
+    SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)
+      (SpectralCertificates.ResidueLifting.fieldModule v (Submodule.span (↥v.valuationSubring) (Set.range g)))
+      (SpectralCertificates.ResidueLifting.fieldModule v ⊤)
+'SpectralCertificates.StressAlphabet.optimal_lifted_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.StressAlphabet.affine_probe.{u_1, u_2, u_3} {K : Type u_1} {d : Type u_2} {k : Type u_3} [Field K]
+  [Fintype d] (S T : Set (Matrix d d K)) (h : SpectralCertificates.Compression.ProbeEquiv S T) (A : Matrix d d K)
+  (c : K) : SpectralCertificates.Compression.ProbeEquiv ((fun B => A + c • B) '' S) ((fun B => A + c • B) '' T)
+'SpectralCertificates.StressAlphabet.affine_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.StressAlphabet.word_probe.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {k : Type u_3}
+  {α : Type u_4} [Field K] [Fintype d] [Fintype k] [DecidableEq d] {L L' : α → Set (Matrix d d K)}
+  (h : ∀ (a : α), SpectralCertificates.Compression.ProbeEquiv (L a) (L' a)) (w : List α) :
+  SpectralCertificates.Compression.ProbeEquiv (SpectralCertificates.Switching.products L w)
+    (SpectralCertificates.Switching.products L' w)
+'SpectralCertificates.StressAlphabet.word_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.StressAlphabet.language_spans.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2}
+  {k : Type u_3} {α : Type u_4} [Field K] [Fintype d] [Fintype k] [DecidableEq d] {O : Type u_5} [CommRing O]
+  [Algebra O K] {L L' : α → Set (Matrix d d K)}
+  (h : ∀ (a : α), SpectralCertificates.Compression.ProbeEquiv (L a) (L' a)) (allowed : Set (List α)) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k
+    (⨆ w, Submodule.span O (SpectralCertificates.Switching.products L ↑w))
+    (⨆ w, Submodule.span O (SpectralCertificates.Switching.products L' ↑w))
+'SpectralCertificates.StressAlphabet.language_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.StressAlphabet.word_rank_trace.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {k : Type u_3}
+  {α : Type u_4} [Field K] [Fintype d] [Fintype k] [DecidableEq d] {L L' : α → Set (Matrix d d K)}
+  (h : ∀ (a : α), SpectralCertificates.Compression.ProbeEquiv (L a) (L' a)) (w : List α) (Z : Matrix d d K)
+  (hRank : Z.rank ≤ Fintype.card k) (z : K) :
+  (∃ B ∈ SpectralCertificates.Switching.products L w, (Z * B).trace = z) ↔
+    ∃ B ∈ SpectralCertificates.Switching.products L' w, (Z * B).trace = z
+'SpectralCertificates.StressAlphabet.word_rank_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.StressAlphabet.tagged_stress_minimum.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} {J : Type u_4} {k : Type u_5} [Field K] [Fintype d] [DecidableEq d] [Fintype J]
+  (v : AddValuation K (WithTop ℚ)) [Fintype k] [Nonempty k] (π p : Kˣ) (D : ℕ) (hp : π ^ D = p) (n M : α → ℤ)
+  (T : α → Matrix d d K) (g : J → Matrix d d ↥(SpectralCertificates.Switching.integers v))
+  (hProbe :
+    SpectralCertificates.Compression.ModuleProbeEquiv k
+      (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v)
+        (Submodule.span (↥(SpectralCertificates.Switching.integers v)) (Set.range g)))
+      (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v) ⊤))
+  (w : List α) :
+  ∃ u ∈ SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g) w,
+    IsLeast
+        (SpectralCertificates.Switching.entryOrder v ''
+          SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.fullParent v π p n M T) w)
+        (SpectralCertificates.Switching.entryOrder v u) ∧
+      IsLeast
+        (SpectralCertificates.Switching.entryOrder v ''
+          SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g) w)
+        (SpectralCertificates.Switching.entryOrder v u)
+'SpectralCertificates.StressAlphabet.tagged_stress_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.StressAlphabet.tagged_word_bounds.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} {J : Type u_4} {k : Type u_5} [Field K] [Fintype d] [DecidableEq d] [Fintype J]
+  (v : AddValuation K (WithTop ℚ)) [Fintype k] [Nonempty k] (π p : Kˣ) (D : ℕ) (hp : π ^ D = p) (n M : α → ℤ)
+  (T : α → Matrix d d K) (g : J → Matrix d d ↥(SpectralCertificates.Switching.integers v))
+  (hProbe :
+    SpectralCertificates.Compression.ModuleProbeEquiv k
+      (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v)
+        (Submodule.span (↥(SpectralCertificates.Switching.integers v)) (Set.range g)))
+      (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v) ⊤))
+  (allowed : Set (List α)) (t : List α → WithTop ℚ) :
+  (∀ w ∈ allowed,
+      ∀ Q ∈ SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.fullParent v π p n M T) w,
+        t w ≤ SpectralCertificates.Switching.entryOrder v Q) ↔
+    ∀ w ∈ allowed,
+      ∀ Q ∈ SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g) w,
+        t w ≤ SpectralCertificates.Switching.entryOrder v Q
+'SpectralCertificates.StressAlphabet.tagged_word_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.StressAlphabet.optimal_tagged_stress.{u_1, u_2} {K : Type u_1} {α : Type u_2} [Field K]
+  (v : AddValuation K (WithTop ℚ)) [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]
+  [Finite (IsLocalRing.ResidueField ↥(AddValuation.toValuation v).valuationSubring)] {d k : ℕ} (hk : 0 < k)
+  (hkd : k ≤ d) (π p : Kˣ) (D : ℕ) (hp : π ^ D = p) (n M : α → ℤ) (T : α → Matrix (Fin d) (Fin d) K) :
+  ∃ g,
+    SpectralCertificates.Compression.ModuleProbeEquiv (Fin k)
+        (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v)
+          (Submodule.span (↥(SpectralCertificates.Switching.integers v)) (Set.range g)))
+        (SpectralCertificates.ResidueLifting.fieldModule (AddValuation.toValuation v) ⊤) ∧
+      ∀ (w : List α),
+        ∃
+          u ∈
+            SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g) w,
+          IsLeast
+              (SpectralCertificates.Switching.entryOrder v ''
+                SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.fullParent v π p n M T) w)
+              (SpectralCertificates.Switching.entryOrder v u) ∧
+            IsLeast
+              (SpectralCertificates.Switching.entryOrder v ''
+                SpectralCertificates.Switching.products (SpectralCertificates.StressAlphabet.finiteParent v π D n M T g)
+                  w)
+              (SpectralCertificates.Switching.entryOrder v u)
+'SpectralCertificates.StressAlphabet.optimal_tagged_stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 1314 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.NormalizedDirections.termO._@.SpectralCertificates.NormalizedDirections._hyg.42 []
 project-deps SpectralCertificates.NormalizedDirections.termι._@.SpectralCertificates.NormalizedDirections._hyg.1148 []
 project-deps SpectralCertificates.NormalizedDirections.termκ._@.SpectralCertificates.NormalizedDirections._hyg.241 []
@@ -1767,6 +1885,13 @@ project-deps SpectralCertificates.ResidueLifting.termκ._@.SpectralCertificates.
 project-deps SpectralCertificates.ResidueLifting.termκ._@.SpectralCertificates.ResidueLifting._hyg.2583 []
 project-deps SpectralCertificates.ResidueLifting.termρ._@.SpectralCertificates.ResidueLifting._hyg.1164 []
 project-deps SpectralCertificates.ResidueLifting.termρ._@.SpectralCertificates.ResidueLifting._hyg.3034 []
+project-deps SpectralCertificates.StressAlphabet.termO._@.SpectralCertificates.StressAlphabet._hyg.34 []
+project-deps SpectralCertificates.StressAlphabet.termO._@.SpectralCertificates.StressAlphabet._hyg.2939 []
+project-deps SpectralCertificates.StressAlphabet.termO._@.SpectralCertificates.StressAlphabet._hyg.4879 []
+project-deps SpectralCertificates.StressAlphabet.termι._@.SpectralCertificates.StressAlphabet._hyg.1107 []
+project-deps SpectralCertificates.StressAlphabet.termι._@.SpectralCertificates.StressAlphabet._hyg.3416 []
+project-deps SpectralCertificates.StressAlphabet.termκ._@.SpectralCertificates.StressAlphabet._hyg.224 []
+project-deps SpectralCertificates.StressAlphabet.termρ._@.SpectralCertificates.StressAlphabet._hyg.667 []
 project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._@.SpectralCertificates.CorpusAdmission._hyg.72 [_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_1._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_2._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_3._@.SpectralCertificates.CorpusAdmission._hyg.72,
@@ -3935,6 +4060,109 @@ project-deps SpectralCertificates.Separation.probeEquiv_iff_factored_valuation_p
 project-deps SpectralCertificates.Separation.scalar_image_iff_valuation []
 project-deps SpectralCertificates.Separation.traceFunctional [SpectralCertificates.Separation.traceFunctional._proof_1,
  SpectralCertificates.Separation.traceFunctional._proof_2]
+project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___macroRules_SpectralCertificates_StressAlphabet_termO_1 []
+project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___macroRules_SpectralCertificates_StressAlphabet_termO_2 []
+project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___macroRules_SpectralCertificates_StressAlphabet_termO_3 []
+project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___macroRules_SpectralCertificates_StressAlphabet_termι_1 []
+project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___macroRules_SpectralCertificates_StressAlphabet_termι_2 []
+project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___macroRules_SpectralCertificates_StressAlphabet_termκ_1 []
+project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___macroRules_SpectralCertificates_StressAlphabet_termρ_1 []
+project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___unexpand_IsLocalRing_ResidueField_1 []
+project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___unexpand_IsLocalRing_residue_1 []
+project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___unexpand_SpectralCertificates_Switching_integers_1 []
+project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___unexpand_SpectralCertificates_Switching_integers_2 []
+project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___unexpand_algebraMap_1 []
+project-deps SpectralCertificates.StressAlphabet._aux_SpectralCertificates_StressAlphabet___unexpand_algebraMap_2 []
+project-deps SpectralCertificates.StressAlphabet.affine_probe [SpectralCertificates.Compression.ProbeEquiv]
+project-deps SpectralCertificates.StressAlphabet.finiteParent [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.variants,
+ SpectralCertificates.StressAlphabet.reduceMatrix._proof_1]
+project-deps SpectralCertificates.StressAlphabet.fullParent [SpectralCertificates.ResidueLifting.fieldModule,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.StressAlphabet.reduceMatrix._proof_1]
+project-deps SpectralCertificates.StressAlphabet.generator_lower [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.FiniteFieldProbes.dimension_lower,
+ SpectralCertificates.ResidueLifting.fieldModule,
+ SpectralCertificates.StressAlphabet.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates,
+ SpectralCertificates.StressAlphabet.reduceMatrix,
+ SpectralCertificates.StressAlphabet.reduce_universal]
+project-deps SpectralCertificates.StressAlphabet.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates []
+project-deps SpectralCertificates.StressAlphabet.language_spans [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.ProbeEquiv,
+ SpectralCertificates.Compression.probeEquiv_iSup,
+ SpectralCertificates.Compression.probeEquiv_span,
+ SpectralCertificates.StressAlphabet.word_probe,
+ SpectralCertificates.Switching.products]
+project-deps SpectralCertificates.StressAlphabet.optimal_lifted_alphabet [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.FiniteFieldProbes.Extension,
+ SpectralCertificates.FiniteFieldProbes.optimal_alphabet,
+ SpectralCertificates.ResidueLifting.ResidueSeparates,
+ SpectralCertificates.ResidueLifting.fieldModule,
+ SpectralCertificates.ResidueLifting.probeEquiv_full_iff_residue,
+ SpectralCertificates.StressAlphabet.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates,
+ SpectralCertificates.StressAlphabet.reduceMatrix,
+ _private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.lift_entries,
+ _private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.residue_test_detects,
+ SpectralCertificates.StressAlphabet.optimal_lifted_alphabet._proof_5]
+project-deps SpectralCertificates.StressAlphabet.optimal_tagged_stress [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.ResidueLifting.fieldModule,
+ SpectralCertificates.StressAlphabet.finiteParent,
+ SpectralCertificates.StressAlphabet.fullParent,
+ SpectralCertificates.StressAlphabet.optimal_lifted_alphabet,
+ SpectralCertificates.StressAlphabet.tagged_stress_minimum,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.products]
+project-deps SpectralCertificates.StressAlphabet.reduceMatrix [SpectralCertificates.StressAlphabet.reduceMatrix._proof_2,
+ SpectralCertificates.StressAlphabet.reduceMatrix._proof_3,
+ SpectralCertificates.StressAlphabet.reduceMatrix._proof_4]
+project-deps SpectralCertificates.StressAlphabet.reduce_universal [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.ResidueLifting.fieldModule,
+ SpectralCertificates.StressAlphabet.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates,
+ SpectralCertificates.StressAlphabet.reduceMatrix,
+ _private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.lift_entries,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_1]
+project-deps SpectralCertificates.StressAlphabet.rejects_larger_probe [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.ResidueLifting.fieldModule,
+ SpectralCertificates.StressAlphabet.generator_lower,
+ SpectralCertificates.StressAlphabet.rejects_larger_probe._proof_5]
+project-deps SpectralCertificates.StressAlphabet.tagged_stress_minimum [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.ProbeEquiv,
+ SpectralCertificates.ResidueLifting.fieldModule,
+ SpectralCertificates.StressAlphabet.affine_probe,
+ SpectralCertificates.StressAlphabet.finiteParent,
+ SpectralCertificates.StressAlphabet.fullParent,
+ SpectralCertificates.StressAlphabet.word_probe,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.augmented,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.products,
+ SpectralCertificates.Switching.products_mono,
+ SpectralCertificates.Switching.switching_minimum_between,
+ SpectralCertificates.Switching.tag_normalization,
+ SpectralCertificates.Switching.variants,
+ SpectralCertificates.Switching.variants_subset_actual,
+ _private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.actual_image,
+ _private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.entry_bounds_iff,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_1,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_2,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_3]
+project-deps SpectralCertificates.StressAlphabet.tagged_word_bounds [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.ResidueLifting.fieldModule,
+ SpectralCertificates.StressAlphabet.finiteParent,
+ SpectralCertificates.StressAlphabet.fullParent,
+ SpectralCertificates.StressAlphabet.tagged_stress_minimum,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.products]
+project-deps SpectralCertificates.StressAlphabet.word_probe [SpectralCertificates.Compression.ProbeEquiv,
+ SpectralCertificates.Compression.product_equiv,
+ SpectralCertificates.Switching.products]
+project-deps SpectralCertificates.StressAlphabet.word_rank_trace [SpectralCertificates.Compression.ProbeEquiv,
+ SpectralCertificates.RankTests.rank_le_iff_factor,
+ SpectralCertificates.StressAlphabet.word_probe,
+ SpectralCertificates.Switching.products]
 project-deps SpectralCertificates.Switching.actual []
 project-deps SpectralCertificates.Switching.actualMarked [SpectralCertificates.Switching.actualMarked.match_1]
 project-deps SpectralCertificates.Switching.augmented []
@@ -4548,6 +4776,24 @@ project-deps _private.SpectralCertificates.ResidueLifting.0.SpectralCertificates
  SpectralCertificates.ResidueLifting.fieldModule._proof_1,
  SpectralCertificates.ResidueLifting.fieldModule._proof_2]
 project-deps _private.SpectralCertificates.ResidueLifting.0.SpectralCertificates.ResidueLifting.trace_map_pair []
+project-deps _private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.actual_image [SpectralCertificates.ResidueLifting.fieldModule,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_1,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_2,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_3,
+ SpectralCertificates.ResidueLifting.fieldModule.eq_1]
+project-deps _private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.entry_bounds_iff [SpectralCertificates.Compression.ProbeEquiv,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.le_entryOrder_iff]
+project-deps _private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.lift_entries []
+project-deps _private.SpectralCertificates.StressAlphabet.0.SpectralCertificates.StressAlphabet.residue_test_detects [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images,
+ SpectralCertificates.ResidueLifting.ResidueSeparates,
+ SpectralCertificates.StressAlphabet.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates,
+ SpectralCertificates.StressAlphabet.reduceMatrix,
+ SpectralCertificates.ResidueLifting.ResidueSeparates._proof_4,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_1]
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_4 []
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_5 []
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_6 []
@@ -5861,6 +6107,10 @@ project-deps SpectralCertificates.ResidueLifting.ResidueSeparates._proof_4 [Spec
 project-deps SpectralCertificates.ResidueLifting.fieldModule._proof_1 []
 project-deps SpectralCertificates.ResidueLifting.fieldModule._proof_2 [SpectralCertificates.ResidueLifting.fieldModule._proof_1]
 project-deps SpectralCertificates.ResidueLifting.fieldModule._proof_3 [SpectralCertificates.ResidueLifting.fieldModule._proof_1]
+project-deps SpectralCertificates.ResidueLifting.fieldModule.eq_1 [SpectralCertificates.ResidueLifting.fieldModule,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_1,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_2,
+ SpectralCertificates.ResidueLifting.fieldModule._proof_3]
 project-deps SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample._proof_5 []
 project-deps SpectralCertificates.Returns.errors.eq_1 [SpectralCertificates.Returns.errors]
 project-deps SpectralCertificates.Returns.exactModule.eq_1 [SpectralCertificates.Returns.exactModule,
@@ -5891,6 +6141,12 @@ project-deps SpectralCertificates.Separation.traceFunctional._proof_2 []
 project-deps SpectralCertificates.Separation.traceFunctional.eq_1 [SpectralCertificates.Separation.traceFunctional,
  SpectralCertificates.Separation.traceFunctional._proof_1,
  SpectralCertificates.Separation.traceFunctional._proof_2]
+project-deps SpectralCertificates.StressAlphabet.optimal_lifted_alphabet._proof_5 []
+project-deps SpectralCertificates.StressAlphabet.reduceMatrix._proof_1 []
+project-deps SpectralCertificates.StressAlphabet.reduceMatrix._proof_2 [SpectralCertificates.StressAlphabet.reduceMatrix._proof_1]
+project-deps SpectralCertificates.StressAlphabet.reduceMatrix._proof_3 [SpectralCertificates.StressAlphabet.reduceMatrix._proof_2]
+project-deps SpectralCertificates.StressAlphabet.reduceMatrix._proof_4 [SpectralCertificates.StressAlphabet.reduceMatrix._proof_2]
+project-deps SpectralCertificates.StressAlphabet.rejects_larger_probe._proof_5 []
 project-deps SpectralCertificates.Switching.actualMarked.match_1 []
 project-deps SpectralCertificates.Switching.entryBall._proof_1 []
 project-deps SpectralCertificates.Switching.entryBall._proof_2 []
