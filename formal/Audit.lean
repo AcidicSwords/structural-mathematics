@@ -461,6 +461,25 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.ResearchPlanCertificate.plan_sound
 #print axioms SpectralCertificates.ResearchPlanCertificate.plan_sound
 
+#check SpectralCertificates.DetectorLattice.run_eq_product_column
+#print axioms SpectralCertificates.DetectorLattice.run_eq_product_column
+#check SpectralCertificates.DetectorLattice.lattice_eq_span_columns
+#print axioms SpectralCertificates.DetectorLattice.lattice_eq_span_columns
+#check SpectralCertificates.DetectorLattice.finite_columns_exact
+#print axioms SpectralCertificates.DetectorLattice.finite_columns_exact
+#check SpectralCertificates.DetectorLattice.invariant
+#print axioms SpectralCertificates.DetectorLattice.invariant
+#check SpectralCertificates.DetectorLattice.coe_run
+#print axioms SpectralCertificates.DetectorLattice.coe_run
+#check SpectralCertificates.DetectorLattice.generated
+#print axioms SpectralCertificates.DetectorLattice.generated
+#check SpectralCertificates.DetectorLattice.equivariant
+#print axioms SpectralCertificates.DetectorLattice.equivariant
+#check SpectralCertificates.DetectorLattice.actual_future_horizon
+#print axioms SpectralCertificates.DetectorLattice.actual_future_horizon
+#check SpectralCertificates.DetectorLattice.zero_rank_outputs
+#print axioms SpectralCertificates.DetectorLattice.zero_rank_outputs
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

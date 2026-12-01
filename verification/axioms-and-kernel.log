@@ -1251,7 +1251,69 @@ SpectralCertificates.ResearchPlanCertificate.plan_sound (request capability mode
   (h : SpectralCertificates.ResearchPlanCertificate.PlanAccepted request capability model proposal) :
   SpectralCertificates.ResearchPlanCertificate.ParsedVerdict request capability model proposal
 'SpectralCertificates.ResearchPlanCertificate.plan_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kernel replay passed for 961 project declarations over the pinned Mathlib.
+SpectralCertificates.DetectorLattice.run_eq_product_column.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [DecidableEq d]
+  (j : m) (w : List ι) :
+  SpectralCertificates.run (fun a => (A a).mulVecLin) (B.col j) w.reverse = ((List.map A w).prod * B).col j
+'SpectralCertificates.DetectorLattice.run_eq_product_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DetectorLattice.lattice_eq_span_columns.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [DecidableEq d] :
+  SpectralCertificates.DetectorLattice.lattice A B =
+    Submodule.span R (Set.range fun t => ((List.map A t.1).prod * B).col t.2)
+'SpectralCertificates.DetectorLattice.lattice_eq_span_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.DetectorLattice.finite_columns_exact.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [DecidableEq d]
+  (letters : List ι) (outputs : List m) (ha : ∀ (a : ι), a ∈ letters) (hb : ∀ (j : m), j ∈ outputs) (n : ℕ)
+  (c : d → R) :
+  c ∈ SpectralCertificates.DetectorLattice.finiteColumns A B letters outputs n ↔
+    ∃ w j, w.length < n ∧ ((List.map A w).prod * B).col j = c
+'SpectralCertificates.DetectorLattice.finite_columns_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DetectorLattice.invariant.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2} {m : Type u_3}
+  {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) (a : ι) (v : d → R)
+  (hv : v ∈ SpectralCertificates.DetectorLattice.lattice A B) :
+  (A a).mulVecLin v ∈ SpectralCertificates.DetectorLattice.lattice A B
+'SpectralCertificates.DetectorLattice.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DetectorLattice.coe_run.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2} {m : Type u_3}
+  {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)
+  (v : ↥(SpectralCertificates.DetectorLattice.lattice A B)) (w : List ι) :
+  ↑(SpectralCertificates.run (SpectralCertificates.DetectorLattice.action A B) v w) =
+    SpectralCertificates.run (fun a => (A a).mulVecLin) (↑v) w
+'SpectralCertificates.DetectorLattice.coe_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DetectorLattice.generated.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2} {m : Type u_3}
+  {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) :
+  Submodule.span R
+      (SpectralCertificates.Horizon.wordValues (SpectralCertificates.DetectorLattice.action A B)
+        (Set.range (SpectralCertificates.DetectorLattice.seed A B)) fun x => True) =
+    ⊤
+'SpectralCertificates.DetectorLattice.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DetectorLattice.equivariant.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2} {m : Type u_3}
+  {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) (a : ι)
+  (c : ↥(SpectralCertificates.DetectorLattice.lattice A B)) :
+  (SpectralCertificates.DetectorLattice.interpret A B) ((SpectralCertificates.DetectorLattice.action A B a) c) =
+    (SpectralCertificates.DetectorLattice.interpret A B) c ∘ₗ (A a).vecMulLinear
+'SpectralCertificates.DetectorLattice.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DetectorLattice.actual_future_horizon.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [IsDomain R]
+  [IsPrincipalIdealRing R] [IsLocalRing R] (I : Ideal R) (x y : d → R) :
+  (∀ (j : m) (w : List ι),
+      w.length < Module.finrank R ↥(SpectralCertificates.DetectorLattice.lattice A B) →
+        Matrix.vecMul (SpectralCertificates.run (fun a => (A a).vecMulLinear) x w) B j -
+            Matrix.vecMul (SpectralCertificates.run (fun a => (A a).vecMulLinear) y w) B j ∈
+          I) ↔
+    ∀ (j : m) (w : List ι),
+      Matrix.vecMul (SpectralCertificates.run (fun a => (A a).vecMulLinear) x w) B j -
+          Matrix.vecMul (SpectralCertificates.run (fun a => (A a).vecMulLinear) y w) B j ∈
+        I
+'SpectralCertificates.DetectorLattice.actual_future_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.DetectorLattice.zero_rank_outputs.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2} {m : Type u_3}
+  {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [IsDomain R]
+  [IsPrincipalIdealRing R] [IsLocalRing R]
+  (h : Module.finrank R ↥(SpectralCertificates.DetectorLattice.lattice A B) = 0) (x : d → R) (j : m) :
+  Matrix.vecMul x B j = 0
+'SpectralCertificates.DetectorLattice.zero_rank_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 1000 project declarations over the pinned Mathlib.
 project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._@.SpectralCertificates.CorpusAdmission._hyg.72 [_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_1._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_2._@.SpectralCertificates.CorpusAdmission._hyg.72,
  _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_3._@.SpectralCertificates.CorpusAdmission._hyg.72,
@@ -1945,6 +2007,58 @@ project-deps SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails 
  SpectralCertificates.CorpusReplay.Request.left,
  SpectralCertificates.CorpusReplay.Request.right,
  SpectralCertificates.CorpusReplay.Request.source]
+project-deps SpectralCertificates.DetectorLattice.action [SpectralCertificates.DetectorLattice.invariant,
+ SpectralCertificates.DetectorLattice.lattice]
+project-deps SpectralCertificates.DetectorLattice.actual_future_horizon [SpectralCertificates.run,
+ SpectralCertificates.DetectorLattice.action,
+ SpectralCertificates.DetectorLattice.equivariant,
+ SpectralCertificates.DetectorLattice.generated,
+ SpectralCertificates.DetectorLattice.interpret,
+ SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.seed,
+ SpectralCertificates.ObservableSpan.uniform_future_horizon,
+ SpectralCertificates.DetectorLattice.actual_future_horizon._proof_11]
+project-deps SpectralCertificates.DetectorLattice.coe_run [SpectralCertificates.run,
+ SpectralCertificates.DetectorLattice.action,
+ SpectralCertificates.DetectorLattice.lattice]
+project-deps SpectralCertificates.DetectorLattice.equivariant [SpectralCertificates.DetectorLattice.action,
+ SpectralCertificates.DetectorLattice.interpret,
+ SpectralCertificates.DetectorLattice.lattice]
+project-deps SpectralCertificates.DetectorLattice.finiteColumns [SpectralCertificates.DetectorLattice.wordsBelow]
+project-deps SpectralCertificates.DetectorLattice.finite_columns_exact [SpectralCertificates.DetectorLattice.finiteColumns,
+ SpectralCertificates.DetectorLattice.wordsBelow,
+ _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.mem_wordsBelow,
+ SpectralCertificates.DetectorLattice.finite_columns_exact._proof_1,
+ SpectralCertificates.DetectorLattice.finite_columns_exact._proof_2]
+project-deps SpectralCertificates.DetectorLattice.generated [SpectralCertificates.run,
+ SpectralCertificates.DetectorLattice.action,
+ SpectralCertificates.DetectorLattice.coe_run,
+ SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.seed,
+ SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.DetectorLattice.interpret [SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.interpret._proof_10,
+ SpectralCertificates.DetectorLattice.interpret._proof_2,
+ SpectralCertificates.DetectorLattice.interpret._proof_3,
+ SpectralCertificates.DetectorLattice.interpret._proof_4,
+ SpectralCertificates.DetectorLattice.interpret._proof_7]
+project-deps SpectralCertificates.DetectorLattice.invariant [SpectralCertificates.run,
+ SpectralCertificates.span_invariant,
+ SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.Horizon.run_append,
+ SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.DetectorLattice.lattice [SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.DetectorLattice.lattice_eq_span_columns [SpectralCertificates.run,
+ SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.run_eq_product_column,
+ SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.DetectorLattice.run_eq_product_column [SpectralCertificates.run,
+ SpectralCertificates.Horizon.run_append]
+project-deps SpectralCertificates.DetectorLattice.seed [SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.seed._proof_1]
+project-deps SpectralCertificates.DetectorLattice.wordsBelow [SpectralCertificates.DetectorLattice.wordsBelow.match_1]
+project-deps SpectralCertificates.DetectorLattice.zero_rank_outputs [SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.seed]
 project-deps SpectralCertificates.Historical.involution_breaker []
 project-deps SpectralCertificates.Historical.no_path_mass []
 project-deps SpectralCertificates.Historical.pathGain []
@@ -3171,6 +3285,8 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
 project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector [SpectralCertificates.CorpusAdmission.R,
  _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.digit,
  _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector._proof_1]
+project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.mem_wordsBelow [SpectralCertificates.DetectorLattice.wordsBelow,
+ SpectralCertificates.DetectorLattice.mem_wordsBelow._proof_2]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number [_private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number.match_1]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.numbers [SpectralCertificates.CorpusReplay.fields,
  _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number]
@@ -3835,6 +3951,38 @@ project-deps SpectralCertificates.CorpusReplay.parseRequest.match_1 []
 project-deps SpectralCertificates.CorpusReplay.retainedRequest._proof_12 [SpectralCertificates.CorpusReplay.Request,
  SpectralCertificates.CorpusReplay.parseRequest,
  SpectralCertificates.CorpusReplay.retainedRequestBytes]
+project-deps SpectralCertificates.DetectorLattice.actual_future_horizon._proof_11 []
+project-deps SpectralCertificates.DetectorLattice.finiteColumns.eq_1 [SpectralCertificates.DetectorLattice.finiteColumns,
+ SpectralCertificates.DetectorLattice.wordsBelow]
+project-deps SpectralCertificates.DetectorLattice.finite_columns_exact._proof_1 []
+project-deps SpectralCertificates.DetectorLattice.finite_columns_exact._proof_2 []
+project-deps SpectralCertificates.DetectorLattice.interpret._proof_10 [SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.interpret._proof_2,
+ SpectralCertificates.DetectorLattice.interpret._proof_3,
+ SpectralCertificates.DetectorLattice.interpret._proof_4,
+ SpectralCertificates.DetectorLattice.interpret._proof_8,
+ SpectralCertificates.DetectorLattice.interpret._proof_9]
+project-deps SpectralCertificates.DetectorLattice.interpret._proof_2 []
+project-deps SpectralCertificates.DetectorLattice.interpret._proof_3 [SpectralCertificates.DetectorLattice.lattice]
+project-deps SpectralCertificates.DetectorLattice.interpret._proof_4 [SpectralCertificates.DetectorLattice.lattice]
+project-deps SpectralCertificates.DetectorLattice.interpret._proof_5 [SpectralCertificates.DetectorLattice.lattice]
+project-deps SpectralCertificates.DetectorLattice.interpret._proof_6 [SpectralCertificates.DetectorLattice.lattice]
+project-deps SpectralCertificates.DetectorLattice.interpret._proof_7 [SpectralCertificates.DetectorLattice.lattice,
+ SpectralCertificates.DetectorLattice.interpret._proof_3,
+ SpectralCertificates.DetectorLattice.interpret._proof_4,
+ SpectralCertificates.DetectorLattice.interpret._proof_5,
+ SpectralCertificates.DetectorLattice.interpret._proof_6]
+project-deps SpectralCertificates.DetectorLattice.interpret._proof_8 [SpectralCertificates.DetectorLattice.lattice]
+project-deps SpectralCertificates.DetectorLattice.interpret._proof_9 [SpectralCertificates.DetectorLattice.lattice]
+project-deps SpectralCertificates.DetectorLattice.mem_wordsBelow._proof_1 []
+project-deps SpectralCertificates.DetectorLattice.mem_wordsBelow._proof_2 []
+project-deps SpectralCertificates.DetectorLattice.seed._proof_1 [SpectralCertificates.run,
+ SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.DetectorLattice.wordsBelow._sunfold [SpectralCertificates.DetectorLattice.wordsBelow,
+ SpectralCertificates.DetectorLattice.wordsBelow.match_1]
+project-deps SpectralCertificates.DetectorLattice.wordsBelow.eq_1 [SpectralCertificates.DetectorLattice.wordsBelow]
+project-deps SpectralCertificates.DetectorLattice.wordsBelow.eq_2 [SpectralCertificates.DetectorLattice.wordsBelow]
+project-deps SpectralCertificates.DetectorLattice.wordsBelow.match_1 []
 project-deps SpectralCertificates.Historical.pathGain.eq_1 [SpectralCertificates.Historical.pathGain]
 project-deps SpectralCertificates.Historical.pathGain_curve._proof_1 []
 project-deps SpectralCertificates.Historical.pathGain_curve._proof_2 []
@@ -5064,6 +5212,9 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
  SpectralCertificates.CorpusReplay.Accepted.match_1]
 project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Accepted.match_1.splitter [SpectralCertificates.CorpusReplay.Bundle,
  SpectralCertificates.CorpusReplay.Request]
+project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.wordsBelow.match_1.eq_1 [SpectralCertificates.DetectorLattice.wordsBelow.match_1]
+project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.wordsBelow.match_1.eq_2 [SpectralCertificates.DetectorLattice.wordsBelow.match_1]
+project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.wordsBelow.match_1.splitter []
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_1 [SpectralCertificates.Returns.marks.match_1]
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_2 [SpectralCertificates.Returns.marks.match_1]
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_3 [SpectralCertificates.Returns.marks.match_1]

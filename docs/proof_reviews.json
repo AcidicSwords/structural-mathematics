@@ -264,6 +264,17 @@
         "docs/RESEARCH_PLANNING.md"
       ],
       "boundaries": "Natural prices on a declared finite palette. The source-specific executable adapter uses the five named acquisition facts. Universal walk lemmas apply to arbitrary finite rule lists."
+    },
+    "DetectorLattice": {
+      "coverage": "Constructed the actual integral span of all source-word columns, its restricted dynamics, generation, finite search window, and equivariant interpretation. Derived its strict-rank horizon at every ideal, including rank zero.",
+      "implementation": [
+        "formal/SpectralCertificates/DetectorLattice.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/obs_lattice.md",
+        "verification/detector-lattice/axioms.log"
+      ],
+      "boundaries": "Local PID hypotheses give finite generation and freeness of the submodule of the finite ambient module. Infinite alphabets retain the mathematical length bound; exhaustive acquisition requires the explicitly supplied finite action and output lists."
     }
   },
   "theorems": {
@@ -1913,6 +1924,78 @@
         "CO.03"
       ],
       "statement": "The independently parsed source, capability, acquisition model and certificate yield the stated feasibility, exact optimality or palette-relative unreachability verdict. Reached facts include the selected capability's meaning on the same parsed observation data."
+    },
+    "SpectralCertificates.DetectorLattice.run_eq_product_column": {
+      "module": "DetectorLattice",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "Reversing the chronological detector word produces the exact indicated column of the chronological source matrix product."
+    },
+    "SpectralCertificates.DetectorLattice.lattice_eq_span_columns": {
+      "module": "DetectorLattice",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "The generated integral detector submodule equals the span of all actual source-word and output-index columns in both directions."
+    },
+    "SpectralCertificates.DetectorLattice.finite_columns_exact": {
+      "module": "DetectorLattice",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "Given explicit covering lists of all actions and output indices, the finite enumerator returns precisely the columns with a word strictly shorter than the requested bound."
+    },
+    "SpectralCertificates.DetectorLattice.invariant": {
+      "module": "DetectorLattice",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "Every source matrix preserves the generated integral column lattice under left multiplication."
+    },
+    "SpectralCertificates.DetectorLattice.coe_run": {
+      "module": "DetectorLattice",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "Forgetting the membership proof of a restricted detector run recovers the actual ambient column run on every finite word."
+    },
+    "SpectralCertificates.DetectorLattice.generated": {
+      "module": "DetectorLattice",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "Starting at the actual source seeds, the restricted detector word values span the entire detector lattice."
+    },
+    "SpectralCertificates.DetectorLattice.equivariant": {
+      "module": "DetectorLattice",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "Dot-product evaluation of the restricted column action equals evaluation after the actual row-state action."
+    },
+    "SpectralCertificates.DetectorLattice.actual_future_horizon": {
+      "module": "DetectorLattice",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "For any local PID, integral square actions and rectangular output matrix, every ideal and any two row states, all-word output agreement is equivalent to checking words strictly shorter than the rank of the constructed detector lattice."
+    },
+    "SpectralCertificates.DetectorLattice.zero_rank_outputs": {
+      "module": "DetectorLattice",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "If the constructed detector lattice over the local PID has intrinsic rank zero then every source output component is zero at every state."
     }
   }
 }

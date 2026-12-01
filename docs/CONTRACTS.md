@@ -1,6 +1,6 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 224 named Lean theorems mapped to 36 records. A fresh Lean environment rechecked 961 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 233 named Lean theorems mapped to 37 records. A fresh Lean environment rechecked 1000 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
@@ -634,7 +634,7 @@ Checked proofs include [plateau_exact](../formal/SpectralCertificates/Contextual
 
 ### CO.03 · Uniform ideal observations from a finite detector span
 
-**Principal statement checked.** Uniform span transfer and the strict rank horizon hold for a supplied generated finite free equivariant chart over a local ring. The corpus replay checks a concrete two-action rank-two family over ZMod 8 and proves the four-coordinate characterization on serialized data. General lattice acquisition remains separate.
+**Principal statement checked.** Span transfer and uniform future horizons hold under their reviewed hypotheses. For integral matrices over a local PID the workbench constructs their actual detector lattice, restricted action and interpretation. An explicit finite source list enumerates the bounded columns. The mod-8 corpus adapter independently checks a supplied chart.
 
 [Written statement and proof, lines 154–216](../math/OBSERVATION.md?plain=1#L154-L216)
 Registered prerequisites include RR.01.
@@ -642,10 +642,11 @@ Checked proofs include [uniform_ideal_transfer](../formal/SpectralCertificates/O
 
 ### CO.04 · Exact DVR precision quotients, Smith counts, and a worked system
 
-**Source only.** The DVR precision quotient, Smith cardinality formula and inverse-limit reconstruction have written proofs under the stated complete DVR and all-initial-states hypotheses. Exact partition refinement verifies the four-coordinate example at precisions 1 through 4. The general count, complete DVR construction, and inverse-limit isomorphism are not yet formalized in Lean.
+**Partial.** The DVR precision quotient, Smith cardinality formula and inverse-limit reconstruction have written proofs under the stated complete DVR and all-initial-states hypotheses. Exact partition refinement verifies the four-coordinate example at precisions 1 through 4. The general count, complete DVR construction, and inverse-limit isomorphism are not yet formalized in Lean.
 
 [Written statement and proof, lines 217–339](../math/OBSERVATION.md?plain=1#L217-L339)
 Registered prerequisites include CO.01, CO.03.
+Checked proofs include [run_eq_product_column](../formal/SpectralCertificates/DetectorLattice.lean#L18) · [lattice_eq_span_columns](../formal/SpectralCertificates/DetectorLattice.lean#L27) · [finite_columns_exact](../formal/SpectralCertificates/DetectorLattice.lean#L57) · [invariant](../formal/SpectralCertificates/DetectorLattice.lean#L69) · [coe_run](../formal/SpectralCertificates/DetectorLattice.lean#L78) · [generated](../formal/SpectralCertificates/DetectorLattice.lean#L85) · [equivariant](../formal/SpectralCertificates/DetectorLattice.lean#L108) · [actual_future_horizon](../formal/SpectralCertificates/DetectorLattice.lean#L116) · [zero_rank_outputs](../formal/SpectralCertificates/DetectorLattice.lean#L127).
 
 ### CO.05 · Effective finite observations, eventual constancy, and undecidability
 

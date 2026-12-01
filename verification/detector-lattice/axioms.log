@@ -1,0 +1,70 @@
+SpectralCertificates.DetectorLattice.run_eq_product_column.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [DecidableEq d]
+  (j : m) (w : List ι) :
+  SpectralCertificates.run (fun a => (A a).mulVecLin) (B.col j) w.reverse = ((List.map A w).prod * B).col j
+'SpectralCertificates.DetectorLattice.run_eq_product_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.DetectorLattice.lattice_eq_span_columns.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [DecidableEq d] :
+  SpectralCertificates.DetectorLattice.lattice A B =
+    Submodule.span R (Set.range fun t => ((List.map A t.1).prod * B).col t.2)
+'SpectralCertificates.DetectorLattice.lattice_eq_span_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.DetectorLattice.finite_columns_exact.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [DecidableEq d]
+  (letters : List ι) (outputs : List m) (ha : ∀ (a : ι), a ∈ letters) (hb : ∀ (j : m), j ∈ outputs) (n : ℕ)
+  (c : d → R) :
+  c ∈ SpectralCertificates.DetectorLattice.finiteColumns A B letters outputs n ↔
+    ∃ w j, w.length < n ∧ ((List.map A w).prod * B).col j = c
+'SpectralCertificates.DetectorLattice.finite_columns_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.DetectorLattice.invariant.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2} {m : Type u_3}
+  {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) (a : ι) (v : d → R)
+  (hv : v ∈ SpectralCertificates.DetectorLattice.lattice A B) :
+  (A a).mulVecLin v ∈ SpectralCertificates.DetectorLattice.lattice A B
+'SpectralCertificates.DetectorLattice.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.DetectorLattice.coe_run.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2} {m : Type u_3}
+  {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R)
+  (v : ↥(SpectralCertificates.DetectorLattice.lattice A B)) (w : List ι) :
+  ↑(SpectralCertificates.run (SpectralCertificates.DetectorLattice.action A B) v w) =
+    SpectralCertificates.run (fun a => (A a).mulVecLin) (↑v) w
+'SpectralCertificates.DetectorLattice.coe_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.DetectorLattice.generated.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2} {m : Type u_3}
+  {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) :
+  Submodule.span R
+      (SpectralCertificates.Horizon.wordValues (SpectralCertificates.DetectorLattice.action A B)
+        (Set.range (SpectralCertificates.DetectorLattice.seed A B)) fun x => True) =
+    ⊤
+'SpectralCertificates.DetectorLattice.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.DetectorLattice.equivariant.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2} {m : Type u_3}
+  {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) (a : ι)
+  (c : ↥(SpectralCertificates.DetectorLattice.lattice A B)) :
+  (SpectralCertificates.DetectorLattice.interpret A B) ((SpectralCertificates.DetectorLattice.action A B a) c) =
+    (SpectralCertificates.DetectorLattice.interpret A B) c ∘ₗ (A a).vecMulLinear
+'SpectralCertificates.DetectorLattice.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.DetectorLattice.actual_future_horizon.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2}
+  {m : Type u_3} {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [IsDomain R]
+  [IsPrincipalIdealRing R] [IsLocalRing R] (I : Ideal R) (x y : d → R) :
+  (∀ (j : m) (w : List ι),
+      w.length < Module.finrank R ↥(SpectralCertificates.DetectorLattice.lattice A B) →
+        Matrix.vecMul (SpectralCertificates.run (fun a => (A a).vecMulLinear) x w) B j -
+            Matrix.vecMul (SpectralCertificates.run (fun a => (A a).vecMulLinear) y w) B j ∈
+          I) ↔
+    ∀ (j : m) (w : List ι),
+      Matrix.vecMul (SpectralCertificates.run (fun a => (A a).vecMulLinear) x w) B j -
+          Matrix.vecMul (SpectralCertificates.run (fun a => (A a).vecMulLinear) y w) B j ∈
+        I
+'SpectralCertificates.DetectorLattice.actual_future_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.DetectorLattice.zero_rank_outputs.{u_1, u_2, u_3, u_4} {R : Type u_1} {d : Type u_2} {m : Type u_3}
+  {ι : Type u_4} [CommRing R] [Fintype d] (A : ι → Matrix d d R) (B : Matrix d m R) [IsDomain R]
+  [IsPrincipalIdealRing R] [IsLocalRing R]
+  (h : Module.finrank R ↥(SpectralCertificates.DetectorLattice.lattice A B) = 0) (x : d → R) (j : m) :
+  Matrix.vecMul x B j = 0
+'SpectralCertificates.DetectorLattice.zero_rank_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
