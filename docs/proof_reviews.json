@@ -1,0 +1,840 @@
+{
+  "groups": {
+    "Core": {
+      "coverage": "inherited local lemma",
+      "implementation": [
+        "research/spectral_certificates/src/spectral.py",
+        "research/relational_reconstruction/src/reconstruct.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify.py",
+        "tests/verify_geometry.py"
+      ],
+      "boundaries": "The formal hypotheses already supply the span, rational bounds or gap. Full valuation and source-acquisition results require further proofs."
+    },
+    "Robust": {
+      "coverage": "inherited local lemma",
+      "implementation": [
+        "src/robust.py",
+        "src/polyhedron.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify.py",
+        "tests/verify_geometry.py"
+      ],
+      "boundaries": "The graph lemmas take a feasible potential and a total rational weight function. Missing edges, negative-cycle construction and sharpness require separate proofs."
+    },
+    "Interfaces": {
+      "coverage": "inherited local lemma",
+      "implementation": [
+        "src/operator_ports.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_interfaces.py"
+      ],
+      "boundaries": "The correlated-error and two-probe counterexamples distinguish the full operator from separate scalar or row choices."
+    },
+    "Compression": {
+      "coverage": "inherited local lemma",
+      "implementation": [
+        "src/probe_compression.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_compression.py"
+      ],
+      "boundaries": "A raw product is one independent choice from each factor. A repeated unknown matrix in a nonlinear expression can distinguish equivalent modules."
+    },
+    "Horizon": {
+      "coverage": "general subtheorem",
+      "implementation": [
+        "research/relational_reconstruction/src/reconstruct.py",
+        "research/spectral_certificates/src/inherited_rr.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify.py",
+        "tests/verify_interfaces.py"
+      ],
+      "boundaries": "A rank-two shift e1 ↦ e2 ↦ 0 with seed e1 needs length one. A zero action on a rank-two space with only seed e1 violates the generation hypothesis. Rank zero and arbitrary seeds are included in the theorem."
+    },
+    "ProbeModules": {
+      "coverage": "general subtheorem",
+      "implementation": [
+        "src/operator_ports.py",
+        "src/probe_compression.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_interfaces.py",
+        "tests/verify_compression.py"
+      ],
+      "boundaries": "Over the 2-adics the identity and quadratic multiplication matrix reproduce every single-row image of the full matrix module. Two simultaneous rows can distinguish them. The tests also exercise the direct context chart and tied-choice breaker."
+    },
+    "ReplayCompression": {
+      "coverage": "finite source instance",
+      "implementation": [
+        "tools/replay_compression.py",
+        "formal/ReplayCompression.lean"
+      ],
+      "examples_and_checks": [
+        "evidence/compression_certificates.json",
+        "tests/verify_compression.py",
+        "tools/check_workbench.py --regressions"
+      ],
+      "boundaries": "The full source and hull are read from record 8 along with the reported chart and candidates. Deleting a direction, a candidate row or a hull row is checked as a rejection in a temporary copy."
+    },
+    "Switching": {
+      "coverage": "RS.01 principal theorem and supporting results",
+      "implementation": [
+        "src/robust.py",
+        "math/THEORY.md"
+      ],
+      "examples_and_checks": [
+        "tests/verify.py",
+        "tests/verify_interfaces.py",
+        "formal/SpectralCertificates/TaggedSwitching.lean"
+      ],
+      "boundaries": "Each occurrence makes an independent choice. The tied square breaker shows what can fail when choices are shared. The extension, its units and its valuation-compatible coefficient map are mathematical inputs. No complexity bound is assumed."
+    },
+    "TaggedSwitching": {
+      "coverage": "RS.01 principal theorem and supporting results",
+      "implementation": [
+        "src/robust.py",
+        "math/THEORY.md"
+      ],
+      "examples_and_checks": [
+        "tests/verify.py",
+        "tests/verify_interfaces.py",
+        "formal/SpectralCertificates/TaggedSwitching.lean"
+      ],
+      "boundaries": "Each occurrence makes an independent choice. The tied square breaker shows what can fail when choices are shared. The extension, its units and its valuation-compatible coefficient map are mathematical inputs. No complexity bound is assumed."
+    },
+    "OperatorProduct": {
+      "coverage": "FI.01 principal equations and supporting results",
+      "implementation": [
+        "src/operator_ports.py",
+        "math/INTERFACES.md"
+      ],
+      "examples_and_checks": [
+        "tests/verify_interfaces.py",
+        "evidence/interfaces_certificates.json"
+      ],
+      "boundaries": "A mark is one correlated occurrence of B C_j. The identities include empty words and empty error families. The tests exercise a correlated-error breaker in which treating columns as independent errors changes boundedness."
+    },
+    "MarkedReturns": {
+      "coverage": "FI.01 principal equations and supporting results",
+      "implementation": [
+        "src/operator_ports.py",
+        "math/INTERFACES.md"
+      ],
+      "examples_and_checks": [
+        "tests/verify_interfaces.py",
+        "evidence/interfaces_certificates.json"
+      ],
+      "boundaries": "A mark is one correlated occurrence of B C_j. The identities include empty words and empty error families. The tests exercise a correlated-error breaker in which treating columns as independent errors changes boundedness."
+    },
+    "HistoricalCorrections": {
+      "coverage": "Exact historical counterexamples and normalization identities",
+      "implementation": [
+        "research/singular_structure_final_v3/python/extensions.py",
+        "research/singular_structure_audit/verify_findings.py"
+      ],
+      "examples_and_checks": [
+        "tools/check_historical.py",
+        "research/singular_structure_audit/README.md",
+        "verification/historical/au-findings.log"
+      ],
+      "boundaries": "The archived solver's floating admission is platform-sensitive. The rational divergence and incompatible flow conditions hold for all M≥1. The signed-offset lemmas cover any once-per-tail selection and the involution example is an explicit 2×2 integer matrix."
+    }
+  },
+  "theorems": {
+    "SpectralCertificates.span_invariant": {
+      "contracts": [
+        "RR.01",
+        "SC.01"
+      ],
+      "statement": "Linearity extends closure on each seed generator to closure of its entire span.",
+      "module": "Core"
+    },
+    "SpectralCertificates.run_mem": {
+      "contracts": [
+        "RR.01",
+        "SC.01"
+      ],
+      "statement": "An invariant submodule contains every chronological run starting at any of its elements, including the empty run.",
+      "module": "Core"
+    },
+    "SpectralCertificates.dimension_plateau": {
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "A monotone natural-number sequence starting at one or higher and bounded by r through index r has an equal adjacent pair before r.",
+      "module": "Core"
+    },
+    "SpectralCertificates.inactive_cannot_win": {
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "An inactive rational value stays strictly above the comparison value under the stated one-sided perturbation and gap bounds.",
+      "module": "Core"
+    },
+    "SpectralCertificates.matching_bounds": {
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "Coincident rational upper and lower bounds determine the enclosed value.",
+      "module": "Core"
+    },
+    "SpectralCertificates.separates": {
+      "contracts": [
+        "SC.03",
+        "OR.03"
+      ],
+      "statement": "A strict violation of an inequality valid throughout a set excludes the point from that set.",
+      "module": "Core"
+    },
+    "SpectralCertificates.convex_bound": {
+      "contracts": [
+        "RR.09",
+        "OR.02"
+      ],
+      "statement": "Two scalar inequalities are preserved under a convex combination with rational weight in [0,1].",
+      "module": "Core"
+    },
+    "SpectralCertificates.block_violation": {
+      "contracts": [
+        "SC.08"
+      ],
+      "statement": "The displayed rational lasso inequality follows from the index window and the assumed affine upper bound for v.",
+      "module": "Core"
+    },
+    "SpectralCertificates.threshold_conserved": {
+      "contracts": [
+        "SC.09"
+      ],
+      "statement": "Two rational values satisfying the two truncated comparison inequalities have the same threshold decision strictly below e.",
+      "module": "Core"
+    },
+    "SpectralCertificates.rankOne_mul_entry": {
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "Multiplying two outer products factors each entry through the single inner scalar sum, over a commutative ring.",
+      "module": "Robust"
+    },
+    "SpectralCertificates.potential_path": {
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "A feasible rational difference potential lower-bounds every finite walk in the given total-weight graph.",
+      "module": "Robust"
+    },
+    "SpectralCertificates.potential_cycle": {
+      "contracts": [
+        "RS.02"
+      ],
+      "statement": "A closed walk has nonnegative total weight when the supplied potential satisfies every edge inequality.",
+      "module": "Robust"
+    },
+    "SpectralCertificates.uniform_threshold": {
+      "contracts": [
+        "RS.04",
+        "RS.05"
+      ],
+      "statement": "The assumed intercept and worst-rate estimates imply q+C ≤ M. Derivation and optimality of the estimates are separate obligations.",
+      "module": "Robust"
+    },
+    "SpectralCertificates.homogenize_scalar": {
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "For nonzero rational t, scalar homogenization clears the denominator and gives a*x-b*t.",
+      "module": "Robust"
+    },
+    "SpectralCertificates.gap_survives": {
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "A rational gap exceeding twice the error remains strict after the stated one-sided displacement.",
+      "module": "Robust"
+    },
+    "SpectralCertificates.return_factor": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "Matrix associativity factors two correlated errors through their common rectangular image and the intervening ambient matrix.",
+      "module": "Interfaces"
+    },
+    "SpectralCertificates.port_trace": {
+      "contracts": [
+        "FI.06"
+      ],
+      "statement": "The rectangular cyclic trace identity transfers the complete endpoint operator to the smaller trace.",
+      "module": "Interfaces"
+    },
+    "SpectralCertificates.probe_postcompose": {
+      "contracts": [
+        "FI.05"
+      ],
+      "statement": "If two operators agree on one shared probe, postcomposition by the same compatible matrix preserves that equality.",
+      "module": "Interfaces"
+    },
+    "SpectralCertificates.Compression.product_forward": {
+      "contracts": [
+        "FI.05",
+        "OC.03"
+      ],
+      "statement": "Forward replacement in both factors preserves the observed value of an independently chosen raw product.",
+      "module": "Compression"
+    },
+    "SpectralCertificates.Compression.product_equiv": {
+      "contracts": [
+        "FI.05",
+        "OC.03"
+      ],
+      "statement": "Equivalence in both directions on raw rectangular product sets follows from the two factor equivalences.",
+      "module": "Compression"
+    },
+    "SpectralCertificates.Compression.nonzero_convolution": {
+      "contracts": [
+        "OC.07"
+      ],
+      "statement": "The product of two nonzero univariate polynomials over a field is nonzero. Identifying its coefficients with matrix pairings is a separate step.",
+      "module": "Compression"
+    },
+    "SpectralCertificates.Horizon.run_append": {
+      "contracts": [
+        "RR.01",
+        "SC.01"
+      ],
+      "statement": "Running the concatenation u ++ v equals running u and then v on the resulting seed.",
+      "module": "Horizon"
+    },
+    "SpectralCertificates.Horizon.layer_mono": {
+      "contracts": [
+        "RR.01",
+        "SC.01"
+      ],
+      "statement": "Word spans with the strict length bound increase monotonically as the bound increases.",
+      "module": "Horizon"
+    },
+    "SpectralCertificates.Horizon.step_mem": {
+      "contracts": [
+        "RR.01",
+        "SC.01"
+      ],
+      "statement": "Every action sends the full layer with length < n into the layer with length < n+1.",
+      "module": "Horizon"
+    },
+    "SpectralCertificates.Horizon.top_of_plateau": {
+      "contracts": [
+        "RR.01",
+        "SC.01"
+      ],
+      "statement": "If actual word values generate the module, equality of adjacent layers forces the earlier layer to be the whole module.",
+      "module": "Horizon"
+    },
+    "SpectralCertificates.Horizon.field_horizon": {
+      "contracts": [
+        "RR.01",
+        "SC.01"
+      ],
+      "statement": "In a finite-dimensional vector space generated by word values from the supplied seeds, the words of length < dimension span the space.",
+      "module": "Horizon"
+    },
+    "SpectralCertificates.Horizon.local_horizon": {
+      "contracts": [
+        "RR.01",
+        "SC.01"
+      ],
+      "statement": "In a finite free module over a commutative local ring, if all word values span the module then the words of length < its rank span it. The rank may be zero and the seed set is arbitrary.",
+      "module": "Horizon"
+    },
+    "SpectralCertificates.Compression.probeEquiv_iff_map_eq": {
+      "contracts": [
+        "FI.05"
+      ],
+      "statement": "Equality of attainable matrices for every shared k-row probe is exactly equality of the O-linear images under left multiplication by each probe.",
+      "module": "ProbeModules"
+    },
+    "SpectralCertificates.Compression.probeEquiv_span": {
+      "contracts": [
+        "FI.05"
+      ],
+      "statement": "Probe-equivalent generating sets have probe-equivalent O-spans, even when the matrix entries belong to a different O-algebra.",
+      "module": "ProbeModules"
+    },
+    "SpectralCertificates.Compression.probeEquiv_spanProduct": {
+      "contracts": [
+        "FI.01",
+        "FI.05"
+      ],
+      "statement": "Replacing both rectangular module factors by shared-probe equivalents preserves the probe images of the O-span of their independent compatible products.",
+      "module": "ProbeModules"
+    },
+    "SpectralCertificates.Compression.probeEquiv_sup": {
+      "contracts": [
+        "FI.05"
+      ],
+      "statement": "The module sum of two pairs of probe-equivalent submodules preserves all shared k-row images.",
+      "module": "ProbeModules"
+    },
+    "SpectralCertificates.Compression.probeEquiv_iSup": {
+      "contracts": [
+        "FI.05",
+        "OC.03"
+      ],
+      "statement": "Replacing every member of an indexed family by a probe-equivalent submodule preserves the probe images of the full sum, including an empty family.",
+      "module": "ProbeModules"
+    },
+    "SpectralCertificates.Compression.mem_probeHull": {
+      "contracts": [
+        "FI.05"
+      ],
+      "statement": "An operator is in the hull exactly when each shared probe can match its full output using one operator of the source.",
+      "module": "ProbeModules"
+    },
+    "SpectralCertificates.Compression.le_probeHull": {
+      "contracts": [
+        "FI.05"
+      ],
+      "statement": "Every source operator belongs to its shared-probe hull.",
+      "module": "ProbeModules"
+    },
+    "SpectralCertificates.Compression.probeHull_equiv": {
+      "contracts": [
+        "FI.05"
+      ],
+      "statement": "The hull and source have equal sets of attainable matrices at every shared probe.",
+      "module": "ProbeModules"
+    },
+    "SpectralCertificates.Compression.le_probeHull_of_equiv": {
+      "contracts": [
+        "FI.05"
+      ],
+      "statement": "Any submodule with the same shared-probe action as the source is contained in the source hull.",
+      "module": "ProbeModules"
+    },
+    "SpectralCertificates.Compression.probeHull_idem": {
+      "contracts": [
+        "FI.05"
+      ],
+      "statement": "Taking the shared-probe hull twice gives the same submodule as taking it once.",
+      "module": "ProbeModules"
+    },
+    "SpectralCertificates.Compression.probeHull_zeroRows": {
+      "contracts": [
+        "FI.05"
+      ],
+      "statement": "With zero probe rows every source has the whole matrix space as its hull, including the zero source. An entrywise boundedness conclusion over a nontrivially valued field of positive matrix dimensions requires a positive number of probe rows.",
+      "module": "ProbeModules"
+    },
+    "SpectralCertificates.Compression.direct_context_of_words": {
+      "contracts": [
+        "OC.03"
+      ],
+      "statement": "A chart spanned by actual tagged left word returns has the probe images of the full orbit when the seed belongs to its hull and every letter maps the chart into that hull. Each probe ranges over the entry algebra.",
+      "module": "ProbeModules"
+    },
+    "SpectralCertificates.Fixture.fixture_bases": {
+      "contracts": [
+        "OC.04",
+        "OC.05"
+      ],
+      "statement": "For retained record 8 the source and hull both have row-major coordinate basis diag(1,2,2,2), giving the required full-rank sandwich.",
+      "module": "ReplayCompression"
+    },
+    "SpectralCertificates.Fixture.fixture_directions": {
+      "contracts": [
+        "OC.04"
+      ],
+      "statement": "For every pair of length-two factor vectors modulo four with primitive product, the normalized source pairings yield a listed nonzero direction. Each listed direction has an actual factor witness.",
+      "module": "ReplayCompression"
+    },
+    "SpectralCertificates.Fixture.fixture_minimum": {
+      "contracts": [
+        "OC.04",
+        "OC.05"
+      ],
+      "statement": "The reported two coefficient rows hit every listed direction. The global and inside candidates coincide. The empty family and each of the 16 possible single binary rows fail.",
+      "module": "ReplayCompression"
+    },
+    "SpectralCertificates.Fixture.fixture_hull": {
+      "contracts": [
+        "OC.05"
+      ],
+      "statement": "For each of the 16 binary matrix residues, membership in the reported hull residue span is equivalent to passing every shared binary row image test against the source.",
+      "module": "ReplayCompression"
+    },
+    "SpectralCertificates.Switching.variants_subset_actual": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "Each nominal or one-unit variant is an admissible affine choice. Zero coefficients give the nominal letter and the delta coefficient gives the selected variant.",
+      "module": "Switching"
+    },
+    "SpectralCertificates.Switching.letter_spans": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "The O-spans of the entire affine coefficient family, the augmented letters, and the nominal-or-one-unit variants coincide over a commutative scalar ring and an associative ambient algebra.",
+      "module": "Switching"
+    },
+    "SpectralCertificates.Switching.products_mono": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "Pointwise inclusion of per-letter choice sets gives inclusion of their ordered product sets for each parent word.",
+      "module": "Switching"
+    },
+    "SpectralCertificates.Switching.products_finite": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "If each choice set is finite, the ordered product set of a fixed word is finite.",
+      "module": "Switching"
+    },
+    "SpectralCertificates.Switching.products_nonempty": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "If each choice set is nonempty, its ordered product set is nonempty for every word, including the empty word.",
+      "module": "Switching"
+    },
+    "SpectralCertificates.Switching.word_span_congr": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "Equality of each pair of letter spans implies equality of fixed-word product spans, preserving multiplication order.",
+      "module": "Switching"
+    },
+    "SpectralCertificates.Switching.mem_integers": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "An element belongs to the valuation ring exactly when its additive valuation is nonnegative.",
+      "module": "Switching"
+    },
+    "SpectralCertificates.Switching.le_entryOrder_iff": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "A threshold lower-bounds the minimum entry valuation exactly when it lower-bounds every matrix entry.",
+      "module": "Switching"
+    },
+    "SpectralCertificates.Switching.bounds_of_equal_spans": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "Two generating sets with equal integral spans satisfy exactly the same uniform entry-valuation lower bounds.",
+      "module": "Switching"
+    },
+    "SpectralCertificates.Switching.switching_minimum": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "For every fixed parent word with a finite error family per letter, a finite augmented product and a nominal-or-one-unit product attain the same least valuation over the augmented and full integral affine product families.",
+      "module": "Switching"
+    },
+    "SpectralCertificates.Switching.tag_normalization": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "If π^D=p then π^(−n) p^M=π^(DM−n) for arbitrary integer M and n, including negative exponents.",
+      "module": "Switching"
+    },
+    "SpectralCertificates.Switching.rationalOrder_prime": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "For a prime p, the rational additive order defined from padicValRat with value infinity at zero takes value one on p.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.unit_power_value": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "If a unit π has finite additive valuation a, the valuation of π^n is n a for every integer n.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.parent_and_port_values": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "For D>0, π^D=p and v(π)=1/D, the parent normalization has valuation −n/D and the scaled error coefficient has valuation M−n/D.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.entryOrder_eq_top": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "A finite square matrix over the valued field has minimum entry valuation infinity exactly when it is zero, including the empty matrix.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.scale_actual": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "Scaling every member of an affine letter set equals the affine set built from the individually scaled nominal letter and scaled errors.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.scale_products": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "Scaling every occurrence by its parent's scalar scales each complete word value by the product of the scalars in that word.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.switching_minimum_between": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "Any independently chosen per-letter family containing all zero-or-unit variants and contained in the full integral affine family attains the same minimum as the augmented family.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.restricted_between": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "Coefficient choices through any unital map into the valuation ring contain all nominal-or-unit variants and lie in the full integral affine family.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.scale_restricted": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "Scaling a restricted affine family preserves its coefficient ring and scales the nominal action and every generator.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.normalize_rankOne": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "Applying the parent's uniformizer power to an actual p^M-scaled outer product gives exactly π^(DM−n) times that same outer product.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.tagged_rankOne_minimum": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "For any integral coefficient map, chosen π^D=p and parent numerators n, normalized affine products and their tagged augmented rank-one alphabet have equal attained least entry valuation on each parent word.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.uniform_bounds_between": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "At every fixed normalization, the augmented and intermediate affine word families obey precisely the same word-dependent lower bounds. Taking a constant threshold gives the same feasible intercepts.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.branch_replacement": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "With both word contexts fixed, either the nominal factor or its nominal-plus-error variant has valuation at most the value obtained from the raw error.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.replace_marked_word": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "Every augmented witness in fixed left and right contexts has a same-length word of actual variants with no greater valuation. Each marked position is replaced once and nominal positions retain their value.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Switching.tied_choice_breaker": {
+      "contracts": [
+        "RS.01"
+      ],
+      "statement": "Over the field with two elements, each constant-coefficient choice of the displayed affine matrix has zero square, while the ordered product using coefficient one and then zero is nonzero.",
+      "module": "TaggedSwitching"
+    },
+    "SpectralCertificates.Compression.spanProduct_eq_map₂": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "The rectangular module product is the submodule image of matrix multiplication as an O-bilinear map.",
+      "module": "OperatorProduct"
+    },
+    "SpectralCertificates.Compression.spanProduct_span": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "The module product of two generated rectangular modules is exactly the span of pairwise products of their generators.",
+      "module": "OperatorProduct"
+    },
+    "SpectralCertificates.Compression.rawProd_assoc": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "The two parenthesizations of three compatible rectangular product sets are equal, with the same order and one independent choice per factor.",
+      "module": "OperatorProduct"
+    },
+    "SpectralCertificates.Compression.spanProduct_assoc": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "The product of three compatible rectangular O-submodules is associative.",
+      "module": "OperatorProduct"
+    },
+    "SpectralCertificates.Compression.spanProduct_iSup_left": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "Rectangular module product distributes over arbitrary sums in the left factor.",
+      "module": "OperatorProduct"
+    },
+    "SpectralCertificates.Compression.spanProduct_iSup_right": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "Rectangular module product distributes over arbitrary sums in the right factor.",
+      "module": "OperatorProduct"
+    },
+    "SpectralCertificates.Compression.spanProduct_one_left": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "The O-span of the matching identity matrix acts as the left identity for rectangular module product.",
+      "module": "OperatorProduct"
+    },
+    "SpectralCertificates.Compression.spanProduct_square": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "For square matrices, the rectangular product definition equals mathlib's multiplication of submodules of an algebra.",
+      "module": "OperatorProduct"
+    },
+    "SpectralCertificates.Returns.marks_prefix": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "Prepending any nominal word leaves the tagged-error count unchanged.",
+      "module": "MarkedReturns"
+    },
+    "SpectralCertificates.Returns.no_mark_split": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "A tagged word has zero marks only if it consists entirely of nominal letters.",
+      "module": "MarkedReturns"
+    },
+    "SpectralCertificates.Returns.first_mark_split": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "Every word with n+1 marks splits into a nominal prefix, its first marked error, and a suffix with precisely n marks.",
+      "module": "MarkedReturns"
+    },
+    "SpectralCertificates.Returns.scaled_factor": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "A central scalar multiplying the full correlated error B C_j can be absorbed into C_j before multiplying by B.",
+      "module": "MarkedReturns"
+    },
+    "SpectralCertificates.Returns.value_prefix": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "A nominal prefix followed by a tagged word evaluates to the product of the separate evaluations in their written order.",
+      "module": "MarkedReturns"
+    },
+    "SpectralCertificates.Returns.exactSet_zero": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "The values attained by words with exactly zero marks are precisely the nominal word values.",
+      "module": "MarkedReturns"
+    },
+    "SpectralCertificates.Returns.exactSet_succ": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "An operator attained with n+1 marks is exactly a product of a nominal word, the common matrix B, one actual row factor C_j, and an actual n-mark suffix. Both inclusions use actual words.",
+      "module": "MarkedReturns"
+    },
+    "SpectralCertificates.Returns.exactModule_zero": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "The module generated by zero-mark words equals the entire nominal word module N.",
+      "module": "MarkedReturns"
+    },
+    "SpectralCertificates.Returns.exactModule_succ": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "The module generated by words with n+1 marks equals the product of the prefix module and D times the n-mark module.",
+      "module": "MarkedReturns"
+    },
+    "SpectralCertificates.Returns.tailModule_power": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "Left multiplying the n-mark module by D gives H^n Q for every n, including zero.",
+      "module": "MarkedReturns"
+    },
+    "SpectralCertificates.Returns.marked_word_module": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "The full ambient O-module generated by actual augmented words with exactly n+1 marks is P H^n Q for every n≥0.",
+      "module": "MarkedReturns"
+    },
+    "SpectralCertificates.Returns.all_word_module": {
+      "contracts": [
+        "FI.01"
+      ],
+      "statement": "The O-span of all actual augmented words equals the module sum N + P (sum over n≥0 of H^n) Q. The star uses finite algebraic sums.",
+      "module": "MarkedReturns"
+    },
+    "SpectralCertificates.Historical.no_path_mass": {
+      "contracts": [
+        "AU.A",
+        "GS.13"
+      ],
+      "statement": "For every natural m, no rational mass lies between the lower bound 1/(m+1) and the smaller upper bound 1/(m+2).",
+      "module": "HistoricalCorrections"
+    },
+    "SpectralCertificates.Historical.pathGain_curve": {
+      "contracts": [
+        "AU.A",
+        "GS.13"
+      ],
+      "statement": "For each integer M=m+1≥1 and positive rational t the two-state gain at x=t^M, y=t^(M+1) equals exactly 1/(2t).",
+      "module": "HistoricalCorrections"
+    },
+    "SpectralCertificates.Historical.pathGain_unbounded": {
+      "contracts": [
+        "AU.A",
+        "GS.13"
+      ],
+      "statement": "For every nonnegative rational bound B and every positive rational ε there is a parameter 0<t<ε on the stated curve whose actual gain exceeds B.",
+      "module": "HistoricalCorrections"
+    },
+    "SpectralCertificates.Historical.restore_signed_cost": {
+      "contracts": [
+        "AU.B",
+        "GS.03",
+        "GS.11"
+      ],
+      "statement": "For any one-edge-per-tail choice, subtracting a fixed cost per tail and adding back the sum of the offsets gives exactly the original signed total.",
+      "module": "HistoricalCorrections"
+    },
+    "SpectralCertificates.Historical.signed_gap_invariant": {
+      "contracts": [
+        "AU.B",
+        "GS.03",
+        "GS.11"
+      ],
+      "statement": "Per-tail normalization preserves the difference in total costs for every pair of choices, hence for any pair of feasible rooted trees on the same tails.",
+      "module": "HistoricalCorrections"
+    },
+    "SpectralCertificates.Historical.involution_breaker": {
+      "contracts": [
+        "AU.C",
+        "GS.14"
+      ],
+      "statement": "The integer diagonal involution diag(1,−1) negates the off-diagonal swap matrix by conjugation, and that swap matrix has determinant −1.",
+      "module": "HistoricalCorrections"
+    }
+  }
+}

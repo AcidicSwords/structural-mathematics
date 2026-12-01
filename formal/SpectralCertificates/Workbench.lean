@@ -1,3 +1,6 @@
 import SpectralCertificates
 import SpectralCertificates.Horizon
 import SpectralCertificates.ProbeModules
+import SpectralCertificates.TaggedSwitching
+import SpectralCertificates.MarkedReturns
+import SpectralCertificates.HistoricalCorrections

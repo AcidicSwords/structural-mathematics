@@ -11,25 +11,11 @@ import sys
 import tempfile
 from importlib.metadata import version
 
+from proof_index import apply_outputs, assemble
+
 
 ROOT = Path(__file__).resolve().parents[1]
 FORMAL = ROOT / "formal"
-ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-AXIOM_LINE = re.compile(
-    r"^'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])$", re.M
-)
-
-
-def check_audit(output, records):
-    actual = {name: set(filter(None, axioms.split(", "))) for name, axioms in AXIOM_LINE.findall(output)}
-    expected = {record["declaration"] for record in records}
-    if set(actual) != expected:
-        raise ValueError(f"Audit and ledger names differ: {sorted(set(actual) ^ expected)}")
-    for record in records:
-        name = record["declaration"]
-        if actual[name] - ALLOWED_AXIOMS or actual[name] != set(record["axioms"]):
-            raise ValueError(f"Unexpected axioms for {name}: {sorted(actual[name])}")
-    return len(actual)
 
 
 def regressions(run, ledger):
@@ -101,6 +87,8 @@ def main():
 
     run("release", [sys.executable, "tools/verify_release.py"])
     ledger = json.loads((ROOT / "docs/workbench_ledger.json").read_text(encoding="utf-8"))
+    if hashlib.sha256((ROOT / "MANIFEST.sha256").read_bytes()).hexdigest() != ledger["original_manifest_sha256"]:
+        raise ValueError("The preserved release manifest differs from the reviewed handoff.")
     for file, expected in ledger["reviewed_files"].items():
         if hashlib.sha256((ROOT / file).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Statement review is stale for {file}")
@@ -121,7 +109,8 @@ def main():
     run("workbench-build", ["lake", "build", "SpectralCertificates.Workbench"], FORMAL)
     audit = run("axioms-and-kernel", ["lake", "env", "lean", "Audit.lean"], FORMAL)
     replay = run("lean-fixture", ["lake", "env", "lean", "ReplayCompression.lean"], FORMAL)
-    count = check_audit(audit + "\n" + replay, ledger["declarations"])
+    apply_outputs(assemble(audit, replay))
+    count = len(ledger["declarations"])
     if args.regressions:
         regressions(run, ledger)
     print(f"PASS. Audited {count} named theorems, including the source-bound finite fixture.")

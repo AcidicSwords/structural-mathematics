@@ -1,11 +1,23 @@
 {
-  "schema": 1,
+  "schema": 2,
   "original_release_zip_sha256": "8f2ee11ab114a69d3aaad1508856fe309245b9f16531ae49b9474ffff7e77744",
   "original_manifest_sha256": "8d6d0289ac805abb14b98a13c27de876a1b98df274ce7de0bfa5a4c2ef6ae7d2",
   "release_ledger": "docs/formalization_ledger.json",
   "indexed_contracts": 85,
+  "principal_theorems_verified": {
+    "RS.01": [
+      "SpectralCertificates.Switching.tagged_rankOne_minimum",
+      "SpectralCertificates.Switching.uniform_bounds_between",
+      "SpectralCertificates.Switching.replace_marked_word"
+    ],
+    "FI.01": [
+      "SpectralCertificates.Returns.marked_word_module",
+      "SpectralCertificates.Returns.all_word_module"
+    ]
+  },
   "complete_indexed_contracts_verified": [],
-  "scope": "This ledger records local lemmas, general subtheorems and a finite certificate instance. All full contract statuses belong to the preserved release ledger.",
+  "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
+  "kernel_replayed_library_declarations": 222,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -15,16 +27,24 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "formal/Audit.lean": "b00c967eb9200cfc1bbfd47ba15ac8b82701b5bb36826c193e7933a51c07d453",
+    "docs/contract_scope.json": "6ae6f4ab6c6ac5bd96a37e74bb010634de1e70b7e0aba6f2b2b69a0d23443133",
+    "docs/proof_reviews.json": "1b59a504d7c7d024c53f48252318c4e6ac8079a8f2028482de723f5e966824e0",
+    "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
+    "formal/Audit.lean": "6dfd09153e3584f27f6bec10e467db581cb1451c568f5880b1559ccd392f167e",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
     "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
     "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+    "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
     "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
     "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+    "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+    "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
     "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
     "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
-    "formal/SpectralCertificates/Workbench.lean": "7be64ee38a173ac170f664067196562a2d9c302ad492ac8bded888e6b74aa9c5",
+    "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+    "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+    "formal/SpectralCertificates/Workbench.lean": "b851d1bbef1b3cb69e8f622e3f587fbd2f3e45366a9bdb7335b3e937ef709c3a",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
   },
@@ -94,6 +114,78 @@
         "SC.02",
         "SC.03"
       ]
+    },
+    "GS.03": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        28,
+        37
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "GS.11": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        28,
+        37
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "GS.13": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        50,
+        56
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "GS.14": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        65,
+        69
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "AU.A": {
+      "file": "research/singular_structure_audit/README.md",
+      "lines": [
+        17,
+        30
+      ],
+      "sha256": "cd6774f572425aaf38beb931d1a3e87549182fad1c88d9255b8d362332b48fe9",
+      "prerequisites": []
+    },
+    "AU.B": {
+      "file": "research/singular_structure_audit/README.md",
+      "lines": [
+        31,
+        44
+      ],
+      "sha256": "cd6774f572425aaf38beb931d1a3e87549182fad1c88d9255b8d362332b48fe9",
+      "prerequisites": []
+    },
+    "AU.C": {
+      "file": "research/singular_structure_audit/README.md",
+      "lines": [
+        45,
+        58
+      ],
+      "sha256": "cd6774f572425aaf38beb931d1a3e87549182fad1c88d9255b8d362332b48fe9",
+      "prerequisites": []
+    },
+    "RS.01": {
+      "file": "math/THEORY.md",
+      "lines": [
+        5,
+        18
+      ],
+      "sha256": "3b807f56de50e5f340453b79dc2e2df98325da80d07cd3c6883d27a133172531",
+      "prerequisites": []
     },
     "RS.02": {
       "file": "math/THEORY.md",
@@ -339,6 +431,69 @@
         "tools/check_workbench.py --regressions"
       ],
       "boundaries": "The full source and hull are read from record 8 along with the reported chart and candidates. Deleting a direction, a candidate row or a hull row is checked as a rejection in a temporary copy."
+    },
+    "Switching": {
+      "coverage": "RS.01 principal theorem and supporting results",
+      "implementation": [
+        "src/robust.py",
+        "math/THEORY.md"
+      ],
+      "examples_and_checks": [
+        "tests/verify.py",
+        "tests/verify_interfaces.py",
+        "formal/SpectralCertificates/TaggedSwitching.lean"
+      ],
+      "boundaries": "Each occurrence makes an independent choice. The tied square breaker shows what can fail when choices are shared. The extension, its units and its valuation-compatible coefficient map are mathematical inputs. No complexity bound is assumed."
+    },
+    "TaggedSwitching": {
+      "coverage": "RS.01 principal theorem and supporting results",
+      "implementation": [
+        "src/robust.py",
+        "math/THEORY.md"
+      ],
+      "examples_and_checks": [
+        "tests/verify.py",
+        "tests/verify_interfaces.py",
+        "formal/SpectralCertificates/TaggedSwitching.lean"
+      ],
+      "boundaries": "Each occurrence makes an independent choice. The tied square breaker shows what can fail when choices are shared. The extension, its units and its valuation-compatible coefficient map are mathematical inputs. No complexity bound is assumed."
+    },
+    "OperatorProduct": {
+      "coverage": "FI.01 principal equations and supporting results",
+      "implementation": [
+        "src/operator_ports.py",
+        "math/INTERFACES.md"
+      ],
+      "examples_and_checks": [
+        "tests/verify_interfaces.py",
+        "evidence/interfaces_certificates.json"
+      ],
+      "boundaries": "A mark is one correlated occurrence of B C_j. The identities include empty words and empty error families. The tests exercise a correlated-error breaker in which treating columns as independent errors changes boundedness."
+    },
+    "MarkedReturns": {
+      "coverage": "FI.01 principal equations and supporting results",
+      "implementation": [
+        "src/operator_ports.py",
+        "math/INTERFACES.md"
+      ],
+      "examples_and_checks": [
+        "tests/verify_interfaces.py",
+        "evidence/interfaces_certificates.json"
+      ],
+      "boundaries": "A mark is one correlated occurrence of B C_j. The identities include empty words and empty error families. The tests exercise a correlated-error breaker in which treating columns as independent errors changes boundedness."
+    },
+    "HistoricalCorrections": {
+      "coverage": "Exact historical counterexamples and normalization identities",
+      "implementation": [
+        "research/singular_structure_final_v3/python/extensions.py",
+        "research/singular_structure_audit/verify_findings.py"
+      ],
+      "examples_and_checks": [
+        "tools/check_historical.py",
+        "research/singular_structure_audit/README.md",
+        "verification/historical/au-findings.log"
+      ],
+      "boundaries": "The archived solver's floating admission is platform-sensitive. The rational divergence and incompatible flow conditions hold for all M≥1. The signed-offset lemmas cover any once-per-tail selection and the involution example is an explicit 2×2 integer matrix."
     }
   },
   "declarations": [
@@ -1229,6 +1384,1268 @@
         "SpectralCertificates.Compression.probeHull",
         "SpectralCertificates.Compression.wordReturn"
       ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.variants_subset_actual",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "Switching",
+      "file": "formal/SpectralCertificates/Switching.lean",
+      "lines": [
+        23,
+        28
+      ],
+      "statement_review": "Each nominal or one-unit variant is an admissible affine choice. Zero coefficients give the nominal letter and the delta coefficient gives the selected variant.",
+      "elaborated_type": "SpectralCertificates.Switching.variants_subset_actual.{u_1, u_2, u_3} {X : Type u_1} {J : Type u_2} [Ring X]\n  (O : Type u_3) [CommRing O] [Algebra O X] [Fintype J] (A : X) (E : J → X) :\n  SpectralCertificates.Switching.variants A E ⊆ SpectralCertificates.Switching.actual O A E",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.actual",
+        "SpectralCertificates.Switching.variants"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.letter_spans",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "Switching",
+      "file": "formal/SpectralCertificates/Switching.lean",
+      "lines": [
+        32,
+        50
+      ],
+      "statement_review": "The O-spans of the entire affine coefficient family, the augmented letters, and the nominal-or-one-unit variants coincide over a commutative scalar ring and an associative ambient algebra.",
+      "elaborated_type": "SpectralCertificates.Switching.letter_spans.{u_1, u_2, u_3} {X : Type u_1} {J : Type u_2} [Ring X] (O : Type u_3)\n  [CommRing O] [Algebra O X] [Fintype J] (A : X) (E : J → X) :\n  Submodule.span O (SpectralCertificates.Switching.actual O A E) =\n      Submodule.span O (SpectralCertificates.Switching.augmented A E) ∧\n    Submodule.span O (SpectralCertificates.Switching.variants A E) =\n      Submodule.span O (SpectralCertificates.Switching.augmented A E)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.actual",
+        "SpectralCertificates.Switching.augmented",
+        "SpectralCertificates.Switching.variants",
+        "SpectralCertificates.Switching.variants_subset_actual"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.products_mono",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "Switching",
+      "file": "formal/SpectralCertificates/Switching.lean",
+      "lines": [
+        64,
+        68
+      ],
+      "statement_review": "Pointwise inclusion of per-letter choice sets gives inclusion of their ordered product sets for each parent word.",
+      "elaborated_type": "SpectralCertificates.Switching.products_mono.{u_1, u_2} {α : Type u_1} {X : Type u_2} [Monoid X] {L L' : α → Set X}\n  (h : ∀ (a : α), L a ⊆ L' a) (w : List α) :\n  SpectralCertificates.Switching.products L w ⊆ SpectralCertificates.Switching.products L' w",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.products"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.products_finite",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "Switching",
+      "file": "formal/SpectralCertificates/Switching.lean",
+      "lines": [
+        70,
+        74
+      ],
+      "statement_review": "If each choice set is finite, the ordered product set of a fixed word is finite.",
+      "elaborated_type": "SpectralCertificates.Switching.products_finite.{u_1, u_2} {α : Type u_1} {X : Type u_2} [Monoid X] (L : α → Set X)\n  (h : ∀ (a : α), (L a).Finite) (w : List α) : (SpectralCertificates.Switching.products L w).Finite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.products"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.products_nonempty",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "Switching",
+      "file": "formal/SpectralCertificates/Switching.lean",
+      "lines": [
+        76,
+        80
+      ],
+      "statement_review": "If each choice set is nonempty, its ordered product set is nonempty for every word, including the empty word.",
+      "elaborated_type": "SpectralCertificates.Switching.products_nonempty.{u_1, u_2} {α : Type u_1} {X : Type u_2} [Monoid X] (L : α → Set X)\n  (h : ∀ (a : α), (L a).Nonempty) (w : List α) : (SpectralCertificates.Switching.products L w).Nonempty",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.products"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.word_span_congr",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "Switching",
+      "file": "formal/SpectralCertificates/Switching.lean",
+      "lines": [
+        84,
+        90
+      ],
+      "statement_review": "Equality of each pair of letter spans implies equality of fixed-word product spans, preserving multiplication order.",
+      "elaborated_type": "SpectralCertificates.Switching.word_span_congr.{u_1, u_2, u_3} {α : Type u_1} {X : Type u_2} [Ring X] (O : Type u_3)\n  [CommRing O] [Algebra O X] {L L' : α → Set X} (h : ∀ (a : α), Submodule.span O (L a) = Submodule.span O (L' a))\n  (w : List α) :\n  Submodule.span O (SpectralCertificates.Switching.products L w) =\n    Submodule.span O (SpectralCertificates.Switching.products L' w)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.products",
+        "SpectralCertificates.Switching.word_span_congr._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.mem_integers",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "Switching",
+      "file": "formal/SpectralCertificates/Switching.lean",
+      "lines": [
+        99,
+        100
+      ],
+      "statement_review": "An element belongs to the valuation ring exactly when its additive valuation is nonnegative.",
+      "elaborated_type": "SpectralCertificates.Switching.mem_integers.{u_1} {K : Type u_1} [Field K] (v : AddValuation K (WithTop ℚ)) (x : K) :\n  x ∈ SpectralCertificates.Switching.integers v ↔ 0 ≤ v x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.integers"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.le_entryOrder_iff",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "Switching",
+      "file": "formal/SpectralCertificates/Switching.lean",
+      "lines": [
+        108,
+        110
+      ],
+      "statement_review": "A threshold lower-bounds the minimum entry valuation exactly when it lower-bounds every matrix entry.",
+      "elaborated_type": "SpectralCertificates.Switching.le_entryOrder_iff.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]\n  (v : AddValuation K (WithTop ℚ)) (t : WithTop ℚ) (M : Matrix d d K) :\n  t ≤ SpectralCertificates.Switching.entryOrder v M ↔ ∀ (i j : d), t ≤ v (M i j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.entryOrder"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.bounds_of_equal_spans",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "Switching",
+      "file": "formal/SpectralCertificates/Switching.lean",
+      "lines": [
+        124,
+        131
+      ],
+      "statement_review": "Two generating sets with equal integral spans satisfy exactly the same uniform entry-valuation lower bounds.",
+      "elaborated_type": "SpectralCertificates.Switching.bounds_of_equal_spans.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]\n  (v : AddValuation K (WithTop ℚ)) {S T : Set (Matrix d d K)}\n  (h :\n    Submodule.span (↥(SpectralCertificates.Switching.integers v)) S =\n      Submodule.span (↥(SpectralCertificates.Switching.integers v)) T)\n  (t : WithTop ℚ) :\n  (∀ A ∈ S, t ≤ SpectralCertificates.Switching.entryOrder v A) ↔\n    ∀ A ∈ T, t ≤ SpectralCertificates.Switching.entryOrder v A",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.entryBall",
+        "SpectralCertificates.Switching.entryOrder",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.le_entryOrder_iff"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.switching_minimum",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "Switching",
+      "file": "formal/SpectralCertificates/Switching.lean",
+      "lines": [
+        137,
+        164
+      ],
+      "statement_review": "For every fixed parent word with a finite error family per letter, a finite augmented product and a nominal-or-one-unit product attain the same least valuation over the augmented and full integral affine product families.",
+      "elaborated_type": "SpectralCertificates.Switching.switching_minimum.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}\n  [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) {J : α → Type u_4} [(a : α) → Fintype (J a)]\n  (A : α → Matrix d d K) (E : (a : α) → J a → Matrix d d K) (w : List α) :\n  let G := SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.augmented (A a) (E a)) w;\n  let U := SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.variants (A a) (E a)) w;\n  let S :=\n    SpectralCertificates.Switching.products\n      (fun a => SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (A a) (E a)) w;\n  ∃ g ∈ G,\n    ∃ u ∈ U,\n      u ∈ S ∧\n        SpectralCertificates.Switching.entryOrder v g = SpectralCertificates.Switching.entryOrder v u ∧\n          (∀ x ∈ G, SpectralCertificates.Switching.entryOrder v g ≤ SpectralCertificates.Switching.entryOrder v x) ∧\n            ∀ x ∈ S, SpectralCertificates.Switching.entryOrder v u ≤ SpectralCertificates.Switching.entryOrder v x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.actual",
+        "SpectralCertificates.Switching.augmented",
+        "SpectralCertificates.Switching.bounds_of_equal_spans",
+        "SpectralCertificates.Switching.entryOrder",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.letter_spans",
+        "SpectralCertificates.Switching.products",
+        "SpectralCertificates.Switching.products_finite",
+        "SpectralCertificates.Switching.products_mono",
+        "SpectralCertificates.Switching.products_nonempty",
+        "SpectralCertificates.Switching.variants",
+        "SpectralCertificates.Switching.variants_subset_actual",
+        "SpectralCertificates.Switching.word_span_congr"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.tag_normalization",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "Switching",
+      "file": "formal/SpectralCertificates/Switching.lean",
+      "lines": [
+        170,
+        175
+      ],
+      "statement_review": "If π^D=p then π^(−n) p^M=π^(DM−n) for arbitrary integer M and n, including negative exponents.",
+      "elaborated_type": "SpectralCertificates.Switching.tag_normalization.{u_1} {G : Type u_1} [Group G] (π p : G) (D : ℕ) (hp : π ^ D = p)\n  (M n : ℤ) : π ^ (-n) * p ^ M = π ^ (↑D * M - n)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.rationalOrder_prime",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        35,
+        37
+      ],
+      "statement_review": "For a prime p, the rational additive order defined from padicValRat with value infinity at zero takes value one on p.",
+      "elaborated_type": "SpectralCertificates.Switching.rationalOrder_prime (p : ℕ) [Fact (Nat.Prime p)] :\n  (SpectralCertificates.Switching.rationalOrder p) ↑p = 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.rationalOrder"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.unit_power_value",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        42,
+        53
+      ],
+      "statement_review": "If a unit π has finite additive valuation a, the valuation of π^n is n a for every integer n.",
+      "elaborated_type": "SpectralCertificates.Switching.unit_power_value.{u_1} {K : Type u_1} [Field K] (v : AddValuation K (WithTop ℚ)) (π : Kˣ)\n  (a : ℚ) (hπ : v ↑π = ↑a) (n : ℤ) : v ↑(π ^ n) = ↑(↑n * a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.parent_and_port_values",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        57,
+        72
+      ],
+      "statement_review": "For D>0, π^D=p and v(π)=1/D, the parent normalization has valuation −n/D and the scaled error coefficient has valuation M−n/D.",
+      "elaborated_type": "SpectralCertificates.Switching.parent_and_port_values.{u_1} {K : Type u_1} [Field K] (v : AddValuation K (WithTop ℚ))\n  (π p : Kˣ) (D : ℕ) (hD : D ≠ 0) (hp : π ^ D = p) (hπ : v ↑π = ↑(1 / ↑D)) (M n : ℤ) :\n  v ↑(π ^ (-n)) = ↑(-(↑n / ↑D)) ∧ v ↑(π ^ (-n) * p ^ M) = ↑(↑M - ↑n / ↑D)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.tag_normalization",
+        "SpectralCertificates.Switching.unit_power_value"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.entryOrder_eq_top",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        87,
+        95
+      ],
+      "statement_review": "A finite square matrix over the valued field has minimum entry valuation infinity exactly when it is zero, including the empty matrix.",
+      "elaborated_type": "SpectralCertificates.Switching.entryOrder_eq_top.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]\n  (v : AddValuation K (WithTop ℚ)) (X : Matrix d d K) : SpectralCertificates.Switching.entryOrder v X = ⊤ ↔ X = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.entryOrder",
+        "SpectralCertificates.Switching.le_entryOrder_iff"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.scale_actual",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        99,
+        113
+      ],
+      "statement_review": "Scaling every member of an affine letter set equals the affine set built from the individually scaled nominal letter and scaled errors.",
+      "elaborated_type": "SpectralCertificates.Switching.scale_actual.{u_1, u_2, u_4} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]\n  [DecidableEq d] (v : AddValuation K (WithTop ℚ)) {J : Type u_4} [Fintype J] (s : K) (A : Matrix d d K)\n  (E : J → Matrix d d K) :\n  (fun X => s • X) '' SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) A E =\n    SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (s • A) fun j => s • E j",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.actual",
+        "SpectralCertificates.Switching.integers"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.scale_products",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        116,
+        131
+      ],
+      "statement_review": "Scaling every occurrence by its parent's scalar scales each complete word value by the product of the scalars in that word.",
+      "elaborated_type": "SpectralCertificates.Switching.scale_products.{u_1, u_2, u_3} {K : Type u_1} {d : Type u_2} {α : Type u_3} [Field K]\n  [Fintype d] [DecidableEq d] (s : α → K) (L : α → Set (Matrix d d K)) (w : List α) :\n  SpectralCertificates.Switching.products (fun a => (fun X => s a • X) '' L a) w =\n    (fun X => (List.map s w).prod • X) '' SpectralCertificates.Switching.products L w",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.products"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.switching_minimum_between",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        136,
+        149
+      ],
+      "statement_review": "Any independently chosen per-letter family containing all zero-or-unit variants and contained in the full integral affine family attains the same minimum as the augmented family.",
+      "elaborated_type": "SpectralCertificates.Switching.switching_minimum_between.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2}\n  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) {J : α → Type u_4}\n  [(a : α) → Fintype (J a)] (A : α → Matrix d d K) (E : (a : α) → J a → Matrix d d K) (L : α → Set (Matrix d d K))\n  (hSmall : ∀ (a : α), SpectralCertificates.Switching.variants (A a) (E a) ⊆ L a)\n  (hLarge :\n    ∀ (a : α), L a ⊆ SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (A a) (E a))\n  (w : List α) :\n  ∃ u ∈ SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.variants (A a) (E a)) w,\n    IsLeast (SpectralCertificates.Switching.entryOrder v '' SpectralCertificates.Switching.products L w)\n        (SpectralCertificates.Switching.entryOrder v u) ∧\n      IsLeast\n        (SpectralCertificates.Switching.entryOrder v ''\n          SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.augmented (A a) (E a)) w)\n        (SpectralCertificates.Switching.entryOrder v u)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.actual",
+        "SpectralCertificates.Switching.augmented",
+        "SpectralCertificates.Switching.entryOrder",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.products",
+        "SpectralCertificates.Switching.products_mono",
+        "SpectralCertificates.Switching.switching_minimum",
+        "SpectralCertificates.Switching.variants"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.restricted_between",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        158,
+        168
+      ],
+      "statement_review": "Coefficient choices through any unital map into the valuation ring contain all nominal-or-unit variants and lie in the full integral affine family.",
+      "elaborated_type": "SpectralCertificates.Switching.restricted_between.{u_1, u_2, u_4, u_5} {K : Type u_1} {d : Type u_2} [Field K]\n  [Fintype d] [DecidableEq d] {R : Type u_4} {J : Type u_5} [CommRing R] [Fintype J] {v : AddValuation K (WithTop ℚ)}\n  (φ : R →+* ↥(SpectralCertificates.Switching.integers v)) (A : Matrix d d K) (E : J → Matrix d d K) :\n  SpectralCertificates.Switching.variants A E ⊆ SpectralCertificates.Switching.restrictedActual φ A E ∧\n    SpectralCertificates.Switching.restrictedActual φ A E ⊆\n      SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) A E",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.actual",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.restrictedActual",
+        "SpectralCertificates.Switching.variants",
+        "SpectralCertificates.Switching.mapIntegral._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.scale_restricted",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        171,
+        186
+      ],
+      "statement_review": "Scaling a restricted affine family preserves its coefficient ring and scales the nominal action and every generator.",
+      "elaborated_type": "SpectralCertificates.Switching.scale_restricted.{u_1, u_2, u_4, u_5} {K : Type u_1} {d : Type u_2} [Field K]\n  {R : Type u_4} {J : Type u_5} [CommRing R] [Fintype J] {v : AddValuation K (WithTop ℚ)}\n  (φ : R →+* ↥(SpectralCertificates.Switching.integers v)) (s : K) (A : Matrix d d K) (E : J → Matrix d d K) :\n  (fun X => s • X) '' SpectralCertificates.Switching.restrictedActual φ A E =\n    SpectralCertificates.Switching.restrictedActual φ (s • A) fun j => s • E j",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.restrictedActual",
+        "SpectralCertificates.Switching.mapIntegral._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.normalize_rankOne",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        189,
+        193
+      ],
+      "statement_review": "Applying the parent's uniformizer power to an actual p^M-scaled outer product gives exactly π^(DM−n) times that same outer product.",
+      "elaborated_type": "SpectralCertificates.Switching.normalize_rankOne.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] (π p : Kˣ) (D : ℕ)\n  (hp : π ^ D = p) (n M : ℤ) (b c : d → K) :\n  ↑(π ^ (-n)) • ↑(p ^ M) • SpectralCertificates.rankOne b c = ↑(π ^ (↑D * M - n)) • SpectralCertificates.rankOne b c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.rankOne",
+        "SpectralCertificates.Switching.tag_normalization"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.tagged_rankOne_minimum",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        197,
+        213
+      ],
+      "statement_review": "For any integral coefficient map, chosen π^D=p and parent numerators n, normalized affine products and their tagged augmented rank-one alphabet have equal attained least entry valuation on each parent word.",
+      "elaborated_type": "SpectralCertificates.Switching.tagged_rankOne_minimum.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2}\n  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] {R : Type u_4} [CommRing R] (v : AddValuation K (WithTop ℚ))\n  (φ : R →+* ↥(SpectralCertificates.Switching.integers v)) (π p : Kˣ) (D : ℕ) (hp : π ^ D = p) (n : α → ℤ)\n  {J : α → Type u_5} [(a : α) → Fintype (J a)] (T : α → Matrix d d K) (M : (a : α) → J a → ℤ)\n  (b c : (a : α) → J a → d → K) (w : List α) :\n  let s := fun a => ↑(π ^ (-n a));\n  let A := fun a => s a • T a;\n  let F := fun a j => ↑(π ^ (↑D * M a j - n a)) • SpectralCertificates.rankOne (b a j) (c a j);\n  let L := fun a =>\n    (fun X => s a • X) ''\n      SpectralCertificates.Switching.restrictedActual φ (T a) fun j =>\n        ↑(p ^ M a j) • SpectralCertificates.rankOne (b a j) (c a j);\n  ∃ u ∈ SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.variants (A a) (F a)) w,\n    IsLeast (SpectralCertificates.Switching.entryOrder v '' SpectralCertificates.Switching.products L w)\n        (SpectralCertificates.Switching.entryOrder v u) ∧\n      IsLeast\n        (SpectralCertificates.Switching.entryOrder v ''\n          SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.augmented (A a) (F a)) w)\n        (SpectralCertificates.Switching.entryOrder v u)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.rankOne",
+        "SpectralCertificates.Switching.actual",
+        "SpectralCertificates.Switching.augmented",
+        "SpectralCertificates.Switching.entryOrder",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.normalize_rankOne",
+        "SpectralCertificates.Switching.products",
+        "SpectralCertificates.Switching.restrictedActual",
+        "SpectralCertificates.Switching.restricted_between",
+        "SpectralCertificates.Switching.scale_restricted",
+        "SpectralCertificates.Switching.switching_minimum_between",
+        "SpectralCertificates.Switching.variants"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.uniform_bounds_between",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        217,
+        229
+      ],
+      "statement_review": "At every fixed normalization, the augmented and intermediate affine word families obey precisely the same word-dependent lower bounds. Taking a constant threshold gives the same feasible intercepts.",
+      "elaborated_type": "SpectralCertificates.Switching.uniform_bounds_between.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}\n  [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) {J : α → Type u_4} [(a : α) → Fintype (J a)]\n  (A : α → Matrix d d K) (E : (a : α) → J a → Matrix d d K) (L : α → Set (Matrix d d K))\n  (hSmall : ∀ (a : α), SpectralCertificates.Switching.variants (A a) (E a) ⊆ L a)\n  (hLarge :\n    ∀ (a : α), L a ⊆ SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (A a) (E a))\n  (t : List α → WithTop ℚ) :\n  (∀ (w : List α),\n      ∀ x ∈ SpectralCertificates.Switching.products L w, t w ≤ SpectralCertificates.Switching.entryOrder v x) ↔\n    ∀ (w : List α),\n      ∀ x ∈ SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.augmented (A a) (E a)) w,\n        t w ≤ SpectralCertificates.Switching.entryOrder v x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.actual",
+        "SpectralCertificates.Switching.augmented",
+        "SpectralCertificates.Switching.entryOrder",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.products",
+        "SpectralCertificates.Switching.products_mono",
+        "SpectralCertificates.Switching.switching_minimum_between",
+        "SpectralCertificates.Switching.variants"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.branch_replacement",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        234,
+        243
+      ],
+      "statement_review": "With both word contexts fixed, either the nominal factor or its nominal-plus-error variant has valuation at most the value obtained from the raw error.",
+      "elaborated_type": "SpectralCertificates.Switching.branch_replacement.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]\n  (v : AddValuation K (WithTop ℚ)) (L A E R : Matrix d d K) :\n  SpectralCertificates.Switching.entryOrder v (L * A * R) ≤ SpectralCertificates.Switching.entryOrder v (L * E * R) ∨\n    SpectralCertificates.Switching.entryOrder v (L * (A + E) * R) ≤\n      SpectralCertificates.Switching.entryOrder v (L * E * R)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.entryBall",
+        "SpectralCertificates.Switching.entryOrder",
+        "SpectralCertificates.Switching.integers",
+        "SpectralCertificates.Switching.le_entryOrder_iff"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.replace_marked_word",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        256,
+        277
+      ],
+      "statement_review": "Every augmented witness in fixed left and right contexts has a same-length word of actual variants with no greater valuation. Each marked position is replaced once and nominal positions retain their value.",
+      "elaborated_type": "SpectralCertificates.Switching.replace_marked_word.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]\n  [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (w : List (Matrix d d K × Option (Matrix d d K)))\n  (L R : Matrix d d K) :\n  ∃ xs,\n    List.Forall₂ SpectralCertificates.Switching.actualMarked w xs ∧\n      SpectralCertificates.Switching.entryOrder v (L * xs.prod * R) ≤\n        SpectralCertificates.Switching.entryOrder v (L * (List.map SpectralCertificates.Switching.rawMarked w).prod * R)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.actualMarked",
+        "SpectralCertificates.Switching.branch_replacement",
+        "SpectralCertificates.Switching.entryOrder",
+        "SpectralCertificates.Switching.rawMarked"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Switching.tied_choice_breaker",
+      "contract_ids": [
+        "RS.01"
+      ],
+      "group": "TaggedSwitching",
+      "file": "formal/SpectralCertificates/TaggedSwitching.lean",
+      "lines": [
+        282,
+        284
+      ],
+      "statement_review": "Over the field with two elements, each constant-coefficient choice of the displayed affine matrix has zero square, while the ordered product using coefficient one and then zero is nonzero.",
+      "elaborated_type": "SpectralCertificates.Switching.tied_choice_breaker :\n  (∀ (z : ZMod 2), SpectralCertificates.Switching.tiedLetter z * SpectralCertificates.Switching.tiedLetter z = 0) ∧\n    SpectralCertificates.Switching.tiedLetter 1 * SpectralCertificates.Switching.tiedLetter 0 ≠ 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Switching.tiedLetter"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.spanProduct_eq_map₂",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "OperatorProduct",
+      "file": "formal/SpectralCertificates/OperatorProduct.lean",
+      "lines": [
+        12,
+        15
+      ],
+      "statement_review": "The rectangular module product is the submodule image of matrix multiplication as an O-bilinear map.",
+      "elaborated_type": "SpectralCertificates.Compression.spanProduct_eq_map₂.{u_1, u_2, u_3, u_4, u_5} {O : Type u_1} {K : Type u_2}\n  {a : Type u_3} {b : Type u_4} {c : Type u_5} [CommRing O] [CommRing K] [Algebra O K] [Fintype b]\n  (S : Submodule O (Matrix a b K)) (T : Submodule O (Matrix b c K)) :\n  SpectralCertificates.Compression.spanProduct S T = Submodule.map₂ (mulLinearMap O) S T",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.spanProduct"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.spanProduct_span",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "OperatorProduct",
+      "file": "formal/SpectralCertificates/OperatorProduct.lean",
+      "lines": [
+        18,
+        21
+      ],
+      "statement_review": "The module product of two generated rectangular modules is exactly the span of pairwise products of their generators.",
+      "elaborated_type": "SpectralCertificates.Compression.spanProduct_span.{u_1, u_2, u_3, u_4, u_5} {O : Type u_1} {K : Type u_2} {a : Type u_3}\n  {b : Type u_4} {c : Type u_5} [CommRing O] [CommRing K] [Algebra O K] [Fintype b] (S : Set (Matrix a b K))\n  (T : Set (Matrix b c K)) :\n  SpectralCertificates.Compression.spanProduct (Submodule.span O S) (Submodule.span O T) =\n    Submodule.span O (SpectralCertificates.Compression.rawProd S T)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.rawProd",
+        "SpectralCertificates.Compression.spanProduct",
+        "SpectralCertificates.Compression.spanProduct_eq_map₂"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.rawProd_assoc",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "OperatorProduct",
+      "file": "formal/SpectralCertificates/OperatorProduct.lean",
+      "lines": [
+        23,
+        31
+      ],
+      "statement_review": "The two parenthesizations of three compatible rectangular product sets are equal, with the same order and one independent choice per factor.",
+      "elaborated_type": "SpectralCertificates.Compression.rawProd_assoc.{u_2, u_3, u_4, u_5, u_6} {K : Type u_2} {a : Type u_3} {b : Type u_4}\n  {c : Type u_5} {d : Type u_6} [CommRing K] [Fintype b] [Fintype c] (S : Set (Matrix a b K)) (T : Set (Matrix b c K))\n  (U : Set (Matrix c d K)) :\n  SpectralCertificates.Compression.rawProd (SpectralCertificates.Compression.rawProd S T) U =\n    SpectralCertificates.Compression.rawProd S (SpectralCertificates.Compression.rawProd T U)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.rawProd"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.spanProduct_assoc",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "OperatorProduct",
+      "file": "formal/SpectralCertificates/OperatorProduct.lean",
+      "lines": [
+        33,
+        40
+      ],
+      "statement_review": "The product of three compatible rectangular O-submodules is associative.",
+      "elaborated_type": "SpectralCertificates.Compression.spanProduct_assoc.{u_1, u_2, u_3, u_4, u_5, u_6} {O : Type u_1} {K : Type u_2}\n  {a : Type u_3} {b : Type u_4} {c : Type u_5} {d : Type u_6} [CommRing O] [CommRing K] [Algebra O K] [Fintype b]\n  [Fintype c] (S : Submodule O (Matrix a b K)) (T : Submodule O (Matrix b c K)) (U : Submodule O (Matrix c d K)) :\n  SpectralCertificates.Compression.spanProduct (SpectralCertificates.Compression.spanProduct S T) U =\n    SpectralCertificates.Compression.spanProduct S (SpectralCertificates.Compression.spanProduct T U)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.rawProd",
+        "SpectralCertificates.Compression.rawProd_assoc",
+        "SpectralCertificates.Compression.spanProduct",
+        "SpectralCertificates.Compression.spanProduct_span"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.spanProduct_iSup_left",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "OperatorProduct",
+      "file": "formal/SpectralCertificates/OperatorProduct.lean",
+      "lines": [
+        42,
+        45
+      ],
+      "statement_review": "Rectangular module product distributes over arbitrary sums in the left factor.",
+      "elaborated_type": "SpectralCertificates.Compression.spanProduct_iSup_left.{u_1, u_2, u_3, u_4, u_5, u_7} {O : Type u_1} {K : Type u_2}\n  {a : Type u_3} {b : Type u_4} {c : Type u_5} [CommRing O] [CommRing K] [Algebra O K] [Fintype b] {ι : Type u_7}\n  (S : ι → Submodule O (Matrix a b K)) (T : Submodule O (Matrix b c K)) :\n  SpectralCertificates.Compression.spanProduct (⨆ i, S i) T = ⨆ i, SpectralCertificates.Compression.spanProduct (S i) T",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.spanProduct",
+        "SpectralCertificates.Compression.spanProduct_eq_map₂"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.spanProduct_iSup_right",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "OperatorProduct",
+      "file": "formal/SpectralCertificates/OperatorProduct.lean",
+      "lines": [
+        47,
+        50
+      ],
+      "statement_review": "Rectangular module product distributes over arbitrary sums in the right factor.",
+      "elaborated_type": "SpectralCertificates.Compression.spanProduct_iSup_right.{u_1, u_2, u_3, u_4, u_5, u_7} {O : Type u_1} {K : Type u_2}\n  {a : Type u_3} {b : Type u_4} {c : Type u_5} [CommRing O] [CommRing K] [Algebra O K] [Fintype b] {ι : Type u_7}\n  (S : Submodule O (Matrix a b K)) (T : ι → Submodule O (Matrix b c K)) :\n  SpectralCertificates.Compression.spanProduct S (⨆ i, T i) = ⨆ i, SpectralCertificates.Compression.spanProduct S (T i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.spanProduct",
+        "SpectralCertificates.Compression.spanProduct_eq_map₂"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.spanProduct_one_left",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "OperatorProduct",
+      "file": "formal/SpectralCertificates/OperatorProduct.lean",
+      "lines": [
+        52,
+        59
+      ],
+      "statement_review": "The O-span of the matching identity matrix acts as the left identity for rectangular module product.",
+      "elaborated_type": "SpectralCertificates.Compression.spanProduct_one_left.{u_1, u_2, u_3, u_4} {O : Type u_1} {K : Type u_2} {a : Type u_3}\n  {b : Type u_4} [CommRing O] [CommRing K] [Algebra O K] [Fintype a] [DecidableEq a] (T : Submodule O (Matrix a b K)) :\n  SpectralCertificates.Compression.spanProduct 1 T = T",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.rawProd",
+        "SpectralCertificates.Compression.spanProduct",
+        "SpectralCertificates.Compression.spanProduct_span"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Compression.spanProduct_square",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "OperatorProduct",
+      "file": "formal/SpectralCertificates/OperatorProduct.lean",
+      "lines": [
+        61,
+        62
+      ],
+      "statement_review": "For square matrices, the rectangular product definition equals mathlib's multiplication of submodules of an algebra.",
+      "elaborated_type": "SpectralCertificates.Compression.spanProduct_square.{u_1, u_2, u_3} {O : Type u_1} {K : Type u_2} {a : Type u_3}\n  [CommRing O] [CommRing K] [Algebra O K] [Fintype a] [DecidableEq a] (S T : Submodule O (Matrix a a K)) :\n  SpectralCertificates.Compression.spanProduct S T = S * T",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.spanProduct"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Returns.marks_prefix",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "MarkedReturns",
+      "file": "formal/SpectralCertificates/MarkedReturns.lean",
+      "lines": [
+        21,
+        25
+      ],
+      "statement_review": "Prepending any nominal word leaves the tagged-error count unchanged.",
+      "elaborated_type": "SpectralCertificates.Returns.marks_prefix.{u_1, u_2} {α : Type u_1} {J : Type u_2} (u : List α) (w : List (α ⊕ J)) :\n  SpectralCertificates.Returns.marks (List.map Sum.inl u ++ w) = SpectralCertificates.Returns.marks w",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.Returns.marks"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Returns.no_mark_split",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "MarkedReturns",
+      "file": "formal/SpectralCertificates/MarkedReturns.lean",
+      "lines": [
+        27,
+        36
+      ],
+      "statement_review": "A tagged word has zero marks only if it consists entirely of nominal letters.",
+      "elaborated_type": "SpectralCertificates.Returns.no_mark_split.{u_1, u_2} {α : Type u_1} {J : Type u_2} (w : List (α ⊕ J))\n  (h : SpectralCertificates.Returns.marks w = 0) : ∃ u, w = List.map Sum.inl u",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Returns.marks"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Returns.first_mark_split",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "MarkedReturns",
+      "file": "formal/SpectralCertificates/MarkedReturns.lean",
+      "lines": [
+        38,
+        48
+      ],
+      "statement_review": "Every word with n+1 marks splits into a nominal prefix, its first marked error, and a suffix with precisely n marks.",
+      "elaborated_type": "SpectralCertificates.Returns.first_mark_split.{u_1, u_2} {α : Type u_1} {J : Type u_2} (w : List (α ⊕ J)) (n : ℕ)\n  (h : SpectralCertificates.Returns.marks w = n + 1) :\n  ∃ u j v, w = List.map Sum.inl u ++ Sum.inr j :: v ∧ SpectralCertificates.Returns.marks v = n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Returns.marks"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Returns.scaled_factor",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "MarkedReturns",
+      "file": "formal/SpectralCertificates/MarkedReturns.lean",
+      "lines": [
+        61,
+        62
+      ],
+      "statement_review": "A central scalar multiplying the full correlated error B C_j can be absorbed into C_j before multiplying by B.",
+      "elaborated_type": "SpectralCertificates.Returns.scaled_factor.{u_2, u_3, u_4, u_5} {J : Type u_2} {K : Type u_3} {d : Type u_4}\n  {r : Type u_5} [CommRing K] [Fintype r] (B : Matrix d r K) (C : J → Matrix r d K) (s : K) (j : J) :\n  s • (B * C j) = B * s • C j",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.Returns.value_prefix",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "MarkedReturns",
+      "file": "formal/SpectralCertificates/MarkedReturns.lean",
+      "lines": [
+        69,
+        71
+      ],
+      "statement_review": "A nominal prefix followed by a tagged word evaluates to the product of the separate evaluations in their written order.",
+      "elaborated_type": "SpectralCertificates.Returns.value_prefix.{u_1, u_2, u_3, u_4, u_5} {α : Type u_1} {J : Type u_2} {K : Type u_3}\n  {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r] (T : α → Matrix d d K)\n  (B : Matrix d r K) (C : J → Matrix r d K) (u : List α) (w : List (α ⊕ J)) :\n  SpectralCertificates.Returns.wordValue (SpectralCertificates.Returns.letter T B C) (List.map Sum.inl u ++ w) =\n    SpectralCertificates.Returns.wordValue T u *\n      SpectralCertificates.Returns.wordValue (SpectralCertificates.Returns.letter T B C) w",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Returns.letter",
+        "SpectralCertificates.Returns.wordValue"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Returns.exactSet_zero",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "MarkedReturns",
+      "file": "formal/SpectralCertificates/MarkedReturns.lean",
+      "lines": [
+        73,
+        82
+      ],
+      "statement_review": "The values attained by words with exactly zero marks are precisely the nominal word values.",
+      "elaborated_type": "SpectralCertificates.Returns.exactSet_zero.{u_1, u_2, u_3, u_4, u_5} {α : Type u_1} {J : Type u_2} {K : Type u_3}\n  {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r] (T : α → Matrix d d K)\n  (B : Matrix d r K) (C : J → Matrix r d K) :\n  SpectralCertificates.Returns.exactSet T B C 0 = SpectralCertificates.Returns.nominalSet T",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Returns.exactSet",
+        "SpectralCertificates.Returns.letter",
+        "SpectralCertificates.Returns.marks",
+        "SpectralCertificates.Returns.marks_prefix",
+        "SpectralCertificates.Returns.no_mark_split",
+        "SpectralCertificates.Returns.nominalSet",
+        "SpectralCertificates.Returns.wordValue"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Returns.exactSet_succ",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "MarkedReturns",
+      "file": "formal/SpectralCertificates/MarkedReturns.lean",
+      "lines": [
+        86,
+        103
+      ],
+      "statement_review": "An operator attained with n+1 marks is exactly a product of a nominal word, the common matrix B, one actual row factor C_j, and an actual n-mark suffix. Both inclusions use actual words.",
+      "elaborated_type": "SpectralCertificates.Returns.exactSet_succ.{u_1, u_2, u_3, u_4, u_5} {α : Type u_1} {J : Type u_2} {K : Type u_3}\n  {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r] (T : α → Matrix d d K)\n  (B : Matrix d r K) (C : J → Matrix r d K) (n : ℕ) :\n  SpectralCertificates.Returns.exactSet T B C (n + 1) =\n    SpectralCertificates.Compression.rawProd\n      (SpectralCertificates.Compression.rawProd (SpectralCertificates.Returns.nominalSet T) {B})\n      (SpectralCertificates.Compression.rawProd (Set.range C) (SpectralCertificates.Returns.exactSet T B C n))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.rawProd",
+        "SpectralCertificates.Returns.exactSet",
+        "SpectralCertificates.Returns.first_mark_split",
+        "SpectralCertificates.Returns.letter",
+        "SpectralCertificates.Returns.marks",
+        "SpectralCertificates.Returns.marks_prefix",
+        "SpectralCertificates.Returns.nominalSet",
+        "SpectralCertificates.Returns.value_prefix",
+        "SpectralCertificates.Returns.wordValue"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Returns.exactModule_zero",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "MarkedReturns",
+      "file": "formal/SpectralCertificates/MarkedReturns.lean",
+      "lines": [
+        115,
+        116
+      ],
+      "statement_review": "The module generated by zero-mark words equals the entire nominal word module N.",
+      "elaborated_type": "SpectralCertificates.Returns.exactModule_zero.{u_1, u_2, u_3, u_4, u_5, u_6} {α : Type u_1} {J : Type u_2}\n  {K : Type u_3} {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r]\n  (T : α → Matrix d d K) (B : Matrix d r K) (C : J → Matrix r d K) (O : Type u_6) [CommRing O] [Algebra O K] :\n  SpectralCertificates.Returns.exactModule T B C O 0 = SpectralCertificates.Returns.nominal T O",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Returns.exactModule",
+        "SpectralCertificates.Returns.exactSet",
+        "SpectralCertificates.Returns.exactSet_zero",
+        "SpectralCertificates.Returns.nominal",
+        "SpectralCertificates.Returns.nominalSet"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Returns.exactModule_succ",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "MarkedReturns",
+      "file": "formal/SpectralCertificates/MarkedReturns.lean",
+      "lines": [
+        118,
+        120
+      ],
+      "statement_review": "The module generated by words with n+1 marks equals the product of the prefix module and D times the n-mark module.",
+      "elaborated_type": "SpectralCertificates.Returns.exactModule_succ.{u_1, u_2, u_3, u_4, u_5, u_6} {α : Type u_1} {J : Type u_2}\n  {K : Type u_3} {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r]\n  (T : α → Matrix d d K) (B : Matrix d r K) (C : J → Matrix r d K) (O : Type u_6) [CommRing O] [Algebra O K] (n : ℕ) :\n  SpectralCertificates.Returns.exactModule T B C O (n + 1) =\n    SpectralCertificates.Compression.spanProduct (SpectralCertificates.Returns.prefixModule T B O)\n      (SpectralCertificates.Returns.tailModule T B C O n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.rawProd",
+        "SpectralCertificates.Compression.spanProduct",
+        "SpectralCertificates.Compression.spanProduct_span",
+        "SpectralCertificates.Returns.exactModule",
+        "SpectralCertificates.Returns.exactSet",
+        "SpectralCertificates.Returns.exactSet_succ",
+        "SpectralCertificates.Returns.nominalSet",
+        "SpectralCertificates.Returns.prefixModule",
+        "SpectralCertificates.Returns.tailModule"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Returns.tailModule_power",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "MarkedReturns",
+      "file": "formal/SpectralCertificates/MarkedReturns.lean",
+      "lines": [
+        124,
+        137
+      ],
+      "statement_review": "Left multiplying the n-mark module by D gives H^n Q for every n, including zero.",
+      "elaborated_type": "SpectralCertificates.Returns.tailModule_power.{u_1, u_2, u_3, u_4, u_5, u_6} {α : Type u_1} {J : Type u_2}\n  {K : Type u_3} {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r]\n  (T : α → Matrix d d K) (B : Matrix d r K) (C : J → Matrix r d K) (O : Type u_6) [CommRing O] [Algebra O K]\n  [DecidableEq r] (n : ℕ) :\n  SpectralCertificates.Returns.tailModule T B C O n =\n    SpectralCertificates.Compression.spanProduct (SpectralCertificates.Returns.returnModule T B C O ^ n)\n      (SpectralCertificates.Returns.suffixModule T C O)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.spanProduct",
+        "SpectralCertificates.Compression.spanProduct_assoc",
+        "SpectralCertificates.Compression.spanProduct_one_left",
+        "SpectralCertificates.Compression.spanProduct_square",
+        "SpectralCertificates.Returns.errors",
+        "SpectralCertificates.Returns.exactModule",
+        "SpectralCertificates.Returns.exactModule_succ",
+        "SpectralCertificates.Returns.exactModule_zero",
+        "SpectralCertificates.Returns.nominal",
+        "SpectralCertificates.Returns.prefixModule",
+        "SpectralCertificates.Returns.returnModule",
+        "SpectralCertificates.Returns.suffixModule",
+        "SpectralCertificates.Returns.tailModule"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Returns.marked_word_module",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "MarkedReturns",
+      "file": "formal/SpectralCertificates/MarkedReturns.lean",
+      "lines": [
+        140,
+        143
+      ],
+      "statement_review": "The full ambient O-module generated by actual augmented words with exactly n+1 marks is P H^n Q for every n≥0.",
+      "elaborated_type": "SpectralCertificates.Returns.marked_word_module.{u_1, u_2, u_3, u_4, u_5, u_6} {α : Type u_1} {J : Type u_2}\n  {K : Type u_3} {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r]\n  (T : α → Matrix d d K) (B : Matrix d r K) (C : J → Matrix r d K) (O : Type u_6) [CommRing O] [Algebra O K]\n  [DecidableEq r] (n : ℕ) :\n  SpectralCertificates.Returns.exactModule T B C O (n + 1) =\n    SpectralCertificates.Compression.spanProduct\n      (SpectralCertificates.Compression.spanProduct (SpectralCertificates.Returns.prefixModule T B O)\n        (SpectralCertificates.Returns.returnModule T B C O ^ n))\n      (SpectralCertificates.Returns.suffixModule T C O)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.spanProduct",
+        "SpectralCertificates.Compression.spanProduct_assoc",
+        "SpectralCertificates.Returns.exactModule",
+        "SpectralCertificates.Returns.exactModule_succ",
+        "SpectralCertificates.Returns.prefixModule",
+        "SpectralCertificates.Returns.returnModule",
+        "SpectralCertificates.Returns.suffixModule",
+        "SpectralCertificates.Returns.tailModule",
+        "SpectralCertificates.Returns.tailModule_power"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Returns.all_word_module",
+      "contract_ids": [
+        "FI.01"
+      ],
+      "group": "MarkedReturns",
+      "file": "formal/SpectralCertificates/MarkedReturns.lean",
+      "lines": [
+        147,
+        165
+      ],
+      "statement_review": "The O-span of all actual augmented words equals the module sum N + P (sum over n≥0 of H^n) Q. The star uses finite algebraic sums.",
+      "elaborated_type": "SpectralCertificates.Returns.all_word_module.{u_1, u_2, u_3, u_4, u_5, u_6} {α : Type u_1} {J : Type u_2} {K : Type u_3}\n  {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r] (T : α → Matrix d d K)\n  (B : Matrix d r K) (C : J → Matrix r d K) (O : Type u_6) [CommRing O] [Algebra O K] [DecidableEq r] :\n  Submodule.span O (Set.range (SpectralCertificates.Returns.wordValue (SpectralCertificates.Returns.letter T B C))) =\n    SpectralCertificates.Returns.nominal T O ⊔\n      SpectralCertificates.Compression.spanProduct\n        (SpectralCertificates.Compression.spanProduct (SpectralCertificates.Returns.prefixModule T B O)\n          (⨆ n, SpectralCertificates.Returns.returnModule T B C O ^ n))\n        (SpectralCertificates.Returns.suffixModule T C O)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.spanProduct",
+        "SpectralCertificates.Compression.spanProduct_iSup_left",
+        "SpectralCertificates.Compression.spanProduct_iSup_right",
+        "SpectralCertificates.Returns.exactModule",
+        "SpectralCertificates.Returns.exactModule_zero",
+        "SpectralCertificates.Returns.exactSet",
+        "SpectralCertificates.Returns.letter",
+        "SpectralCertificates.Returns.marked_word_module",
+        "SpectralCertificates.Returns.marks",
+        "SpectralCertificates.Returns.nominal",
+        "SpectralCertificates.Returns.prefixModule",
+        "SpectralCertificates.Returns.returnModule",
+        "SpectralCertificates.Returns.suffixModule",
+        "SpectralCertificates.Returns.wordValue"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Historical.no_path_mass",
+      "contract_ids": [
+        "AU.A",
+        "GS.13"
+      ],
+      "group": "HistoricalCorrections",
+      "file": "formal/SpectralCertificates/HistoricalCorrections.lean",
+      "lines": [
+        10,
+        16
+      ],
+      "statement_review": "For every natural m, no rational mass lies between the lower bound 1/(m+1) and the smaller upper bound 1/(m+2).",
+      "elaborated_type": "SpectralCertificates.Historical.no_path_mass (m : ℕ) : ¬∃ w ≤ 1 / (↑m + 2), 1 / (↑m + 1) ≤ w",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.Historical.pathGain_curve",
+      "contract_ids": [
+        "AU.A",
+        "GS.13"
+      ],
+      "group": "HistoricalCorrections",
+      "file": "formal/SpectralCertificates/HistoricalCorrections.lean",
+      "lines": [
+        19,
+        28
+      ],
+      "statement_review": "For each integer M=m+1≥1 and positive rational t the two-state gain at x=t^M, y=t^(M+1) equals exactly 1/(2t).",
+      "elaborated_type": "SpectralCertificates.Historical.pathGain_curve (m : ℕ) (t : ℚ) (ht : 0 < t) :\n  SpectralCertificates.Historical.pathGain (m + 1) (t ^ (m + 1)) (t ^ (m + 2)) = 1 / (2 * t)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Historical.pathGain",
+        "SpectralCertificates.Historical.pathGain_curve._proof_1",
+        "SpectralCertificates.Historical.pathGain_curve._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Historical.pathGain_unbounded",
+      "contract_ids": [
+        "AU.A",
+        "GS.13"
+      ],
+      "group": "HistoricalCorrections",
+      "file": "formal/SpectralCertificates/HistoricalCorrections.lean",
+      "lines": [
+        32,
+        41
+      ],
+      "statement_review": "For every nonnegative rational bound B and every positive rational ε there is a parameter 0<t<ε on the stated curve whose actual gain exceeds B.",
+      "elaborated_type": "SpectralCertificates.Historical.pathGain_unbounded (m : ℕ) (B ε : ℚ) (hB : 0 ≤ B) (hε : 0 < ε) :\n  ∃ t, 0 < t ∧ t < ε ∧ B < SpectralCertificates.Historical.pathGain (m + 1) (t ^ (m + 1)) (t ^ (m + 2))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Historical.pathGain",
+        "SpectralCertificates.Historical.pathGain_curve"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Historical.restore_signed_cost",
+      "contract_ids": [
+        "AU.B",
+        "GS.03",
+        "GS.11"
+      ],
+      "group": "HistoricalCorrections",
+      "file": "formal/SpectralCertificates/HistoricalCorrections.lean",
+      "lines": [
+        52,
+        55
+      ],
+      "statement_review": "For any one-edge-per-tail choice, subtracting a fixed cost per tail and adding back the sum of the offsets gives exactly the original signed total.",
+      "elaborated_type": "SpectralCertificates.Historical.restore_signed_cost.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V]\n  (cost : V → E → ℚ) (off : V → ℚ) (choose : V → E) :\n  SpectralCertificates.Historical.selectionCost (fun i e => cost i e - off i) choose + ∑ i, off i =\n    SpectralCertificates.Historical.selectionCost cost choose",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Historical.selectionCost"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Historical.signed_gap_invariant",
+      "contract_ids": [
+        "AU.B",
+        "GS.03",
+        "GS.11"
+      ],
+      "group": "HistoricalCorrections",
+      "file": "formal/SpectralCertificates/HistoricalCorrections.lean",
+      "lines": [
+        58,
+        61
+      ],
+      "statement_review": "Per-tail normalization preserves the difference in total costs for every pair of choices, hence for any pair of feasible rooted trees on the same tails.",
+      "elaborated_type": "SpectralCertificates.Historical.signed_gap_invariant.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V]\n  (cost : V → E → ℚ) (off : V → ℚ) (f g : V → E) :\n  SpectralCertificates.Historical.selectionCost (fun i e => cost i e - off i) f -\n      SpectralCertificates.Historical.selectionCost (fun i e => cost i e - off i) g =\n    SpectralCertificates.Historical.selectionCost cost f - SpectralCertificates.Historical.selectionCost cost g",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Historical.restore_signed_cost",
+        "SpectralCertificates.Historical.selectionCost"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Historical.involution_breaker",
+      "contract_ids": [
+        "AU.C",
+        "GS.14"
+      ],
+      "group": "HistoricalCorrections",
+      "file": "formal/SpectralCertificates/HistoricalCorrections.lean",
+      "lines": [
+        66,
+        72
+      ],
+      "statement_review": "The integer diagonal involution diag(1,−1) negates the off-diagonal swap matrix by conjugation, and that swap matrix has determinant −1.",
+      "elaborated_type": "SpectralCertificates.Historical.involution_breaker :\n  let P := !![1, 0; 0, -1];\n  let S := !![0, 1; 1, 0];\n  P * P = 1 ∧ P * S * P = -S ∧ S.det = -1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
     },
     {
       "declaration": "SpectralCertificates.Fixture.fixture_bases",

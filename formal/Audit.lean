@@ -86,6 +86,115 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.Compression.direct_context_of_words
 #print axioms SpectralCertificates.Compression.direct_context_of_words
 
+#check SpectralCertificates.Switching.variants_subset_actual
+#print axioms SpectralCertificates.Switching.variants_subset_actual
+#check SpectralCertificates.Switching.letter_spans
+#print axioms SpectralCertificates.Switching.letter_spans
+#check SpectralCertificates.Switching.products_mono
+#print axioms SpectralCertificates.Switching.products_mono
+#check SpectralCertificates.Switching.products_finite
+#print axioms SpectralCertificates.Switching.products_finite
+#check SpectralCertificates.Switching.products_nonempty
+#print axioms SpectralCertificates.Switching.products_nonempty
+#check SpectralCertificates.Switching.word_span_congr
+#print axioms SpectralCertificates.Switching.word_span_congr
+#check SpectralCertificates.Switching.mem_integers
+#print axioms SpectralCertificates.Switching.mem_integers
+#check SpectralCertificates.Switching.le_entryOrder_iff
+#print axioms SpectralCertificates.Switching.le_entryOrder_iff
+#check SpectralCertificates.Switching.bounds_of_equal_spans
+#print axioms SpectralCertificates.Switching.bounds_of_equal_spans
+#check SpectralCertificates.Switching.switching_minimum
+#print axioms SpectralCertificates.Switching.switching_minimum
+#check SpectralCertificates.Switching.tag_normalization
+#print axioms SpectralCertificates.Switching.tag_normalization
+
+#check SpectralCertificates.Switching.rationalOrder_prime
+#print axioms SpectralCertificates.Switching.rationalOrder_prime
+#check SpectralCertificates.Switching.unit_power_value
+#print axioms SpectralCertificates.Switching.unit_power_value
+#check SpectralCertificates.Switching.parent_and_port_values
+#print axioms SpectralCertificates.Switching.parent_and_port_values
+#check SpectralCertificates.Switching.entryOrder_eq_top
+#print axioms SpectralCertificates.Switching.entryOrder_eq_top
+#check SpectralCertificates.Switching.scale_actual
+#print axioms SpectralCertificates.Switching.scale_actual
+#check SpectralCertificates.Switching.scale_products
+#print axioms SpectralCertificates.Switching.scale_products
+#check SpectralCertificates.Switching.switching_minimum_between
+#print axioms SpectralCertificates.Switching.switching_minimum_between
+#check SpectralCertificates.Switching.restricted_between
+#print axioms SpectralCertificates.Switching.restricted_between
+#check SpectralCertificates.Switching.scale_restricted
+#print axioms SpectralCertificates.Switching.scale_restricted
+#check SpectralCertificates.Switching.normalize_rankOne
+#print axioms SpectralCertificates.Switching.normalize_rankOne
+#check SpectralCertificates.Switching.tagged_rankOne_minimum
+#print axioms SpectralCertificates.Switching.tagged_rankOne_minimum
+#check SpectralCertificates.Switching.uniform_bounds_between
+#print axioms SpectralCertificates.Switching.uniform_bounds_between
+#check SpectralCertificates.Switching.branch_replacement
+#print axioms SpectralCertificates.Switching.branch_replacement
+#check SpectralCertificates.Switching.replace_marked_word
+#print axioms SpectralCertificates.Switching.replace_marked_word
+#check SpectralCertificates.Switching.tied_choice_breaker
+#print axioms SpectralCertificates.Switching.tied_choice_breaker
+
+#check SpectralCertificates.Compression.spanProduct_eq_map₂
+#print axioms SpectralCertificates.Compression.spanProduct_eq_map₂
+#check SpectralCertificates.Compression.spanProduct_span
+#print axioms SpectralCertificates.Compression.spanProduct_span
+#check SpectralCertificates.Compression.rawProd_assoc
+#print axioms SpectralCertificates.Compression.rawProd_assoc
+#check SpectralCertificates.Compression.spanProduct_assoc
+#print axioms SpectralCertificates.Compression.spanProduct_assoc
+#check SpectralCertificates.Compression.spanProduct_iSup_left
+#print axioms SpectralCertificates.Compression.spanProduct_iSup_left
+#check SpectralCertificates.Compression.spanProduct_iSup_right
+#print axioms SpectralCertificates.Compression.spanProduct_iSup_right
+#check SpectralCertificates.Compression.spanProduct_one_left
+#print axioms SpectralCertificates.Compression.spanProduct_one_left
+#check SpectralCertificates.Compression.spanProduct_square
+#print axioms SpectralCertificates.Compression.spanProduct_square
+
+#check SpectralCertificates.Returns.marks_prefix
+#print axioms SpectralCertificates.Returns.marks_prefix
+#check SpectralCertificates.Returns.no_mark_split
+#print axioms SpectralCertificates.Returns.no_mark_split
+#check SpectralCertificates.Returns.first_mark_split
+#print axioms SpectralCertificates.Returns.first_mark_split
+#check SpectralCertificates.Returns.scaled_factor
+#print axioms SpectralCertificates.Returns.scaled_factor
+#check SpectralCertificates.Returns.value_prefix
+#print axioms SpectralCertificates.Returns.value_prefix
+#check SpectralCertificates.Returns.exactSet_zero
+#print axioms SpectralCertificates.Returns.exactSet_zero
+#check SpectralCertificates.Returns.exactSet_succ
+#print axioms SpectralCertificates.Returns.exactSet_succ
+#check SpectralCertificates.Returns.exactModule_zero
+#print axioms SpectralCertificates.Returns.exactModule_zero
+#check SpectralCertificates.Returns.exactModule_succ
+#print axioms SpectralCertificates.Returns.exactModule_succ
+#check SpectralCertificates.Returns.tailModule_power
+#print axioms SpectralCertificates.Returns.tailModule_power
+#check SpectralCertificates.Returns.marked_word_module
+#print axioms SpectralCertificates.Returns.marked_word_module
+#check SpectralCertificates.Returns.all_word_module
+#print axioms SpectralCertificates.Returns.all_word_module
+
+#check SpectralCertificates.Historical.no_path_mass
+#print axioms SpectralCertificates.Historical.no_path_mass
+#check SpectralCertificates.Historical.pathGain_curve
+#print axioms SpectralCertificates.Historical.pathGain_curve
+#check SpectralCertificates.Historical.pathGain_unbounded
+#print axioms SpectralCertificates.Historical.pathGain_unbounded
+#check SpectralCertificates.Historical.restore_signed_cost
+#print axioms SpectralCertificates.Historical.restore_signed_cost
+#check SpectralCertificates.Historical.signed_gap_invariant
+#print axioms SpectralCertificates.Historical.signed_gap_invariant
+#check SpectralCertificates.Historical.involution_breaker
+#print axioms SpectralCertificates.Historical.involution_breaker
+
 open Lean in
 run_cmd
   let header := (← getEnv).header
