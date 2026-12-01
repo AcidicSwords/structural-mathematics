@@ -591,6 +591,39 @@
         "research/relational_reconstruction/src/reconstruct.py"
       ],
       "boundaries": "The word and contextual conclusions are p-adic. The Jordan calculation distinguishes full-state and scalar repetition, and period existence does not give a polynomial search bound. The Python lookup consumes the scalar table of the producing run."
+    },
+    "PermutationAverage": {
+      "coverage": "Identifies the weighted symmetric recurrence with an average over actual permutations, derives it from a commutative coefficient polynomial, and clears all factorials integrally before modular reduction.",
+      "boundaries": "Operation counts refer to the explicit coefficient and symmetric recurrences. Running time, hash-table costs and bit complexity of the historical Python implementation remain separate.",
+      "implementation": [
+        "formal/SpectralCertificates/PermutationAverage.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/PermutationAverage.lean",
+        "research/relational_reconstruction/src/reconstruct.py"
+      ]
+    },
+    "MatrixUnitPaths": {
+      "coverage": "Computes every sparse matrix-unit term of the original scalar-diagonal triangular family and proves which incomplete edge collections can be pruned.",
+      "boundaries": "The path formula assumes strict upper units and a scalar diagonal for each input. A disconnected intermediate subset can become connected after adding a later edge.",
+      "implementation": [
+        "formal/SpectralCertificates/MatrixUnitPaths.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/MatrixUnitPaths.lean",
+        "research/relational_reconstruction/src/reconstruct.py"
+      ]
+    },
+    "TensorMoments": {
+      "coverage": "Identifies each actual word observation in the tensor power and proves the mD nilpotence bound needed for the moment formula.",
+      "boundaries": "The moment identity is exact for every fixed m. The dimension of the tensor representation and the number of arithmetic operations may grow with m.",
+      "implementation": [
+        "formal/SpectralCertificates/TensorMoments.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/TensorMoments.lean",
+        "research/relational_reconstruction/src/reconstruct.py"
+      ]
     }
   },
   "theorems": {
@@ -5541,6 +5574,251 @@
         "RR.06"
       ],
       "statement": "Under full reachability, full suffix rank and a nonzero marked layer at intrinsic dimension, the valuations of the original row content and mixed gcd have a common eventual affine law at the actual nonnegative rational slope."
+    },
+    "SpectralCertificates.PermutationAverage.symProduct_zero": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "The empty multiset of deviations gives the multiplicative identity."
+    },
+    "SpectralCertificates.PermutationAverage.symProduct_first": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "For nonempty multiplicities the exact first-factor weight is the number of occurrences of that type divided by the total number of occurrences."
+    },
+    "SpectralCertificates.PermutationAverage.average_eq_symProduct": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Symmetrization of an actual labelled tuple equals the value of the multiset recurrence, even in a noncommutative rational algebra."
+    },
+    "SpectralCertificates.PermutationAverage.average_distinct_orders": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Uniform averaging over labelled permutations agrees with uniform averaging over distinct type words, including repeated labels."
+    },
+    "SpectralCertificates.PermutationAverage.symProduct_cons_scalar": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Adding a central rational scalar factor multiplies the symmetrized value by that scalar, including zero."
+    },
+    "SpectralCertificates.PermutationAverage.average_optional": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Ignoring the unselected identity slots leaves the uniform average of the selected labelled factors."
+    },
+    "SpectralCertificates.PermutationAverage.symProduct_above_degree": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "The symmetrized term vanishes when its multiset cardinality exceeds the nilpotence degree of the ordered factors."
+    },
+    "SpectralCertificates.PermutationAverage.coefficient_update": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "One scalar coefficient and the h allowed predecessor indices determine each updated polynomial coefficient."
+    },
+    "SpectralCertificates.PermutationAverage.coefficient_table_size": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Stars and bars gives exactly binom(h+D,D) indices and n(h+1)binom(h+D,D) possible terms in a full dense coefficient schedule."
+    },
+    "SpectralCertificates.PermutationAverage.permutation_chart": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "The average of the actual ordered factors equals the sum of the ordinary polynomial coefficients times the symmetrized products at their exponent multisets."
+    },
+    "SpectralCertificates.PermutationAverage.truncate_mul": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Truncating after any partial multiplication preserves every coefficient of degree at most D in every later product."
+    },
+    "SpectralCertificates.PermutationAverage.truncated_product_exact": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "One-pass multiplication with truncation after each factor gives exactly the low-degree part of the full polynomial product."
+    },
+    "SpectralCertificates.PermutationAverage.nilpotent_permutation_chart": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Nilpotence at length D+1 reduces the exact uniformly labelled permutation average to coefficients of degree at most D."
+    },
+    "SpectralCertificates.PermutationAverage.streamed_permutation_chart": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Reading the actual polynomial table truncated after each original factor gives the exact average over every labelled permutation."
+    },
+    "SpectralCertificates.PermutationAverage.selected_integer_sum": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Every order of k selected distinct labels occurs exactly n!/k! times inside the unnormalized integer matrix sum with identity in the other slots."
+    },
+    "SpectralCertificates.PermutationAverage.integer_permutation_sum": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "A scalar-plus-matrix family has an exact integer subset expansion with complement scalar product and natural multiplicity n!/k!."
+    },
+    "SpectralCertificates.PermutationAverage.modular_permutation_sum": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Reduction of the unnormalized integer sum works for every modulus, including moduli that divide the factorials."
+    },
+    "SpectralCertificates.PermutationAverage.modular_average_obstruction": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "The two opposed integer matrix units have permutation sum I and rational mean I/2, with no modular half of their sum over ZMod 2."
+    },
+    "SpectralCertificates.PermutationAverage.nilpotent_modular_obstruction": {
+      "module": "PermutationAverage",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "The length-three-nilpotent family E12,E23 has permutation sum E13 and no matrix half over ZMod 2."
+    },
+    "SpectralCertificates.MatrixUnitPaths.path_product": {
+      "module": "MatrixUnitPaths",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "The actual ordered product of strictly upper matrix units is the endpoint unit on a chain and zero on a broken nonempty chain."
+    },
+    "SpectralCertificates.MatrixUnitPaths.nonzero_path_iff": {
+      "module": "MatrixUnitPaths",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "At positive length an ordered unit product is nonzero exactly when consecutive endpoints match."
+    },
+    "SpectralCertificates.MatrixUnitPaths.unique_path_order": {
+      "module": "MatrixUnitPaths",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Every successful ordering of labelled strictly rising edges is the unique ordering sorted by its tails."
+    },
+    "SpectralCertificates.MatrixUnitPaths.path_average": {
+      "module": "MatrixUnitPaths",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "The symmetric coefficient of a multiset of labelled edges is the sorted path value divided by its exact factorial."
+    },
+    "SpectralCertificates.MatrixUnitPaths.path_coefficient": {
+      "module": "MatrixUnitPaths",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "A successful positive-length path contributes its first-to-last matrix unit divided by the number of labelled permutations."
+    },
+    "SpectralCertificates.MatrixUnitPaths.empty_path_average": {
+      "module": "MatrixUnitPaths",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "The empty path has the identity as its symmetric coefficient."
+    },
+    "SpectralCertificates.MatrixUnitPaths.path_support": {
+      "module": "MatrixUnitPaths",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "A positive-length multiset has a nonzero symmetric matrix coefficient exactly when exactly one labelled path order exists."
+    },
+    "SpectralCertificates.MatrixUnitPaths.disconnected_path_zero": {
+      "module": "MatrixUnitPaths",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "A fully disconnected set of edges separated by a cut has zero symmetrized contribution."
+    },
+    "SpectralCertificates.MatrixUnitPaths.subfamily_pruning": {
+      "module": "MatrixUnitPaths",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Repeated heads or tails in any selected subfamily, or a size above a proven support-path bound, force the complete coefficient to vanish."
+    },
+    "SpectralCertificates.MatrixUnitPaths.strict_path_length": {
+      "module": "MatrixUnitPaths",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Every strictly rising chain uses at most d−1 edges in d coordinates."
+    },
+    "SpectralCertificates.MatrixUnitPaths.duplicate_endpoint_zero": {
+      "module": "MatrixUnitPaths",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "A repeated head or a repeated tail in any retained subfamily kills every ordering of the entire tuple."
+    },
+    "SpectralCertificates.MatrixUnitPaths.disconnected_prefix_recovers": {
+      "module": "MatrixUnitPaths",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "Two disconnected partial edges have zero symmetric product by themselves, yet a later connecting edge gives exactly E03/6."
+    },
+    "SpectralCertificates.MatrixUnitPaths.scalar_diagonal_chart": {
+      "module": "MatrixUnitPaths",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "The actual entries of every rational scalar-diagonal upper triangular family give the coefficient table of its permutation average at cutoff d−1."
+    },
+    "SpectralCertificates.TensorMoments.tensor_word_moment": {
+      "module": "TensorMoments",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "The output of each original word raised to the m-th power equals the observation of its actual tuple-indexed tensor-word product."
+    },
+    "SpectralCertificates.TensorMoments.tensor_deviation_nilpotence": {
+      "module": "TensorMoments",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "When all length-D+1 products of the original deviations vanish, all products of more than mD tensor deviations vanish, including m=0 and D=0."
+    },
+    "SpectralCertificates.TensorMoments.permutation_moment_chart": {
+      "module": "TensorMoments",
+      "contracts": [
+        "RR.07"
+      ],
+      "statement": "The original m-th moment of the scalar word observations is exactly a linear readout of the degree-mD truncated commutative coefficient chart."
     }
   }
 }

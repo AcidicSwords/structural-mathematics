@@ -44,3 +44,6 @@ import SpectralCertificates.InteractionCollapse
 import SpectralCertificates.BlockLattice
 import SpectralCertificates.FiniteResidueProfile
 import SpectralCertificates.ValuationProfile
+import SpectralCertificates.PermutationAverage
+import SpectralCertificates.MatrixUnitPaths
+import SpectralCertificates.TensorMoments

@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 672 named Lean theorems mapped to 52 records. A fresh Lean environment rechecked 3742 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 707 named Lean theorems mapped to 53 records. A fresh Lean environment rechecked 3928 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-31 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+32 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -132,9 +132,10 @@ Checked proofs include [common_period_at_precision](../formal/SpectralCertificat
 
 ### RR.07 · Aggregate the full permutation space through a finite symmetric coefficient chart
 
-**Source only.** Prove that the symmetric coefficient chart aggregates exactly the permutation statistic in the source.
+**Principal statement checked.** The full labelled permutation formula, symmetric first-factor recurrence, bounded coefficient table, and exact dense table dimensions are proved. The sparse path formula applies directly to scalar-diagonal triangular inputs, and the m-th observation moment follows at cutoff mD. Integer and modular sums use exact natural factorial quotients. These arithmetic identities do not certify the runtime or bit complexity of SymPy. The original reference accepts nonempty input and checks rationality of tensor factors after lifting.
 
 [Written statement and proof, lines 125–145](../research/relational_reconstruction/math/THEORY.md?plain=1#L125-L145)
+Checked proofs include [nilpotent_permutation_chart](../formal/SpectralCertificates/PermutationAverage.lean#L463) · [streamed_permutation_chart](../formal/SpectralCertificates/PermutationAverage.lean#L480) · [modular_permutation_sum](../formal/SpectralCertificates/PermutationAverage.lean#L593) · [scalar_diagonal_chart](../formal/SpectralCertificates/MatrixUnitPaths.lean#L291) · [permutation_moment_chart](../formal/SpectralCertificates/TensorMoments.lean#L178).
 
 ### RR.08 · Boundaries of reconstruction and complexity
 

@@ -5396,7 +5396,275 @@ SpectralCertificates.ValuationProfile.contextual_affine_periodic.{u_1, u_2} {α 
 'SpectralCertificates.ValuationProfile.contextual_affine_periodic' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Kernel replay passed for 3742 project declarations over the pinned Mathlib.
+SpectralCertificates.PermutationAverage.symProduct_zero.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A] [Algebra ℚ A]
+  [DecidableEq J] (E : J → A) : SpectralCertificates.PermutationAverage.symProduct E 0 = 1
+'SpectralCertificates.PermutationAverage.symProduct_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PermutationAverage.symProduct_first.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A] [Algebra ℚ A]
+  [DecidableEq J] (E : J → A) {s : Multiset J} (h : s ≠ 0) :
+  SpectralCertificates.PermutationAverage.symProduct E s =
+    ∑ j ∈ s.toFinset,
+      (↑(Multiset.count j s) / ↑s.card) • (E j * SpectralCertificates.PermutationAverage.symProduct E (s.erase j))
+'SpectralCertificates.PermutationAverage.symProduct_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PermutationAverage.average_eq_symProduct.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]
+  [Algebra ℚ A] [DecidableEq J] (E : J → A) {n : ℕ} (v : Fin n → J) :
+  (SpectralCertificates.PermutationAverage.average fun i => E (v i)) =
+    SpectralCertificates.PermutationAverage.symProduct E (SpectralCertificates.PermutationAverage.multiplicities v)
+'SpectralCertificates.PermutationAverage.average_eq_symProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PermutationAverage.average_distinct_orders.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]
+  [Algebra ℚ A] [DecidableEq J] (E : J → A) {n : ℕ} (v : Fin n → J) :
+  (SpectralCertificates.PermutationAverage.average fun i => E (v i)) =
+    (↑(SpectralCertificates.PermutationAverage.distinctOrders v).card)⁻¹ •
+      ∑ u ∈ SpectralCertificates.PermutationAverage.distinctOrders v, (List.ofFn fun i => E (u i)).prod
+'SpectralCertificates.PermutationAverage.average_distinct_orders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PermutationAverage.symProduct_cons_scalar.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]
+  [Algebra ℚ A] [DecidableEq J] (E : J → A) (a : J) (q : ℚ) (ha : E a = (algebraMap ℚ A) q) (s : Multiset J) :
+  SpectralCertificates.PermutationAverage.symProduct E (a ::ₘ s) =
+    q • SpectralCertificates.PermutationAverage.symProduct E s
+'SpectralCertificates.PermutationAverage.symProduct_cons_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PermutationAverage.average_optional.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A] [Algebra ℚ A]
+  [DecidableEq J] (E : J → A) {n : ℕ} (v : Fin n → Option J) :
+  (SpectralCertificates.PermutationAverage.average fun i => (v i).elim 1 E) =
+    SpectralCertificates.PermutationAverage.symProduct E
+      (Multiset.filterMap id (SpectralCertificates.PermutationAverage.multiplicities v))
+'SpectralCertificates.PermutationAverage.average_optional' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PermutationAverage.symProduct_above_degree.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]
+  [Algebra ℚ A] [DecidableEq J] (E : J → A) (D : ℕ) (nil : ∀ (w : List J), D < w.length → (List.map E w).prod = 0)
+  (s : Multiset J) (hs : D < s.card) : SpectralCertificates.PermutationAverage.symProduct E s = 0
+'SpectralCertificates.PermutationAverage.symProduct_above_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PermutationAverage.coefficient_update.{u_2} {J : Type u_2} [Fintype J] [DecidableEq J]
+  (P : MvPolynomial J ℚ) (a : ℚ) (b : J → ℚ) (m : J →₀ ℕ) :
+  MvPolynomial.coeff m (P * (MvPolynomial.C a + ∑ j, MvPolynomial.C (b j) * MvPolynomial.X j)) =
+    a * MvPolynomial.coeff m P + ∑ j, if j ∈ m.support then b j * MvPolynomial.coeff (m - fun₀ | j => 1) P else 0
+'SpectralCertificates.PermutationAverage.coefficient_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PermutationAverage.coefficient_table_size.{u_3} (J : Type u_3) [Fintype J] (D n : ℕ) :
+  let K := { m // (Finsupp.toMultiset m).card ≤ D };
+  Nat.card K = (Fintype.card J + D).choose D ∧
+    Nat.card (Fin n × K × Option J) = n * (Fintype.card J + D).choose D * (Fintype.card J + 1)
+'SpectralCertificates.PermutationAverage.coefficient_table_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PermutationAverage.permutation_chart.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]
+  [Algebra ℚ A] [Fintype J] {n : ℕ} [DecidableEq J] (a : Fin n → ℚ) (b : Fin n → J → ℚ) (E : J → A) :
+  (SpectralCertificates.PermutationAverage.average fun i => a i • 1 + ∑ j, b i j • E j) =
+    ∑ m ∈ (SpectralCertificates.PermutationAverage.coefficientChart a b).support,
+      MvPolynomial.coeff m (SpectralCertificates.PermutationAverage.coefficientChart a b) •
+        SpectralCertificates.PermutationAverage.symProduct E (Finsupp.toMultiset m)
+'SpectralCertificates.PermutationAverage.permutation_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PermutationAverage.truncate_mul.{u_2} {J : Type u_2} (D : ℕ) (P Q : MvPolynomial J ℚ) :
+  SpectralCertificates.PermutationAverage.truncate D (SpectralCertificates.PermutationAverage.truncate D P * Q) =
+    SpectralCertificates.PermutationAverage.truncate D (P * Q)
+'SpectralCertificates.PermutationAverage.truncate_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PermutationAverage.truncated_product_exact.{u_2} {J : Type u_2} (D : ℕ)
+  (factors : List (MvPolynomial J ℚ)) :
+  SpectralCertificates.PermutationAverage.truncatedProduct D factors =
+    SpectralCertificates.PermutationAverage.truncate D factors.prod
+'SpectralCertificates.PermutationAverage.truncated_product_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PermutationAverage.nilpotent_permutation_chart.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]
+  [Algebra ℚ A] [Fintype J] {n : ℕ} [DecidableEq J] (a : Fin n → ℚ) (b : Fin n → J → ℚ) (E : J → A) (D : ℕ)
+  (nil : ∀ (w : List J), w.length = D + 1 → (List.map E w).prod = 0) :
+  let P := SpectralCertificates.PermutationAverage.coefficientChart a b;
+  (SpectralCertificates.PermutationAverage.average fun i => a i • 1 + ∑ j, b i j • E j) =
+    ∑ m ∈ {m ∈ P.support | (Finsupp.toMultiset m).card ≤ D},
+      MvPolynomial.coeff m P • SpectralCertificates.PermutationAverage.symProduct E (Finsupp.toMultiset m)
+'SpectralCertificates.PermutationAverage.nilpotent_permutation_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PermutationAverage.streamed_permutation_chart.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]
+  [Algebra ℚ A] [Fintype J] {n : ℕ} [DecidableEq J] (a : Fin n → ℚ) (b : Fin n → J → ℚ) (E : J → A) (D : ℕ)
+  (nil : ∀ (w : List J), w.length = D + 1 → (List.map E w).prod = 0) :
+  let P :=
+    SpectralCertificates.PermutationAverage.truncatedProduct D
+      (List.ofFn fun i => MvPolynomial.C (a i) + ∑ j, MvPolynomial.C (b i j) * MvPolynomial.X j);
+  (SpectralCertificates.PermutationAverage.average fun i => a i • 1 + ∑ j, b i j • E j) =
+    ∑ m ∈ P.support,
+      MvPolynomial.coeff m P • SpectralCertificates.PermutationAverage.symProduct E (Finsupp.toMultiset m)
+'SpectralCertificates.PermutationAverage.streamed_permutation_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PermutationAverage.selected_integer_sum {n d : ℕ} (E : Fin n → Matrix (Fin d) (Fin d) ℤ)
+  (S : Finset (Fin n)) :
+  SpectralCertificates.PermutationAverage.permutationSum (S.piecewise E fun x => 1) =
+    (n.factorial / S.card.factorial) •
+      SpectralCertificates.PermutationAverage.permutationSum fun i => E ((S.orderEmbOfFin ⋯) i)
+'SpectralCertificates.PermutationAverage.selected_integer_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PermutationAverage.integer_permutation_sum {n d : ℕ} (a : Fin n → ℤ)
+  (B : Fin n → Matrix (Fin d) (Fin d) ℤ) :
+  (SpectralCertificates.PermutationAverage.permutationSum fun i => a i • 1 + B i) =
+    ∑ S,
+      (∏ i ∈ Sᶜ, a i) •
+        (n.factorial / S.card.factorial) •
+          SpectralCertificates.PermutationAverage.permutationSum fun i => B ((S.orderEmbOfFin ⋯) i)
+'SpectralCertificates.PermutationAverage.integer_permutation_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PermutationAverage.modular_permutation_sum {n d : ℕ} (m : ℕ) (a : Fin n → ℤ)
+  (B : Fin n → Matrix (Fin d) (Fin d) ℤ) :
+  let h := (Int.castRingHom (ZMod m)).mapMatrix;
+  (SpectralCertificates.PermutationAverage.permutationSum fun i => a i • 1 + h (B i)) =
+    ∑ S,
+      (∏ i ∈ Sᶜ, a i) •
+        (n.factorial / S.card.factorial) •
+          SpectralCertificates.PermutationAverage.permutationSum fun i => h (B ((S.orderEmbOfFin ⋯) i))
+'SpectralCertificates.PermutationAverage.modular_permutation_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PermutationAverage.modular_average_obstruction :
+  SpectralCertificates.PermutationAverage.permutationSum (SpectralCertificates.PermutationAverage.opposedUnits ℤ) = 1 ∧
+    SpectralCertificates.PermutationAverage.average (SpectralCertificates.PermutationAverage.opposedUnits ℚ) =
+        (1 / 2) • 1 ∧
+      ¬∃ X,
+          2 • X =
+            SpectralCertificates.PermutationAverage.permutationSum
+              (SpectralCertificates.PermutationAverage.opposedUnits (ZMod 2))
+'SpectralCertificates.PermutationAverage.modular_average_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PermutationAverage.nilpotent_modular_obstruction :
+  (∀ (w : List (Fin 2)), 2 < w.length → (List.map (SpectralCertificates.PermutationAverage.chainUnits ℤ) w).prod = 0) ∧
+    SpectralCertificates.PermutationAverage.permutationSum (SpectralCertificates.PermutationAverage.chainUnits ℤ) =
+        !![0, 0, 1; 0, 0, 0; 0, 0, 0] ∧
+      ¬∃ X,
+          2 • X =
+            SpectralCertificates.PermutationAverage.permutationSum
+              (SpectralCertificates.PermutationAverage.chainUnits (ZMod 2))
+'SpectralCertificates.PermutationAverage.nilpotent_modular_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.MatrixUnitPaths.path_product {d : ℕ} (w : List (SpectralCertificates.MatrixUnitPaths.Edge d)) :
+  (List.map SpectralCertificates.MatrixUnitPaths.unit w).prod = SpectralCertificates.MatrixUnitPaths.pathValue w
+'SpectralCertificates.MatrixUnitPaths.path_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.MatrixUnitPaths.nonzero_path_iff {d : ℕ} (e : SpectralCertificates.MatrixUnitPaths.Edge d)
+  (s : List (SpectralCertificates.MatrixUnitPaths.Edge d)) :
+  (List.map SpectralCertificates.MatrixUnitPaths.unit (e :: s)).prod ≠ 0 ↔
+    SpectralCertificates.MatrixUnitPaths.Chains (e :: s)
+'SpectralCertificates.MatrixUnitPaths.nonzero_path_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.MatrixUnitPaths.unique_path_order {d n : ℕ}
+  (v : Fin n → SpectralCertificates.MatrixUnitPaths.Edge d) (σ : Equiv.Perm (Fin n))
+  (path : SpectralCertificates.MatrixUnitPaths.Chains (SpectralCertificates.MatrixUnitPaths.orderEdges v σ)) :
+  σ = SpectralCertificates.MatrixUnitPaths.sortEdges v
+'SpectralCertificates.MatrixUnitPaths.unique_path_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.MatrixUnitPaths.path_average {d n : ℕ} (v : Fin n → SpectralCertificates.MatrixUnitPaths.Edge d) :
+  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit
+      (SpectralCertificates.PermutationAverage.multiplicities v) =
+    (↑n.factorial)⁻¹ •
+      SpectralCertificates.MatrixUnitPaths.pathValue
+        (SpectralCertificates.MatrixUnitPaths.orderEdges v (SpectralCertificates.MatrixUnitPaths.sortEdges v))
+'SpectralCertificates.MatrixUnitPaths.path_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.MatrixUnitPaths.path_coefficient {d k : ℕ}
+  (v : Fin (k + 1) → SpectralCertificates.MatrixUnitPaths.Edge d) (σ : Equiv.Perm (Fin (k + 1)))
+  (path : SpectralCertificates.MatrixUnitPaths.Chains (SpectralCertificates.MatrixUnitPaths.orderEdges v σ)) :
+  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit
+      (SpectralCertificates.PermutationAverage.multiplicities v) =
+    (↑(k + 1).factorial)⁻¹ • Matrix.stdBasisMatrix (v (σ 0)).tail (v (σ (Fin.last k))).head 1
+'SpectralCertificates.MatrixUnitPaths.path_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.MatrixUnitPaths.empty_path_average {d : ℕ} :
+  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit 0 = 1
+'SpectralCertificates.MatrixUnitPaths.empty_path_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.MatrixUnitPaths.path_support {d k : ℕ}
+  (v : Fin (k + 1) → SpectralCertificates.MatrixUnitPaths.Edge d) :
+  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit
+        (SpectralCertificates.PermutationAverage.multiplicities v) ≠
+      0 ↔
+    ∃! σ, SpectralCertificates.MatrixUnitPaths.Chains (SpectralCertificates.MatrixUnitPaths.orderEdges v σ)
+'SpectralCertificates.MatrixUnitPaths.path_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.MatrixUnitPaths.disconnected_path_zero {d n : ℕ}
+  (v : Fin n → SpectralCertificates.MatrixUnitPaths.Edge d) (S : Set (Fin d))
+  (noCross : ∀ (i : Fin n), (v i).tail ∈ S ↔ (v i).head ∈ S) (inside : ∃ i, (v i).tail ∈ S)
+  (outside : ∃ j, (v j).tail ∉ S) :
+  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit
+      (SpectralCertificates.PermutationAverage.multiplicities v) =
+    0
+'SpectralCertificates.MatrixUnitPaths.disconnected_path_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.MatrixUnitPaths.subfamily_pruning {d n k : ℕ}
+  (v : Fin n → SpectralCertificates.MatrixUnitPaths.Edge d) (pick : Fin k ↪ Fin n) (L : ℕ)
+  (cap :
+    ∀ (w : List (SpectralCertificates.MatrixUnitPaths.Edge d)),
+      (∀ e ∈ w, e ∈ Set.range v) → SpectralCertificates.MatrixUnitPaths.Chains w → w.length ≤ L)
+  (bad : (¬Function.Injective fun i => (v (pick i)).tail) ∨ (¬Function.Injective fun i => (v (pick i)).head) ∨ L < k) :
+  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit
+      (SpectralCertificates.PermutationAverage.multiplicities v) =
+    0
+'SpectralCertificates.MatrixUnitPaths.subfamily_pruning' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.MatrixUnitPaths.strict_path_length {d : ℕ} (w : List (SpectralCertificates.MatrixUnitPaths.Edge d))
+  (path : SpectralCertificates.MatrixUnitPaths.Chains w) : w.length ≤ d - 1
+'SpectralCertificates.MatrixUnitPaths.strict_path_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.MatrixUnitPaths.duplicate_endpoint_zero {d n k : ℕ}
+  (v : Fin n → SpectralCertificates.MatrixUnitPaths.Edge d) (pick : Fin k ↪ Fin n)
+  (bad : (¬Function.Injective fun i => (v (pick i)).tail) ∨ ¬Function.Injective fun i => (v (pick i)).head) :
+  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit
+      (SpectralCertificates.PermutationAverage.multiplicities v) =
+    0
+'SpectralCertificates.MatrixUnitPaths.duplicate_endpoint_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.MatrixUnitPaths.disconnected_prefix_recovers :
+  let e01 := { tail := 0, head := 1, rising := ⋯ };
+  let e12 := { tail := 1, head := 2, rising := ⋯ };
+  let e23 := { tail := 2, head := 3, rising := ⋯ };
+  let subsetEdges := ![e01, e23];
+  let full := ![e01, e12, e23];
+  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit
+        (SpectralCertificates.PermutationAverage.multiplicities subsetEdges) =
+      0 ∧
+    SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit
+          (SpectralCertificates.PermutationAverage.multiplicities full) =
+        6⁻¹ • Matrix.stdBasisMatrix 0 3 1 ∧
+      SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit
+          (SpectralCertificates.PermutationAverage.multiplicities full) ≠
+        0
+'SpectralCertificates.MatrixUnitPaths.disconnected_prefix_recovers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.MatrixUnitPaths.scalar_diagonal_chart {n d : ℕ} (T : Fin n → Matrix (Fin d) (Fin d) ℚ)
+  (a : Fin n → ℚ) (diagonal : ∀ (i : Fin n) (j : Fin d), T i j j = a i)
+  (below : ∀ (i : Fin n) (u v : Fin d), v < u → T i u v = 0) :
+  let P := SpectralCertificates.PermutationAverage.coefficientChart a fun i e => T i e.tail e.head;
+  SpectralCertificates.PermutationAverage.average T =
+    ∑ q ∈ {q ∈ P.support | (Finsupp.toMultiset q).card ≤ d - 1},
+      MvPolynomial.coeff q P •
+        SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit
+          (Finsupp.toMultiset q)
+'SpectralCertificates.MatrixUnitPaths.scalar_diagonal_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.TensorMoments.tensor_word_moment.{u_1} {d : ℕ} {α : Type u_1}
+  (T : α → SpectralCertificates.TensorMoments.Mat d) (c b : Fin d → ℚ) (w : List α) (m : ℕ) :
+  SpectralCertificates.TensorMoments.tensorVector m c ⬝ᵥ
+      Matrix.mulVec (List.map (fun i => SpectralCertificates.TensorMoments.tensorPower m (T i)) w).prod
+        (SpectralCertificates.TensorMoments.tensorVector m b) =
+    (c ⬝ᵥ Matrix.mulVec (List.map T w).prod b) ^ m
+'SpectralCertificates.TensorMoments.tensor_word_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.TensorMoments.tensor_deviation_nilpotence.{u_1} {d : ℕ} {α : Type u_1} (a : α → ℚ)
+  (B : α → SpectralCertificates.TensorMoments.Mat d) (D m : ℕ)
+  (nil : ∀ (w : List α), w.length = D + 1 → (List.map B w).prod = 0) (w : List α) (len : m * D < w.length) :
+  (List.map (fun i => SpectralCertificates.TensorMoments.tensorPower m (a i • 1 + B i) - a i ^ m • 1) w).prod = 0
+'SpectralCertificates.TensorMoments.tensor_deviation_nilpotence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.TensorMoments.permutation_moment_chart {n d : ℕ} (a : Fin n → ℚ)
+  (B : Fin n → SpectralCertificates.TensorMoments.Mat d) (c b : Fin d → ℚ) (D m : ℕ)
+  (nil : ∀ (w : List (Fin n)), w.length = D + 1 → (List.map B w).prod = 0) :
+  let T := fun i => a i • 1 + B i;
+  let E := fun i => SpectralCertificates.TensorMoments.tensorPower m (T i) - a i ^ m • 1;
+  let coord := fun i j => if j = i then 1 else 0;
+  let P := SpectralCertificates.PermutationAverage.coefficientChart (fun i => a i ^ m) coord;
+  (↑n.factorial)⁻¹ * ∑ σ, (c ⬝ᵥ (SpectralCertificates.PermutationAverage.ordered T σ).mulVec b) ^ m =
+    SpectralCertificates.TensorMoments.tensorVector m c ⬝ᵥ
+      (∑ q ∈ {q ∈ P.support | (Finsupp.toMultiset q).card ≤ m * D},
+            MvPolynomial.coeff q P • SpectralCertificates.PermutationAverage.symProduct E (Finsupp.toMultiset q)).mulVec
+        (SpectralCertificates.TensorMoments.tensorVector m b)
+'SpectralCertificates.TensorMoments.permutation_moment_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 3928 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.BoundedOrbitLattice.termO._@.SpectralCertificates.BoundedOrbitLattice._hyg.51 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.1971 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.2861 []
@@ -5583,6 +5851,13 @@ project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertifica
  _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.decEqPiece.match_1._@.SpectralCertificates.HomogeneousOracle._hyg.42,
  SpectralCertificates.HomogeneousOracle.Piece,
  SpectralCertificates.HomogeneousOracle.Piece.mk]
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.decEqEdge._@.SpectralCertificates.MatrixUnitPaths._hyg.57 [_private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.decEqEdge._proof_1._@.SpectralCertificates.MatrixUnitPaths._hyg.57,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.decEqEdge._proof_2._@.SpectralCertificates.MatrixUnitPaths._hyg.57,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.decEqEdge._proof_3._@.SpectralCertificates.MatrixUnitPaths._hyg.57,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.decEqEdge._proof_4._@.SpectralCertificates.MatrixUnitPaths._hyg.57,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.decEqEdge.match_1._@.SpectralCertificates.MatrixUnitPaths._hyg.57,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk]
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._@.SpectralCertificates.ResearchCalculus._hyg.34 [_private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_1._@.SpectralCertificates.ResearchCalculus._hyg.34,
  _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_2._@.SpectralCertificates.ResearchCalculus._hyg.34,
  _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_3._@.SpectralCertificates.ResearchCalculus._hyg.34,
@@ -5941,6 +6216,18 @@ project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertifica
 project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.decEqPiece.match_1._@.SpectralCertificates.HomogeneousOracle._hyg.42 [SpectralCertificates.HomogeneousOracle.Piece,
  SpectralCertificates.HomogeneousOracle.Piece.casesOn,
  SpectralCertificates.HomogeneousOracle.Piece.mk]
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.decEqEdge._proof_1._@.SpectralCertificates.MatrixUnitPaths._hyg.57 []
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.decEqEdge._proof_2._@.SpectralCertificates.MatrixUnitPaths._hyg.57 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk]
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.decEqEdge._proof_3._@.SpectralCertificates.MatrixUnitPaths._hyg.57 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk,
+ SpectralCertificates.MatrixUnitPaths.Edge.noConfusion]
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.decEqEdge._proof_4._@.SpectralCertificates.MatrixUnitPaths._hyg.57 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk,
+ SpectralCertificates.MatrixUnitPaths.Edge.noConfusion]
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.decEqEdge.match_1._@.SpectralCertificates.MatrixUnitPaths._hyg.57 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.casesOn,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk]
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_1._@.SpectralCertificates.ResearchCalculus._hyg.34 [SpectralCertificates.ResearchCalculus.Rule,
  SpectralCertificates.ResearchCalculus.Rule.mk]
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_2._@.SpectralCertificates.ResearchCalculus._hyg.34 [SpectralCertificates.ResearchCalculus.Rule,
@@ -9472,6 +9759,179 @@ project-deps SpectralCertificates.InteractionCollapse.raw_rank_zero [SpectralCer
  SpectralCertificates.InteractionCollapse.raw_prime_classification,
  SpectralCertificates.Returns.marks,
  SpectralCertificates.InteractionCollapse.raw_rank_zero._proof_3]
+project-deps SpectralCertificates.MatrixUnitPaths.Chains [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge [SpectralCertificates.MatrixUnitPaths.Edge.mk]
+project-deps SpectralCertificates.MatrixUnitPaths.disconnected_path_zero [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge,
+ SpectralCertificates.MatrixUnitPaths.orderEdges,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.symProduct,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_without_order,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail]
+project-deps SpectralCertificates.MatrixUnitPaths.disconnected_prefix_recovers [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.disconnected_path_zero,
+ SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge,
+ SpectralCertificates.MatrixUnitPaths.orderEdges,
+ SpectralCertificates.MatrixUnitPaths.path_coefficient,
+ SpectralCertificates.MatrixUnitPaths.path_support,
+ SpectralCertificates.MatrixUnitPaths.sortEdges,
+ SpectralCertificates.MatrixUnitPaths.unique_path_order,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail]
+project-deps SpectralCertificates.MatrixUnitPaths.duplicate_endpoint_zero [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge,
+ SpectralCertificates.MatrixUnitPaths.strict_path_length,
+ SpectralCertificates.MatrixUnitPaths.subfamily_pruning,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail]
+project-deps SpectralCertificates.MatrixUnitPaths.empty_path_average [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.PermutationAverage.symProduct_zero]
+project-deps SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge [_private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.decEqEdge._@.SpectralCertificates.MatrixUnitPaths._hyg.57,
+ SpectralCertificates.MatrixUnitPaths.Edge]
+project-deps SpectralCertificates.MatrixUnitPaths.instFintypeEdge [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk,
+ SpectralCertificates.MatrixUnitPaths.Edge.rising,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.instFintypeEdge._proof_10,
+ SpectralCertificates.MatrixUnitPaths.instFintypeEdge._proof_6,
+ SpectralCertificates.MatrixUnitPaths.instFintypeEdge._proof_8]
+project-deps SpectralCertificates.MatrixUnitPaths.nonzero_path_iff [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.pathValue,
+ SpectralCertificates.MatrixUnitPaths.path_product,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_if_broken,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.pathValue._proof_5,
+ SpectralCertificates.MatrixUnitPaths.pathValue.eq_2]
+project-deps SpectralCertificates.MatrixUnitPaths.orderEdges [SpectralCertificates.MatrixUnitPaths.Edge]
+project-deps SpectralCertificates.MatrixUnitPaths.pathValue [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.pathValue._proof_5,
+ SpectralCertificates.MatrixUnitPaths.pathValue.match_1]
+project-deps SpectralCertificates.MatrixUnitPaths.path_average [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge,
+ SpectralCertificates.MatrixUnitPaths.orderEdges,
+ SpectralCertificates.MatrixUnitPaths.pathValue,
+ SpectralCertificates.MatrixUnitPaths.sortEdges,
+ SpectralCertificates.MatrixUnitPaths.unique_path_order,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.average_eq_symProduct,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.ordered,
+ SpectralCertificates.PermutationAverage.symProduct,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.ordered_value,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_if_broken,
+ SpectralCertificates.PermutationAverage.average.eq_1]
+project-deps SpectralCertificates.MatrixUnitPaths.path_coefficient [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge,
+ SpectralCertificates.MatrixUnitPaths.orderEdges,
+ SpectralCertificates.MatrixUnitPaths.pathValue,
+ SpectralCertificates.MatrixUnitPaths.path_average,
+ SpectralCertificates.MatrixUnitPaths.sortEdges,
+ SpectralCertificates.MatrixUnitPaths.unique_path_order,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.orderEdges.eq_1,
+ SpectralCertificates.MatrixUnitPaths.pathValue._proof_5,
+ SpectralCertificates.MatrixUnitPaths.pathValue.match_1]
+project-deps SpectralCertificates.MatrixUnitPaths.path_product [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.pathValue,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.pathValue._proof_5]
+project-deps SpectralCertificates.MatrixUnitPaths.path_support [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge,
+ SpectralCertificates.MatrixUnitPaths.orderEdges,
+ SpectralCertificates.MatrixUnitPaths.path_coefficient,
+ SpectralCertificates.MatrixUnitPaths.sortEdges,
+ SpectralCertificates.MatrixUnitPaths.unique_path_order,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.symProduct,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_without_order,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.path_support.match_1]
+project-deps SpectralCertificates.MatrixUnitPaths.scalar_diagonal_chart [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge,
+ SpectralCertificates.MatrixUnitPaths.instFintypeEdge,
+ SpectralCertificates.MatrixUnitPaths.pathValue,
+ SpectralCertificates.MatrixUnitPaths.path_product,
+ SpectralCertificates.MatrixUnitPaths.strict_path_length,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.coefficientChart,
+ SpectralCertificates.PermutationAverage.nilpotent_permutation_chart,
+ SpectralCertificates.PermutationAverage.symProduct,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.strict_expansion,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_if_broken,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.scalar_diagonal_chart._proof_11]
+project-deps SpectralCertificates.MatrixUnitPaths.sortEdges [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail]
+project-deps SpectralCertificates.MatrixUnitPaths.strict_path_length [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.orderEdges,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.strict_ends,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.rising,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.strict_path_length._proof_6]
+project-deps SpectralCertificates.MatrixUnitPaths.subfamily_pruning [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge,
+ SpectralCertificates.MatrixUnitPaths.orderEdges,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.symProduct,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.strict_ends,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_without_order,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.subfamily_pruning._proof_6]
+project-deps SpectralCertificates.MatrixUnitPaths.unique_path_order [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.orderEdges,
+ SpectralCertificates.MatrixUnitPaths.sortEdges,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.strict_ends,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail]
+project-deps SpectralCertificates.MatrixUnitPaths.unit [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail]
 project-deps SpectralCertificates.NormalizedDirections.Avoids [SpectralCertificates.NormalizedDirections.directions,
  SpectralCertificates.NormalizedDirections.directions._proof_9,
  SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
@@ -10232,6 +10692,103 @@ project-deps SpectralCertificates.OccurrenceFlow.supportPoints [SpectralCertific
  SpectralCertificates.OccurrenceFlow.Poly,
  SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.OccurrenceFlow.point]
+project-deps SpectralCertificates.PermutationAverage.average [SpectralCertificates.PermutationAverage.ordered]
+project-deps SpectralCertificates.PermutationAverage.average_distinct_orders [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.distinctOrders]
+project-deps SpectralCertificates.PermutationAverage.average_eq_symProduct [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.ordered,
+ SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.PermutationAverage.symProduct_zero,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.average_first,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.multiplicities_card,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.multiplicities_first,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.remaining,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.symProduct_occurrence,
+ SpectralCertificates.PermutationAverage.average_eq_symProduct._proof_4]
+project-deps SpectralCertificates.PermutationAverage.average_optional [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.average_eq_symProduct,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.PermutationAverage.symProduct_cons_scalar,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.symProduct_map,
+ SpectralCertificates.PermutationAverage.average_optional._proof_4]
+project-deps SpectralCertificates.PermutationAverage.chainUnits []
+project-deps SpectralCertificates.PermutationAverage.coefficientChart []
+project-deps SpectralCertificates.PermutationAverage.coefficient_table_size [SpectralCertificates.PermutationAverage.coefficient_table_size._proof_6,
+ SpectralCertificates.PermutationAverage.coefficient_table_size._proof_7,
+ SpectralCertificates.PermutationAverage.coefficient_table_size._proof_8]
+project-deps SpectralCertificates.PermutationAverage.coefficient_update []
+project-deps SpectralCertificates.PermutationAverage.distinctOrders []
+project-deps SpectralCertificates.PermutationAverage.integer_permutation_sum [SpectralCertificates.PermutationAverage.permutationSum,
+ SpectralCertificates.PermutationAverage.selected_integer_sum,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.integer_subset_expansion]
+project-deps SpectralCertificates.PermutationAverage.modular_average_obstruction [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.opposedUnits,
+ SpectralCertificates.PermutationAverage.permutationSum,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.opposed_sum]
+project-deps SpectralCertificates.PermutationAverage.modular_permutation_sum [SpectralCertificates.PermutationAverage.integer_permutation_sum,
+ SpectralCertificates.PermutationAverage.permutationSum,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sum_map]
+project-deps SpectralCertificates.PermutationAverage.multiplicities []
+project-deps SpectralCertificates.PermutationAverage.nilpotent_modular_obstruction [SpectralCertificates.PermutationAverage.chainUnits,
+ SpectralCertificates.PermutationAverage.permutationSum,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.two_slot_sum,
+ SpectralCertificates.PermutationAverage.nilpotent_modular_obstruction._proof_6]
+project-deps SpectralCertificates.PermutationAverage.nilpotent_permutation_chart [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.coefficientChart,
+ SpectralCertificates.PermutationAverage.permutation_chart,
+ SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.PermutationAverage.symProduct_above_degree]
+project-deps SpectralCertificates.PermutationAverage.opposedUnits []
+project-deps SpectralCertificates.PermutationAverage.ordered []
+project-deps SpectralCertificates.PermutationAverage.permutationSum [SpectralCertificates.PermutationAverage.ordered]
+project-deps SpectralCertificates.PermutationAverage.permutation_chart [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.average_optional,
+ SpectralCertificates.PermutationAverage.coefficientChart,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.symProduct,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap_source,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.choice_multiset,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.evaluation_of_choices,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.exponent]
+project-deps SpectralCertificates.PermutationAverage.selected_integer_sum [SpectralCertificates.PermutationAverage.permutationSum,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.optional_sum_rat,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sum_map]
+project-deps SpectralCertificates.PermutationAverage.streamed_permutation_chart [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.coefficientChart,
+ SpectralCertificates.PermutationAverage.nilpotent_permutation_chart,
+ SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.PermutationAverage.truncate,
+ SpectralCertificates.PermutationAverage.truncatedProduct,
+ SpectralCertificates.PermutationAverage.truncated_product_exact,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.coeff_truncate]
+project-deps SpectralCertificates.PermutationAverage.symProduct [SpectralCertificates.PermutationAverage.symProduct._proof_2,
+ SpectralCertificates.PermutationAverage.symProduct._proof_3]
+project-deps SpectralCertificates.PermutationAverage.symProduct_above_degree [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.average_eq_symProduct,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.ordered,
+ SpectralCertificates.PermutationAverage.symProduct,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.multiplicities_card,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.represented,
+ SpectralCertificates.PermutationAverage.average.eq_1]
+project-deps SpectralCertificates.PermutationAverage.symProduct_cons_scalar [SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.PermutationAverage.symProduct_zero,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.symProduct_occurrence]
+project-deps SpectralCertificates.PermutationAverage.symProduct_first [SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.PermutationAverage.symProduct.eq_1]
+project-deps SpectralCertificates.PermutationAverage.symProduct_zero [SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.PermutationAverage.symProduct.eq_1]
+project-deps SpectralCertificates.PermutationAverage.truncate []
+project-deps SpectralCertificates.PermutationAverage.truncate_mul [SpectralCertificates.PermutationAverage.truncate,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.coeff_truncate,
+ SpectralCertificates.PermutationAverage.truncate_mul._proof_6]
+project-deps SpectralCertificates.PermutationAverage.truncatedProduct [SpectralCertificates.PermutationAverage.truncate]
+project-deps SpectralCertificates.PermutationAverage.truncated_product_exact [SpectralCertificates.PermutationAverage.truncate,
+ SpectralCertificates.PermutationAverage.truncate_mul,
+ SpectralCertificates.PermutationAverage.truncatedProduct]
 project-deps SpectralCertificates.PositiveRate.CircuitBound [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.OccurrenceFlow.polynomials,
@@ -13101,6 +13658,44 @@ project-deps SpectralCertificates.TaggedDetectors.tagged_span_certificate [Spect
  SpectralCertificates.DetectorLattice.run_eq_product_column,
  SpectralCertificates.DetectorLattice.seed,
  SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.TensorMoments.Mat []
+project-deps SpectralCertificates.TensorMoments.TensorMat []
+project-deps SpectralCertificates.TensorMoments.permutation_moment_chart [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.coefficientChart,
+ SpectralCertificates.PermutationAverage.nilpotent_permutation_chart,
+ SpectralCertificates.PermutationAverage.ordered,
+ SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorPower,
+ SpectralCertificates.TensorMoments.tensorVector,
+ SpectralCertificates.TensorMoments.tensor_deviation_nilpotence,
+ SpectralCertificates.TensorMoments.tensor_word_moment,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.output,
+ SpectralCertificates.PermutationAverage.average.eq_1,
+ SpectralCertificates.TensorMoments.permutation_moment_chart._proof_3,
+ SpectralCertificates.TensorMoments.permutation_moment_chart._proof_4]
+project-deps SpectralCertificates.TensorMoments.tensorMatrix [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat]
+project-deps SpectralCertificates.TensorMoments.tensorPower [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorMatrix]
+project-deps SpectralCertificates.TensorMoments.tensorVector []
+project-deps SpectralCertificates.TensorMoments.tensor_deviation_nilpotence [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorMatrix,
+ SpectralCertificates.TensorMoments.tensorPower,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.deviation_layer,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.layer_mul,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.long_slot_zero,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotLayer,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotMonomials,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.tensor_one]
+project-deps SpectralCertificates.TensorMoments.tensor_word_moment [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorPower,
+ SpectralCertificates.TensorMoments.tensorVector,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.power_word]
 project-deps SpectralCertificates.ValuationProfile.Live [SpectralCertificates.CriticalRate.Mat]
 project-deps SpectralCertificates.ValuationProfile.affine_periodic [SpectralCertificates.BlockLattice.lattice,
  SpectralCertificates.BlockLattice.lattice_full,
@@ -15174,6 +15769,43 @@ project-deps _private.SpectralCertificates.InteractionCollapse.0.SpectralCertifi
 project-deps _private.SpectralCertificates.InteractionCollapse.0.SpectralCertificates.InteractionCollapse.zero_criterion [SpectralCertificates.ContextualInteraction.Mat,
  _private.SpectralCertificates.InteractionCollapse.0.SpectralCertificates.InteractionCollapse.entryDiv]
 project-deps _private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored [SpectralCertificates.RankTests.rank_le_iff_factor]
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.ordered_value [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.orderEdges,
+ SpectralCertificates.MatrixUnitPaths.pathValue,
+ SpectralCertificates.MatrixUnitPaths.path_product,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.PermutationAverage.ordered]
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.strict_ends [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.orderEdges,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.rising,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail]
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.strict_expansion [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.instFintypeEdge,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.MatrixUnitPaths.Edge.casesOn,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk,
+ SpectralCertificates.MatrixUnitPaths.Edge.rising,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail]
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_if_broken [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.pathValue,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.pathValue._proof_5]
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_without_order [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge,
+ SpectralCertificates.MatrixUnitPaths.orderEdges,
+ SpectralCertificates.MatrixUnitPaths.pathValue,
+ SpectralCertificates.MatrixUnitPaths.path_average,
+ SpectralCertificates.MatrixUnitPaths.sortEdges,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.symProduct,
+ _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_if_broken]
 project-deps _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.directions_ne_bot [SpectralCertificates.NormalizedDirections.Normalizes,
  SpectralCertificates.NormalizedDirections.coefficients,
  SpectralCertificates.NormalizedDirections.directions,
@@ -15694,6 +16326,80 @@ project-deps _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates
 project-deps _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.with_last [SpectralCertificates.OccurrenceFlow.Flow,
  SpectralCertificates.OccurrenceFlow.GateMass,
  _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.earlier]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap._proof_4]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap_source [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.ordered,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.average_first [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.ordered,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.remaining,
+ SpectralCertificates.PermutationAverage.average_first._proof_2,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.remaining._proof_1]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.chart_expansion [SpectralCertificates.PermutationAverage.coefficientChart,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.exponent,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.weight]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.choice_multiset [SpectralCertificates.PermutationAverage.multiplicities,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.exponent,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice.match_1]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.coeff_truncate [SpectralCertificates.PermutationAverage.truncate]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice.match_1]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.evaluation_of_choices [SpectralCertificates.PermutationAverage.coefficientChart,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.chart_expansion,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.expanded_average,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.exponent,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.readChart,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.read_monomial,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.weight]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.expanded_average [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.weight]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.exponent [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.integer_subset_expansion [SpectralCertificates.PermutationAverage.permutationSum,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sumMultilinear,
+ SpectralCertificates.PermutationAverage.integer_subset_expansion._proof_6]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.multiplicities_card [SpectralCertificates.PermutationAverage.multiplicities]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.multiplicities_first [SpectralCertificates.PermutationAverage.multiplicities,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.multiplicities_relabel,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.remaining,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.remaining._proof_1]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.multiplicities_relabel [SpectralCertificates.PermutationAverage.multiplicities]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.opposed_sum [SpectralCertificates.PermutationAverage.opposedUnits,
+ SpectralCertificates.PermutationAverage.permutationSum,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.two_slot_sum]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.optional_sum_rat [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.average_eq_symProduct,
+ SpectralCertificates.PermutationAverage.average_optional,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.ordered,
+ SpectralCertificates.PermutationAverage.permutationSum,
+ SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.PermutationAverage.average.eq_1,
+ SpectralCertificates.PermutationAverage.multiplicities.eq_1,
+ SpectralCertificates.PermutationAverage.permutationSum.eq_1]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.readChart [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.readChart._proof_5]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.read_monomial [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.readChart,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.readChart._proof_5]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.remaining [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.remaining._proof_1]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.represented [SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.multiplicities.eq_1]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sumMultilinear []
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sumMultilinear_apply [SpectralCertificates.PermutationAverage.ordered,
+ SpectralCertificates.PermutationAverage.permutationSum,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sumMultilinear]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sum_map [SpectralCertificates.PermutationAverage.ordered,
+ SpectralCertificates.PermutationAverage.permutationSum]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.symProduct_map [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.average_eq_symProduct,
+ SpectralCertificates.PermutationAverage.multiplicities,
+ SpectralCertificates.PermutationAverage.symProduct,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.represented]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.symProduct_occurrence [SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.PermutationAverage.symProduct.eq_1]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.two_slot_sum [SpectralCertificates.PermutationAverage.ordered,
+ SpectralCertificates.PermutationAverage.permutationSum]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.weight [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice.match_1]
 project-deps _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow [_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.coordinate,
  _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.direction,
  _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.lower,
@@ -16482,6 +17188,57 @@ project-deps _private.SpectralCertificates.StressAlphabet.0.SpectralCertificates
  SpectralCertificates.StressAlphabet.reduceMatrix,
  SpectralCertificates.ResidueLifting.ResidueSeparates._proof_4,
  SpectralCertificates.ResidueLifting.fieldModule._proof_1]
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.deviation_layer [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorMatrix,
+ SpectralCertificates.TensorMoments.tensorPower,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.expand_letter,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.maskTerm,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotLayer,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotMonomials,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.tensor_one]
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.expand_letter [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorMatrix,
+ SpectralCertificates.TensorMoments.tensorPower,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.maskTerm]
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.layer_mul [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorMatrix,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotLayer,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotMonomials,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.tensor_mul,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotLayer.eq_1]
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.long_slot_zero [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorMatrix,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotLayer,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotMonomials,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.long_slot_zero._proof_1]
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.maskTerm [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorMatrix]
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.output [_private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.output._proof_1,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.output._proof_2]
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.power_word [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorMatrix,
+ SpectralCertificates.TensorMoments.tensorPower,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.tensor_mul,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.tensor_one]
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotLayer [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotMonomials]
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotMonomials [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorMatrix]
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.tensor_mul [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorMatrix]
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.tensor_one [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorMatrix,
+ SpectralCertificates.TensorMoments.tensor_one._proof_1]
 project-deps _private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.basis_rows_span [SpectralCertificates.ContextualInteraction.Mat,
  SpectralCertificates.ContextualInteraction.contextualIdeal,
  SpectralCertificates.ContextualInteraction.contextual_powers,
@@ -18376,6 +19133,78 @@ project-deps SpectralCertificates.InteractionCollapse.raw_rank_zero._proof_3 [Sp
  SpectralCertificates.HankelRealization.matrixSystem,
  SpectralCertificates.HankelRealization.rowSpan,
  SpectralCertificates.HankelRealization.series]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge._sizeOf_1 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.rec]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge._sizeOf_inst [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge._sizeOf_1]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge.casesOn [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk,
+ SpectralCertificates.MatrixUnitPaths.Edge.rec]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge.head [SpectralCertificates.MatrixUnitPaths.Edge]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge.mk [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge.noConfusion [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.casesOn,
+ SpectralCertificates.MatrixUnitPaths.Edge.noConfusionType]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge.noConfusionType [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.casesOn]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge.rec [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge.recOn [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk,
+ SpectralCertificates.MatrixUnitPaths.Edge.rec]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge.rising [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge.tail [SpectralCertificates.MatrixUnitPaths.Edge]
+project-deps SpectralCertificates.MatrixUnitPaths.instFintypeEdge._proof_10 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk,
+ SpectralCertificates.MatrixUnitPaths.Edge.rising,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.instFintypeEdge._proof_9]
+project-deps SpectralCertificates.MatrixUnitPaths.instFintypeEdge._proof_6 []
+project-deps SpectralCertificates.MatrixUnitPaths.instFintypeEdge._proof_7 [SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk,
+ SpectralCertificates.MatrixUnitPaths.Edge.rising,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.instFintypeEdge._proof_6]
+project-deps SpectralCertificates.MatrixUnitPaths.instFintypeEdge._proof_8 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk,
+ SpectralCertificates.MatrixUnitPaths.Edge.rising,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.instFintypeEdge._proof_6,
+ SpectralCertificates.MatrixUnitPaths.instFintypeEdge._proof_7]
+project-deps SpectralCertificates.MatrixUnitPaths.instFintypeEdge._proof_9 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.rising,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail]
+project-deps SpectralCertificates.MatrixUnitPaths.orderEdges.eq_1 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.orderEdges]
+project-deps SpectralCertificates.MatrixUnitPaths.pathValue._proof_5 [SpectralCertificates.MatrixUnitPaths.Edge]
+project-deps SpectralCertificates.MatrixUnitPaths.pathValue.eq_1 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.pathValue]
+project-deps SpectralCertificates.MatrixUnitPaths.pathValue.eq_2 [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.pathValue,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail,
+ SpectralCertificates.MatrixUnitPaths.pathValue._proof_5]
+project-deps SpectralCertificates.MatrixUnitPaths.pathValue.match_1 [SpectralCertificates.MatrixUnitPaths.Edge]
+project-deps SpectralCertificates.MatrixUnitPaths.path_product._proof_6 []
+project-deps SpectralCertificates.MatrixUnitPaths.path_support.match_1 [SpectralCertificates.MatrixUnitPaths.Chains,
+ SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.orderEdges]
+project-deps SpectralCertificates.MatrixUnitPaths.scalar_diagonal_chart._proof_11 [SpectralCertificates.MatrixUnitPaths.Edge]
+project-deps SpectralCertificates.MatrixUnitPaths.strict_path_length._proof_6 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail]
+project-deps SpectralCertificates.MatrixUnitPaths.subfamily_pruning._proof_6 []
+project-deps SpectralCertificates.MatrixUnitPaths.unit.eq_1 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.unit,
+ SpectralCertificates.MatrixUnitPaths.Edge.head,
+ SpectralCertificates.MatrixUnitPaths.Edge.tail]
 project-deps SpectralCertificates.NormalizedDirections.directions._proof_10 [SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
 project-deps SpectralCertificates.NormalizedDirections.directions._proof_9 [SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
 project-deps SpectralCertificates.NormalizedDirections.dualRow._proof_7 []
@@ -18797,6 +19626,32 @@ project-deps SpectralCertificates.OccurrenceFlow.supportPoints.eq_1 [SpectralCer
  SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.OccurrenceFlow.point,
  SpectralCertificates.OccurrenceFlow.supportPoints]
+project-deps SpectralCertificates.PermutationAverage.average.eq_1 [SpectralCertificates.PermutationAverage.average,
+ SpectralCertificates.PermutationAverage.ordered]
+project-deps SpectralCertificates.PermutationAverage.average_eq_symProduct._proof_4 []
+project-deps SpectralCertificates.PermutationAverage.average_first._proof_2 []
+project-deps SpectralCertificates.PermutationAverage.average_optional._proof_4 []
+project-deps SpectralCertificates.PermutationAverage.coefficient_table_size._proof_6 []
+project-deps SpectralCertificates.PermutationAverage.coefficient_table_size._proof_7 []
+project-deps SpectralCertificates.PermutationAverage.coefficient_table_size._proof_8 []
+project-deps SpectralCertificates.PermutationAverage.integer_subset_expansion._proof_6 [SpectralCertificates.PermutationAverage.permutationSum,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sumMultilinear,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sumMultilinear_apply]
+project-deps SpectralCertificates.PermutationAverage.multiplicities.eq_1 [SpectralCertificates.PermutationAverage.multiplicities]
+project-deps SpectralCertificates.PermutationAverage.nilpotent_modular_obstruction._proof_6 []
+project-deps SpectralCertificates.PermutationAverage.ordered.eq_1 [SpectralCertificates.PermutationAverage.ordered]
+project-deps SpectralCertificates.PermutationAverage.permutationSum.eq_1 [SpectralCertificates.PermutationAverage.ordered,
+ SpectralCertificates.PermutationAverage.permutationSum]
+project-deps SpectralCertificates.PermutationAverage.symProduct._proof_2 []
+project-deps SpectralCertificates.PermutationAverage.symProduct._proof_3 []
+project-deps SpectralCertificates.PermutationAverage.symProduct.eq_1 [SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.PermutationAverage.symProduct.eq_def]
+project-deps SpectralCertificates.PermutationAverage.symProduct.eq_def [SpectralCertificates.PermutationAverage.symProduct,
+ SpectralCertificates.PermutationAverage.symProduct._proof_2,
+ SpectralCertificates.PermutationAverage.symProduct._proof_3]
+project-deps SpectralCertificates.PermutationAverage.truncate_mul._proof_6 []
+project-deps SpectralCertificates.PermutationAverage.truncatedProduct.eq_1 [SpectralCertificates.PermutationAverage.truncate,
+ SpectralCertificates.PermutationAverage.truncatedProduct]
 project-deps SpectralCertificates.PositiveRate.castFlow._proof_4 []
 project-deps SpectralCertificates.PositiveRate.castFlow.eq_1 [SpectralCertificates.OccurrenceFlow.GateMass,
  SpectralCertificates.PositiveRate.castFlow,
@@ -20098,6 +20953,16 @@ project-deps SpectralCertificates.TaggedDetectors.tagged.eq_1 [SpectralCertifica
  SpectralCertificates.DetectorLattice.seed,
  SpectralCertificates.TaggedDetectors.Tag,
  SpectralCertificates.TaggedDetectors.tagged]
+project-deps SpectralCertificates.TensorMoments.permutation_moment_chart._proof_3 []
+project-deps SpectralCertificates.TensorMoments.permutation_moment_chart._proof_4 []
+project-deps SpectralCertificates.TensorMoments.tensorMatrix.eq_1 [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.tensorMatrix]
+project-deps SpectralCertificates.TensorMoments.tensorPower.eq_1 [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorMatrix,
+ SpectralCertificates.TensorMoments.tensorPower]
+project-deps SpectralCertificates.TensorMoments.tensorVector.eq_1 [SpectralCertificates.TensorMoments.tensorVector]
+project-deps SpectralCertificates.TensorMoments.tensor_one._proof_1 []
 project-deps SpectralCertificates.ValuationProfile.affine_periodic._proof_13 [SpectralCertificates.BlockLattice.lattice,
  SpectralCertificates.CriticalRate.Mat,
  SpectralCertificates.ValuationProfile.ceilingFor]
@@ -20622,6 +21487,19 @@ project-deps _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates
 project-deps _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.weight._proof_6 [SpectralCertificates.OccurrenceFlow.Vector]
 project-deps _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.weight._proof_7 [SpectralCertificates.OccurrenceFlow.Vector]
 project-deps _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.weightedLogs.eq_1 [_private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.weightedLogs]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap._proof_4 []
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap.eq_1 [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap._proof_4]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice.eq_1 [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice.eq_2 [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice.match_1 []
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.readChart._proof_5 []
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.remaining._proof_1 []
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.remaining.eq_1 [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.remaining,
+ _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.remaining._proof_1]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sumMultilinear.eq_1 [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sumMultilinear]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.weight.eq_1 [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.weight]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.weight.eq_2 [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.weight]
 project-deps _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow._sizeOf_1 [_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow,
  _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.rec]
 project-deps _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow._sizeOf_inst [_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow,
@@ -20849,6 +21727,20 @@ project-deps _private.SpectralCertificates.ResearchPlanCertificate.0.SpectralCer
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_1 [SpectralCertificates.pathWeight.match_1]
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_2 [SpectralCertificates.pathWeight.match_1]
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.splitter []
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.long_slot_zero._proof_1 []
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.maskTerm.eq_1 [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ SpectralCertificates.TensorMoments.tensorMatrix,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.maskTerm]
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.output._proof_1 []
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.output._proof_2 []
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.output.eq_1 [_private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.output,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.output._proof_1,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.output._proof_2]
+project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotLayer.eq_1 [SpectralCertificates.TensorMoments.Mat,
+ SpectralCertificates.TensorMoments.TensorMat,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotLayer,
+ _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotMonomials]
 project-deps _private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.jordan_beta._proof_13 []
 project-deps _private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.jordan_beta._proof_14 []
 project-deps _private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.jordan_beta._proof_15 []
@@ -21297,6 +22189,17 @@ project-deps SpectralCertificates.HomogeneousOracle.Piece.mk.injEq [SpectralCert
 project-deps SpectralCertificates.HomogeneousOracle.Piece.mk.sizeOf_spec [SpectralCertificates.HomogeneousOracle.Piece,
  SpectralCertificates.HomogeneousOracle.Piece._sizeOf_inst,
  SpectralCertificates.HomogeneousOracle.Piece.mk]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge.mk._flat_ctor [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge.mk.inj [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk,
+ SpectralCertificates.MatrixUnitPaths.Edge.noConfusion]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge.mk.injEq [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk,
+ SpectralCertificates.MatrixUnitPaths.Edge.noConfusion]
+project-deps SpectralCertificates.MatrixUnitPaths.Edge.mk.sizeOf_spec [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.Edge._sizeOf_inst,
+ SpectralCertificates.MatrixUnitPaths.Edge.mk]
 project-deps SpectralCertificates.Observation.Realization.mk._flat_ctor [SpectralCertificates.Observation.Realization,
  SpectralCertificates.Observation.Realization.mk]
 project-deps SpectralCertificates.Observation.Realization.mk.inj [SpectralCertificates.Observation.Realization,
@@ -21789,6 +22692,11 @@ project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_2 [SpectralCertificates.Returns.marks.match_1]
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_3 [SpectralCertificates.Returns.marks.match_1]
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.splitter []
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.pathValue.match_1.eq_1 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.pathValue.match_1]
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.pathValue.match_1.eq_2 [SpectralCertificates.MatrixUnitPaths.Edge,
+ SpectralCertificates.MatrixUnitPaths.pathValue.match_1]
+project-deps _private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.pathValue.match_1.splitter [SpectralCertificates.MatrixUnitPaths.Edge]
 project-deps _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.order.match_1.eq_1 [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Gate,
  SpectralCertificates.OccurrenceFlow.Vector,
@@ -21843,6 +22751,9 @@ project-deps _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates
  SpectralCertificates.OccurrenceFlow.Circuit.append,
  SpectralCertificates.OccurrenceFlow.Circuit.casesOn,
  SpectralCertificates.OccurrenceFlow.Circuit.empty]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice.match_1.eq_1 [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice.match_1]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice.match_1.eq_2 [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice.match_1]
+project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice.match_1.splitter []
 project-deps _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.coordinate.inj [_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow,
  _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.coordinate,
  _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.noConfusion]

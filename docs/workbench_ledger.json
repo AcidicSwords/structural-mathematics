@@ -228,11 +228,18 @@
       "SpectralCertificates.ValuationProfile.common_period_at_precision",
       "SpectralCertificates.ValuationProfile.contextual_affine_periodic",
       "SpectralCertificates.ValuationProfile.binary_jordan_replay"
+    ],
+    "RR.07": [
+      "SpectralCertificates.PermutationAverage.nilpotent_permutation_chart",
+      "SpectralCertificates.PermutationAverage.streamed_permutation_chart",
+      "SpectralCertificates.MatrixUnitPaths.scalar_diagonal_chart",
+      "SpectralCertificates.TensorMoments.permutation_moment_chart",
+      "SpectralCertificates.PermutationAverage.modular_permutation_sum"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 3742,
+  "kernel_replayed_library_declarations": 3928,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -242,8 +249,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "e5f469638a34dd05548b247092362b1f2b74e25a3a21a13ba173b46a7a777139",
-    "docs/proof_reviews.json": "18669f13c45dd8087f8a53498fc0e7ab3a74b815143dedc41beb0e747b0602d5",
+    "docs/contract_scope.json": "839c09b2566ea9b2b9703d4d859ffd749d2f0aebeadc7734b70d9bbf4e8592f3",
+    "docs/proof_reviews.json": "8fee0b543d98247010bf53a4db3d63d5ee3bc9be88065bd3d96c11fd8e133ced",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
@@ -255,7 +262,7 @@
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
     "examples/compiler/shared_probe.json": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
     "examples/compiler/two_mode.json": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
-    "formal/Audit.lean": "5002feb8a1317b075f79dc9c10b3957052c69af69ee86a32510ee2b6569270e3",
+    "formal/Audit.lean": "7c5662717b61cb77eb9f32abcd2e4ccf2af6310eae3a56364637d194faaf4594",
     "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
@@ -286,11 +293,13 @@
     "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
     "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
     "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+    "formal/SpectralCertificates/MatrixUnitPaths.lean": "884c016ecde4f5bbbe3d90c492dcbca18da16aae5bc9a519df896488f586b962",
     "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
     "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
     "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
     "formal/SpectralCertificates/OccurrenceFlow.lean": "ebd4be5d7db431329a98b99ff0ac95e795967098e746df951bf94c7582afbc91",
     "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+    "formal/SpectralCertificates/PermutationAverage.lean": "5174bb60109d9de3dc748e56c0625269b939a8c15ca0626f2693a47a606c559c",
     "formal/SpectralCertificates/PositiveRate.lean": "b1b00bff28ae5714690a1eb02ce26eef37a1dbdc87687dcf7020e1ab8f355730",
     "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
     "formal/SpectralCertificates/PrecisionCompletion.lean": "de1711d469d229000056111580479119b9c9902f0afb9e9934fd6ec569d7ea60",
@@ -309,9 +318,10 @@
     "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+    "formal/SpectralCertificates/TensorMoments.lean": "ab56c08800bfa64b022591d8a6e0f5e429a46f5ebafdea6f0d252017ba39229f",
     "formal/SpectralCertificates/ValuationProfile.lean": "d2a3c869ce725695c67aad67c45469488dddc5c092a00db5be477385ea8f14d6",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "34d626260b46f40cf30e274f8d87eccbec49fb42771d68597ec26380de3cea6e",
+    "formal/SpectralCertificates/Workbench.lean": "c778704a08319763e2f034bef464e644da27b233ff3af797499b74428735b68f",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1966,6 +1976,39 @@
         "research/relational_reconstruction/src/reconstruct.py"
       ],
       "boundaries": "The word and contextual conclusions are p-adic. The Jordan calculation distinguishes full-state and scalar repetition, and period existence does not give a polynomial search bound. The Python lookup consumes the scalar table of the producing run."
+    },
+    "PermutationAverage": {
+      "coverage": "Identifies the weighted symmetric recurrence with an average over actual permutations, derives it from a commutative coefficient polynomial, and clears all factorials integrally before modular reduction.",
+      "boundaries": "Operation counts refer to the explicit coefficient and symmetric recurrences. Running time, hash-table costs and bit complexity of the historical Python implementation remain separate.",
+      "implementation": [
+        "formal/SpectralCertificates/PermutationAverage.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/PermutationAverage.lean",
+        "research/relational_reconstruction/src/reconstruct.py"
+      ]
+    },
+    "MatrixUnitPaths": {
+      "coverage": "Computes every sparse matrix-unit term of the original scalar-diagonal triangular family and proves which incomplete edge collections can be pruned.",
+      "boundaries": "The path formula assumes strict upper units and a scalar diagonal for each input. A disconnected intermediate subset can become connected after adding a later edge.",
+      "implementation": [
+        "formal/SpectralCertificates/MatrixUnitPaths.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/MatrixUnitPaths.lean",
+        "research/relational_reconstruction/src/reconstruct.py"
+      ]
+    },
+    "TensorMoments": {
+      "coverage": "Identifies each actual word observation in the tensor power and proves the mD nilpotence bound needed for the moment formula.",
+      "boundaries": "The moment identity is exact for every fixed m. The dimension of the tensor representation and the number of arithmetic operations may grow with m.",
+      "implementation": [
+        "formal/SpectralCertificates/TensorMoments.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/TensorMoments.lean",
+        "research/relational_reconstruction/src/reconstruct.py"
+      ]
     }
   },
   "declarations": [
@@ -21592,6 +21635,1001 @@
         "SpectralCertificates.ValuationProfile.observedMin",
         "SpectralCertificates.ValuationProfile.observed_mixed_valuation",
         "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.suffix_matrix"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.symProduct_zero",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        81,
+        81
+      ],
+      "statement_review": "The empty multiset of deviations gives the multiplicative identity.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.symProduct_zero.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A] [Algebra ℚ A]\n  [DecidableEq J] (E : J → A) : SpectralCertificates.PermutationAverage.symProduct E 0 = 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "SpectralCertificates.PermutationAverage.symProduct.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.symProduct_first",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        84,
+        89
+      ],
+      "statement_review": "For nonempty multiplicities the exact first-factor weight is the number of occurrences of that type divided by the total number of occurrences.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.symProduct_first.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A] [Algebra ℚ A]\n  [DecidableEq J] (E : J → A) {s : Multiset J} (h : s ≠ 0) :\n  SpectralCertificates.PermutationAverage.symProduct E s =\n    ∑ j ∈ s.toFinset,\n      (↑(Multiset.count j s) / ↑s.card) • (E j * SpectralCertificates.PermutationAverage.symProduct E (s.erase j))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "SpectralCertificates.PermutationAverage.symProduct.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.average_eq_symProduct",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        97,
+        117
+      ],
+      "statement_review": "Symmetrization of an actual labelled tuple equals the value of the multiset recurrence, even in a noncommutative rational algebra.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.average_eq_symProduct.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]\n  [Algebra ℚ A] [DecidableEq J] (E : J → A) {n : ℕ} (v : Fin n → J) :\n  (SpectralCertificates.PermutationAverage.average fun i => E (v i)) =\n    SpectralCertificates.PermutationAverage.symProduct E (SpectralCertificates.PermutationAverage.multiplicities v)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.average",
+        "SpectralCertificates.PermutationAverage.multiplicities",
+        "SpectralCertificates.PermutationAverage.ordered",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "SpectralCertificates.PermutationAverage.symProduct_zero",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.average_first",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.multiplicities_card",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.multiplicities_first",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.remaining",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.symProduct_occurrence",
+        "SpectralCertificates.PermutationAverage.average_eq_symProduct._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.average_distinct_orders",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        124,
+        163
+      ],
+      "statement_review": "Uniform averaging over labelled permutations agrees with uniform averaging over distinct type words, including repeated labels.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.average_distinct_orders.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]\n  [Algebra ℚ A] [DecidableEq J] (E : J → A) {n : ℕ} (v : Fin n → J) :\n  (SpectralCertificates.PermutationAverage.average fun i => E (v i)) =\n    (↑(SpectralCertificates.PermutationAverage.distinctOrders v).card)⁻¹ •\n      ∑ u ∈ SpectralCertificates.PermutationAverage.distinctOrders v, (List.ofFn fun i => E (u i)).prod",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.average",
+        "SpectralCertificates.PermutationAverage.distinctOrders"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.symProduct_cons_scalar",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        178,
+        202
+      ],
+      "statement_review": "Adding a central rational scalar factor multiplies the symmetrized value by that scalar, including zero.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.symProduct_cons_scalar.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]\n  [Algebra ℚ A] [DecidableEq J] (E : J → A) (a : J) (q : ℚ) (ha : E a = (algebraMap ℚ A) q) (s : Multiset J) :\n  SpectralCertificates.PermutationAverage.symProduct E (a ::ₘ s) =\n    q • SpectralCertificates.PermutationAverage.symProduct E s",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "SpectralCertificates.PermutationAverage.symProduct_zero",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.symProduct_occurrence"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.average_optional",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        205,
+        228
+      ],
+      "statement_review": "Ignoring the unselected identity slots leaves the uniform average of the selected labelled factors.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.average_optional.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A] [Algebra ℚ A]\n  [DecidableEq J] (E : J → A) {n : ℕ} (v : Fin n → Option J) :\n  (SpectralCertificates.PermutationAverage.average fun i => (v i).elim 1 E) =\n    SpectralCertificates.PermutationAverage.symProduct E\n      (Multiset.filterMap id (SpectralCertificates.PermutationAverage.multiplicities v))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.average",
+        "SpectralCertificates.PermutationAverage.average_eq_symProduct",
+        "SpectralCertificates.PermutationAverage.multiplicities",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "SpectralCertificates.PermutationAverage.symProduct_cons_scalar",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.symProduct_map",
+        "SpectralCertificates.PermutationAverage.average_optional._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.symProduct_above_degree",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        231,
+        240
+      ],
+      "statement_review": "The symmetrized term vanishes when its multiset cardinality exceeds the nilpotence degree of the ordered factors.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.symProduct_above_degree.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]\n  [Algebra ℚ A] [DecidableEq J] (E : J → A) (D : ℕ) (nil : ∀ (w : List J), D < w.length → (List.map E w).prod = 0)\n  (s : Multiset J) (hs : D < s.card) : SpectralCertificates.PermutationAverage.symProduct E s = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.average",
+        "SpectralCertificates.PermutationAverage.average_eq_symProduct",
+        "SpectralCertificates.PermutationAverage.multiplicities",
+        "SpectralCertificates.PermutationAverage.ordered",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.multiplicities_card",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.represented",
+        "SpectralCertificates.PermutationAverage.average.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.coefficient_update",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        348,
+        357
+      ],
+      "statement_review": "One scalar coefficient and the h allowed predecessor indices determine each updated polynomial coefficient.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.coefficient_update.{u_2} {J : Type u_2} [Fintype J] [DecidableEq J]\n  (P : MvPolynomial J ℚ) (a : ℚ) (b : J → ℚ) (m : J →₀ ℕ) :\n  MvPolynomial.coeff m (P * (MvPolynomial.C a + ∑ j, MvPolynomial.C (b j) * MvPolynomial.X j)) =\n    a * MvPolynomial.coeff m P + ∑ j, if j ∈ m.support then b j * MvPolynomial.coeff (m - fun₀ | j => 1) P else 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.coefficient_table_size",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        361,
+        406
+      ],
+      "statement_review": "Stars and bars gives exactly binom(h+D,D) indices and n(h+1)binom(h+D,D) possible terms in a full dense coefficient schedule.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.coefficient_table_size.{u_3} (J : Type u_3) [Fintype J] (D n : ℕ) :\n  let K := { m // (Finsupp.toMultiset m).card ≤ D };\n  Nat.card K = (Fintype.card J + D).choose D ∧\n    Nat.card (Fin n × K × Option J) = n * (Fintype.card J + D).choose D * (Fintype.card J + 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.coefficient_table_size._proof_6",
+        "SpectralCertificates.PermutationAverage.coefficient_table_size._proof_7",
+        "SpectralCertificates.PermutationAverage.coefficient_table_size._proof_8"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.permutation_chart",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        410,
+        416
+      ],
+      "statement_review": "The average of the actual ordered factors equals the sum of the ordinary polynomial coefficients times the symmetrized products at their exponent multisets.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.permutation_chart.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]\n  [Algebra ℚ A] [Fintype J] {n : ℕ} [DecidableEq J] (a : Fin n → ℚ) (b : Fin n → J → ℚ) (E : J → A) :\n  (SpectralCertificates.PermutationAverage.average fun i => a i • 1 + ∑ j, b i j • E j) =\n    ∑ m ∈ (SpectralCertificates.PermutationAverage.coefficientChart a b).support,\n      MvPolynomial.coeff m (SpectralCertificates.PermutationAverage.coefficientChart a b) •\n        SpectralCertificates.PermutationAverage.symProduct E (Finsupp.toMultiset m)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.average",
+        "SpectralCertificates.PermutationAverage.average_optional",
+        "SpectralCertificates.PermutationAverage.coefficientChart",
+        "SpectralCertificates.PermutationAverage.multiplicities",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.averageMap_source",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.choice_multiset",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.evaluation_of_choices",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.exponent"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.truncate_mul",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        430,
+        443
+      ],
+      "statement_review": "Truncating after any partial multiplication preserves every coefficient of degree at most D in every later product.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.truncate_mul.{u_2} {J : Type u_2} (D : ℕ) (P Q : MvPolynomial J ℚ) :\n  SpectralCertificates.PermutationAverage.truncate D (SpectralCertificates.PermutationAverage.truncate D P * Q) =\n    SpectralCertificates.PermutationAverage.truncate D (P * Q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.truncate",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.coeff_truncate",
+        "SpectralCertificates.PermutationAverage.truncate_mul._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.truncated_product_exact",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        451,
+        458
+      ],
+      "statement_review": "One-pass multiplication with truncation after each factor gives exactly the low-degree part of the full polynomial product.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.truncated_product_exact.{u_2} {J : Type u_2} (D : ℕ)\n  (factors : List (MvPolynomial J ℚ)) :\n  SpectralCertificates.PermutationAverage.truncatedProduct D factors =\n    SpectralCertificates.PermutationAverage.truncate D factors.prod",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.truncate",
+        "SpectralCertificates.PermutationAverage.truncate_mul",
+        "SpectralCertificates.PermutationAverage.truncatedProduct"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.nilpotent_permutation_chart",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        463,
+        476
+      ],
+      "statement_review": "Nilpotence at length D+1 reduces the exact uniformly labelled permutation average to coefficients of degree at most D.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.nilpotent_permutation_chart.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]\n  [Algebra ℚ A] [Fintype J] {n : ℕ} [DecidableEq J] (a : Fin n → ℚ) (b : Fin n → J → ℚ) (E : J → A) (D : ℕ)\n  (nil : ∀ (w : List J), w.length = D + 1 → (List.map E w).prod = 0) :\n  let P := SpectralCertificates.PermutationAverage.coefficientChart a b;\n  (SpectralCertificates.PermutationAverage.average fun i => a i • 1 + ∑ j, b i j • E j) =\n    ∑ m ∈ {m ∈ P.support | (Finsupp.toMultiset m).card ≤ D},\n      MvPolynomial.coeff m P • SpectralCertificates.PermutationAverage.symProduct E (Finsupp.toMultiset m)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.average",
+        "SpectralCertificates.PermutationAverage.coefficientChart",
+        "SpectralCertificates.PermutationAverage.permutation_chart",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "SpectralCertificates.PermutationAverage.symProduct_above_degree"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.streamed_permutation_chart",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        480,
+        492
+      ],
+      "statement_review": "Reading the actual polynomial table truncated after each original factor gives the exact average over every labelled permutation.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.streamed_permutation_chart.{u_1, u_2} {A : Type u_1} {J : Type u_2} [Ring A]\n  [Algebra ℚ A] [Fintype J] {n : ℕ} [DecidableEq J] (a : Fin n → ℚ) (b : Fin n → J → ℚ) (E : J → A) (D : ℕ)\n  (nil : ∀ (w : List J), w.length = D + 1 → (List.map E w).prod = 0) :\n  let P :=\n    SpectralCertificates.PermutationAverage.truncatedProduct D\n      (List.ofFn fun i => MvPolynomial.C (a i) + ∑ j, MvPolynomial.C (b i j) * MvPolynomial.X j);\n  (SpectralCertificates.PermutationAverage.average fun i => a i • 1 + ∑ j, b i j • E j) =\n    ∑ m ∈ P.support,\n      MvPolynomial.coeff m P • SpectralCertificates.PermutationAverage.symProduct E (Finsupp.toMultiset m)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.average",
+        "SpectralCertificates.PermutationAverage.coefficientChart",
+        "SpectralCertificates.PermutationAverage.nilpotent_permutation_chart",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "SpectralCertificates.PermutationAverage.truncate",
+        "SpectralCertificates.PermutationAverage.truncatedProduct",
+        "SpectralCertificates.PermutationAverage.truncated_product_exact",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.coeff_truncate"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.selected_integer_sum",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        538,
+        553
+      ],
+      "statement_review": "Every order of k selected distinct labels occurs exactly n!/k! times inside the unnormalized integer matrix sum with identity in the other slots.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.selected_integer_sum {n d : ℕ} (E : Fin n → Matrix (Fin d) (Fin d) ℤ)\n  (S : Finset (Fin n)) :\n  SpectralCertificates.PermutationAverage.permutationSum (S.piecewise E fun x => 1) =\n    (n.factorial / S.card.factorial) •\n      SpectralCertificates.PermutationAverage.permutationSum fun i => E ((S.orderEmbOfFin ⋯) i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.permutationSum",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.optional_sum_rat",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sum_map"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.integer_permutation_sum",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        585,
+        589
+      ],
+      "statement_review": "A scalar-plus-matrix family has an exact integer subset expansion with complement scalar product and natural multiplicity n!/k!.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.integer_permutation_sum {n d : ℕ} (a : Fin n → ℤ)\n  (B : Fin n → Matrix (Fin d) (Fin d) ℤ) :\n  (SpectralCertificates.PermutationAverage.permutationSum fun i => a i • 1 + B i) =\n    ∑ S,\n      (∏ i ∈ Sᶜ, a i) •\n        (n.factorial / S.card.factorial) •\n          SpectralCertificates.PermutationAverage.permutationSum fun i => B ((S.orderEmbOfFin ⋯) i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.permutationSum",
+        "SpectralCertificates.PermutationAverage.selected_integer_sum",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.integer_subset_expansion"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.modular_permutation_sum",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        593,
+        600
+      ],
+      "statement_review": "Reduction of the unnormalized integer sum works for every modulus, including moduli that divide the factorials.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.modular_permutation_sum {n d : ℕ} (m : ℕ) (a : Fin n → ℤ)\n  (B : Fin n → Matrix (Fin d) (Fin d) ℤ) :\n  let h := (Int.castRingHom (ZMod m)).mapMatrix;\n  (SpectralCertificates.PermutationAverage.permutationSum fun i => a i • 1 + h (B i)) =\n    ∑ S,\n      (∏ i ∈ Sᶜ, a i) •\n        (n.factorial / S.card.factorial) •\n          SpectralCertificates.PermutationAverage.permutationSum fun i => h (B ((S.orderEmbOfFin ⋯) i))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.integer_permutation_sum",
+        "SpectralCertificates.PermutationAverage.permutationSum",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sum_map"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.modular_average_obstruction",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        622,
+        635
+      ],
+      "statement_review": "The two opposed integer matrix units have permutation sum I and rational mean I/2, with no modular half of their sum over ZMod 2.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.modular_average_obstruction :\n  SpectralCertificates.PermutationAverage.permutationSum (SpectralCertificates.PermutationAverage.opposedUnits ℤ) = 1 ∧\n    SpectralCertificates.PermutationAverage.average (SpectralCertificates.PermutationAverage.opposedUnits ℚ) =\n        (1 / 2) • 1 ∧\n      ¬∃ X,\n          2 • X =\n            SpectralCertificates.PermutationAverage.permutationSum\n              (SpectralCertificates.PermutationAverage.opposedUnits (ZMod 2))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.average",
+        "SpectralCertificates.PermutationAverage.opposedUnits",
+        "SpectralCertificates.PermutationAverage.permutationSum",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.opposed_sum"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.PermutationAverage.nilpotent_modular_obstruction",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "PermutationAverage",
+      "file": "formal/SpectralCertificates/PermutationAverage.lean",
+      "lines": [
+        645,
+        670
+      ],
+      "statement_review": "The length-three-nilpotent family E12,E23 has permutation sum E13 and no matrix half over ZMod 2.",
+      "elaborated_type": "SpectralCertificates.PermutationAverage.nilpotent_modular_obstruction :\n  (∀ (w : List (Fin 2)), 2 < w.length → (List.map (SpectralCertificates.PermutationAverage.chainUnits ℤ) w).prod = 0) ∧\n    SpectralCertificates.PermutationAverage.permutationSum (SpectralCertificates.PermutationAverage.chainUnits ℤ) =\n        !![0, 0, 1; 0, 0, 0; 0, 0, 0] ∧\n      ¬∃ X,\n          2 • X =\n            SpectralCertificates.PermutationAverage.permutationSum\n              (SpectralCertificates.PermutationAverage.chainUnits (ZMod 2))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.chainUnits",
+        "SpectralCertificates.PermutationAverage.permutationSum",
+        "_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.two_slot_sum",
+        "SpectralCertificates.PermutationAverage.nilpotent_modular_obstruction._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixUnitPaths.path_product",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "MatrixUnitPaths",
+      "file": "formal/SpectralCertificates/MatrixUnitPaths.lean",
+      "lines": [
+        33,
+        50
+      ],
+      "statement_review": "The actual ordered product of strictly upper matrix units is the endpoint unit on a chain and zero on a broken nonempty chain.",
+      "elaborated_type": "SpectralCertificates.MatrixUnitPaths.path_product {d : ℕ} (w : List (SpectralCertificates.MatrixUnitPaths.Edge d)) :\n  (List.map SpectralCertificates.MatrixUnitPaths.unit w).prod = SpectralCertificates.MatrixUnitPaths.pathValue w",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixUnitPaths.Chains",
+        "SpectralCertificates.MatrixUnitPaths.Edge",
+        "SpectralCertificates.MatrixUnitPaths.pathValue",
+        "SpectralCertificates.MatrixUnitPaths.unit",
+        "SpectralCertificates.MatrixUnitPaths.Edge.head",
+        "SpectralCertificates.MatrixUnitPaths.Edge.tail",
+        "SpectralCertificates.MatrixUnitPaths.pathValue._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixUnitPaths.nonzero_path_iff",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "MatrixUnitPaths",
+      "file": "formal/SpectralCertificates/MatrixUnitPaths.lean",
+      "lines": [
+        58,
+        68
+      ],
+      "statement_review": "At positive length an ordered unit product is nonzero exactly when consecutive endpoints match.",
+      "elaborated_type": "SpectralCertificates.MatrixUnitPaths.nonzero_path_iff {d : ℕ} (e : SpectralCertificates.MatrixUnitPaths.Edge d)\n  (s : List (SpectralCertificates.MatrixUnitPaths.Edge d)) :\n  (List.map SpectralCertificates.MatrixUnitPaths.unit (e :: s)).prod ≠ 0 ↔\n    SpectralCertificates.MatrixUnitPaths.Chains (e :: s)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixUnitPaths.Chains",
+        "SpectralCertificates.MatrixUnitPaths.Edge",
+        "SpectralCertificates.MatrixUnitPaths.pathValue",
+        "SpectralCertificates.MatrixUnitPaths.path_product",
+        "SpectralCertificates.MatrixUnitPaths.unit",
+        "_private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_if_broken",
+        "SpectralCertificates.MatrixUnitPaths.Edge.head",
+        "SpectralCertificates.MatrixUnitPaths.Edge.tail",
+        "SpectralCertificates.MatrixUnitPaths.pathValue._proof_5",
+        "SpectralCertificates.MatrixUnitPaths.pathValue.eq_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixUnitPaths.unique_path_order",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "MatrixUnitPaths",
+      "file": "formal/SpectralCertificates/MatrixUnitPaths.lean",
+      "lines": [
+        87,
+        90
+      ],
+      "statement_review": "Every successful ordering of labelled strictly rising edges is the unique ordering sorted by its tails.",
+      "elaborated_type": "SpectralCertificates.MatrixUnitPaths.unique_path_order {d n : ℕ}\n  (v : Fin n → SpectralCertificates.MatrixUnitPaths.Edge d) (σ : Equiv.Perm (Fin n))\n  (path : SpectralCertificates.MatrixUnitPaths.Chains (SpectralCertificates.MatrixUnitPaths.orderEdges v σ)) :\n  σ = SpectralCertificates.MatrixUnitPaths.sortEdges v",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixUnitPaths.Chains",
+        "SpectralCertificates.MatrixUnitPaths.Edge",
+        "SpectralCertificates.MatrixUnitPaths.orderEdges",
+        "SpectralCertificates.MatrixUnitPaths.sortEdges",
+        "_private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.strict_ends",
+        "SpectralCertificates.MatrixUnitPaths.Edge.head",
+        "SpectralCertificates.MatrixUnitPaths.Edge.tail"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixUnitPaths.path_average",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "MatrixUnitPaths",
+      "file": "formal/SpectralCertificates/MatrixUnitPaths.lean",
+      "lines": [
+        99,
+        111
+      ],
+      "statement_review": "The symmetric coefficient of a multiset of labelled edges is the sorted path value divided by its exact factorial.",
+      "elaborated_type": "SpectralCertificates.MatrixUnitPaths.path_average {d n : ℕ} (v : Fin n → SpectralCertificates.MatrixUnitPaths.Edge d) :\n  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit\n      (SpectralCertificates.PermutationAverage.multiplicities v) =\n    (↑n.factorial)⁻¹ •\n      SpectralCertificates.MatrixUnitPaths.pathValue\n        (SpectralCertificates.MatrixUnitPaths.orderEdges v (SpectralCertificates.MatrixUnitPaths.sortEdges v))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixUnitPaths.Chains",
+        "SpectralCertificates.MatrixUnitPaths.Edge",
+        "SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge",
+        "SpectralCertificates.MatrixUnitPaths.orderEdges",
+        "SpectralCertificates.MatrixUnitPaths.pathValue",
+        "SpectralCertificates.MatrixUnitPaths.sortEdges",
+        "SpectralCertificates.MatrixUnitPaths.unique_path_order",
+        "SpectralCertificates.MatrixUnitPaths.unit",
+        "SpectralCertificates.PermutationAverage.average",
+        "SpectralCertificates.PermutationAverage.average_eq_symProduct",
+        "SpectralCertificates.PermutationAverage.multiplicities",
+        "SpectralCertificates.PermutationAverage.ordered",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "_private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.ordered_value",
+        "_private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_if_broken",
+        "SpectralCertificates.PermutationAverage.average.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixUnitPaths.path_coefficient",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "MatrixUnitPaths",
+      "file": "formal/SpectralCertificates/MatrixUnitPaths.lean",
+      "lines": [
+        115,
+        125
+      ],
+      "statement_review": "A successful positive-length path contributes its first-to-last matrix unit divided by the number of labelled permutations.",
+      "elaborated_type": "SpectralCertificates.MatrixUnitPaths.path_coefficient {d k : ℕ}\n  (v : Fin (k + 1) → SpectralCertificates.MatrixUnitPaths.Edge d) (σ : Equiv.Perm (Fin (k + 1)))\n  (path : SpectralCertificates.MatrixUnitPaths.Chains (SpectralCertificates.MatrixUnitPaths.orderEdges v σ)) :\n  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit\n      (SpectralCertificates.PermutationAverage.multiplicities v) =\n    (↑(k + 1).factorial)⁻¹ • Matrix.stdBasisMatrix (v (σ 0)).tail (v (σ (Fin.last k))).head 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixUnitPaths.Chains",
+        "SpectralCertificates.MatrixUnitPaths.Edge",
+        "SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge",
+        "SpectralCertificates.MatrixUnitPaths.orderEdges",
+        "SpectralCertificates.MatrixUnitPaths.pathValue",
+        "SpectralCertificates.MatrixUnitPaths.path_average",
+        "SpectralCertificates.MatrixUnitPaths.sortEdges",
+        "SpectralCertificates.MatrixUnitPaths.unique_path_order",
+        "SpectralCertificates.MatrixUnitPaths.unit",
+        "SpectralCertificates.PermutationAverage.multiplicities",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "SpectralCertificates.MatrixUnitPaths.Edge.head",
+        "SpectralCertificates.MatrixUnitPaths.Edge.tail",
+        "SpectralCertificates.MatrixUnitPaths.orderEdges.eq_1",
+        "SpectralCertificates.MatrixUnitPaths.pathValue._proof_5",
+        "SpectralCertificates.MatrixUnitPaths.pathValue.match_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixUnitPaths.empty_path_average",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "MatrixUnitPaths",
+      "file": "formal/SpectralCertificates/MatrixUnitPaths.lean",
+      "lines": [
+        127,
+        129
+      ],
+      "statement_review": "The empty path has the identity as its symmetric coefficient.",
+      "elaborated_type": "SpectralCertificates.MatrixUnitPaths.empty_path_average {d : ℕ} :\n  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit 0 = 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixUnitPaths.Edge",
+        "SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge",
+        "SpectralCertificates.MatrixUnitPaths.unit",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "SpectralCertificates.PermutationAverage.symProduct_zero"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixUnitPaths.path_support",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "MatrixUnitPaths",
+      "file": "formal/SpectralCertificates/MatrixUnitPaths.lean",
+      "lines": [
+        137,
+        150
+      ],
+      "statement_review": "A positive-length multiset has a nonzero symmetric matrix coefficient exactly when exactly one labelled path order exists.",
+      "elaborated_type": "SpectralCertificates.MatrixUnitPaths.path_support {d k : ℕ}\n  (v : Fin (k + 1) → SpectralCertificates.MatrixUnitPaths.Edge d) :\n  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit\n        (SpectralCertificates.PermutationAverage.multiplicities v) ≠\n      0 ↔\n    ∃! σ, SpectralCertificates.MatrixUnitPaths.Chains (SpectralCertificates.MatrixUnitPaths.orderEdges v σ)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixUnitPaths.Chains",
+        "SpectralCertificates.MatrixUnitPaths.Edge",
+        "SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge",
+        "SpectralCertificates.MatrixUnitPaths.orderEdges",
+        "SpectralCertificates.MatrixUnitPaths.path_coefficient",
+        "SpectralCertificates.MatrixUnitPaths.sortEdges",
+        "SpectralCertificates.MatrixUnitPaths.unique_path_order",
+        "SpectralCertificates.MatrixUnitPaths.unit",
+        "SpectralCertificates.PermutationAverage.multiplicities",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "_private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_without_order",
+        "SpectralCertificates.MatrixUnitPaths.Edge.head",
+        "SpectralCertificates.MatrixUnitPaths.Edge.tail",
+        "SpectralCertificates.MatrixUnitPaths.path_support.match_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixUnitPaths.disconnected_path_zero",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "MatrixUnitPaths",
+      "file": "formal/SpectralCertificates/MatrixUnitPaths.lean",
+      "lines": [
+        153,
+        176
+      ],
+      "statement_review": "A fully disconnected set of edges separated by a cut has zero symmetrized contribution.",
+      "elaborated_type": "SpectralCertificates.MatrixUnitPaths.disconnected_path_zero {d n : ℕ}\n  (v : Fin n → SpectralCertificates.MatrixUnitPaths.Edge d) (S : Set (Fin d))\n  (noCross : ∀ (i : Fin n), (v i).tail ∈ S ↔ (v i).head ∈ S) (inside : ∃ i, (v i).tail ∈ S)\n  (outside : ∃ j, (v j).tail ∉ S) :\n  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit\n      (SpectralCertificates.PermutationAverage.multiplicities v) =\n    0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixUnitPaths.Chains",
+        "SpectralCertificates.MatrixUnitPaths.Edge",
+        "SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge",
+        "SpectralCertificates.MatrixUnitPaths.orderEdges",
+        "SpectralCertificates.MatrixUnitPaths.unit",
+        "SpectralCertificates.PermutationAverage.multiplicities",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "_private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_without_order",
+        "SpectralCertificates.MatrixUnitPaths.Edge.head",
+        "SpectralCertificates.MatrixUnitPaths.Edge.tail"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixUnitPaths.subfamily_pruning",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "MatrixUnitPaths",
+      "file": "formal/SpectralCertificates/MatrixUnitPaths.lean",
+      "lines": [
+        180,
+        201
+      ],
+      "statement_review": "Repeated heads or tails in any selected subfamily, or a size above a proven support-path bound, force the complete coefficient to vanish.",
+      "elaborated_type": "SpectralCertificates.MatrixUnitPaths.subfamily_pruning {d n k : ℕ}\n  (v : Fin n → SpectralCertificates.MatrixUnitPaths.Edge d) (pick : Fin k ↪ Fin n) (L : ℕ)\n  (cap :\n    ∀ (w : List (SpectralCertificates.MatrixUnitPaths.Edge d)),\n      (∀ e ∈ w, e ∈ Set.range v) → SpectralCertificates.MatrixUnitPaths.Chains w → w.length ≤ L)\n  (bad : (¬Function.Injective fun i => (v (pick i)).tail) ∨ (¬Function.Injective fun i => (v (pick i)).head) ∨ L < k) :\n  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit\n      (SpectralCertificates.PermutationAverage.multiplicities v) =\n    0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixUnitPaths.Chains",
+        "SpectralCertificates.MatrixUnitPaths.Edge",
+        "SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge",
+        "SpectralCertificates.MatrixUnitPaths.orderEdges",
+        "SpectralCertificates.MatrixUnitPaths.unit",
+        "SpectralCertificates.PermutationAverage.multiplicities",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "_private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.strict_ends",
+        "_private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_without_order",
+        "SpectralCertificates.MatrixUnitPaths.Edge.head",
+        "SpectralCertificates.MatrixUnitPaths.Edge.tail",
+        "SpectralCertificates.MatrixUnitPaths.subfamily_pruning._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixUnitPaths.strict_path_length",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "MatrixUnitPaths",
+      "file": "formal/SpectralCertificates/MatrixUnitPaths.lean",
+      "lines": [
+        204,
+        214
+      ],
+      "statement_review": "Every strictly rising chain uses at most d−1 edges in d coordinates.",
+      "elaborated_type": "SpectralCertificates.MatrixUnitPaths.strict_path_length {d : ℕ} (w : List (SpectralCertificates.MatrixUnitPaths.Edge d))\n  (path : SpectralCertificates.MatrixUnitPaths.Chains w) : w.length ≤ d - 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixUnitPaths.Chains",
+        "SpectralCertificates.MatrixUnitPaths.Edge",
+        "SpectralCertificates.MatrixUnitPaths.orderEdges",
+        "_private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.strict_ends",
+        "SpectralCertificates.MatrixUnitPaths.Edge.head",
+        "SpectralCertificates.MatrixUnitPaths.Edge.rising",
+        "SpectralCertificates.MatrixUnitPaths.Edge.tail",
+        "SpectralCertificates.MatrixUnitPaths.strict_path_length._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixUnitPaths.duplicate_endpoint_zero",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "MatrixUnitPaths",
+      "file": "formal/SpectralCertificates/MatrixUnitPaths.lean",
+      "lines": [
+        218,
+        223
+      ],
+      "statement_review": "A repeated head or a repeated tail in any retained subfamily kills every ordering of the entire tuple.",
+      "elaborated_type": "SpectralCertificates.MatrixUnitPaths.duplicate_endpoint_zero {d n k : ℕ}\n  (v : Fin n → SpectralCertificates.MatrixUnitPaths.Edge d) (pick : Fin k ↪ Fin n)\n  (bad : (¬Function.Injective fun i => (v (pick i)).tail) ∨ ¬Function.Injective fun i => (v (pick i)).head) :\n  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit\n      (SpectralCertificates.PermutationAverage.multiplicities v) =\n    0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixUnitPaths.Chains",
+        "SpectralCertificates.MatrixUnitPaths.Edge",
+        "SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge",
+        "SpectralCertificates.MatrixUnitPaths.strict_path_length",
+        "SpectralCertificates.MatrixUnitPaths.subfamily_pruning",
+        "SpectralCertificates.MatrixUnitPaths.unit",
+        "SpectralCertificates.PermutationAverage.multiplicities",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "SpectralCertificates.MatrixUnitPaths.Edge.head",
+        "SpectralCertificates.MatrixUnitPaths.Edge.tail"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixUnitPaths.disconnected_prefix_recovers",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "MatrixUnitPaths",
+      "file": "formal/SpectralCertificates/MatrixUnitPaths.lean",
+      "lines": [
+        227,
+        243
+      ],
+      "statement_review": "Two disconnected partial edges have zero symmetric product by themselves, yet a later connecting edge gives exactly E03/6.",
+      "elaborated_type": "SpectralCertificates.MatrixUnitPaths.disconnected_prefix_recovers :\n  let e01 := { tail := 0, head := 1, rising := ⋯ };\n  let e12 := { tail := 1, head := 2, rising := ⋯ };\n  let e23 := { tail := 2, head := 3, rising := ⋯ };\n  let subsetEdges := ![e01, e23];\n  let full := ![e01, e12, e23];\n  SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit\n        (SpectralCertificates.PermutationAverage.multiplicities subsetEdges) =\n      0 ∧\n    SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit\n          (SpectralCertificates.PermutationAverage.multiplicities full) =\n        6⁻¹ • Matrix.stdBasisMatrix 0 3 1 ∧\n      SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit\n          (SpectralCertificates.PermutationAverage.multiplicities full) ≠\n        0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixUnitPaths.Chains",
+        "SpectralCertificates.MatrixUnitPaths.Edge",
+        "SpectralCertificates.MatrixUnitPaths.disconnected_path_zero",
+        "SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge",
+        "SpectralCertificates.MatrixUnitPaths.orderEdges",
+        "SpectralCertificates.MatrixUnitPaths.path_coefficient",
+        "SpectralCertificates.MatrixUnitPaths.path_support",
+        "SpectralCertificates.MatrixUnitPaths.sortEdges",
+        "SpectralCertificates.MatrixUnitPaths.unique_path_order",
+        "SpectralCertificates.MatrixUnitPaths.unit",
+        "SpectralCertificates.PermutationAverage.multiplicities",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "SpectralCertificates.MatrixUnitPaths.Edge.head",
+        "SpectralCertificates.MatrixUnitPaths.Edge.mk",
+        "SpectralCertificates.MatrixUnitPaths.Edge.tail"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.MatrixUnitPaths.scalar_diagonal_chart",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "MatrixUnitPaths",
+      "file": "formal/SpectralCertificates/MatrixUnitPaths.lean",
+      "lines": [
+        291,
+        303
+      ],
+      "statement_review": "The actual entries of every rational scalar-diagonal upper triangular family give the coefficient table of its permutation average at cutoff d−1.",
+      "elaborated_type": "SpectralCertificates.MatrixUnitPaths.scalar_diagonal_chart {n d : ℕ} (T : Fin n → Matrix (Fin d) (Fin d) ℚ)\n  (a : Fin n → ℚ) (diagonal : ∀ (i : Fin n) (j : Fin d), T i j j = a i)\n  (below : ∀ (i : Fin n) (u v : Fin d), v < u → T i u v = 0) :\n  let P := SpectralCertificates.PermutationAverage.coefficientChart a fun i e => T i e.tail e.head;\n  SpectralCertificates.PermutationAverage.average T =\n    ∑ q ∈ {q ∈ P.support | (Finsupp.toMultiset q).card ≤ d - 1},\n      MvPolynomial.coeff q P •\n        SpectralCertificates.PermutationAverage.symProduct SpectralCertificates.MatrixUnitPaths.unit\n          (Finsupp.toMultiset q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.MatrixUnitPaths.Chains",
+        "SpectralCertificates.MatrixUnitPaths.Edge",
+        "SpectralCertificates.MatrixUnitPaths.instDecidableEqEdge",
+        "SpectralCertificates.MatrixUnitPaths.instFintypeEdge",
+        "SpectralCertificates.MatrixUnitPaths.pathValue",
+        "SpectralCertificates.MatrixUnitPaths.path_product",
+        "SpectralCertificates.MatrixUnitPaths.strict_path_length",
+        "SpectralCertificates.MatrixUnitPaths.unit",
+        "SpectralCertificates.PermutationAverage.average",
+        "SpectralCertificates.PermutationAverage.coefficientChart",
+        "SpectralCertificates.PermutationAverage.nilpotent_permutation_chart",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "_private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.strict_expansion",
+        "_private.SpectralCertificates.MatrixUnitPaths.0.SpectralCertificates.MatrixUnitPaths.zero_if_broken",
+        "SpectralCertificates.MatrixUnitPaths.Edge.head",
+        "SpectralCertificates.MatrixUnitPaths.Edge.tail",
+        "SpectralCertificates.MatrixUnitPaths.scalar_diagonal_chart._proof_11"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TensorMoments.tensor_word_moment",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "TensorMoments",
+      "file": "formal/SpectralCertificates/TensorMoments.lean",
+      "lines": [
+        47,
+        58
+      ],
+      "statement_review": "The output of each original word raised to the m-th power equals the observation of its actual tuple-indexed tensor-word product.",
+      "elaborated_type": "SpectralCertificates.TensorMoments.tensor_word_moment.{u_1} {d : ℕ} {α : Type u_1}\n  (T : α → SpectralCertificates.TensorMoments.Mat d) (c b : Fin d → ℚ) (w : List α) (m : ℕ) :\n  SpectralCertificates.TensorMoments.tensorVector m c ⬝ᵥ\n      Matrix.mulVec (List.map (fun i => SpectralCertificates.TensorMoments.tensorPower m (T i)) w).prod\n        (SpectralCertificates.TensorMoments.tensorVector m b) =\n    (c ⬝ᵥ Matrix.mulVec (List.map T w).prod b) ^ m",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.TensorMoments.Mat",
+        "SpectralCertificates.TensorMoments.TensorMat",
+        "SpectralCertificates.TensorMoments.tensorPower",
+        "SpectralCertificates.TensorMoments.tensorVector",
+        "_private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.power_word"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TensorMoments.tensor_deviation_nilpotence",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "TensorMoments",
+      "file": "formal/SpectralCertificates/TensorMoments.lean",
+      "lines": [
+        146,
+        161
+      ],
+      "statement_review": "When all length-D+1 products of the original deviations vanish, all products of more than mD tensor deviations vanish, including m=0 and D=0.",
+      "elaborated_type": "SpectralCertificates.TensorMoments.tensor_deviation_nilpotence.{u_1} {d : ℕ} {α : Type u_1} (a : α → ℚ)\n  (B : α → SpectralCertificates.TensorMoments.Mat d) (D m : ℕ)\n  (nil : ∀ (w : List α), w.length = D + 1 → (List.map B w).prod = 0) (w : List α) (len : m * D < w.length) :\n  (List.map (fun i => SpectralCertificates.TensorMoments.tensorPower m (a i • 1 + B i) - a i ^ m • 1) w).prod = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.TensorMoments.Mat",
+        "SpectralCertificates.TensorMoments.TensorMat",
+        "SpectralCertificates.TensorMoments.tensorMatrix",
+        "SpectralCertificates.TensorMoments.tensorPower",
+        "_private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.deviation_layer",
+        "_private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.layer_mul",
+        "_private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.long_slot_zero",
+        "_private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotLayer",
+        "_private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.slotMonomials",
+        "_private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.tensor_one"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.TensorMoments.permutation_moment_chart",
+      "contract_ids": [
+        "RR.07"
+      ],
+      "group": "TensorMoments",
+      "file": "formal/SpectralCertificates/TensorMoments.lean",
+      "lines": [
+        178,
+        205
+      ],
+      "statement_review": "The original m-th moment of the scalar word observations is exactly a linear readout of the degree-mD truncated commutative coefficient chart.",
+      "elaborated_type": "SpectralCertificates.TensorMoments.permutation_moment_chart {n d : ℕ} (a : Fin n → ℚ)\n  (B : Fin n → SpectralCertificates.TensorMoments.Mat d) (c b : Fin d → ℚ) (D m : ℕ)\n  (nil : ∀ (w : List (Fin n)), w.length = D + 1 → (List.map B w).prod = 0) :\n  let T := fun i => a i • 1 + B i;\n  let E := fun i => SpectralCertificates.TensorMoments.tensorPower m (T i) - a i ^ m • 1;\n  let coord := fun i j => if j = i then 1 else 0;\n  let P := SpectralCertificates.PermutationAverage.coefficientChart (fun i => a i ^ m) coord;\n  (↑n.factorial)⁻¹ * ∑ σ, (c ⬝ᵥ (SpectralCertificates.PermutationAverage.ordered T σ).mulVec b) ^ m =\n    SpectralCertificates.TensorMoments.tensorVector m c ⬝ᵥ\n      (∑ q ∈ {q ∈ P.support | (Finsupp.toMultiset q).card ≤ m * D},\n            MvPolynomial.coeff q P • SpectralCertificates.PermutationAverage.symProduct E (Finsupp.toMultiset q)).mulVec\n        (SpectralCertificates.TensorMoments.tensorVector m b)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.PermutationAverage.average",
+        "SpectralCertificates.PermutationAverage.coefficientChart",
+        "SpectralCertificates.PermutationAverage.nilpotent_permutation_chart",
+        "SpectralCertificates.PermutationAverage.ordered",
+        "SpectralCertificates.PermutationAverage.symProduct",
+        "SpectralCertificates.TensorMoments.Mat",
+        "SpectralCertificates.TensorMoments.TensorMat",
+        "SpectralCertificates.TensorMoments.tensorPower",
+        "SpectralCertificates.TensorMoments.tensorVector",
+        "SpectralCertificates.TensorMoments.tensor_deviation_nilpotence",
+        "SpectralCertificates.TensorMoments.tensor_word_moment",
+        "_private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.output",
+        "SpectralCertificates.PermutationAverage.average.eq_1",
+        "SpectralCertificates.TensorMoments.permutation_moment_chart._proof_3",
+        "SpectralCertificates.TensorMoments.permutation_moment_chart._proof_4"
       ]
     },
     {
