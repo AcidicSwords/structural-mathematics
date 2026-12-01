@@ -613,4 +613,629 @@ theorem sharp_constant_unattained :
 
 end IrrationalFace
 
+section CircuitComparison
+
+variable {d n m : ℕ} [NeZero d]
+
+/-- The prescribed bound on the original quotient of two separately supplied positive circuits. -/
+def CircuitBound (P : Circuit d n) (rp : Fin n) (Q : Circuit d m) (rq : Fin m) (δ U : ℝ) : Prop :=
+  ∀ x : Vector d, (∀ i, 0 < x i ∧ x i ≤ 1) →
+    value (polynomials P rp) x / value (polynomials Q rq) x ≤ (2:ℝ)^U * (radius x)^δ
+
+private theorem bound_at_log_input (P : Circuit d n) (rp : Fin n) (Q : Circuit d m)
+    (rq : Fin m) (δ U : ℝ) (u : Vector d) :
+    (value (polynomials P rp) (boxInput u) / value (polynomials Q rq) (boxInput u) ≤
+      (2:ℝ)^U * (radius (boxInput u))^δ) ↔
+      Real.logb 2 (value (polynomials P rp) (boxInput u)) ≤
+        U + Real.logb 2 (value (polynomials Q rq) (boxInput u)) - δ * leastLog u := by
+  have hx : ∀ i, 0 < boxInput u i := fun _ => Real.rpow_pos_of_pos (by norm_num) _
+  have hp := polynomial_positive P rp _ hx
+  have hq := polynomial_positive Q rq _ hx
+  rw [div_le_iff₀ hq, radius_boxInput, ← Real.rpow_mul (by norm_num : (0:ℝ) ≤ 2),
+    Real.logb_le_iff_le_rpow (by norm_num : (1:ℝ)<2) hp]
+  rw [show U + Real.logb 2 (value (polynomials Q rq) (boxInput u)) - δ * leastLog u =
+    (U + (-leastLog u)*δ) + Real.logb 2 (value (polynomials Q rq) (boxInput u)) by ring,
+    Real.rpow_add (by norm_num : (0:ℝ)<2), Real.rpow_add (by norm_num : (0:ℝ)<2),
+    Real.rpow_logb (by norm_num) (by norm_num) hq]
+
+private theorem threshold_iff_flow (Q : Circuit d m) (rq : Fin m) (α : Vector d)
+    (δ L : ℝ) (hδ : 0 ≤ δ) :
+    (∀ u : Vector d, 0 ≤ u → L ≤ dualLog Q rq α δ u) ↔
+      ∃ g ∈ rateFace Q rq α δ, L ≤ logMass Q g := by
+  constructor
+  · intro lower
+    have non : (rateFace Q rq α δ).Nonempty := by
+      by_contra empty
+      obtain ⟨x, hx, high⟩ := empty_face_unbounded Q rq α δ hδ empty ((2:ℝ)^(-L))
+      obtain ⟨u, hu, rfl⟩ := boxInput_covers x hx
+      rw [ratio_dual] at high
+      exact (not_lt_of_ge (Real.rpow_le_rpow_of_exponent_le one_le_two (neg_le_neg (lower u hu)))) high
+    obtain ⟨g, hg, _, infimum⟩ := exact_log_infimum Q rq α δ hδ non
+    refine ⟨g, hg, infimum.2 ?_⟩
+    rintro _ ⟨u, hu, rfl⟩
+    exact lower u hu
+  · rintro ⟨g, hg, hL⟩ u hu
+    exact hL.trans (face_lower Q rq α hg u hu)
+
+/-- Comparing the actual circuits on the whole positive unit box is equivalent to matching
+each numerator flow by a feasible denominator flow with the stated exponent slack and
+entropy. The witness may depend on the numerator flow. -/
+theorem circuit_bound_iff_coupling (P : Circuit d n) (rp : Fin n) (Q : Circuit d m)
+    (rq : Fin m) (δ U : ℝ) (hδ : 0 ≤ δ) :
+    CircuitBound P rp Q rq δ U ↔
+      ∀ f ∈ feasible P (Pi.single rp 1), ∃ g ∈ rateFace Q rq (flowPoint P f) δ,
+        logMass P f - U ≤ logMass Q g := by
+  have envelope (u : Vector d) :
+      IsGreatest ((fun f => logMass P f - flowPoint P f ⬝ᵥ u) '' feasible P (Pi.single rp 1))
+        (Real.logb 2 (value (polynomials P rp) (boxInput u))) := by
+    have ev := entropy_variational P rp (boxInput u) (fun _ => Real.rpow_pos_of_pos (by norm_num) _)
+    have neg : (fun i => Real.logb 2 (boxInput u i)) = -u :=
+      funext fun _ => Real.logb_rpow (by norm_num : (0:ℝ)<2) (by norm_num : (2:ℝ)≠1)
+    simpa only [neg, dotProduct_neg, ← sub_eq_add_neg, value] using ev
+  constructor
+  · intro bound f hf
+    apply (threshold_iff_flow Q rq _ δ _ hδ).1
+    intro u hu
+    have actual := (bound_at_log_input P rp Q rq δ U u).1 (bound _ (boxInput_box u hu))
+    have term := (envelope u).2 ⟨f,hf,rfl⟩
+    dsimp only at term
+    unfold dualLog
+    linarith
+  · intro matchFlow x hx
+    obtain ⟨u,hu,rfl⟩ := boxInput_covers x hx
+    obtain ⟨f,hf,attains⟩ := (envelope u).1
+    have lower := (threshold_iff_flow Q rq _ δ _ hδ).2 (matchFlow f hf) u hu
+    dsimp only at attains
+    unfold dualLog at lower
+    apply (bound_at_log_input P rp Q rq δ U u).2
+    linarith
+
+/-- A comparison with some finite logarithmic constant exists exactly when the exponent
+constraints can be matched. Compactness of the two original flow spaces supplies one
+common entropy bound for every match. -/
+theorem geometric_coupling_iff (P : Circuit d n) (rp : Fin n) (Q : Circuit d m)
+    (rq : Fin m) (δ : ℝ) (hδ : 0 ≤ δ) :
+    (∃ U : ℝ, CircuitBound P rp Q rq δ U) ↔
+      ∀ f ∈ feasible P (Pi.single rp 1), (rateFace Q rq (flowPoint P f) δ).Nonempty := by
+  constructor
+  · rintro ⟨U, hU⟩ f hf
+    obtain ⟨g, hg, _⟩ := (circuit_bound_iff_coupling P rp Q rq δ U hδ).1 hU f hf
+    exact ⟨g,hg⟩
+  · intro geometry
+    obtain ⟨a, _, high⟩ := (flow_compact P (Pi.single rp 1)).exists_isMaxOn
+      (flow_nonempty P _) (continuous_logMass P).continuousOn
+    obtain ⟨b, _, low⟩ := (flow_compact Q (Pi.single rq 1)).exists_isMinOn
+      (flow_nonempty Q _) (continuous_logMass Q).continuousOn
+    refine ⟨logMass P a - logMass Q b, (circuit_bound_iff_coupling P rp Q rq δ _ hδ).2 ?_⟩
+    intro f hf
+    obtain ⟨g,hg⟩ := geometry f hf
+    have upper : logMass P f ≤ logMass P a := high hf
+    have lower : logMass Q b ≤ logMass Q g := low hg.1
+    exact ⟨g,hg,by linarith⟩
+
+/-- Each cost uses an actual maximizing denominator flow on the matching face of its
+numerator flow. No extremum over numerator flows is assumed in the definition. -/
+def matchingCosts (P : Circuit d n) (rp : Fin n) (Q : Circuit d m) (rq : Fin m) (δ : ℝ) : Set ℝ :=
+  {z | ∃ f ∈ feasible P (Pi.single rp 1), ∃ g ∈ rateFace Q rq (flowPoint P f) δ,
+    IsGreatest (logMass Q '' rateFace Q rq (flowPoint P f) δ) (logMass Q g) ∧
+    z = logMass P f - logMass Q g}
+
+/-- The supremum of the per-flow costs is exactly the least logarithmic comparison
+constant. Every denominator maximum is attained; the formula only uses a supremum on
+the numerator side. -/
+theorem least_coupling_constant (P : Circuit d n) (rp : Fin n) (Q : Circuit d m)
+    (rq : Fin m) (δ : ℝ) (hδ : 0 ≤ δ)
+    (geometry : ∀ f ∈ feasible P (Pi.single rp 1), (rateFace Q rq (flowPoint P f) δ).Nonempty) :
+    IsLUB (matchingCosts P rp Q rq δ) (sSup (matchingCosts P rp Q rq δ)) ∧
+      IsLeast {U | CircuitBound P rp Q rq δ U} (sSup (matchingCosts P rp Q rq δ)) := by
+  have bounds (U : ℝ) : CircuitBound P rp Q rq δ U ↔ U ∈ upperBounds (matchingCosts P rp Q rq δ) := by
+    rw [circuit_bound_iff_coupling P rp Q rq δ U hδ]
+    constructor
+    · rintro matchFlow _ ⟨f,hf,g,hg,maximal,rfl⟩
+      obtain ⟨g',hg',cost⟩ := matchFlow f hf
+      have le := maximal.2 ⟨g',hg',rfl⟩
+      linarith
+    · intro upper f hf
+      obtain ⟨g,hg,maximum,_⟩ := exact_log_infimum Q rq _ δ hδ (geometry f hf)
+      have le := upper (show logMass P f - logMass Q g ∈ matchingCosts P rp Q rq δ from
+        ⟨f,hf,g,hg,maximum,rfl⟩)
+      exact ⟨g,hg,by linarith⟩
+  obtain ⟨f,hf⟩ := flow_nonempty P (Pi.single rp 1)
+  obtain ⟨g,hg,maximum,_⟩ := exact_log_infimum Q rq _ δ hδ (geometry f hf)
+  have non : (matchingCosts P rp Q rq δ).Nonempty := ⟨_,f,hf,g,hg,maximum,rfl⟩
+  obtain ⟨U,hU⟩ := (geometric_coupling_iff P rp Q rq δ hδ).2 geometry
+  have sharp := isLUB_csSup non ⟨U,(bounds U).1 hU⟩
+  exact ⟨sharp,(bounds _).2 sharp.1,fun V hV => sharp.2 ((bounds V).1 hV)⟩
+
+/-- The least multiplicative constant for the original circuit quotient is two
+raised to the supremum of the flow-matching costs. -/
+theorem least_multiplicative_coupling_constant {d n m : ℕ} [NeZero d]
+    (P : Circuit d n) (p : Fin n) (Q : Circuit d m) (q : Fin m) (δ : ℝ)
+    (hδ : 0 ≤ δ)
+    (geometry : ∀ f ∈ feasible P (Pi.single p 1), (rateFace Q q (flowPoint P f) δ).Nonempty) :
+    IsLeast {C : ℝ | ∀ x : Vector d, (∀ i, 0 < x i ∧ x i ≤ 1) →
+      value (polynomials P p) x / value (polynomials Q q) x ≤ C * (radius x)^δ}
+      ((2 : ℝ)^(sSup (matchingCosts P p Q q δ))) := by
+  have best := (least_coupling_constant P p Q q δ hδ geometry).2
+  refine ⟨best.1, ?_⟩
+  intro C admissible
+  have atOne := admissible (1 : Vector d) (by simp)
+  have radiusOne : radius (1 : Vector d) = 1 := by simp [radius]
+  rw [radiusOne, Real.one_rpow, mul_one] at atOne
+  have positive : 0 < C :=
+    (div_pos (polynomial_positive P p _ (by simp)) (polynomial_positive Q q _ (by simp))).trans_le atOne
+  have logBound : CircuitBound P p Q q δ (Real.logb 2 C) := by
+    intro x hx
+    rw [Real.rpow_logb (by norm_num : 0 < (2 : ℝ)) (by norm_num) positive]
+    exact admissible x hx
+  exact (Real.rpow_le_rpow_of_exponent_le one_le_two (best.2 logBound)).trans_eq
+    (Real.rpow_logb (by norm_num : 0 < (2 : ℝ)) (by norm_num) positive)
+
+end CircuitComparison
+
+/-! ## Finite support and geometric flow matching -/
+
+open Set
+
+section SupportMatching
+
+private theorem matchable_convex {d n : ℕ} (Q : Circuit d n) (root : Fin n) (δ : ℝ) :
+    Convex ℝ {α : Vector d | (rateFace Q root α δ).Nonempty} := by
+  have image : Convex ℝ (flowPoint Q '' feasible Q (Pi.single root 1)) := by
+    rw [feasible_newton]
+    exact convex_convexHull _ _
+  rintro α ⟨f,hf,fa,sa⟩ β ⟨g,hg,gb,sb⟩ u v hu hv uv
+  obtain ⟨z,hz,mix⟩ := image
+    (show flowPoint Q f ∈ flowPoint Q '' feasible Q (Pi.single root 1) from ⟨f,hf,rfl⟩)
+    (show flowPoint Q g ∈ flowPoint Q '' feasible Q (Pi.single root 1) from ⟨g,hg,rfl⟩) hu hv uv
+  refine ⟨z,hz,?_,?_⟩
+  · rw [mix]
+    intro i
+    exact add_le_add (mul_le_mul_of_nonneg_left (fa i) hu) (mul_le_mul_of_nonneg_left (gb i) hv)
+  · have iden (i : Fin d) : (u • α + v • β) i - flowPoint Q z i =
+        u * (α i - flowPoint Q f i) + v * (β i - flowPoint Q g i) := by
+      rw [mix]
+      change u*α i + v*β i - (u*flowPoint Q f i + v*flowPoint Q g i) = _
+      ring
+    simp only [iden,Finset.sum_add_distrib,← Finset.mul_sum]
+    calc δ = u*δ + v*δ := by rw [← add_mul,uv,one_mul]
+      _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_left sa hu) (mul_le_mul_of_nonneg_left sb hv)
+
+/-- At any real rate, every numerator flow has a denominator flow with the required
+coordinate domination and total slack exactly when each actual numerator support exponent
+has such a denominator flow. -/
+theorem support_flow_matching {d n m : ℕ} (P : Circuit d n) (p : Fin n)
+    (Q : Circuit d m) (q : Fin m) (δ : ℝ) :
+    (∀ f ∈ feasible P (Pi.single p 1), (rateFace Q q (flowPoint P f) δ).Nonempty) ↔
+    ∀ α ∈ (polynomials P p).support, (rateFace Q q (point α) δ).Nonempty := by
+  let S := {x : Vector d | (rateFace Q q x δ).Nonempty}
+  have gate : (∀ f ∈ feasible P (Pi.single p 1), (rateFace Q q (flowPoint P f) δ).Nonempty) ↔
+      flowPoint P '' feasible P (Pi.single p 1) ⊆ S := by
+    exact ⟨fun h _ ⟨f,hf,e⟩ => e ▸ h f hf,fun h f hf => h ⟨f,hf,rfl⟩⟩
+  rw [gate,feasible_newton]
+  constructor
+  · intro h α hα
+    exact h (subset_convexHull ℝ _ ⟨α,hα,rfl⟩)
+  · intro h
+    apply convexHull_min _ (matchable_convex Q q δ)
+    exact fun _ ⟨α,hα,e⟩ => e ▸ h α hα
+
+/-- The finite support-indexed certificates can be chosen with nonnegative rational
+gate and ordered-slot masses, even for irrational δ. No entropy lower bound is imposed. -/
+theorem rational_support_matching {d n m : ℕ} (P : Circuit d n) (p : Fin n)
+    (Q : Circuit d m) (q : Fin m) (δ : ℝ) :
+    (∀ f ∈ feasible P (Pi.single p 1), (rateFace Q q (flowPoint P f) δ).Nonempty) ↔
+    ∃ witness : {α : Exponent d // α ∈ (polynomials P p).support} → Fin m → Fin 3 → ℚ≥0,
+      ∀ α, castFlow (witness α) ∈ rateFace Q q (point α.val) δ := by
+  classical
+  rw [support_flow_matching]
+  constructor
+  · intro h
+    have each (α : {α : Exponent d // α ∈ (polynomials P p).support}) :
+        ∃ g : Fin m → Fin 3 → ℚ≥0, castFlow g ∈ rateFace Q q (point α.val) δ := by
+      by_cases hd : d = 0
+      · subst d
+        obtain ⟨f,hf,fa,slack⟩ := h α.val α.property
+        let origin : Fin 0 → ℚ := 0
+        have eq : flowPoint Q f = (fun i => (origin i : ℝ)) := Subsingleton.elim _ _
+        have zero : (fun i => (origin i : ℝ)) ∈ projected Q (Pi.single q 1) := by
+          rw [← explicit_projection]
+          exact ⟨f,hf,eq⟩
+        obtain ⟨g,hg,eg⟩ := rational_flow_fiber Q q origin zero
+        refine ⟨g,hg,?_,?_⟩
+        · rw [eg,← eq]; exact fa
+        · rw [eg,← eq]; exact slack
+      · haveI : NeZero d := ⟨hd⟩
+        exact (rational_feasible_at_real_rate Q q α.val δ).1 (h α.val α.property)
+    choose g hg using each
+    exact ⟨g,hg⟩
+  · rintro ⟨g,hg⟩ α hα
+    exact ⟨_,hg ⟨α,hα⟩⟩
+
+end SupportMatching
+
+/-- A feasible prescribed real rate can be raised to one rational rate common to
+every numerator flow. The minimum is taken over the actual finite support, using
+the total slack of a rational denominator match for each support exponent. -/
+theorem rational_uniform_matching_rate {d n m : ℕ} (P : Circuit d n) (p : Fin n)
+    (Q : Circuit d m) (q : Fin m) (δ : ℝ)
+    (geometry : ∀ f ∈ feasible P (Pi.single p 1), (rateFace Q q (flowPoint P f) δ).Nonempty) :
+    ∃ t : ℚ, δ ≤ (t : ℝ) ∧
+      ∀ f ∈ feasible P (Pi.single p 1), (rateFace Q q (flowPoint P f) (t : ℝ)).Nonempty := by
+  classical
+  let I := {α : Exponent d // α ∈ (polynomials P p).support}
+  obtain ⟨_, ⟨a,ha,rfl⟩, _⟩ := (directional_order P 0 p).1
+  letI : Nonempty I := ⟨⟨a, ha⟩⟩
+  obtain ⟨g, hg⟩ := (rational_support_matching P p Q q δ).1 geometry
+  obtain ⟨_, _, L, system⟩ := rational_flow_system Q q
+  let slack (α : I) : ℚ := ∑ i, ((α.val i : ℚ) -
+    ∑ j : Fin m × Fin 3, L i j * (g α j.1 j.2 : ℚ))
+  have entries (α : I) (j : Fin m × Fin 3) :
+      flowEntries (castFlow (g α)) j = ((g α j.1 j.2 : ℚ) : ℝ) := by
+    rcases j with ⟨j, k⟩
+    fin_cases k <;> simp [flowEntries, castFlow, NNRat.cast_def]
+  have actual (α : I) : (slack α : ℝ) =
+      ∑ i, (point α.val i - flowPoint Q (castFlow (g α)) i) := by
+    simp only [slack, Rat.cast_sum, Rat.cast_sub, Rat.cast_natCast, Rat.cast_mul, point]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [← (system (castFlow (g α))).2 i]
+    change _ - _ = _ - ∑ j, (L i j : ℝ) * flowEntries (castFlow (g α)) j
+    simp only [entries]
+  let t := Finset.univ.inf' (Finset.univ_nonempty : (Finset.univ : Finset I).Nonempty) slack
+  obtain ⟨β, _, minimum⟩ := Finset.exists_mem_eq_inf' (s := (Finset.univ : Finset I)) Finset.univ_nonempty slack
+  refine ⟨t, ?_, (support_flow_matching P p Q q (t : ℝ)).2 ?_⟩
+  · change δ ≤ ((Finset.univ.inf' _ slack : ℚ) : ℝ)
+    rw [minimum, actual]
+    exact (hg β).2.2
+  · intro a ha
+    let α : I := ⟨a,ha⟩
+    have bound : (t:ℝ) ≤ (slack α:ℝ) := by
+      exact_mod_cast (Finset.inf'_le slack (Finset.mem_univ α))
+    exact ⟨castFlow (g α), (hg α).1, (hg α).2.1, bound.trans_eq (actual α)⟩
+
+
+
+section MatchingGraph
+
+open RationalPolyhedron
+
+private noncomputable def pack {J : Type} [Fintype J] {A : Type} (v : J → A) :
+    Fin (Fintype.card J) → A := v ∘ (Fintype.equivFin J).symm
+
+/-- The gate mass and the two ordered slot masses at every gate, in finite coordinates. -/
+def flowVector {n : ℕ} (f : Flow n) : Fin (Fintype.card (Fin n × Fin 3)) → ℝ := pack (flowEntries f)
+
+private theorem pack_evaluation {J : Type} [Fintype J] (a : J → ℚ) (x : J → ℝ) :
+    linearEval (pack a) (pack x) = evaluateRow x a :=
+  (Fintype.equivFin J).symm.sum_comp (fun j => (a j : ℝ) * x j)
+
+open private evaluate_unit from SpectralCertificates.PositiveRate in
+/-- One rational system describes the joint geometry, with numerator gate and slot
+entries as source variables and denominator gate and slot entries as witness variables. -/
+theorem matching_flow_polyhedron {d n m : ℕ} (P : Circuit d n) (p : Fin n)
+    (Q : Circuit d m) (q : Fin m) (δ : ℚ) :
+    ∃ S : Finset (RationalInequality (Fintype.card (Fin n × Fin 3)) (Fintype.card (Fin m × Fin 3))),
+      ∀ (f : Flow n) (y : Fin (Fintype.card (Fin m × Fin 3)) → ℝ),
+        (∀ r ∈ S, affineValue r (flowVector f) y ≤ 0) ↔
+          y ∈ flowVector '' rateFace Q q (flowPoint P f) (δ : ℝ) := by
+  classical
+  obtain ⟨_,_,LP,sp⟩ := rational_flow_system P p
+  obtain ⟨A,B,LQ,sq⟩ := rational_flow_system Q q
+  let J := Fin n × Fin 3
+  let K := Fin m × Fin 3
+  let E := Fin m ⊕ (Fin m × Bool)
+  let I := (K ⊕ (Bool × E)) ⊕ (Fin d ⊕ Unit)
+  let make (off : ℚ) (a : J → ℚ) (z : K → ℚ) :
+      RationalInequality (Fintype.card J) (Fintype.card K) := ⟨off, pack a, pack z⟩
+  let row : I → RationalInequality (Fintype.card J) (Fintype.card K) := Sum.elim
+    (Sum.elim (fun k => make 0 0 (-(Pi.single k 1)))
+      (fun t => if t.1 then make (-(B t.2)) 0 (A t.2) else make (B t.2) 0 (-(A t.2))))
+    (Sum.elim (fun i => make 0 (-(LP i)) (LQ i)) (fun _ => make δ (-(∑ i, LP i)) (∑ i, LQ i)))
+  have ev (f : Flow n) (y : K → ℝ) (off a z) :
+      affineValue (make off a z) (flowVector f) (pack y) =
+        (off : ℝ) + evaluateRow (flowEntries f) a + evaluateRow y z := by
+    change (off : ℝ) + linearEval (pack a) (pack (flowEntries f)) + linearEval (pack z) (pack y) = _
+    rw [pack_evaluation,pack_evaluation]
+  have describe (f : Flow n) (y : K → ℝ) :
+      (∀ i : I, affineValue (row i) (flowVector f) (pack y) ≤ 0) ↔
+      (∀ k, 0 ≤ y k) ∧ (∀ e, evaluateRow y (A e) = (B e : ℝ)) ∧
+        (∀ i, evaluateRow y (LQ i) ≤ flowPoint P f i) ∧
+        (δ : ℝ) ≤ ∑ i, (flowPoint P f i - evaluateRow y (LQ i)) := by
+    constructor
+    · intro all
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · intro k
+        simpa [row,ev,evaluate_unit] using all (.inl (.inl k))
+      · intro e
+        have hi := all (.inl (.inr (true,e)))
+        have lo := all (.inl (.inr (false,e)))
+        simp [row,ev] at hi lo
+        linarith
+      · intro i
+        have hi := all (.inr (.inl i))
+        simp [row,ev,(sp f).2] at hi
+        linarith
+      · have hi := all (.inr (.inr ()))
+        simp [row,ev,(sp f).2] at hi
+        rw [Finset.sum_sub_distrib]
+        linarith
+    · rintro ⟨pos,eqs,dom,slack⟩ ((k|⟨t,e⟩)|i|_)
+      · simpa [row,ev,evaluate_unit] using pos k
+      · cases t <;> simp [row,ev,eqs]
+      · simp only [row,Sum.elim_inr,Sum.elim_inl,ev,Rat.cast_zero,map_neg,zero_add,(sp f).2]
+        linarith [dom i]
+      · simp only [row,Sum.elim_inr,ev,map_neg,map_sum,(sp f).2]
+        rw [Finset.sum_sub_distrib] at slack
+        linarith
+  refine ⟨Finset.univ.image row, fun f y => ?_⟩
+  let raw : K → ℝ := fun k => y (Fintype.equivFin K k)
+  have unpack : pack raw = y := by funext j; simp [pack,raw]
+  rw [← unpack]
+  simp only [Finset.forall_mem_image,Finset.mem_univ,true_implies]
+  rw [describe]
+  constructor
+  · rintro ⟨pos,eqs,dom,slack⟩
+    let g : Flow m := fun i => (⟨raw (i,0),pos _⟩,⟨raw (i,1),pos _⟩,⟨raw (i,2),pos _⟩)
+    have entries : flowEntries g = raw := by
+      funext j
+      obtain ⟨i,k⟩ := j
+      fin_cases k <;> simp [flowEntries,g]
+    have proj (i : Fin d) : evaluateRow raw (LQ i) = flowPoint Q g i := entries ▸ (sq g).2 i
+    refine ⟨g, ⟨(sq g).1.mpr (entries ▸ eqs), fun i => (proj i).symm.le.trans (dom i), ?_⟩,
+      congrArg pack entries⟩
+    exact slack.trans_eq (Finset.sum_congr rfl (fun i _ => congrArg (flowPoint P f i - ·) (proj i)))
+  · rintro ⟨g,⟨hg,dom,slack⟩,same⟩
+    have entries : flowEntries g = raw := by
+      funext j
+      simpa [flowVector,pack,K] using congrFun same (Fintype.equivFin K j)
+    rw [← entries]
+    refine ⟨?_,(sq g).1.mp hg,?_,?_⟩
+    · rintro ⟨i,k⟩
+      fin_cases k <;> simp [flowEntries]
+    · intro i
+      rw [(sq g).2 i]
+      exact dom i
+    · exact slack.trans_eq (Finset.sum_congr rfl (fun i _ => congrArg (flowPoint P f i - ·) ((sq g).2 i).symm))
+
+end MatchingGraph
+
+
+section ContinuousMatching
+
+open RationalPolyhedron
+
+private def unpackFlow {n : ℕ} (y : Fin (Fintype.card (Fin n × Fin 3)) → ℝ) : Flow n :=
+  let e := Fintype.equivFin (Fin n × Fin 3)
+  fun i => ((y (e (i,0))).toNNReal,(y (e (i,1))).toNNReal,(y (e (i,2))).toNNReal)
+
+private theorem unpack_flowVector {n : ℕ} (f : Flow n) : unpackFlow (flowVector f) = f := by
+  funext i
+  apply Prod.ext
+  · simp [unpackFlow,flowVector,pack,flowEntries]
+  · apply Prod.ext <;> simp [unpackFlow,flowVector,pack,flowEntries]
+
+private theorem continuous_unpack {n : ℕ} : Continuous (@unpackFlow n) := by
+  apply continuous_pi
+  intro i
+  exact (continuous_real_toNNReal.comp (continuous_apply _)).prodMk
+    ((continuous_real_toNNReal.comp (continuous_apply _)).prodMk (continuous_real_toNNReal.comp (continuous_apply _)))
+
+private theorem continuous_flow_vector {n : ℕ} : Continuous (@flowVector n) := by
+  apply continuous_pi
+  intro j
+  change Continuous (fun f : Flow n => flowEntries f ((Fintype.equivFin (Fin n × Fin 3)).symm j))
+  obtain ⟨i,k⟩ := (Fintype.equivFin (Fin n × Fin 3)).symm j
+  fin_cases k <;> simp [flowEntries] <;> fun_prop
+
+/-- Whenever the geometric constraints can be matched at a real prescribed rate, one
+continuous rational piecewise-affine choice works on the entire numerator flow space.
+The selector acts on the actual gate and ordered-slot coordinates. It returns rational
+coordinates on rational input. Entropy is governed separately by the comparison theorem. -/
+theorem piecewise_flow_matching {d n m : ℕ} (P : Circuit d n) (p : Fin n)
+    (Q : Circuit d m) (q : Fin m) (δ : ℝ)
+    (geometry : ∀ f ∈ feasible P (Pi.single p 1), (rateFace Q q (flowPoint P f) δ).Nonempty) :
+    ∃ select : (Fin (Fintype.card (Fin n × Fin 3)) → ℝ) → Fin (Fintype.card (Fin m × Fin 3)) → ℝ,
+      (∀ j, RationalPiecewiseAffine (fun x => select x j)) ∧
+      (∀ x : Fin (Fintype.card (Fin n × Fin 3)) → ℚ, ∃ z : Fin (Fintype.card (Fin m × Fin 3)) → ℚ,
+        select (fun i => (x i : ℝ)) = fun j => (z j : ℝ)) ∧
+      ∃ matchFlow : Flow n → Flow m, Continuous matchFlow ∧
+        ∀ f ∈ feasible P (Pi.single p 1), matchFlow f ∈ rateFace Q q (flowPoint P f) δ ∧
+          flowVector (matchFlow f) = select (flowVector f) := by
+  obtain ⟨t,hδ,raised⟩ := rational_uniform_matching_rate P p Q q δ geometry
+  obtain ⟨S,system⟩ := matching_flow_polyhedron P p Q q t
+  obtain ⟨select,pieces,rational,correct⟩ := rational_piecewise_selection S
+  have cont : Continuous select := continuous_pi (fun j => piecewise_continuous (pieces j))
+  refine ⟨select,pieces,rational,fun f => unpackFlow (select (flowVector f)),
+    continuous_unpack.comp (cont.comp continuous_flow_vector),?_⟩
+  intro f hf
+  obtain ⟨g,hg⟩ := raised f hf
+  have valid := (correct (flowVector f)).1 ⟨flowVector g,(system f _).2 ⟨g,hg,rfl⟩⟩
+  obtain ⟨z,hz,coordinates⟩ := (system f _).1 valid
+  dsimp only
+  rw [← coordinates, unpack_flowVector]
+  exact ⟨⟨hz.1,hz.2.1,hδ.trans hz.2.2⟩,rfl⟩
+
+end ContinuousMatching
+
+
+/-! ## Failure of the two alternative flow quantifiers -/
+
+
+private def onePlusSplit (a b : ℝ≥0) : Flow 3 :=
+  ![(a,0,0),(b,0,0),(1,a,b)]
+
+private theorem onePlus_gates : gateAt onePlusInput =
+    ![Gate.leaf 1 one_ne_zero 0,Gate.leaf 1 one_ne_zero (Finsupp.single 0 1),Gate.sum 0 1] := by
+  funext i
+  induction i using Fin.lastCases with
+  | last => simp only [onePlusInput,gateAt,Fin.lastCases_last]; rfl
+  | cast i =>
+    induction i using Fin.lastCases with
+    | last => simp only [onePlusInput,gateAt,Fin.lastCases_castSucc,Fin.lastCases_last]; rfl
+    | cast i =>
+      induction i using Fin.lastCases with
+      | last => simp only [onePlusInput,gateAt,Fin.lastCases_castSucc,Fin.lastCases_last]; rfl
+      | cast i => exact i.elim0
+
+
+private theorem onePlus_flow_chart (m : Fin 3 → ℝ≥0) (f : Flow 3) :
+    f ∈ feasible onePlusInput m ↔
+      ((f 0).1 = m 0 + (f 2).2.1 ∧ (f 0).2.1 = 0 ∧ (f 0).2.2 = 0) ∧
+      ((f 1).1 = m 1 + (f 2).2.2 ∧ (f 1).2.1 = 0 ∧ (f 1).2.2 = 0) ∧
+      ((f 2).1 = m 2 ∧ (f 2).2.1 + (f 2).2.2 = (f 2).1) := by
+  let law (i : Fin 3) := (f i).1 = m i + incoming onePlusInput f i ∧
+    slotLaw (gateAt onePlusInput i) (f i)
+  have all : (∀ i, law i) ↔ law 0 ∧ law 1 ∧ law 2 := by
+    refine ⟨fun h => ⟨h 0,h 1,h 2⟩,?_⟩
+    rintro ⟨h0,h1,h2⟩ i
+    fin_cases i <;> assumption
+  have leafSend (c : ℚ≥0) (hc : c ≠ 0) (a : Exponent 1) (z : GateMass) :
+      sends (.leaf c hc a : Gate 1 3) z = 0 := rfl
+  have sumSend (i j : Fin 3) (z : GateMass) :
+      sends (.sum i j : Gate 1 3) z = Pi.single i z.2.1 + Pi.single j z.2.2 := rfl
+  have leafLaw (c : ℚ≥0) (hc : c ≠ 0) (a : Exponent 1) (z : GateMass) :
+      slotLaw (.leaf c hc a : Gate 1 3) z ↔ z.2.1 = 0 ∧ z.2.2 = 0 := Iff.rfl
+  have sumLaw (i j : Fin 3) (z : GateMass) :
+      slotLaw (.sum i j : Gate 1 3) z ↔ z.2.1 + z.2.2 = z.1 := Iff.rfl
+  change (∀ i, law i) ↔ _
+  rw [all]
+  norm_num (config := {decide := true}) [law,incoming,onePlus_gates,Fin.sum_univ_three,
+    leafSend,sumSend,leafLaw,sumLaw,Pi.single_apply,Fin.isValue,Matrix.cons_val_two,Matrix.vecHead,Matrix.vecTail]
+
+private theorem split_feasible (a b : ℝ≥0) (hab : a+b=1) :
+    onePlusSplit a b ∈ feasible onePlusInput (Pi.single 2 1) := by
+  rw [onePlus_flow_chart]
+  norm_num (config := {decide := true}) [onePlusSplit,Pi.single_apply,Fin.isValue,hab,Matrix.cons_val_two,Matrix.vecHead,Matrix.vecTail]
+
+private theorem concrete_projection (f : Flow 3) :
+    flowPoint onePlusInput f 0 = ((f 1).1 : ℝ) := by
+  simp only [flowPoint,Finset.sum_apply,Fin.sum_univ_three,onePlus_gates]
+  change ((f 0).1 • point (0 : Exponent 1)) 0 +
+    ((f 1).1 • point (Finsupp.single (0 : Fin 1) 1)) 0 + ((f 2).1 • (0 : Vector 1)) 0 = _
+  simp [point,NNReal.smul_def]
+
+private theorem concrete_entropy (f : Flow 3) :
+    logMass onePlusInput f = splitEntropy (f 2).2.1 (f 2).2.2 / Real.log 2 := by
+  rw [logMass,Fin.sum_univ_three,onePlus_gates]
+  change (((f 0).1 : ℝ)*Real.log ((1 : ℚ≥0) : ℝ)+((f 1).1 : ℝ)*Real.log ((1 : ℚ≥0) : ℝ)+
+    splitEntropy (f 2).2.1 (f 2).2.2) / _ = _
+  simp
+
+private theorem right_slot (f : Flow 3) (hf : f ∈ feasible onePlusInput (Pi.single 2 1)) :
+    (f 1).1 = (f 2).2.2 := by
+  simpa [Pi.single_apply] using ((onePlus_flow_chart _ _).1 hf).2.1.1
+
+/-- Even for P=Q=1+x and U=δ=0, no single actual denominator flow works for all numerator
+flows. The diagonal pairing works, and the protected ratio is identically one. -/
+theorem identical_circuit_needs_dependent_flow :
+    (∀ x : Vector 1, (∀ i, 0 < x i ∧ x i ≤ 1) →
+      value (polynomials onePlusInput 2) x / value (polynomials onePlusInput 2) x = 1) ∧
+    (∀ f ∈ feasible onePlusInput (Pi.single 2 1), ∃ g ∈ rateFace onePlusInput 2
+      (flowPoint onePlusInput f) 0, logMass onePlusInput f ≤ logMass onePlusInput g) ∧
+    ¬∃ g, ∀ f ∈ feasible onePlusInput (Pi.single 2 1),
+      g ∈ rateFace onePlusInput 2 (flowPoint onePlusInput f) 0 ∧
+        logMass onePlusInput f ≤ logMass onePlusInput g := by
+  refine ⟨fun x hx => div_self (by rw [(one_plus_face 0 le_rfl).1]; linarith [(hx 0).1]),?_,?_⟩
+  · exact fun f hf => ⟨f,⟨hf,le_rfl,by simp⟩,le_rfl⟩
+  · rintro ⟨g,hg⟩
+    have atZero := hg (onePlusSplit 1 0) (split_feasible 1 0 (by norm_num))
+    have atHalf := hg (onePlusSplit (1/2) (1/2)) (split_feasible _ _ (NNReal.eq (by
+      push_cast; norm_num)))
+    have pin := atZero.1.2.1 0
+    rw [concrete_projection,concrete_projection,right_slot g atZero.1.1] at pin
+    change ((g 2).2.2 : ℝ) ≤ 0 at pin
+    have empty : ((g 2).2.2 : ℝ) = 0 := le_antisymm pin (g 2).2.2.coe_nonneg
+    have zeroEntropy : logMass onePlusInput g = 0 := by simp [concrete_entropy,empty,splitEntropy]
+    have oneEntropy : logMass onePlusInput (onePlusSplit (1/2) (1/2)) = 1 := by
+      rw [concrete_entropy]
+      change splitEntropy ((1/2 : ℝ≥0) : ℝ) ((1/2 : ℝ≥0) : ℝ) / _ = 1
+      norm_num [splitEntropy]
+      rw [Real.log_div (by norm_num) (by norm_num)]
+      simp only [Real.log_one,zero_sub]
+      field_simp [(Real.log_pos (by norm_num : (1 : ℝ)<2)).ne']
+    linarith [atHalf.2]
+
+private def inputOnly : Flow 3 := ![(0,0,0),(1,0,0),(0,0,0)]
+
+private theorem input_leaf_value (x : Vector 1) : value (polynomials onePlusInput 1) x = x 0 := by
+  have middle : (1 : Fin 2) = Fin.last 1 := by decide
+  have earlier : (1 : Fin 3) = (1 : Fin 2).castSucc := by decide
+  simp only [value,onePlusInput,polynomials,earlier,middle,Fin.lastCases_castSucc,Fin.lastCases_last]
+  change (MvPolynomial.monomial (Finsupp.single (0 : Fin 1) 1) (1 : ℚ≥0)).eval₂ (NNRat.castHom ℝ) x = x 0
+  simp [MvPolynomial.eval₂_monomial]
+
+/-- The x branch supplies a matching pair for P=1+x and Q=x at U=δ=0, while P/Q is
+unbounded on the positive unit box. The denominator is the earlier x leaf of the same DAG. -/
+theorem one_matching_pair_does_not_bound :
+    (∃ f ∈ feasible onePlusInput (Pi.single 2 1),
+      ∃ g ∈ rateFace onePlusInput 1 (flowPoint onePlusInput f) 0,
+        logMass onePlusInput f ≤ logMass onePlusInput g) ∧
+    ∀ C : ℝ, ∃ x : Vector 1, (∀ i, 0 < x i ∧ x i ≤ 1) ∧
+      C < value (polynomials onePlusInput 2) x / value (polynomials onePlusInput 1) x := by
+  constructor
+  · have feasibleLeaf : inputOnly ∈ feasible onePlusInput (Pi.single 1 1) := by
+      rw [onePlus_flow_chart]
+      norm_num (config := {decide := true}) [inputOnly,Pi.single_apply,Fin.isValue,Matrix.cons_val_two,Matrix.vecHead,Matrix.vecTail]
+    have proj : flowPoint onePlusInput inputOnly = flowPoint onePlusInput (onePlusSplit 0 1) := by
+      funext i
+      rw [Subsingleton.elim i 0,concrete_projection,concrete_projection]
+      rfl
+    refine ⟨onePlusSplit 0 1,split_feasible 0 1 (by norm_num),inputOnly,⟨feasibleLeaf,proj.le,by simp [proj]⟩,?_⟩
+    simp [concrete_entropy,onePlusSplit,inputOnly,splitEntropy]
+  · intro C
+    let t := 1 / (|C| + 1)
+    have hd : 0 < |C|+1 := by positivity
+    have pos : 0 < t := one_div_pos.mpr hd
+    have small : t ≤ 1 := (div_le_one hd).mpr (by linarith [abs_nonneg C])
+    refine ⟨fun _ => t,fun _ => ⟨pos,small⟩,?_⟩
+    rw [(one_plus_face 0 le_rfl).1,input_leaf_value]
+    have eq : (1+t)/t = |C|+2 := by dsimp [t]; field_simp [hd.ne']; ring
+    rw [eq]
+    linarith [le_abs_self C]
+
+
+
+/-- Both endpoint flows of 1+x pass the zero-bit entropy test against the constant
+circuit 1. The original positive-box quotient has least constant two. Thus checking
+the two support terms, which suffices for geometry, loses an entropy condition. -/
+theorem endpoint_entropy_does_not_interpolate :
+    (∀ choice : Bool,
+      let f := if choice then onePlusSplit 1 0 else onePlusSplit 0 1
+      f ∈ feasible onePlusInput (Pi.single 2 1) ∧
+        ∃ g ∈ rateFace onePlusInput 0 (flowPoint onePlusInput f) 0,
+          logMass onePlusInput f ≤ logMass onePlusInput g) ∧
+      IsLeast {C : ℝ | ∀ x : Vector 1, (∀ i, 0 < x i ∧ x i ≤ 1) →
+        value (polynomials onePlusInput 2) x / value (polynomials onePlusInput 0) x ≤ C} 2 := by
+  let constantOnly : Flow 3 := ![(1,0,0),(0,0,0),(0,0,0)]
+  have hc : constantOnly ∈ feasible onePlusInput (Pi.single 0 1) := by
+    rw [onePlus_flow_chart]
+    norm_num (config := {decide := true}) [constantOnly,Pi.single_apply,Fin.isValue,Matrix.cons_val_two,Matrix.vecHead,Matrix.vecTail]
+  have compare (f : Flow 3) (i : Fin 1) : flowPoint onePlusInput constantOnly i ≤ flowPoint onePlusInput f i := by
+    rw [Subsingleton.elim i 0,concrete_projection,concrete_projection]
+    exact (f 1).1.coe_nonneg
+  have constantValue (x : Vector 1) : value (polynomials onePlusInput 0) x = 1 := by
+    have outer : (0 : Fin 3) = (0 : Fin 2).castSucc := by decide
+    have middle : (0 : Fin 2) = (0 : Fin 1).castSucc := by decide
+    have first : (0 : Fin 1) = Fin.last 0 := by decide
+    simp only [value,onePlusInput,polynomials,outer,middle,first,Fin.lastCases_last,Fin.lastCases_castSucc]
+    change (MvPolynomial.monomial (0 : Exponent 1) (1 : ℚ≥0)).eval₂ (NNRat.castHom ℝ) x = 1
+    simp [MvPolynomial.eval₂_monomial]
+  constructor
+  · intro choice
+    let f := if choice then onePlusSplit 1 0 else onePlusSplit 0 1
+    have allowed : f ∈ feasible onePlusInput (Pi.single 2 1) := by
+      cases choice <;> apply split_feasible <;> norm_num
+    refine ⟨allowed,constantOnly,⟨hc,compare f,Finset.sum_nonneg (fun i _ => sub_nonneg.mpr (compare f i))⟩,?_⟩
+    cases choice <;> simp [concrete_entropy,onePlusSplit,constantOnly,splitEntropy]
+  · constructor
+    · intro x hx
+      rw [constantValue,div_one,(one_plus_face 0 le_rfl).1]
+      linarith [(hx 0).2]
+    · intro C hC
+      have atOne := hC (1 : Vector 1) (by simp)
+      rw [constantValue,div_one,(one_plus_face 0 le_rfl).1] at atOne
+      norm_num at atOne
+      exact atOne
+
 end SpectralCertificates.PositiveRate

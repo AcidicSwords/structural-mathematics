@@ -205,4 +205,262 @@ theorem rational_witness (S : Finset (RationalInequality s n)) (x : Fin s → �
 
 end RationalWitness
 
+/-! ## Continuous rational piecewise-affine selection -/
+
+section Selection
+
+variable {s n : ℕ}
+
+/-- Expressions over rational affine forms, with ordinary pointwise operations. -/
+inductive RationalPiecewiseAffine {s : ℕ} : ((Fin s → ℝ) → ℝ) → Prop where
+  | affine (a : RationalInequality s 0) :
+      RationalPiecewiseAffine (fun x => affineValue a x Fin.elim0)
+  | add {f g} : RationalPiecewiseAffine f → RationalPiecewiseAffine g →
+      RationalPiecewiseAffine (f + g)
+  | scale (c : ℚ) {f} : RationalPiecewiseAffine f →
+      RationalPiecewiseAffine (fun x => (c : ℝ) * f x)
+  | inf {f g} : RationalPiecewiseAffine f → RationalPiecewiseAffine g →
+      RationalPiecewiseAffine (f ⊓ g)
+  | sup {f g} : RationalPiecewiseAffine f → RationalPiecewiseAffine g →
+      RationalPiecewiseAffine (f ⊔ g)
+
+theorem piecewise_continuous {f : (Fin s → ℝ) → ℝ} (h : RationalPiecewiseAffine f) :
+    Continuous f := by
+  induction h with
+  | affine a =>
+    simp only [affineValue, linearEval, Finset.univ_eq_empty, Finset.sum_empty, add_zero]
+    exact continuous_const.add (continuous_finset_sum _ (fun i _ => continuous_const.mul (continuous_apply i)))
+  | add _ _ f g => exact f.add g
+  | scale _ _ f => exact continuous_const.mul f
+  | inf _ _ f g => exact f.min g
+  | sup _ _ f g => exact f.max g
+
+theorem piecewise_rational {f : (Fin s → ℝ) → ℝ} (h : RationalPiecewiseAffine f)
+    (x : Fin s → ℚ) : ∃ q : ℚ, f (fun i => (x i : ℝ)) = (q : ℝ) := by
+  induction h with
+  | affine a =>
+    refine ⟨valueQ a x Fin.elim0, ?_⟩
+    simpa [affineValue, linearEval] using cast_value a x Fin.elim0
+  | add _ _ hf hg =>
+    obtain ⟨a, ha⟩ := hf
+    obtain ⟨b, hb⟩ := hg
+    exact ⟨a+b, by simp [Pi.add_apply, ha, hb]⟩
+  | scale c _ hf =>
+    obtain ⟨a, ha⟩ := hf
+    exact ⟨c*a, by simp [ha]⟩
+  | inf _ _ hf hg =>
+    obtain ⟨a, ha⟩ := hf
+    obtain ⟨b, hb⟩ := hg
+    exact ⟨min a b, by simp [Pi.inf_apply, ha, hb]⟩
+  | sup _ _ hf hg =>
+    obtain ⟨a, ha⟩ := hf
+    obtain ⟨b, hb⟩ := hg
+    exact ⟨max a b, by simp [Pi.sup_apply, ha, hb]⟩
+
+private abbrev sourceValue (a : RationalInequality s 0) (x : Fin s → ℝ) :=
+  affineValue a x Fin.elim0
+
+private abbrev Patch (s : ℕ) := Finset (RationalInequality s 0) × RationalInequality s 0
+
+private def inside (A : Finset (RationalInequality s 0)) (x : Fin s → ℝ) : Prop :=
+  ∀ a ∈ A, sourceValue a x ≤ 0
+
+private def cover (f : (Fin s → ℝ) → ℝ) (P : Finset (Patch s)) : Prop :=
+  (∀ x, ∃ p ∈ P, inside p.1 x) ∧ ∀ p ∈ P, ∀ x, inside p.1 x → f x = sourceValue p.2 x
+
+private theorem cover_global (f : (Fin s → ℝ) → ℝ) (a : RationalInequality s 0)
+    (h : ∀ x, f x = sourceValue a x) : ∃ P, cover f P := by
+  classical
+  refine ⟨{(∅,a)},fun x => ⟨_,Finset.mem_singleton_self _,by simp [inside]⟩,?_⟩
+  intro p hp
+  obtain rfl := Finset.mem_singleton.mp hp
+  exact fun x _ => h x
+
+private theorem cover_combine (f g : (Fin s → ℝ) → ℝ) (op : ℝ → ℝ → ℝ)
+    (hf : ∃ P, cover f P) (hg : ∃ Q, cover g Q)
+    (localRule : ∀ a b : RationalInequality s 0,
+      ∃ R, cover (fun x => op (sourceValue a x) (sourceValue b x)) R) :
+    ∃ C, cover (fun x => op (f x) (g x)) C := by
+  classical
+  obtain ⟨P,hP⟩ := hf
+  obtain ⟨Q,hQ⟩ := hg
+  choose R hR using localRule
+  let region (p q r : Patch s) : Patch s := (p.1 ∪ q.1 ∪ r.1,r.2)
+  let combine (pq : Patch s × Patch s) := (R pq.1.2 pq.2.2).image (region pq.1 pq.2)
+  refine ⟨(P ×ˢ Q).biUnion combine, ?_, ?_⟩
+  · intro x
+    obtain ⟨p,hp,px⟩ := hP.1 x
+    obtain ⟨q,hq,qx⟩ := hQ.1 x
+    obtain ⟨r,hr,rx⟩ := (hR p.2 q.2).1 x
+    refine ⟨region p q r, Finset.mem_biUnion.mpr
+      ⟨(p,q),Finset.mem_product.mpr ⟨hp,hq⟩,Finset.mem_image_of_mem _ hr⟩, ?_⟩
+    simpa only [region,inside,Finset.forall_mem_union] using And.intro (And.intro px qx) rx
+  · intro c hc x hx
+    obtain ⟨⟨p,q⟩,hpq,hr⟩ := Finset.mem_biUnion.mp hc
+    obtain ⟨hp,hq⟩ := Finset.mem_product.mp hpq
+    obtain ⟨r,hRr,rfl⟩ := Finset.mem_image.mp hr
+    have hjoined : (inside p.1 x ∧ inside q.1 x) ∧ inside r.1 x := by
+      simpa only [region,inside,Finset.forall_mem_union] using hx
+    change op (f x) (g x) = sourceValue r.2 x
+    rw [hP.2 p hp x hjoined.1.1,hQ.2 q hq x hjoined.1.2]
+    exact (hR p.2 q.2).2 r hRr x hjoined.2
+
+private theorem cover_scale (c : ℚ) (f : (Fin s → ℝ) → ℝ) (hf : ∃ P, cover f P) :
+    ∃ P, cover (fun x => (c : ℝ) * f x) P := by
+  classical
+  obtain ⟨P,hP⟩ := hf
+  let stretch (p : Patch s) : Patch s := (p.1,scaleForm c p.2)
+  refine ⟨P.image stretch, ?_, ?_⟩
+  · intro x
+    obtain ⟨p,hp,px⟩ := hP.1 x
+    exact ⟨stretch p,Finset.mem_image_of_mem _ hp,px⟩
+  · rintro p hp x hx
+    obtain ⟨q,hq,rfl⟩ := Finset.mem_image.mp hp
+    change (c : ℝ) * f x = affineValue (scaleForm c q.2) x Fin.elim0
+    rw [value_scale,hP.2 q hq x hx]
+
+private theorem cover_split (a b lo hi : RationalInequality s 0) (f : (Fin s → ℝ) → ℝ)
+    (hl : ∀ x, sourceValue a x ≤ sourceValue b x → f x = sourceValue lo x)
+    (hh : ∀ x, sourceValue b x ≤ sourceValue a x → f x = sourceValue hi x) :
+    ∃ P, cover f P := by
+  classical
+  let cell (u v w : RationalInequality s 0) : Patch s := ({addForm u (scaleForm (-1) v)},w)
+  have side (u v w : RationalInequality s 0) (x : Fin s → ℝ) :
+      inside (cell u v w).1 x ↔ sourceValue u x ≤ sourceValue v x := by
+    simp [cell,inside,sourceValue,value_add,value_scale]
+  refine ⟨{cell a b lo,cell b a hi}, ?_, ?_⟩
+  · intro x
+    rcases le_total (sourceValue a x) (sourceValue b x) with h|h
+    · exact ⟨_,Finset.mem_insert_self _ _,(side a b lo x).2 h⟩
+    · exact ⟨_,Finset.mem_insert_of_mem (Finset.mem_singleton_self _),(side b a hi x).2 h⟩
+  · intro p hp x
+    rcases Finset.mem_insert.mp hp with rfl|hp
+    · exact fun hx => hl x ((side _ _ _ x).1 hx)
+    · obtain rfl := Finset.mem_singleton.mp hp
+      exact fun hx => hh x ((side _ _ _ x).1 hx)
+
+/-- A finite family of closed rational polyhedra covers the entire source space.
+On each member the given expression agrees everywhere with its assigned rational affine form. -/
+theorem piecewise_affine_cover {f : (Fin s → ℝ) → ℝ} (h : RationalPiecewiseAffine f) :
+    ∃ P : Finset (Finset (RationalInequality s 0) × RationalInequality s 0),
+      (∀ x, ∃ p ∈ P, ∀ a ∈ p.1, affineValue a x Fin.elim0 ≤ 0) ∧
+      ∀ p ∈ P, ∀ x, (∀ a ∈ p.1, affineValue a x Fin.elim0 ≤ 0) →
+        f x = affineValue p.2 x Fin.elim0 := by
+  change ∃ P, cover f P
+  induction h with
+  | affine a => exact cover_global _ a (fun _ => rfl)
+  | add _ _ hf hg =>
+    exact cover_combine _ _ (· + ·) hf hg
+      (fun a b => cover_global _ (addForm a b) (fun x => (value_add a b x Fin.elim0).symm))
+  | scale c _ hf => exact cover_scale c _ hf
+  | inf _ _ hf hg =>
+    exact cover_combine _ _ min hf hg (fun a b =>
+      cover_split a b a b _ (fun _ => min_eq_left) (fun _ => min_eq_right))
+  | sup _ _ hf hg =>
+    exact cover_combine _ _ max hf hg (fun a b =>
+      cover_split a b b a _ (fun _ => max_eq_right) (fun _ => max_eq_left))
+
+
+private theorem piecewise_linear (c : ℚ) (a : Fin s → ℚ) :
+    RationalPiecewiseAffine (fun x => (c : ℝ) + linearEval a x) := by
+  simpa [affineValue, linearEval] using
+    (RationalPiecewiseAffine.affine (RationalInequality.mk c a (0 : Fin 0 → ℚ)))
+
+private theorem piecewise_zero : RationalPiecewiseAffine (0 : (Fin s → ℝ) → ℝ) := by
+  simpa [linearEval, Pi.zero_def] using piecewise_linear (s := s) 0 0
+
+private theorem piecewise_substitution (a : RationalInequality s n)
+    (z : (Fin s → ℝ) → Fin n → ℝ) (hz : ∀ j, RationalPiecewiseAffine (fun x => z x j)) :
+    RationalPiecewiseAffine (fun x => affineValue a x (z x)) := by
+  classical
+  let t (j : Fin n) (x : Fin s → ℝ) := (a.variableCoeff j : ℝ) * z x j
+  have sumOK (K : Finset (Fin n)) : RationalPiecewiseAffine (∑ j ∈ K, t j) := by
+    induction K using Finset.induction_on with
+    | empty => simpa using (piecewise_zero (s := s))
+    | insert j K hj ih =>
+      rw [Finset.sum_insert hj]
+      exact (RationalPiecewiseAffine.scale (a.variableCoeff j) (hz j)).add ih
+  have h := (piecewise_linear a.offset a.source).add (sumOK Finset.univ)
+  convert h using 1
+  funext x
+  simp [affineValue, linearEval, Finset.sum_apply, t]
+
+private theorem select_head (S : Finset (RationalInequality s (n+1)))
+    (z : (Fin s → ℝ) → Fin n → ℝ) (hz : ∀ j, RationalPiecewiseAffine (fun x => z x j)) :
+    ∃ g : (Fin s → ℝ) → ℝ, RationalPiecewiseAffine g ∧ ∀ x,
+      (∃ t, ∀ f ∈ S, affineValue f x (Fin.cons t (z x)) ≤ 0) →
+        ∀ f ∈ S, affineValue f x (Fin.cons (g x) (z x)) ≤ 0 := by
+  classical
+  let L := S.filter (fun f => f.variableCoeff 0 < 0)
+  let U := S.filter (fun f => 0 < f.variableCoeff 0)
+  let E (f : RationalInequality s (n+1)) (x : Fin s → ℝ) := affineValue (endpointForm f) x (z x)
+  have hE (f) : RationalPiecewiseAffine (E f) := piecewise_substitution _ z hz
+  have pick : ∃ g : (Fin s → ℝ) → ℝ, RationalPiecewiseAffine g ∧ ∀ x t,
+      (∀ f ∈ S, affineValue f x (Fin.cons t (z x)) ≤ 0) →
+      (∀ f ∈ L, E f x ≤ g x) ∧ ∀ f ∈ U, g x ≤ E f x := by
+    by_cases low : L.Nonempty
+    · refine ⟨L.sup' low E, Finset.sup'_mem {g | RationalPiecewiseAffine g}
+        (fun _ ha _ hb => ha.sup hb) L low E (fun f _ => hE f), ?_⟩
+      intro x t ht
+      constructor
+      · intro l hl
+        exact Finset.le_sup' E hl x
+      · intro u hu
+        rw [Finset.sup'_apply, Finset.sup'_le_iff]
+        intro l hl
+        obtain ⟨hls,hlow⟩ := Finset.mem_filter.mp hl
+        obtain ⟨hus,hhigh⟩ := Finset.mem_filter.mp hu
+        exact ((endpoint_low l x (z x) t hlow).1 (ht l hls)).trans
+          ((endpoint_high u x (z x) t hhigh).1 (ht u hus))
+    by_cases high : U.Nonempty
+    · refine ⟨U.inf' high E, Finset.inf'_mem {g | RationalPiecewiseAffine g}
+        (fun _ ha _ hb => ha.inf hb) U high E (fun f _ => hE f), ?_⟩
+      exact fun x _ _ => ⟨fun f hf => (low ⟨f,hf⟩).elim, fun _ hf => Finset.inf'_le E hf x⟩
+    exact ⟨0, piecewise_zero, fun _ _ _ =>
+      ⟨fun f hf => (low ⟨f,hf⟩).elim, fun f hf => (high ⟨f,hf⟩).elim⟩⟩
+  obtain ⟨g,hg,bounds⟩ := pick
+  refine ⟨g,hg,?_⟩
+  rintro x ⟨t,ht⟩ f hf
+  obtain ⟨lo,hi⟩ := bounds x t ht
+  rcases lt_trichotomy (f.variableCoeff 0) 0 with h|h|h
+  · exact (endpoint_low f x (z x) (g x) h).2 (lo f (Finset.mem_filter.mpr ⟨hf,h⟩))
+  · simpa [value_cons,h] using ht f hf
+  · exact (endpoint_high f x (z x) (g x) h).2 (hi f (Finset.mem_filter.mpr ⟨hf,h⟩))
+
+/-- One global continuous rational piecewise-affine map selects a feasible witness in every
+nonempty fiber. Its values at all rational inputs are rational, including outside the projection. -/
+theorem rational_piecewise_selection (S : Finset (RationalInequality s n)) :
+    ∃ select : (Fin s → ℝ) → Fin n → ℝ,
+      (∀ j, RationalPiecewiseAffine (fun x => select x j)) ∧
+      (∀ x : Fin s → ℚ, ∃ q : Fin n → ℚ, select (fun i => (x i : ℝ)) = fun j => (q j : ℝ)) ∧
+      ∀ x, (∃ z, ∀ f ∈ S, affineValue f x z ≤ 0) ↔ ∀ f ∈ S, affineValue f x (select x) ≤ 0 := by
+  classical
+  have build : ∃ select : (Fin s → ℝ) → Fin n → ℝ,
+      (∀ j, RationalPiecewiseAffine (fun x => select x j)) ∧
+      ∀ x, (∃ z, ∀ f ∈ S, affineValue f x z ≤ 0) → ∀ f ∈ S, affineValue f x (select x) ≤ 0 := by
+    induction n with
+    | zero =>
+      refine ⟨fun _ => Fin.elim0, (fun j => j.elim0), ?_⟩
+      rintro x ⟨z,hz⟩
+      simpa only [Subsingleton.elim z (Fin.elim0 : Fin 0 → ℝ)] using hz
+    | succ n ih =>
+      obtain ⟨z,pw,hz⟩ := ih (removeVariable S)
+      obtain ⟨g,pg,hg⟩ := select_head S z pw
+      refine ⟨fun x => Fin.cons (g x) (z x), ?_, ?_⟩
+      · intro j
+        exact Fin.cases pg (fun i => pw i) j
+      · rintro x ⟨w,hw⟩
+        apply hg x
+        apply (remove_iff S x (z x)).1
+        apply hz x
+        exact ⟨Fin.tail w, (remove_iff S x _).2 ⟨w 0, by simpa only [Fin.cons_self_tail] using hw⟩⟩
+  obtain ⟨select,hp,hs⟩ := build
+  refine ⟨select,hp,?_,fun x => ⟨hs x, fun h => ⟨select x,h⟩⟩⟩
+  intro x
+  choose q hq using (fun j => piecewise_rational (hp j) x)
+  exact ⟨q,funext hq⟩
+
+end Selection
+
+
 end SpectralCertificates.RationalPolyhedron

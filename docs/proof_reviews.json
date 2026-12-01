@@ -491,12 +491,13 @@
       "boundaries": "The valuation agrees with the original rational order. The −1/6 example attains the denominator bound. A separate integral matrix has greatest rate 1 with every finite βₖ/k strictly below 1. Joint nilpotence, including dimension zero, gives infinite eventual orders and spectral radius zero. Spectral witness acquisition and bit complexity of the pivot implementation have separate obligations."
     },
     "RationalPolyhedron": {
-      "coverage": "Finite elimination preserves real projection, and rational affine fibers over rational points contain rational witnesses whenever they are nonempty.",
+      "coverage": "Finite elimination preserves real projection, and rational affine fibers over rational points contain rational witnesses whenever they are nonempty. Rational Fourier–Motzkin elimination also supplies a continuous selector, with a finite cover by rational affine cells.",
       "implementation": [
         "formal/SpectralCertificates/RationalPolyhedron.lean"
       ],
       "examples_and_checks": [
-        "formal/SpectralCertificates/CriticalRate.lean"
+        "formal/SpectralCertificates/CriticalRate.lean",
+        "formal/SpectralCertificates/FiniteScale.lean"
       ],
       "boundaries": "The conclusions cover feasibility and elimination. They impose no runtime or output-size claim on an implementation."
     },
@@ -521,14 +522,14 @@
       "boundaries": "The unit-box rate uses positive dimension and positive coefficients. The rational existence proof makes no implementation bit-cost claim."
     },
     "FiniteScale": {
-      "coverage": "The exact least box constant and the logarithmic primal/dual interval are derived from the actual source. Empty faces give unbounded normalized quotients. The complete face has rational inequalities for rational parameters; the original 1+x example at rate √2/2 has an irrational endpoint and admits no finite rational representation of its projection. At nonnegative integer target exponents a nonempty face still contains a rational flow for every real cut. Numerical log interval acquisition and complexity are independent. On the 1+x circuit at rate one, the least bound is one and every actual positive input gives a strictly smaller ratio.",
+      "coverage": "The exact least box constant and the logarithmic primal/dual interval are derived from the actual source. Empty faces give unbounded normalized quotients. The complete face has rational inequalities for rational parameters; the original 1+x example at rate √2/2 has an irrational endpoint and admits no finite rational representation of its projection. At nonnegative integer target exponents a nonempty face still contains a rational flow for every real cut. Numerical log interval acquisition and complexity are independent. On the 1+x circuit at rate one, the least bound is one and every actual positive input gives a strictly smaller ratio. For two separately supplied positive circuits the quantified matching law, least entropy cost, exact multiplicative constant and a rational continuous piecewise-affine geometry selector are proved on their original flows.",
       "implementation": [
         "formal/SpectralCertificates/FiniteScale.lean"
       ],
       "examples_and_checks": [
         "docs/PROOF_HISTORY.md"
       ],
-      "boundaries": "The rate face may have irrational endpoints when the prescribed cut is real. The result concerns the sharp constant; an input attaining its supremum is not required."
+      "boundaries": "The rate face may have irrational endpoints when the prescribed cut is real. The result concerns the sharp constant; an input attaining its supremum is not required. One common denominator witness, one arbitrarily matched pair and entropy checks restricted to the support terms each have explicit counterexamples."
     },
     "ContextualInteraction": {
       "coverage": "The generated order, two-sided contextual ideal, every actual marked power and row recurrence are identified from original relation words. All-modulus observation/gcd equality, attained finite valuations, a source-derived largest Smith offset and bounded-context surviving words are proved. A basis of the actual defect ideal transfers the RR.05 limit to both raw and observed valuations. Performance of the modular row acquisition code remains a separate implementation claim.",
@@ -5120,6 +5121,118 @@
         "RR.04"
       ],
       "statement": "At every prime, the intrinsic content decides whether all positive prime-power Boolean degrees are finite. Outside its divisors a single precision has a cube of each arity with nonzero top Möbius coefficient in the raw observations."
+    },
+    "SpectralCertificates.PositiveRate.circuit_bound_iff_coupling": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "For two actual positive rational circuits, on the full positive unit box, the logarithmic bound U at nonnegative rate δ holds exactly when each numerator flow admits a denominator flow with the prescribed coordinate domination, total slack and entropy difference."
+    },
+    "SpectralCertificates.PositiveRate.geometric_coupling_iff": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "A finite uniform comparison constant exists exactly when each actual numerator flow has a geometrically feasible denominator match. Compactness gives a common entropy bound."
+    },
+    "SpectralCertificates.PositiveRate.least_coupling_constant": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "For feasible matching geometry the supremum of actual per-flow entropy differences with attained inner maxima is the least admissible logarithmic constant. No outer maximum is assumed."
+    },
+    "SpectralCertificates.PositiveRate.least_multiplicative_coupling_constant": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "Two raised to the supremum of the matching entropy differences is the least real multiplicative constant in the original raw positive-box quotient bound."
+    },
+    "SpectralCertificates.PositiveRate.support_flow_matching": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "At every real cut the complete geometric matching condition is equivalent to feasible denominator matches for every actual monomial in the numerator support, including dimension zero."
+    },
+    "SpectralCertificates.PositiveRate.rational_support_matching": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "The geometric matching condition holds exactly when a finite support-indexed family of rational denominator gate-and-slot witnesses exists. This includes irrational prescribed rates."
+    },
+    "SpectralCertificates.PositiveRate.rational_uniform_matching_rate": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "Every feasible real geometric cut is bounded above by a common rational cut feasible for all numerator flows, using the minimum of finitely many rational support slacks."
+    },
+    "SpectralCertificates.PositiveRate.matching_flow_polyhedron": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "At a rational prescribed rate one finite rational half-space system describes the actual denominator gate and slot entries that match the supplied numerator gate and slot coordinates."
+    },
+    "SpectralCertificates.PositiveRate.piecewise_flow_matching": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "A feasible real geometric cut admits a continuous rational piecewise-affine selection on the actual numerator coordinates, with one true matched denominator flow per feasible numerator flow and rational output coordinates on rational inputs."
+    },
+    "SpectralCertificates.PositiveRate.identical_circuit_needs_dependent_flow": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "The ratio of 1+x to itself is one and the diagonal matching satisfies the entropy test, yet no single denominator flow works for every numerator flow at zero rate and zero logarithmic cost."
+    },
+    "SpectralCertificates.PositiveRate.one_matching_pair_does_not_bound": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "For (1+x)/x an actual pair of x-branch flows passes the zero-rate and zero-cost test, while the original quotient exceeds every finite bound on the positive unit interval."
+    },
+    "SpectralCertificates.PositiveRate.endpoint_entropy_does_not_interpolate": {
+      "module": "FiniteScale",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "For P=1+x and Q=1 each of the two endpoint flows has a zero-cost entropy match, while the actual quotient has least multiplicative constant two."
+    },
+    "SpectralCertificates.RationalPolyhedron.piecewise_continuous": {
+      "module": "RationalPolyhedron",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "Finite rational affine expressions constructed by addition, rational scaling, minimum and maximum define continuous functions."
+    },
+    "SpectralCertificates.RationalPolyhedron.piecewise_rational": {
+      "module": "RationalPolyhedron",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "A rational piecewise-affine expression in the checked grammar evaluates to a rational number at every rational input."
+    },
+    "SpectralCertificates.RationalPolyhedron.piecewise_affine_cover": {
+      "module": "RationalPolyhedron",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "Every expression has a finite cover by closed rational polyhedra. Its assigned rational affine formula agrees on every point of each cell, including their overlaps."
+    },
+    "SpectralCertificates.RationalPolyhedron.rational_piecewise_selection": {
+      "module": "RationalPolyhedron",
+      "contracts": [
+        "IG.10"
+      ],
+      "statement": "Every finite system of weak rational affine constraints has one continuous piecewise rational-affine selector for all of its nonempty fibers, returning rational coordinates for rational parameters."
     }
   }
 }

@@ -4795,7 +4795,217 @@ SpectralCertificates.InteractionCollapse.raw_cube_classification.{u_1, u_2} {α 
 'SpectralCertificates.InteractionCollapse.raw_cube_classification' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Kernel replay passed for 3484 project declarations over the pinned Mathlib.
+SpectralCertificates.PositiveRate.circuit_bound_iff_coupling {d n m : ℕ} [NeZero d]
+  (P : SpectralCertificates.OccurrenceFlow.Circuit d n) (rp : Fin n)
+  (Q : SpectralCertificates.OccurrenceFlow.Circuit d m) (rq : Fin m) (δ U : ℝ) (hδ : 0 ≤ δ) :
+  SpectralCertificates.PositiveRate.CircuitBound P rp Q rq δ U ↔
+    ∀ f ∈ SpectralCertificates.OccurrenceFlow.feasible P (Pi.single rp 1),
+      ∃ g ∈ SpectralCertificates.PositiveRate.rateFace Q rq (SpectralCertificates.OccurrenceFlow.flowPoint P f) δ,
+        SpectralCertificates.OccurrenceFlow.logMass P f - U ≤ SpectralCertificates.OccurrenceFlow.logMass Q g
+'SpectralCertificates.PositiveRate.circuit_bound_iff_coupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PositiveRate.geometric_coupling_iff {d n m : ℕ} [NeZero d]
+  (P : SpectralCertificates.OccurrenceFlow.Circuit d n) (rp : Fin n)
+  (Q : SpectralCertificates.OccurrenceFlow.Circuit d m) (rq : Fin m) (δ : ℝ) (hδ : 0 ≤ δ) :
+  (∃ U, SpectralCertificates.PositiveRate.CircuitBound P rp Q rq δ U) ↔
+    ∀ f ∈ SpectralCertificates.OccurrenceFlow.feasible P (Pi.single rp 1),
+      (SpectralCertificates.PositiveRate.rateFace Q rq (SpectralCertificates.OccurrenceFlow.flowPoint P f) δ).Nonempty
+'SpectralCertificates.PositiveRate.geometric_coupling_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PositiveRate.least_coupling_constant {d n m : ℕ} [NeZero d]
+  (P : SpectralCertificates.OccurrenceFlow.Circuit d n) (rp : Fin n)
+  (Q : SpectralCertificates.OccurrenceFlow.Circuit d m) (rq : Fin m) (δ : ℝ) (hδ : 0 ≤ δ)
+  (geometry :
+    ∀ f ∈ SpectralCertificates.OccurrenceFlow.feasible P (Pi.single rp 1),
+      (SpectralCertificates.PositiveRate.rateFace Q rq (SpectralCertificates.OccurrenceFlow.flowPoint P f)
+          δ).Nonempty) :
+  IsLUB (SpectralCertificates.PositiveRate.matchingCosts P rp Q rq δ)
+      (sSup (SpectralCertificates.PositiveRate.matchingCosts P rp Q rq δ)) ∧
+    IsLeast {U | SpectralCertificates.PositiveRate.CircuitBound P rp Q rq δ U}
+      (sSup (SpectralCertificates.PositiveRate.matchingCosts P rp Q rq δ))
+'SpectralCertificates.PositiveRate.least_coupling_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PositiveRate.least_multiplicative_coupling_constant {d n m : ℕ} [NeZero d]
+  (P : SpectralCertificates.OccurrenceFlow.Circuit d n) (p : Fin n)
+  (Q : SpectralCertificates.OccurrenceFlow.Circuit d m) (q : Fin m) (δ : ℝ) (hδ : 0 ≤ δ)
+  (geometry :
+    ∀ f ∈ SpectralCertificates.OccurrenceFlow.feasible P (Pi.single p 1),
+      (SpectralCertificates.PositiveRate.rateFace Q q (SpectralCertificates.OccurrenceFlow.flowPoint P f) δ).Nonempty) :
+  IsLeast
+    {C |
+      ∀ (x : SpectralCertificates.OccurrenceFlow.Vector d),
+        (∀ (i : Fin d), 0 < x i ∧ x i ≤ 1) →
+          SpectralCertificates.PositiveRate.value (SpectralCertificates.OccurrenceFlow.polynomials P p) x /
+              SpectralCertificates.PositiveRate.value (SpectralCertificates.OccurrenceFlow.polynomials Q q) x ≤
+            C * SpectralCertificates.PositiveRate.radius x ^ δ}
+    (2 ^ sSup (SpectralCertificates.PositiveRate.matchingCosts P p Q q δ))
+'SpectralCertificates.PositiveRate.least_multiplicative_coupling_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PositiveRate.support_flow_matching {d n m : ℕ}
+  (P : SpectralCertificates.OccurrenceFlow.Circuit d n) (p : Fin n)
+  (Q : SpectralCertificates.OccurrenceFlow.Circuit d m) (q : Fin m) (δ : ℝ) :
+  (∀ f ∈ SpectralCertificates.OccurrenceFlow.feasible P (Pi.single p 1),
+      (SpectralCertificates.PositiveRate.rateFace Q q (SpectralCertificates.OccurrenceFlow.flowPoint P f) δ).Nonempty) ↔
+    ∀ α ∈ MvPolynomial.support (SpectralCertificates.OccurrenceFlow.polynomials P p),
+      (SpectralCertificates.PositiveRate.rateFace Q q (SpectralCertificates.OccurrenceFlow.point α) δ).Nonempty
+'SpectralCertificates.PositiveRate.support_flow_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PositiveRate.rational_support_matching {d n m : ℕ}
+  (P : SpectralCertificates.OccurrenceFlow.Circuit d n) (p : Fin n)
+  (Q : SpectralCertificates.OccurrenceFlow.Circuit d m) (q : Fin m) (δ : ℝ) :
+  (∀ f ∈ SpectralCertificates.OccurrenceFlow.feasible P (Pi.single p 1),
+      (SpectralCertificates.PositiveRate.rateFace Q q (SpectralCertificates.OccurrenceFlow.flowPoint P f) δ).Nonempty) ↔
+    ∃ witness,
+      ∀ (α : { α // α ∈ MvPolynomial.support (SpectralCertificates.OccurrenceFlow.polynomials P p) }),
+        SpectralCertificates.PositiveRate.castFlow (witness α) ∈
+          SpectralCertificates.PositiveRate.rateFace Q q (SpectralCertificates.OccurrenceFlow.point ↑α) δ
+'SpectralCertificates.PositiveRate.rational_support_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PositiveRate.rational_uniform_matching_rate {d n m : ℕ}
+  (P : SpectralCertificates.OccurrenceFlow.Circuit d n) (p : Fin n)
+  (Q : SpectralCertificates.OccurrenceFlow.Circuit d m) (q : Fin m) (δ : ℝ)
+  (geometry :
+    ∀ f ∈ SpectralCertificates.OccurrenceFlow.feasible P (Pi.single p 1),
+      (SpectralCertificates.PositiveRate.rateFace Q q (SpectralCertificates.OccurrenceFlow.flowPoint P f) δ).Nonempty) :
+  ∃ t,
+    δ ≤ ↑t ∧
+      ∀ f ∈ SpectralCertificates.OccurrenceFlow.feasible P (Pi.single p 1),
+        (SpectralCertificates.PositiveRate.rateFace Q q (SpectralCertificates.OccurrenceFlow.flowPoint P f) ↑t).Nonempty
+'SpectralCertificates.PositiveRate.rational_uniform_matching_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PositiveRate.matching_flow_polyhedron {d n m : ℕ}
+  (P : SpectralCertificates.OccurrenceFlow.Circuit d n) (p : Fin n)
+  (Q : SpectralCertificates.OccurrenceFlow.Circuit d m) (q : Fin m) (δ : ℚ) :
+  ∃ S,
+    ∀ (f : SpectralCertificates.OccurrenceFlow.Flow n) (y : Fin (Fintype.card (Fin m × Fin 3)) → ℝ),
+      (∀ r ∈ S,
+          SpectralCertificates.RationalPolyhedron.affineValue r (SpectralCertificates.PositiveRate.flowVector f) y ≤
+            0) ↔
+        y ∈
+          SpectralCertificates.PositiveRate.flowVector ''
+            SpectralCertificates.PositiveRate.rateFace Q q (SpectralCertificates.OccurrenceFlow.flowPoint P f) ↑δ
+'SpectralCertificates.PositiveRate.matching_flow_polyhedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PositiveRate.piecewise_flow_matching {d n m : ℕ}
+  (P : SpectralCertificates.OccurrenceFlow.Circuit d n) (p : Fin n)
+  (Q : SpectralCertificates.OccurrenceFlow.Circuit d m) (q : Fin m) (δ : ℝ)
+  (geometry :
+    ∀ f ∈ SpectralCertificates.OccurrenceFlow.feasible P (Pi.single p 1),
+      (SpectralCertificates.PositiveRate.rateFace Q q (SpectralCertificates.OccurrenceFlow.flowPoint P f) δ).Nonempty) :
+  ∃ select,
+    (∀ (j : Fin (Fintype.card (Fin m × Fin 3))),
+        SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine fun x => select x j) ∧
+      (∀ (x : Fin (Fintype.card (Fin n × Fin 3)) → ℚ), ∃ z, (select fun i => ↑(x i)) = fun j => ↑(z j)) ∧
+        ∃ matchFlow,
+          Continuous matchFlow ∧
+            ∀ f ∈ SpectralCertificates.OccurrenceFlow.feasible P (Pi.single p 1),
+              matchFlow f ∈
+                  SpectralCertificates.PositiveRate.rateFace Q q (SpectralCertificates.OccurrenceFlow.flowPoint P f) δ ∧
+                SpectralCertificates.PositiveRate.flowVector (matchFlow f) =
+                  select (SpectralCertificates.PositiveRate.flowVector f)
+'SpectralCertificates.PositiveRate.piecewise_flow_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PositiveRate.identical_circuit_needs_dependent_flow :
+  (∀ (x : SpectralCertificates.OccurrenceFlow.Vector 1),
+      (∀ (i : Fin 1), 0 < x i ∧ x i ≤ 1) →
+        SpectralCertificates.PositiveRate.value
+              (SpectralCertificates.OccurrenceFlow.polynomials SpectralCertificates.PositiveRate.onePlusInput 2) x /
+            SpectralCertificates.PositiveRate.value
+              (SpectralCertificates.OccurrenceFlow.polynomials SpectralCertificates.PositiveRate.onePlusInput 2) x =
+          1) ∧
+    (∀ f ∈ SpectralCertificates.OccurrenceFlow.feasible SpectralCertificates.PositiveRate.onePlusInput (Pi.single 2 1),
+        ∃
+          g ∈
+            SpectralCertificates.PositiveRate.rateFace SpectralCertificates.PositiveRate.onePlusInput 2
+              (SpectralCertificates.OccurrenceFlow.flowPoint SpectralCertificates.PositiveRate.onePlusInput f) 0,
+          SpectralCertificates.OccurrenceFlow.logMass SpectralCertificates.PositiveRate.onePlusInput f ≤
+            SpectralCertificates.OccurrenceFlow.logMass SpectralCertificates.PositiveRate.onePlusInput g) ∧
+      ¬∃ g,
+          ∀
+            f ∈
+              SpectralCertificates.OccurrenceFlow.feasible SpectralCertificates.PositiveRate.onePlusInput
+                (Pi.single 2 1),
+            g ∈
+                SpectralCertificates.PositiveRate.rateFace SpectralCertificates.PositiveRate.onePlusInput 2
+                  (SpectralCertificates.OccurrenceFlow.flowPoint SpectralCertificates.PositiveRate.onePlusInput f) 0 ∧
+              SpectralCertificates.OccurrenceFlow.logMass SpectralCertificates.PositiveRate.onePlusInput f ≤
+                SpectralCertificates.OccurrenceFlow.logMass SpectralCertificates.PositiveRate.onePlusInput g
+'SpectralCertificates.PositiveRate.identical_circuit_needs_dependent_flow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PositiveRate.one_matching_pair_does_not_bound :
+  (∃ f ∈ SpectralCertificates.OccurrenceFlow.feasible SpectralCertificates.PositiveRate.onePlusInput (Pi.single 2 1),
+      ∃
+        g ∈
+          SpectralCertificates.PositiveRate.rateFace SpectralCertificates.PositiveRate.onePlusInput 1
+            (SpectralCertificates.OccurrenceFlow.flowPoint SpectralCertificates.PositiveRate.onePlusInput f) 0,
+        SpectralCertificates.OccurrenceFlow.logMass SpectralCertificates.PositiveRate.onePlusInput f ≤
+          SpectralCertificates.OccurrenceFlow.logMass SpectralCertificates.PositiveRate.onePlusInput g) ∧
+    ∀ (C : ℝ),
+      ∃ x,
+        (∀ (i : Fin 1), 0 < x i ∧ x i ≤ 1) ∧
+          C <
+            SpectralCertificates.PositiveRate.value
+                (SpectralCertificates.OccurrenceFlow.polynomials SpectralCertificates.PositiveRate.onePlusInput 2) x /
+              SpectralCertificates.PositiveRate.value
+                (SpectralCertificates.OccurrenceFlow.polynomials SpectralCertificates.PositiveRate.onePlusInput 1) x
+'SpectralCertificates.PositiveRate.one_matching_pair_does_not_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.PositiveRate.endpoint_entropy_does_not_interpolate :
+  (∀ (choice : Bool),
+      let f :=
+        if choice = true then SpectralCertificates.PositiveRate.onePlusSplit✝ 1 0
+        else SpectralCertificates.PositiveRate.onePlusSplit✝ 0 1;
+      f ∈ SpectralCertificates.OccurrenceFlow.feasible SpectralCertificates.PositiveRate.onePlusInput (Pi.single 2 1) ∧
+        ∃
+          g ∈
+            SpectralCertificates.PositiveRate.rateFace SpectralCertificates.PositiveRate.onePlusInput 0
+              (SpectralCertificates.OccurrenceFlow.flowPoint SpectralCertificates.PositiveRate.onePlusInput f) 0,
+          SpectralCertificates.OccurrenceFlow.logMass SpectralCertificates.PositiveRate.onePlusInput f ≤
+            SpectralCertificates.OccurrenceFlow.logMass SpectralCertificates.PositiveRate.onePlusInput g) ∧
+    IsLeast
+      {C |
+        ∀ (x : SpectralCertificates.OccurrenceFlow.Vector 1),
+          (∀ (i : Fin 1), 0 < x i ∧ x i ≤ 1) →
+            SpectralCertificates.PositiveRate.value
+                  (SpectralCertificates.OccurrenceFlow.polynomials SpectralCertificates.PositiveRate.onePlusInput 2) x /
+                SpectralCertificates.PositiveRate.value
+                  (SpectralCertificates.OccurrenceFlow.polynomials SpectralCertificates.PositiveRate.onePlusInput 0) x ≤
+              C}
+      2
+'SpectralCertificates.PositiveRate.endpoint_entropy_does_not_interpolate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.RationalPolyhedron.piecewise_continuous {s : ℕ} {f : (Fin s → ℝ) → ℝ}
+  (h : SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine f) : Continuous f
+'SpectralCertificates.RationalPolyhedron.piecewise_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.RationalPolyhedron.piecewise_rational {s : ℕ} {f : (Fin s → ℝ) → ℝ}
+  (h : SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine f) (x : Fin s → ℚ) :
+  ∃ q, (f fun i => ↑(x i)) = ↑q
+'SpectralCertificates.RationalPolyhedron.piecewise_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.RationalPolyhedron.piecewise_affine_cover {s : ℕ} {f : (Fin s → ℝ) → ℝ}
+  (h : SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine f) :
+  ∃ P,
+    (∀ (x : Fin s → ℝ), ∃ p ∈ P, ∀ a ∈ p.1, SpectralCertificates.RationalPolyhedron.affineValue a x Fin.elim0 ≤ 0) ∧
+      ∀ p ∈ P,
+        ∀ (x : Fin s → ℝ),
+          (∀ a ∈ p.1, SpectralCertificates.RationalPolyhedron.affineValue a x Fin.elim0 ≤ 0) →
+            f x = SpectralCertificates.RationalPolyhedron.affineValue p.2 x Fin.elim0
+'SpectralCertificates.RationalPolyhedron.piecewise_affine_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.RationalPolyhedron.rational_piecewise_selection {s n : ℕ}
+  (S : Finset (SpectralCertificates.RationalPolyhedron.RationalInequality s n)) :
+  ∃ select,
+    (∀ (j : Fin n), SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine fun x => select x j) ∧
+      (∀ (x : Fin s → ℚ), ∃ q, (select fun i => ↑(x i)) = fun j => ↑(q j)) ∧
+        ∀ (x : Fin s → ℝ),
+          (∃ z, ∀ f ∈ S, SpectralCertificates.RationalPolyhedron.affineValue f x z ≤ 0) ↔
+            ∀ f ∈ S, SpectralCertificates.RationalPolyhedron.affineValue f x (select x) ≤ 0
+'SpectralCertificates.RationalPolyhedron.rational_piecewise_selection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay passed for 3566 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.BoundedOrbitLattice.termO._@.SpectralCertificates.BoundedOrbitLattice._hyg.51 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.1971 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.2861 []
@@ -9520,6 +9730,12 @@ project-deps SpectralCertificates.OccurrenceFlow.supportPoints [SpectralCertific
  SpectralCertificates.OccurrenceFlow.Poly,
  SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.OccurrenceFlow.point]
+project-deps SpectralCertificates.PositiveRate.CircuitBound [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.PositiveRate.radius,
+ SpectralCertificates.PositiveRate.value,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput._proof_2]
 project-deps SpectralCertificates.PositiveRate.HasRate [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.OccurrenceFlow.polynomials,
@@ -9561,6 +9777,27 @@ project-deps SpectralCertificates.PositiveRate.bounded_iff_all_positive [Spectra
  SpectralCertificates.PositiveRate.radius._proof_1]
 project-deps SpectralCertificates.PositiveRate.castFlow [SpectralCertificates.OccurrenceFlow.Flow,
  SpectralCertificates.PositiveRate.castFlow._proof_4]
+project-deps SpectralCertificates.PositiveRate.circuit_bound_iff_coupling [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.entropy_variational,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.OccurrenceFlow.logMass,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.PositiveRate.CircuitBound,
+ SpectralCertificates.PositiveRate.dualLog,
+ SpectralCertificates.PositiveRate.radius,
+ SpectralCertificates.PositiveRate.rateFace,
+ SpectralCertificates.PositiveRate.value,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.bound_at_log_input,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput_box,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput_covers,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.leastLog,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.threshold_iff_flow,
+ SpectralCertificates.PositiveRate.circuit_bound_iff_coupling._proof_7,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput._proof_2]
 project-deps SpectralCertificates.PositiveRate.dualLog [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.OccurrenceFlow.polynomials,
@@ -9598,6 +9835,35 @@ project-deps SpectralCertificates.PositiveRate.empty_face_unbounded [SpectralCer
  SpectralCertificates.PositiveRate.rateFace,
  SpectralCertificates.PositiveRate.rate_le_direction,
  SpectralCertificates.PositiveRate.value]
+project-deps SpectralCertificates.PositiveRate.endpoint_entropy_does_not_interpolate [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.GateMass,
+ SpectralCertificates.OccurrenceFlow.Poly,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.OccurrenceFlow.logMass,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.OccurrenceFlow.splitEntropy,
+ SpectralCertificates.PositiveRate.onePlusInput,
+ SpectralCertificates.PositiveRate.one_plus_face,
+ SpectralCertificates.PositiveRate.rateFace,
+ SpectralCertificates.PositiveRate.value,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.concrete_entropy,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.concrete_projection,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlusSplit,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlus_flow_chart,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.split_feasible,
+ SpectralCertificates.OccurrenceFlow.Circuit.append,
+ SpectralCertificates.OccurrenceFlow.Circuit.empty,
+ SpectralCertificates.OccurrenceFlow.Gate.eval,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.sum,
+ SpectralCertificates.PositiveRate.onePlusInput._proof_4,
+ SpectralCertificates.PositiveRate.onePlusInput._proof_5,
+ SpectralCertificates.PositiveRate.onePlusInput._proof_6]
 project-deps SpectralCertificates.PositiveRate.evaluateRow [SpectralCertificates.PositiveRate.evaluateRow._proof_2,
  SpectralCertificates.PositiveRate.evaluateRow._proof_3]
 project-deps SpectralCertificates.PositiveRate.exact_log_infimum [SpectralCertificates.OccurrenceFlow.Circuit,
@@ -9649,6 +9915,38 @@ project-deps SpectralCertificates.PositiveRate.finiteRatio [SpectralCertificates
  SpectralCertificates.PositiveRate.radius,
  SpectralCertificates.PositiveRate.value]
 project-deps SpectralCertificates.PositiveRate.flowEntries [SpectralCertificates.OccurrenceFlow.Flow]
+project-deps SpectralCertificates.PositiveRate.flowVector [SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.PositiveRate.flowEntries,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.pack]
+project-deps SpectralCertificates.PositiveRate.geometric_coupling_iff [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.GateMass,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.continuous_logMass,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.OccurrenceFlow.flow_compact,
+ SpectralCertificates.OccurrenceFlow.flow_nonempty,
+ SpectralCertificates.OccurrenceFlow.logMass,
+ SpectralCertificates.PositiveRate.CircuitBound,
+ SpectralCertificates.PositiveRate.circuit_bound_iff_coupling,
+ SpectralCertificates.PositiveRate.rateFace]
+project-deps SpectralCertificates.PositiveRate.identical_circuit_needs_dependent_flow [SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.OccurrenceFlow.logMass,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.OccurrenceFlow.splitEntropy,
+ SpectralCertificates.PositiveRate.onePlusInput,
+ SpectralCertificates.PositiveRate.one_plus_face,
+ SpectralCertificates.PositiveRate.rateFace,
+ SpectralCertificates.PositiveRate.value,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.concrete_entropy,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.concrete_projection,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlusSplit,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.right_slot,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.split_feasible]
 project-deps SpectralCertificates.PositiveRate.infeasible_diverges [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.OccurrenceFlow.order,
@@ -9684,6 +9982,60 @@ project-deps SpectralCertificates.PositiveRate.leadingCoefficient_pos [SpectralC
  SpectralCertificates.OccurrenceFlow.polynomials,
  SpectralCertificates.OccurrenceFlow.supportPoints,
  SpectralCertificates.PositiveRate.leadingCoefficient]
+project-deps SpectralCertificates.PositiveRate.least_coupling_constant [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.OccurrenceFlow.flow_nonempty,
+ SpectralCertificates.OccurrenceFlow.logMass,
+ SpectralCertificates.PositiveRate.CircuitBound,
+ SpectralCertificates.PositiveRate.circuit_bound_iff_coupling,
+ SpectralCertificates.PositiveRate.dualLog,
+ SpectralCertificates.PositiveRate.exact_log_infimum,
+ SpectralCertificates.PositiveRate.geometric_coupling_iff,
+ SpectralCertificates.PositiveRate.matchingCosts,
+ SpectralCertificates.PositiveRate.rateFace]
+project-deps SpectralCertificates.PositiveRate.least_multiplicative_coupling_constant [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.PositiveRate.CircuitBound,
+ SpectralCertificates.PositiveRate.least_coupling_constant,
+ SpectralCertificates.PositiveRate.matchingCosts,
+ SpectralCertificates.PositiveRate.radius,
+ SpectralCertificates.PositiveRate.rateFace,
+ SpectralCertificates.PositiveRate.value,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.polynomial_positive,
+ SpectralCertificates.PositiveRate.radius._proof_1,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput._proof_2]
+project-deps SpectralCertificates.PositiveRate.matchingCosts [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.OccurrenceFlow.logMass,
+ SpectralCertificates.PositiveRate.rateFace]
+project-deps SpectralCertificates.PositiveRate.matching_flow_polyhedron [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.PositiveRate.evaluateRow,
+ SpectralCertificates.PositiveRate.flowEntries,
+ SpectralCertificates.PositiveRate.flowVector,
+ SpectralCertificates.PositiveRate.rateFace,
+ SpectralCertificates.PositiveRate.rational_flow_system,
+ SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ SpectralCertificates.RationalPolyhedron.linearEval,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.pack,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.pack_evaluation,
+ _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.evaluate_unit,
+ SpectralCertificates.PositiveRate.matching_flow_polyhedron._proof_7,
+ SpectralCertificates.PositiveRate.matching_flow_polyhedron._proof_8,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.mk]
 project-deps SpectralCertificates.PositiveRate.minimumCoefficient [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.polynomials,
  _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.support_nonempty]
@@ -9787,6 +10139,25 @@ project-deps SpectralCertificates.PositiveRate.onePlusInput [SpectralCertificate
  SpectralCertificates.PositiveRate.onePlusInput._proof_4,
  SpectralCertificates.PositiveRate.onePlusInput._proof_5,
  SpectralCertificates.PositiveRate.onePlusInput._proof_6]
+project-deps SpectralCertificates.PositiveRate.one_matching_pair_does_not_bound [SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.GateMass,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.OccurrenceFlow.logMass,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.OccurrenceFlow.splitEntropy,
+ SpectralCertificates.PositiveRate.onePlusInput,
+ SpectralCertificates.PositiveRate.one_plus_face,
+ SpectralCertificates.PositiveRate.rateFace,
+ SpectralCertificates.PositiveRate.value,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.concrete_entropy,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.concrete_projection,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.inputOnly,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.input_leaf_value,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlusSplit,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlus_flow_chart,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.split_feasible]
 project-deps SpectralCertificates.PositiveRate.one_plus_face [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Exponent,
  SpectralCertificates.OccurrenceFlow.Flow,
@@ -9844,6 +10215,25 @@ project-deps SpectralCertificates.PositiveRate.outside_ray [SpectralCertificates
  SpectralCertificates.PositiveRate.ray,
  SpectralCertificates.PositiveRate.ray_limit,
  SpectralCertificates.PositiveRate.value]
+project-deps SpectralCertificates.PositiveRate.piecewise_flow_matching [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.GateMass,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.PositiveRate.flowVector,
+ SpectralCertificates.PositiveRate.matching_flow_polyhedron,
+ SpectralCertificates.PositiveRate.rateFace,
+ SpectralCertificates.PositiveRate.rational_uniform_matching_rate,
+ SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ SpectralCertificates.RationalPolyhedron.piecewise_continuous,
+ SpectralCertificates.RationalPolyhedron.rational_piecewise_selection,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.continuous_flow_vector,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.continuous_unpack,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpack_flowVector]
 project-deps SpectralCertificates.PositiveRate.positive_rate_vanishes [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.OccurrenceFlow.polynomials,
@@ -10009,6 +10399,40 @@ project-deps SpectralCertificates.PositiveRate.rational_rate_polytope [SpectralC
  SpectralCertificates.PositiveRate.flowEntries,
  SpectralCertificates.PositiveRate.rateFace,
  SpectralCertificates.PositiveRate.rational_flow_system]
+project-deps SpectralCertificates.PositiveRate.rational_support_matching [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.explicit_projection,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.OccurrenceFlow.point,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.OccurrenceFlow.projected,
+ SpectralCertificates.PositiveRate.castFlow,
+ SpectralCertificates.PositiveRate.rateFace,
+ SpectralCertificates.PositiveRate.rational_feasible_at_real_rate,
+ SpectralCertificates.PositiveRate.rational_flow_fiber,
+ SpectralCertificates.PositiveRate.support_flow_matching]
+project-deps SpectralCertificates.PositiveRate.rational_uniform_matching_rate [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.directional_order,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.OccurrenceFlow.order,
+ SpectralCertificates.OccurrenceFlow.point,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.OccurrenceFlow.supportPoints,
+ SpectralCertificates.PositiveRate.castFlow,
+ SpectralCertificates.PositiveRate.evaluateRow,
+ SpectralCertificates.PositiveRate.flowEntries,
+ SpectralCertificates.PositiveRate.rateFace,
+ SpectralCertificates.PositiveRate.rational_flow_system,
+ SpectralCertificates.PositiveRate.rational_support_matching,
+ SpectralCertificates.PositiveRate.support_flow_matching,
+ SpectralCertificates.PositiveRate.castFlow._proof_4]
 project-deps SpectralCertificates.PositiveRate.ray [SpectralCertificates.OccurrenceFlow.Vector]
 project-deps SpectralCertificates.PositiveRate.ray_limit [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Vector,
@@ -10041,6 +10465,20 @@ project-deps SpectralCertificates.PositiveRate.sharp_constant_unattained [Spectr
  SpectralCertificates.PositiveRate.value,
  SpectralCertificates.PositiveRate.finiteRatio.eq_1,
  SpectralCertificates.PositiveRate.radius._proof_1]
+project-deps SpectralCertificates.PositiveRate.support_flow_matching [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.feasible_newton,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.OccurrenceFlow.point,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.OccurrenceFlow.supportPoints,
+ SpectralCertificates.PositiveRate.rateFace,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.matchable_convex,
+ SpectralCertificates.PositiveRate.support_flow_matching.match_1,
+ SpectralCertificates.PositiveRate.support_flow_matching.match_2]
 project-deps SpectralCertificates.PositiveRate.value [SpectralCertificates.OccurrenceFlow.Poly,
  SpectralCertificates.OccurrenceFlow.Vector]
 project-deps SpectralCertificates.PositiveRate.vanishes_iff_all_positive [SpectralCertificates.OccurrenceFlow.Circuit,
@@ -11043,12 +11481,46 @@ project-deps SpectralCertificates.RankTests.probeHull_eq_of_full_rank_tests [Spe
 project-deps SpectralCertificates.RankTests.rank_le_iff_factor []
 project-deps SpectralCertificates.RankTests.zero_probe_rank_test [SpectralCertificates.RankTests.rank_le_iff_factor]
 project-deps SpectralCertificates.RationalPolyhedron.RationalInequality [SpectralCertificates.RationalPolyhedron.RationalInequality.mk]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine [SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.add,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.affine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.inf,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.scale,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.sup]
 project-deps SpectralCertificates.RationalPolyhedron.affineValue [SpectralCertificates.RationalPolyhedron.RationalInequality,
  SpectralCertificates.RationalPolyhedron.linearEval,
  SpectralCertificates.RationalPolyhedron.RationalInequality.offset,
  SpectralCertificates.RationalPolyhedron.RationalInequality.source,
  SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff]
 project-deps SpectralCertificates.RationalPolyhedron.linearEval []
+project-deps SpectralCertificates.RationalPolyhedron.piecewise_affine_cover [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.Patch,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.addForm,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover_combine,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover_global,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover_scale,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover_split,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.sourceValue,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.value_add,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.rec]
+project-deps SpectralCertificates.RationalPolyhedron.piecewise_continuous [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.offset,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.source,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.rec]
+project-deps SpectralCertificates.RationalPolyhedron.piecewise_rational [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cast_value,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.valueQ,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.offset,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.source,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.rec]
 project-deps SpectralCertificates.RationalPolyhedron.project_rational_inequalities [SpectralCertificates.RationalPolyhedron.RationalInequality,
  SpectralCertificates.RationalPolyhedron.affineValue,
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.removeVariable,
@@ -11057,6 +11529,13 @@ project-deps SpectralCertificates.RationalPolyhedron.project_rational_inequaliti
  SpectralCertificates.RationalPolyhedron.RationalInequality.source,
  SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff,
  SpectralCertificates.RationalPolyhedron.project_rational_inequalities.match_1]
+project-deps SpectralCertificates.RationalPolyhedron.rational_piecewise_selection [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ SpectralCertificates.RationalPolyhedron.piecewise_rational,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.removeVariable,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.remove_iff,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.select_head]
 project-deps SpectralCertificates.RationalPolyhedron.rational_witness [SpectralCertificates.RationalPolyhedron.RationalInequality,
  SpectralCertificates.RationalPolyhedron.affineValue,
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cast_value,
@@ -13302,6 +13781,16 @@ project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.Po
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.belowScores,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.point_mix,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.scores]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.bound_at_log_input [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.PositiveRate.radius,
+ SpectralCertificates.PositiveRate.value,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.leastLog,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.polynomial_positive,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.radius_boxInput,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput._proof_2]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput [SpectralCertificates.OccurrenceFlow.Vector,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput._proof_2]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput_box [SpectralCertificates.OccurrenceFlow.Vector,
@@ -13321,6 +13810,38 @@ project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.Po
  SpectralCertificates.PositiveRate.value,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.polynomial_positive,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unitBox]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.concrete_entropy [SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.gateAt,
+ SpectralCertificates.OccurrenceFlow.logMass,
+ SpectralCertificates.OccurrenceFlow.splitEntropy,
+ SpectralCertificates.PositiveRate.onePlusInput,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlus_gates,
+ _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.localLogMass,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.sum,
+ SpectralCertificates.OccurrenceFlow.logMass._proof_11,
+ SpectralCertificates.OccurrenceFlow.logMass.eq_1]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.concrete_projection [SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.OccurrenceFlow.gateAt,
+ SpectralCertificates.PositiveRate.onePlusInput,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlus_gates,
+ _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.leafVector,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.sum]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.continuous_flow_vector [SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.GateMass,
+ SpectralCertificates.PositiveRate.flowEntries,
+ SpectralCertificates.PositiveRate.flowVector]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.continuous_unpack [SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.GateMass,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow._proof_7]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.dualLog_support [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Flow,
  SpectralCertificates.OccurrenceFlow.Vector,
@@ -13364,13 +13885,64 @@ project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.Po
  SpectralCertificates.OccurrenceFlow.flowPoint,
  SpectralCertificates.OccurrenceFlow.gateAt,
  _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.leafVector]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.inputOnly [SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.GateMass]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.input_leaf_value [SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Poly,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.PositiveRate.onePlusInput,
+ SpectralCertificates.PositiveRate.value,
+ SpectralCertificates.OccurrenceFlow.Circuit.append,
+ SpectralCertificates.OccurrenceFlow.Circuit.empty,
+ SpectralCertificates.OccurrenceFlow.Gate.eval,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.sum,
+ SpectralCertificates.PositiveRate.onePlusInput._proof_4,
+ SpectralCertificates.PositiveRate.onePlusInput._proof_5,
+ SpectralCertificates.PositiveRate.onePlusInput._proof_6]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.irrational_interval []
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.leastLog [SpectralCertificates.OccurrenceFlow.Vector,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.leastLog._proof_1]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.matchable_convex [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.feasible_newton,
+ SpectralCertificates.OccurrenceFlow.flowPoint,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.OccurrenceFlow.supportPoints,
+ SpectralCertificates.PositiveRate.rateFace,
+ SpectralCertificates.PositiveRate.matchable_convex._proof_7]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.monomial_boxInput [SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.PositiveRate.monomial,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput,
  SpectralCertificates.PositiveRate.monomial.eq_1]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlusSplit [SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.GateMass]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlus_flow_chart [SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.GateMass,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.gateAt,
+ SpectralCertificates.OccurrenceFlow.incoming,
+ SpectralCertificates.OccurrenceFlow.sends,
+ SpectralCertificates.OccurrenceFlow.slotLaw,
+ SpectralCertificates.PositiveRate.onePlusInput,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlus_gates,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.sum]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlus_gates [SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Gate,
+ SpectralCertificates.OccurrenceFlow.gateAt,
+ SpectralCertificates.PositiveRate.onePlusInput,
+ _private.SpectralCertificates.OccurrenceFlow.0.SpectralCertificates.OccurrenceFlow.liftGate,
+ SpectralCertificates.OccurrenceFlow.Gate.leaf,
+ SpectralCertificates.OccurrenceFlow.Gate.sum,
+ SpectralCertificates.PositiveRate.onePlusInput._proof_4,
+ SpectralCertificates.PositiveRate.onePlusInput._proof_5,
+ SpectralCertificates.PositiveRate.onePlusInput._proof_6]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlus_projection [SpectralCertificates.OccurrenceFlow.Exponent,
  SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.OccurrenceFlow.point,
@@ -13383,6 +13955,10 @@ project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.Po
  SpectralCertificates.PositiveRate.onePlusInput._proof_5,
  SpectralCertificates.PositiveRate.onePlusInput._proof_6,
  SpectralCertificates.PositiveRate.onePlus_projection._proof_7]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.pack []
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.pack_evaluation [SpectralCertificates.PositiveRate.evaluateRow,
+ SpectralCertificates.RationalPolyhedron.linearEval,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.pack]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.point_mix [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Flow,
  SpectralCertificates.OccurrenceFlow.GateMass,
@@ -13424,6 +14000,10 @@ project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.Po
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.radius_boxInput,
  SpectralCertificates.PositiveRate.finiteRatio.eq_1,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput._proof_2]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.right_slot [SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.PositiveRate.onePlusInput,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlus_flow_chart]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.scores [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Flow,
  SpectralCertificates.OccurrenceFlow.Vector,
@@ -13450,6 +14030,12 @@ project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.Po
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.belowScores,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.scores,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.weight]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.split_feasible [SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.GateMass,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.PositiveRate.onePlusInput,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlusSplit,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlus_flow_chart]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.strict_upper_log [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Flow,
  SpectralCertificates.OccurrenceFlow.Vector,
@@ -13485,7 +14071,27 @@ project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.Po
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.scores,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.target,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.target._proof_3]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.threshold_iff_flow [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.logMass,
+ SpectralCertificates.PositiveRate.dualLog,
+ SpectralCertificates.PositiveRate.empty_face_unbounded,
+ SpectralCertificates.PositiveRate.exact_log_infimum,
+ SpectralCertificates.PositiveRate.finiteRatio,
+ SpectralCertificates.PositiveRate.rateFace,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput_covers,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.face_lower,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.ratio_dual]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unitBox [SpectralCertificates.OccurrenceFlow.Vector]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow [SpectralCertificates.OccurrenceFlow.Flow,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow._proof_7]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpack_flowVector [SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.GateMass,
+ SpectralCertificates.PositiveRate.flowVector,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow._proof_7]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.weight []
 project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.basis_congruence []
 project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.canonical_suffix [SpectralCertificates.run,
@@ -14594,6 +15200,7 @@ project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.R
  _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.trace_outer]
 project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.trace_outer [SpectralCertificates.rankOne]
 project-deps _private.SpectralCertificates.RankOneGraph.0.SpectralCertificates.RankOneGraph.vec_ne_top [SpectralCertificates.RankOneGraph.vecOrder]
+project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.Patch [SpectralCertificates.RationalPolyhedron.RationalInequality]
 project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.addForm [SpectralCertificates.RationalPolyhedron.RationalInequality,
  SpectralCertificates.RationalPolyhedron.RationalInequality.mk,
  SpectralCertificates.RationalPolyhedron.RationalInequality.offset,
@@ -14605,6 +15212,39 @@ project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertific
  SpectralCertificates.RationalPolyhedron.RationalInequality.offset,
  SpectralCertificates.RationalPolyhedron.RationalInequality.source,
  SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff]
+project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.Patch,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.inside,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.sourceValue]
+project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover_combine [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.Patch,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.inside,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.sourceValue,
+ SpectralCertificates.RationalPolyhedron.cover_combine._proof_2]
+project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover_global [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.Patch,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.inside,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.sourceValue]
+project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover_scale [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.Patch,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.inside,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.scaleForm,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.sourceValue,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.value_scale]
+project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover_split [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.Patch,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.addForm,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cover,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.inside,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.scaleForm,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.sourceValue,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.value_add,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.value_scale]
 project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.endpointForm [SpectralCertificates.RationalPolyhedron.RationalInequality,
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.scaleForm,
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.tailForm,
@@ -14630,10 +15270,33 @@ project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertific
  SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff,
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.endpointForm._proof_1,
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.endpointForm.eq_1]
+project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.inside [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.sourceValue]
 project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.orderedPair [SpectralCertificates.RationalPolyhedron.RationalInequality,
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.addForm,
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.endpointForm,
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.scaleForm]
+project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.piecewise_linear [SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ SpectralCertificates.RationalPolyhedron.linearEval,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.mk,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.source,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.affine]
+project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.piecewise_substitution [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ SpectralCertificates.RationalPolyhedron.linearEval,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.piecewise_linear,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.piecewise_zero,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.offset,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.source,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.add,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.scale]
+project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.piecewise_zero [SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.linearEval,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.piecewise_linear]
 project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.rational_coordinate [SpectralCertificates.RationalPolyhedron.RationalInequality,
  SpectralCertificates.RationalPolyhedron.affineValue,
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.cast_value,
@@ -14672,6 +15335,21 @@ project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertific
  SpectralCertificates.RationalPolyhedron.RationalInequality.offset,
  SpectralCertificates.RationalPolyhedron.RationalInequality.source,
  SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff]
+project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.select_head [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.endpointForm,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.endpoint_high,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.endpoint_low,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.piecewise_substitution,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.piecewise_zero,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.tailForm,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.value_cons,
+ SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.inf,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.sup]
+project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.sourceValue [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.affineValue]
 project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.tailForm [SpectralCertificates.RationalPolyhedron.RationalInequality,
  SpectralCertificates.RationalPolyhedron.RationalInequality.mk,
  SpectralCertificates.RationalPolyhedron.RationalInequality.offset,
@@ -17186,6 +17864,7 @@ project-deps SpectralCertificates.PositiveRate.castFlow._proof_4 []
 project-deps SpectralCertificates.PositiveRate.castFlow.eq_1 [SpectralCertificates.OccurrenceFlow.GateMass,
  SpectralCertificates.PositiveRate.castFlow,
  SpectralCertificates.PositiveRate.castFlow._proof_4]
+project-deps SpectralCertificates.PositiveRate.circuit_bound_iff_coupling._proof_7 []
 project-deps SpectralCertificates.PositiveRate.dualLog.eq_1 [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.OccurrenceFlow.polynomials,
@@ -17214,6 +17893,10 @@ project-deps SpectralCertificates.PositiveRate.finiteRatio.eq_1 [SpectralCertifi
  SpectralCertificates.PositiveRate.value]
 project-deps SpectralCertificates.PositiveRate.flowEntries.eq_1 [SpectralCertificates.OccurrenceFlow.Flow,
  SpectralCertificates.PositiveRate.flowEntries]
+project-deps SpectralCertificates.PositiveRate.flowVector.eq_1 [SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.PositiveRate.flowEntries,
+ SpectralCertificates.PositiveRate.flowVector,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.pack]
 project-deps SpectralCertificates.PositiveRate.instFintypeRateRow.match_1 []
 project-deps SpectralCertificates.PositiveRate.instFintypeRateRow.match_2 [_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow,
  _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.casesOn,
@@ -17223,6 +17906,9 @@ project-deps SpectralCertificates.PositiveRate.instFintypeRateRow.match_2 [_priv
  _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.optimal,
  _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.positive,
  _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.upper]
+project-deps SpectralCertificates.PositiveRate.matchable_convex._proof_7 []
+project-deps SpectralCertificates.PositiveRate.matching_flow_polyhedron._proof_7 []
+project-deps SpectralCertificates.PositiveRate.matching_flow_polyhedron._proof_8 []
 project-deps SpectralCertificates.PositiveRate.monomial.eq_1 [SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.PositiveRate.monomial]
 project-deps SpectralCertificates.PositiveRate.numeratorOrder._proof_5 [SpectralCertificates.OccurrenceFlow.Poly]
@@ -17258,6 +17944,9 @@ project-deps SpectralCertificates.PositiveRate.onePlusInput.eq_1 [SpectralCertif
  SpectralCertificates.PositiveRate.onePlusInput._proof_6]
 project-deps SpectralCertificates.PositiveRate.onePlus_projection._proof_7 []
 project-deps SpectralCertificates.PositiveRate.radius._proof_1 []
+project-deps SpectralCertificates.PositiveRate.radius.eq_1 [SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.PositiveRate.radius,
+ SpectralCertificates.PositiveRate.radius._proof_1]
 project-deps SpectralCertificates.PositiveRate.rational_flow_system._proof_5 []
 project-deps SpectralCertificates.PositiveRate.rational_flow_system._proof_6 []
 project-deps SpectralCertificates.PositiveRate.rational_flow_system._proof_7 []
@@ -17278,6 +17967,17 @@ project-deps SpectralCertificates.PositiveRate.rational_optimal_certificate.matc
 project-deps SpectralCertificates.PositiveRate.ray.eq_1 [SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.PositiveRate.ray]
 project-deps SpectralCertificates.PositiveRate.strict_upper_log._proof_4 []
+project-deps SpectralCertificates.PositiveRate.support_flow_matching.match_1 [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.feasible,
+ SpectralCertificates.OccurrenceFlow.flowPoint]
+project-deps SpectralCertificates.PositiveRate.support_flow_matching.match_2 [SpectralCertificates.OccurrenceFlow.Circuit,
+ SpectralCertificates.OccurrenceFlow.Exponent,
+ SpectralCertificates.OccurrenceFlow.Vector,
+ SpectralCertificates.OccurrenceFlow.point,
+ SpectralCertificates.OccurrenceFlow.polynomials,
+ SpectralCertificates.OccurrenceFlow.supportPoints]
 project-deps SpectralCertificates.PositiveRate.value.eq_1 [SpectralCertificates.OccurrenceFlow.Poly,
  SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.PositiveRate.value]
@@ -17656,12 +18356,66 @@ project-deps SpectralCertificates.RationalPolyhedron.RationalInequality.recOn [S
  SpectralCertificates.RationalPolyhedron.RationalInequality.rec]
 project-deps SpectralCertificates.RationalPolyhedron.RationalInequality.source [SpectralCertificates.RationalPolyhedron.RationalInequality]
 project-deps SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff [SpectralCertificates.RationalPolyhedron.RationalInequality]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.add [SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.add]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.affine [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.affine]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below [SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.add,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.affine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.inf,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.scale,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.sup]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.brecOn [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.rec,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.add,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.affine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.inf,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.scale,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.sup]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.casesOn [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.add,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.affine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.inf,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.rec,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.scale,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.sup]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.inf [SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.inf]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.rec [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.add,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.affine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.inf,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.scale,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.sup]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.recOn [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.add,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.affine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.inf,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.rec,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.scale,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.sup]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.scale [SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.scale]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.sup [SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.sup]
 project-deps SpectralCertificates.RationalPolyhedron.affineValue.eq_1 [SpectralCertificates.RationalPolyhedron.RationalInequality,
  SpectralCertificates.RationalPolyhedron.affineValue,
  SpectralCertificates.RationalPolyhedron.linearEval,
  SpectralCertificates.RationalPolyhedron.RationalInequality.offset,
  SpectralCertificates.RationalPolyhedron.RationalInequality.source,
  SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff]
+project-deps SpectralCertificates.RationalPolyhedron.cover_combine._proof_2 []
 project-deps SpectralCertificates.RationalPolyhedron.linearEval.eq_1 [SpectralCertificates.RationalPolyhedron.linearEval]
 project-deps SpectralCertificates.RationalPolyhedron.project_rational_inequalities.match_1 [SpectralCertificates.RationalPolyhedron.RationalInequality,
  SpectralCertificates.RationalPolyhedron.affineValue]
@@ -18682,7 +19436,14 @@ project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.Po
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput.eq_1 [SpectralCertificates.OccurrenceFlow.Vector,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.boxInput._proof_2]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.inputOnly.eq_1 [SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.GateMass,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.inputOnly]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.leastLog._proof_1 []
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlusSplit.eq_1 [SpectralCertificates.OccurrenceFlow.Flow,
+ SpectralCertificates.OccurrenceFlow.GateMass,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.onePlusSplit]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.pack.eq_1 [_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.pack]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.scores.eq_1 [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Flow,
  SpectralCertificates.OccurrenceFlow.Vector,
@@ -18694,6 +19455,10 @@ project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.Po
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.target.eq_1 [_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.Score,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.target,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.target._proof_3]
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow._proof_7 []
+project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow.eq_1 [SpectralCertificates.OccurrenceFlow.Flow,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow,
+ _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow._proof_7]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.weight.eq_1 [_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.weight]
 project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.pid_orbit_bound.match_1 [SpectralCertificates.run,
  SpectralCertificates.Horizon.wordValues]
@@ -18955,6 +19720,9 @@ project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertific
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.tailForm,
  SpectralCertificates.RationalPolyhedron.RationalInequality.variableCoeff,
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.endpointForm._proof_1]
+project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.inside.eq_1 [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.inside,
+ _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.sourceValue]
 project-deps _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.orderedPair.eq_1 [SpectralCertificates.RationalPolyhedron.RationalInequality,
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.addForm,
  _private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.endpointForm,
@@ -19622,6 +20390,57 @@ project-deps SpectralCertificates.RationalPolyhedron.RationalInequality.mk.injEq
 project-deps SpectralCertificates.RationalPolyhedron.RationalInequality.mk.sizeOf_spec [SpectralCertificates.RationalPolyhedron.RationalInequality,
  SpectralCertificates.RationalPolyhedron.RationalInequality._sizeOf_inst,
  SpectralCertificates.RationalPolyhedron.RationalInequality.mk]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.add [SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.add,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.add]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.affine [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.affine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.affine]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.casesOn [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.add,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.affine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.inf,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.scale,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.sup,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.add,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.affine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.inf,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.rec,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.scale,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.sup]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.inf [SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.inf,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.inf]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.rec [SpectralCertificates.RationalPolyhedron.RationalInequality,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.affineValue,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.add,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.affine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.inf,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.scale,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.sup,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.add,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.affine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.inf,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.scale,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.sup]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.scale [SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.scale,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.scale]
+project-deps SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.sup [SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.sup,
+ SpectralCertificates.RationalPolyhedron.RationalPiecewiseAffine.below.sup]
 project-deps SpectralCertificates.ResearchCalculus.Derives.below.casesOn [SpectralCertificates.ResearchCalculus.Derives,
  SpectralCertificates.ResearchCalculus.Rule,
  SpectralCertificates.ResearchCalculus.Derives.below,

@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 617 named Lean theorems mapped to 50 records. A fresh Lean environment rechecked 3484 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 633 named Lean theorems mapped to 51 records. A fresh Lean environment rechecked 3566 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-29 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+30 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -75,10 +75,11 @@ Registered prerequisites include IG.08.
 
 ### IG.10 · Exact coupling characterization for two fully implicit positive circuits
 
-**Source only.** Prove the two directions of the coupling criterion for fully implicit positive circuits.
+**Principal statement checked.** For any two positive rational circuits in positive dimension and every nonnegative real rate, the original box bound holds exactly when every numerator flow has its own denominator match with the required exponents and entropy. The exact least constant uses a supremum of differences with attained inner maxima. Matching the finite numerator support suffices for geometry. A rational continuous piecewise-affine geometric selection exists even at feasible irrational rates. Explicit counterexamples separate this from entropy interpolation, one common witness, and one arbitrary pair. General acquisition efficiency, a solver for entropy-constrained matches and verification of the historical aligned-topology implementation remain separate.
 
 [Written statement and proof, lines 266–299](../research/implicit_asymptotic_geometry/math/01_theory.md?plain=1#L266-L299)
 Registered prerequisites include IG.01, IG.02, IG.03, IG.04, IG.05, IG.06.
+Checked proofs include [circuit_bound_iff_coupling](../formal/SpectralCertificates/FiniteScale.lean#L663) · [geometric_coupling_iff](../formal/SpectralCertificates/FiniteScale.lean#L696) · [least_multiplicative_coupling_constant](../formal/SpectralCertificates/FiniteScale.lean#L752) · [rational_support_matching](../formal/SpectralCertificates/FiniteScale.lean#L825) · [piecewise_flow_matching](../formal/SpectralCertificates/FiniteScale.lean#L1035) · [identical_circuit_needs_dependent_flow](../formal/SpectralCertificates/FiniteScale.lean#L1131) · [one_matching_pair_does_not_bound](../formal/SpectralCertificates/FiniteScale.lean#L1170) · [endpoint_entropy_does_not_interpolate](../formal/SpectralCertificates/FiniteScale.lean#L1202).
 
 ## RR
 
