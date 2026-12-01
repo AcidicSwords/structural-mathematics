@@ -1706,6 +1706,87 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.CriticalRecovery.sharp_source_replay
 #print axioms SpectralCertificates.CriticalRecovery.sharp_source_replay
 
+#check SpectralCertificates.MatrixNewton.coefficient_trace_sum
+#print axioms SpectralCertificates.MatrixNewton.coefficient_trace_sum
+#check SpectralCertificates.MatrixNewton.trace_power_iff
+#print axioms SpectralCertificates.MatrixNewton.trace_power_iff
+#check SpectralCertificates.MatrixNewton.trace_power_of_large_characteristic
+#print axioms SpectralCertificates.MatrixNewton.trace_power_of_large_characteristic
+#check SpectralCertificates.MatrixNewton.short_trace_iff
+#print axioms SpectralCertificates.MatrixNewton.short_trace_iff
+#check SpectralCertificates.MatrixNewton.Valuation.small_power_trace
+#print axioms SpectralCertificates.MatrixNewton.Valuation.small_power_trace
+#check SpectralCertificates.MatrixNewton.Valuation.power_trace_window
+#print axioms SpectralCertificates.MatrixNewton.Valuation.power_trace_window
+#check SpectralCertificates.MatrixNewton.Valuation.ramified_trace_window
+#print axioms SpectralCertificates.MatrixNewton.Valuation.ramified_trace_window
+#check SpectralCertificates.LargePrimeTrace.residue_characteristic
+#print axioms SpectralCertificates.LargePrimeTrace.residue_characteristic
+#check SpectralCertificates.LargePrimeTrace.critical_trace_attainment
+#print axioms SpectralCertificates.LargePrimeTrace.critical_trace_attainment
+#check SpectralCertificates.LargePrimeTrace.trace_halfspaces
+#print axioms SpectralCertificates.LargePrimeTrace.trace_halfspaces
+#check SpectralCertificates.LargePrimeTrace.real_trace_attainment
+#print axioms SpectralCertificates.LargePrimeTrace.real_trace_attainment
+#check SpectralCertificates.IntegralTrace.bounded_word_charge
+#print axioms SpectralCertificates.IntegralTrace.bounded_word_charge
+#check SpectralCertificates.IntegralTrace.bounded_word_trace
+#print axioms SpectralCertificates.IntegralTrace.bounded_word_trace
+#check SpectralCertificates.IntegralTrace.weighted_offending_power
+#print axioms SpectralCertificates.IntegralTrace.weighted_offending_power
+#check SpectralCertificates.IntegralTrace.offending_power
+#print axioms SpectralCertificates.IntegralTrace.offending_power
+#check SpectralCertificates.IntegralTrace.rational_unbounded_iff_short_trace
+#print axioms SpectralCertificates.IntegralTrace.rational_unbounded_iff_short_trace
+#check SpectralCertificates.IntegralTrace.rational_bounded_iff_short_traces
+#print axioms SpectralCertificates.IntegralTrace.rational_bounded_iff_short_traces
+#check SpectralCertificates.IntegralTrace.unbounded_iff_short_negative_trace
+#print axioms SpectralCertificates.IntegralTrace.unbounded_iff_short_negative_trace
+#check SpectralCertificates.IntegralTrace.bounded_iff_short_traces
+#print axioms SpectralCertificates.IntegralTrace.bounded_iff_short_traces
+#check SpectralCertificates.IntegralTrace.prime_scalar_trace_violation
+#print axioms SpectralCertificates.IntegralTrace.prime_scalar_trace_violation
+#check SpectralCertificates.IntegralTrace.prime_scalar_first_violation
+#print axioms SpectralCertificates.IntegralTrace.prime_scalar_first_violation
+#check SpectralCertificates.IntegralTrace.no_uniform_trace_horizon
+#print axioms SpectralCertificates.IntegralTrace.no_uniform_trace_horizon
+#check SpectralCertificates.ExteriorObservation.dimension
+#print axioms SpectralCertificates.ExteriorObservation.dimension
+#check SpectralCertificates.ExteriorObservation.cauchy_binet
+#print axioms SpectralCertificates.ExteriorObservation.cauchy_binet
+#check SpectralCertificates.ExteriorObservation.compound_mul
+#print axioms SpectralCertificates.ExteriorObservation.compound_mul
+#check SpectralCertificates.ExteriorObservation.compound_one
+#print axioms SpectralCertificates.ExteriorObservation.compound_one
+#check SpectralCertificates.ExteriorObservation.compound_word
+#print axioms SpectralCertificates.ExteriorObservation.compound_word
+#check SpectralCertificates.ExteriorObservation.trace_coefficient
+#print axioms SpectralCertificates.ExteriorObservation.trace_coefficient
+#check SpectralCertificates.ExteriorObservation.word_trace_coefficient
+#print axioms SpectralCertificates.ExteriorObservation.word_trace_coefficient
+#check SpectralCertificates.ExteriorObservation.exterior_halfspaces
+#print axioms SpectralCertificates.ExteriorObservation.exterior_halfspaces
+#check SpectralCertificates.TraceSearch.actual_basis
+#print axioms SpectralCertificates.TraceSearch.actual_basis
+#check SpectralCertificates.TraceSearch.replay_exists
+#print axioms SpectralCertificates.TraceSearch.replay_exists
+#check SpectralCertificates.TraceSearch.card_bound
+#print axioms SpectralCertificates.TraceSearch.card_bound
+#check SpectralCertificates.TraceSearch.replay_span
+#print axioms SpectralCertificates.TraceSearch.replay_span
+#check SpectralCertificates.TraceSearch.failure_iff_retained
+#print axioms SpectralCertificates.TraceSearch.failure_iff_retained
+#check SpectralCertificates.TraceSearch.weighted_replay
+#print axioms SpectralCertificates.TraceSearch.weighted_replay
+#check SpectralCertificates.TraceSearch.rational_summary
+#print axioms SpectralCertificates.TraceSearch.rational_summary
+#check SpectralCertificates.TraceSearch.large_prime_search
+#print axioms SpectralCertificates.TraceSearch.large_prime_search
+#check SpectralCertificates.TraceSearch.exterior_search
+#print axioms SpectralCertificates.TraceSearch.exterior_search
+#check SpectralCertificates.TraceSearch.replayed_cut
+#print axioms SpectralCertificates.TraceSearch.replayed_cut
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

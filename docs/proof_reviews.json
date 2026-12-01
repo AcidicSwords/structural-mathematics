@@ -734,6 +734,56 @@
       "examples_and_checks": [
         "formal/SpectralCertificates/CriticalRecovery.lean"
       ]
+    },
+    "MatrixNewton": {
+      "coverage": "Integral Newton identities on actual matrices and the prime-dependent valuation bounds for the ordinary power traces.",
+      "boundaries": "The short full-space trace criterion uses characteristic zero or residue characteristic greater than dimension. The logarithmic window uses an additive valuation extending the rational p-adic order.",
+      "implementation": [
+        "formal/SpectralCertificates/MatrixNewton.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/MatrixNewton.lean"
+      ]
+    },
+    "LargePrimeTrace": {
+      "coverage": "Proves the large-prime real trace halfspaces, with an actual short maximizing trace, directly from the critical chart of the original family.",
+      "boundaries": "The carrier is a finite rational matrix family at p>d. The conclusion about real attainment requires a nonnilpotent family.",
+      "implementation": [
+        "formal/SpectralCertificates/LargePrimeTrace.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/LargePrimeTrace.lean"
+      ]
+    },
+    "IntegralTrace": {
+      "coverage": "Gives explicit ordinary-trace word bounds for arbitrary primes at zero and rational weights. Proves necessary linear dependence on the denominator for a fixed source.",
+      "boundaries": "The all-prime bound with rational input grows with the numerical common denominator. No bound on the bit complexity of an acquisition implementation follows from this horizon.",
+      "implementation": [
+        "formal/SpectralCertificates/IntegralTrace.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/IntegralTrace.lean"
+      ]
+    },
+    "ExteriorObservation": {
+      "coverage": "Constructs exterior matrices from their selected minors, proves Cauchy–Binet, and recovers the original short coefficients as exterior traces at every prime.",
+      "boundaries": "The k-th exterior representation has dimension binom(d,k). Its use as a separation method is finite with an explicit representation size.",
+      "implementation": [
+        "formal/SpectralCertificates/ExteriorObservation.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/ExteriorObservation.lean"
+      ]
+    },
+    "TraceSearch": {
+      "coverage": "Proves the mathematical retained-word basis algorithm for weighted rational source separation, its tag bounds and the actual witness associated with a rejected test.",
+      "boundaries": "A step retains independent original words spanning the integral candidate module. Specific machine instructions for choosing those basis tags and the bit costs of the historical Python implementation remain outside this proof.",
+      "implementation": [
+        "formal/SpectralCertificates/TraceSearch.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/TraceSearch.lean"
+      ]
     }
   },
   "theorems": {
@@ -6853,6 +6903,286 @@
         "SC.03"
       ],
       "statement": "The original two-dimensional example at p=2 with thirds recovers exactly −1/6 in its checked half-open bracket. A denominator cap of five fails and the exact endpoint is admitted."
+    },
+    "SpectralCertificates.MatrixNewton.coefficient_trace_sum": {
+      "module": "MatrixNewton",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For every k≤d, the k-th lower coefficient of the actual characteristic polynomial satisfies the integral Newton identity with traces of the first k powers."
+    },
+    "SpectralCertificates.MatrixNewton.trace_power_iff": {
+      "module": "MatrixNewton",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "If each integer from one through d is nonzero in a field, a d-dimensional matrix is nonnilpotent exactly when one of its first d powers has nonzero trace."
+    },
+    "SpectralCertificates.MatrixNewton.trace_power_of_large_characteristic": {
+      "module": "MatrixNewton",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "In characteristic zero or characteristic greater than d the ordinary power traces through d detect nonnilpotence."
+    },
+    "SpectralCertificates.MatrixNewton.short_trace_iff": {
+      "module": "MatrixNewton",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "Over a field of characteristic zero or greater than d, a family fails joint nilpotence exactly when an actual word of positive length at most d² has nonzero full trace."
+    },
+    "SpectralCertificates.MatrixNewton.Valuation.small_power_trace": {
+      "module": "MatrixNewton",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "If the residual matrix is nonnilpotent, some actual integral power among the first d has a trace of valuation at most floor(logₚ d)."
+    },
+    "SpectralCertificates.MatrixNewton.Valuation.power_trace_window": {
+      "module": "MatrixNewton",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "If a specified N-th matrix power survives as nonnilpotent in the residue field, the actual ambient trace of a power Nj, with 1≤j≤d, has valuation at most floor(logₚ d)."
+    },
+    "SpectralCertificates.MatrixNewton.Valuation.ramified_trace_window": {
+      "module": "MatrixNewton",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "In the specified ramified field of the rational source, the logarithmic power-trace bound holds after every N from the nonnilpotence of the original residue matrix."
+    },
+    "SpectralCertificates.LargePrimeTrace.residue_characteristic": {
+      "module": "LargePrimeTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "The residue field of the specified normalized p-adic valuation on the number field has characteristic p."
+    },
+    "SpectralCertificates.LargePrimeTrace.critical_trace_attainment": {
+      "module": "LargePrimeTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For p>d, a live source with rational weights admits a least shift of bounded denominator and a nonzero trace of an actual short word attaining it."
+    },
+    "SpectralCertificates.LargePrimeTrace.trace_halfspaces": {
+      "module": "LargePrimeTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "At each prime greater than d and for every real q, the original family admits q exactly when all nonzero traces of original words through length d² satisfy their charged inequalities."
+    },
+    "SpectralCertificates.LargePrimeTrace.real_trace_attainment": {
+      "module": "LargePrimeTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For any real query and live rational family with p>d, an actual nonzero short word trace realizes the full finite critical excess."
+    },
+    "SpectralCertificates.IntegralTrace.bounded_word_charge": {
+      "module": "IntegralTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For any admitted real weight vector and prime, every original word with nonzero trace has trace order at least its accumulated charge."
+    },
+    "SpectralCertificates.IntegralTrace.bounded_word_trace": {
+      "module": "IntegralTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "At zero weight, boundedness implies that every nonzero original word trace has nonnegative p-adic order."
+    },
+    "SpectralCertificates.IntegralTrace.weighted_offending_power": {
+      "module": "IntegralTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For a given matrix and violating coefficient at charge C/D, an actual power of exponent (Dd floor(logₚ d)+1)j with 1≤j≤d has a violating nonzero trace."
+    },
+    "SpectralCertificates.IntegralTrace.offending_power": {
+      "module": "IntegralTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "A specified characteristic coefficient with negative p-adic order forces a trace of negative order on an actual power of the same matrix with the zero-weight exponent bound."
+    },
+    "SpectralCertificates.IntegralTrace.rational_unbounded_iff_short_trace": {
+      "module": "IntegralTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "At any prime, nonadmission of signed rational weights with positive common denominator D is equivalent to a violating ordinary trace through length d³(Dd floor(logₚ d)+1)."
+    },
+    "SpectralCertificates.IntegralTrace.rational_bounded_iff_short_traces": {
+      "module": "IntegralTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "The bounded rational source test is exactly the set of nonzero ordinary-trace inequalities through the stated denominator-dependent horizon."
+    },
+    "SpectralCertificates.IntegralTrace.unbounded_iff_short_negative_trace": {
+      "module": "IntegralTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "The original family fails admission at zero if and only if an actual nonempty word of length at most d³(d floor(logₚ d)+1) has nonzero trace of negative order."
+    },
+    "SpectralCertificates.IntegralTrace.bounded_iff_short_traces": {
+      "module": "IntegralTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "At zero weight and every prime the finite ordinary-trace inequalities through the stated polynomial-in-d length bound suffice."
+    },
+    "SpectralCertificates.IntegralTrace.prime_scalar_trace_violation": {
+      "module": "IntegralTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For the single matrix pIₚ at weight 1+1/D, its actual trace violates the rate inequality after exactly the lengths strictly greater than D."
+    },
+    "SpectralCertificates.IntegralTrace.prime_scalar_first_violation": {
+      "module": "IntegralTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "The original prime-scalar family rejects 1+1/D and the least attained violating ordinary-trace length is D+1."
+    },
+    "SpectralCertificates.IntegralTrace.no_uniform_trace_horizon": {
+      "module": "IntegralTrace",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For each proposed horizon H and each prime p there is a rational rate rejected by pIₚ whose ordinary traces all satisfy their inequalities through H."
+    },
+    "SpectralCertificates.ExteriorObservation.dimension": {
+      "module": "ExteriorObservation",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "The type of increasing k-element row and column selections in dimension d has exactly binom(d,k) elements."
+    },
+    "SpectralCertificates.ExteriorObservation.cauchy_binet": {
+      "module": "ExteriorObservation",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "The determinant of a rectangular product equals the sum of the matching k-minor products over all increasing selections, including the empty selection."
+    },
+    "SpectralCertificates.ExteriorObservation.compound_mul": {
+      "module": "ExteriorObservation",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "The matrix of k-by-k minors of a square product is the product of the two actual k-th compound matrices."
+    },
+    "SpectralCertificates.ExteriorObservation.compound_one": {
+      "module": "ExteriorObservation",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "The compound of the identity is the identity on k-selections, including k=0."
+    },
+    "SpectralCertificates.ExteriorObservation.compound_word": {
+      "module": "ExteriorObservation",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "The chronological product of compound letters is the compound matrix of the same original word, including the empty word."
+    },
+    "SpectralCertificates.ExteriorObservation.trace_coefficient": {
+      "module": "ExteriorObservation",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "In every nontrivial commutative ring the trace of the k-th compound equals (−1)ᵏ times the degree d−k characteristic coefficient for k≤d."
+    },
+    "SpectralCertificates.ExteriorObservation.word_trace_coefficient": {
+      "module": "ExteriorObservation",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "The trace on a chronological word of actual exterior generators equals the signed characteristic coefficient of the same original matrix word."
+    },
+    "SpectralCertificates.ExteriorObservation.exterior_halfspaces": {
+      "module": "ExteriorObservation",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For rational matrices at any prime and any real query, the tests on ordinary traces in exterior degrees 1 through d at weights kq characterize the full source region through the original d² horizon."
+    },
+    "SpectralCertificates.TraceSearch.actual_basis": {
+      "module": "TraceSearch",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "With the stated local principal ideal ring hypotheses, each finite candidate set has an integral basis selected among its actual words."
+    },
+    "SpectralCertificates.TraceSearch.replay_exists": {
+      "module": "TraceSearch",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "Starting at the empty retained set, there exists a sequence of certified choices from each finite set of candidate extensions."
+    },
+    "SpectralCertificates.TraceSearch.card_bound": {
+      "module": "TraceSearch",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "Over a local integral coefficient ring and its fraction field, every retained matrix-word list has cardinality at most the square of the coordinate dimension."
+    },
+    "SpectralCertificates.TraceSearch.replay_span": {
+      "module": "TraceSearch",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "Every retained word at horizon n has length between one and n, and the retained integral span equals the span of all original nonempty words through n."
+    },
+    "SpectralCertificates.TraceSearch.failure_iff_retained": {
+      "module": "TraceSearch",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "A linear functional falls outside the target submodule somewhere on the whole horizon span exactly when it does so on a retained actual word."
+    },
+    "SpectralCertificates.TraceSearch.weighted_replay": {
+      "module": "TraceSearch",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "The actual ramified normalization of a rational weighted family transfers every certified retained sequence back to the original word-trace inequalities."
+    },
+    "SpectralCertificates.TraceSearch.rational_summary": {
+      "module": "TraceSearch",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For every rational query there is a bounded sequence of actual retained tags deciding all horizon trace tests on the original input."
+    },
+    "SpectralCertificates.TraceSearch.large_prime_search": {
+      "module": "TraceSearch",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For p>d a terminal selected basis at horizon d² suffices to decide admission at any rational query by its ordinary source traces."
+    },
+    "SpectralCertificates.TraceSearch.exterior_search": {
+      "module": "TraceSearch",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For every prime and rational query, actual terminal bases through d² in each exterior degree suffice, with at most binom(d,k)² tags per degree and step."
+    },
+    "SpectralCertificates.TraceSearch.replayed_cut": {
+      "module": "TraceSearch",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "A failed retained exterior-word trace yields the strict inequality with the actual chronological source word, its count vector and its original characteristic coefficient."
     }
   }
 }
