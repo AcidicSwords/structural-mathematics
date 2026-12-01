@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "purpose": "New source records and explicit proof advances without changing the immutable 85-record release ledger. Formal authority and exact remaining scope are reported separately by the active workbench ledger.",
+  "base_commit": "62b18d07e3b1dbc9728b6822b5b4907329cb7e5e",
+  "records": [
+    {
+      "id": "CO.01",
+      "title": "Contextual equality and the canonical sufficient realization",
+      "file": "math/OBSERVATION.md",
+      "lines": [
+        28,
+        86
+      ],
+      "sha256": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+      "prerequisites": [],
+      "source_status": "Successor written contract; actual checked scope is in docs/workbench_ledger.json"
+    },
+    {
+      "id": "CO.02",
+      "title": "Finite-horizon closure, continuous observations, and completion",
+      "file": "math/OBSERVATION.md",
+      "lines": [
+        87,
+        153
+      ],
+      "sha256": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+      "prerequisites": [
+        "CO.01"
+      ],
+      "source_status": "Successor written contract; actual checked scope is in docs/workbench_ledger.json"
+    },
+    {
+      "id": "CO.03",
+      "title": "Uniform ideal observations from a finite detector span",
+      "file": "math/OBSERVATION.md",
+      "lines": [
+        154,
+        216
+      ],
+      "sha256": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+      "prerequisites": [
+        "RR.01"
+      ],
+      "source_status": "Successor written contract; actual checked scope is in docs/workbench_ledger.json"
+    },
+    {
+      "id": "CO.04",
+      "title": "Exact DVR precision quotients, Smith counts, and a worked system",
+      "file": "math/OBSERVATION.md",
+      "lines": [
+        217,
+        339
+      ],
+      "sha256": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+      "prerequisites": [
+        "CO.01",
+        "CO.03"
+      ],
+      "source_status": "Successor written contract; actual checked scope is in docs/workbench_ledger.json"
+    },
+    {
+      "id": "CO.05",
+      "title": "Effective finite observations, eventual constancy, and undecidability",
+      "file": "math/OBSERVATION.md",
+      "lines": [
+        340,
+        380
+      ],
+      "sha256": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+      "prerequisites": [
+        "CO.01",
+        "CO.02"
+      ],
+      "source_status": "Successor written contract; actual checked scope is in docs/workbench_ledger.json"
+    },
+    {
+      "id": "RC.01",
+      "title": "Certified consequence, finite saturation and conservative macro extension",
+      "file": "math/RESEARCH_CALCULUS.md",
+      "lines": [
+        7,
+        49
+      ],
+      "sha256": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
+      "prerequisites": [],
+      "source_status": "Successor written contract; actual checked scope is in docs/workbench_ledger.json"
+    },
+    {
+      "id": "RC.02",
+      "title": "Minimal conditional supports, residual queries and revocation",
+      "file": "math/RESEARCH_CALCULUS.md",
+      "lines": [
+        50,
+        108
+      ],
+      "sha256": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
+      "prerequisites": [
+        "RC.01"
+      ],
+      "source_status": "Successor written contract; actual checked scope is in docs/workbench_ledger.json"
+    },
+    {
+      "id": "RC.03",
+      "title": "Exact research boundaries as contextual interfaces",
+      "file": "math/RESEARCH_CALCULUS.md",
+      "lines": [
+        109,
+        139
+      ],
+      "sha256": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
+      "prerequisites": [
+        "RC.02",
+        "CO.01"
+      ],
+      "source_status": "Successor written contract; actual checked scope is in docs/workbench_ledger.json"
+    },
+    {
+      "id": "RC.04",
+      "title": "Finite capability cost planning and symbolic replay",
+      "file": "math/RESEARCH_CALCULUS.md",
+      "lines": [
+        140,
+        159
+      ],
+      "sha256": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
+      "prerequisites": [
+        "RC.01",
+        "RC.02",
+        "RC.03"
+      ],
+      "source_status": "Successor written contract; actual checked scope is in docs/workbench_ledger.json"
+    },
+    {
+      "id": "RC.05",
+      "title": "Rule-preserving transfer and research architecture boundaries",
+      "file": "math/RESEARCH_CALCULUS.md",
+      "lines": [
+        160,
+        206
+      ],
+      "sha256": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
+      "prerequisites": [
+        "RC.01",
+        "RC.02",
+        "RC.03",
+        "FI.05"
+      ],
+      "source_status": "Successor written contract; actual checked scope is in docs/workbench_ledger.json"
+    }
+  ],
+  "bridges": [
+    {
+      "contract_ids": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "title": "Valued separation with actual factored trace tests",
+      "file": "math/OBSERVATION.md",
+      "lines": [
+        381,
+        425
+      ],
+      "sha256": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+      "scope": "Checked FI.05 factorized-trace separation; OC normalized directions and residue lifting remain obligations, not conclusions of this bridge."
+    }
+  ]
+}

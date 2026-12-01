@@ -92,6 +92,16 @@ def main():
     for file, expected in ledger["reviewed_files"].items():
         if hashlib.sha256((ROOT / file).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Statement review is stale for {file}")
+    observation = run("observation-example", [sys.executable, "tests/verify_observation.py"])
+    retained_observation = json.loads((ROOT / "evidence/observation_results.json").read_text(encoding="utf-8"))
+    if json.loads(observation) != retained_observation:
+        raise ValueError("The retained observation example differs from independent partition refinement")
+    research = run("research-calculus", [sys.executable, "tests/verify_research_calculus.py"])
+    # The successful unittest runner prints progress before its final JSON summary.
+    research_summary = json.loads(research[research.index('{'):])
+    retained_research = json.loads((ROOT / "evidence/research_calculus_results.json").read_text(encoding="utf-8"))
+    if research_summary != retained_research:
+        raise ValueError("The retained research-calculus evidence differs from the exact finite tests")
     print(f"Python {sys.version.split()[0]}, SymPy {version('sympy')}")
     print(run("lean-version", ["lean", "--version"], FORMAL).strip())
     print(run("lake-version", ["lake", "--version"], FORMAL).strip())

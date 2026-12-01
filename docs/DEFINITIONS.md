@@ -1,6 +1,44 @@
 # Definitions used in the checked proofs
 
-The source editions reuse letters such as `D`, `H` and `C` in different roles. The table and formulas below fix their meanings locally. The [contract index](CONTRACTS.md) opens the exact source ranges for all 85 records. The [declaration ledger](workbench_ledger.json) gives the actual Lean type, including all binders, for each checked theorem.
+The source editions reuse letters such as `D`, `H` and `C` in different roles. The tables and formulas below fix their meanings locally. The [contract index](CONTRACTS.md) covers 85 preserved source records and five successor records, CO.01–CO.05. The [declaration ledger](workbench_ledger.json) gives the actual Lean type, including all binders, for each checked theorem. The successor exposition is [Observation and operator structure](../math/OBSERVATION.md); its source binding is separate from the original registry.
+
+## Contextual observations and exact realizations
+
+Let $X$ be a state type, $A$ an action type, $T_a:X\to X$ a deterministic transition for each action, and $q:X\to Y$ the protected observation. These objects need not be finite or topological.
+
+| Object | Exact definition |
+|---|---|
+| Chronological execution | $\operatorname{run}(x,[]) = x$ and $\operatorname{run}(x,a::w)=\operatorname{run}(T_a x,w)$. The first list element acts first. |
+| Behavior | $\beta(x)(w)=q(\operatorname{run}(x,w))$, for every finite word $w$. The empty word includes the current observation. |
+| Contextual equivalence | $x\sim y$ means $\beta(x)=\beta(y)$. Equality of $q(x)$ and $q(y)$ alone is a necessary condition, not in general a sufficient one. |
+| Exact realization | An encoding $e:X\to M$, updates $\widehat T_a:M\to M$, and an output $\widehat q:M\to Y$ satisfying $e(T_a x)=\widehat T_a(e(x))$ and $\widehat q(e(x))=q(x)$. These equations hold for every supplied state and action. |
+| Canonical realization | The set $\beta(X)$ of attained behavior functions, with update $f\mapsto(w\mapsto f(a::w))$ and output $f\mapsto f([])$. Every attained exact representation $e(X)$ has a unique surjection to $\beta(X)$ respecting the encoded behaviors. |
+| Prefix equivalence | `Observation.PrefixEq T q n x y` requires agreement for **all words of length at most $n$**, including the empty word. It differs by one from the strict word-span convention below. |
+
+CO.01 proves that a finite exact realization exists precisely when $\beta(X)$ is finite, and gives the corresponding cardinal lower bound. This is a minimality statement about exact representations of all future observations. It does not provide an algorithm for acquiring $\beta(X)$ from an arbitrary description of $T$ and $q$.
+
+CO.02's plateau certificate is the global assertion $\forall x,y,\;x\sim_n y\iff x\sim_{n+1}y$. Under this hypothesis $\sim_n$ already equals full contextual equivalence. Agreement at two consecutive horizons for one pair is insufficient. For binary streams with shift as the transition and head as the observation, contextual equivalence is equality of the entire stream; no fixed finite horizon distinguishes all streams. [Definitions and 19 checked theorems](../formal/SpectralCertificates/ContextualObservation.lean)
+
+## Linear detectors and uniform precision
+
+Let $R$ be a commutative ring and $V$ an $R$-module. A detector is an $R$-linear map $f:V\to R$. For a set $F$ of detectors and an ideal $I\subseteq R$, define
+
+$$
+x\equiv_{F,I}y
+\quad\Longleftrightarrow\quad
+\forall f\in F,\;f(x-y)\in I.
+$$
+
+The detectors satisfying $f(x-y)\in I$ form an $R$-submodule. It follows that $\operatorname{span}_R(F)=\operatorname{span}_R(G)$ gives $\equiv_{F,I}=\equiv_{G,I}$ **for every ideal $I$ and every input pair simultaneously**. The zero ideal means exact detector equality; a power of a maximal ideal gives a particular precision convention when the ring supports it.
+
+For the horizon theorem, $R$ is a commutative local ring and $D$ is a supplied finite free detector module of rank $r$. It has integral updates $U_a:D\to D$, seeds generating $D$ under all words, and a linear interpretation $\iota:D\to(V\to_R R)$. To connect these objects to actual state updates $T_a:V\to V$, the formal theorem requires
+
+$$
+\iota(U_a d)=\iota(d)\circ T_a
+\qquad\text{for every }a,d.
+$$
+
+Pullback reverses a chronological state word; the checked interpretation lemma accounts for that reversal. Under these hypotheses, the seed observations after **all words of length strictly less than $r$** determine every future seed observation modulo any ideal. The same rank horizon works at all ideal precisions and includes rank zero. It is a bound on word length. A finite enumeration additionally needs finite action and seed choices, and the theorem does not construct the finite free module from an ambient valuation estimate. [CO.03 and nine checked theorems](../formal/SpectralCertificates/ObservableSpan.lean)
 
 ## Words and valuations
 
@@ -54,5 +92,65 @@ The star $H^*=\sum _{n\ge 0}H^n$ is an algebraic sum of submodules. Each element
 | Retained compression instance | Record 8, using zero-based indexing, has $p=2,a=b=2,k=e=1$. Four coordinates are row-major. Primitive factor tests are run modulo four before reduction to a normalized binary coefficient direction. Lean checks both directions of coverage, the finite row minimum, and every hull residue. |
 
 Coefficient reduction in the intrinsic module $M/\pi M$ and entrywise ambient reduction have different carriers. The finite fixture has a full-rank diagonal sandwich that makes its reported coordinates explicit. A theorem for one such fixture leaves the general lifting and checker-soundness obligations in OC.04–05 open. [Local horizon](../formal/SpectralCertificates/Horizon.lean) · [Probe modules](../formal/SpectralCertificates/ProbeModules.lean) · [Fixture replay](../formal/ReplayCompression.lean)
+
+## Finite lattice separation and factored trace tests
+
+Let $R$ be a principal ideal domain, $K$ its fraction field, $V$ a $K$-vector space, and $M\subseteq V$ a finitely generated $R$-submodule. No finite dimension or full-rank assumption on the ambient $V$ is needed. The scalar-image separation theorem states
+
+$$
+x\in M
+\quad\Longleftrightarrow\quad
+\forall f:V\to_K K,\;\exists y\in M,\;f(y)=f(x).
+$$
+
+The source witness $y$ may depend on $f$. If $x\notin M$, some field-linear functional separates $f(x)$ from the image of the complete source module. For the additive valuation $v:K\to\mathbb Q\cup\{+\infty\}$ used by the project, when its valuation ring is a PID this specializes to
+
+$$
+x\in M
+\quad\Longleftrightarrow\quad
+\forall f:V\to_K K,\;\exists y\in M,\;v(f(y))\le v(f(x)).
+$$
+
+A nonmember has a strict separator: $v(f(x))<v(f(y))$ for every $y\in M$. The value at zero is genuinely $+\infty$, including zero modules and rank-deficient modules. This finite lattice argument needs no completeness or finite residue-field assumption.
+
+For a finite matrix module $S\subseteq K^{a\times b}$ and a shared probe $X\in K^{k\times a}$, every field-linear scalar functional on the output $XA$ has the form $XA\mapsto\operatorname{tr}(YXA)$ for some $Y\in K^{b\times k}$. Consequently the workbench proves
+
+$$
+A\in\operatorname{Ref}_k(S)
+\quad\Longleftrightarrow\quad
+\forall X,Y,\;\exists B\in S,\;
+\operatorname{tr}((YX)B)=\operatorname{tr}((YX)A).
+$$
+
+In the valued version, replace the last equality by
+$v(\operatorname{tr}((YX)B))\le v(\operatorname{tr}((YX)A))$. Two finite source modules are shared-probe equivalent exactly when, for every $X,Y$ and threshold $t\in\mathbb Q\cup\{+\infty\}$, they give the same answer to
+
+$$
+\exists A\in S,\qquad v(\operatorname{tr}((YX)A))\le t.
+$$
+
+These are tests of complete, correlated operators. Products and sums are formed before taking scalar valuations. The formal statements quantify explicitly over the two factors $Y,X$; replacing these factors by the intrinsic matrix predicate $\operatorname{rank}(Z)\le k$ is a remaining rank-factorization bridge. The theorems do not prove the normalized residue direction or precision-lifting claims of OC.01–02. [Fourteen checked separation theorems](../formal/SpectralCertificates/ValuedSeparation.lean)
+
+## Effective acquisition and the bounded observation
+
+For a Mathlib partial-recursive code $c$, an input $u$ and a natural-number budget $n$, define
+
+$$
+h_{c,u}(n)=\operatorname{isSome}(\operatorname{Code.evaln}(n,c,u)).
+$$
+
+This is a total Boolean observation, uniformly primitive recursive in all three inputs. The budget is Mathlib's bounded-evaluation parameter; it is not asserted to count Turing-machine instructions. A successful observation stays true at every larger budget. Each stream is eventually constant, and
+
+$$
+\bigl(\forall n,\;h_{c,u}(n)=\mathrm{false}\bigr)
+\quad\Longleftrightarrow\quad
+\operatorname{Code.eval}(c,u)\text{ is undefined}.
+$$
+
+For each fixed $u$, no `ComputablePred` on codes recognizes the left-hand property. The existence of a classical `DecidablePred` instance is not an effective decision procedure. The eventual-constancy theorem supplies an existential bound, not a computable method for finding it. CO.05 derives the broader acquisition obstruction in prose; the Lean module checks the exact bounded-evaluator reduction to Mathlib's halting theorem. [Eight checked theorems](../formal/SpectralCertificates/ObservationBarrier.lean)
+
+## Topology and the written precision tower
+
+Contextual equivalence depends on the specified actions and observations. It does not identify discrete and continuous topologies. A finite behavior image is a finite set of distinguishable futures, not a proof that the original carrier is a discrete space. CO.04's Smith-form precision tower and inverse-limit reconstruction state additional algebraic and topological hypotheses in the [successor note](../math/OBSERVATION.md). They remain written results with exact finite reference examples, not completed Lean formalizations. The package also distinguishes this computability obstruction from incompleteness of a formal proof theory.
 
 The positive-circuit, signed asymptotic, reconstructed arithmetic and historical singular-structure families retain the carriers and quantifiers in their own written sources. The source register provides a line range and a file digest for each. [Project notation](../math/NOTATION.md) · [Historical register](registry.json)

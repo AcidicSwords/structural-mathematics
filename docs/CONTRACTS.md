@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The active project has 95 named Lean theorems mapped to 27 records. A fresh Lean environment rechecked 222 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 197 named Lean theorems mapped to 35 records. A fresh Lean environment rechecked 468 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-Two entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+10 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -529,11 +529,12 @@ Registered prerequisites include FI.01, FI.02, FI.03, SC.01.
 
 ### FI.05 · Operator equivalence by probes, congruence, and a shorter context horizon
 
-**Partial.** Congruence, maximality and idempotence are checked. Complete the valued trace-duality and shorter-context horizon. Coordinate-probe boundedness requires at least one probe row in positive ambient dimensions.
+**Partial.** Congruence, maximality, idempotence, finite PID-lattice scalar separation and equality of all factorized trace-valuation threshold profiles are checked, including rank-deficient modules. Identify the factorized YX tests with an arbitrary matrix rank predicate and complete the source-specific shorter-context horizon. Coordinate-probe boundedness requires at least one probe row in positive ambient dimensions.
 
 [Written statement and proof, lines 63–86](../math/INTERFACES.md?plain=1#L63-L86)
 Registered prerequisites include FI.02, SC.01.
-Checked proofs include [probe_postcompose](../formal/SpectralCertificates/Interfaces.lean#L31) · [product_forward](../formal/SpectralCertificates/Compression.lean#L21) · [product_equiv](../formal/SpectralCertificates/Compression.lean#L36) · [probeEquiv_iff_map_eq](../formal/SpectralCertificates/ProbeModules.lean#L22) · [probeEquiv_span](../formal/SpectralCertificates/ProbeModules.lean#L34) · [probeEquiv_spanProduct](../formal/SpectralCertificates/ProbeModules.lean#L44) · [probeEquiv_sup](../formal/SpectralCertificates/ProbeModules.lean#L51) · [probeEquiv_iSup](../formal/SpectralCertificates/ProbeModules.lean#L60) · [mem_probeHull](../formal/SpectralCertificates/ProbeModules.lean#L73) · [le_probeHull](../formal/SpectralCertificates/ProbeModules.lean#L78) · [probeHull_equiv](../formal/SpectralCertificates/ProbeModules.lean#L82) · [le_probeHull_of_equiv](../formal/SpectralCertificates/ProbeModules.lean#L92) · [probeHull_idem](../formal/SpectralCertificates/ProbeModules.lean#L97) · [probeHull_zeroRows](../formal/SpectralCertificates/ProbeModules.lean#L106).
+[Successor bridge and its remaining obligations](../math/OBSERVATION.md?plain=1#L381-L425).
+Checked proofs include [probe_postcompose](../formal/SpectralCertificates/Interfaces.lean#L31) · [product_forward](../formal/SpectralCertificates/Compression.lean#L21) · [product_equiv](../formal/SpectralCertificates/Compression.lean#L36) · [probeEquiv_iff_map_eq](../formal/SpectralCertificates/ProbeModules.lean#L22) · [probeEquiv_span](../formal/SpectralCertificates/ProbeModules.lean#L34) · [probeEquiv_spanProduct](../formal/SpectralCertificates/ProbeModules.lean#L44) · [probeEquiv_sup](../formal/SpectralCertificates/ProbeModules.lean#L51) · [probeEquiv_iSup](../formal/SpectralCertificates/ProbeModules.lean#L60) · [mem_probeHull](../formal/SpectralCertificates/ProbeModules.lean#L73) · [le_probeHull](../formal/SpectralCertificates/ProbeModules.lean#L78) · [probeHull_equiv](../formal/SpectralCertificates/ProbeModules.lean#L82) · [le_probeHull_of_equiv](../formal/SpectralCertificates/ProbeModules.lean#L92) · [probeHull_idem](../formal/SpectralCertificates/ProbeModules.lean#L97) · [probeHull_zeroRows](../formal/SpectralCertificates/ProbeModules.lean#L106) · [mem_span_iff_scalar_images](../formal/SpectralCertificates/ValuedSeparation.lean#L23) · [mem_iff_scalar_images](../formal/SpectralCertificates/ValuedSeparation.lean#L79) · [exists_scalar_separator](../formal/SpectralCertificates/ValuedSeparation.lean#L98) · [eq_iff_scalar_images](../formal/SpectralCertificates/ValuedSeparation.lean#L106) · [exists_matrix_trace](../formal/SpectralCertificates/ValuedSeparation.lean#L140) · [mem_probeHull_iff_scalar_images](../formal/SpectralCertificates/ValuedSeparation.lean#L178) · [mem_probeHull_iff_factored_trace](../formal/SpectralCertificates/ValuedSeparation.lean#L199) · [probeEquiv_iff_factored_trace_images](../formal/SpectralCertificates/ValuedSeparation.lean#L216) · [scalar_image_iff_valuation](../formal/SpectralCertificates/ValuedSeparation.lean#L270) · [mem_iff_valuation_images](../formal/SpectralCertificates/ValuedSeparation.lean#L291) · [mem_iff_additive_images](../formal/SpectralCertificates/ValuedSeparation.lean#L309) · [exists_strict_additive_separator](../formal/SpectralCertificates/ValuedSeparation.lean#L316) · [mem_probeHull_iff_factored_valuation](../formal/SpectralCertificates/ValuedSeparation.lean#L334) · [probeEquiv_iff_factored_valuation_profiles](../formal/SpectralCertificates/ValuedSeparation.lean#L347).
 
 ### FI.06 · Correlated trace observations and rank-controlled horizon
 
@@ -561,10 +562,11 @@ Registered prerequisites include FI.01, FI.03, FI.04, FI.05, FI.06, FI.07.
 
 ### OC.01 · Normalized dual directions and optimal representative
 
-**Source only.** Connect valuation-ring dual separation, intrinsic coefficient directions, and the exact inside minimum.
+**Source only.** Finite PID-lattice scalar separation and its valuation form are now checked. Construct the normalized intrinsic coefficient directions and prove the exact inside minimum; ambient residue reduction is not the intrinsic coefficient residue.
 
 [Written statement and proof, lines 5–26](../math/COMPRESSION.md?plain=1#L5-L26)
 Registered prerequisites include FI.05.
+[Successor bridge and its remaining obligations](../math/OBSERVATION.md?plain=1#L381-L425).
 
 ### OC.02 · Sharp universal rectangular compression by rank-metric interpolation
 
@@ -572,6 +574,7 @@ Registered prerequisites include FI.05.
 
 [Written statement and proof, lines 27–44](../math/COMPRESSION.md?plain=1#L27-L44)
 Registered prerequisites include FI.05, OC.01.
+[Successor bridge and its remaining obligations](../math/OBSERVATION.md?plain=1#L381-L425).
 
 ### OC.03 · Exact universal stress alphabet and direct contextual compilation
 
@@ -611,3 +614,83 @@ Registered prerequisites include OC.01.
 [Written statement and proof, lines 84–99](../math/COMPRESSION.md?plain=1#L84-L99)
 Registered prerequisites include OC.02, OC.03.
 Checked proofs include [nonzero_convolution](../formal/SpectralCertificates/Compression.lean#L52).
+
+## CO
+
+### CO.01 · Contextual equality and the canonical sufficient realization
+
+**Principal statement checked.** The canonical attained-behavior representation, unique surjective factorization from every exact realization, finite-state cardinal bound and finite-realization equivalence are checked. An executable procedure to acquire the behavioral range and a general optimization of program length or runtime are not asserted.
+
+[Written statement and proof, lines 28–86](../math/OBSERVATION.md?plain=1#L28-L86)
+Checked proofs include [canonicalFactor_surjective](../formal/SpectralCertificates/ContextualObservation.lean#L100) · [canonicalFactor_unique](../formal/SpectralCertificates/ContextualObservation.lean#L108) · [finite_realization_iff](../formal/SpectralCertificates/ContextualObservation.lean#L140).
+
+### CO.02 · Finite-horizon closure, continuous observations, and completion
+
+**Principal statement checked.** Consecutive-horizon stabilization implies exact all-future agreement, and every finite horizon misses a concrete later binary-stream distinction. The finite-index numerical bound, topological reconstruction and equicontinuity refinements in the written note remain to be formalized.
+
+[Written statement and proof, lines 87–153](../math/OBSERVATION.md?plain=1#L87-L153)
+Registered prerequisites include CO.01.
+Checked proofs include [plateau_exact](../formal/SpectralCertificates/ContextualObservation.lean#L179) · [no_uniform_stream_horizon](../formal/SpectralCertificates/ContextualObservation.lean#L229).
+
+### CO.03 · Uniform ideal observations from a finite detector span
+
+**Principal statement checked.** Equal detector spans preserve agreement modulo every ideal. For a supplied generated finite free detector module over a commutative local ring, the strict rank horizon holds for actual future state transitions with an explicit equivariant interpretation. Acquisition of this module and a finite input alphabet are not implied by the theorem.
+
+[Written statement and proof, lines 154–216](../math/OBSERVATION.md?plain=1#L154-L216)
+Registered prerequisites include RR.01.
+Checked proofs include [uniform_ideal_transfer](../formal/SpectralCertificates/ObservableSpan.lean#L37) · [uniform_future_horizon](../formal/SpectralCertificates/ObservableSpan.lean#L141).
+
+### CO.04 · Exact DVR precision quotients, Smith counts, and a worked system
+
+**Source only.** The DVR precision quotient, Smith cardinality formula and inverse-limit reconstruction have written proofs under the stated complete DVR and all-initial-states hypotheses. Exact partition refinement verifies the four-coordinate example at precisions 1 through 4. The general count, complete DVR construction, and inverse-limit isomorphism are not yet formalized in Lean.
+
+[Written statement and proof, lines 217–339](../math/OBSERVATION.md?plain=1#L217-L339)
+Registered prerequisites include CO.01, CO.03.
+
+### CO.05 · Effective finite observations, eventual constancy, and undecidability
+
+**Principal statement checked.** Bounded-evaluator Boolean observations are uniformly primitive recursive, persist once true, and are eventually constant. No computable predicate recognizes the codes whose observations stay false forever, at any fixed input. The general finite-realization extractor obstruction and the Gödel discussion are written consequences and context, not separately kernel-checked theorems here.
+
+[Written statement and proof, lines 340–380](../math/OBSERVATION.md?plain=1#L340-L380)
+Registered prerequisites include CO.01, CO.02.
+Checked proofs include [boundedObservation_prim](../formal/SpectralCertificates/ObservationBarrier.lean#L26) · [boundedObservation_eventually_constant](../formal/SpectralCertificates/ObservationBarrier.lean#L68) · [not_computable_all_false](../formal/SpectralCertificates/ObservationBarrier.lean#L91).
+
+## RC
+
+### RC.01 · Certified consequence, finite saturation and conservative macro extension
+
+**Principal statement checked.** Semantic soundness, all-interpretation completeness, cut, least closure, conservative derived-macro extension, sound unions, finite support-cardinality saturation and a correct Boolean Horn derivability evaluator are checked. General rule discovery and a parser/corpus loader are not implied.
+
+[Written statement and proof, lines 7–49](../math/RESEARCH_CALCULUS.md?plain=1#L7-L49)
+Checked proofs include [semantic_soundness](../formal/SpectralCertificates/ResearchCalculus.lean#L34) · [derived_extension_conservative](../formal/SpectralCertificates/ResearchCalculus.lean#L142) · [decideDerives_correct](../formal/SpectralCertificates/ResearchCalculus.lean#L336).
+
+### RC.02 · Minimal conditional supports, residual queries and revocation
+
+**Principal statement checked.** Minimal-support existence, finite antichain uniqueness, exact query representation, conjunction/disjunction, residual updates, and revocation/hitting-set equivalence are checked. Explicit support compilation may be exponential. The Python enumerator is separately tested; no Lean parser or executable refinement proof connects it to these generic definitions yet.
+
+[Written statement and proof, lines 50–108](../math/RESEARCH_CALCULUS.md?plain=1#L50-L108)
+Registered prerequisites include RC.01.
+Checked proofs include [consequence_supports](../formal/SpectralCertificates/ResearchBoundary.lean#L62) · [antichain_unique](../formal/SpectralCertificates/ResearchBoundary.lean#L95) · [residual_supports_correct](../formal/SpectralCertificates/ResearchBoundary.lean#L158) · [revocation_iff_hits](../formal/SpectralCertificates/ResearchBoundary.lean#L165).
+
+### RC.03 · Exact research boundaries as contextual interfaces
+
+**Principal statement checked.** Normalized residual support equality is exactly contextual equality for the specified finite batch-addition alphabet and fixed monotone consequence predicate. Existing observation equivalence preserves successful-word costs and optimal words for fixed state-independent natural action costs. Acquisition feasibility, changing rules, general uncertain outcomes, and the Python search algorithm are outside these theorems.
+
+[Written statement and proof, lines 109–139](../math/RESEARCH_CALCULUS.md?plain=1#L109-L139)
+Registered prerequisites include RC.02, CO.01.
+Checked proofs include [future_boundary_characterizes](../formal/SpectralCertificates/ResearchBoundary.lean#L223) · [equivalent_attainable_costs](../formal/SpectralCertificates/ResearchBoundary.lean#L279) · [equivalent_optimal](../formal/SpectralCertificates/ResearchBoundary.lean#L290).
+
+### RC.04 · Finite capability cost planning and symbolic replay
+
+**Source only.** Finite symbolic Dijkstra construction, source-bound plan replay and support enumeration are implemented and compared against exact finite oracles. Replay certifies combinatorial feasibility and the declared cost sum, not global optimality or the truth of supplied admitted rules. General executable correctness, a Lean-linked serialized checker and actual research speedup remain open.
+
+[Written statement and proof, lines 140–159](../math/RESEARCH_CALCULUS.md?plain=1#L140-L159)
+Registered prerequisites include RC.01, RC.02, RC.03.
+
+### RC.05 · Rule-preserving transfer and research architecture boundaries
+
+**Principal statement checked.** Rule-by-rule mapped-premise derivations transport all source consequences forward, and an exact separate-witness counterexample is checked. Reflection/completeness, a typed real-corpus admission bridge, macro discovery, and context refinement after new rule admission remain explicit implementation/formalization obligations; no self-authorization of truth is provided.
+
+[Written statement and proof, lines 160–206](../math/RESEARCH_CALCULUS.md?plain=1#L160-L206)
+Registered prerequisites include RC.01, RC.02, RC.03, FI.05.
+Checked proofs include [derivation_transport](../formal/SpectralCertificates/ResearchCalculus.lean#L68) · [independent_witness_breaker](../formal/SpectralCertificates/ResearchBoundary.lean#L250).

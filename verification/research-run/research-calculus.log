@@ -1,0 +1,76 @@
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.312s
+
+OK
+{
+  "status": "PASS",
+  "scope": "Finite symbolic implication calculus under externally admitted rules; no mathematical claim is established by metadata, planning, or replay.",
+  "tests": 14,
+  "exhaustive_cost_cases": 793,
+  "exhaustive_support_cases": 64,
+  "shared_capability": {
+    "independent_prerequisite_sum": 8,
+    "minimum_accumulated_fact_cost": 5,
+    "replayed_plan": {
+      "problem_sha256": "89d75eaa11745aed4bc25e4ec775b0126cc9c390cde350eee39210532b8247fa",
+      "initial_facts": [
+        "seed"
+      ],
+      "target": "target",
+      "applications": [
+        {
+          "rule_id": "shared",
+          "rule_sha256": "2de505349effb9caf4fcb7d83766ea939ffae45f75dda1210df4bd00d1aba838",
+          "cost": 5
+        },
+        {
+          "rule_id": "reuse_a",
+          "rule_sha256": "d897b096bbf313d328cc0b909ae198c66dcca3ee41314cc77b49e620f3acf2e8",
+          "cost": 0
+        },
+        {
+          "rule_id": "reuse_b",
+          "rule_sha256": "632667e00ad4883807c3cec4e56dbbb3ccfee3410aba745f7573892297f45d41",
+          "cost": 0
+        },
+        {
+          "rule_id": "finish",
+          "rule_sha256": "26bd093007c72a7e42352ed850c10d5fa642eef64aa105cc5896fe902ee1c7d2",
+          "cost": 0
+        }
+      ],
+      "total_cost": 5
+    }
+  },
+  "minimal_missing_assumptions": {
+    "scope": "hypothetical supports; no assumptions admitted to the project",
+    "problem_sha256": "ce7313c509a71349187cb36976f2af7893c63695ea24b28151d5b343bcc9d03b",
+    "optional_facts": [
+      "u",
+      "v",
+      "w"
+    ],
+    "status": "complete",
+    "supports": [
+      [
+        "w"
+      ],
+      [
+        "u",
+        "v"
+      ]
+    ],
+    "checked_subsets": 8,
+    "cap_four": {
+      "status": "unresolved",
+      "supports": [
+        [
+          "w"
+        ]
+      ],
+      "checked_subsets": 4
+    }
+  },
+  "optimality_scope": "constructor compared with independent finite exhaustive oracle; replay checks feasibility and additive cost only"
+}

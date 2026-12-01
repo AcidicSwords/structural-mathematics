@@ -3,7 +3,27 @@
   "original_release_zip_sha256": "8f2ee11ab114a69d3aaad1508856fe309245b9f16531ae49b9474ffff7e77744",
   "original_manifest_sha256": "8d6d0289ac805abb14b98a13c27de876a1b98df274ce7de0bfa5a4c2ef6ae7d2",
   "release_ledger": "docs/formalization_ledger.json",
-  "indexed_contracts": 85,
+  "successor_registry": "docs/successor_registry.json",
+  "release_contracts": 85,
+  "successor_contracts": 10,
+  "successor_bridges": [
+    {
+      "contract_ids": [
+        "FI.05",
+        "OC.01",
+        "OC.02"
+      ],
+      "title": "Valued separation with actual factored trace tests",
+      "file": "math/OBSERVATION.md",
+      "lines": [
+        381,
+        425
+      ],
+      "sha256": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+      "scope": "Checked FI.05 factorized-trace separation; OC normalized directions and residue lifting remain obligations, not conclusions of this bridge."
+    }
+  ],
+  "indexed_contracts": 95,
   "principal_theorems_verified": {
     "RS.01": [
       "SpectralCertificates.Switching.tagged_rankOne_minimum",
@@ -13,11 +33,49 @@
     "FI.01": [
       "SpectralCertificates.Returns.marked_word_module",
       "SpectralCertificates.Returns.all_word_module"
+    ],
+    "CO.01": [
+      "SpectralCertificates.Observation.canonicalFactor_surjective",
+      "SpectralCertificates.Observation.canonicalFactor_unique",
+      "SpectralCertificates.Observation.finite_realization_iff"
+    ],
+    "CO.02": [
+      "SpectralCertificates.Observation.plateau_exact",
+      "SpectralCertificates.Observation.no_uniform_stream_horizon"
+    ],
+    "CO.03": [
+      "SpectralCertificates.ObservableSpan.uniform_ideal_transfer",
+      "SpectralCertificates.ObservableSpan.uniform_future_horizon"
+    ],
+    "CO.05": [
+      "SpectralCertificates.ObservationBarrier.boundedObservation_prim",
+      "SpectralCertificates.ObservationBarrier.boundedObservation_eventually_constant",
+      "SpectralCertificates.ObservationBarrier.not_computable_all_false"
+    ],
+    "RC.01": [
+      "SpectralCertificates.ResearchCalculus.semantic_soundness",
+      "SpectralCertificates.ResearchCalculus.derived_extension_conservative",
+      "SpectralCertificates.ResearchCalculus.decideDerives_correct"
+    ],
+    "RC.02": [
+      "SpectralCertificates.ResearchBoundary.consequence_supports",
+      "SpectralCertificates.ResearchBoundary.antichain_unique",
+      "SpectralCertificates.ResearchBoundary.residual_supports_correct",
+      "SpectralCertificates.ResearchBoundary.revocation_iff_hits"
+    ],
+    "RC.03": [
+      "SpectralCertificates.ResearchBoundary.future_boundary_characterizes",
+      "SpectralCertificates.ResearchBoundary.equivalent_attainable_costs",
+      "SpectralCertificates.ResearchBoundary.equivalent_optimal"
+    ],
+    "RC.05": [
+      "SpectralCertificates.ResearchCalculus.derivation_transport",
+      "SpectralCertificates.ResearchBoundary.independent_witness_breaker"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 222,
+  "kernel_replayed_library_declarations": 468,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -27,28 +85,160 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "6ae6f4ab6c6ac5bd96a37e74bb010634de1e70b7e0aba6f2b2b69a0d23443133",
-    "docs/proof_reviews.json": "1b59a504d7c7d024c53f48252318c4e6ac8079a8f2028482de723f5e966824e0",
+    "docs/contract_scope.json": "af7ceb2261bc09f405c668b2999312eda41b0d0c68e9dc93ba536dad21469b8b",
+    "docs/proof_reviews.json": "9ecac1bbfd19ecadf6d977ca4102872aae82556f25b4398a1490b2ab430f473e",
+    "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
-    "formal/Audit.lean": "6dfd09153e3584f27f6bec10e467db581cb1451c568f5880b1559ccd392f167e",
+    "evidence/observation_results.json": "170a108136a204cf8491999777faeb5b1f50b817968495bc80772da9b0999def",
+    "evidence/research_calculus_results.json": "25b638c8377937450fe0c18131a5e178345b7d08a9590409c05bf535d17730b8",
+    "formal/Audit.lean": "4c2baa2324896e07ae0afc24da324c57c97b75983c74fbb91a7c13082908d59b",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
     "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+    "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
     "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
     "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
     "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
     "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
     "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+    "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+    "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
     "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
     "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+    "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+    "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
     "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
     "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
-    "formal/SpectralCertificates/Workbench.lean": "b851d1bbef1b3cb69e8f622e3f587fbd2f3e45366a9bdb7335b3e937ef709c3a",
+    "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+    "formal/SpectralCertificates/Workbench.lean": "9a0709da98e4f15d487223bf2d2ddbee945c204ce1496da9f1005aca1ee1cb1d",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
-    "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+    "math/RESEARCH_CALCULUS.md": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
+    "src/research_calculus.py": "ef8d7dd648ecb0f41f91cfee6085caf678b8ce047bf61c2fd4967f7d407113e8",
+    "tests/verify_observation.py": "ad44f05610648961b98fbe8ff1939e7b85b8adbc396affa9db326111a4e070cb",
+    "tests/verify_research_calculus.py": "744b04f5913c9df2a969eec9979b61565633ae18d74f767424329b82e93ee5e1",
+    "tools/check_workbench.py": "91c0b1a3f07ad169e33d6b970a55cda9afa3875307896e47894c09a8ecc15b89",
+    "tools/proof_index.py": "3c130e61d55eaeee99a6de3456b433c33ebaca92f8488c66e6b471863c64707b"
   },
   "written_contracts": {
+    "IG.01": {
+      "file": "research/implicit_asymptotic_geometry/math/01_theory.md",
+      "lines": [
+        11,
+        34
+      ],
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "prerequisites": []
+    },
+    "IG.02": {
+      "file": "research/implicit_asymptotic_geometry/math/01_theory.md",
+      "lines": [
+        35,
+        74
+      ],
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "prerequisites": [
+        "IG.01"
+      ]
+    },
+    "IG.03": {
+      "file": "research/implicit_asymptotic_geometry/math/01_theory.md",
+      "lines": [
+        75,
+        109
+      ],
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "prerequisites": [
+        "IG.01"
+      ]
+    },
+    "IG.04": {
+      "file": "research/implicit_asymptotic_geometry/math/01_theory.md",
+      "lines": [
+        110,
+        160
+      ],
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "prerequisites": [
+        "IG.02",
+        "IG.03"
+      ]
+    },
+    "IG.05": {
+      "file": "research/implicit_asymptotic_geometry/math/01_theory.md",
+      "lines": [
+        161,
+        179
+      ],
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "prerequisites": [
+        "IG.01",
+        "IG.02"
+      ]
+    },
+    "IG.06": {
+      "file": "research/implicit_asymptotic_geometry/math/01_theory.md",
+      "lines": [
+        180,
+        206
+      ],
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "prerequisites": [
+        "IG.01",
+        "IG.02",
+        "IG.05"
+      ]
+    },
+    "IG.07": {
+      "file": "research/implicit_asymptotic_geometry/math/01_theory.md",
+      "lines": [
+        207,
+        216
+      ],
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "prerequisites": []
+    },
+    "IG.08": {
+      "file": "research/implicit_asymptotic_geometry/math/01_theory.md",
+      "lines": [
+        217,
+        249
+      ],
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "prerequisites": [
+        "IG.02",
+        "IG.07"
+      ]
+    },
+    "IG.09": {
+      "file": "research/implicit_asymptotic_geometry/math/01_theory.md",
+      "lines": [
+        250,
+        265
+      ],
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "prerequisites": [
+        "IG.08"
+      ]
+    },
+    "IG.10": {
+      "file": "research/implicit_asymptotic_geometry/math/01_theory.md",
+      "lines": [
+        266,
+        299
+      ],
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "prerequisites": [
+        "IG.01",
+        "IG.02",
+        "IG.03",
+        "IG.04",
+        "IG.05",
+        "IG.06"
+      ]
+    },
     "RR.01": {
       "file": "research/relational_reconstruction/math/THEORY.md",
       "lines": [
@@ -57,6 +247,87 @@
       ],
       "sha256": "af48ded7d10a8b3654754128bd17bd3958325e1a89d98babcc38c6ec2592431e",
       "prerequisites": []
+    },
+    "RR.02": {
+      "file": "research/relational_reconstruction/math/THEORY.md",
+      "lines": [
+        17,
+        39
+      ],
+      "sha256": "af48ded7d10a8b3654754128bd17bd3958325e1a89d98babcc38c6ec2592431e",
+      "prerequisites": [
+        "RR.01"
+      ]
+    },
+    "RR.03": {
+      "file": "research/relational_reconstruction/math/THEORY.md",
+      "lines": [
+        40,
+        56
+      ],
+      "sha256": "af48ded7d10a8b3654754128bd17bd3958325e1a89d98babcc38c6ec2592431e",
+      "prerequisites": [
+        "RR.01",
+        "RR.02"
+      ]
+    },
+    "RR.04": {
+      "file": "research/relational_reconstruction/math/THEORY.md",
+      "lines": [
+        57,
+        64
+      ],
+      "sha256": "af48ded7d10a8b3654754128bd17bd3958325e1a89d98babcc38c6ec2592431e",
+      "prerequisites": [
+        "RR.02"
+      ]
+    },
+    "RR.05": {
+      "file": "research/relational_reconstruction/math/THEORY.md",
+      "lines": [
+        65,
+        108
+      ],
+      "sha256": "af48ded7d10a8b3654754128bd17bd3958325e1a89d98babcc38c6ec2592431e",
+      "prerequisites": [
+        "RR.01",
+        "RR.02"
+      ]
+    },
+    "RR.06": {
+      "file": "research/relational_reconstruction/math/THEORY.md",
+      "lines": [
+        109,
+        124
+      ],
+      "sha256": "af48ded7d10a8b3654754128bd17bd3958325e1a89d98babcc38c6ec2592431e",
+      "prerequisites": [
+        "RR.01",
+        "RR.05"
+      ]
+    },
+    "RR.07": {
+      "file": "research/relational_reconstruction/math/THEORY.md",
+      "lines": [
+        125,
+        145
+      ],
+      "sha256": "af48ded7d10a8b3654754128bd17bd3958325e1a89d98babcc38c6ec2592431e",
+      "prerequisites": []
+    },
+    "RR.08": {
+      "file": "research/relational_reconstruction/math/THEORY.md",
+      "lines": [
+        146,
+        152
+      ],
+      "sha256": "af48ded7d10a8b3654754128bd17bd3958325e1a89d98babcc38c6ec2592431e",
+      "prerequisites": [
+        "RR.02",
+        "RR.03",
+        "RR.05",
+        "RR.07"
+      ]
     },
     "RR.09": {
       "file": "research/relational_reconstruction/math/THEORY.md",
@@ -79,11 +350,69 @@
       "sha256": "d6118776f2a0bc174f1351f1e744744f84942bb176ffe70eb0f681cfdcda7268",
       "prerequisites": []
     },
+    "SC.02": {
+      "file": "research/spectral_certificates/math/THEORY.md",
+      "lines": [
+        32,
+        51
+      ],
+      "sha256": "d6118776f2a0bc174f1351f1e744744f84942bb176ffe70eb0f681cfdcda7268",
+      "prerequisites": [
+        "SC.01"
+      ]
+    },
     "SC.03": {
       "file": "research/spectral_certificates/math/THEORY.md",
       "lines": [
         52,
         65
+      ],
+      "sha256": "d6118776f2a0bc174f1351f1e744744f84942bb176ffe70eb0f681cfdcda7268",
+      "prerequisites": [
+        "SC.01",
+        "SC.02"
+      ]
+    },
+    "SC.04": {
+      "file": "research/spectral_certificates/math/THEORY.md",
+      "lines": [
+        66,
+        75
+      ],
+      "sha256": "d6118776f2a0bc174f1351f1e744744f84942bb176ffe70eb0f681cfdcda7268",
+      "prerequisites": [
+        "SC.02",
+        "SC.03"
+      ]
+    },
+    "SC.05": {
+      "file": "research/spectral_certificates/math/THEORY.md",
+      "lines": [
+        76,
+        96
+      ],
+      "sha256": "d6118776f2a0bc174f1351f1e744744f84942bb176ffe70eb0f681cfdcda7268",
+      "prerequisites": [
+        "SC.02",
+        "SC.04"
+      ]
+    },
+    "SC.06": {
+      "file": "research/spectral_certificates/math/THEORY.md",
+      "lines": [
+        97,
+        107
+      ],
+      "sha256": "d6118776f2a0bc174f1351f1e744744f84942bb176ffe70eb0f681cfdcda7268",
+      "prerequisites": [
+        "SC.01"
+      ]
+    },
+    "SC.07": {
+      "file": "research/spectral_certificates/math/THEORY.md",
+      "lines": [
+        108,
+        117
       ],
       "sha256": "d6118776f2a0bc174f1351f1e744744f84942bb176ffe70eb0f681cfdcda7268",
       "prerequisites": [
@@ -115,6 +444,36 @@
         "SC.03"
       ]
     },
+    "SC.10": {
+      "file": "research/spectral_certificates/math/THEORY.md",
+      "lines": [
+        150,
+        153
+      ],
+      "sha256": "d6118776f2a0bc174f1351f1e744744f84942bb176ffe70eb0f681cfdcda7268",
+      "prerequisites": [
+        "SC.03",
+        "SC.09"
+      ]
+    },
+    "GS.01": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        9,
+        17
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "GS.02": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        20,
+        24
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
     "GS.03": {
       "file": "research/singular_structure_final_v3/THEORY.md",
       "lines": [
@@ -133,6 +492,33 @@
       "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
       "prerequisites": []
     },
+    "GS.04": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        40,
+        45
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "GS.05": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        40,
+        45
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "GS.06": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        46,
+        49
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
     "GS.13": {
       "file": "research/singular_structure_final_v3/THEORY.md",
       "lines": [
@@ -142,11 +528,83 @@
       "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
       "prerequisites": []
     },
+    "GS.07": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        59,
+        61
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "GS.08": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        62,
+        64
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "GS.09": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        62,
+        64
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
     "GS.14": {
       "file": "research/singular_structure_final_v3/THEORY.md",
       "lines": [
         65,
         69
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "GS.10": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        72,
+        74
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "GS.12": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        75,
+        79
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "GS.15": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        80,
+        85
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "GS.16": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        88,
+        98
+      ],
+      "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
+      "prerequisites": []
+    },
+    "GS.17": {
+      "file": "research/singular_structure_final_v3/THEORY.md",
+      "lines": [
+        99,
+        105
       ],
       "sha256": "82725db939e49978a3ca0034363c657927ef472eb88316d4e4ec312959435d9e",
       "prerequisites": []
@@ -178,6 +636,114 @@
       "sha256": "cd6774f572425aaf38beb931d1a3e87549182fad1c88d9255b8d362332b48fe9",
       "prerequisites": []
     },
+    "AU.W": {
+      "file": "research/singular_structure_audit/README.md",
+      "lines": [
+        59,
+        103
+      ],
+      "sha256": "cd6774f572425aaf38beb931d1a3e87549182fad1c88d9255b8d362332b48fe9",
+      "prerequisites": []
+    },
+    "AU.S": {
+      "file": "research/singular_structure_audit/README.md",
+      "lines": [
+        104,
+        136
+      ],
+      "sha256": "cd6774f572425aaf38beb931d1a3e87549182fad1c88d9255b8d362332b48fe9",
+      "prerequisites": []
+    },
+    "AC.01": {
+      "file": "research/reconstructed/AC_and_positive.md",
+      "lines": [
+        5,
+        7
+      ],
+      "sha256": "3906659e0215df65a2dcb3f6275cc23fd9f575b90812e4d48830748501b6a973",
+      "prerequisites": []
+    },
+    "AC.02": {
+      "file": "research/reconstructed/AC_and_positive.md",
+      "lines": [
+        8,
+        10
+      ],
+      "sha256": "3906659e0215df65a2dcb3f6275cc23fd9f575b90812e4d48830748501b6a973",
+      "prerequisites": []
+    },
+    "AC.03": {
+      "file": "research/reconstructed/AC_and_positive.md",
+      "lines": [
+        11,
+        13
+      ],
+      "sha256": "3906659e0215df65a2dcb3f6275cc23fd9f575b90812e4d48830748501b6a973",
+      "prerequisites": []
+    },
+    "AC.04": {
+      "file": "research/reconstructed/AC_and_positive.md",
+      "lines": [
+        14,
+        16
+      ],
+      "sha256": "3906659e0215df65a2dcb3f6275cc23fd9f575b90812e4d48830748501b6a973",
+      "prerequisites": []
+    },
+    "AC.05": {
+      "file": "research/reconstructed/AC_and_positive.md",
+      "lines": [
+        17,
+        19
+      ],
+      "sha256": "3906659e0215df65a2dcb3f6275cc23fd9f575b90812e4d48830748501b6a973",
+      "prerequisites": []
+    },
+    "AC.06": {
+      "file": "research/reconstructed/AC_and_positive.md",
+      "lines": [
+        20,
+        22
+      ],
+      "sha256": "3906659e0215df65a2dcb3f6275cc23fd9f575b90812e4d48830748501b6a973",
+      "prerequisites": []
+    },
+    "PS.01": {
+      "file": "research/reconstructed/AC_and_positive.md",
+      "lines": [
+        23,
+        25
+      ],
+      "sha256": "3906659e0215df65a2dcb3f6275cc23fd9f575b90812e4d48830748501b6a973",
+      "prerequisites": []
+    },
+    "PS.02": {
+      "file": "research/reconstructed/AC_and_positive.md",
+      "lines": [
+        26,
+        28
+      ],
+      "sha256": "3906659e0215df65a2dcb3f6275cc23fd9f575b90812e4d48830748501b6a973",
+      "prerequisites": []
+    },
+    "PS.03": {
+      "file": "research/reconstructed/AC_and_positive.md",
+      "lines": [
+        29,
+        31
+      ],
+      "sha256": "3906659e0215df65a2dcb3f6275cc23fd9f575b90812e4d48830748501b6a973",
+      "prerequisites": []
+    },
+    "PS.04": {
+      "file": "research/reconstructed/AC_and_positive.md",
+      "lines": [
+        32,
+        33
+      ],
+      "sha256": "3906659e0215df65a2dcb3f6275cc23fd9f575b90812e4d48830748501b6a973",
+      "prerequisites": []
+    },
     "RS.01": {
       "file": "math/THEORY.md",
       "lines": [
@@ -197,6 +763,18 @@
       "prerequisites": [
         "RS.01",
         "RR.01",
+        "SC.01"
+      ]
+    },
+    "RS.03": {
+      "file": "math/THEORY.md",
+      "lines": [
+        50,
+        65
+      ],
+      "sha256": "3b807f56de50e5f340453b79dc2e2df98325da80d07cd3c6883d27a133172531",
+      "prerequisites": [
+        "RS.02",
         "SC.01"
       ]
     },
@@ -223,6 +801,18 @@
       "prerequisites": [
         "RS.04",
         "SC.02"
+      ]
+    },
+    "RS.06": {
+      "file": "math/THEORY.md",
+      "lines": [
+        102,
+        107
+      ],
+      "sha256": "3b807f56de50e5f340453b79dc2e2df98325da80d07cd3c6883d27a133172531",
+      "prerequisites": [
+        "RS.03",
+        "RS.05"
       ]
     },
     "OR.01": {
@@ -274,6 +864,47 @@
         "RS.01"
       ]
     },
+    "FI.02": {
+      "file": "math/INTERFACES.md",
+      "lines": [
+        29,
+        36
+      ],
+      "sha256": "2141b6e1a853d5be4b626a31a9666f14a2afb0ea390f33ee94514b1d2e7e3b04",
+      "prerequisites": [
+        "FI.01",
+        "SC.01",
+        "RR.01"
+      ]
+    },
+    "FI.03": {
+      "file": "math/INTERFACES.md",
+      "lines": [
+        37,
+        48
+      ],
+      "sha256": "2141b6e1a853d5be4b626a31a9666f14a2afb0ea390f33ee94514b1d2e7e3b04",
+      "prerequisites": [
+        "FI.01",
+        "FI.02",
+        "SC.01",
+        "SC.02"
+      ]
+    },
+    "FI.04": {
+      "file": "math/INTERFACES.md",
+      "lines": [
+        49,
+        62
+      ],
+      "sha256": "2141b6e1a853d5be4b626a31a9666f14a2afb0ea390f33ee94514b1d2e7e3b04",
+      "prerequisites": [
+        "FI.01",
+        "FI.02",
+        "FI.03",
+        "SC.01"
+      ]
+    },
     "FI.05": {
       "file": "math/INTERFACES.md",
       "lines": [
@@ -298,6 +929,57 @@
         "FI.02",
         "FI.04",
         "FI.05"
+      ]
+    },
+    "FI.07": {
+      "file": "math/INTERFACES.md",
+      "lines": [
+        99,
+        104
+      ],
+      "sha256": "2141b6e1a853d5be4b626a31a9666f14a2afb0ea390f33ee94514b1d2e7e3b04",
+      "prerequisites": [
+        "FI.03",
+        "SC.02"
+      ]
+    },
+    "FI.08": {
+      "file": "math/INTERFACES.md",
+      "lines": [
+        105,
+        112
+      ],
+      "sha256": "2141b6e1a853d5be4b626a31a9666f14a2afb0ea390f33ee94514b1d2e7e3b04",
+      "prerequisites": [
+        "FI.01",
+        "FI.03",
+        "FI.04",
+        "FI.05",
+        "FI.06",
+        "FI.07"
+      ]
+    },
+    "OC.01": {
+      "file": "math/COMPRESSION.md",
+      "lines": [
+        5,
+        26
+      ],
+      "sha256": "e09da73115e9c8c7fa2a01009178bb245888e6ce58c4996798f3ea429f0c5a18",
+      "prerequisites": [
+        "FI.05"
+      ]
+    },
+    "OC.02": {
+      "file": "math/COMPRESSION.md",
+      "lines": [
+        27,
+        44
+      ],
+      "sha256": "e09da73115e9c8c7fa2a01009178bb245888e6ce58c4996798f3ea429f0c5a18",
+      "prerequisites": [
+        "FI.05",
+        "OC.01"
       ]
     },
     "OC.03": {
@@ -337,6 +1019,17 @@
         "OC.04"
       ]
     },
+    "OC.06": {
+      "file": "math/COMPRESSION.md",
+      "lines": [
+        75,
+        83
+      ],
+      "sha256": "e09da73115e9c8c7fa2a01009178bb245888e6ce58c4996798f3ea429f0c5a18",
+      "prerequisites": [
+        "OC.01"
+      ]
+    },
     "OC.07": {
       "file": "math/COMPRESSION.md",
       "lines": [
@@ -347,6 +1040,120 @@
       "prerequisites": [
         "OC.02",
         "OC.03"
+      ]
+    },
+    "CO.01": {
+      "file": "math/OBSERVATION.md",
+      "lines": [
+        28,
+        86
+      ],
+      "sha256": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+      "prerequisites": []
+    },
+    "CO.02": {
+      "file": "math/OBSERVATION.md",
+      "lines": [
+        87,
+        153
+      ],
+      "sha256": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+      "prerequisites": [
+        "CO.01"
+      ]
+    },
+    "CO.03": {
+      "file": "math/OBSERVATION.md",
+      "lines": [
+        154,
+        216
+      ],
+      "sha256": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+      "prerequisites": [
+        "RR.01"
+      ]
+    },
+    "CO.04": {
+      "file": "math/OBSERVATION.md",
+      "lines": [
+        217,
+        339
+      ],
+      "sha256": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+      "prerequisites": [
+        "CO.01",
+        "CO.03"
+      ]
+    },
+    "CO.05": {
+      "file": "math/OBSERVATION.md",
+      "lines": [
+        340,
+        380
+      ],
+      "sha256": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+      "prerequisites": [
+        "CO.01",
+        "CO.02"
+      ]
+    },
+    "RC.01": {
+      "file": "math/RESEARCH_CALCULUS.md",
+      "lines": [
+        7,
+        49
+      ],
+      "sha256": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
+      "prerequisites": []
+    },
+    "RC.02": {
+      "file": "math/RESEARCH_CALCULUS.md",
+      "lines": [
+        50,
+        108
+      ],
+      "sha256": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
+      "prerequisites": [
+        "RC.01"
+      ]
+    },
+    "RC.03": {
+      "file": "math/RESEARCH_CALCULUS.md",
+      "lines": [
+        109,
+        139
+      ],
+      "sha256": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
+      "prerequisites": [
+        "RC.02",
+        "CO.01"
+      ]
+    },
+    "RC.04": {
+      "file": "math/RESEARCH_CALCULUS.md",
+      "lines": [
+        140,
+        159
+      ],
+      "sha256": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
+      "prerequisites": [
+        "RC.01",
+        "RC.02",
+        "RC.03"
+      ]
+    },
+    "RC.05": {
+      "file": "math/RESEARCH_CALCULUS.md",
+      "lines": [
+        160,
+        206
+      ],
+      "sha256": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
+      "prerequisites": [
+        "RC.01",
+        "RC.02",
+        "RC.03",
+        "FI.05"
       ]
     }
   },
@@ -494,6 +1301,76 @@
         "verification/historical/au-findings.log"
       ],
       "boundaries": "The archived solver's floating admission is platform-sensitive. The rational divergence and incompatible flow conditions hold for all M≥1. The signed-offset lemmas cover any once-per-tail selection and the involution example is an explicit 2×2 integer matrix."
+    },
+    "ContextualObservation": {
+      "coverage": "CO.01 exact behavioral realization and CO.02 horizon theorem with stream obstruction",
+      "implementation": [
+        "formal/SpectralCertificates/ContextualObservation.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/ContextualObservation.lean",
+        "formal/Audit.lean"
+      ],
+      "boundaries": "The system is deterministic, the protected observations are exact, and finite words include the empty word. Canonical factorization uses attained encoding values; the cardinal inequality assumes a finite encoding carrier. A plateau is equality of the two horizon relations on every pair, not a sampled or single-pair coincidence. The Boolean stream breaker rules out a uniform finite horizon. Existence of a minimal behavior representation does not provide an effective acquisition algorithm or a finite representation for every system."
+    },
+    "ObservableSpan": {
+      "coverage": "CO.03 uniform ideal transfer and conditional strict-rank future horizon",
+      "implementation": [
+        "formal/SpectralCertificates/ObservableSpan.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/ObservableSpan.lean",
+        "formal/Audit.lean"
+      ],
+      "boundaries": "Equal detector spans transfer every ideal precision at once. The horizon theorem requires a supplied finite free module over a local ring that is generated by actual seed words. The actual-future form additionally requires the specified pullback intertwining law; chronological word reversal is proved explicitly. Rank zero is included. Construction of that integral detector module from ambient valuation bounds, finite cardinality of an observation quotient, Smith normal form and acquisition complexity are separate obligations."
+    },
+    "ObservationBarrier": {
+      "coverage": "CO.05 effective observation barrier by reduction to the halting theorem",
+      "implementation": [
+        "formal/SpectralCertificates/ObservationBarrier.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/ObservationBarrier.lean",
+        "formal/Audit.lean"
+      ],
+      "boundaries": "The total Boolean observation uses Mathlib Nat.Partrec.Code.evaln; its budget is not asserted to count machine instructions. Each stream is eventually constant, but the bound is existential. Undecidability is stated as failure of ComputablePred for program codes at every fixed input, not as failure of classical decidability. This is a direct application of the standard halting theorem, not a new undecidability result or a restriction on structurally certified subclasses."
+    },
+    "ValuedSeparation": {
+      "coverage": "FI.05 finite-module scalar separation and explicitly factored valued trace criterion",
+      "implementation": [
+        "formal/SpectralCertificates/ValuedSeparation.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/ValuedSeparation.lean",
+        "formal/Audit.lean"
+      ],
+      "boundaries": "Vector separation requires finite generation over a PID with the specified fraction-field scalar tower and includes zero and rank-deficient modules in arbitrary ambient dimension. The scalar valuation-image lemma itself needs neither finite generation nor discreteness. Shared probe rows retain one common source operator. Trace tests are explicitly factored Y*X with the prescribed inner dimension; equivalence to a Matrix.rank bound is a separate factorization obligation. Additive valuations use WithTop rational numbers and preserve genuine infinity at zero. Classical basis and extension choices prove existence, not efficient witness acquisition."
+    },
+    "ResearchCalculus": {
+      "coverage": "Conditional consequence calculus and finite support horizon",
+      "implementation": [
+        "src/research_calculus.py",
+        "formal/SpectralCertificates/ResearchCalculus.lean"
+      ],
+      "examples_and_checks": [
+        "tests/verify_research_calculus.py",
+        "evidence/research_calculus_results.json",
+        "formal/Audit.lean"
+      ],
+      "boundaries": "Meaning and sound rule certificates are explicit premises. The finite palette does not decide arbitrary mathematical truth or discover missing rules. The Python planner, serialized replay and corpus admission adapter are not proved correct by these abstract Lean theorems. Supports preserve logical sufficiency, not joint feasibility, runtime cost, witness identity or signed operator algebra unless those are represented in the exact contract."
+    },
+    "ResearchBoundary": {
+      "coverage": "Minimal assumption boundaries, incremental residuals and contextual cost-preserving interfaces",
+      "implementation": [
+        "src/research_calculus.py",
+        "formal/SpectralCertificates/ResearchBoundary.lean"
+      ],
+      "examples_and_checks": [
+        "tests/verify_research_calculus.py",
+        "evidence/research_calculus_results.json",
+        "formal/Audit.lean"
+      ],
+      "boundaries": "Meaning and sound rule certificates are explicit premises. The finite palette does not decide arbitrary mathematical truth or discover missing rules. The Python planner, serialized replay and corpus admission adapter are not proved correct by these abstract Lean theorems. Supports preserve logical sufficiency, not joint feasibility, runtime cost, witness identity or signed operator algebra unless those are represented in the exact contract."
     }
   },
   "declarations": [
@@ -2646,6 +3523,2473 @@
         "Quot.sound"
       ],
       "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.equivalent_iff_behavior_eq",
+      "contract_ids": [
+        "CO.01"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        24,
+        26
+      ],
+      "statement_review": "For a deterministic action and observation map, equality of every finite future observation, including the empty word, is equivalent to equality of the entire behavior functions.",
+      "elaborated_type": "SpectralCertificates.Observation.equivalent_iff_behavior_eq.{u, v, w} {X : Type u} {A : Type v} {Y : Type w}\n  (T : A → X → X) (q : X → Y) (x y : X) :\n  SpectralCertificates.Observation.Equivalent T q x y ↔\n    SpectralCertificates.Observation.behavior T q x = SpectralCertificates.Observation.behavior T q y",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.behavior"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.run_append",
+      "contract_ids": [
+        "CO.01"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        28,
+        32
+      ],
+      "statement_review": "Running concatenated chronological action lists equals running the first list and then the second from the attained state.",
+      "elaborated_type": "SpectralCertificates.Observation.run_append.{u, v} {X : Type u} {A : Type v} (T : A → X → X) (x : X) (u v : List A) :\n  SpectralCertificates.Observation.run T x (u ++ v) =\n    SpectralCertificates.Observation.run T (SpectralCertificates.Observation.run T x u) v",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.run"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.equivalent_step",
+      "contract_ids": [
+        "CO.01"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        34,
+        37
+      ],
+      "statement_review": "States with identical observations after every finite action word remain equivalent after any common next action.",
+      "elaborated_type": "SpectralCertificates.Observation.equivalent_step.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)\n  (q : X → Y) {x y : X} (h : SpectralCertificates.Observation.Equivalent T q x y) (a : A) :\n  SpectralCertificates.Observation.Equivalent T q (T a x) (T a y)",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.stable_relation_sound",
+      "contract_ids": [
+        "CO.01"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        40,
+        47
+      ],
+      "statement_review": "Any relation that preserves the current observation and is stable under each common action implies equality of all finite future observations.",
+      "elaborated_type": "SpectralCertificates.Observation.stable_relation_sound.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)\n  (q : X → Y) (R : X → X → Prop) (hObs : ∀ (x y : X), R x y → q x = q y)\n  (hStep : ∀ (a : A) (x y : X), R x y → R (T a x) (T a y)) {x y : X} (h : R x y) :\n  SpectralCertificates.Observation.Equivalent T q x y",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.behavior"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.equivalent_unfold",
+      "contract_ids": [
+        "CO.01"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        49,
+        57
+      ],
+      "statement_review": "All-future equivalence is equivalent to equal current outputs together with all-future equivalence of every common-action successor pair.",
+      "elaborated_type": "SpectralCertificates.Observation.equivalent_unfold.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)\n  (q : X → Y) (x y : X) :\n  SpectralCertificates.Observation.Equivalent T q x y ↔\n    q x = q y ∧ ∀ (a : A), SpectralCertificates.Observation.Equivalent T q (T a x) (T a y)",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.equivalent_step"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.realization_run",
+      "contract_ids": [
+        "CO.01"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        67,
+        72
+      ],
+      "statement_review": "For an exact deterministic realization, encoding commutes with every finite chronological run.",
+      "elaborated_type": "SpectralCertificates.Observation.realization_run.{u, v, w, z} {X : Type u} {A : Type v} {Y : Type w} {M : Type z}\n  (T : A → X → X) (q : X → Y) (r : SpectralCertificates.Observation.Realization T q M) (x : X) (w : List A) :\n  r.encode (SpectralCertificates.Observation.run T x w) = SpectralCertificates.Observation.run r.step (r.encode x) w",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Realization",
+        "SpectralCertificates.Observation.run",
+        "SpectralCertificates.Observation.Realization.encode",
+        "SpectralCertificates.Observation.Realization.encode_step",
+        "SpectralCertificates.Observation.Realization.step"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.realization_kernel_sound",
+      "contract_ids": [
+        "CO.01"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        75,
+        83
+      ],
+      "statement_review": "Two original states with equal encodings in an exact deterministic realization have identical observations after every finite action word.",
+      "elaborated_type": "SpectralCertificates.Observation.realization_kernel_sound.{u, v, w, z} {X : Type u} {A : Type v} {Y : Type w}\n  {M : Type z} (T : A → X → X) (q : X → Y) (r : SpectralCertificates.Observation.Realization T q M) {x y : X}\n  (h : r.encode x = r.encode y) : SpectralCertificates.Observation.Equivalent T q x y",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.Realization",
+        "SpectralCertificates.Observation.stable_relation_sound",
+        "SpectralCertificates.Observation.Realization.encode",
+        "SpectralCertificates.Observation.Realization.encode_step",
+        "SpectralCertificates.Observation.Realization.output",
+        "SpectralCertificates.Observation.Realization.output_encode",
+        "SpectralCertificates.Observation.Realization.step"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.realization_behavior",
+      "contract_ids": [
+        "CO.01"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        86,
+        91
+      ],
+      "statement_review": "An exact realization preserves the full behavior function of each encoded original state.",
+      "elaborated_type": "SpectralCertificates.Observation.realization_behavior.{u, v, w, z} {X : Type u} {A : Type v} {Y : Type w} {M : Type z}\n  (T : A → X → X) (q : X → Y) (r : SpectralCertificates.Observation.Realization T q M) (x : X) :\n  SpectralCertificates.Observation.behavior T q x =\n    SpectralCertificates.Observation.behavior r.step r.output (r.encode x)",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Realization",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.realization_run",
+        "SpectralCertificates.Observation.run",
+        "SpectralCertificates.Observation.Realization.encode",
+        "SpectralCertificates.Observation.Realization.output",
+        "SpectralCertificates.Observation.Realization.output_encode",
+        "SpectralCertificates.Observation.Realization.step"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.canonicalFactor_surjective",
+      "contract_ids": [
+        "CO.01"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        100,
+        105
+      ],
+      "statement_review": "The canonical map from attained encoding values of any exact realization onto attained behavior functions is surjective.",
+      "elaborated_type": "SpectralCertificates.Observation.canonicalFactor_surjective.{u, v, w, z} {X : Type u} {A : Type v} {Y : Type w}\n  {M : Type z} (T : A → X → X) (q : X → Y) (r : SpectralCertificates.Observation.Realization T q M) :\n  Function.Surjective (SpectralCertificates.Observation.canonicalFactor T q r)",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Realization",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.canonicalFactor",
+        "SpectralCertificates.Observation.realization_behavior",
+        "SpectralCertificates.Observation.Realization.encode",
+        "SpectralCertificates.Observation.Realization.output",
+        "SpectralCertificates.Observation.Realization.step"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.canonicalFactor_unique",
+      "contract_ids": [
+        "CO.01"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        108,
+        117
+      ],
+      "statement_review": "Among maps from attained encoding values to attained behaviors, the map agreeing with every original state is uniquely the canonical factor.",
+      "elaborated_type": "SpectralCertificates.Observation.canonicalFactor_unique.{u, v, w, z} {X : Type u} {A : Type v} {Y : Type w} {M : Type z}\n  (T : A → X → X) (q : X → Y) (r : SpectralCertificates.Observation.Realization T q M)\n  (g : ↑(Set.range r.encode) → ↑(Set.range (SpectralCertificates.Observation.behavior T q)))\n  (hg : ∀ (x : X), g ⟨r.encode x, ⋯⟩ = ⟨SpectralCertificates.Observation.behavior T q x, ⋯⟩) :\n  g = SpectralCertificates.Observation.canonicalFactor T q r",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Realization",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.canonicalFactor",
+        "SpectralCertificates.Observation.realization_behavior",
+        "SpectralCertificates.Observation.Realization.encode"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.canonical_card_le",
+      "contract_ids": [
+        "CO.01"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        120,
+        123
+      ],
+      "statement_review": "When an exact realization has a finite carrier, the number of attained behavior functions is at most the number of attained encoding values.",
+      "elaborated_type": "SpectralCertificates.Observation.canonical_card_le.{u, v, w, z} {X : Type u} {A : Type v} {Y : Type w} {M : Type z}\n  [Finite M] (T : A → X → X) (q : X → Y) (r : SpectralCertificates.Observation.Realization T q M) :\n  Nat.card ↑(Set.range (SpectralCertificates.Observation.behavior T q)) ≤ Nat.card ↑(Set.range r.encode)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Realization",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.canonicalFactor",
+        "SpectralCertificates.Observation.canonicalFactor_surjective",
+        "SpectralCertificates.Observation.Realization.encode"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.finite_realization_iff",
+      "contract_ids": [
+        "CO.01"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        140,
+        154
+      ],
+      "statement_review": "A deterministic system admits an exact realization with a finite carrier if and only if its set of attained full behavior functions is finite; no acquisition algorithm is asserted.",
+      "elaborated_type": "SpectralCertificates.Observation.finite_realization_iff.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)\n  (q : X → Y) :\n  (∃ M, ∃ (_ : Finite M), Nonempty (SpectralCertificates.Observation.Realization T q M)) ↔\n    (Set.range (SpectralCertificates.Observation.behavior T q)).Finite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Realization",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.behaviorRealization",
+        "SpectralCertificates.Observation.realization_run",
+        "SpectralCertificates.Observation.run",
+        "SpectralCertificates.Observation.Realization.encode",
+        "SpectralCertificates.Observation.Realization.output",
+        "SpectralCertificates.Observation.Realization.output_encode",
+        "SpectralCertificates.Observation.Realization.step"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.prefix_mono",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        160,
+        163
+      ],
+      "statement_review": "Agreement on every action word of length at most n implies agreement through any smaller horizon m.",
+      "elaborated_type": "SpectralCertificates.Observation.prefix_mono.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)\n  (q : X → Y) {m n : ℕ} (hmn : m ≤ n) {x y : X} (h : SpectralCertificates.Observation.PrefixEq T q n x y) :\n  SpectralCertificates.Observation.PrefixEq T q m x y",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.PrefixEq"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.prefix_succ",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        165,
+        176
+      ],
+      "statement_review": "Agreement through n+1 transitions is equivalent to equal current outputs and agreement through n transitions after every common next action.",
+      "elaborated_type": "SpectralCertificates.Observation.prefix_succ.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)\n  (q : X → Y) (n : ℕ) (x y : X) :\n  SpectralCertificates.Observation.PrefixEq T q (n + 1) x y ↔\n    q x = q y ∧ ∀ (a : A), SpectralCertificates.Observation.PrefixEq T q n (T a x) (T a y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.PrefixEq",
+        "SpectralCertificates.Observation.behavior"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.plateau_exact",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        179,
+        192
+      ],
+      "statement_review": "If the horizon-n and horizon-(n+1) equivalence relations agree for all pairs of states, horizon-n agreement is exactly all-future equivalence for all pairs.",
+      "elaborated_type": "SpectralCertificates.Observation.plateau_exact.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)\n  (q : X → Y) (n : ℕ)\n  (hPlateau :\n    ∀ (x y : X),\n      SpectralCertificates.Observation.PrefixEq T q n x y ↔ SpectralCertificates.Observation.PrefixEq T q (n + 1) x y)\n  (x y : X) : SpectralCertificates.Observation.PrefixEq T q n x y ↔ SpectralCertificates.Observation.Equivalent T q x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.PrefixEq",
+        "SpectralCertificates.Observation.prefix_succ",
+        "SpectralCertificates.Observation.stable_relation_sound"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.stream_behavior",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        199,
+        206
+      ],
+      "statement_review": "In the shift-and-head observation system, the observation after a Unit-action word is the stream coordinate at that word length.",
+      "elaborated_type": "SpectralCertificates.Observation.stream_behavior.{w} {Y : Type w} (s : ℕ → Y) (w : List Unit) :\n  SpectralCertificates.Observation.behavior SpectralCertificates.Observation.streamStep\n      SpectralCertificates.Observation.streamHead s w =\n    s w.length",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.streamHead",
+        "SpectralCertificates.Observation.streamStep"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.stream_equivalent_iff",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        209,
+        217
+      ],
+      "statement_review": "Two streams have identical observations after all finite shifts if and only if the streams themselves are equal.",
+      "elaborated_type": "SpectralCertificates.Observation.stream_equivalent_iff.{w} {Y : Type w} (s t : ℕ → Y) :\n  SpectralCertificates.Observation.Equivalent SpectralCertificates.Observation.streamStep\n      SpectralCertificates.Observation.streamHead s t ↔\n    s = t",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.streamHead",
+        "SpectralCertificates.Observation.streamStep",
+        "SpectralCertificates.Observation.stream_behavior"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.stream_prefix_iff",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        219,
+        226
+      ],
+      "statement_review": "Shift-and-head agreement through horizon n is exactly equality of the stream coordinates with indices at most n.",
+      "elaborated_type": "SpectralCertificates.Observation.stream_prefix_iff.{w} {Y : Type w} (s t : ℕ → Y) (n : ℕ) :\n  SpectralCertificates.Observation.PrefixEq SpectralCertificates.Observation.streamStep\n      SpectralCertificates.Observation.streamHead n s t ↔\n    ∀ i ≤ n, s i = t i",
+      "axioms": [
+        "propext"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.PrefixEq",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.streamHead",
+        "SpectralCertificates.Observation.streamStep",
+        "SpectralCertificates.Observation.stream_behavior"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Observation.no_uniform_stream_horizon",
+      "contract_ids": [
+        "CO.02"
+      ],
+      "group": "ContextualObservation",
+      "file": "formal/SpectralCertificates/ContextualObservation.lean",
+      "lines": [
+        229,
+        240
+      ],
+      "statement_review": "For every finite horizon n there exist Boolean streams agreeing through n whose later observations differ, so no uniform finite horizon decides their full behavior.",
+      "elaborated_type": "SpectralCertificates.Observation.no_uniform_stream_horizon (n : ℕ) :\n  ∃ s t,\n    SpectralCertificates.Observation.PrefixEq SpectralCertificates.Observation.streamStep\n        SpectralCertificates.Observation.streamHead n s t ∧\n      ¬SpectralCertificates.Observation.Equivalent SpectralCertificates.Observation.streamStep\n          SpectralCertificates.Observation.streamHead s t",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.PrefixEq",
+        "SpectralCertificates.Observation.streamHead",
+        "SpectralCertificates.Observation.streamStep",
+        "SpectralCertificates.Observation.stream_equivalent_iff",
+        "SpectralCertificates.Observation.stream_prefix_iff",
+        "SpectralCertificates.Observation.no_uniform_stream_horizon._proof_7"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservableSpan.agreesModulo_iff_span_le",
+      "contract_ids": [
+        "CO.03"
+      ],
+      "group": "ObservableSpan",
+      "file": "formal/SpectralCertificates/ObservableSpan.lean",
+      "lines": [
+        31,
+        34
+      ],
+      "statement_review": "For a commutative ring, agreement of a detector set on a state difference modulo an ideal is equivalent to containment of its full linear span in the evaluation preimage of that ideal.",
+      "elaborated_type": "SpectralCertificates.ObservableSpan.agreesModulo_iff_span_le.{u_1, u_2} {R : Type u_1} {V : Type u_2} [CommRing R]\n  [AddCommGroup V] [Module R V] (I : Ideal R) (F : Set (V →ₗ[R] R)) (x y : V) :\n  SpectralCertificates.ObservableSpan.AgreesModulo I F x y ↔\n    Submodule.span R F ≤ SpectralCertificates.ObservableSpan.agreementModule I x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ObservableSpan.AgreesModulo",
+        "SpectralCertificates.ObservableSpan.agreementModule"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservableSpan.uniform_ideal_transfer",
+      "contract_ids": [
+        "CO.03"
+      ],
+      "group": "ObservableSpan",
+      "file": "formal/SpectralCertificates/ObservableSpan.lean",
+      "lines": [
+        37,
+        41
+      ],
+      "statement_review": "Equal linear spans of two detector sets imply equivalent modular agreement conditions for every ideal and every state pair simultaneously.",
+      "elaborated_type": "SpectralCertificates.ObservableSpan.uniform_ideal_transfer.{u_1, u_2} {R : Type u_1} {V : Type u_2} [CommRing R]\n  [AddCommGroup V] [Module R V] (F G : Set (V →ₗ[R] R)) (h : Submodule.span R F = Submodule.span R G) (I : Ideal R)\n  (x y : V) :\n  SpectralCertificates.ObservableSpan.AgreesModulo I F x y ↔ SpectralCertificates.ObservableSpan.AgreesModulo I G x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ObservableSpan.AgreesModulo",
+        "SpectralCertificates.ObservableSpan.agreementModule",
+        "SpectralCertificates.ObservableSpan.agreesModulo_iff_span_le"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservableSpan.agreesModulo_zero",
+      "contract_ids": [
+        "CO.03"
+      ],
+      "group": "ObservableSpan",
+      "file": "formal/SpectralCertificates/ObservableSpan.lean",
+      "lines": [
+        44,
+        46
+      ],
+      "statement_review": "Modular agreement at the zero ideal is exactly equality of every supplied detector value on the two states.",
+      "elaborated_type": "SpectralCertificates.ObservableSpan.agreesModulo_zero.{u_1, u_2} {R : Type u_1} {V : Type u_2} [CommRing R]\n  [AddCommGroup V] [Module R V] (F : Set (V →ₗ[R] R)) (x y : V) :\n  SpectralCertificates.ObservableSpan.AgreesModulo ⊥ F x y ↔ ∀ f ∈ F, f x = f y",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ObservableSpan.AgreesModulo",
+        "SpectralCertificates.ObservableSpan.agreesModulo_zero._proof_5",
+        "SpectralCertificates.ObservableSpan.agreesModulo_zero._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservableSpan.run_sub",
+      "contract_ids": [
+        "CO.03"
+      ],
+      "group": "ObservableSpan",
+      "file": "formal/SpectralCertificates/ObservableSpan.lean",
+      "lines": [
+        54,
+        59
+      ],
+      "statement_review": "Chronological runs of linear state transitions commute with taking the difference of two states.",
+      "elaborated_type": "SpectralCertificates.ObservableSpan.run_sub.{u_1, u_2, u_3} {R : Type u_1} {V : Type u_2} [CommRing R] [AddCommGroup V]\n  [Module R V] {A : Type u_3} (T : A → V →ₗ[R] V) (w : List A) (x y : V) :\n  SpectralCertificates.run T (x - y) w = SpectralCertificates.run T x w - SpectralCertificates.run T y w",
+      "axioms": [
+        "propext"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservableSpan.interpreted_run",
+      "contract_ids": [
+        "CO.03"
+      ],
+      "group": "ObservableSpan",
+      "file": "formal/SpectralCertificates/ObservableSpan.lean",
+      "lines": [
+        75,
+        86
+      ],
+      "statement_review": "Under the supplied pullback intertwining law, an interpreted detector word evaluated at a state equals the seed detector evaluated after the reversed chronological state word.",
+      "elaborated_type": "SpectralCertificates.ObservableSpan.interpreted_run.{u_1, u_2, u_3, u_4} {R : Type u_1} {V : Type u_2} {D : Type u_3}\n  {A : Type u_4} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup D] [Module R D] (T : A → V →ₗ[R] V)\n  (U : A → D →ₗ[R] D) (interpret : D →ₗ[R] V →ₗ[R] R)\n  (hPull : ∀ (a : A) (f : D), interpret ((U a) f) = interpret f ∘ₗ T a) (f : D) (w : List A) (x : V) :\n  (interpret (SpectralCertificates.run U f w)) x = (interpret f) (SpectralCertificates.run T x w.reverse)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.Horizon.run_append",
+        "SpectralCertificates.run.eq_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservableSpan.agrees_detectorWords_iff_future",
+      "contract_ids": [
+        "CO.03"
+      ],
+      "group": "ObservableSpan",
+      "file": "formal/SpectralCertificates/ObservableSpan.lean",
+      "lines": [
+        89,
+        108
+      ],
+      "statement_review": "Under the pullback law and reversal invariance of the allowed-word predicate, modular agreement for interpreted detector words is equivalent to modular agreement of the actual chronological future observations.",
+      "elaborated_type": "SpectralCertificates.ObservableSpan.agrees_detectorWords_iff_future.{u_1, u_2, u_3, u_4} {R : Type u_1} {V : Type u_2}\n  {D : Type u_3} {A : Type u_4} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup D] [Module R D]\n  (T : A → V →ₗ[R] V) (U : A → D →ₗ[R] D) (seeds : Set D) (interpret : D →ₗ[R] V →ₗ[R] R)\n  (hPull : ∀ (a : A) (f : D), interpret ((U a) f) = interpret f ∘ₗ T a) (P : List A → Prop)\n  (hP : ∀ (w : List A), P w.reverse ↔ P w) (I : Ideal R) (x y : V) :\n  SpectralCertificates.ObservableSpan.AgreesModulo I\n      (SpectralCertificates.ObservableSpan.detectorWords U seeds interpret P) x y ↔\n    ∀ f ∈ seeds,\n      ∀ (w : List A),\n        P w → (interpret f) (SpectralCertificates.run T x w) - (interpret f) (SpectralCertificates.run T y w) ∈ I",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.Horizon.wordValues",
+        "SpectralCertificates.ObservableSpan.AgreesModulo",
+        "SpectralCertificates.ObservableSpan.detectorWords",
+        "SpectralCertificates.ObservableSpan.interpreted_run",
+        "SpectralCertificates.ObservableSpan.run_sub",
+        "SpectralCertificates.ObservableSpan.detectorEval._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservableSpan.short_detector_span",
+      "contract_ids": [
+        "CO.03"
+      ],
+      "group": "ObservableSpan",
+      "file": "formal/SpectralCertificates/ObservableSpan.lean",
+      "lines": [
+        113,
+        124
+      ],
+      "statement_review": "Over a local ring, if all action words from the seeds generate a supplied finite free detector module, interpreted detector words of length strictly below its rank span the same module as all words.",
+      "elaborated_type": "SpectralCertificates.ObservableSpan.short_detector_span.{u_1, u_2, u_3, u_4} {R : Type u_1} {V : Type u_2}\n  {D : Type u_3} {A : Type u_4} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup D] [Module R D] [IsLocalRing R]\n  [Module.Finite R D] [Module.Free R D] (U : A → D →ₗ[R] D) (seeds : Set D) (interpret : D →ₗ[R] V →ₗ[R] R)\n  (hGen : Submodule.span R (SpectralCertificates.Horizon.wordValues U seeds fun x => True) = ⊤) :\n  Submodule.span R\n      (SpectralCertificates.ObservableSpan.detectorWords U seeds interpret fun w => w.length < Module.finrank R D) =\n    Submodule.span R (SpectralCertificates.ObservableSpan.detectorWords U seeds interpret fun x => True)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Horizon.layer",
+        "SpectralCertificates.Horizon.local_horizon",
+        "SpectralCertificates.Horizon.wordValues",
+        "SpectralCertificates.ObservableSpan.detectorWords",
+        "SpectralCertificates.ObservableSpan.detectorEval._proof_1",
+        "SpectralCertificates.ObservableSpan.short_detector_span._proof_8"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservableSpan.uniform_horizon",
+      "contract_ids": [
+        "CO.03"
+      ],
+      "group": "ObservableSpan",
+      "file": "formal/SpectralCertificates/ObservableSpan.lean",
+      "lines": [
+        128,
+        136
+      ],
+      "statement_review": "For a supplied finite free detector module generated by its seed words over a local ring, agreement on detector words shorter than its rank is equivalent to agreement on all words, uniformly over every ideal and every state pair.",
+      "elaborated_type": "SpectralCertificates.ObservableSpan.uniform_horizon.{u_1, u_2, u_3, u_4} {R : Type u_1} {V : Type u_2} {D : Type u_3}\n  {A : Type u_4} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup D] [Module R D] [IsLocalRing R]\n  [Module.Finite R D] [Module.Free R D] (U : A → D →ₗ[R] D) (seeds : Set D) (interpret : D →ₗ[R] V →ₗ[R] R)\n  (hGen : Submodule.span R (SpectralCertificates.Horizon.wordValues U seeds fun x => True) = ⊤) (I : Ideal R)\n  (x y : V) :\n  SpectralCertificates.ObservableSpan.AgreesModulo I\n      (SpectralCertificates.ObservableSpan.detectorWords U seeds interpret fun w => w.length < Module.finrank R D) x y ↔\n    SpectralCertificates.ObservableSpan.AgreesModulo I\n      (SpectralCertificates.ObservableSpan.detectorWords U seeds interpret fun x => True) x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Horizon.wordValues",
+        "SpectralCertificates.ObservableSpan.AgreesModulo",
+        "SpectralCertificates.ObservableSpan.detectorWords",
+        "SpectralCertificates.ObservableSpan.short_detector_span",
+        "SpectralCertificates.ObservableSpan.uniform_ideal_transfer"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservableSpan.uniform_future_horizon",
+      "contract_ids": [
+        "CO.03"
+      ],
+      "group": "ObservableSpan",
+      "file": "formal/SpectralCertificates/ObservableSpan.lean",
+      "lines": [
+        141,
+        158
+      ],
+      "statement_review": "If actual linear transitions intertwine with a generated finite free detector module over a local ring, agreement of all seed observations on chronological words shorter than its rank is equivalent to agreement on every word, uniformly over all ideals and state pairs, including rank zero.",
+      "elaborated_type": "SpectralCertificates.ObservableSpan.uniform_future_horizon.{u_1, u_2, u_3, u_4} {R : Type u_1} {V : Type u_2}\n  {D : Type u_3} {A : Type u_4} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup D] [Module R D] [IsLocalRing R]\n  [Module.Finite R D] [Module.Free R D] (T : A → V →ₗ[R] V) (U : A → D →ₗ[R] D) (seeds : Set D)\n  (interpret : D →ₗ[R] V →ₗ[R] R) (hPull : ∀ (a : A) (f : D), interpret ((U a) f) = interpret f ∘ₗ T a)\n  (hGen : Submodule.span R (SpectralCertificates.Horizon.wordValues U seeds fun x => True) = ⊤) (I : Ideal R)\n  (x y : V) :\n  (∀ f ∈ seeds,\n      ∀ (w : List A),\n        w.length < Module.finrank R D →\n          (interpret f) (SpectralCertificates.run T x w) - (interpret f) (SpectralCertificates.run T y w) ∈ I) ↔\n    ∀ f ∈ seeds,\n      ∀ (w : List A),\n        (interpret f) (SpectralCertificates.run T x w) - (interpret f) (SpectralCertificates.run T y w) ∈ I",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.Horizon.wordValues",
+        "SpectralCertificates.ObservableSpan.AgreesModulo",
+        "SpectralCertificates.ObservableSpan.agrees_detectorWords_iff_future",
+        "SpectralCertificates.ObservableSpan.detectorWords",
+        "SpectralCertificates.ObservableSpan.uniform_horizon",
+        "SpectralCertificates.ObservableSpan.uniform_future_horizon._proof_8"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservationBarrier.boundedObservation_prim",
+      "contract_ids": [
+        "CO.05"
+      ],
+      "group": "ObservationBarrier",
+      "file": "formal/SpectralCertificates/ObservationBarrier.lean",
+      "lines": [
+        26,
+        28
+      ],
+      "statement_review": "The Boolean test that the bounded partial-recursive evaluator returns a value is uniformly primitive recursive in its budget, program code and input.",
+      "elaborated_type": "SpectralCertificates.ObservationBarrier.boundedObservation_prim :\n  Primrec fun a => SpectralCertificates.ObservationBarrier.boundedObservation a.1.2 a.2 a.1.1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ObservationBarrier.boundedObservation"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservationBarrier.boundedObservation_false_iff",
+      "contract_ids": [
+        "CO.05"
+      ],
+      "group": "ObservationBarrier",
+      "file": "formal/SpectralCertificates/ObservationBarrier.lean",
+      "lines": [
+        31,
+        33
+      ],
+      "statement_review": "The bounded Boolean observation is false exactly when the bounded evaluator returns none.",
+      "elaborated_type": "SpectralCertificates.ObservationBarrier.boundedObservation_false_iff (c : Nat.Partrec.Code) (input budget : ℕ) :\n  SpectralCertificates.ObservationBarrier.boundedObservation c input budget = false ↔\n    Nat.Partrec.Code.evaln budget c input = none",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ObservationBarrier.boundedObservation"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservationBarrier.all_none_iff_not_dom",
+      "contract_ids": [
+        "CO.05"
+      ],
+      "group": "ObservationBarrier",
+      "file": "formal/SpectralCertificates/ObservationBarrier.lean",
+      "lines": [
+        36,
+        46
+      ],
+      "statement_review": "Failure of every bounded evaluation is equivalent to undefinedness of the corresponding unbounded partial evaluation.",
+      "elaborated_type": "SpectralCertificates.ObservationBarrier.all_none_iff_not_dom (c : Nat.Partrec.Code) (input : ℕ) :\n  (∀ (budget : ℕ), Nat.Partrec.Code.evaln budget c input = none) ↔ ¬(c.eval input).Dom",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.ObservationBarrier.all_false_iff_not_dom",
+      "contract_ids": [
+        "CO.05"
+      ],
+      "group": "ObservationBarrier",
+      "file": "formal/SpectralCertificates/ObservationBarrier.lean",
+      "lines": [
+        49,
+        53
+      ],
+      "statement_review": "The total bounded-observation stream is identically false exactly when the corresponding partial evaluation is undefined.",
+      "elaborated_type": "SpectralCertificates.ObservationBarrier.all_false_iff_not_dom (c : Nat.Partrec.Code) (input : ℕ) :\n  (∀ (budget : ℕ), SpectralCertificates.ObservationBarrier.boundedObservation c input budget = false) ↔\n    ¬(c.eval input).Dom",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ObservationBarrier.all_none_iff_not_dom",
+        "SpectralCertificates.ObservationBarrier.boundedObservation",
+        "SpectralCertificates.ObservationBarrier.all_false_iff_not_dom._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservationBarrier.boundedObservation_persistent",
+      "contract_ids": [
+        "CO.05"
+      ],
+      "group": "ObservationBarrier",
+      "file": "formal/SpectralCertificates/ObservationBarrier.lean",
+      "lines": [
+        56,
+        65
+      ],
+      "statement_review": "A true bounded observation remains true at every larger evaluator budget.",
+      "elaborated_type": "SpectralCertificates.ObservationBarrier.boundedObservation_persistent (c : Nat.Partrec.Code) (input : ℕ) {m n : ℕ}\n  (hmn : m ≤ n) (hm : SpectralCertificates.ObservationBarrier.boundedObservation c input m = true) :\n  SpectralCertificates.ObservationBarrier.boundedObservation c input n = true",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ObservationBarrier.boundedObservation"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservationBarrier.boundedObservation_eventually_constant",
+      "contract_ids": [
+        "CO.05"
+      ],
+      "group": "ObservationBarrier",
+      "file": "formal/SpectralCertificates/ObservationBarrier.lean",
+      "lines": [
+        68,
+        77
+      ],
+      "statement_review": "For every code and input, the Boolean bounded-observation stream is eventually constant; the theorem supplies an existential bound, not an effective stopping-bound extractor.",
+      "elaborated_type": "SpectralCertificates.ObservationBarrier.boundedObservation_eventually_constant (c : Nat.Partrec.Code) (input : ℕ) :\n  ∃ output budget, ∀ (n : ℕ), budget ≤ n → SpectralCertificates.ObservationBarrier.boundedObservation c input n = output",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ObservationBarrier.all_false_iff_not_dom",
+        "SpectralCertificates.ObservationBarrier.boundedObservation",
+        "SpectralCertificates.ObservationBarrier.boundedObservation_persistent"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservationBarrier.not_computable_all_none",
+      "contract_ids": [
+        "CO.05"
+      ],
+      "group": "ObservationBarrier",
+      "file": "formal/SpectralCertificates/ObservationBarrier.lean",
+      "lines": [
+        80,
+        87
+      ],
+      "statement_review": "For each fixed input, the predicate of program codes whose bounded evaluations are none at every budget is not a computable predicate.",
+      "elaborated_type": "SpectralCertificates.ObservationBarrier.not_computable_all_none (input : ℕ) :\n  ¬ComputablePred fun c => ∀ (budget : ℕ), Nat.Partrec.Code.evaln budget c input = none",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ObservationBarrier.all_none_iff_not_dom",
+        "SpectralCertificates.ObservationBarrier.not_computable_all_none._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ObservationBarrier.not_computable_all_false",
+      "contract_ids": [
+        "CO.05"
+      ],
+      "group": "ObservationBarrier",
+      "file": "formal/SpectralCertificates/ObservationBarrier.lean",
+      "lines": [
+        91,
+        95
+      ],
+      "statement_review": "For each fixed input, recognizing the codes whose total bounded-observation stream is always false is not computable, even though the observations are primitive recursive and the streams eventually constant.",
+      "elaborated_type": "SpectralCertificates.ObservationBarrier.not_computable_all_false (input : ℕ) :\n  ¬ComputablePred fun c =>\n      ∀ (budget : ℕ), SpectralCertificates.ObservationBarrier.boundedObservation c input budget = false",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ObservationBarrier.boundedObservation",
+        "SpectralCertificates.ObservationBarrier.not_computable_all_none",
+        "SpectralCertificates.ObservationBarrier.not_computable_all_false._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.mem_span_iff_scalar_images",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        23,
+        66
+      ],
+      "statement_review": "For a compatible ring-to-field scalar tower with injective scalar embedding and a field-linearly independent generating family, membership in its ring-span is equivalent to belonging to its image under every field-linear scalar functional; the image witness may depend on the functional.",
+      "elaborated_type": "SpectralCertificates.Separation.mem_span_iff_scalar_images.{u_1, u_2, u_3, u_4} {R : Type u_1} {K : Type u_2}\n  {V : Type u_3} {ι : Type u_4} [CommRing R] [Field K] [Algebra R K] [NoZeroSMulDivisors R K] [AddCommGroup V]\n  [Module R V] [Module K V] [IsScalarTower R K V] (b : ι → V) (hb : LinearIndependent K b) (x : V) :\n  x ∈ Submodule.span R (Set.range b) ↔ ∀ (f : V →ₗ[K] K), ∃ y ∈ Submodule.span R (Set.range b), f y = f x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.mem_iff_scalar_images",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        79,
+        94
+      ],
+      "statement_review": "A finitely generated submodule over a PID inside any vector space over its fraction field contains x exactly when every field-linear scalar functional takes the value f(x) on some source element; neither ambient finite dimension nor full rank is required.",
+      "elaborated_type": "SpectralCertificates.Separation.mem_iff_scalar_images.{u_1, u_2, u_3} {R : Type u_1} {K : Type u_2} {V : Type u_3}\n  [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K] [Algebra R K] [IsFractionRing R K] [AddCommGroup V]\n  [Module R V] [Module K V] [IsScalarTower R K V] (M : Submodule R V) (hM : M.FG) (x : V) :\n  x ∈ M ↔ ∀ (f : V →ₗ[K] K), ∃ y ∈ M, f y = f x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Separation.mem_span_iff_scalar_images"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.exists_scalar_separator",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        98,
+        102
+      ],
+      "statement_review": "Failure of membership in a finitely generated PID submodule yields a field-linear scalar functional whose value at the candidate differs from its value at every source element.",
+      "elaborated_type": "SpectralCertificates.Separation.exists_scalar_separator.{u_1, u_2, u_3} {R : Type u_1} {K : Type u_2} {V : Type u_3}\n  [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K] [Algebra R K] [IsFractionRing R K] [AddCommGroup V]\n  [Module R V] [Module K V] [IsScalarTower R K V] (M : Submodule R V) (hM : M.FG) {x : V} (hx : x ∉ M) :\n  ∃ f, ∀ y ∈ M, f y ≠ f x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Separation.mem_iff_scalar_images"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.eq_iff_scalar_images",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        106,
+        124
+      ],
+      "statement_review": "Two finitely generated PID submodules of a vector space over the fraction field are equal if and only if every field-linear scalar functional has the same actual image set on both.",
+      "elaborated_type": "SpectralCertificates.Separation.eq_iff_scalar_images.{u_1, u_2, u_3} {R : Type u_1} {K : Type u_2} {V : Type u_3}\n  [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K] [Algebra R K] [IsFractionRing R K] [AddCommGroup V]\n  [Module R V] [Module K V] [IsScalarTower R K V] (M N : Submodule R V) (hM : M.FG) (hN : N.FG) :\n  M = N ↔ ∀ (f : V →ₗ[K] K), ⇑f '' ↑M = ⇑f '' ↑N",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Separation.mem_iff_scalar_images"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.exists_matrix_trace",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        140,
+        164
+      ],
+      "statement_review": "Every field-linear scalar functional on a finite rectangular matrix space is trace pairing with an actual matrix of the opposite shape.",
+      "elaborated_type": "SpectralCertificates.Separation.exists_matrix_trace.{u_1, u_3, u_4} {K : Type u_1} {b : Type u_3} {k : Type u_4}\n  [Field K] [Fintype b] [Fintype k] (f : Matrix k b K →ₗ[K] K) : ∃ Y, ∀ (Z : Matrix k b K), f Z = (Y * Z).trace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.mem_probeHull_iff_scalar_images",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        178,
+        194
+      ],
+      "statement_review": "For a finitely generated PID matrix module, membership in the shared-probe hull is equivalent to matching every scalar functional of every common probe image with one actual source operator; choices are not separated by probe row.",
+      "elaborated_type": "SpectralCertificates.Separation.mem_probeHull_iff_scalar_images.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {K : Type u_2}\n  {a : Type u_3} {b : Type u_4} {k : Type u_5} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K]\n  [Algebra R K] [IsFractionRing R K] [Fintype a] (S : Submodule R (Matrix a b K)) (hS : S.FG) (A : Matrix a b K) :\n  A ∈ SpectralCertificates.Compression.probeHull k S ↔\n    ∀ (X : Matrix k a K) (f : Matrix k b K →ₗ[K] K), ∃ B ∈ S, f (X * B) = f (X * A)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.mem_probeHull",
+        "SpectralCertificates.Compression.probeHull",
+        "SpectralCertificates.Separation.mem_iff_scalar_images"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.mem_probeHull_iff_factored_trace",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        199,
+        212
+      ],
+      "statement_review": "For a finitely generated PID matrix module, shared-probe hull membership is equivalent to matching every trace test with explicit factors Y and X of the prescribed inner dimension, using an actual source operator for each test.",
+      "elaborated_type": "SpectralCertificates.Separation.mem_probeHull_iff_factored_trace.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {K : Type u_2}\n  {a : Type u_3} {b : Type u_4} {k : Type u_5} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K]\n  [Algebra R K] [IsFractionRing R K] [Fintype a] [Fintype b] [Fintype k] (S : Submodule R (Matrix a b K)) (hS : S.FG)\n  (A : Matrix a b K) :\n  A ∈ SpectralCertificates.Compression.probeHull k S ↔\n    ∀ (X : Matrix k a K) (Y : Matrix b k K), ∃ B ∈ S, (Y * X * B).trace = (Y * X * A).trace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.probeHull",
+        "SpectralCertificates.Separation.exists_matrix_trace",
+        "SpectralCertificates.Separation.mem_probeHull_iff_scalar_images",
+        "SpectralCertificates.Separation.traceFunctional"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.probeEquiv_iff_factored_trace_images",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        216,
+        257
+      ],
+      "statement_review": "Two finitely generated PID matrix modules have identical images under every shared probe if and only if every explicitly factored trace test has the same scalar image set on both modules.",
+      "elaborated_type": "SpectralCertificates.Separation.probeEquiv_iff_factored_trace_images.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1}\n  {K : Type u_2} {a : Type u_3} {b : Type u_4} {k : Type u_5} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]\n  [Field K] [Algebra R K] [IsFractionRing R K] [Fintype a] [Fintype b] [Fintype k] (S T : Submodule R (Matrix a b K))\n  (hS : S.FG) (hT : T.FG) :\n  SpectralCertificates.Compression.ModuleProbeEquiv k S T ↔\n    ∀ (X : Matrix k a K) (Y : Matrix b k K) (z : K), (∃ A ∈ S, (Y * X * A).trace = z) ↔ ∃ A ∈ T, (Y * X * A).trace = z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Compression.mem_probeHull",
+        "SpectralCertificates.Compression.probeHull",
+        "SpectralCertificates.Separation.mem_probeHull_iff_factored_trace"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.scalar_image_iff_valuation",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        270,
+        287
+      ],
+      "statement_review": "For any module over a valuation ring, the value f(x) belongs to the scalar image exactly when an actual source value f(y) has multiplicative valuation at least v(f(x)); zero is included and finite generation and discreteness are not needed.",
+      "elaborated_type": "SpectralCertificates.Separation.scalar_image_iff_valuation.{u_1, u_2, u_3} {K : Type u_1} {V : Type u_2} {Γ : Type u_3}\n  [Field K] [LinearOrderedCommGroupWithZero Γ] [AddCommGroup V] [Module K V] (v : Valuation K Γ)\n  [Module (↥v.valuationSubring) V] [IsScalarTower (↥v.valuationSubring) K V] (M : Submodule (↥v.valuationSubring) V)\n  (f : V →ₗ[K] K) (x : V) : (∃ y ∈ M, f y = f x) ↔ ∃ y ∈ M, v (f x) ≤ v (f y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.mem_iff_valuation_images",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        291,
+        295
+      ],
+      "statement_review": "For a finitely generated module over a PID valuation ring, membership is equivalent to having, for every field-linear scalar functional, an actual source value whose multiplicative valuation is at least the candidate valuation.",
+      "elaborated_type": "SpectralCertificates.Separation.mem_iff_valuation_images.{u_1, u_2, u_3} {K : Type u_1} {V : Type u_2} {Γ : Type u_3}\n  [Field K] [LinearOrderedCommGroupWithZero Γ] [AddCommGroup V] [Module K V] (v : Valuation K Γ)\n  [Module (↥v.valuationSubring) V] [IsScalarTower (↥v.valuationSubring) K V] [IsPrincipalIdealRing ↥v.valuationSubring]\n  (M : Submodule (↥v.valuationSubring) V) (hM : M.FG) (x : V) : x ∈ M ↔ ∀ (f : V →ₗ[K] K), ∃ y ∈ M, v (f x) ≤ v (f y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Separation.mem_iff_scalar_images",
+        "SpectralCertificates.Separation.scalar_image_iff_valuation"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.mem_iff_additive_images",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        309,
+        312
+      ],
+      "statement_review": "For an additive valuation into WithTop rational numbers with PID valuation ring and a finitely generated module, membership is equivalent to having, for every scalar functional, an actual source value of additive valuation at most the candidate value; the valuation at zero is genuine infinity.",
+      "elaborated_type": "SpectralCertificates.Separation.mem_iff_additive_images.{u_1, u_2} {K : Type u_1} {V : Type u_2} [Field K]\n  [AddCommGroup V] [Module K V] (v : AddValuation K (WithTop ℚ))\n  [Module (↥(AddValuation.toValuation v).valuationSubring) V]\n  [IsScalarTower (↥(AddValuation.toValuation v).valuationSubring) K V]\n  [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]\n  (M : Submodule (↥(AddValuation.toValuation v).valuationSubring) V) (hM : M.FG) (x : V) :\n  x ∈ M ↔ ∀ (f : V →ₗ[K] K), ∃ y ∈ M, v (f y) ≤ v (f x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Separation.mem_iff_valuation_images"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.exists_strict_additive_separator",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        316,
+        321
+      ],
+      "statement_review": "A candidate outside a finitely generated module over a PID additive-valuation ring admits one scalar functional whose candidate valuation is strictly less than the valuations of every source value.",
+      "elaborated_type": "SpectralCertificates.Separation.exists_strict_additive_separator.{u_1, u_2} {K : Type u_1} {V : Type u_2} [Field K]\n  [AddCommGroup V] [Module K V] (v : AddValuation K (WithTop ℚ))\n  [Module (↥(AddValuation.toValuation v).valuationSubring) V]\n  [IsScalarTower (↥(AddValuation.toValuation v).valuationSubring) K V]\n  [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]\n  (M : Submodule (↥(AddValuation.toValuation v).valuationSubring) V) (hM : M.FG) {x : V} (hx : x ∉ M) :\n  ∃ f, ∀ y ∈ M, v (f x) < v (f y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Separation.mem_iff_additive_images"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.mem_probeHull_iff_factored_valuation",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        334,
+        342
+      ],
+      "statement_review": "For a finitely generated matrix module over a PID additive-valuation ring, shared-probe hull membership is equivalent to each explicitly factored trace test admitting an actual source value of valuation at most the candidate value.",
+      "elaborated_type": "SpectralCertificates.Separation.mem_probeHull_iff_factored_valuation.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2}\n  {b : Type u_3} {k : Type u_4} [Field K] [Fintype a] [Fintype b] [Fintype k] (v : AddValuation K (WithTop ℚ))\n  [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]\n  (S : Submodule (↥(AddValuation.toValuation v).valuationSubring) (Matrix a b K)) (hS : S.FG) (A : Matrix a b K) :\n  A ∈ SpectralCertificates.Compression.probeHull k S ↔\n    ∀ (X : Matrix k a K) (Y : Matrix b k K), ∃ B ∈ S, v (Y * X * B).trace ≤ v (Y * X * A).trace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.probeHull",
+        "SpectralCertificates.Separation.mem_probeHull_iff_factored_trace",
+        "SpectralCertificates.Separation.scalar_image_iff_valuation",
+        "SpectralCertificates.Separation.traceFunctional"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.Separation.probeEquiv_iff_factored_valuation_profiles",
+      "contract_ids": [
+        "FI.05"
+      ],
+      "group": "ValuedSeparation",
+      "file": "formal/SpectralCertificates/ValuedSeparation.lean",
+      "lines": [
+        347,
+        382
+      ],
+      "statement_review": "Two finitely generated matrix modules over a PID additive-valuation ring have equal shared-probe images exactly when all explicitly factored trace tests have equal sublevel-existence profiles for every threshold in WithTop rational numbers; no scalar minimum oracle is assumed.",
+      "elaborated_type": "SpectralCertificates.Separation.probeEquiv_iff_factored_valuation_profiles.{u_1, u_2, u_3, u_4} {K : Type u_1}\n  {a : Type u_2} {b : Type u_3} {k : Type u_4} [Field K] [Fintype a] [Fintype b] [Fintype k]\n  (v : AddValuation K (WithTop ℚ)) [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]\n  (S T : Submodule (↥(AddValuation.toValuation v).valuationSubring) (Matrix a b K)) (hS : S.FG) (hT : T.FG) :\n  SpectralCertificates.Compression.ModuleProbeEquiv k S T ↔\n    ∀ (X : Matrix k a K) (Y : Matrix b k K) (t : WithTop ℚ),\n      (∃ A ∈ S, v (Y * X * A).trace ≤ t) ↔ ∃ A ∈ T, v (Y * X * A).trace ≤ t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.Compression.mem_probeHull",
+        "SpectralCertificates.Compression.probeHull",
+        "SpectralCertificates.Separation.mem_probeHull_iff_factored_valuation",
+        "SpectralCertificates.Separation.probeEquiv_iff_factored_trace_images"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.semantic_soundness",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        34,
+        39
+      ],
+      "statement_review": "Every finite derivation is true in the supplied interpretation if all actual seeds and every admitted rule are sound. The hypotheses are certificates, not consequences of metadata.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.semantic_soundness.{u} {Fact : Type u} {meaning : Fact → Prop}\n  {rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} {seeds : Set Fact}\n  (hRules : SpectralCertificates.ResearchCalculus.Sound meaning rules) (hSeeds : ∀ p ∈ seeds, meaning p) {q : Fact}\n  (hq : SpectralCertificates.ResearchCalculus.Derives rules seeds q) : meaning q",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.Sound",
+        "SpectralCertificates.ResearchCalculus.Derives.rec",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.monotone",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        42,
+        47
+      ],
+      "statement_review": "Enlarging both rule and seed sets preserves each existing derivation.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.monotone.{u} {Fact : Type u}\n  {rules rules' : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} {seeds seeds' : Set Fact}\n  (hRules : rules ⊆ rules') (hSeeds : seeds ⊆ seeds') {q : Fact}\n  (hq : SpectralCertificates.ResearchCalculus.Derives rules seeds q) :\n  SpectralCertificates.ResearchCalculus.Derives rules' seeds' q",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.Derives.rec",
+        "SpectralCertificates.ResearchCalculus.Derives.rule",
+        "SpectralCertificates.ResearchCalculus.Derives.seed",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.seeds_mono",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        49,
+        51
+      ],
+      "statement_review": "Enlarging the seed set preserves derivability under fixed rules.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.seeds_mono.{u} {Fact : Type u}\n  {rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} {seeds seeds' : Set Fact} (hSeeds : seeds ⊆ seeds')\n  {q : Fact} (hq : SpectralCertificates.ResearchCalculus.Derives rules seeds q) :\n  SpectralCertificates.ResearchCalculus.Derives rules seeds' q",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.monotone"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.rules_mono",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        53,
+        55
+      ],
+      "statement_review": "Enlarging the rule set preserves derivability from fixed seeds; soundness of new rules is a separate premise.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.rules_mono.{u} {Fact : Type u}\n  {rules rules' : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} {seeds : Set Fact} (hRules : rules ⊆ rules')\n  {q : Fact} (hq : SpectralCertificates.ResearchCalculus.Derives rules seeds q) :\n  SpectralCertificates.ResearchCalculus.Derives rules' seeds q",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.monotone"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.cut",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        58,
+        63
+      ],
+      "statement_review": "Each use of an old seed may be replaced by its derivation from new seeds under the same rule system.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.cut.{u} {Fact : Type u}\n  {rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} {seeds seeds' : Set Fact}\n  (hSeeds : ∀ p ∈ seeds, SpectralCertificates.ResearchCalculus.Derives rules seeds' p) {q : Fact}\n  (hq : SpectralCertificates.ResearchCalculus.Derives rules seeds q) :\n  SpectralCertificates.ResearchCalculus.Derives rules seeds' q",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.Derives.rec",
+        "SpectralCertificates.ResearchCalculus.Derives.rule",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.derivation_transport",
+      "contract_ids": [
+        "RC.05"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        68,
+        81
+      ],
+      "statement_review": "A map of facts transports source derivations when every source rule has a target derivation from its mapped premises. Only the forward implication is claimed; no reflection or injectivity is assumed.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.derivation_transport.{u, u_1} {Fact : Type u} {Other : Type u_1}\n  (φ : Fact → Other) {rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)}\n  {target : Set (SpectralCertificates.ResearchCalculus.Rule Other)} {seeds : Set Fact}\n  (hRules : ∀ r ∈ rules, SpectralCertificates.ResearchCalculus.Derives target (φ '' ↑r.premises) (φ r.conclusion))\n  {q : Fact} (hq : SpectralCertificates.ResearchCalculus.Derives rules seeds q) :\n  SpectralCertificates.ResearchCalculus.Derives target (φ '' seeds) (φ q)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.cut",
+        "SpectralCertificates.ResearchCalculus.semantic_soundness",
+        "SpectralCertificates.ResearchCalculus.Derives.seed",
+        "SpectralCertificates.ResearchCalculus.Rule.conclusion",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.subset_closure",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        90,
+        91
+      ],
+      "statement_review": "Every supplied seed belongs to the inductively defined derivability closure.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.subset_closure.{u} {Fact : Type u}\n  (rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Set Fact) :\n  seeds ⊆ SpectralCertificates.ResearchCalculus.closure rules seeds",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.closure",
+        "SpectralCertificates.ResearchCalculus.Derives.seed"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.closure_closed",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        93,
+        94
+      ],
+      "statement_review": "The derivability closure contains the conclusion of each actual rule whose entire premise set it contains.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.closure_closed.{u} {Fact : Type u}\n  (rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Set Fact) :\n  SpectralCertificates.ResearchCalculus.Closed rules (SpectralCertificates.ResearchCalculus.closure rules seeds)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Closed",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.closure",
+        "SpectralCertificates.ResearchCalculus.Derives.rule",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.closure_least",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        97,
+        100
+      ],
+      "statement_review": "Every rule-closed set containing the seeds contains their derivability closure.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.closure_least.{u} {Fact : Type u}\n  {rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} {seeds facts : Set Fact} (hSeeds : seeds ⊆ facts)\n  (hClosed : SpectralCertificates.ResearchCalculus.Closed rules facts) :\n  SpectralCertificates.ResearchCalculus.closure rules seeds ⊆ facts",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Closed",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.closure",
+        "SpectralCertificates.ResearchCalculus.semantic_soundness"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.closure_idempotent",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        102,
+        106
+      ],
+      "statement_review": "Closing the derivability closure again changes no consequence, by cut.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.closure_idempotent.{u} {Fact : Type u}\n  (rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Set Fact) :\n  SpectralCertificates.ResearchCalculus.closure rules (SpectralCertificates.ResearchCalculus.closure rules seeds) =\n    SpectralCertificates.ResearchCalculus.closure rules seeds",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.closure",
+        "SpectralCertificates.ResearchCalculus.cut",
+        "SpectralCertificates.ResearchCalculus.subset_closure"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.semantic_completeness",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        111,
+        120
+      ],
+      "statement_review": "Derivability is equivalent to truth in every interpretation validating the given rules and seeds. This quantifies over all such interpretations; it is not completeness for an intended semantics or unrestricted mathematical truth.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.semantic_completeness.{u} {Fact : Type u}\n  (rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Set Fact) (q : Fact) :\n  SpectralCertificates.ResearchCalculus.Derives rules seeds q ↔\n    ∀ (meaning : Fact → Prop),\n      SpectralCertificates.ResearchCalculus.Sound meaning rules → (∀ p ∈ seeds, meaning p) → meaning q",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.Sound",
+        "SpectralCertificates.ResearchCalculus.closure",
+        "SpectralCertificates.ResearchCalculus.closure_closed",
+        "SpectralCertificates.ResearchCalculus.semantic_soundness",
+        "SpectralCertificates.ResearchCalculus.subset_closure"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.sound_union",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        123,
+        129
+      ],
+      "statement_review": "The union of two independently sound rule collections is sound for the same fixed interpretation.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.sound_union.{u} {Fact : Type u} {meaning : Fact → Prop}\n  {rules added : Set (SpectralCertificates.ResearchCalculus.Rule Fact)}\n  (hRules : SpectralCertificates.ResearchCalculus.Sound meaning rules)\n  (hAdded : SpectralCertificates.ResearchCalculus.Sound meaning added) :\n  SpectralCertificates.ResearchCalculus.Sound meaning (rules ∪ added)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.Sound",
+        "SpectralCertificates.ResearchCalculus.Rule.conclusion",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.sound_iUnion",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        133,
+        138
+      ],
+      "statement_review": "An arbitrary indexed union of rule collections sound for one fixed interpretation remains sound. No effective rule acquisition is implied.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.sound_iUnion.{u, u_1} {Fact : Type u} {ι : Type u_1} {meaning : Fact → Prop}\n  (rules : ι → Set (SpectralCertificates.ResearchCalculus.Rule Fact))\n  (hRules : ∀ (i : ι), SpectralCertificates.ResearchCalculus.Sound meaning (rules i)) :\n  SpectralCertificates.ResearchCalculus.Sound meaning (⋃ i, rules i)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.Sound",
+        "SpectralCertificates.ResearchCalculus.Rule.conclusion",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.derived_extension_conservative",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        142,
+        154
+      ],
+      "statement_review": "Adding rules whose conclusions are already derivable under the old rules from their own premises preserves exactly derivability from every seed set. Macro proofs cannot use the added rules circularly.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.derived_extension_conservative.{u} {Fact : Type u}\n  {rules added : Set (SpectralCertificates.ResearchCalculus.Rule Fact)}\n  (hAdded : ∀ r ∈ added, SpectralCertificates.ResearchCalculus.Derives rules (↑r.premises) r.conclusion)\n  (seeds : Set Fact) (q : Fact) :\n  SpectralCertificates.ResearchCalculus.Derives (rules ∪ added) seeds q ↔\n    SpectralCertificates.ResearchCalculus.Derives rules seeds q",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.cut",
+        "SpectralCertificates.ResearchCalculus.rules_mono",
+        "SpectralCertificates.ResearchCalculus.Derives.rec",
+        "SpectralCertificates.ResearchCalculus.Derives.rule",
+        "SpectralCertificates.ResearchCalculus.Derives.seed",
+        "SpectralCertificates.ResearchCalculus.Rule.conclusion",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.derived_extension_sound",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        157,
+        163
+      ],
+      "statement_review": "Derived macro extensions preserve the old interpretation soundness using actual old-rule derivations.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.derived_extension_sound.{u} {Fact : Type u} {meaning : Fact → Prop}\n  {rules added : Set (SpectralCertificates.ResearchCalculus.Rule Fact)}\n  (hRules : SpectralCertificates.ResearchCalculus.Sound meaning rules)\n  (hAdded : ∀ r ∈ added, SpectralCertificates.ResearchCalculus.Derives rules (↑r.premises) r.conclusion) :\n  SpectralCertificates.ResearchCalculus.Sound meaning (rules ∪ added)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.Sound",
+        "SpectralCertificates.ResearchCalculus.semantic_soundness",
+        "SpectralCertificates.ResearchCalculus.sound_union",
+        "SpectralCertificates.ResearchCalculus.Rule.conclusion",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.no_derivation_without_base",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        166,
+        174
+      ],
+      "statement_review": "With empty seeds and no empty-premise rule, no finite derivation exists, including mutually circular rules.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.no_derivation_without_base.{u} {Fact : Type u}\n  {rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} (hPremises : ∀ r ∈ rules, r.premises.Nonempty)\n  (q : Fact) : ¬SpectralCertificates.ResearchCalculus.Derives rules ∅ q",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.Derives.rec",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.mem_step",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        185,
+        189
+      ],
+      "statement_review": "One parallel stage contains exactly the previous facts and conclusions of rules with every premise in the previous stage.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.mem_step.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (facts : Finset Fact) (q : Fact) :\n  q ∈ SpectralCertificates.ResearchCalculus.step rules facts ↔\n    q ∈ facts ∨ ∃ r ∈ rules, r.premises ⊆ facts ∧ r.conclusion = q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.step",
+        "SpectralCertificates.ResearchCalculus.Rule.conclusion",
+        "SpectralCertificates.ResearchCalculus.Rule.premises",
+        "SpectralCertificates.ResearchCalculus.mem_step._proof_4",
+        "SpectralCertificates.ResearchCalculus.mem_step._proof_5",
+        "SpectralCertificates.ResearchCalculus.mem_step._proof_6"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.step_extensive",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        191,
+        192
+      ],
+      "statement_review": "Parallel rule evaluation retains every prior fact.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.step_extensive.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (facts : Finset Fact) :\n  facts ⊆ SpectralCertificates.ResearchCalculus.step rules facts",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.step",
+        "SpectralCertificates.ResearchCalculus.Rule.conclusion",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.step_mono",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        194,
+        198
+      ],
+      "statement_review": "Parallel rule evaluation is monotone in its input fact set under fixed finite rules.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.step_mono.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) :\n  Monotone (SpectralCertificates.ResearchCalculus.step rules)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.mem_step",
+        "SpectralCertificates.ResearchCalculus.step",
+        "SpectralCertificates.ResearchCalculus.Rule.conclusion",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.step_eq_self_iff",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        201,
+        213
+      ],
+      "statement_review": "A finite fact set is a fixed point of the actual finite evaluator exactly when it is closed under the supplied rules.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.step_eq_self_iff.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (facts : Finset Fact) :\n  SpectralCertificates.ResearchCalculus.step rules facts = facts ↔\n    SpectralCertificates.ResearchCalculus.Closed ↑rules ↑facts",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Closed",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.mem_step",
+        "SpectralCertificates.ResearchCalculus.step",
+        "SpectralCertificates.ResearchCalculus.step_extensive",
+        "SpectralCertificates.ResearchCalculus.Rule.conclusion",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.stage_mono",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        220,
+        224
+      ],
+      "statement_review": "The exact stages starting from supplied finite seeds form an increasing sequence.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.stage_mono.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) :\n  Monotone (SpectralCertificates.ResearchCalculus.stage rules seeds)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.stage",
+        "SpectralCertificates.ResearchCalculus.step_extensive"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.seeds_subset_stage",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        226,
+        227
+      ],
+      "statement_review": "Every supplied seed remains present at every finite stage.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.seeds_subset_stage.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (n : ℕ) :\n  seeds ⊆ SpectralCertificates.ResearchCalculus.stage rules seeds n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.stage",
+        "SpectralCertificates.ResearchCalculus.stage_mono"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.stage_sound",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        230,
+        238
+      ],
+      "statement_review": "Every fact produced by any exact finite stage has an inductive derivation from the actual rules and seeds.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.stage_sound.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (n : ℕ) {q : Fact}\n  (hq : q ∈ SpectralCertificates.ResearchCalculus.stage rules seeds n) :\n  SpectralCertificates.ResearchCalculus.Derives (↑rules) (↑seeds) q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.mem_step",
+        "SpectralCertificates.ResearchCalculus.stage",
+        "SpectralCertificates.ResearchCalculus.step",
+        "SpectralCertificates.ResearchCalculus.Derives.rule",
+        "SpectralCertificates.ResearchCalculus.Derives.seed",
+        "SpectralCertificates.ResearchCalculus.Rule.conclusion",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.stable_stage_iff_derives",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        242,
+        249
+      ],
+      "statement_review": "A stable stage of this actual iteration contains exactly the inductively derivable facts; an arbitrary closed superset alone would be insufficient.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.stable_stage_iff_derives.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (n : ℕ)\n  (hStable :\n    SpectralCertificates.ResearchCalculus.stage rules seeds (n + 1) =\n      SpectralCertificates.ResearchCalculus.stage rules seeds n)\n  (q : Fact) :\n  q ∈ SpectralCertificates.ResearchCalculus.stage rules seeds n ↔\n    SpectralCertificates.ResearchCalculus.Derives (↑rules) (↑seeds) q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Closed",
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.closure_least",
+        "SpectralCertificates.ResearchCalculus.seeds_subset_stage",
+        "SpectralCertificates.ResearchCalculus.stage",
+        "SpectralCertificates.ResearchCalculus.stage_sound",
+        "SpectralCertificates.ResearchCalculus.step",
+        "SpectralCertificates.ResearchCalculus.step_eq_self_iff"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.stage_subset_support",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        257,
+        265
+      ],
+      "statement_review": "Every stage lies within the original seeds union the finite set of actual rule conclusions; the whole fact type may be infinite.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.stage_subset_support.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (n : ℕ) :\n  SpectralCertificates.ResearchCalculus.stage rules seeds n ⊆ SpectralCertificates.ResearchCalculus.support rules seeds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.mem_step",
+        "SpectralCertificates.ResearchCalculus.stage",
+        "SpectralCertificates.ResearchCalculus.step",
+        "SpectralCertificates.ResearchCalculus.support",
+        "SpectralCertificates.ResearchCalculus.Rule.conclusion",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.stage_plateau",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        268,
+        275
+      ],
+      "statement_review": "Once two consecutive actual stages agree, every later stage equals that stable stage.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.stage_plateau.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (n : ℕ)\n  (hStable :\n    SpectralCertificates.ResearchCalculus.stage rules seeds (n + 1) =\n      SpectralCertificates.ResearchCalculus.stage rules seeds n)\n  (k : ℕ) :\n  SpectralCertificates.ResearchCalculus.stage rules seeds (n + k) =\n    SpectralCertificates.ResearchCalculus.stage rules seeds n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.stage",
+        "SpectralCertificates.ResearchCalculus.step",
+        "SpectralCertificates.ResearchCalculus.stage.eq_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.exists_stable_stage",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        279,
+        304
+      ],
+      "statement_review": "Some stage at most the finite support cardinality is stable; this is a bound for a fixed finite rule corpus.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.exists_stable_stage.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) :\n  ∃ n ≤ (SpectralCertificates.ResearchCalculus.support rules seeds).card,\n    SpectralCertificates.ResearchCalculus.stage rules seeds (n + 1) =\n      SpectralCertificates.ResearchCalculus.stage rules seeds n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.stage",
+        "SpectralCertificates.ResearchCalculus.stage_mono",
+        "SpectralCertificates.ResearchCalculus.stage_subset_support",
+        "SpectralCertificates.ResearchCalculus.support",
+        "SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_4",
+        "SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_5",
+        "SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_6",
+        "SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_7",
+        "SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_8",
+        "SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_9"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.support_horizon",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        307,
+        317
+      ],
+      "statement_review": "At the cardinality of seeds union actual rule conclusions, the finite evaluator is stable.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.support_horizon.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) :\n  SpectralCertificates.ResearchCalculus.stage rules seeds\n      ((SpectralCertificates.ResearchCalculus.support rules seeds).card + 1) =\n    SpectralCertificates.ResearchCalculus.stage rules seeds\n      (SpectralCertificates.ResearchCalculus.support rules seeds).card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.exists_stable_stage",
+        "SpectralCertificates.ResearchCalculus.stage",
+        "SpectralCertificates.ResearchCalculus.stage_plateau",
+        "SpectralCertificates.ResearchCalculus.support",
+        "SpectralCertificates.ResearchCalculus.support_horizon._proof_4",
+        "SpectralCertificates.ResearchCalculus.support_horizon._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.finite_derivability",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        320,
+        323
+      ],
+      "statement_review": "Membership at the finite support-cardinality stage is equivalent to derivability in the finite supplied corpus.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.finite_derivability.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (q : Fact) :\n  q ∈\n      SpectralCertificates.ResearchCalculus.stage rules seeds\n        (SpectralCertificates.ResearchCalculus.support rules seeds).card ↔\n    SpectralCertificates.ResearchCalculus.Derives (↑rules) (↑seeds) q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.stable_stage_iff_derives",
+        "SpectralCertificates.ResearchCalculus.stage",
+        "SpectralCertificates.ResearchCalculus.support",
+        "SpectralCertificates.ResearchCalculus.support_horizon"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.finite_closure",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        326,
+        330
+      ],
+      "statement_review": "The actual inductive closure of finite seeds under finite rules is a finite set, without assuming the entire fact carrier finite.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.finite_closure.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) :\n  ↑(SpectralCertificates.ResearchCalculus.stage rules seeds\n        (SpectralCertificates.ResearchCalculus.support rules seeds).card) =\n    SpectralCertificates.ResearchCalculus.closure ↑rules ↑seeds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.closure",
+        "SpectralCertificates.ResearchCalculus.finite_derivability",
+        "SpectralCertificates.ResearchCalculus.stage",
+        "SpectralCertificates.ResearchCalculus.support"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchCalculus.decideDerives_correct",
+      "contract_ids": [
+        "RC.01"
+      ],
+      "group": "ResearchCalculus",
+      "file": "formal/SpectralCertificates/ResearchCalculus.lean",
+      "lines": [
+        336,
+        338
+      ],
+      "statement_review": "The Boolean finite-stage evaluator returns true exactly for inductively derivable facts under the supplied finite rules and seeds. This decides that bounded formal consequence relation, not general truth.",
+      "elaborated_type": "SpectralCertificates.ResearchCalculus.decideDerives_correct.{u} {Fact : Type u} [DecidableEq Fact]\n  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (q : Fact) :\n  SpectralCertificates.ResearchCalculus.decideDerives rules seeds q = true ↔\n    SpectralCertificates.ResearchCalculus.Derives (↑rules) (↑seeds) q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.decideDerives",
+        "SpectralCertificates.ResearchCalculus.stage",
+        "SpectralCertificates.ResearchCalculus.support",
+        "SpectralCertificates.ResearchCalculus.decideDerives_correct._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.minimal_support_exists",
+      "contract_ids": [
+        "RC.02"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        27,
+        37
+      ],
+      "statement_review": "Any successful finite assumption set contains an inclusion-minimal successful subset, by minimizing cardinality. No monotonicity is needed for this existence statement.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.minimal_support_exists.{u} {F : Type u} (Good : Finset F → Prop) (B : Finset F)\n  (hB : Good B) : ∃ A ⊆ B, SpectralCertificates.ResearchBoundary.MinimalSupport Good A",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.MinimalSupport",
+        "SpectralCertificates.ResearchBoundary.minimal_support_exists._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.supports_correct",
+      "contract_ids": [
+        "RC.02"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        41,
+        49
+      ],
+      "statement_review": "For a monotone consequence predicate and queries within a fixed finite premise palette, a query succeeds exactly when it contains a retained minimal support.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.supports_correct.{u} {F : Type u} (P : Finset F) (Good : Finset F → Prop)\n  (hmono : Monotone Good) {B : Finset F} (hBP : B ⊆ P) :\n  SpectralCertificates.ResearchBoundary.accepts (SpectralCertificates.ResearchBoundary.supports P Good) B ↔ Good B",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.MinimalSupport",
+        "SpectralCertificates.ResearchBoundary.accepts",
+        "SpectralCertificates.ResearchBoundary.minimal_support_exists",
+        "SpectralCertificates.ResearchBoundary.supports"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.consequence_monotone",
+      "contract_ids": [
+        "RC.02"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        55,
+        58
+      ],
+      "statement_review": "Actual Horn derivability from a fixed corpus plus a finite additional premise set is monotone in those additional premises.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.consequence_monotone.{u} {F : Type u}\n  (rules : Set (SpectralCertificates.ResearchCalculus.Rule F)) (corpus : Set F) (q : F) :\n  Monotone (SpectralCertificates.ResearchBoundary.consequence rules corpus q)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.consequence",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.seeds_mono"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.consequence_supports",
+      "contract_ids": [
+        "RC.02"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        62,
+        66
+      ],
+      "statement_review": "The generic minimal-support representation specializes to the checked Horn derivation calculus under the same rule and corpus parameters.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.consequence_supports.{u} {F : Type u}\n  (rules : Set (SpectralCertificates.ResearchCalculus.Rule F)) (corpus : Set F) (q : F) (P : Finset F) {B : Finset F}\n  (hB : B ⊆ P) :\n  SpectralCertificates.ResearchBoundary.accepts\n      (SpectralCertificates.ResearchBoundary.supports P\n        (SpectralCertificates.ResearchBoundary.consequence rules corpus q))\n      B ↔\n    SpectralCertificates.ResearchCalculus.Derives rules (corpus ∪ ↑B) q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.accepts",
+        "SpectralCertificates.ResearchBoundary.consequence",
+        "SpectralCertificates.ResearchBoundary.consequence_monotone",
+        "SpectralCertificates.ResearchBoundary.supports",
+        "SpectralCertificates.ResearchBoundary.supports_correct",
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.supports_antichain",
+      "contract_ids": [
+        "RC.02"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        69,
+        73
+      ],
+      "statement_review": "Two minimal successful supports with one included in the other are equal.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.supports_antichain.{u} {F : Type u} (P : Finset F) (Good : Finset F → Prop)\n  {A B : Finset F} (hA : A ∈ SpectralCertificates.ResearchBoundary.supports P Good)\n  (hB : B ∈ SpectralCertificates.ResearchBoundary.supports P Good) (hAB : A ⊆ B) : A = B",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.MinimalSupport",
+        "SpectralCertificates.ResearchBoundary.supports"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.empty_support_iff",
+      "contract_ids": [
+        "RC.02"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        76,
+        84
+      ],
+      "statement_review": "The empty set is a minimal support exactly when the predicate already holds at the empty extra-assumption context.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.empty_support_iff.{u} {F : Type u} (P : Finset F) (Good : Finset F → Prop) :\n  ∅ ∈ SpectralCertificates.ResearchBoundary.supports P Good ↔ Good ∅",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.MinimalSupport",
+        "SpectralCertificates.ResearchBoundary.supports"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.supports_finite",
+      "contract_ids": [
+        "RC.02"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        87,
+        91
+      ],
+      "statement_review": "The family of minimal supports inside a finite palette is finite because it is a subset of that palette powerset.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.supports_finite.{u} {F : Type u} (P : Finset F) (Good : Finset F → Prop) :\n  (SpectralCertificates.ResearchBoundary.supports P Good).Finite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.MinimalSupport",
+        "SpectralCertificates.ResearchBoundary.supports"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.antichain_unique",
+      "contract_ids": [
+        "RC.02"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        95,
+        111
+      ],
+      "statement_review": "Two inclusion-antichains inside the same finite palette with identical containment-query answers are equal.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.antichain_unique.{u} {F : Type u} (P : Finset F) (S T : Set (Finset F))\n  (hSP : ∀ A ∈ S, A ⊆ P) (hTP : ∀ A ∈ T, A ⊆ P) (hS : ∀ A ∈ S, ∀ B ∈ S, A ⊆ B → A = B)\n  (hT : ∀ A ∈ T, ∀ B ∈ T, A ⊆ B → A = B)\n  (hEq :\n    ∀ B ⊆ P, SpectralCertificates.ResearchBoundary.accepts S B ↔ SpectralCertificates.ResearchBoundary.accepts T B) :\n  S = T",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.accepts"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.accepts_union",
+      "contract_ids": [
+        "RC.02"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        115,
+        123
+      ],
+      "statement_review": "Union of support families implements disjunction of their containment-query answers; this raw union need not already be minimal.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.accepts_union.{u} {F : Type u} (S T : Set (Finset F)) (B : Finset F) :\n  SpectralCertificates.ResearchBoundary.accepts (S ∪ T) B ↔\n    SpectralCertificates.ResearchBoundary.accepts S B ∨ SpectralCertificates.ResearchBoundary.accepts T B",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.accepts"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.accepts_product",
+      "contract_ids": [
+        "RC.02"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        129,
+        136
+      ],
+      "statement_review": "Pairwise union of a support from each family implements conjunction of query answers, preserving a shared premise once.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.accepts_product.{u} {F : Type u} [DecidableEq F] (S T : Set (Finset F))\n  (D : Finset F) :\n  SpectralCertificates.ResearchBoundary.accepts (SpectralCertificates.ResearchBoundary.product S T) D ↔\n    SpectralCertificates.ResearchBoundary.accepts S D ∧ SpectralCertificates.ResearchBoundary.accepts T D",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.accepts",
+        "SpectralCertificates.ResearchBoundary.product"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.accepts_residual",
+      "contract_ids": [
+        "RC.02"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        142,
+        155
+      ],
+      "statement_review": "Subtracting established conditions K from each support preserves exactly the original support queries evaluated on K union B. The raw residual need not be an antichain.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.accepts_residual.{u} {F : Type u} [DecidableEq F] (S : Set (Finset F))\n  (K B : Finset F) :\n  SpectralCertificates.ResearchBoundary.accepts (SpectralCertificates.ResearchBoundary.residual S K) B ↔\n    SpectralCertificates.ResearchBoundary.accepts S (K ∪ B)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.accepts",
+        "SpectralCertificates.ResearchBoundary.residual"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.residual_supports_correct",
+      "contract_ids": [
+        "RC.02"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        158,
+        162
+      ],
+      "statement_review": "For a monotone consequence predicate, raw residual supports answer every remaining condition query exactly after adding K, with K and B inside the fixed palette.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.residual_supports_correct.{u} {F : Type u} [DecidableEq F] (P : Finset F)\n  (Good : Finset F → Prop) (hmono : Monotone Good) {K B : Finset F} (hK : K ⊆ P) (hB : B ⊆ P) :\n  SpectralCertificates.ResearchBoundary.accepts\n      (SpectralCertificates.ResearchBoundary.residual (SpectralCertificates.ResearchBoundary.supports P Good) K) B ↔\n    Good (K ∪ B)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.accepts",
+        "SpectralCertificates.ResearchBoundary.accepts_residual",
+        "SpectralCertificates.ResearchBoundary.residual",
+        "SpectralCertificates.ResearchBoundary.supports",
+        "SpectralCertificates.ResearchBoundary.supports_correct"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.revocation_iff_hits",
+      "contract_ids": [
+        "RC.02"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        165,
+        180
+      ],
+      "statement_review": "Failure after deleting D from the finite optional palette is equivalent to D meeting every minimal sufficient support, including empty-family and empty-support cases.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.revocation_iff_hits.{u} {F : Type u} [DecidableEq F] (P : Finset F)\n  (Good : Finset F → Prop) (hmono : Monotone Good) (D : Finset F) :\n  ¬Good (P \\ D) ↔ ∀ A ∈ SpectralCertificates.ResearchBoundary.supports P Good, ∃ a ∈ A, a ∈ D",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.MinimalSupport",
+        "SpectralCertificates.ResearchBoundary.accepts",
+        "SpectralCertificates.ResearchBoundary.supports",
+        "SpectralCertificates.ResearchBoundary.supports_correct",
+        "SpectralCertificates.ResearchBoundary.revocation_iff_hits.match_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.gathered_subset",
+      "contract_ids": [
+        "RC.03",
+        "CO.01"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        189,
+        193
+      ],
+      "statement_review": "Every finite word of batches individually contained in the allowed palette has its aggregate inside that palette.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.gathered_subset.{u} {F : Type u} [DecidableEq F] (P : Finset F)\n  (word : List { B // B ⊆ P }) : SpectralCertificates.ResearchBoundary.gathered P word ⊆ P",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ResearchBoundary.gathered"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.run_batches",
+      "contract_ids": [
+        "RC.03",
+        "CO.01"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        195,
+        203
+      ],
+      "statement_review": "Chronological execution of monotone batch additions equals the starting conditions union the aggregate of the actual word.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.run_batches.{u} {F : Type u} [DecidableEq F] (P K : Finset F)\n  (word : List { B // B ⊆ P }) :\n  SpectralCertificates.Observation.run (SpectralCertificates.ResearchBoundary.batchStep P) K word =\n    K ∪ SpectralCertificates.ResearchBoundary.gathered P word",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.run",
+        "SpectralCertificates.ResearchBoundary.batchStep",
+        "SpectralCertificates.ResearchBoundary.gathered"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.batch_equivalent_iff",
+      "contract_ids": [
+        "RC.03",
+        "CO.01"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        206,
+        217
+      ],
+      "statement_review": "For the defined batch-addition transition system, contextual equality is exactly agreement on every future allowed premise subset.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.batch_equivalent_iff.{u} {F : Type u} [DecidableEq F] (P : Finset F)\n  (Good : Finset F → Prop) (K L : Finset F) :\n  SpectralCertificates.Observation.Equivalent (SpectralCertificates.ResearchBoundary.batchStep P) Good K L ↔\n    ∀ B ⊆ P, Good (K ∪ B) ↔ Good (L ∪ B)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.Observation.run",
+        "SpectralCertificates.ResearchBoundary.batchStep",
+        "SpectralCertificates.ResearchBoundary.gathered",
+        "SpectralCertificates.ResearchBoundary.gathered_subset",
+        "SpectralCertificates.ResearchBoundary.run_batches"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.future_boundary_characterizes",
+      "contract_ids": [
+        "RC.03",
+        "CO.01"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        223,
+        247
+      ],
+      "statement_review": "For a fixed monotone consequence predicate and allowed finite batch alphabet, equality of normalized residual minimal-support families is equivalent to exact future observation equality. Changing rules, target or alphabet is outside this equivalence.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.future_boundary_characterizes.{u} {F : Type u} [DecidableEq F] (P : Finset F)\n  (Good : Finset F → Prop) (hmono : Monotone Good) (K L : Finset F) :\n  SpectralCertificates.ResearchBoundary.futureBoundary P Good K =\n      SpectralCertificates.ResearchBoundary.futureBoundary P Good L ↔\n    SpectralCertificates.Observation.Equivalent (SpectralCertificates.ResearchBoundary.batchStep P) Good K L",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.ResearchBoundary.MinimalSupport",
+        "SpectralCertificates.ResearchBoundary.accepts",
+        "SpectralCertificates.ResearchBoundary.antichain_unique",
+        "SpectralCertificates.ResearchBoundary.batchStep",
+        "SpectralCertificates.ResearchBoundary.batch_equivalent_iff",
+        "SpectralCertificates.ResearchBoundary.futureBoundary",
+        "SpectralCertificates.ResearchBoundary.supports",
+        "SpectralCertificates.ResearchBoundary.supports_antichain",
+        "SpectralCertificates.ResearchBoundary.supports_correct"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.independent_witness_breaker",
+      "contract_ids": [
+        "RC.05"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        250,
+        253
+      ],
+      "statement_review": "Two separate Boolean existence claims can hold while no single Boolean witnesses their conjunction; independent witness identities cannot be silently merged.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.independent_witness_breaker :\n  (∃ x, x = false) ∧ (∃ x, x = true) ∧ ¬∃ x, x = false ∧ x = true",
+      "axioms": [],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.equivalent_success",
+      "contract_ids": [
+        "RC.03",
+        "CO.01"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        272,
+        276
+      ],
+      "statement_review": "Exact future-observation equivalence preserves whether every fixed action word meets any goal predicate on the protected observation.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.equivalent_success.{u, v, w} {X : Type u} {Act : Type v} {Y : Type w}\n  (T : Act → X → X) (q : X → Y) (goal : Y → Prop) {x y : X} (h : SpectralCertificates.Observation.Equivalent T q x y)\n  (word : List Act) :\n  SpectralCertificates.ResearchBoundary.successful T q goal x word ↔\n    SpectralCertificates.ResearchBoundary.successful T q goal y word",
+      "axioms": [],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.Observation.behavior",
+        "SpectralCertificates.ResearchBoundary.successful"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.equivalent_attainable_costs",
+      "contract_ids": [
+        "RC.03",
+        "CO.01"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        279,
+        288
+      ],
+      "statement_review": "Exact future-observation equivalence preserves the set of successful word costs when both systems use the same state-independent natural action costs. Any legality or resource condition must be included in the observation/system contract.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.equivalent_attainable_costs.{u, v, w} {X : Type u} {Act : Type v} {Y : Type w}\n  (T : Act → X → X) (q : X → Y) (goal : Y → Prop) (cost : Act → ℕ) {x y : X}\n  (h : SpectralCertificates.Observation.Equivalent T q x y) :\n  SpectralCertificates.ResearchBoundary.attainableCosts T q goal cost x =\n    SpectralCertificates.ResearchBoundary.attainableCosts T q goal cost y",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.ResearchBoundary.attainableCosts",
+        "SpectralCertificates.ResearchBoundary.equivalent_success",
+        "SpectralCertificates.ResearchBoundary.successful",
+        "SpectralCertificates.ResearchBoundary.wordCost"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ResearchBoundary.equivalent_optimal",
+      "contract_ids": [
+        "RC.03",
+        "CO.01"
+      ],
+      "group": "ResearchBoundary",
+      "file": "formal/SpectralCertificates/ResearchBoundary.lean",
+      "lines": [
+        290,
+        300
+      ],
+      "statement_review": "Under the same contextual equivalence and fixed state-independent natural action costs, a given word is minimum-cost successful from one state exactly when it is so from the other. This is not a proof of the Python Dijkstra implementation.",
+      "elaborated_type": "SpectralCertificates.ResearchBoundary.equivalent_optimal.{u, v, w} {X : Type u} {Act : Type v} {Y : Type w}\n  (T : Act → X → X) (q : X → Y) (goal : Y → Prop) (cost : Act → ℕ) {x y : X}\n  (h : SpectralCertificates.Observation.Equivalent T q x y) (word : List Act) :\n  SpectralCertificates.ResearchBoundary.optimal T q goal cost x word ↔\n    SpectralCertificates.ResearchBoundary.optimal T q goal cost y word",
+      "axioms": [
+        "propext"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Observation.Equivalent",
+        "SpectralCertificates.ResearchBoundary.equivalent_success",
+        "SpectralCertificates.ResearchBoundary.optimal",
+        "SpectralCertificates.ResearchBoundary.successful",
+        "SpectralCertificates.ResearchBoundary.wordCost"
+      ]
     },
     {
       "declaration": "SpectralCertificates.Fixture.fixture_bases",

@@ -1,0 +1,552 @@
+Autonomous research workflow validation
+2026-12-01T04:36:06.641240+00:00
+Scope: new queue/provenance checks; preserved release and existing proof-index comparison.
+No new Lean sources were introduced by this workflow update. The prior full workbench run is retained in verification/run.log.
+No native Codex Goal or GitHub workflow was activated by these commands.
+
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python tests/verify_research_queue.py
+EXIT: 0
+
+test_blocked_and_refuted_never_satisfy_dependencies (__main__.QueueTests.test_blocked_and_refuted_never_satisfy_dependencies) ... ok
+test_blocker_and_refutation_evidence_required (__main__.QueueTests.test_blocker_and_refutation_evidence_required) ... ok
+test_changed_completion_review_or_summary_is_stale (__main__.QueueTests.test_changed_completion_review_or_summary_is_stale) ... ok
+test_changed_existing_proof_corpus_and_toolchain_after_ledger_refresh (__main__.QueueTests.test_changed_existing_proof_corpus_and_toolchain_after_ledger_refresh) ... ok
+test_changed_task_scope_or_dependency_checkpoint_invalidates_done (__main__.QueueTests.test_changed_task_scope_or_dependency_checkpoint_invalidates_done) ... ok
+test_completed_required_campaign_does_not_select_optional_frontier (__main__.QueueTests.test_completed_required_campaign_does_not_select_optional_frontier) ... ok
+test_completion_and_dependency_order (__main__.QueueTests.test_completion_and_dependency_order) ... ok
+test_completion_requires_review_and_evidence (__main__.QueueTests.test_completion_requires_review_and_evidence) ... ok
+test_duplicate_cycle_unknown_dependency_and_contract (__main__.QueueTests.test_duplicate_cycle_unknown_dependency_and_contract) ... ok
+test_existing_unknown_and_unrelated_declarations_rejected (__main__.QueueTests.test_existing_unknown_and_unrelated_declarations_rejected) ... ok
+test_missing_or_changed_implementation_deliverable (__main__.QueueTests.test_missing_or_changed_implementation_deliverable) ... ok
+test_optional_prerequisite_of_required_task_is_selected (__main__.QueueTests.test_optional_prerequisite_of_required_task_is_selected) ... ok
+test_path_escape_absolute_and_symlink_escape (__main__.QueueTests.test_path_escape_absolute_and_symlink_escape) ... ok
+test_read_only_commands_and_deterministic_next (__main__.QueueTests.test_read_only_commands_and_deterministic_next) ... ok
+test_source_and_review_staleness_rejected (__main__.QueueTests.test_source_and_review_staleness_rejected) ... ok
+test_stale_evidence_invalidates_dependents (__main__.QueueTests.test_stale_evidence_invalidates_dependents) ... ok
+test_structured_record_and_start_preserve_attempt_history (__main__.QueueTests.test_structured_record_and_start_preserve_attempt_history) ... ok
+test_unrelated_new_ledger_entry_preserves_prior_checkpoint (__main__.QueueTests.test_unrelated_new_ledger_entry_preserves_prior_checkpoint) ... ok
+test_unrelated_optional_task_is_not_selected_when_required_tasks_blocked (__main__.QueueTests.test_unrelated_optional_task_is_not_selected_when_required_tasks_blocked) ... ok
+test_writer_lock_prevents_overlapping_mutations (__main__.QueueTests.test_writer_lock_prevents_overlapping_mutations) ... ok
+test_wrong_evidence_digest_and_tampered_baseline (__main__.QueueTests.test_wrong_evidence_digest_and_tampered_baseline) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.143s
+
+OK
+
+
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python tools/research.py check
+EXIT: 0
+{
+  "scope": "Metadata and provenance check only; this command does not run Lean, establish statement fidelity, or certify completion of the mathematics.",
+  "metadata_current": true,
+  "proof_metadata_issues": [],
+  "required_tasks_complete": false,
+  "campaign_status": "incomplete",
+  "next": {
+    "id": "obs_lattice",
+    "title": "Construct the actual integral detector module and its actions",
+    "kind": "theorem",
+    "priority": 10,
+    "depends_on": [],
+    "status": "pending",
+    "contracts": [
+      "CO.03",
+      "CO.04",
+      "RR.01",
+      "FI.02"
+    ],
+    "question": "Starting with a finite family of integral transition matrices and finitely many output columns over a DVR, construct the generated detector submodule, prove finite freeness and invariance, and connect its actual actions to uniform_future_horizon. Prove the stated carrier theorem or expose a checked counterexample to its exact hypotheses; do not replace source acquisition by an assumed generated module.",
+    "deliverables": [
+      "formal/SpectralCertificates/DetectorLattice.lean",
+      "docs/research/obs_lattice.md"
+    ],
+    "acceptance": [
+      "The generated submodule is exactly the span of all actual columns A_w B, with both inclusions recorded.",
+      "Finite freeness follows from explicit DVR/Noetherian/torsion-free hypotheses; zero rank and zero output are covered.",
+      "The actual action restriction and detector interpretation instantiate the existing uniform_future_horizon without assuming its generation or equivariance conclusions.",
+      "The finite alphabet and finite output-seed premises required for executable acquisition are explicit.",
+      "New declarations compile, pass axiom and statement audits, and are distinct from the baseline conditional horizon declarations."
+    ],
+    "avoid": [
+      "Do not infer integral finite generation merely from finite ambient vector-space dimension.",
+      "Do not change chronological product order or suppress the detector pullback reversal.",
+      "Do not relabel the already checked conditional horizon as completion of this construction."
+    ],
+    "evidence": [],
+    "declarations": [],
+    "statement_review": null,
+    "attempts": [],
+    "blocker": null,
+    "requires_new_declarations": true
+  },
+  "tasks": [
+    {
+      "id": "obs_lattice",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [],
+      "issues": []
+    },
+    {
+      "id": "obs_tagged_basis",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_lattice"
+      ],
+      "issues": []
+    },
+    {
+      "id": "obs_precision_quotient",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_lattice"
+      ],
+      "issues": []
+    },
+    {
+      "id": "obs_smith_count",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_precision_quotient"
+      ],
+      "issues": []
+    },
+    {
+      "id": "op_rank_factorization",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [],
+      "issues": []
+    },
+    {
+      "id": "op_normalized_directions",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "op_rank_factorization"
+      ],
+      "issues": []
+    },
+    {
+      "id": "op_residue_lifting",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "op_rank_factorization"
+      ],
+      "issues": []
+    },
+    {
+      "id": "op_optimal_alphabet",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [],
+      "issues": []
+    },
+    {
+      "id": "op_stress_transfer",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "op_residue_lifting",
+        "op_optimal_alphabet"
+      ],
+      "issues": []
+    },
+    {
+      "id": "compiler_reference",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_tagged_basis",
+        "obs_smith_count",
+        "op_stress_transfer"
+      ],
+      "issues": []
+    },
+    {
+      "id": "compiler_checker",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "compiler_reference",
+        "obs_precision_quotient",
+        "op_normalized_directions"
+      ],
+      "issues": []
+    },
+    {
+      "id": "compiler_integration",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "compiler_checker",
+        "op_stress_transfer"
+      ],
+      "issues": []
+    },
+    {
+      "id": "lifecycle_benchmarks",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "compiler_integration"
+      ],
+      "issues": []
+    },
+    {
+      "id": "campaign_release",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_smith_count",
+        "op_normalized_directions",
+        "compiler_integration",
+        "lifecycle_benchmarks"
+      ],
+      "issues": []
+    },
+    {
+      "id": "frontier_bounded_lattice",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_lattice"
+      ],
+      "issues": []
+    },
+    {
+      "id": "frontier_rank_one_graph",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "frontier_bounded_lattice"
+      ],
+      "issues": []
+    },
+    {
+      "id": "frontier_homogeneous_oracle",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [],
+      "issues": []
+    },
+    {
+      "id": "frontier_precision_completion",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_precision_quotient",
+        "obs_smith_count"
+      ],
+      "issues": []
+    }
+  ]
+}
+
+
+
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python tools/research.py status
+EXIT: 0
+{
+  "scope": "Metadata and provenance check only; this command does not run Lean, establish statement fidelity, or certify completion of the mathematics.",
+  "metadata_current": true,
+  "proof_metadata_issues": [],
+  "required_tasks_complete": false,
+  "campaign_status": "incomplete",
+  "next": {
+    "id": "obs_lattice",
+    "title": "Construct the actual integral detector module and its actions",
+    "kind": "theorem",
+    "priority": 10,
+    "depends_on": [],
+    "status": "pending",
+    "contracts": [
+      "CO.03",
+      "CO.04",
+      "RR.01",
+      "FI.02"
+    ],
+    "question": "Starting with a finite family of integral transition matrices and finitely many output columns over a DVR, construct the generated detector submodule, prove finite freeness and invariance, and connect its actual actions to uniform_future_horizon. Prove the stated carrier theorem or expose a checked counterexample to its exact hypotheses; do not replace source acquisition by an assumed generated module.",
+    "deliverables": [
+      "formal/SpectralCertificates/DetectorLattice.lean",
+      "docs/research/obs_lattice.md"
+    ],
+    "acceptance": [
+      "The generated submodule is exactly the span of all actual columns A_w B, with both inclusions recorded.",
+      "Finite freeness follows from explicit DVR/Noetherian/torsion-free hypotheses; zero rank and zero output are covered.",
+      "The actual action restriction and detector interpretation instantiate the existing uniform_future_horizon without assuming its generation or equivariance conclusions.",
+      "The finite alphabet and finite output-seed premises required for executable acquisition are explicit.",
+      "New declarations compile, pass axiom and statement audits, and are distinct from the baseline conditional horizon declarations."
+    ],
+    "avoid": [
+      "Do not infer integral finite generation merely from finite ambient vector-space dimension.",
+      "Do not change chronological product order or suppress the detector pullback reversal.",
+      "Do not relabel the already checked conditional horizon as completion of this construction."
+    ],
+    "evidence": [],
+    "declarations": [],
+    "statement_review": null,
+    "attempts": [],
+    "blocker": null,
+    "requires_new_declarations": true
+  },
+  "tasks": [
+    {
+      "id": "obs_lattice",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [],
+      "issues": []
+    },
+    {
+      "id": "obs_tagged_basis",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_lattice"
+      ],
+      "issues": []
+    },
+    {
+      "id": "obs_precision_quotient",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_lattice"
+      ],
+      "issues": []
+    },
+    {
+      "id": "obs_smith_count",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_precision_quotient"
+      ],
+      "issues": []
+    },
+    {
+      "id": "op_rank_factorization",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [],
+      "issues": []
+    },
+    {
+      "id": "op_normalized_directions",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "op_rank_factorization"
+      ],
+      "issues": []
+    },
+    {
+      "id": "op_residue_lifting",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "op_rank_factorization"
+      ],
+      "issues": []
+    },
+    {
+      "id": "op_optimal_alphabet",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [],
+      "issues": []
+    },
+    {
+      "id": "op_stress_transfer",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "op_residue_lifting",
+        "op_optimal_alphabet"
+      ],
+      "issues": []
+    },
+    {
+      "id": "compiler_reference",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_tagged_basis",
+        "obs_smith_count",
+        "op_stress_transfer"
+      ],
+      "issues": []
+    },
+    {
+      "id": "compiler_checker",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "compiler_reference",
+        "obs_precision_quotient",
+        "op_normalized_directions"
+      ],
+      "issues": []
+    },
+    {
+      "id": "compiler_integration",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "compiler_checker",
+        "op_stress_transfer"
+      ],
+      "issues": []
+    },
+    {
+      "id": "lifecycle_benchmarks",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "compiler_integration"
+      ],
+      "issues": []
+    },
+    {
+      "id": "campaign_release",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_smith_count",
+        "op_normalized_directions",
+        "compiler_integration",
+        "lifecycle_benchmarks"
+      ],
+      "issues": []
+    },
+    {
+      "id": "frontier_bounded_lattice",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_lattice"
+      ],
+      "issues": []
+    },
+    {
+      "id": "frontier_rank_one_graph",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "frontier_bounded_lattice"
+      ],
+      "issues": []
+    },
+    {
+      "id": "frontier_homogeneous_oracle",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [],
+      "issues": []
+    },
+    {
+      "id": "frontier_precision_completion",
+      "status": "pending",
+      "effective_status": "pending",
+      "unmet_dependencies": [
+        "obs_precision_quotient",
+        "obs_smith_count"
+      ],
+      "issues": []
+    }
+  ]
+}
+
+
+
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python tools/research.py next
+EXIT: 0
+{
+  "scope": "Metadata and provenance check only; this command does not run Lean, establish statement fidelity, or certify completion of the mathematics.",
+  "metadata_current": true,
+  "proof_metadata_issues": [],
+  "required_tasks_complete": false,
+  "campaign_status": "incomplete",
+  "next": {
+    "id": "obs_lattice",
+    "title": "Construct the actual integral detector module and its actions",
+    "kind": "theorem",
+    "priority": 10,
+    "depends_on": [],
+    "status": "pending",
+    "contracts": [
+      "CO.03",
+      "CO.04",
+      "RR.01",
+      "FI.02"
+    ],
+    "question": "Starting with a finite family of integral transition matrices and finitely many output columns over a DVR, construct the generated detector submodule, prove finite freeness and invariance, and connect its actual actions to uniform_future_horizon. Prove the stated carrier theorem or expose a checked counterexample to its exact hypotheses; do not replace source acquisition by an assumed generated module.",
+    "deliverables": [
+      "formal/SpectralCertificates/DetectorLattice.lean",
+      "docs/research/obs_lattice.md"
+    ],
+    "acceptance": [
+      "The generated submodule is exactly the span of all actual columns A_w B, with both inclusions recorded.",
+      "Finite freeness follows from explicit DVR/Noetherian/torsion-free hypotheses; zero rank and zero output are covered.",
+      "The actual action restriction and detector interpretation instantiate the existing uniform_future_horizon without assuming its generation or equivariance conclusions.",
+      "The finite alphabet and finite output-seed premises required for executable acquisition are explicit.",
+      "New declarations compile, pass axiom and statement audits, and are distinct from the baseline conditional horizon declarations."
+    ],
+    "avoid": [
+      "Do not infer integral finite generation merely from finite ambient vector-space dimension.",
+      "Do not change chronological product order or suppress the detector pullback reversal.",
+      "Do not relabel the already checked conditional horizon as completion of this construction."
+    ],
+    "evidence": [],
+    "declarations": [],
+    "statement_review": null,
+    "attempts": [],
+    "blocker": null,
+    "requires_new_declarations": true
+  }
+}
+
+
+
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python tools/verify_release.py
+EXIT: 0
+{
+  "status": "PASS",
+  "manifest_files": 166,
+  "original_large_vault_attached": false
+}
+
+
+
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python tools/proof_index.py
+EXIT: 0
+Proof ledger, dependency edges and complete contract index agree with the transcripts.
+
+
+
+COMMAND: git diff --check
+EXIT: 0
+
+
+
+COMMAND: git diff --cached --check
+EXIT: 0
+
+
+
+QUEUE SHA256 BEFORE/AFTER: 99815b10194640e01d8c72e2109eec2be20645ee73b631dd6426545dff72e0a1
+QUEUE UNCHANGED: true
+LAUNCH COMMAND CHARACTERS: 1491
+ALL VALIDATION COMMANDS PASSED
+
+POST-STAGING CHECK
+The first full staging exposed two extra blank lines at EOF in new Markdown files; they were removed.
+COMMAND: git diff --cached --check
+EXIT: 0
+POST-STAGING CHECK PASSED

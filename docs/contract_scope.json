@@ -8,6 +8,44 @@
     "FI.01": [
       "SpectralCertificates.Returns.marked_word_module",
       "SpectralCertificates.Returns.all_word_module"
+    ],
+    "CO.01": [
+      "SpectralCertificates.Observation.canonicalFactor_surjective",
+      "SpectralCertificates.Observation.canonicalFactor_unique",
+      "SpectralCertificates.Observation.finite_realization_iff"
+    ],
+    "CO.02": [
+      "SpectralCertificates.Observation.plateau_exact",
+      "SpectralCertificates.Observation.no_uniform_stream_horizon"
+    ],
+    "CO.03": [
+      "SpectralCertificates.ObservableSpan.uniform_ideal_transfer",
+      "SpectralCertificates.ObservableSpan.uniform_future_horizon"
+    ],
+    "CO.05": [
+      "SpectralCertificates.ObservationBarrier.boundedObservation_prim",
+      "SpectralCertificates.ObservationBarrier.boundedObservation_eventually_constant",
+      "SpectralCertificates.ObservationBarrier.not_computable_all_false"
+    ],
+    "RC.01": [
+      "SpectralCertificates.ResearchCalculus.semantic_soundness",
+      "SpectralCertificates.ResearchCalculus.derived_extension_conservative",
+      "SpectralCertificates.ResearchCalculus.decideDerives_correct"
+    ],
+    "RC.02": [
+      "SpectralCertificates.ResearchBoundary.consequence_supports",
+      "SpectralCertificates.ResearchBoundary.antichain_unique",
+      "SpectralCertificates.ResearchBoundary.residual_supports_correct",
+      "SpectralCertificates.ResearchBoundary.revocation_iff_hits"
+    ],
+    "RC.03": [
+      "SpectralCertificates.ResearchBoundary.future_boundary_characterizes",
+      "SpectralCertificates.ResearchBoundary.equivalent_attainable_costs",
+      "SpectralCertificates.ResearchBoundary.equivalent_optimal"
+    ],
+    "RC.05": [
+      "SpectralCertificates.ResearchCalculus.derivation_transport",
+      "SpectralCertificates.ResearchBoundary.independent_witness_breaker"
     ]
   },
   "remaining_review": {
@@ -85,16 +123,26 @@
     "FI.02": "Construct the bounded nominal word lattice and prove the actual finite return compilation, intrinsic rank bound and allowed chart reuse.",
     "FI.03": "Derive the per-mark spectral reduction and realize the short witness as an actual ambient word.",
     "FI.04": "Prove exact finite-budget endpoints, transient and the passage from marked errors to at-most actual edits.",
-    "FI.05": "Congruence, maximality and idempotence are checked. Complete the valued trace-duality and shorter-context horizon. Coordinate-probe boundedness requires at least one probe row in positive ambient dimensions.",
+    "FI.05": "Congruence, maximality, idempotence, finite PID-lattice scalar separation and equality of all factorized trace-valuation threshold profiles are checked, including rank-deficient modules. Identify the factorized YX tests with an arbitrary matrix rank predicate and complete the source-specific shorter-context horizon. Coordinate-probe boundedness requires at least one probe row in positive ambient dimensions.",
     "FI.06": "Derive the full correlated trace profile, finite horizon and short-word attainment from the rank of the detector. Rectangular trace cycling is checked.",
     "FI.07": "Formalize the semisimple factors and radical transients and justify the claimed rate decomposition.",
     "FI.08": "Formalize the remaining correlation counterexamples, distinguish the hypotheses they refute and scope the research target.",
-    "OC.01": "Connect valuation-ring dual separation, intrinsic coefficient directions, and the exact inside minimum.",
+    "OC.01": "Finite PID-lattice scalar separation and its valuation form are now checked. Construct the normalized intrinsic coefficient directions and prove the exact inside minimum; ambient residue reduction is not the intrinsic coefficient residue.",
     "OC.02": "Prove residue lifting, finite-field interpolation and both generator bounds, including transpose symmetry and field construction.",
     "OC.03": "The direct word-chart criterion is checked. Complete the universal stress-alphabet construction and the source-specific independent-uncertainty transfer.",
     "OC.04": "One full-rank binary instance is kernel-replayed. Prove the general sandwich, sufficient precision, factorable residue tests and exact lifting.",
     "OC.05": "The same retained instance verifies its finite hull and optimal row count. Prove the general hull computation and global-versus-inside optimization theorem.",
     "OC.06": "Formalize the reduction to p-adic decidability with exact quantifiers. A practical quantifier-elimination implementation is separate.",
-    "OC.07": "The inherited nonzero polynomial product is checked. Prove the all-prime geometric lower bound and the rank-one upper construction. The general-k optimality question remains open in this project."
+    "OC.07": "The inherited nonzero polynomial product is checked. Prove the all-prime geometric lower bound and the rank-one upper construction. The general-k optimality question remains open in this project.",
+    "CO.01": "The canonical attained-behavior representation, unique surjective factorization from every exact realization, finite-state cardinal bound and finite-realization equivalence are checked. An executable procedure to acquire the behavioral range and a general optimization of program length or runtime are not asserted.",
+    "CO.02": "Consecutive-horizon stabilization implies exact all-future agreement, and every finite horizon misses a concrete later binary-stream distinction. The finite-index numerical bound, topological reconstruction and equicontinuity refinements in the written note remain to be formalized.",
+    "CO.03": "Equal detector spans preserve agreement modulo every ideal. For a supplied generated finite free detector module over a commutative local ring, the strict rank horizon holds for actual future state transitions with an explicit equivariant interpretation. Acquisition of this module and a finite input alphabet are not implied by the theorem.",
+    "CO.04": "The DVR precision quotient, Smith cardinality formula and inverse-limit reconstruction have written proofs under the stated complete DVR and all-initial-states hypotheses. Exact partition refinement verifies the four-coordinate example at precisions 1 through 4. The general count, complete DVR construction, and inverse-limit isomorphism are not yet formalized in Lean.",
+    "CO.05": "Bounded-evaluator Boolean observations are uniformly primitive recursive, persist once true, and are eventually constant. No computable predicate recognizes the codes whose observations stay false forever, at any fixed input. The general finite-realization extractor obstruction and the Gödel discussion are written consequences and context, not separately kernel-checked theorems here.",
+    "RC.01": "Semantic soundness, all-interpretation completeness, cut, least closure, conservative derived-macro extension, sound unions, finite support-cardinality saturation and a correct Boolean Horn derivability evaluator are checked. General rule discovery and a parser/corpus loader are not implied.",
+    "RC.02": "Minimal-support existence, finite antichain uniqueness, exact query representation, conjunction/disjunction, residual updates, and revocation/hitting-set equivalence are checked. Explicit support compilation may be exponential. The Python enumerator is separately tested; no Lean parser or executable refinement proof connects it to these generic definitions yet.",
+    "RC.03": "Normalized residual support equality is exactly contextual equality for the specified finite batch-addition alphabet and fixed monotone consequence predicate. Existing observation equivalence preserves successful-word costs and optimal words for fixed state-independent natural action costs. Acquisition feasibility, changing rules, general uncertain outcomes, and the Python search algorithm are outside these theorems.",
+    "RC.04": "Finite symbolic Dijkstra construction, source-bound plan replay and support enumeration are implemented and compared against exact finite oracles. Replay certifies combinatorial feasibility and the declared cost sum, not global optimality or the truth of supplied admitted rules. General executable correctness, a Lean-linked serialized checker and actual research speedup remain open.",
+    "RC.05": "Rule-by-rule mapped-premise derivations transport all source consequences forward, and an exact separate-witness counterexample is checked. Reflection/completeness, a typed real-corpus admission bridge, macro discovery, and context refinement after new rule admission remain explicit implementation/formalization obligations; no self-authorization of truth is provided."
   }
 }

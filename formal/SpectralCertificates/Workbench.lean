@@ -4,3 +4,9 @@ import SpectralCertificates.ProbeModules
 import SpectralCertificates.TaggedSwitching
 import SpectralCertificates.MarkedReturns
 import SpectralCertificates.HistoricalCorrections
+import SpectralCertificates.ContextualObservation
+import SpectralCertificates.ObservableSpan
+import SpectralCertificates.ObservationBarrier
+import SpectralCertificates.ValuedSeparation
+import SpectralCertificates.ResearchCalculus
+import SpectralCertificates.ResearchBoundary

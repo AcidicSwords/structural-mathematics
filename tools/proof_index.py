@@ -27,6 +27,31 @@ def formatted(value):
     return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
 
 
+def load_catalog():
+    """Join immutable release records and separately registered successor records."""
+    release = json.loads(read(ROOT / "docs/formalization_ledger.json"))["records"]
+    successor_path = ROOT / "docs/successor_registry.json"
+    successor_data = json.loads(read(successor_path)) if successor_path.exists() else {}
+    successor = successor_data.get("records", [])
+    catalog = [*release, *successor]
+    ids = {row["id"] for row in catalog}
+    if len(ids) != len(catalog):
+        raise ValueError("Duplicate source record across release and successor registries")
+    for row in [*catalog, *successor_data.get("bridges", [])]:
+        name = row.get("id", ", ".join(row.get("contract_ids", [])))
+        path = ROOT / row["file"]
+        if not path.resolve().is_relative_to(ROOT.resolve()):
+            raise ValueError(f"Source outside the project: {name}")
+        if digest(path) != row["sha256"]:
+            raise ValueError(f"Source binding is stale for {name}")
+        lo, hi = row["lines"]
+        if not 1 <= lo <= hi <= len(read(path).splitlines()):
+            raise ValueError(f"Invalid source range for {name}")
+        if not set(row.get("prerequisites", [])) <= ids or not set(row.get("contract_ids", [])) <= ids:
+            raise ValueError(f"Unknown written prerequisite or bridge target for {name}")
+    return catalog, len(release)
+
+
 def proof_sources():
     """Find the full source ranges, including blank lines inside a proof."""
     sources = {}
@@ -56,7 +81,9 @@ def assemble(audit, fixture):
         raise ValueError("The manifest differs from the original handoff.")
     reviews = json.loads(read(ROOT / "docs/proof_reviews.json"))
     scope = json.loads(read(ROOT / "docs/contract_scope.json"))
-    catalog = json.loads(read(ROOT / "docs/formalization_ledger.json"))["records"]
+    catalog, release_count = load_catalog()
+    successor_path = ROOT / "docs/successor_registry.json"
+    bridges = json.loads(read(successor_path)).get("bridges", []) if successor_path.exists() else []
     by_id = {r["id"]: r for r in catalog}
     if scope["remaining_review"].keys() != by_id.keys():
         raise ValueError("Every source record requires an individual scope review")
@@ -73,7 +100,8 @@ def assemble(audit, fixture):
         if not review or full in seen or full not in deps:
             raise ValueError(f"Missing, duplicate or unreviewed declaration {full}")
         seen.add(full)
-        ax = axioms.split(", ") if axioms else []
+        # Lean wraps longer declaration names and their axiom lists across lines.
+        ax = [a.strip() for a in axioms.split(",")] if axioms else []
         if set(ax) - ALLOWED_AXIOMS:
             raise ValueError(f"Unexpected axioms for {full}: {ax}")
         start = re.search("^" + re.escape(full) + r"(?=[.\s])", output[:match.start()], re.M)
@@ -101,14 +129,26 @@ def assemble(audit, fixture):
             raise ValueError(f"Missing principal theorem for {cid}")
     files.update({"formal/Audit.lean", "formal/lake-manifest.json", "formal/lean-toolchain",
                   "formal/SpectralCertificates.lean", "formal/SpectralCertificates/Workbench.lean",
-                  "evidence/compression_certificates.json", "docs/proof_reviews.json", "docs/contract_scope.json"})
+                  "evidence/compression_certificates.json", "docs/proof_reviews.json", "docs/contract_scope.json",
+                  "tools/proof_index.py", "tools/check_workbench.py"})
+    if (ROOT / "docs/successor_registry.json").exists():
+        files.add("docs/successor_registry.json")
+        files.update(row["file"] for row in catalog[release_count:])
+    if (ROOT / "tests/verify_observation.py").exists():
+        files.update({"tests/verify_observation.py", "evidence/observation_results.json"})
+    if (ROOT / "tests/verify_research_calculus.py").exists():
+        files.update({"src/research_calculus.py", "tests/verify_research_calculus.py",
+                      "evidence/research_calculus_results.json"})
     anchors = {cid: {k: r[k] for k in ("file", "lines", "sha256", "prerequisites")}
-               for cid, r in by_id.items() if cid in coverage}
+               for cid, r in by_id.items()}
     ledger = {
         "schema": 2,
         "original_release_zip_sha256": "8f2ee11ab114a69d3aaad1508856fe309245b9f16531ae49b9474ffff7e77744",
         "original_manifest_sha256": HANDOFF_MANIFEST,
         "release_ledger": "docs/formalization_ledger.json",
+        "successor_registry": "docs/successor_registry.json" if len(catalog) > release_count else None,
+        "release_contracts": release_count, "successor_contracts": len(catalog) - release_count,
+        "successor_bridges": bridges,
         "indexed_contracts": len(catalog), "principal_theorems_verified": principals,
         "complete_indexed_contracts_verified": [],
         "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
@@ -119,6 +159,8 @@ def assemble(audit, fixture):
         "written_contracts": anchors, "groups": reviews["groups"], "declarations": records
     }
     edges = set()
+    for row in catalog[release_count:]:
+        edges.update((cid, row["id"], "written_prerequisite") for cid in row["prerequisites"])
     for r in records:
         name = r["declaration"]
         edges.update((d, name, "lean_constant_reference") for d in r["project_dependencies"])
@@ -127,15 +169,15 @@ def assemble(audit, fixture):
             edges.add((name, cid, relation))
     dep_text = "dependency\tdependent\trelation\n" + "".join("\t".join(row) + "\n" for row in sorted(edges))
     return {"docs/workbench_ledger.json": formatted(ledger), "docs/workbench_dependencies.tsv": dep_text,
-            "docs/CONTRACTS.md": contract_index(catalog, scope, coverage, records, kernel[1])}
+            "docs/CONTRACTS.md": contract_index(catalog, scope, coverage, records, kernel[1], release_count, bridges)}
 
 
-def contract_index(catalog, scope, coverage, records, kernel_count):
+def contract_index(catalog, scope, coverage, records, kernel_count, release_count, bridges):
     principal = scope["principal_theorems"]
     lines = ["# Mathematical contract index", "",
-        f"The supplied handoff contains {len(catalog)} records. The active project has {len(records)} named Lean theorems mapped to {len(coverage)} records. A fresh Lean environment rechecked {kernel_count} compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.", "",
+        f"The supplied handoff contains {release_count} records. The separately registered successor adds {len(catalog) - release_count}, for {len(catalog)} indexed records. The active project has {len(records)} named Lean theorems mapped to {len(coverage)} records. A fresh Lean environment rechecked {kernel_count} compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.", "",
         "Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).",
-        "", "Two entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)", ""]
+        "", f"{len(principal)} entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)", ""]
     families = defaultdict(list)
     for record in catalog:
         families[record["id"].split(".")[0]].append(record)
@@ -151,6 +193,10 @@ def contract_index(catalog, scope, coverage, records, kernel_count):
                 f"[Written statement and proof, lines {lo}–{hi}]({src})"])
             if item["prerequisites"]:
                 lines.append("Registered prerequisites include " + ", ".join(item["prerequisites"]) + ".")
+            for bridge in bridges:
+                if cid in bridge["contract_ids"]:
+                    blo, bhi = bridge["lines"]
+                    lines.append(f"[Successor bridge and its remaining obligations](../{bridge['file']}?plain=1#L{blo}-L{bhi}).")
             if cid in coverage:
                 shown = [r for r in coverage[cid] if r["declaration"] in principal.get(cid, ())] or coverage[cid]
                 links = [f"[{r['declaration'].rsplit('.', 1)[-1]}](../{r['file']}#L{r['lines'][0]})" for r in shown]
@@ -173,7 +219,17 @@ def main():
     parser.add_argument("--log-dir", type=Path, default=ROOT / "verification",
                         help="directory containing axioms-and-kernel.log and lean-fixture.log")
     parser.add_argument("--write", action="store_true", help="write updated ledgers and the index")
+    parser.add_argument("--show", metavar="ID", help="print the exact source text of a release or successor record")
     args = parser.parse_args()
+    if args.show:
+        catalog, _ = load_catalog()
+        row = next((r for r in catalog if r["id"] == args.show), None)
+        if row is None:
+            parser.error(f"Unknown source record: {args.show}")
+        lo, hi = row["lines"]
+        print(f"{row['id']}: {row['title']}\n{row['file']}:{lo}-{hi}\nSHA256 {row['sha256']}\n")
+        print("\n".join(read(ROOT / row["file"]).splitlines()[lo - 1:hi]))
+        return
     outputs = assemble(read(args.log_dir / "axioms-and-kernel.log"), read(args.log_dir / "lean-fixture.log"))
     apply_outputs(outputs, args.write)
     print("Proof ledger, dependency edges and complete contract index agree with the transcripts.")

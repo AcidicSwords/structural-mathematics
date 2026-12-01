@@ -1,0 +1,2287 @@
+SpectralCertificates.span_invariant.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {A : Type u_3} [Semiring R]
+  [AddCommMonoid M] [Module R M] (T : A → M →ₗ[R] M) (S : Set M) (h : ∀ (a : A), ∀ x ∈ S, (T a) x ∈ Submodule.span R S)
+  (a : A) (x : M) : x ∈ Submodule.span R S → (T a) x ∈ Submodule.span R S
+'SpectralCertificates.span_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.run_mem.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {A : Type u_3} [Semiring R] [AddCommMonoid M]
+  [Module R M] (T : A → M →ₗ[R] M) (L : Submodule R M) (h : ∀ (a : A), ∀ x ∈ L, (T a) x ∈ L) (w : List A) (x : M)
+  (hx : x ∈ L) : SpectralCertificates.run T x w ∈ L
+'SpectralCertificates.run_mem' does not depend on any axioms
+SpectralCertificates.dimension_plateau (f : ℕ → ℕ) (r : ℕ) (hr : 0 < r) (hseed : 1 ≤ f 0) (hbound : ∀ i ≤ r, f i ≤ r)
+  (hmono : ∀ i < r, f i ≤ f (i + 1)) : ∃ i < r, f i = f (i + 1)
+'SpectralCertificates.dimension_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.inactive_cannot_win.{u_3} {A : Type u_3} {f p : A → ℚ} {i j : A} {g : ℚ} (hg : 0 < g)
+  (hgap : f i + g ≤ f j) (hpi : p i < g) (hpj : 0 ≤ p j) : f i + p i < f j + p j
+'SpectralCertificates.inactive_cannot_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.matching_bounds {lo hi x : ℚ} (hlo : lo ≤ x) (hhi : x ≤ hi) (heq : lo = hi) : x = lo
+'SpectralCertificates.matching_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.separates.{u_4} {X : Type u_4} (P : Set X) (a : X → ℚ) (b : ℚ) (q : X) (valid : ∀ x ∈ P, a x ≤ b)
+  (viol : b < a q) : q ∉ P
+'SpectralCertificates.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.convex_bound {a b c d t : ℚ} (ht : 0 ≤ t) (ht1 : t ≤ 1) (ha : a ≤ b) (hc : c ≤ d) :
+  t * a + (1 - t) * c ≤ t * b + (1 - t) * d
+'SpectralCertificates.convex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.block_violation {n j m a lam K ctx v : ℚ} (hj : 0 ≤ j) (hjmax : j ≤ m) (hv : v ≤ n * lam + K) :
+  ctx + (n + j) * a - v ≥ n * (a - lam) + ctx - K + min 0 (m * a)
+'SpectralCertificates.block_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.threshold_conserved {x y t e : ℚ} (he : t < e) (hxy : min x e ≤ y) (hyx : min y e ≤ x) :
+  t ≤ x ↔ t ≤ y
+'SpectralCertificates.threshold_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.rankOne_mul_entry.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [Fintype ι] [DecidableEq ι] [CommRing R]
+  (b c d e : ι → R) (i j : ι) :
+  (SpectralCertificates.rankOne b c * SpectralCertificates.rankOne d e) i j = (b i * ∑ k, c k * d k) * e j
+'SpectralCertificates.rankOne_mul_entry' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.potential_path.{u_1} {V : Type u_1} (W : V → V → ℚ) (z : V → ℚ)
+  (h : ∀ (a b : V), z b - z a ≤ W a b) (a : V) (l : List V) :
+  z (SpectralCertificates.pathEnd a l) - z a ≤ SpectralCertificates.pathWeight W a l
+'SpectralCertificates.potential_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.potential_cycle.{u_1} {V : Type u_1} (W : V → V → ℚ) (z : V → ℚ)
+  (h : ∀ (a b : V), z b - z a ≤ W a b) (a : V) (l : List V) (hend : SpectralCertificates.pathEnd a l = a) :
+  0 ≤ SpectralCertificates.pathWeight W a l
+'SpectralCertificates.potential_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.uniform_threshold {Q q m C M : ℚ} {d : ℕ} (hq : q ≤ Q) (hC : C ≤ ↑d * max 0 (Q - m))
+  (hM : Q + ↑d * max 0 (Q - m) ≤ M) : q + C ≤ M
+'SpectralCertificates.uniform_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.homogenize_scalar {a x b t : ℚ} (ht : t ≠ 0) : t * (a * (x / t) - b) = a * x - b * t
+'SpectralCertificates.homogenize_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.gap_survives {u y z e g : ℚ} (hg : u - y ≥ g) (he : 2 * e < g) (hz : u - e ≤ z) : y + e < z
+'SpectralCertificates.gap_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.return_factor.{u_1, u_2, u_3} {d : Type u_1} {r : Type u_2} [Fintype d] [Fintype r] {K : Type u_3}
+  [CommRing K] (B : Matrix d r K) (C D : Matrix r d K) (A : Matrix d d K) : B * C * A * (B * D) = B * (C * A * B) * D
+'SpectralCertificates.return_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.port_trace.{u_1, u_2, u_3} {d : Type u_1} {r : Type u_2} [Fintype d] [Fintype r] {K : Type u_3}
+  [CommRing K] (L : Matrix d d K) (P : Matrix d r K) (H : Matrix r r K) (Q : Matrix r d K) :
+  (L * P * H * Q).trace = (Q * L * P * H).trace
+'SpectralCertificates.port_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.probe_postcompose.{u_1, u_2, u_3, u_4, u_5} {a : Type u_1} {b : Type u_2} {c : Type u_3}
+  {k : Type u_4} [Fintype a] [Fintype b] [Fintype c] [Fintype k] {K : Type u_5} [CommRing K] (X : Matrix k a K)
+  (A A' : Matrix a b K) (B : Matrix b c K) (h : X * A = X * A') : X * (A * B) = X * (A' * B)
+'SpectralCertificates.probe_postcompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.product_forward.{u_1, u_2, u_3, u_4, u_5} {a : Type u_1} {b : Type u_2} {c : Type u_3}
+  {k : Type u_4} [Fintype a] [Fintype b] [Fintype c] [Fintype k] {K : Type u_5} [CommRing K] (S S' : Set (Matrix a b K))
+  (T T' : Set (Matrix b c K)) (hS : SpectralCertificates.Compression.ProbeEquiv S S')
+  (hT : SpectralCertificates.Compression.ProbeEquiv T T') (X : Matrix k a K) (Y : Matrix k c K)
+  (h : ∃ Z ∈ SpectralCertificates.Compression.rawProd S T, X * Z = Y) :
+  ∃ Z ∈ SpectralCertificates.Compression.rawProd S' T', X * Z = Y
+'SpectralCertificates.Compression.product_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.product_equiv.{u_1, u_2, u_3, u_4, u_5} {a : Type u_1} {b : Type u_2} {c : Type u_3}
+  {k : Type u_4} [Fintype a] [Fintype b] [Fintype c] [Fintype k] {K : Type u_5} [CommRing K] (S S' : Set (Matrix a b K))
+  (T T' : Set (Matrix b c K)) (hS : SpectralCertificates.Compression.ProbeEquiv S S')
+  (hT : SpectralCertificates.Compression.ProbeEquiv T T') :
+  SpectralCertificates.Compression.ProbeEquiv (SpectralCertificates.Compression.rawProd S T)
+    (SpectralCertificates.Compression.rawProd S' T')
+'SpectralCertificates.Compression.product_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.nonzero_convolution.{u_1} {F : Type u_1} [Field F] (u v : Polynomial F) (hu : u ≠ 0)
+  (hv : v ≠ 0) : u * v ≠ 0
+'SpectralCertificates.Compression.nonzero_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Horizon.run_append.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [Semiring R]
+  [AddCommMonoid M] [Module R M] (T : ι → M →ₗ[R] M) (x : M) (u v : List ι) :
+  SpectralCertificates.run T x (u ++ v) = SpectralCertificates.run T (SpectralCertificates.run T x u) v
+'SpectralCertificates.Horizon.run_append' does not depend on any axioms
+SpectralCertificates.Horizon.layer_mono.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [Semiring R]
+  [AddCommMonoid M] [Module R M] (T : ι → M →ₗ[R] M) (S : Set M) : Monotone (SpectralCertificates.Horizon.layer T S)
+'SpectralCertificates.Horizon.layer_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Horizon.step_mem.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [Semiring R]
+  [AddCommMonoid M] [Module R M] (T : ι → M →ₗ[R] M) (S : Set M) (n : ℕ) (a : ι) {x : M}
+  (hx : x ∈ SpectralCertificates.Horizon.layer T S n) : (T a) x ∈ SpectralCertificates.Horizon.layer T S (n + 1)
+'SpectralCertificates.Horizon.step_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Horizon.top_of_plateau.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [Semiring R]
+  [AddCommMonoid M] [Module R M] (T : ι → M →ₗ[R] M) (S : Set M) (n : ℕ)
+  (hGen : Submodule.span R (SpectralCertificates.Horizon.wordValues T S fun x => True) = ⊤)
+  (hEq : SpectralCertificates.Horizon.layer T S n = SpectralCertificates.Horizon.layer T S (n + 1)) :
+  SpectralCertificates.Horizon.layer T S n = ⊤
+'SpectralCertificates.Horizon.top_of_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Horizon.field_horizon.{u_1, u_2, u_3} {F : Type u_1} {V : Type u_2} {ι : Type u_3} [Field F]
+  [AddCommGroup V] [Module F V] [FiniteDimensional F V] (T : ι → V →ₗ[F] V) (S : Set V)
+  (hGen : Submodule.span F (SpectralCertificates.Horizon.wordValues T S fun x => True) = ⊤) :
+  SpectralCertificates.Horizon.layer T S (Module.finrank F V) = ⊤
+'SpectralCertificates.Horizon.field_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Horizon.local_horizon.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [CommRing R]
+  [IsLocalRing R] [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.Free R M] (T : ι → M →ₗ[R] M) (S : Set M)
+  (hGen : Submodule.span R (SpectralCertificates.Horizon.wordValues T S fun x => True) = ⊤) :
+  SpectralCertificates.Horizon.layer T S (Module.finrank R M) = ⊤
+'SpectralCertificates.Horizon.local_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeEquiv_iff_map_eq.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2}
+  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a]
+  (S T : Submodule O (Matrix a b K)) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k S T ↔
+    ∀ (X : Matrix k a K), Submodule.map (mulLeftLinearMap b O X) S = Submodule.map (mulLeftLinearMap b O X) T
+'SpectralCertificates.Compression.probeEquiv_iff_map_eq' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.Compression.probeEquiv_span.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] (S T : Set (Matrix a b K))
+  (h : SpectralCertificates.Compression.ProbeEquiv S T) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (Submodule.span O S) (Submodule.span O T)
+'SpectralCertificates.Compression.probeEquiv_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeEquiv_spanProduct.{u_1, u_2, u_3, u_4, u_5, u_6} {O : Type u_1} {K : Type u_2}
+  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {c : Type u_5} {k : Type u_6} [Fintype a]
+  [Fintype b] [Fintype c] [Fintype k] (S S' : Submodule O (Matrix a b K)) (T T' : Submodule O (Matrix b c K))
+  (hS : SpectralCertificates.Compression.ModuleProbeEquiv k S S')
+  (hT : SpectralCertificates.Compression.ModuleProbeEquiv k T T') :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (SpectralCertificates.Compression.spanProduct S T)
+    (SpectralCertificates.Compression.spanProduct S' T')
+'SpectralCertificates.Compression.probeEquiv_spanProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeEquiv_sup.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a]
+  (S S' T T' : Submodule O (Matrix a b K)) (hS : SpectralCertificates.Compression.ModuleProbeEquiv k S S')
+  (hT : SpectralCertificates.Compression.ModuleProbeEquiv k T T') :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (S ⊔ T) (S' ⊔ T')
+'SpectralCertificates.Compression.probeEquiv_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeEquiv_iSup.{u_1, u_2, u_3, u_4, u_6, u_7} {O : Type u_1} {K : Type u_2}
+  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] {ι : Type u_7}
+  (S T : ι → Submodule O (Matrix a b K))
+  (h : ∀ (i : ι), SpectralCertificates.Compression.ModuleProbeEquiv k (S i) (T i)) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (⨆ i, S i) (⨆ i, T i)
+'SpectralCertificates.Compression.probeEquiv_iSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.mem_probeHull.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] {S : Submodule O (Matrix a b K)}
+  {A : Matrix a b K} : A ∈ SpectralCertificates.Compression.probeHull k S ↔ ∀ (X : Matrix k a K), ∃ B ∈ S, X * B = X * A
+'SpectralCertificates.Compression.mem_probeHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.le_probeHull.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] (S : Submodule O (Matrix a b K)) :
+  S ≤ SpectralCertificates.Compression.probeHull k S
+'SpectralCertificates.Compression.le_probeHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeHull_equiv.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] (S : Submodule O (Matrix a b K)) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (SpectralCertificates.Compression.probeHull k S) S
+'SpectralCertificates.Compression.probeHull_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.le_probeHull_of_equiv.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2}
+  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a]
+  {S T : Submodule O (Matrix a b K)} (h : SpectralCertificates.Compression.ModuleProbeEquiv k T S) :
+  T ≤ SpectralCertificates.Compression.probeHull k S
+'SpectralCertificates.Compression.le_probeHull_of_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeHull_idem.{u_1, u_2, u_3, u_4, u_6} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] (S : Submodule O (Matrix a b K)) :
+  SpectralCertificates.Compression.probeHull k (SpectralCertificates.Compression.probeHull k S) =
+    SpectralCertificates.Compression.probeHull k S
+'SpectralCertificates.Compression.probeHull_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.probeHull_zeroRows.{u_1, u_2, u_3, u_4} {O : Type u_1} {K : Type u_2} [CommRing O]
+  [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} [Fintype a] (S : Submodule O (Matrix a b K)) :
+  SpectralCertificates.Compression.probeHull (Fin 0) S = ⊤
+'SpectralCertificates.Compression.probeHull_zeroRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.direct_context_of_words.{u_1, u_2, u_3, u_4, u_6, u_7} {O : Type u_1} {K : Type u_2}
+  [CommRing O] [CommRing K] [Algebra O K] {a : Type u_3} {b : Type u_4} {k : Type u_6} [Fintype a] {ι : Type u_7}
+  (T : ι → Matrix a a K) (B : Matrix a b K) (tags : Set (List ι)) (N : Submodule O (Matrix a b K))
+  (hTags : N = Submodule.span O (SpectralCertificates.Compression.wordReturn T B '' tags))
+  (hSeed : B ∈ SpectralCertificates.Compression.probeHull k N)
+  (hStep : ∀ (i : ι), ∀ A ∈ N, T i * A ∈ SpectralCertificates.Compression.probeHull k N) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k N
+    (Submodule.span O (Set.range (SpectralCertificates.Compression.wordReturn T B)))
+'SpectralCertificates.Compression.direct_context_of_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.variants_subset_actual.{u_1, u_2, u_3} {X : Type u_1} {J : Type u_2} [Ring X]
+  (O : Type u_3) [CommRing O] [Algebra O X] [Fintype J] (A : X) (E : J → X) :
+  SpectralCertificates.Switching.variants A E ⊆ SpectralCertificates.Switching.actual O A E
+'SpectralCertificates.Switching.variants_subset_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.letter_spans.{u_1, u_2, u_3} {X : Type u_1} {J : Type u_2} [Ring X] (O : Type u_3)
+  [CommRing O] [Algebra O X] [Fintype J] (A : X) (E : J → X) :
+  Submodule.span O (SpectralCertificates.Switching.actual O A E) =
+      Submodule.span O (SpectralCertificates.Switching.augmented A E) ∧
+    Submodule.span O (SpectralCertificates.Switching.variants A E) =
+      Submodule.span O (SpectralCertificates.Switching.augmented A E)
+'SpectralCertificates.Switching.letter_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.products_mono.{u_1, u_2} {α : Type u_1} {X : Type u_2} [Monoid X] {L L' : α → Set X}
+  (h : ∀ (a : α), L a ⊆ L' a) (w : List α) :
+  SpectralCertificates.Switching.products L w ⊆ SpectralCertificates.Switching.products L' w
+'SpectralCertificates.Switching.products_mono' does not depend on any axioms
+SpectralCertificates.Switching.products_finite.{u_1, u_2} {α : Type u_1} {X : Type u_2} [Monoid X] (L : α → Set X)
+  (h : ∀ (a : α), (L a).Finite) (w : List α) : (SpectralCertificates.Switching.products L w).Finite
+'SpectralCertificates.Switching.products_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.products_nonempty.{u_1, u_2} {α : Type u_1} {X : Type u_2} [Monoid X] (L : α → Set X)
+  (h : ∀ (a : α), (L a).Nonempty) (w : List α) : (SpectralCertificates.Switching.products L w).Nonempty
+'SpectralCertificates.Switching.products_nonempty' does not depend on any axioms
+SpectralCertificates.Switching.word_span_congr.{u_1, u_2, u_3} {α : Type u_1} {X : Type u_2} [Ring X] (O : Type u_3)
+  [CommRing O] [Algebra O X] {L L' : α → Set X} (h : ∀ (a : α), Submodule.span O (L a) = Submodule.span O (L' a))
+  (w : List α) :
+  Submodule.span O (SpectralCertificates.Switching.products L w) =
+    Submodule.span O (SpectralCertificates.Switching.products L' w)
+'SpectralCertificates.Switching.word_span_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.mem_integers.{u_1} {K : Type u_1} [Field K] (v : AddValuation K (WithTop ℚ)) (x : K) :
+  x ∈ SpectralCertificates.Switching.integers v ↔ 0 ≤ v x
+'SpectralCertificates.Switching.mem_integers' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.le_entryOrder_iff.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]
+  (v : AddValuation K (WithTop ℚ)) (t : WithTop ℚ) (M : Matrix d d K) :
+  t ≤ SpectralCertificates.Switching.entryOrder v M ↔ ∀ (i j : d), t ≤ v (M i j)
+'SpectralCertificates.Switching.le_entryOrder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.bounds_of_equal_spans.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]
+  (v : AddValuation K (WithTop ℚ)) {S T : Set (Matrix d d K)}
+  (h :
+    Submodule.span (↥(SpectralCertificates.Switching.integers v)) S =
+      Submodule.span (↥(SpectralCertificates.Switching.integers v)) T)
+  (t : WithTop ℚ) :
+  (∀ A ∈ S, t ≤ SpectralCertificates.Switching.entryOrder v A) ↔
+    ∀ A ∈ T, t ≤ SpectralCertificates.Switching.entryOrder v A
+'SpectralCertificates.Switching.bounds_of_equal_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.switching_minimum.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) {J : α → Type u_4} [(a : α) → Fintype (J a)]
+  (A : α → Matrix d d K) (E : (a : α) → J a → Matrix d d K) (w : List α) :
+  let G := SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.augmented (A a) (E a)) w;
+  let U := SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.variants (A a) (E a)) w;
+  let S :=
+    SpectralCertificates.Switching.products
+      (fun a => SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (A a) (E a)) w;
+  ∃ g ∈ G,
+    ∃ u ∈ U,
+      u ∈ S ∧
+        SpectralCertificates.Switching.entryOrder v g = SpectralCertificates.Switching.entryOrder v u ∧
+          (∀ x ∈ G, SpectralCertificates.Switching.entryOrder v g ≤ SpectralCertificates.Switching.entryOrder v x) ∧
+            ∀ x ∈ S, SpectralCertificates.Switching.entryOrder v u ≤ SpectralCertificates.Switching.entryOrder v x
+'SpectralCertificates.Switching.switching_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.tag_normalization.{u_1} {G : Type u_1} [Group G] (π p : G) (D : ℕ) (hp : π ^ D = p)
+  (M n : ℤ) : π ^ (-n) * p ^ M = π ^ (↑D * M - n)
+'SpectralCertificates.Switching.tag_normalization' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.Switching.rationalOrder_prime (p : ℕ) [Fact (Nat.Prime p)] :
+  (SpectralCertificates.Switching.rationalOrder p) ↑p = 1
+'SpectralCertificates.Switching.rationalOrder_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.unit_power_value.{u_1} {K : Type u_1} [Field K] (v : AddValuation K (WithTop ℚ)) (π : Kˣ)
+  (a : ℚ) (hπ : v ↑π = ↑a) (n : ℤ) : v ↑(π ^ n) = ↑(↑n * a)
+'SpectralCertificates.Switching.unit_power_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.parent_and_port_values.{u_1} {K : Type u_1} [Field K] (v : AddValuation K (WithTop ℚ))
+  (π p : Kˣ) (D : ℕ) (hD : D ≠ 0) (hp : π ^ D = p) (hπ : v ↑π = ↑(1 / ↑D)) (M n : ℤ) :
+  v ↑(π ^ (-n)) = ↑(-(↑n / ↑D)) ∧ v ↑(π ^ (-n) * p ^ M) = ↑(↑M - ↑n / ↑D)
+'SpectralCertificates.Switching.parent_and_port_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.entryOrder_eq_top.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]
+  (v : AddValuation K (WithTop ℚ)) (X : Matrix d d K) : SpectralCertificates.Switching.entryOrder v X = ⊤ ↔ X = 0
+'SpectralCertificates.Switching.entryOrder_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.scale_actual.{u_1, u_2, u_4} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]
+  [DecidableEq d] (v : AddValuation K (WithTop ℚ)) {J : Type u_4} [Fintype J] (s : K) (A : Matrix d d K)
+  (E : J → Matrix d d K) :
+  (fun X => s • X) '' SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) A E =
+    SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (s • A) fun j => s • E j
+'SpectralCertificates.Switching.scale_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.scale_products.{u_1, u_2, u_3} {K : Type u_1} {d : Type u_2} {α : Type u_3} [Field K]
+  [Fintype d] [DecidableEq d] (s : α → K) (L : α → Set (Matrix d d K)) (w : List α) :
+  SpectralCertificates.Switching.products (fun a => (fun X => s a • X) '' L a) w =
+    (fun X => (List.map s w).prod • X) '' SpectralCertificates.Switching.products L w
+'SpectralCertificates.Switching.scale_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.switching_minimum_between.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) {J : α → Type u_4}
+  [(a : α) → Fintype (J a)] (A : α → Matrix d d K) (E : (a : α) → J a → Matrix d d K) (L : α → Set (Matrix d d K))
+  (hSmall : ∀ (a : α), SpectralCertificates.Switching.variants (A a) (E a) ⊆ L a)
+  (hLarge :
+    ∀ (a : α), L a ⊆ SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (A a) (E a))
+  (w : List α) :
+  ∃ u ∈ SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.variants (A a) (E a)) w,
+    IsLeast (SpectralCertificates.Switching.entryOrder v '' SpectralCertificates.Switching.products L w)
+        (SpectralCertificates.Switching.entryOrder v u) ∧
+      IsLeast
+        (SpectralCertificates.Switching.entryOrder v ''
+          SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.augmented (A a) (E a)) w)
+        (SpectralCertificates.Switching.entryOrder v u)
+'SpectralCertificates.Switching.switching_minimum_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.restricted_between.{u_1, u_2, u_4, u_5} {K : Type u_1} {d : Type u_2} [Field K]
+  [Fintype d] [DecidableEq d] {R : Type u_4} {J : Type u_5} [CommRing R] [Fintype J] {v : AddValuation K (WithTop ℚ)}
+  (φ : R →+* ↥(SpectralCertificates.Switching.integers v)) (A : Matrix d d K) (E : J → Matrix d d K) :
+  SpectralCertificates.Switching.variants A E ⊆ SpectralCertificates.Switching.restrictedActual φ A E ∧
+    SpectralCertificates.Switching.restrictedActual φ A E ⊆
+      SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) A E
+'SpectralCertificates.Switching.restricted_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.scale_restricted.{u_1, u_2, u_4, u_5} {K : Type u_1} {d : Type u_2} [Field K]
+  {R : Type u_4} {J : Type u_5} [CommRing R] [Fintype J] {v : AddValuation K (WithTop ℚ)}
+  (φ : R →+* ↥(SpectralCertificates.Switching.integers v)) (s : K) (A : Matrix d d K) (E : J → Matrix d d K) :
+  (fun X => s • X) '' SpectralCertificates.Switching.restrictedActual φ A E =
+    SpectralCertificates.Switching.restrictedActual φ (s • A) fun j => s • E j
+'SpectralCertificates.Switching.scale_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.normalize_rankOne.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] (π p : Kˣ) (D : ℕ)
+  (hp : π ^ D = p) (n M : ℤ) (b c : d → K) :
+  ↑(π ^ (-n)) • ↑(p ^ M) • SpectralCertificates.rankOne b c = ↑(π ^ (↑D * M - n)) • SpectralCertificates.rankOne b c
+'SpectralCertificates.Switching.normalize_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.tagged_rankOne_minimum.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {d : Type u_2}
+  {α : Type u_3} [Field K] [Fintype d] [DecidableEq d] {R : Type u_4} [CommRing R] (v : AddValuation K (WithTop ℚ))
+  (φ : R →+* ↥(SpectralCertificates.Switching.integers v)) (π p : Kˣ) (D : ℕ) (hp : π ^ D = p) (n : α → ℤ)
+  {J : α → Type u_5} [(a : α) → Fintype (J a)] (T : α → Matrix d d K) (M : (a : α) → J a → ℤ)
+  (b c : (a : α) → J a → d → K) (w : List α) :
+  let s := fun a => ↑(π ^ (-n a));
+  let A := fun a => s a • T a;
+  let F := fun a j => ↑(π ^ (↑D * M a j - n a)) • SpectralCertificates.rankOne (b a j) (c a j);
+  let L := fun a =>
+    (fun X => s a • X) ''
+      SpectralCertificates.Switching.restrictedActual φ (T a) fun j =>
+        ↑(p ^ M a j) • SpectralCertificates.rankOne (b a j) (c a j);
+  ∃ u ∈ SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.variants (A a) (F a)) w,
+    IsLeast (SpectralCertificates.Switching.entryOrder v '' SpectralCertificates.Switching.products L w)
+        (SpectralCertificates.Switching.entryOrder v u) ∧
+      IsLeast
+        (SpectralCertificates.Switching.entryOrder v ''
+          SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.augmented (A a) (F a)) w)
+        (SpectralCertificates.Switching.entryOrder v u)
+'SpectralCertificates.Switching.tagged_rankOne_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.uniform_bounds_between.{u_1, u_2, u_3, u_4} {K : Type u_1} {d : Type u_2} {α : Type u_3}
+  [Field K] [Fintype d] [DecidableEq d] (v : AddValuation K (WithTop ℚ)) {J : α → Type u_4} [(a : α) → Fintype (J a)]
+  (A : α → Matrix d d K) (E : (a : α) → J a → Matrix d d K) (L : α → Set (Matrix d d K))
+  (hSmall : ∀ (a : α), SpectralCertificates.Switching.variants (A a) (E a) ⊆ L a)
+  (hLarge :
+    ∀ (a : α), L a ⊆ SpectralCertificates.Switching.actual (↥(SpectralCertificates.Switching.integers v)) (A a) (E a))
+  (t : List α → WithTop ℚ) :
+  (∀ (w : List α),
+      ∀ x ∈ SpectralCertificates.Switching.products L w, t w ≤ SpectralCertificates.Switching.entryOrder v x) ↔
+    ∀ (w : List α),
+      ∀ x ∈ SpectralCertificates.Switching.products (fun a => SpectralCertificates.Switching.augmented (A a) (E a)) w,
+        t w ≤ SpectralCertificates.Switching.entryOrder v x
+'SpectralCertificates.Switching.uniform_bounds_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.branch_replacement.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]
+  (v : AddValuation K (WithTop ℚ)) (L A E R : Matrix d d K) :
+  SpectralCertificates.Switching.entryOrder v (L * A * R) ≤ SpectralCertificates.Switching.entryOrder v (L * E * R) ∨
+    SpectralCertificates.Switching.entryOrder v (L * (A + E) * R) ≤
+      SpectralCertificates.Switching.entryOrder v (L * E * R)
+'SpectralCertificates.Switching.branch_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.replace_marked_word.{u_1, u_2} {K : Type u_1} {d : Type u_2} [Field K] [Fintype d]
+  [DecidableEq d] (v : AddValuation K (WithTop ℚ)) (w : List (Matrix d d K × Option (Matrix d d K)))
+  (L R : Matrix d d K) :
+  ∃ xs,
+    List.Forall₂ SpectralCertificates.Switching.actualMarked w xs ∧
+      SpectralCertificates.Switching.entryOrder v (L * xs.prod * R) ≤
+        SpectralCertificates.Switching.entryOrder v (L * (List.map SpectralCertificates.Switching.rawMarked w).prod * R)
+'SpectralCertificates.Switching.replace_marked_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Switching.tied_choice_breaker :
+  (∀ (z : ZMod 2), SpectralCertificates.Switching.tiedLetter z * SpectralCertificates.Switching.tiedLetter z = 0) ∧
+    SpectralCertificates.Switching.tiedLetter 1 * SpectralCertificates.Switching.tiedLetter 0 ≠ 0
+'SpectralCertificates.Switching.tied_choice_breaker' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.spanProduct_eq_map₂.{u_1, u_2, u_3, u_4, u_5} {O : Type u_1} {K : Type u_2}
+  {a : Type u_3} {b : Type u_4} {c : Type u_5} [CommRing O] [CommRing K] [Algebra O K] [Fintype b]
+  (S : Submodule O (Matrix a b K)) (T : Submodule O (Matrix b c K)) :
+  SpectralCertificates.Compression.spanProduct S T = Submodule.map₂ (mulLinearMap O) S T
+'SpectralCertificates.Compression.spanProduct_eq_map₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.spanProduct_span.{u_1, u_2, u_3, u_4, u_5} {O : Type u_1} {K : Type u_2} {a : Type u_3}
+  {b : Type u_4} {c : Type u_5} [CommRing O] [CommRing K] [Algebra O K] [Fintype b] (S : Set (Matrix a b K))
+  (T : Set (Matrix b c K)) :
+  SpectralCertificates.Compression.spanProduct (Submodule.span O S) (Submodule.span O T) =
+    Submodule.span O (SpectralCertificates.Compression.rawProd S T)
+'SpectralCertificates.Compression.spanProduct_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.rawProd_assoc.{u_2, u_3, u_4, u_5, u_6} {K : Type u_2} {a : Type u_3} {b : Type u_4}
+  {c : Type u_5} {d : Type u_6} [CommRing K] [Fintype b] [Fintype c] (S : Set (Matrix a b K)) (T : Set (Matrix b c K))
+  (U : Set (Matrix c d K)) :
+  SpectralCertificates.Compression.rawProd (SpectralCertificates.Compression.rawProd S T) U =
+    SpectralCertificates.Compression.rawProd S (SpectralCertificates.Compression.rawProd T U)
+'SpectralCertificates.Compression.rawProd_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.spanProduct_assoc.{u_1, u_2, u_3, u_4, u_5, u_6} {O : Type u_1} {K : Type u_2}
+  {a : Type u_3} {b : Type u_4} {c : Type u_5} {d : Type u_6} [CommRing O] [CommRing K] [Algebra O K] [Fintype b]
+  [Fintype c] (S : Submodule O (Matrix a b K)) (T : Submodule O (Matrix b c K)) (U : Submodule O (Matrix c d K)) :
+  SpectralCertificates.Compression.spanProduct (SpectralCertificates.Compression.spanProduct S T) U =
+    SpectralCertificates.Compression.spanProduct S (SpectralCertificates.Compression.spanProduct T U)
+'SpectralCertificates.Compression.spanProduct_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.spanProduct_iSup_left.{u_1, u_2, u_3, u_4, u_5, u_7} {O : Type u_1} {K : Type u_2}
+  {a : Type u_3} {b : Type u_4} {c : Type u_5} [CommRing O] [CommRing K] [Algebra O K] [Fintype b] {ι : Type u_7}
+  (S : ι → Submodule O (Matrix a b K)) (T : Submodule O (Matrix b c K)) :
+  SpectralCertificates.Compression.spanProduct (⨆ i, S i) T = ⨆ i, SpectralCertificates.Compression.spanProduct (S i) T
+'SpectralCertificates.Compression.spanProduct_iSup_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.spanProduct_iSup_right.{u_1, u_2, u_3, u_4, u_5, u_7} {O : Type u_1} {K : Type u_2}
+  {a : Type u_3} {b : Type u_4} {c : Type u_5} [CommRing O] [CommRing K] [Algebra O K] [Fintype b] {ι : Type u_7}
+  (S : Submodule O (Matrix a b K)) (T : ι → Submodule O (Matrix b c K)) :
+  SpectralCertificates.Compression.spanProduct S (⨆ i, T i) = ⨆ i, SpectralCertificates.Compression.spanProduct S (T i)
+'SpectralCertificates.Compression.spanProduct_iSup_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.spanProduct_one_left.{u_1, u_2, u_3, u_4} {O : Type u_1} {K : Type u_2} {a : Type u_3}
+  {b : Type u_4} [CommRing O] [CommRing K] [Algebra O K] [Fintype a] [DecidableEq a] (T : Submodule O (Matrix a b K)) :
+  SpectralCertificates.Compression.spanProduct 1 T = T
+'SpectralCertificates.Compression.spanProduct_one_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Compression.spanProduct_square.{u_1, u_2, u_3} {O : Type u_1} {K : Type u_2} {a : Type u_3}
+  [CommRing O] [CommRing K] [Algebra O K] [Fintype a] [DecidableEq a] (S T : Submodule O (Matrix a a K)) :
+  SpectralCertificates.Compression.spanProduct S T = S * T
+'SpectralCertificates.Compression.spanProduct_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Returns.marks_prefix.{u_1, u_2} {α : Type u_1} {J : Type u_2} (u : List α) (w : List (α ⊕ J)) :
+  SpectralCertificates.Returns.marks (List.map Sum.inl u ++ w) = SpectralCertificates.Returns.marks w
+'SpectralCertificates.Returns.marks_prefix' does not depend on any axioms
+SpectralCertificates.Returns.no_mark_split.{u_1, u_2} {α : Type u_1} {J : Type u_2} (w : List (α ⊕ J))
+  (h : SpectralCertificates.Returns.marks w = 0) : ∃ u, w = List.map Sum.inl u
+'SpectralCertificates.Returns.no_mark_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Returns.first_mark_split.{u_1, u_2} {α : Type u_1} {J : Type u_2} (w : List (α ⊕ J)) (n : ℕ)
+  (h : SpectralCertificates.Returns.marks w = n + 1) :
+  ∃ u j v, w = List.map Sum.inl u ++ Sum.inr j :: v ∧ SpectralCertificates.Returns.marks v = n
+'SpectralCertificates.Returns.first_mark_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Returns.scaled_factor.{u_2, u_3, u_4, u_5} {J : Type u_2} {K : Type u_3} {d : Type u_4}
+  {r : Type u_5} [CommRing K] [Fintype r] (B : Matrix d r K) (C : J → Matrix r d K) (s : K) (j : J) :
+  s • (B * C j) = B * s • C j
+'SpectralCertificates.Returns.scaled_factor' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.Returns.value_prefix.{u_1, u_2, u_3, u_4, u_5} {α : Type u_1} {J : Type u_2} {K : Type u_3}
+  {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r] (T : α → Matrix d d K)
+  (B : Matrix d r K) (C : J → Matrix r d K) (u : List α) (w : List (α ⊕ J)) :
+  SpectralCertificates.Returns.wordValue (SpectralCertificates.Returns.letter T B C) (List.map Sum.inl u ++ w) =
+    SpectralCertificates.Returns.wordValue T u *
+      SpectralCertificates.Returns.wordValue (SpectralCertificates.Returns.letter T B C) w
+'SpectralCertificates.Returns.value_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Returns.exactSet_zero.{u_1, u_2, u_3, u_4, u_5} {α : Type u_1} {J : Type u_2} {K : Type u_3}
+  {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r] (T : α → Matrix d d K)
+  (B : Matrix d r K) (C : J → Matrix r d K) :
+  SpectralCertificates.Returns.exactSet T B C 0 = SpectralCertificates.Returns.nominalSet T
+'SpectralCertificates.Returns.exactSet_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Returns.exactSet_succ.{u_1, u_2, u_3, u_4, u_5} {α : Type u_1} {J : Type u_2} {K : Type u_3}
+  {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r] (T : α → Matrix d d K)
+  (B : Matrix d r K) (C : J → Matrix r d K) (n : ℕ) :
+  SpectralCertificates.Returns.exactSet T B C (n + 1) =
+    SpectralCertificates.Compression.rawProd
+      (SpectralCertificates.Compression.rawProd (SpectralCertificates.Returns.nominalSet T) {B})
+      (SpectralCertificates.Compression.rawProd (Set.range C) (SpectralCertificates.Returns.exactSet T B C n))
+'SpectralCertificates.Returns.exactSet_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Returns.exactModule_zero.{u_1, u_2, u_3, u_4, u_5, u_6} {α : Type u_1} {J : Type u_2}
+  {K : Type u_3} {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r]
+  (T : α → Matrix d d K) (B : Matrix d r K) (C : J → Matrix r d K) (O : Type u_6) [CommRing O] [Algebra O K] :
+  SpectralCertificates.Returns.exactModule T B C O 0 = SpectralCertificates.Returns.nominal T O
+'SpectralCertificates.Returns.exactModule_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Returns.exactModule_succ.{u_1, u_2, u_3, u_4, u_5, u_6} {α : Type u_1} {J : Type u_2}
+  {K : Type u_3} {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r]
+  (T : α → Matrix d d K) (B : Matrix d r K) (C : J → Matrix r d K) (O : Type u_6) [CommRing O] [Algebra O K] (n : ℕ) :
+  SpectralCertificates.Returns.exactModule T B C O (n + 1) =
+    SpectralCertificates.Compression.spanProduct (SpectralCertificates.Returns.prefixModule T B O)
+      (SpectralCertificates.Returns.tailModule T B C O n)
+'SpectralCertificates.Returns.exactModule_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Returns.tailModule_power.{u_1, u_2, u_3, u_4, u_5, u_6} {α : Type u_1} {J : Type u_2}
+  {K : Type u_3} {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r]
+  (T : α → Matrix d d K) (B : Matrix d r K) (C : J → Matrix r d K) (O : Type u_6) [CommRing O] [Algebra O K]
+  [DecidableEq r] (n : ℕ) :
+  SpectralCertificates.Returns.tailModule T B C O n =
+    SpectralCertificates.Compression.spanProduct (SpectralCertificates.Returns.returnModule T B C O ^ n)
+      (SpectralCertificates.Returns.suffixModule T C O)
+'SpectralCertificates.Returns.tailModule_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Returns.marked_word_module.{u_1, u_2, u_3, u_4, u_5, u_6} {α : Type u_1} {J : Type u_2}
+  {K : Type u_3} {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r]
+  (T : α → Matrix d d K) (B : Matrix d r K) (C : J → Matrix r d K) (O : Type u_6) [CommRing O] [Algebra O K]
+  [DecidableEq r] (n : ℕ) :
+  SpectralCertificates.Returns.exactModule T B C O (n + 1) =
+    SpectralCertificates.Compression.spanProduct
+      (SpectralCertificates.Compression.spanProduct (SpectralCertificates.Returns.prefixModule T B O)
+        (SpectralCertificates.Returns.returnModule T B C O ^ n))
+      (SpectralCertificates.Returns.suffixModule T C O)
+'SpectralCertificates.Returns.marked_word_module' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Returns.all_word_module.{u_1, u_2, u_3, u_4, u_5, u_6} {α : Type u_1} {J : Type u_2} {K : Type u_3}
+  {d : Type u_4} {r : Type u_5} [CommRing K] [Fintype d] [DecidableEq d] [Fintype r] (T : α → Matrix d d K)
+  (B : Matrix d r K) (C : J → Matrix r d K) (O : Type u_6) [CommRing O] [Algebra O K] [DecidableEq r] :
+  Submodule.span O (Set.range (SpectralCertificates.Returns.wordValue (SpectralCertificates.Returns.letter T B C))) =
+    SpectralCertificates.Returns.nominal T O ⊔
+      SpectralCertificates.Compression.spanProduct
+        (SpectralCertificates.Compression.spanProduct (SpectralCertificates.Returns.prefixModule T B O)
+          (⨆ n, SpectralCertificates.Returns.returnModule T B C O ^ n))
+        (SpectralCertificates.Returns.suffixModule T C O)
+'SpectralCertificates.Returns.all_word_module' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Historical.no_path_mass (m : ℕ) : ¬∃ w ≤ 1 / (↑m + 2), 1 / (↑m + 1) ≤ w
+'SpectralCertificates.Historical.no_path_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Historical.pathGain_curve (m : ℕ) (t : ℚ) (ht : 0 < t) :
+  SpectralCertificates.Historical.pathGain (m + 1) (t ^ (m + 1)) (t ^ (m + 2)) = 1 / (2 * t)
+'SpectralCertificates.Historical.pathGain_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Historical.pathGain_unbounded (m : ℕ) (B ε : ℚ) (hB : 0 ≤ B) (hε : 0 < ε) :
+  ∃ t, 0 < t ∧ t < ε ∧ B < SpectralCertificates.Historical.pathGain (m + 1) (t ^ (m + 1)) (t ^ (m + 2))
+'SpectralCertificates.Historical.pathGain_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Historical.restore_signed_cost.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V]
+  (cost : V → E → ℚ) (off : V → ℚ) (choose : V → E) :
+  SpectralCertificates.Historical.selectionCost (fun i e => cost i e - off i) choose + ∑ i, off i =
+    SpectralCertificates.Historical.selectionCost cost choose
+'SpectralCertificates.Historical.restore_signed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Historical.signed_gap_invariant.{u_1, u_2} {V : Type u_1} {E : Type u_2} [Fintype V]
+  (cost : V → E → ℚ) (off : V → ℚ) (f g : V → E) :
+  SpectralCertificates.Historical.selectionCost (fun i e => cost i e - off i) f -
+      SpectralCertificates.Historical.selectionCost (fun i e => cost i e - off i) g =
+    SpectralCertificates.Historical.selectionCost cost f - SpectralCertificates.Historical.selectionCost cost g
+'SpectralCertificates.Historical.signed_gap_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Historical.involution_breaker :
+  let P := !![1, 0; 0, -1];
+  let S := !![0, 1; 1, 0];
+  P * P = 1 ∧ P * S * P = -S ∧ S.det = -1
+'SpectralCertificates.Historical.involution_breaker' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Observation.equivalent_iff_behavior_eq.{u, v, w} {X : Type u} {A : Type v} {Y : Type w}
+  (T : A → X → X) (q : X → Y) (x y : X) :
+  SpectralCertificates.Observation.Equivalent T q x y ↔
+    SpectralCertificates.Observation.behavior T q x = SpectralCertificates.Observation.behavior T q y
+'SpectralCertificates.Observation.equivalent_iff_behavior_eq' depends on axioms: [Quot.sound]
+SpectralCertificates.Observation.run_append.{u, v} {X : Type u} {A : Type v} (T : A → X → X) (x : X) (u v : List A) :
+  SpectralCertificates.Observation.run T x (u ++ v) =
+    SpectralCertificates.Observation.run T (SpectralCertificates.Observation.run T x u) v
+'SpectralCertificates.Observation.run_append' does not depend on any axioms
+SpectralCertificates.Observation.equivalent_step.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)
+  (q : X → Y) {x y : X} (h : SpectralCertificates.Observation.Equivalent T q x y) (a : A) :
+  SpectralCertificates.Observation.Equivalent T q (T a x) (T a y)
+'SpectralCertificates.Observation.equivalent_step' does not depend on any axioms
+SpectralCertificates.Observation.stable_relation_sound.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)
+  (q : X → Y) (R : X → X → Prop) (hObs : ∀ (x y : X), R x y → q x = q y)
+  (hStep : ∀ (a : A) (x y : X), R x y → R (T a x) (T a y)) {x y : X} (h : R x y) :
+  SpectralCertificates.Observation.Equivalent T q x y
+'SpectralCertificates.Observation.stable_relation_sound' does not depend on any axioms
+SpectralCertificates.Observation.equivalent_unfold.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)
+  (q : X → Y) (x y : X) :
+  SpectralCertificates.Observation.Equivalent T q x y ↔
+    q x = q y ∧ ∀ (a : A), SpectralCertificates.Observation.Equivalent T q (T a x) (T a y)
+'SpectralCertificates.Observation.equivalent_unfold' does not depend on any axioms
+SpectralCertificates.Observation.realization_run.{u, v, w, z} {X : Type u} {A : Type v} {Y : Type w} {M : Type z}
+  (T : A → X → X) (q : X → Y) (r : SpectralCertificates.Observation.Realization T q M) (x : X) (w : List A) :
+  r.encode (SpectralCertificates.Observation.run T x w) = SpectralCertificates.Observation.run r.step (r.encode x) w
+'SpectralCertificates.Observation.realization_run' does not depend on any axioms
+SpectralCertificates.Observation.realization_kernel_sound.{u, v, w, z} {X : Type u} {A : Type v} {Y : Type w}
+  {M : Type z} (T : A → X → X) (q : X → Y) (r : SpectralCertificates.Observation.Realization T q M) {x y : X}
+  (h : r.encode x = r.encode y) : SpectralCertificates.Observation.Equivalent T q x y
+'SpectralCertificates.Observation.realization_kernel_sound' does not depend on any axioms
+SpectralCertificates.Observation.realization_behavior.{u, v, w, z} {X : Type u} {A : Type v} {Y : Type w} {M : Type z}
+  (T : A → X → X) (q : X → Y) (r : SpectralCertificates.Observation.Realization T q M) (x : X) :
+  SpectralCertificates.Observation.behavior T q x =
+    SpectralCertificates.Observation.behavior r.step r.output (r.encode x)
+'SpectralCertificates.Observation.realization_behavior' depends on axioms: [Quot.sound]
+SpectralCertificates.Observation.canonicalFactor_surjective.{u, v, w, z} {X : Type u} {A : Type v} {Y : Type w}
+  {M : Type z} (T : A → X → X) (q : X → Y) (r : SpectralCertificates.Observation.Realization T q M) :
+  Function.Surjective (SpectralCertificates.Observation.canonicalFactor T q r)
+'SpectralCertificates.Observation.canonicalFactor_surjective' depends on axioms: [Quot.sound]
+SpectralCertificates.Observation.canonicalFactor_unique.{u, v, w, z} {X : Type u} {A : Type v} {Y : Type w} {M : Type z}
+  (T : A → X → X) (q : X → Y) (r : SpectralCertificates.Observation.Realization T q M)
+  (g : ↑(Set.range r.encode) → ↑(Set.range (SpectralCertificates.Observation.behavior T q)))
+  (hg : ∀ (x : X), g ⟨r.encode x, ⋯⟩ = ⟨SpectralCertificates.Observation.behavior T q x, ⋯⟩) :
+  g = SpectralCertificates.Observation.canonicalFactor T q r
+'SpectralCertificates.Observation.canonicalFactor_unique' depends on axioms: [Quot.sound]
+SpectralCertificates.Observation.canonical_card_le.{u, v, w, z} {X : Type u} {A : Type v} {Y : Type w} {M : Type z}
+  [Finite M] (T : A → X → X) (q : X → Y) (r : SpectralCertificates.Observation.Realization T q M) :
+  Nat.card ↑(Set.range (SpectralCertificates.Observation.behavior T q)) ≤ Nat.card ↑(Set.range r.encode)
+'SpectralCertificates.Observation.canonical_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Observation.finite_realization_iff.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)
+  (q : X → Y) :
+  (∃ M, ∃ (_ : Finite M), Nonempty (SpectralCertificates.Observation.Realization T q M)) ↔
+    (Set.range (SpectralCertificates.Observation.behavior T q)).Finite
+'SpectralCertificates.Observation.finite_realization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Observation.prefix_mono.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)
+  (q : X → Y) {m n : ℕ} (hmn : m ≤ n) {x y : X} (h : SpectralCertificates.Observation.PrefixEq T q n x y) :
+  SpectralCertificates.Observation.PrefixEq T q m x y
+'SpectralCertificates.Observation.prefix_mono' does not depend on any axioms
+SpectralCertificates.Observation.prefix_succ.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)
+  (q : X → Y) (n : ℕ) (x y : X) :
+  SpectralCertificates.Observation.PrefixEq T q (n + 1) x y ↔
+    q x = q y ∧ ∀ (a : A), SpectralCertificates.Observation.PrefixEq T q n (T a x) (T a y)
+'SpectralCertificates.Observation.prefix_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Observation.plateau_exact.{u, v, w} {X : Type u} {A : Type v} {Y : Type w} (T : A → X → X)
+  (q : X → Y) (n : ℕ)
+  (hPlateau :
+    ∀ (x y : X),
+      SpectralCertificates.Observation.PrefixEq T q n x y ↔ SpectralCertificates.Observation.PrefixEq T q (n + 1) x y)
+  (x y : X) : SpectralCertificates.Observation.PrefixEq T q n x y ↔ SpectralCertificates.Observation.Equivalent T q x y
+'SpectralCertificates.Observation.plateau_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Observation.stream_behavior.{w} {Y : Type w} (s : ℕ → Y) (w : List Unit) :
+  SpectralCertificates.Observation.behavior SpectralCertificates.Observation.streamStep
+      SpectralCertificates.Observation.streamHead s w =
+    s w.length
+'SpectralCertificates.Observation.stream_behavior' does not depend on any axioms
+SpectralCertificates.Observation.stream_equivalent_iff.{w} {Y : Type w} (s t : ℕ → Y) :
+  SpectralCertificates.Observation.Equivalent SpectralCertificates.Observation.streamStep
+      SpectralCertificates.Observation.streamHead s t ↔
+    s = t
+'SpectralCertificates.Observation.stream_equivalent_iff' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.Observation.stream_prefix_iff.{w} {Y : Type w} (s t : ℕ → Y) (n : ℕ) :
+  SpectralCertificates.Observation.PrefixEq SpectralCertificates.Observation.streamStep
+      SpectralCertificates.Observation.streamHead n s t ↔
+    ∀ i ≤ n, s i = t i
+'SpectralCertificates.Observation.stream_prefix_iff' depends on axioms: [propext]
+SpectralCertificates.Observation.no_uniform_stream_horizon (n : ℕ) :
+  ∃ s t,
+    SpectralCertificates.Observation.PrefixEq SpectralCertificates.Observation.streamStep
+        SpectralCertificates.Observation.streamHead n s t ∧
+      ¬SpectralCertificates.Observation.Equivalent SpectralCertificates.Observation.streamStep
+          SpectralCertificates.Observation.streamHead s t
+'SpectralCertificates.Observation.no_uniform_stream_horizon' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ObservableSpan.agreesModulo_iff_span_le.{u_1, u_2} {R : Type u_1} {V : Type u_2} [CommRing R]
+  [AddCommGroup V] [Module R V] (I : Ideal R) (F : Set (V →ₗ[R] R)) (x y : V) :
+  SpectralCertificates.ObservableSpan.AgreesModulo I F x y ↔
+    Submodule.span R F ≤ SpectralCertificates.ObservableSpan.agreementModule I x y
+'SpectralCertificates.ObservableSpan.agreesModulo_iff_span_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ObservableSpan.uniform_ideal_transfer.{u_1, u_2} {R : Type u_1} {V : Type u_2} [CommRing R]
+  [AddCommGroup V] [Module R V] (F G : Set (V →ₗ[R] R)) (h : Submodule.span R F = Submodule.span R G) (I : Ideal R)
+  (x y : V) :
+  SpectralCertificates.ObservableSpan.AgreesModulo I F x y ↔ SpectralCertificates.ObservableSpan.AgreesModulo I G x y
+'SpectralCertificates.ObservableSpan.uniform_ideal_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ObservableSpan.agreesModulo_zero.{u_1, u_2} {R : Type u_1} {V : Type u_2} [CommRing R]
+  [AddCommGroup V] [Module R V] (F : Set (V →ₗ[R] R)) (x y : V) :
+  SpectralCertificates.ObservableSpan.AgreesModulo ⊥ F x y ↔ ∀ f ∈ F, f x = f y
+'SpectralCertificates.ObservableSpan.agreesModulo_zero' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ObservableSpan.run_sub.{u_1, u_2, u_3} {R : Type u_1} {V : Type u_2} [CommRing R] [AddCommGroup V]
+  [Module R V] {A : Type u_3} (T : A → V →ₗ[R] V) (w : List A) (x y : V) :
+  SpectralCertificates.run T (x - y) w = SpectralCertificates.run T x w - SpectralCertificates.run T y w
+'SpectralCertificates.ObservableSpan.run_sub' depends on axioms: [propext]
+SpectralCertificates.ObservableSpan.interpreted_run.{u_1, u_2, u_3, u_4} {R : Type u_1} {V : Type u_2} {D : Type u_3}
+  {A : Type u_4} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup D] [Module R D] (T : A → V →ₗ[R] V)
+  (U : A → D →ₗ[R] D) (interpret : D →ₗ[R] V →ₗ[R] R)
+  (hPull : ∀ (a : A) (f : D), interpret ((U a) f) = interpret f ∘ₗ T a) (f : D) (w : List A) (x : V) :
+  (interpret (SpectralCertificates.run U f w)) x = (interpret f) (SpectralCertificates.run T x w.reverse)
+'SpectralCertificates.ObservableSpan.interpreted_run' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ObservableSpan.agrees_detectorWords_iff_future.{u_1, u_2, u_3, u_4} {R : Type u_1} {V : Type u_2}
+  {D : Type u_3} {A : Type u_4} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup D] [Module R D]
+  (T : A → V →ₗ[R] V) (U : A → D →ₗ[R] D) (seeds : Set D) (interpret : D →ₗ[R] V →ₗ[R] R)
+  (hPull : ∀ (a : A) (f : D), interpret ((U a) f) = interpret f ∘ₗ T a) (P : List A → Prop)
+  (hP : ∀ (w : List A), P w.reverse ↔ P w) (I : Ideal R) (x y : V) :
+  SpectralCertificates.ObservableSpan.AgreesModulo I
+      (SpectralCertificates.ObservableSpan.detectorWords U seeds interpret P) x y ↔
+    ∀ f ∈ seeds,
+      ∀ (w : List A),
+        P w → (interpret f) (SpectralCertificates.run T x w) - (interpret f) (SpectralCertificates.run T y w) ∈ I
+'SpectralCertificates.ObservableSpan.agrees_detectorWords_iff_future' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ObservableSpan.short_detector_span.{u_1, u_2, u_3, u_4} {R : Type u_1} {V : Type u_2}
+  {D : Type u_3} {A : Type u_4} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup D] [Module R D] [IsLocalRing R]
+  [Module.Finite R D] [Module.Free R D] (U : A → D →ₗ[R] D) (seeds : Set D) (interpret : D →ₗ[R] V →ₗ[R] R)
+  (hGen : Submodule.span R (SpectralCertificates.Horizon.wordValues U seeds fun x => True) = ⊤) :
+  Submodule.span R
+      (SpectralCertificates.ObservableSpan.detectorWords U seeds interpret fun w => w.length < Module.finrank R D) =
+    Submodule.span R (SpectralCertificates.ObservableSpan.detectorWords U seeds interpret fun x => True)
+'SpectralCertificates.ObservableSpan.short_detector_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ObservableSpan.uniform_horizon.{u_1, u_2, u_3, u_4} {R : Type u_1} {V : Type u_2} {D : Type u_3}
+  {A : Type u_4} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup D] [Module R D] [IsLocalRing R]
+  [Module.Finite R D] [Module.Free R D] (U : A → D →ₗ[R] D) (seeds : Set D) (interpret : D →ₗ[R] V →ₗ[R] R)
+  (hGen : Submodule.span R (SpectralCertificates.Horizon.wordValues U seeds fun x => True) = ⊤) (I : Ideal R)
+  (x y : V) :
+  SpectralCertificates.ObservableSpan.AgreesModulo I
+      (SpectralCertificates.ObservableSpan.detectorWords U seeds interpret fun w => w.length < Module.finrank R D) x y ↔
+    SpectralCertificates.ObservableSpan.AgreesModulo I
+      (SpectralCertificates.ObservableSpan.detectorWords U seeds interpret fun x => True) x y
+'SpectralCertificates.ObservableSpan.uniform_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ObservableSpan.uniform_future_horizon.{u_1, u_2, u_3, u_4} {R : Type u_1} {V : Type u_2}
+  {D : Type u_3} {A : Type u_4} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup D] [Module R D] [IsLocalRing R]
+  [Module.Finite R D] [Module.Free R D] (T : A → V →ₗ[R] V) (U : A → D →ₗ[R] D) (seeds : Set D)
+  (interpret : D →ₗ[R] V →ₗ[R] R) (hPull : ∀ (a : A) (f : D), interpret ((U a) f) = interpret f ∘ₗ T a)
+  (hGen : Submodule.span R (SpectralCertificates.Horizon.wordValues U seeds fun x => True) = ⊤) (I : Ideal R)
+  (x y : V) :
+  (∀ f ∈ seeds,
+      ∀ (w : List A),
+        w.length < Module.finrank R D →
+          (interpret f) (SpectralCertificates.run T x w) - (interpret f) (SpectralCertificates.run T y w) ∈ I) ↔
+    ∀ f ∈ seeds,
+      ∀ (w : List A),
+        (interpret f) (SpectralCertificates.run T x w) - (interpret f) (SpectralCertificates.run T y w) ∈ I
+'SpectralCertificates.ObservableSpan.uniform_future_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ObservationBarrier.boundedObservation_prim :
+  Primrec fun a => SpectralCertificates.ObservationBarrier.boundedObservation a.1.2 a.2 a.1.1
+'SpectralCertificates.ObservationBarrier.boundedObservation_prim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ObservationBarrier.boundedObservation_false_iff (c : Nat.Partrec.Code) (input budget : ℕ) :
+  SpectralCertificates.ObservationBarrier.boundedObservation c input budget = false ↔
+    Nat.Partrec.Code.evaln budget c input = none
+'SpectralCertificates.ObservationBarrier.boundedObservation_false_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ObservationBarrier.all_none_iff_not_dom (c : Nat.Partrec.Code) (input : ℕ) :
+  (∀ (budget : ℕ), Nat.Partrec.Code.evaln budget c input = none) ↔ ¬(c.eval input).Dom
+'SpectralCertificates.ObservationBarrier.all_none_iff_not_dom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ObservationBarrier.all_false_iff_not_dom (c : Nat.Partrec.Code) (input : ℕ) :
+  (∀ (budget : ℕ), SpectralCertificates.ObservationBarrier.boundedObservation c input budget = false) ↔
+    ¬(c.eval input).Dom
+'SpectralCertificates.ObservationBarrier.all_false_iff_not_dom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ObservationBarrier.boundedObservation_persistent (c : Nat.Partrec.Code) (input : ℕ) {m n : ℕ}
+  (hmn : m ≤ n) (hm : SpectralCertificates.ObservationBarrier.boundedObservation c input m = true) :
+  SpectralCertificates.ObservationBarrier.boundedObservation c input n = true
+'SpectralCertificates.ObservationBarrier.boundedObservation_persistent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ObservationBarrier.boundedObservation_eventually_constant (c : Nat.Partrec.Code) (input : ℕ) :
+  ∃ output budget, ∀ (n : ℕ), budget ≤ n → SpectralCertificates.ObservationBarrier.boundedObservation c input n = output
+'SpectralCertificates.ObservationBarrier.boundedObservation_eventually_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ObservationBarrier.not_computable_all_none (input : ℕ) :
+  ¬ComputablePred fun c => ∀ (budget : ℕ), Nat.Partrec.Code.evaln budget c input = none
+'SpectralCertificates.ObservationBarrier.not_computable_all_none' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ObservationBarrier.not_computable_all_false (input : ℕ) :
+  ¬ComputablePred fun c =>
+      ∀ (budget : ℕ), SpectralCertificates.ObservationBarrier.boundedObservation c input budget = false
+'SpectralCertificates.ObservationBarrier.not_computable_all_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.Separation.mem_span_iff_scalar_images.{u_1, u_2, u_3, u_4} {R : Type u_1} {K : Type u_2}
+  {V : Type u_3} {ι : Type u_4} [CommRing R] [Field K] [Algebra R K] [NoZeroSMulDivisors R K] [AddCommGroup V]
+  [Module R V] [Module K V] [IsScalarTower R K V] (b : ι → V) (hb : LinearIndependent K b) (x : V) :
+  x ∈ Submodule.span R (Set.range b) ↔ ∀ (f : V →ₗ[K] K), ∃ y ∈ Submodule.span R (Set.range b), f y = f x
+'SpectralCertificates.Separation.mem_span_iff_scalar_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Separation.mem_iff_scalar_images.{u_1, u_2, u_3} {R : Type u_1} {K : Type u_2} {V : Type u_3}
+  [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K] [Algebra R K] [IsFractionRing R K] [AddCommGroup V]
+  [Module R V] [Module K V] [IsScalarTower R K V] (M : Submodule R V) (hM : M.FG) (x : V) :
+  x ∈ M ↔ ∀ (f : V →ₗ[K] K), ∃ y ∈ M, f y = f x
+'SpectralCertificates.Separation.mem_iff_scalar_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Separation.exists_scalar_separator.{u_1, u_2, u_3} {R : Type u_1} {K : Type u_2} {V : Type u_3}
+  [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K] [Algebra R K] [IsFractionRing R K] [AddCommGroup V]
+  [Module R V] [Module K V] [IsScalarTower R K V] (M : Submodule R V) (hM : M.FG) {x : V} (hx : x ∉ M) :
+  ∃ f, ∀ y ∈ M, f y ≠ f x
+'SpectralCertificates.Separation.exists_scalar_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Separation.eq_iff_scalar_images.{u_1, u_2, u_3} {R : Type u_1} {K : Type u_2} {V : Type u_3}
+  [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K] [Algebra R K] [IsFractionRing R K] [AddCommGroup V]
+  [Module R V] [Module K V] [IsScalarTower R K V] (M N : Submodule R V) (hM : M.FG) (hN : N.FG) :
+  M = N ↔ ∀ (f : V →ₗ[K] K), ⇑f '' ↑M = ⇑f '' ↑N
+'SpectralCertificates.Separation.eq_iff_scalar_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Separation.exists_matrix_trace.{u_1, u_3, u_4} {K : Type u_1} {b : Type u_3} {k : Type u_4}
+  [Field K] [Fintype b] [Fintype k] (f : Matrix k b K →ₗ[K] K) : ∃ Y, ∀ (Z : Matrix k b K), f Z = (Y * Z).trace
+'SpectralCertificates.Separation.exists_matrix_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Separation.mem_probeHull_iff_scalar_images.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {K : Type u_2}
+  {a : Type u_3} {b : Type u_4} {k : Type u_5} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K]
+  [Algebra R K] [IsFractionRing R K] [Fintype a] (S : Submodule R (Matrix a b K)) (hS : S.FG) (A : Matrix a b K) :
+  A ∈ SpectralCertificates.Compression.probeHull k S ↔
+    ∀ (X : Matrix k a K) (f : Matrix k b K →ₗ[K] K), ∃ B ∈ S, f (X * B) = f (X * A)
+'SpectralCertificates.Separation.mem_probeHull_iff_scalar_images' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.Separation.mem_probeHull_iff_factored_trace.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {K : Type u_2}
+  {a : Type u_3} {b : Type u_4} {k : Type u_5} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K]
+  [Algebra R K] [IsFractionRing R K] [Fintype a] [Fintype b] [Fintype k] (S : Submodule R (Matrix a b K)) (hS : S.FG)
+  (A : Matrix a b K) :
+  A ∈ SpectralCertificates.Compression.probeHull k S ↔
+    ∀ (X : Matrix k a K) (Y : Matrix b k K), ∃ B ∈ S, (Y * X * B).trace = (Y * X * A).trace
+'SpectralCertificates.Separation.mem_probeHull_iff_factored_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.Separation.probeEquiv_iff_factored_trace_images.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1}
+  {K : Type u_2} {a : Type u_3} {b : Type u_4} {k : Type u_5} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+  [Field K] [Algebra R K] [IsFractionRing R K] [Fintype a] [Fintype b] [Fintype k] (S T : Submodule R (Matrix a b K))
+  (hS : S.FG) (hT : T.FG) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k S T ↔
+    ∀ (X : Matrix k a K) (Y : Matrix b k K) (z : K), (∃ A ∈ S, (Y * X * A).trace = z) ↔ ∃ A ∈ T, (Y * X * A).trace = z
+'SpectralCertificates.Separation.probeEquiv_iff_factored_trace_images' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.Separation.scalar_image_iff_valuation.{u_1, u_2, u_3} {K : Type u_1} {V : Type u_2} {Γ : Type u_3}
+  [Field K] [LinearOrderedCommGroupWithZero Γ] [AddCommGroup V] [Module K V] (v : Valuation K Γ)
+  [Module (↥v.valuationSubring) V] [IsScalarTower (↥v.valuationSubring) K V] (M : Submodule (↥v.valuationSubring) V)
+  (f : V →ₗ[K] K) (x : V) : (∃ y ∈ M, f y = f x) ↔ ∃ y ∈ M, v (f x) ≤ v (f y)
+'SpectralCertificates.Separation.scalar_image_iff_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Separation.mem_iff_valuation_images.{u_1, u_2, u_3} {K : Type u_1} {V : Type u_2} {Γ : Type u_3}
+  [Field K] [LinearOrderedCommGroupWithZero Γ] [AddCommGroup V] [Module K V] (v : Valuation K Γ)
+  [Module (↥v.valuationSubring) V] [IsScalarTower (↥v.valuationSubring) K V] [IsPrincipalIdealRing ↥v.valuationSubring]
+  (M : Submodule (↥v.valuationSubring) V) (hM : M.FG) (x : V) : x ∈ M ↔ ∀ (f : V →ₗ[K] K), ∃ y ∈ M, v (f x) ≤ v (f y)
+'SpectralCertificates.Separation.mem_iff_valuation_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Separation.mem_iff_additive_images.{u_1, u_2} {K : Type u_1} {V : Type u_2} [Field K]
+  [AddCommGroup V] [Module K V] (v : AddValuation K (WithTop ℚ))
+  [Module (↥(AddValuation.toValuation v).valuationSubring) V]
+  [IsScalarTower (↥(AddValuation.toValuation v).valuationSubring) K V]
+  [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]
+  (M : Submodule (↥(AddValuation.toValuation v).valuationSubring) V) (hM : M.FG) (x : V) :
+  x ∈ M ↔ ∀ (f : V →ₗ[K] K), ∃ y ∈ M, v (f y) ≤ v (f x)
+'SpectralCertificates.Separation.mem_iff_additive_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Separation.exists_strict_additive_separator.{u_1, u_2} {K : Type u_1} {V : Type u_2} [Field K]
+  [AddCommGroup V] [Module K V] (v : AddValuation K (WithTop ℚ))
+  [Module (↥(AddValuation.toValuation v).valuationSubring) V]
+  [IsScalarTower (↥(AddValuation.toValuation v).valuationSubring) K V]
+  [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]
+  (M : Submodule (↥(AddValuation.toValuation v).valuationSubring) V) (hM : M.FG) {x : V} (hx : x ∉ M) :
+  ∃ f, ∀ y ∈ M, v (f x) < v (f y)
+'SpectralCertificates.Separation.exists_strict_additive_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.Separation.mem_probeHull_iff_factored_valuation.{u_1, u_2, u_3, u_4} {K : Type u_1} {a : Type u_2}
+  {b : Type u_3} {k : Type u_4} [Field K] [Fintype a] [Fintype b] [Fintype k] (v : AddValuation K (WithTop ℚ))
+  [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]
+  (S : Submodule (↥(AddValuation.toValuation v).valuationSubring) (Matrix a b K)) (hS : S.FG) (A : Matrix a b K) :
+  A ∈ SpectralCertificates.Compression.probeHull k S ↔
+    ∀ (X : Matrix k a K) (Y : Matrix b k K), ∃ B ∈ S, v (Y * X * B).trace ≤ v (Y * X * A).trace
+'SpectralCertificates.Separation.mem_probeHull_iff_factored_valuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.Separation.probeEquiv_iff_factored_valuation_profiles.{u_1, u_2, u_3, u_4} {K : Type u_1}
+  {a : Type u_2} {b : Type u_3} {k : Type u_4} [Field K] [Fintype a] [Fintype b] [Fintype k]
+  (v : AddValuation K (WithTop ℚ)) [IsPrincipalIdealRing ↥(AddValuation.toValuation v).valuationSubring]
+  (S T : Submodule (↥(AddValuation.toValuation v).valuationSubring) (Matrix a b K)) (hS : S.FG) (hT : T.FG) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k S T ↔
+    ∀ (X : Matrix k a K) (Y : Matrix b k K) (t : WithTop ℚ),
+      (∃ A ∈ S, v (Y * X * A).trace ≤ t) ↔ ∃ A ∈ T, v (Y * X * A).trace ≤ t
+'SpectralCertificates.Separation.probeEquiv_iff_factored_valuation_profiles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ResearchCalculus.semantic_soundness.{u} {Fact : Type u} {meaning : Fact → Prop}
+  {rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} {seeds : Set Fact}
+  (hRules : SpectralCertificates.ResearchCalculus.Sound meaning rules) (hSeeds : ∀ p ∈ seeds, meaning p) {q : Fact}
+  (hq : SpectralCertificates.ResearchCalculus.Derives rules seeds q) : meaning q
+'SpectralCertificates.ResearchCalculus.semantic_soundness' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.monotone.{u} {Fact : Type u}
+  {rules rules' : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} {seeds seeds' : Set Fact}
+  (hRules : rules ⊆ rules') (hSeeds : seeds ⊆ seeds') {q : Fact}
+  (hq : SpectralCertificates.ResearchCalculus.Derives rules seeds q) :
+  SpectralCertificates.ResearchCalculus.Derives rules' seeds' q
+'SpectralCertificates.ResearchCalculus.monotone' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.seeds_mono.{u} {Fact : Type u}
+  {rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} {seeds seeds' : Set Fact} (hSeeds : seeds ⊆ seeds')
+  {q : Fact} (hq : SpectralCertificates.ResearchCalculus.Derives rules seeds q) :
+  SpectralCertificates.ResearchCalculus.Derives rules seeds' q
+'SpectralCertificates.ResearchCalculus.seeds_mono' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.rules_mono.{u} {Fact : Type u}
+  {rules rules' : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} {seeds : Set Fact} (hRules : rules ⊆ rules')
+  {q : Fact} (hq : SpectralCertificates.ResearchCalculus.Derives rules seeds q) :
+  SpectralCertificates.ResearchCalculus.Derives rules' seeds q
+'SpectralCertificates.ResearchCalculus.rules_mono' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.cut.{u} {Fact : Type u}
+  {rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} {seeds seeds' : Set Fact}
+  (hSeeds : ∀ p ∈ seeds, SpectralCertificates.ResearchCalculus.Derives rules seeds' p) {q : Fact}
+  (hq : SpectralCertificates.ResearchCalculus.Derives rules seeds q) :
+  SpectralCertificates.ResearchCalculus.Derives rules seeds' q
+'SpectralCertificates.ResearchCalculus.cut' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.derivation_transport.{u, u_1} {Fact : Type u} {Other : Type u_1}
+  (φ : Fact → Other) {rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)}
+  {target : Set (SpectralCertificates.ResearchCalculus.Rule Other)} {seeds : Set Fact}
+  (hRules : ∀ r ∈ rules, SpectralCertificates.ResearchCalculus.Derives target (φ '' ↑r.premises) (φ r.conclusion))
+  {q : Fact} (hq : SpectralCertificates.ResearchCalculus.Derives rules seeds q) :
+  SpectralCertificates.ResearchCalculus.Derives target (φ '' seeds) (φ q)
+'SpectralCertificates.ResearchCalculus.derivation_transport' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.subset_closure.{u} {Fact : Type u}
+  (rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Set Fact) :
+  seeds ⊆ SpectralCertificates.ResearchCalculus.closure rules seeds
+'SpectralCertificates.ResearchCalculus.subset_closure' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.closure_closed.{u} {Fact : Type u}
+  (rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Set Fact) :
+  SpectralCertificates.ResearchCalculus.Closed rules (SpectralCertificates.ResearchCalculus.closure rules seeds)
+'SpectralCertificates.ResearchCalculus.closure_closed' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.closure_least.{u} {Fact : Type u}
+  {rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} {seeds facts : Set Fact} (hSeeds : seeds ⊆ facts)
+  (hClosed : SpectralCertificates.ResearchCalculus.Closed rules facts) :
+  SpectralCertificates.ResearchCalculus.closure rules seeds ⊆ facts
+'SpectralCertificates.ResearchCalculus.closure_least' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.closure_idempotent.{u} {Fact : Type u}
+  (rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Set Fact) :
+  SpectralCertificates.ResearchCalculus.closure rules (SpectralCertificates.ResearchCalculus.closure rules seeds) =
+    SpectralCertificates.ResearchCalculus.closure rules seeds
+'SpectralCertificates.ResearchCalculus.closure_idempotent' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.semantic_completeness.{u} {Fact : Type u}
+  (rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Set Fact) (q : Fact) :
+  SpectralCertificates.ResearchCalculus.Derives rules seeds q ↔
+    ∀ (meaning : Fact → Prop),
+      SpectralCertificates.ResearchCalculus.Sound meaning rules → (∀ p ∈ seeds, meaning p) → meaning q
+'SpectralCertificates.ResearchCalculus.semantic_completeness' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.sound_union.{u} {Fact : Type u} {meaning : Fact → Prop}
+  {rules added : Set (SpectralCertificates.ResearchCalculus.Rule Fact)}
+  (hRules : SpectralCertificates.ResearchCalculus.Sound meaning rules)
+  (hAdded : SpectralCertificates.ResearchCalculus.Sound meaning added) :
+  SpectralCertificates.ResearchCalculus.Sound meaning (rules ∪ added)
+'SpectralCertificates.ResearchCalculus.sound_union' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.sound_iUnion.{u, u_1} {Fact : Type u} {ι : Type u_1} {meaning : Fact → Prop}
+  (rules : ι → Set (SpectralCertificates.ResearchCalculus.Rule Fact))
+  (hRules : ∀ (i : ι), SpectralCertificates.ResearchCalculus.Sound meaning (rules i)) :
+  SpectralCertificates.ResearchCalculus.Sound meaning (⋃ i, rules i)
+'SpectralCertificates.ResearchCalculus.sound_iUnion' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.derived_extension_conservative.{u} {Fact : Type u}
+  {rules added : Set (SpectralCertificates.ResearchCalculus.Rule Fact)}
+  (hAdded : ∀ r ∈ added, SpectralCertificates.ResearchCalculus.Derives rules (↑r.premises) r.conclusion)
+  (seeds : Set Fact) (q : Fact) :
+  SpectralCertificates.ResearchCalculus.Derives (rules ∪ added) seeds q ↔
+    SpectralCertificates.ResearchCalculus.Derives rules seeds q
+'SpectralCertificates.ResearchCalculus.derived_extension_conservative' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.derived_extension_sound.{u} {Fact : Type u} {meaning : Fact → Prop}
+  {rules added : Set (SpectralCertificates.ResearchCalculus.Rule Fact)}
+  (hRules : SpectralCertificates.ResearchCalculus.Sound meaning rules)
+  (hAdded : ∀ r ∈ added, SpectralCertificates.ResearchCalculus.Derives rules (↑r.premises) r.conclusion) :
+  SpectralCertificates.ResearchCalculus.Sound meaning (rules ∪ added)
+'SpectralCertificates.ResearchCalculus.derived_extension_sound' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.no_derivation_without_base.{u} {Fact : Type u}
+  {rules : Set (SpectralCertificates.ResearchCalculus.Rule Fact)} (hPremises : ∀ r ∈ rules, r.premises.Nonempty)
+  (q : Fact) : ¬SpectralCertificates.ResearchCalculus.Derives rules ∅ q
+'SpectralCertificates.ResearchCalculus.no_derivation_without_base' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchCalculus.mem_step.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (facts : Finset Fact) (q : Fact) :
+  q ∈ SpectralCertificates.ResearchCalculus.step rules facts ↔
+    q ∈ facts ∨ ∃ r ∈ rules, r.premises ⊆ facts ∧ r.conclusion = q
+'SpectralCertificates.ResearchCalculus.mem_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchCalculus.step_extensive.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (facts : Finset Fact) :
+  facts ⊆ SpectralCertificates.ResearchCalculus.step rules facts
+'SpectralCertificates.ResearchCalculus.step_extensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchCalculus.step_mono.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) :
+  Monotone (SpectralCertificates.ResearchCalculus.step rules)
+'SpectralCertificates.ResearchCalculus.step_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchCalculus.step_eq_self_iff.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (facts : Finset Fact) :
+  SpectralCertificates.ResearchCalculus.step rules facts = facts ↔
+    SpectralCertificates.ResearchCalculus.Closed ↑rules ↑facts
+'SpectralCertificates.ResearchCalculus.step_eq_self_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchCalculus.stage_mono.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) :
+  Monotone (SpectralCertificates.ResearchCalculus.stage rules seeds)
+'SpectralCertificates.ResearchCalculus.stage_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchCalculus.seeds_subset_stage.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (n : ℕ) :
+  seeds ⊆ SpectralCertificates.ResearchCalculus.stage rules seeds n
+'SpectralCertificates.ResearchCalculus.seeds_subset_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchCalculus.stage_sound.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (n : ℕ) {q : Fact}
+  (hq : q ∈ SpectralCertificates.ResearchCalculus.stage rules seeds n) :
+  SpectralCertificates.ResearchCalculus.Derives (↑rules) (↑seeds) q
+'SpectralCertificates.ResearchCalculus.stage_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchCalculus.stable_stage_iff_derives.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (n : ℕ)
+  (hStable :
+    SpectralCertificates.ResearchCalculus.stage rules seeds (n + 1) =
+      SpectralCertificates.ResearchCalculus.stage rules seeds n)
+  (q : Fact) :
+  q ∈ SpectralCertificates.ResearchCalculus.stage rules seeds n ↔
+    SpectralCertificates.ResearchCalculus.Derives (↑rules) (↑seeds) q
+'SpectralCertificates.ResearchCalculus.stable_stage_iff_derives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ResearchCalculus.stage_subset_support.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (n : ℕ) :
+  SpectralCertificates.ResearchCalculus.stage rules seeds n ⊆ SpectralCertificates.ResearchCalculus.support rules seeds
+'SpectralCertificates.ResearchCalculus.stage_subset_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchCalculus.stage_plateau.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (n : ℕ)
+  (hStable :
+    SpectralCertificates.ResearchCalculus.stage rules seeds (n + 1) =
+      SpectralCertificates.ResearchCalculus.stage rules seeds n)
+  (k : ℕ) :
+  SpectralCertificates.ResearchCalculus.stage rules seeds (n + k) =
+    SpectralCertificates.ResearchCalculus.stage rules seeds n
+'SpectralCertificates.ResearchCalculus.stage_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchCalculus.exists_stable_stage.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) :
+  ∃ n ≤ (SpectralCertificates.ResearchCalculus.support rules seeds).card,
+    SpectralCertificates.ResearchCalculus.stage rules seeds (n + 1) =
+      SpectralCertificates.ResearchCalculus.stage rules seeds n
+'SpectralCertificates.ResearchCalculus.exists_stable_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchCalculus.support_horizon.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) :
+  SpectralCertificates.ResearchCalculus.stage rules seeds
+      ((SpectralCertificates.ResearchCalculus.support rules seeds).card + 1) =
+    SpectralCertificates.ResearchCalculus.stage rules seeds
+      (SpectralCertificates.ResearchCalculus.support rules seeds).card
+'SpectralCertificates.ResearchCalculus.support_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchCalculus.finite_derivability.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (q : Fact) :
+  q ∈
+      SpectralCertificates.ResearchCalculus.stage rules seeds
+        (SpectralCertificates.ResearchCalculus.support rules seeds).card ↔
+    SpectralCertificates.ResearchCalculus.Derives (↑rules) (↑seeds) q
+'SpectralCertificates.ResearchCalculus.finite_derivability' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchCalculus.finite_closure.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) :
+  ↑(SpectralCertificates.ResearchCalculus.stage rules seeds
+        (SpectralCertificates.ResearchCalculus.support rules seeds).card) =
+    SpectralCertificates.ResearchCalculus.closure ↑rules ↑seeds
+'SpectralCertificates.ResearchCalculus.finite_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchCalculus.decideDerives_correct.{u} {Fact : Type u} [DecidableEq Fact]
+  (rules : Finset (SpectralCertificates.ResearchCalculus.Rule Fact)) (seeds : Finset Fact) (q : Fact) :
+  SpectralCertificates.ResearchCalculus.decideDerives rules seeds q = true ↔
+    SpectralCertificates.ResearchCalculus.Derives (↑rules) (↑seeds) q
+'SpectralCertificates.ResearchCalculus.decideDerives_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchBoundary.minimal_support_exists.{u} {F : Type u} (Good : Finset F → Prop) (B : Finset F)
+  (hB : Good B) : ∃ A ⊆ B, SpectralCertificates.ResearchBoundary.MinimalSupport Good A
+'SpectralCertificates.ResearchBoundary.minimal_support_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ResearchBoundary.supports_correct.{u} {F : Type u} (P : Finset F) (Good : Finset F → Prop)
+  (hmono : Monotone Good) {B : Finset F} (hBP : B ⊆ P) :
+  SpectralCertificates.ResearchBoundary.accepts (SpectralCertificates.ResearchBoundary.supports P Good) B ↔ Good B
+'SpectralCertificates.ResearchBoundary.supports_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchBoundary.consequence_monotone.{u} {F : Type u}
+  (rules : Set (SpectralCertificates.ResearchCalculus.Rule F)) (corpus : Set F) (q : F) :
+  Monotone (SpectralCertificates.ResearchBoundary.consequence rules corpus q)
+'SpectralCertificates.ResearchBoundary.consequence_monotone' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchBoundary.consequence_supports.{u} {F : Type u}
+  (rules : Set (SpectralCertificates.ResearchCalculus.Rule F)) (corpus : Set F) (q : F) (P : Finset F) {B : Finset F}
+  (hB : B ⊆ P) :
+  SpectralCertificates.ResearchBoundary.accepts
+      (SpectralCertificates.ResearchBoundary.supports P
+        (SpectralCertificates.ResearchBoundary.consequence rules corpus q))
+      B ↔
+    SpectralCertificates.ResearchCalculus.Derives rules (corpus ∪ ↑B) q
+'SpectralCertificates.ResearchBoundary.consequence_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchBoundary.supports_antichain.{u} {F : Type u} (P : Finset F) (Good : Finset F → Prop)
+  {A B : Finset F} (hA : A ∈ SpectralCertificates.ResearchBoundary.supports P Good)
+  (hB : B ∈ SpectralCertificates.ResearchBoundary.supports P Good) (hAB : A ⊆ B) : A = B
+'SpectralCertificates.ResearchBoundary.supports_antichain' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchBoundary.empty_support_iff.{u} {F : Type u} (P : Finset F) (Good : Finset F → Prop) :
+  ∅ ∈ SpectralCertificates.ResearchBoundary.supports P Good ↔ Good ∅
+'SpectralCertificates.ResearchBoundary.empty_support_iff' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchBoundary.supports_finite.{u} {F : Type u} (P : Finset F) (Good : Finset F → Prop) :
+  (SpectralCertificates.ResearchBoundary.supports P Good).Finite
+'SpectralCertificates.ResearchBoundary.supports_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchBoundary.antichain_unique.{u} {F : Type u} (P : Finset F) (S T : Set (Finset F))
+  (hSP : ∀ A ∈ S, A ⊆ P) (hTP : ∀ A ∈ T, A ⊆ P) (hS : ∀ A ∈ S, ∀ B ∈ S, A ⊆ B → A = B)
+  (hT : ∀ A ∈ T, ∀ B ∈ T, A ⊆ B → A = B)
+  (hEq :
+    ∀ B ⊆ P, SpectralCertificates.ResearchBoundary.accepts S B ↔ SpectralCertificates.ResearchBoundary.accepts T B) :
+  S = T
+'SpectralCertificates.ResearchBoundary.antichain_unique' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchBoundary.accepts_union.{u} {F : Type u} (S T : Set (Finset F)) (B : Finset F) :
+  SpectralCertificates.ResearchBoundary.accepts (S ∪ T) B ↔
+    SpectralCertificates.ResearchBoundary.accepts S B ∨ SpectralCertificates.ResearchBoundary.accepts T B
+'SpectralCertificates.ResearchBoundary.accepts_union' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchBoundary.accepts_product.{u} {F : Type u} [DecidableEq F] (S T : Set (Finset F))
+  (D : Finset F) :
+  SpectralCertificates.ResearchBoundary.accepts (SpectralCertificates.ResearchBoundary.product S T) D ↔
+    SpectralCertificates.ResearchBoundary.accepts S D ∧ SpectralCertificates.ResearchBoundary.accepts T D
+'SpectralCertificates.ResearchBoundary.accepts_product' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchBoundary.accepts_residual.{u} {F : Type u} [DecidableEq F] (S : Set (Finset F))
+  (K B : Finset F) :
+  SpectralCertificates.ResearchBoundary.accepts (SpectralCertificates.ResearchBoundary.residual S K) B ↔
+    SpectralCertificates.ResearchBoundary.accepts S (K ∪ B)
+'SpectralCertificates.ResearchBoundary.accepts_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchBoundary.residual_supports_correct.{u} {F : Type u} [DecidableEq F] (P : Finset F)
+  (Good : Finset F → Prop) (hmono : Monotone Good) {K B : Finset F} (hK : K ⊆ P) (hB : B ⊆ P) :
+  SpectralCertificates.ResearchBoundary.accepts
+      (SpectralCertificates.ResearchBoundary.residual (SpectralCertificates.ResearchBoundary.supports P Good) K) B ↔
+    Good (K ∪ B)
+'SpectralCertificates.ResearchBoundary.residual_supports_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ResearchBoundary.revocation_iff_hits.{u} {F : Type u} [DecidableEq F] (P : Finset F)
+  (Good : Finset F → Prop) (hmono : Monotone Good) (D : Finset F) :
+  ¬Good (P \ D) ↔ ∀ A ∈ SpectralCertificates.ResearchBoundary.supports P Good, ∃ a ∈ A, a ∈ D
+'SpectralCertificates.ResearchBoundary.revocation_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ResearchBoundary.gathered_subset.{u} {F : Type u} [DecidableEq F] (P : Finset F)
+  (word : List { B // B ⊆ P }) : SpectralCertificates.ResearchBoundary.gathered P word ⊆ P
+'SpectralCertificates.ResearchBoundary.gathered_subset' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchBoundary.run_batches.{u} {F : Type u} [DecidableEq F] (P K : Finset F)
+  (word : List { B // B ⊆ P }) :
+  SpectralCertificates.Observation.run (SpectralCertificates.ResearchBoundary.batchStep P) K word =
+    K ∪ SpectralCertificates.ResearchBoundary.gathered P word
+'SpectralCertificates.ResearchBoundary.run_batches' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchBoundary.batch_equivalent_iff.{u} {F : Type u} [DecidableEq F] (P : Finset F)
+  (Good : Finset F → Prop) (K L : Finset F) :
+  SpectralCertificates.Observation.Equivalent (SpectralCertificates.ResearchBoundary.batchStep P) Good K L ↔
+    ∀ B ⊆ P, Good (K ∪ B) ↔ Good (L ∪ B)
+'SpectralCertificates.ResearchBoundary.batch_equivalent_iff' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchBoundary.future_boundary_characterizes.{u} {F : Type u} [DecidableEq F] (P : Finset F)
+  (Good : Finset F → Prop) (hmono : Monotone Good) (K L : Finset F) :
+  SpectralCertificates.ResearchBoundary.futureBoundary P Good K =
+      SpectralCertificates.ResearchBoundary.futureBoundary P Good L ↔
+    SpectralCertificates.Observation.Equivalent (SpectralCertificates.ResearchBoundary.batchStep P) Good K L
+'SpectralCertificates.ResearchBoundary.future_boundary_characterizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ResearchBoundary.independent_witness_breaker :
+  (∃ x, x = false) ∧ (∃ x, x = true) ∧ ¬∃ x, x = false ∧ x = true
+'SpectralCertificates.ResearchBoundary.independent_witness_breaker' does not depend on any axioms
+SpectralCertificates.ResearchBoundary.equivalent_success.{u, v, w} {X : Type u} {Act : Type v} {Y : Type w}
+  (T : Act → X → X) (q : X → Y) (goal : Y → Prop) {x y : X} (h : SpectralCertificates.Observation.Equivalent T q x y)
+  (word : List Act) :
+  SpectralCertificates.ResearchBoundary.successful T q goal x word ↔
+    SpectralCertificates.ResearchBoundary.successful T q goal y word
+'SpectralCertificates.ResearchBoundary.equivalent_success' does not depend on any axioms
+SpectralCertificates.ResearchBoundary.equivalent_attainable_costs.{u, v, w} {X : Type u} {Act : Type v} {Y : Type w}
+  (T : Act → X → X) (q : X → Y) (goal : Y → Prop) (cost : Act → ℕ) {x y : X}
+  (h : SpectralCertificates.Observation.Equivalent T q x y) :
+  SpectralCertificates.ResearchBoundary.attainableCosts T q goal cost x =
+    SpectralCertificates.ResearchBoundary.attainableCosts T q goal cost y
+'SpectralCertificates.ResearchBoundary.equivalent_attainable_costs' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ResearchBoundary.equivalent_optimal.{u, v, w} {X : Type u} {Act : Type v} {Y : Type w}
+  (T : Act → X → X) (q : X → Y) (goal : Y → Prop) (cost : Act → ℕ) {x y : X}
+  (h : SpectralCertificates.Observation.Equivalent T q x y) (word : List Act) :
+  SpectralCertificates.ResearchBoundary.optimal T q goal cost x word ↔
+    SpectralCertificates.ResearchBoundary.optimal T q goal cost y word
+'SpectralCertificates.ResearchBoundary.equivalent_optimal' depends on axioms: [propext]
+Kernel replay passed for 468 project declarations over the pinned Mathlib.
+project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._@.SpectralCertificates.ResearchCalculus._hyg.34 [_private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_1._@.SpectralCertificates.ResearchCalculus._hyg.34,
+ _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_2._@.SpectralCertificates.ResearchCalculus._hyg.34,
+ _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_3._@.SpectralCertificates.ResearchCalculus._hyg.34,
+ _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule.match_1._@.SpectralCertificates.ResearchCalculus._hyg.34,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_1._@.SpectralCertificates.ResearchCalculus._hyg.34 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_2._@.SpectralCertificates.ResearchCalculus._hyg.34 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.mk,
+ SpectralCertificates.ResearchCalculus.Rule.noConfusion]
+project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_3._@.SpectralCertificates.ResearchCalculus._hyg.34 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.mk,
+ SpectralCertificates.ResearchCalculus.Rule.noConfusion]
+project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule.match_1._@.SpectralCertificates.ResearchCalculus._hyg.34 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.casesOn,
+ SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps SpectralCertificates.block_violation []
+project-deps SpectralCertificates.convex_bound []
+project-deps SpectralCertificates.dimension_plateau [SpectralCertificates.dimension_plateau._proof_1,
+ SpectralCertificates.dimension_plateau._proof_2,
+ SpectralCertificates.dimension_plateau._proof_3,
+ SpectralCertificates.dimension_plateau._proof_4]
+project-deps SpectralCertificates.gap_survives []
+project-deps SpectralCertificates.homogenize_scalar []
+project-deps SpectralCertificates.inactive_cannot_win []
+project-deps SpectralCertificates.matching_bounds []
+project-deps SpectralCertificates.pathEnd [SpectralCertificates.pathWeight.match_1]
+project-deps SpectralCertificates.pathWeight [SpectralCertificates.pathWeight.match_1]
+project-deps SpectralCertificates.port_trace []
+project-deps SpectralCertificates.potential_cycle [SpectralCertificates.pathEnd,
+ SpectralCertificates.pathWeight,
+ SpectralCertificates.potential_path]
+project-deps SpectralCertificates.potential_path [SpectralCertificates.pathEnd, SpectralCertificates.pathWeight]
+project-deps SpectralCertificates.probe_postcompose []
+project-deps SpectralCertificates.rankOne []
+project-deps SpectralCertificates.rankOne_mul_entry [SpectralCertificates.rankOne]
+project-deps SpectralCertificates.return_factor []
+project-deps SpectralCertificates.run [SpectralCertificates.run.match_1]
+project-deps SpectralCertificates.run_mem [SpectralCertificates.run]
+project-deps SpectralCertificates.separates []
+project-deps SpectralCertificates.span_invariant []
+project-deps SpectralCertificates.threshold_conserved []
+project-deps SpectralCertificates.uniform_threshold []
+project-deps SpectralCertificates.Compression.ModuleProbeEquiv [SpectralCertificates.Compression.ProbeEquiv]
+project-deps SpectralCertificates.Compression.ProbeEquiv []
+project-deps SpectralCertificates.Compression.direct_context_of_words [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Compression.wordReturn]
+project-deps SpectralCertificates.Compression.le_probeHull [SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull]
+project-deps SpectralCertificates.Compression.le_probeHull_of_equiv [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull]
+project-deps SpectralCertificates.Compression.mem_probeHull [SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Compression.mem_probeHull._proof_4,
+ SpectralCertificates.Compression.mem_probeHull._proof_5,
+ SpectralCertificates.Compression.mem_probeHull._proof_6,
+ SpectralCertificates.Compression.probeHull._proof_1,
+ SpectralCertificates.Compression.probeHull._proof_2,
+ SpectralCertificates.Compression.probeHull._proof_3]
+project-deps SpectralCertificates.Compression.nonzero_convolution []
+project-deps SpectralCertificates.Compression.probeEquiv_iSup [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.probeEquiv_iff_map_eq]
+project-deps SpectralCertificates.Compression.probeEquiv_iff_map_eq [SpectralCertificates.Compression.ModuleProbeEquiv]
+project-deps SpectralCertificates.Compression.probeEquiv_span [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.ProbeEquiv,
+ SpectralCertificates.Compression.probeEquiv_iff_map_eq]
+project-deps SpectralCertificates.Compression.probeEquiv_spanProduct [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.probeEquiv_span,
+ SpectralCertificates.Compression.product_equiv,
+ SpectralCertificates.Compression.rawProd,
+ SpectralCertificates.Compression.spanProduct]
+project-deps SpectralCertificates.Compression.probeEquiv_sup [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.probeEquiv_iff_map_eq]
+project-deps SpectralCertificates.Compression.probeHull [SpectralCertificates.Compression.probeHull._proof_1,
+ SpectralCertificates.Compression.probeHull._proof_2,
+ SpectralCertificates.Compression.probeHull._proof_3]
+project-deps SpectralCertificates.Compression.probeHull_equiv [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.le_probeHull,
+ SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull]
+project-deps SpectralCertificates.Compression.probeHull_idem [SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Compression.probeHull_equiv]
+project-deps SpectralCertificates.Compression.probeHull_zeroRows [SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull]
+project-deps SpectralCertificates.Compression.product_equiv [SpectralCertificates.Compression.ProbeEquiv,
+ SpectralCertificates.Compression.product_forward,
+ SpectralCertificates.Compression.rawProd]
+project-deps SpectralCertificates.Compression.product_forward [SpectralCertificates.Compression.ProbeEquiv,
+ SpectralCertificates.Compression.rawProd]
+project-deps SpectralCertificates.Compression.rawProd []
+project-deps SpectralCertificates.Compression.rawProd_assoc [SpectralCertificates.Compression.rawProd]
+project-deps SpectralCertificates.Compression.spanProduct [SpectralCertificates.Compression.rawProd]
+project-deps SpectralCertificates.Compression.spanProduct_assoc [SpectralCertificates.Compression.rawProd,
+ SpectralCertificates.Compression.rawProd_assoc,
+ SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Compression.spanProduct_span]
+project-deps SpectralCertificates.Compression.spanProduct_eq_map₂ [SpectralCertificates.Compression.spanProduct]
+project-deps SpectralCertificates.Compression.spanProduct_iSup_left [SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Compression.spanProduct_eq_map₂]
+project-deps SpectralCertificates.Compression.spanProduct_iSup_right [SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Compression.spanProduct_eq_map₂]
+project-deps SpectralCertificates.Compression.spanProduct_one_left [SpectralCertificates.Compression.rawProd,
+ SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Compression.spanProduct_span]
+project-deps SpectralCertificates.Compression.spanProduct_span [SpectralCertificates.Compression.rawProd,
+ SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Compression.spanProduct_eq_map₂]
+project-deps SpectralCertificates.Compression.spanProduct_square [SpectralCertificates.Compression.spanProduct]
+project-deps SpectralCertificates.Compression.wordReturn [SpectralCertificates.Compression.wordReturn.match_1]
+project-deps SpectralCertificates.Historical.involution_breaker []
+project-deps SpectralCertificates.Historical.no_path_mass []
+project-deps SpectralCertificates.Historical.pathGain []
+project-deps SpectralCertificates.Historical.pathGain_curve [SpectralCertificates.Historical.pathGain,
+ SpectralCertificates.Historical.pathGain_curve._proof_1,
+ SpectralCertificates.Historical.pathGain_curve._proof_2]
+project-deps SpectralCertificates.Historical.pathGain_unbounded [SpectralCertificates.Historical.pathGain,
+ SpectralCertificates.Historical.pathGain_curve]
+project-deps SpectralCertificates.Historical.restore_signed_cost [SpectralCertificates.Historical.selectionCost]
+project-deps SpectralCertificates.Historical.selectionCost []
+project-deps SpectralCertificates.Historical.signed_gap_invariant [SpectralCertificates.Historical.restore_signed_cost,
+ SpectralCertificates.Historical.selectionCost]
+project-deps SpectralCertificates.Horizon.field_horizon [SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.layer_mono,
+ SpectralCertificates.Horizon.top_of_plateau,
+ SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.Horizon.field_horizon._proof_1,
+ SpectralCertificates.Horizon.field_horizon._proof_2]
+project-deps SpectralCertificates.Horizon.layer [SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.Horizon.layer_mono [SpectralCertificates.run,
+ SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.Horizon.local_horizon [SpectralCertificates.run,
+ SpectralCertificates.Horizon.field_horizon,
+ SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.Horizon.layer.eq_1]
+project-deps SpectralCertificates.Horizon.run_append [SpectralCertificates.run]
+project-deps SpectralCertificates.Horizon.step_mem [SpectralCertificates.run,
+ SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.run_append,
+ SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.Horizon.top_of_plateau [SpectralCertificates.run,
+ SpectralCertificates.run_mem,
+ SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.step_mem,
+ SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.Horizon.wordValues [SpectralCertificates.run]
+project-deps SpectralCertificates.ObservableSpan.AgreesModulo []
+project-deps SpectralCertificates.ObservableSpan.agreementModule [SpectralCertificates.ObservableSpan.detectorEval,
+ SpectralCertificates.ObservableSpan.agreementModule._proof_4,
+ SpectralCertificates.ObservableSpan.detectorEval._proof_1]
+project-deps SpectralCertificates.ObservableSpan.agreesModulo_iff_span_le [SpectralCertificates.ObservableSpan.AgreesModulo,
+ SpectralCertificates.ObservableSpan.agreementModule]
+project-deps SpectralCertificates.ObservableSpan.agreesModulo_zero [SpectralCertificates.ObservableSpan.AgreesModulo,
+ SpectralCertificates.ObservableSpan.agreesModulo_zero._proof_5,
+ SpectralCertificates.ObservableSpan.agreesModulo_zero._proof_6]
+project-deps SpectralCertificates.ObservableSpan.agrees_detectorWords_iff_future [SpectralCertificates.run,
+ SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.ObservableSpan.AgreesModulo,
+ SpectralCertificates.ObservableSpan.detectorWords,
+ SpectralCertificates.ObservableSpan.interpreted_run,
+ SpectralCertificates.ObservableSpan.run_sub,
+ SpectralCertificates.ObservableSpan.detectorEval._proof_1]
+project-deps SpectralCertificates.ObservableSpan.detectorEval [SpectralCertificates.ObservableSpan.detectorEval._proof_1,
+ SpectralCertificates.ObservableSpan.detectorEval._proof_2,
+ SpectralCertificates.ObservableSpan.detectorEval._proof_3]
+project-deps SpectralCertificates.ObservableSpan.detectorWords [SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.ObservableSpan.detectorEval._proof_1]
+project-deps SpectralCertificates.ObservableSpan.interpreted_run [SpectralCertificates.run,
+ SpectralCertificates.Horizon.run_append,
+ SpectralCertificates.run.eq_2]
+project-deps SpectralCertificates.ObservableSpan.pullback [SpectralCertificates.ObservableSpan.detectorEval._proof_1,
+ SpectralCertificates.ObservableSpan.pullback._proof_5,
+ SpectralCertificates.ObservableSpan.pullback._proof_6,
+ SpectralCertificates.ObservableSpan.pullback._proof_7]
+project-deps SpectralCertificates.ObservableSpan.run_sub [SpectralCertificates.run]
+project-deps SpectralCertificates.ObservableSpan.short_detector_span [SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.local_horizon,
+ SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.ObservableSpan.detectorWords,
+ SpectralCertificates.ObservableSpan.detectorEval._proof_1,
+ SpectralCertificates.ObservableSpan.short_detector_span._proof_8]
+project-deps SpectralCertificates.ObservableSpan.uniform_future_horizon [SpectralCertificates.run,
+ SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.ObservableSpan.AgreesModulo,
+ SpectralCertificates.ObservableSpan.agrees_detectorWords_iff_future,
+ SpectralCertificates.ObservableSpan.detectorWords,
+ SpectralCertificates.ObservableSpan.uniform_horizon,
+ SpectralCertificates.ObservableSpan.uniform_future_horizon._proof_8]
+project-deps SpectralCertificates.ObservableSpan.uniform_horizon [SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.ObservableSpan.AgreesModulo,
+ SpectralCertificates.ObservableSpan.detectorWords,
+ SpectralCertificates.ObservableSpan.short_detector_span,
+ SpectralCertificates.ObservableSpan.uniform_ideal_transfer]
+project-deps SpectralCertificates.ObservableSpan.uniform_ideal_transfer [SpectralCertificates.ObservableSpan.AgreesModulo,
+ SpectralCertificates.ObservableSpan.agreementModule,
+ SpectralCertificates.ObservableSpan.agreesModulo_iff_span_le]
+project-deps SpectralCertificates.Observation.Equivalent [SpectralCertificates.Observation.behavior]
+project-deps SpectralCertificates.Observation.PrefixEq [SpectralCertificates.Observation.behavior]
+project-deps SpectralCertificates.Observation.Realization [SpectralCertificates.Observation.Realization.mk]
+project-deps SpectralCertificates.Observation.behavior [SpectralCertificates.Observation.run]
+project-deps SpectralCertificates.Observation.behaviorRealization [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.Realization.mk,
+ SpectralCertificates.Observation.behaviorRealization._proof_2,
+ SpectralCertificates.Observation.behaviorRealization._proof_3,
+ SpectralCertificates.Observation.behaviorRealization._proof_5,
+ SpectralCertificates.Observation.behaviorRealization._proof_6]
+project-deps SpectralCertificates.Observation.canonicalFactor [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.Realization.encode,
+ SpectralCertificates.Observation.Realization.output,
+ SpectralCertificates.Observation.Realization.step,
+ SpectralCertificates.Observation.canonicalFactor._proof_1]
+project-deps SpectralCertificates.Observation.canonicalFactor_surjective [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.canonicalFactor,
+ SpectralCertificates.Observation.realization_behavior,
+ SpectralCertificates.Observation.Realization.encode,
+ SpectralCertificates.Observation.Realization.output,
+ SpectralCertificates.Observation.Realization.step]
+project-deps SpectralCertificates.Observation.canonicalFactor_unique [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.canonicalFactor,
+ SpectralCertificates.Observation.realization_behavior,
+ SpectralCertificates.Observation.Realization.encode]
+project-deps SpectralCertificates.Observation.canonical_card_le [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.canonicalFactor,
+ SpectralCertificates.Observation.canonicalFactor_surjective,
+ SpectralCertificates.Observation.Realization.encode]
+project-deps SpectralCertificates.Observation.equivalent_iff_behavior_eq [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior]
+project-deps SpectralCertificates.Observation.equivalent_step [SpectralCertificates.Observation.Equivalent]
+project-deps SpectralCertificates.Observation.equivalent_unfold [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.equivalent_step]
+project-deps SpectralCertificates.Observation.finite_realization_iff [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.behaviorRealization,
+ SpectralCertificates.Observation.realization_run,
+ SpectralCertificates.Observation.run,
+ SpectralCertificates.Observation.Realization.encode,
+ SpectralCertificates.Observation.Realization.output,
+ SpectralCertificates.Observation.Realization.output_encode,
+ SpectralCertificates.Observation.Realization.step]
+project-deps SpectralCertificates.Observation.no_uniform_stream_horizon [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.Observation.streamHead,
+ SpectralCertificates.Observation.streamStep,
+ SpectralCertificates.Observation.stream_equivalent_iff,
+ SpectralCertificates.Observation.stream_prefix_iff,
+ SpectralCertificates.Observation.no_uniform_stream_horizon._proof_7]
+project-deps SpectralCertificates.Observation.plateau_exact [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.Observation.prefix_succ,
+ SpectralCertificates.Observation.stable_relation_sound]
+project-deps SpectralCertificates.Observation.prefix_mono [SpectralCertificates.Observation.PrefixEq]
+project-deps SpectralCertificates.Observation.prefix_succ [SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.Observation.behavior]
+project-deps SpectralCertificates.Observation.realization_behavior [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.realization_run,
+ SpectralCertificates.Observation.run,
+ SpectralCertificates.Observation.Realization.encode,
+ SpectralCertificates.Observation.Realization.output,
+ SpectralCertificates.Observation.Realization.output_encode,
+ SpectralCertificates.Observation.Realization.step]
+project-deps SpectralCertificates.Observation.realization_kernel_sound [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.stable_relation_sound,
+ SpectralCertificates.Observation.Realization.encode,
+ SpectralCertificates.Observation.Realization.encode_step,
+ SpectralCertificates.Observation.Realization.output,
+ SpectralCertificates.Observation.Realization.output_encode,
+ SpectralCertificates.Observation.Realization.step]
+project-deps SpectralCertificates.Observation.realization_run [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.run,
+ SpectralCertificates.Observation.Realization.encode,
+ SpectralCertificates.Observation.Realization.encode_step,
+ SpectralCertificates.Observation.Realization.step]
+project-deps SpectralCertificates.Observation.run [SpectralCertificates.Observation.run.match_1]
+project-deps SpectralCertificates.Observation.run_append [SpectralCertificates.Observation.run]
+project-deps SpectralCertificates.Observation.stable_relation_sound [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior]
+project-deps SpectralCertificates.Observation.streamHead []
+project-deps SpectralCertificates.Observation.streamStep []
+project-deps SpectralCertificates.Observation.stream_behavior [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.streamHead,
+ SpectralCertificates.Observation.streamStep]
+project-deps SpectralCertificates.Observation.stream_equivalent_iff [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.streamHead,
+ SpectralCertificates.Observation.streamStep,
+ SpectralCertificates.Observation.stream_behavior]
+project-deps SpectralCertificates.Observation.stream_prefix_iff [SpectralCertificates.Observation.PrefixEq,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.streamHead,
+ SpectralCertificates.Observation.streamStep,
+ SpectralCertificates.Observation.stream_behavior]
+project-deps SpectralCertificates.ObservationBarrier.all_false_iff_not_dom [SpectralCertificates.ObservationBarrier.all_none_iff_not_dom,
+ SpectralCertificates.ObservationBarrier.boundedObservation,
+ SpectralCertificates.ObservationBarrier.all_false_iff_not_dom._proof_1]
+project-deps SpectralCertificates.ObservationBarrier.all_none_iff_not_dom []
+project-deps SpectralCertificates.ObservationBarrier.boundedObservation []
+project-deps SpectralCertificates.ObservationBarrier.boundedObservation_eventually_constant [SpectralCertificates.ObservationBarrier.all_false_iff_not_dom,
+ SpectralCertificates.ObservationBarrier.boundedObservation,
+ SpectralCertificates.ObservationBarrier.boundedObservation_persistent]
+project-deps SpectralCertificates.ObservationBarrier.boundedObservation_false_iff [SpectralCertificates.ObservationBarrier.boundedObservation]
+project-deps SpectralCertificates.ObservationBarrier.boundedObservation_persistent [SpectralCertificates.ObservationBarrier.boundedObservation]
+project-deps SpectralCertificates.ObservationBarrier.boundedObservation_prim [SpectralCertificates.ObservationBarrier.boundedObservation]
+project-deps SpectralCertificates.ObservationBarrier.not_computable_all_false [SpectralCertificates.ObservationBarrier.boundedObservation,
+ SpectralCertificates.ObservationBarrier.not_computable_all_none,
+ SpectralCertificates.ObservationBarrier.not_computable_all_false._proof_1]
+project-deps SpectralCertificates.ObservationBarrier.not_computable_all_none [SpectralCertificates.ObservationBarrier.all_none_iff_not_dom,
+ SpectralCertificates.ObservationBarrier.not_computable_all_none._proof_1]
+project-deps SpectralCertificates.ResearchBoundary.MinimalSupport []
+project-deps SpectralCertificates.ResearchBoundary.accepts []
+project-deps SpectralCertificates.ResearchBoundary.accepts_product [SpectralCertificates.ResearchBoundary.accepts,
+ SpectralCertificates.ResearchBoundary.product]
+project-deps SpectralCertificates.ResearchBoundary.accepts_residual [SpectralCertificates.ResearchBoundary.accepts,
+ SpectralCertificates.ResearchBoundary.residual]
+project-deps SpectralCertificates.ResearchBoundary.accepts_union [SpectralCertificates.ResearchBoundary.accepts]
+project-deps SpectralCertificates.ResearchBoundary.antichain_unique [SpectralCertificates.ResearchBoundary.accepts]
+project-deps SpectralCertificates.ResearchBoundary.attainableCosts [SpectralCertificates.ResearchBoundary.successful,
+ SpectralCertificates.ResearchBoundary.wordCost]
+project-deps SpectralCertificates.ResearchBoundary.batchStep []
+project-deps SpectralCertificates.ResearchBoundary.batch_equivalent_iff [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.run,
+ SpectralCertificates.ResearchBoundary.batchStep,
+ SpectralCertificates.ResearchBoundary.gathered,
+ SpectralCertificates.ResearchBoundary.gathered_subset,
+ SpectralCertificates.ResearchBoundary.run_batches]
+project-deps SpectralCertificates.ResearchBoundary.consequence [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule]
+project-deps SpectralCertificates.ResearchBoundary.consequence_monotone [SpectralCertificates.ResearchBoundary.consequence,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.seeds_mono]
+project-deps SpectralCertificates.ResearchBoundary.consequence_supports [SpectralCertificates.ResearchBoundary.accepts,
+ SpectralCertificates.ResearchBoundary.consequence,
+ SpectralCertificates.ResearchBoundary.consequence_monotone,
+ SpectralCertificates.ResearchBoundary.supports,
+ SpectralCertificates.ResearchBoundary.supports_correct,
+ SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule]
+project-deps SpectralCertificates.ResearchBoundary.empty_support_iff [SpectralCertificates.ResearchBoundary.MinimalSupport,
+ SpectralCertificates.ResearchBoundary.supports]
+project-deps SpectralCertificates.ResearchBoundary.equivalent_attainable_costs [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.ResearchBoundary.attainableCosts,
+ SpectralCertificates.ResearchBoundary.equivalent_success,
+ SpectralCertificates.ResearchBoundary.successful,
+ SpectralCertificates.ResearchBoundary.wordCost]
+project-deps SpectralCertificates.ResearchBoundary.equivalent_optimal [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.ResearchBoundary.equivalent_success,
+ SpectralCertificates.ResearchBoundary.optimal,
+ SpectralCertificates.ResearchBoundary.successful,
+ SpectralCertificates.ResearchBoundary.wordCost]
+project-deps SpectralCertificates.ResearchBoundary.equivalent_success [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.ResearchBoundary.successful]
+project-deps SpectralCertificates.ResearchBoundary.futureBoundary [SpectralCertificates.ResearchBoundary.supports]
+project-deps SpectralCertificates.ResearchBoundary.future_boundary_characterizes [SpectralCertificates.Observation.Equivalent,
+ SpectralCertificates.ResearchBoundary.MinimalSupport,
+ SpectralCertificates.ResearchBoundary.accepts,
+ SpectralCertificates.ResearchBoundary.antichain_unique,
+ SpectralCertificates.ResearchBoundary.batchStep,
+ SpectralCertificates.ResearchBoundary.batch_equivalent_iff,
+ SpectralCertificates.ResearchBoundary.futureBoundary,
+ SpectralCertificates.ResearchBoundary.supports,
+ SpectralCertificates.ResearchBoundary.supports_antichain,
+ SpectralCertificates.ResearchBoundary.supports_correct]
+project-deps SpectralCertificates.ResearchBoundary.gathered []
+project-deps SpectralCertificates.ResearchBoundary.gathered_subset [SpectralCertificates.ResearchBoundary.gathered]
+project-deps SpectralCertificates.ResearchBoundary.independent_witness_breaker []
+project-deps SpectralCertificates.ResearchBoundary.minimal_support_exists [SpectralCertificates.ResearchBoundary.MinimalSupport,
+ SpectralCertificates.ResearchBoundary.minimal_support_exists._proof_1]
+project-deps SpectralCertificates.ResearchBoundary.optimal [SpectralCertificates.ResearchBoundary.successful,
+ SpectralCertificates.ResearchBoundary.wordCost]
+project-deps SpectralCertificates.ResearchBoundary.product []
+project-deps SpectralCertificates.ResearchBoundary.residual []
+project-deps SpectralCertificates.ResearchBoundary.residual_supports_correct [SpectralCertificates.ResearchBoundary.accepts,
+ SpectralCertificates.ResearchBoundary.accepts_residual,
+ SpectralCertificates.ResearchBoundary.residual,
+ SpectralCertificates.ResearchBoundary.supports,
+ SpectralCertificates.ResearchBoundary.supports_correct]
+project-deps SpectralCertificates.ResearchBoundary.revocation_iff_hits [SpectralCertificates.ResearchBoundary.MinimalSupport,
+ SpectralCertificates.ResearchBoundary.accepts,
+ SpectralCertificates.ResearchBoundary.supports,
+ SpectralCertificates.ResearchBoundary.supports_correct,
+ SpectralCertificates.ResearchBoundary.revocation_iff_hits.match_1]
+project-deps SpectralCertificates.ResearchBoundary.run_batches [SpectralCertificates.Observation.run,
+ SpectralCertificates.ResearchBoundary.batchStep,
+ SpectralCertificates.ResearchBoundary.gathered]
+project-deps SpectralCertificates.ResearchBoundary.successful [SpectralCertificates.Observation.run]
+project-deps SpectralCertificates.ResearchBoundary.supports [SpectralCertificates.ResearchBoundary.MinimalSupport]
+project-deps SpectralCertificates.ResearchBoundary.supports_antichain [SpectralCertificates.ResearchBoundary.MinimalSupport,
+ SpectralCertificates.ResearchBoundary.supports]
+project-deps SpectralCertificates.ResearchBoundary.supports_correct [SpectralCertificates.ResearchBoundary.MinimalSupport,
+ SpectralCertificates.ResearchBoundary.accepts,
+ SpectralCertificates.ResearchBoundary.minimal_support_exists,
+ SpectralCertificates.ResearchBoundary.supports]
+project-deps SpectralCertificates.ResearchBoundary.supports_finite [SpectralCertificates.ResearchBoundary.MinimalSupport,
+ SpectralCertificates.ResearchBoundary.supports]
+project-deps SpectralCertificates.ResearchBoundary.wordCost []
+project-deps SpectralCertificates.ResearchCalculus.Closed [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.Derives [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Derives.seed]
+project-deps SpectralCertificates.ResearchCalculus.Rule [SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps SpectralCertificates.ResearchCalculus.Sound [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.closure [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule]
+project-deps SpectralCertificates.ResearchCalculus.closure_closed [SpectralCertificates.ResearchCalculus.Closed,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.closure,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.closure_idempotent [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.closure,
+ SpectralCertificates.ResearchCalculus.cut,
+ SpectralCertificates.ResearchCalculus.subset_closure]
+project-deps SpectralCertificates.ResearchCalculus.closure_least [SpectralCertificates.ResearchCalculus.Closed,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.closure,
+ SpectralCertificates.ResearchCalculus.semantic_soundness]
+project-deps SpectralCertificates.ResearchCalculus.cut [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.rec,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.decideDerives [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.support]
+project-deps SpectralCertificates.ResearchCalculus.decideDerives_correct [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.decideDerives,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.support,
+ SpectralCertificates.ResearchCalculus.decideDerives_correct._proof_4]
+project-deps SpectralCertificates.ResearchCalculus.derivation_transport [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.cut,
+ SpectralCertificates.ResearchCalculus.semantic_soundness,
+ SpectralCertificates.ResearchCalculus.Derives.seed,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.derived_extension_conservative [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.cut,
+ SpectralCertificates.ResearchCalculus.rules_mono,
+ SpectralCertificates.ResearchCalculus.Derives.rec,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Derives.seed,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.derived_extension_sound [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Sound,
+ SpectralCertificates.ResearchCalculus.semantic_soundness,
+ SpectralCertificates.ResearchCalculus.sound_union,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.exists_stable_stage [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.stage_mono,
+ SpectralCertificates.ResearchCalculus.stage_subset_support,
+ SpectralCertificates.ResearchCalculus.support,
+ SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_4,
+ SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_5,
+ SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_6,
+ SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_7,
+ SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_8,
+ SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_9]
+project-deps SpectralCertificates.ResearchCalculus.finite_closure [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.closure,
+ SpectralCertificates.ResearchCalculus.finite_derivability,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.support]
+project-deps SpectralCertificates.ResearchCalculus.finite_derivability [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stable_stage_iff_derives,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.support,
+ SpectralCertificates.ResearchCalculus.support_horizon]
+project-deps SpectralCertificates.ResearchCalculus.instDecidableEqRule [_private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._@.SpectralCertificates.ResearchCalculus._hyg.34,
+ SpectralCertificates.ResearchCalculus.Rule]
+project-deps SpectralCertificates.ResearchCalculus.mem_step [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.step,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchCalculus.mem_step._proof_4,
+ SpectralCertificates.ResearchCalculus.mem_step._proof_5,
+ SpectralCertificates.ResearchCalculus.mem_step._proof_6]
+project-deps SpectralCertificates.ResearchCalculus.monotone [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.rec,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Derives.seed,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.no_derivation_without_base [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.rec,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.rules_mono [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.monotone]
+project-deps SpectralCertificates.ResearchCalculus.seeds_mono [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.monotone]
+project-deps SpectralCertificates.ResearchCalculus.seeds_subset_stage [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.stage_mono]
+project-deps SpectralCertificates.ResearchCalculus.semantic_completeness [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Sound,
+ SpectralCertificates.ResearchCalculus.closure,
+ SpectralCertificates.ResearchCalculus.closure_closed,
+ SpectralCertificates.ResearchCalculus.semantic_soundness,
+ SpectralCertificates.ResearchCalculus.subset_closure]
+project-deps SpectralCertificates.ResearchCalculus.semantic_soundness [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Sound,
+ SpectralCertificates.ResearchCalculus.Derives.rec,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.sound_iUnion [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Sound,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.sound_union [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Sound,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.stable_stage_iff_derives [SpectralCertificates.ResearchCalculus.Closed,
+ SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.closure_least,
+ SpectralCertificates.ResearchCalculus.seeds_subset_stage,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.stage_sound,
+ SpectralCertificates.ResearchCalculus.step,
+ SpectralCertificates.ResearchCalculus.step_eq_self_iff]
+project-deps SpectralCertificates.ResearchCalculus.stage [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.step,
+ SpectralCertificates.ResearchCalculus.stage.match_1]
+project-deps SpectralCertificates.ResearchCalculus.stage_mono [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.step_extensive]
+project-deps SpectralCertificates.ResearchCalculus.stage_plateau [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.step,
+ SpectralCertificates.ResearchCalculus.stage.eq_2]
+project-deps SpectralCertificates.ResearchCalculus.stage_sound [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.mem_step,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.step,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Derives.seed,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.stage_subset_support [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.mem_step,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.step,
+ SpectralCertificates.ResearchCalculus.support,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.step [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.step_eq_self_iff [SpectralCertificates.ResearchCalculus.Closed,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.mem_step,
+ SpectralCertificates.ResearchCalculus.step,
+ SpectralCertificates.ResearchCalculus.step_extensive,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.step_extensive [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.step,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.step_mono [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.mem_step,
+ SpectralCertificates.ResearchCalculus.step,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.subset_closure [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.closure,
+ SpectralCertificates.ResearchCalculus.Derives.seed]
+project-deps SpectralCertificates.ResearchCalculus.support [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion]
+project-deps SpectralCertificates.ResearchCalculus.support_horizon [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.exists_stable_stage,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.stage_plateau,
+ SpectralCertificates.ResearchCalculus.support,
+ SpectralCertificates.ResearchCalculus.support_horizon._proof_4,
+ SpectralCertificates.ResearchCalculus.support_horizon._proof_5]
+project-deps SpectralCertificates.Returns.all_word_module [SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Compression.spanProduct_iSup_left,
+ SpectralCertificates.Compression.spanProduct_iSup_right,
+ SpectralCertificates.Returns.exactModule,
+ SpectralCertificates.Returns.exactModule_zero,
+ SpectralCertificates.Returns.exactSet,
+ SpectralCertificates.Returns.letter,
+ SpectralCertificates.Returns.marked_word_module,
+ SpectralCertificates.Returns.marks,
+ SpectralCertificates.Returns.nominal,
+ SpectralCertificates.Returns.prefixModule,
+ SpectralCertificates.Returns.returnModule,
+ SpectralCertificates.Returns.suffixModule,
+ SpectralCertificates.Returns.wordValue]
+project-deps SpectralCertificates.Returns.errors []
+project-deps SpectralCertificates.Returns.exactModule [SpectralCertificates.Returns.exactSet]
+project-deps SpectralCertificates.Returns.exactModule_succ [SpectralCertificates.Compression.rawProd,
+ SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Compression.spanProduct_span,
+ SpectralCertificates.Returns.exactModule,
+ SpectralCertificates.Returns.exactSet,
+ SpectralCertificates.Returns.exactSet_succ,
+ SpectralCertificates.Returns.nominalSet,
+ SpectralCertificates.Returns.prefixModule,
+ SpectralCertificates.Returns.tailModule]
+project-deps SpectralCertificates.Returns.exactModule_zero [SpectralCertificates.Returns.exactModule,
+ SpectralCertificates.Returns.exactSet,
+ SpectralCertificates.Returns.exactSet_zero,
+ SpectralCertificates.Returns.nominal,
+ SpectralCertificates.Returns.nominalSet]
+project-deps SpectralCertificates.Returns.exactSet [SpectralCertificates.Returns.letter,
+ SpectralCertificates.Returns.marks,
+ SpectralCertificates.Returns.wordValue]
+project-deps SpectralCertificates.Returns.exactSet_succ [SpectralCertificates.Compression.rawProd,
+ SpectralCertificates.Returns.exactSet,
+ SpectralCertificates.Returns.first_mark_split,
+ SpectralCertificates.Returns.letter,
+ SpectralCertificates.Returns.marks,
+ SpectralCertificates.Returns.marks_prefix,
+ SpectralCertificates.Returns.nominalSet,
+ SpectralCertificates.Returns.value_prefix,
+ SpectralCertificates.Returns.wordValue]
+project-deps SpectralCertificates.Returns.exactSet_zero [SpectralCertificates.Returns.exactSet,
+ SpectralCertificates.Returns.letter,
+ SpectralCertificates.Returns.marks,
+ SpectralCertificates.Returns.marks_prefix,
+ SpectralCertificates.Returns.no_mark_split,
+ SpectralCertificates.Returns.nominalSet,
+ SpectralCertificates.Returns.wordValue]
+project-deps SpectralCertificates.Returns.first_mark_split [SpectralCertificates.Returns.marks]
+project-deps SpectralCertificates.Returns.letter []
+project-deps SpectralCertificates.Returns.marked_word_module [SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Compression.spanProduct_assoc,
+ SpectralCertificates.Returns.exactModule,
+ SpectralCertificates.Returns.exactModule_succ,
+ SpectralCertificates.Returns.prefixModule,
+ SpectralCertificates.Returns.returnModule,
+ SpectralCertificates.Returns.suffixModule,
+ SpectralCertificates.Returns.tailModule,
+ SpectralCertificates.Returns.tailModule_power]
+project-deps SpectralCertificates.Returns.marks [SpectralCertificates.Returns.marks.match_1]
+project-deps SpectralCertificates.Returns.marks_prefix [SpectralCertificates.Returns.marks]
+project-deps SpectralCertificates.Returns.no_mark_split [SpectralCertificates.Returns.marks]
+project-deps SpectralCertificates.Returns.nominal [SpectralCertificates.Returns.nominalSet]
+project-deps SpectralCertificates.Returns.nominalSet [SpectralCertificates.Returns.wordValue]
+project-deps SpectralCertificates.Returns.prefixModule [SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Returns.nominal]
+project-deps SpectralCertificates.Returns.returnModule [SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Returns.errors,
+ SpectralCertificates.Returns.prefixModule]
+project-deps SpectralCertificates.Returns.scaled_factor []
+project-deps SpectralCertificates.Returns.suffixModule [SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Returns.errors,
+ SpectralCertificates.Returns.nominal]
+project-deps SpectralCertificates.Returns.tailModule [SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Returns.errors,
+ SpectralCertificates.Returns.exactModule]
+project-deps SpectralCertificates.Returns.tailModule_power [SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Compression.spanProduct_assoc,
+ SpectralCertificates.Compression.spanProduct_one_left,
+ SpectralCertificates.Compression.spanProduct_square,
+ SpectralCertificates.Returns.errors,
+ SpectralCertificates.Returns.exactModule,
+ SpectralCertificates.Returns.exactModule_succ,
+ SpectralCertificates.Returns.exactModule_zero,
+ SpectralCertificates.Returns.nominal,
+ SpectralCertificates.Returns.prefixModule,
+ SpectralCertificates.Returns.returnModule,
+ SpectralCertificates.Returns.suffixModule,
+ SpectralCertificates.Returns.tailModule]
+project-deps SpectralCertificates.Returns.value_prefix [SpectralCertificates.Returns.letter,
+ SpectralCertificates.Returns.wordValue]
+project-deps SpectralCertificates.Returns.wordValue []
+project-deps SpectralCertificates.Separation.eq_iff_scalar_images [SpectralCertificates.Separation.mem_iff_scalar_images]
+project-deps SpectralCertificates.Separation.exists_matrix_trace []
+project-deps SpectralCertificates.Separation.exists_scalar_separator [SpectralCertificates.Separation.mem_iff_scalar_images]
+project-deps SpectralCertificates.Separation.exists_strict_additive_separator [SpectralCertificates.Separation.mem_iff_additive_images]
+project-deps SpectralCertificates.Separation.mem_iff_additive_images [SpectralCertificates.Separation.mem_iff_valuation_images]
+project-deps SpectralCertificates.Separation.mem_iff_scalar_images [SpectralCertificates.Separation.mem_span_iff_scalar_images]
+project-deps SpectralCertificates.Separation.mem_iff_valuation_images [SpectralCertificates.Separation.mem_iff_scalar_images,
+ SpectralCertificates.Separation.scalar_image_iff_valuation]
+project-deps SpectralCertificates.Separation.mem_probeHull_iff_factored_trace [SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Separation.exists_matrix_trace,
+ SpectralCertificates.Separation.mem_probeHull_iff_scalar_images,
+ SpectralCertificates.Separation.traceFunctional]
+project-deps SpectralCertificates.Separation.mem_probeHull_iff_factored_valuation [SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Separation.mem_probeHull_iff_factored_trace,
+ SpectralCertificates.Separation.scalar_image_iff_valuation,
+ SpectralCertificates.Separation.traceFunctional]
+project-deps SpectralCertificates.Separation.mem_probeHull_iff_scalar_images [SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Separation.mem_iff_scalar_images]
+project-deps SpectralCertificates.Separation.mem_span_iff_scalar_images []
+project-deps SpectralCertificates.Separation.probeEquiv_iff_factored_trace_images [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Separation.mem_probeHull_iff_factored_trace]
+project-deps SpectralCertificates.Separation.probeEquiv_iff_factored_valuation_profiles [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.Compression.mem_probeHull,
+ SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Separation.mem_probeHull_iff_factored_valuation,
+ SpectralCertificates.Separation.probeEquiv_iff_factored_trace_images]
+project-deps SpectralCertificates.Separation.scalar_image_iff_valuation []
+project-deps SpectralCertificates.Separation.traceFunctional [SpectralCertificates.Separation.traceFunctional._proof_1,
+ SpectralCertificates.Separation.traceFunctional._proof_2]
+project-deps SpectralCertificates.Switching.actual []
+project-deps SpectralCertificates.Switching.actualMarked [SpectralCertificates.Switching.actualMarked.match_1]
+project-deps SpectralCertificates.Switching.augmented []
+project-deps SpectralCertificates.Switching.bounds_of_equal_spans [SpectralCertificates.Switching.entryBall,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.le_entryOrder_iff]
+project-deps SpectralCertificates.Switching.branch_replacement [SpectralCertificates.Switching.entryBall,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.le_entryOrder_iff]
+project-deps SpectralCertificates.Switching.entryBall [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.entryBall._proof_1,
+ SpectralCertificates.Switching.entryBall._proof_2,
+ SpectralCertificates.Switching.entryBall._proof_3,
+ SpectralCertificates.Switching.entryBall._proof_4]
+project-deps SpectralCertificates.Switching.entryOrder []
+project-deps SpectralCertificates.Switching.entryOrder_eq_top [SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.le_entryOrder_iff]
+project-deps SpectralCertificates.Switching.integers []
+project-deps SpectralCertificates.Switching.le_entryOrder_iff [SpectralCertificates.Switching.entryOrder]
+project-deps SpectralCertificates.Switching.letter_spans [SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.augmented,
+ SpectralCertificates.Switching.variants,
+ SpectralCertificates.Switching.variants_subset_actual]
+project-deps SpectralCertificates.Switching.mapIntegral [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.mapIntegral._proof_10,
+ SpectralCertificates.Switching.mapIntegral._proof_12,
+ SpectralCertificates.Switching.mapIntegral._proof_14,
+ SpectralCertificates.Switching.mapIntegral._proof_5,
+ SpectralCertificates.Switching.mapIntegral._proof_6,
+ SpectralCertificates.Switching.mapIntegral._proof_8]
+project-deps SpectralCertificates.Switching.mem_integers [SpectralCertificates.Switching.integers]
+project-deps SpectralCertificates.Switching.normalize_rankOne [SpectralCertificates.rankOne,
+ SpectralCertificates.Switching.tag_normalization]
+project-deps SpectralCertificates.Switching.parent_and_port_values [SpectralCertificates.Switching.tag_normalization,
+ SpectralCertificates.Switching.unit_power_value]
+project-deps SpectralCertificates.Switching.products [SpectralCertificates.Switching.products.match_1]
+project-deps SpectralCertificates.Switching.products_finite [SpectralCertificates.Switching.products]
+project-deps SpectralCertificates.Switching.products_mono [SpectralCertificates.Switching.products]
+project-deps SpectralCertificates.Switching.products_nonempty [SpectralCertificates.Switching.products]
+project-deps SpectralCertificates.Switching.rationalOrder [SpectralCertificates.Switching.rationalOrder._proof_1,
+ SpectralCertificates.Switching.rationalOrder._proof_2,
+ SpectralCertificates.Switching.rationalOrder._proof_3,
+ SpectralCertificates.Switching.rationalOrder._proof_4]
+project-deps SpectralCertificates.Switching.rationalOrder_prime [SpectralCertificates.Switching.rationalOrder]
+project-deps SpectralCertificates.Switching.rawMarked []
+project-deps SpectralCertificates.Switching.replace_marked_word [SpectralCertificates.Switching.actualMarked,
+ SpectralCertificates.Switching.branch_replacement,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.rawMarked]
+project-deps SpectralCertificates.Switching.restrictedActual [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.mapIntegral._proof_5]
+project-deps SpectralCertificates.Switching.restricted_between [SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.restrictedActual,
+ SpectralCertificates.Switching.variants,
+ SpectralCertificates.Switching.mapIntegral._proof_5]
+project-deps SpectralCertificates.Switching.scale_actual [SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.integers]
+project-deps SpectralCertificates.Switching.scale_products [SpectralCertificates.Switching.products]
+project-deps SpectralCertificates.Switching.scale_restricted [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.restrictedActual,
+ SpectralCertificates.Switching.mapIntegral._proof_5]
+project-deps SpectralCertificates.Switching.switching_minimum [SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.augmented,
+ SpectralCertificates.Switching.bounds_of_equal_spans,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.letter_spans,
+ SpectralCertificates.Switching.products,
+ SpectralCertificates.Switching.products_finite,
+ SpectralCertificates.Switching.products_mono,
+ SpectralCertificates.Switching.products_nonempty,
+ SpectralCertificates.Switching.variants,
+ SpectralCertificates.Switching.variants_subset_actual,
+ SpectralCertificates.Switching.word_span_congr]
+project-deps SpectralCertificates.Switching.switching_minimum_between [SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.augmented,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.products,
+ SpectralCertificates.Switching.products_mono,
+ SpectralCertificates.Switching.switching_minimum,
+ SpectralCertificates.Switching.variants]
+project-deps SpectralCertificates.Switching.tag_normalization []
+project-deps SpectralCertificates.Switching.tagged_rankOne_minimum [SpectralCertificates.rankOne,
+ SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.augmented,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.normalize_rankOne,
+ SpectralCertificates.Switching.products,
+ SpectralCertificates.Switching.restrictedActual,
+ SpectralCertificates.Switching.restricted_between,
+ SpectralCertificates.Switching.scale_restricted,
+ SpectralCertificates.Switching.switching_minimum_between,
+ SpectralCertificates.Switching.variants]
+project-deps SpectralCertificates.Switching.tiedLetter []
+project-deps SpectralCertificates.Switching.tied_choice_breaker [SpectralCertificates.Switching.tiedLetter]
+project-deps SpectralCertificates.Switching.uniform_bounds_between [SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.augmented,
+ SpectralCertificates.Switching.entryOrder,
+ SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.products,
+ SpectralCertificates.Switching.products_mono,
+ SpectralCertificates.Switching.switching_minimum_between,
+ SpectralCertificates.Switching.variants]
+project-deps SpectralCertificates.Switching.unit_power_value []
+project-deps SpectralCertificates.Switching.variants []
+project-deps SpectralCertificates.Switching.variants_subset_actual [SpectralCertificates.Switching.actual,
+ SpectralCertificates.Switching.variants]
+project-deps SpectralCertificates.Switching.word_span_congr [SpectralCertificates.Switching.products,
+ SpectralCertificates.Switching.word_span_congr._proof_1]
+project-deps SpectralCertificates.dimension_plateau._proof_1 []
+project-deps SpectralCertificates.dimension_plateau._proof_2 []
+project-deps SpectralCertificates.dimension_plateau._proof_3 []
+project-deps SpectralCertificates.dimension_plateau._proof_4 []
+project-deps SpectralCertificates.pathEnd._sunfold [SpectralCertificates.pathEnd,
+ SpectralCertificates.pathWeight.match_1]
+project-deps SpectralCertificates.pathEnd.eq_1 [SpectralCertificates.pathEnd]
+project-deps SpectralCertificates.pathEnd.eq_2 [SpectralCertificates.pathEnd]
+project-deps SpectralCertificates.pathWeight._sunfold [SpectralCertificates.pathWeight,
+ SpectralCertificates.pathWeight.match_1]
+project-deps SpectralCertificates.pathWeight.eq_1 [SpectralCertificates.pathWeight]
+project-deps SpectralCertificates.pathWeight.eq_2 [SpectralCertificates.pathWeight]
+project-deps SpectralCertificates.pathWeight.match_1 []
+project-deps SpectralCertificates.rankOne.eq_1 [SpectralCertificates.rankOne]
+project-deps SpectralCertificates.run._sunfold [SpectralCertificates.run, SpectralCertificates.run.match_1]
+project-deps SpectralCertificates.run.eq_1 [SpectralCertificates.run]
+project-deps SpectralCertificates.run.eq_2 [SpectralCertificates.run]
+project-deps SpectralCertificates.run.match_1 []
+project-deps SpectralCertificates.Compression.mem_probeHull._proof_4 []
+project-deps SpectralCertificates.Compression.mem_probeHull._proof_5 []
+project-deps SpectralCertificates.Compression.mem_probeHull._proof_6 []
+project-deps SpectralCertificates.Compression.probeHull._proof_1 []
+project-deps SpectralCertificates.Compression.probeHull._proof_2 []
+project-deps SpectralCertificates.Compression.probeHull._proof_3 []
+project-deps SpectralCertificates.Compression.probeHull.eq_1 [SpectralCertificates.Compression.probeHull,
+ SpectralCertificates.Compression.probeHull._proof_1,
+ SpectralCertificates.Compression.probeHull._proof_2,
+ SpectralCertificates.Compression.probeHull._proof_3]
+project-deps SpectralCertificates.Compression.rawProd.eq_1 [SpectralCertificates.Compression.rawProd]
+project-deps SpectralCertificates.Compression.wordReturn._sunfold [SpectralCertificates.Compression.wordReturn,
+ SpectralCertificates.Compression.wordReturn.match_1]
+project-deps SpectralCertificates.Compression.wordReturn.eq_1 [SpectralCertificates.Compression.wordReturn]
+project-deps SpectralCertificates.Compression.wordReturn.eq_2 [SpectralCertificates.Compression.wordReturn]
+project-deps SpectralCertificates.Compression.wordReturn.match_1 []
+project-deps SpectralCertificates.Historical.pathGain.eq_1 [SpectralCertificates.Historical.pathGain]
+project-deps SpectralCertificates.Historical.pathGain_curve._proof_1 []
+project-deps SpectralCertificates.Historical.pathGain_curve._proof_2 []
+project-deps SpectralCertificates.Historical.selectionCost.eq_1 [SpectralCertificates.Historical.selectionCost]
+project-deps SpectralCertificates.Horizon.field_horizon._proof_1 []
+project-deps SpectralCertificates.Horizon.field_horizon._proof_2 []
+project-deps SpectralCertificates.Horizon.layer.eq_1 [SpectralCertificates.Horizon.layer,
+ SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.ObservableSpan.AgreesModulo.eq_1 [SpectralCertificates.ObservableSpan.AgreesModulo]
+project-deps SpectralCertificates.ObservableSpan.agreementModule._proof_4 [SpectralCertificates.ObservableSpan.detectorEval._proof_1]
+project-deps SpectralCertificates.ObservableSpan.agreesModulo_zero._proof_5 []
+project-deps SpectralCertificates.ObservableSpan.agreesModulo_zero._proof_6 []
+project-deps SpectralCertificates.ObservableSpan.detectorEval._proof_1 []
+project-deps SpectralCertificates.ObservableSpan.detectorEval._proof_2 []
+project-deps SpectralCertificates.ObservableSpan.detectorEval._proof_3 [SpectralCertificates.ObservableSpan.detectorEval._proof_1]
+project-deps SpectralCertificates.ObservableSpan.detectorWords.eq_1 [SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.ObservableSpan.detectorWords,
+ SpectralCertificates.ObservableSpan.detectorEval._proof_1]
+project-deps SpectralCertificates.ObservableSpan.pullback._proof_5 []
+project-deps SpectralCertificates.ObservableSpan.pullback._proof_6 [SpectralCertificates.ObservableSpan.pullback._proof_5]
+project-deps SpectralCertificates.ObservableSpan.pullback._proof_7 [SpectralCertificates.ObservableSpan.detectorEval._proof_1,
+ SpectralCertificates.ObservableSpan.pullback._proof_5]
+project-deps SpectralCertificates.ObservableSpan.short_detector_span._proof_8 []
+project-deps SpectralCertificates.ObservableSpan.uniform_future_horizon._proof_8 []
+project-deps SpectralCertificates.Observation.Realization._sizeOf_1 [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization.rec]
+project-deps SpectralCertificates.Observation.Realization._sizeOf_inst [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization._sizeOf_1]
+project-deps SpectralCertificates.Observation.Realization.casesOn [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization.mk,
+ SpectralCertificates.Observation.Realization.rec]
+project-deps SpectralCertificates.Observation.Realization.encode [SpectralCertificates.Observation.Realization]
+project-deps SpectralCertificates.Observation.Realization.encode_step [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization.encode,
+ SpectralCertificates.Observation.Realization.step]
+project-deps SpectralCertificates.Observation.Realization.mk [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization.mk]
+project-deps SpectralCertificates.Observation.Realization.noConfusion [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization.casesOn,
+ SpectralCertificates.Observation.Realization.noConfusionType]
+project-deps SpectralCertificates.Observation.Realization.noConfusionType [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization.casesOn]
+project-deps SpectralCertificates.Observation.Realization.output [SpectralCertificates.Observation.Realization]
+project-deps SpectralCertificates.Observation.Realization.output_encode [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization.encode,
+ SpectralCertificates.Observation.Realization.output]
+project-deps SpectralCertificates.Observation.Realization.rec [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization.mk]
+project-deps SpectralCertificates.Observation.Realization.recOn [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization.mk,
+ SpectralCertificates.Observation.Realization.rec]
+project-deps SpectralCertificates.Observation.Realization.step [SpectralCertificates.Observation.Realization]
+project-deps SpectralCertificates.Observation.behaviorRealization._proof_2 [SpectralCertificates.Observation.behavior]
+project-deps SpectralCertificates.Observation.behaviorRealization._proof_3 [SpectralCertificates.Observation.behavior]
+project-deps SpectralCertificates.Observation.behaviorRealization._proof_4 [SpectralCertificates.Observation.behavior]
+project-deps SpectralCertificates.Observation.behaviorRealization._proof_5 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.behaviorRealization._proof_4]
+project-deps SpectralCertificates.Observation.behaviorRealization._proof_6 [SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.behaviorRealization._proof_2]
+project-deps SpectralCertificates.Observation.canonicalFactor._proof_1 [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.behavior,
+ SpectralCertificates.Observation.realization_behavior,
+ SpectralCertificates.Observation.Realization.encode,
+ SpectralCertificates.Observation.Realization.output,
+ SpectralCertificates.Observation.Realization.step]
+project-deps SpectralCertificates.Observation.no_uniform_stream_horizon._proof_7 []
+project-deps SpectralCertificates.Observation.run._sunfold [SpectralCertificates.Observation.run,
+ SpectralCertificates.Observation.run.match_1]
+project-deps SpectralCertificates.Observation.run.eq_1 [SpectralCertificates.Observation.run]
+project-deps SpectralCertificates.Observation.run.eq_2 [SpectralCertificates.Observation.run]
+project-deps SpectralCertificates.Observation.run.match_1 []
+project-deps SpectralCertificates.ObservationBarrier.all_false_iff_not_dom._proof_1 [SpectralCertificates.ObservationBarrier.boundedObservation,
+ SpectralCertificates.ObservationBarrier.boundedObservation_false_iff]
+project-deps SpectralCertificates.ObservationBarrier.boundedObservation.eq_1 [SpectralCertificates.ObservationBarrier.boundedObservation]
+project-deps SpectralCertificates.ObservationBarrier.not_computable_all_false._proof_1 [SpectralCertificates.ObservationBarrier.boundedObservation,
+ SpectralCertificates.ObservationBarrier.boundedObservation_false_iff]
+project-deps SpectralCertificates.ObservationBarrier.not_computable_all_none._proof_1 []
+project-deps SpectralCertificates.ResearchBoundary.gathered.eq_1 [SpectralCertificates.ResearchBoundary.gathered]
+project-deps SpectralCertificates.ResearchBoundary.minimal_support_exists._proof_1 []
+project-deps SpectralCertificates.ResearchBoundary.revocation_iff_hits.match_1 [SpectralCertificates.ResearchBoundary.accepts,
+ SpectralCertificates.ResearchBoundary.supports]
+project-deps SpectralCertificates.ResearchCalculus.Derives.below [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.below.rule,
+ SpectralCertificates.ResearchCalculus.Derives.below.seed]
+project-deps SpectralCertificates.ResearchCalculus.Derives.brecOn [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.below,
+ SpectralCertificates.ResearchCalculus.Derives.rec,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchCalculus.Derives.below.rule,
+ SpectralCertificates.ResearchCalculus.Derives.below.seed]
+project-deps SpectralCertificates.ResearchCalculus.Derives.casesOn [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.rec,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Derives.seed,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.Derives.rec [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Derives.seed,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.Derives.recOn [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.rec,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Derives.seed,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.Derives.rule [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.Derives.seed [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.seed]
+project-deps SpectralCertificates.ResearchCalculus.Rule._sizeOf_1 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.rec]
+project-deps SpectralCertificates.ResearchCalculus.Rule._sizeOf_inst [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule._sizeOf_1]
+project-deps SpectralCertificates.ResearchCalculus.Rule.casesOn [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.mk,
+ SpectralCertificates.ResearchCalculus.Rule.rec]
+project-deps SpectralCertificates.ResearchCalculus.Rule.conclusion [SpectralCertificates.ResearchCalculus.Rule]
+project-deps SpectralCertificates.ResearchCalculus.Rule.mk [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps SpectralCertificates.ResearchCalculus.Rule.noConfusion [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.casesOn,
+ SpectralCertificates.ResearchCalculus.Rule.noConfusionType]
+project-deps SpectralCertificates.ResearchCalculus.Rule.noConfusionType [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.casesOn]
+project-deps SpectralCertificates.ResearchCalculus.Rule.premises [SpectralCertificates.ResearchCalculus.Rule]
+project-deps SpectralCertificates.ResearchCalculus.Rule.rec [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps SpectralCertificates.ResearchCalculus.Rule.recOn [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.mk,
+ SpectralCertificates.ResearchCalculus.Rule.rec]
+project-deps SpectralCertificates.ResearchCalculus.decideDerives.eq_1 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.decideDerives,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.support]
+project-deps SpectralCertificates.ResearchCalculus.decideDerives_correct._proof_4 [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.finite_derivability,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.support]
+project-deps SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_4 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.support]
+project-deps SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_5 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.support]
+project-deps SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_6 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.support]
+project-deps SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_7 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.support]
+project-deps SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_8 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.support]
+project-deps SpectralCertificates.ResearchCalculus.exists_stable_stage._proof_9 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.support]
+project-deps SpectralCertificates.ResearchCalculus.mem_step._proof_4 []
+project-deps SpectralCertificates.ResearchCalculus.mem_step._proof_5 []
+project-deps SpectralCertificates.ResearchCalculus.mem_step._proof_6 []
+project-deps SpectralCertificates.ResearchCalculus.stage._sunfold [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.step,
+ SpectralCertificates.ResearchCalculus.stage.match_1]
+project-deps SpectralCertificates.ResearchCalculus.stage.eq_1 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stage]
+project-deps SpectralCertificates.ResearchCalculus.stage.eq_2 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.stage,
+ SpectralCertificates.ResearchCalculus.step]
+project-deps SpectralCertificates.ResearchCalculus.stage.match_1 []
+project-deps SpectralCertificates.ResearchCalculus.step.eq_1 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.step,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.ResearchCalculus.support_horizon._proof_4 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.support]
+project-deps SpectralCertificates.ResearchCalculus.support_horizon._proof_5 [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.support]
+project-deps SpectralCertificates.Returns.errors.eq_1 [SpectralCertificates.Returns.errors]
+project-deps SpectralCertificates.Returns.exactModule.eq_1 [SpectralCertificates.Returns.exactModule,
+ SpectralCertificates.Returns.exactSet]
+project-deps SpectralCertificates.Returns.letter.eq_1 [SpectralCertificates.Returns.letter]
+project-deps SpectralCertificates.Returns.marks._sunfold [SpectralCertificates.Returns.marks,
+ SpectralCertificates.Returns.marks.match_1]
+project-deps SpectralCertificates.Returns.marks.eq_1 [SpectralCertificates.Returns.marks]
+project-deps SpectralCertificates.Returns.marks.eq_2 [SpectralCertificates.Returns.marks]
+project-deps SpectralCertificates.Returns.marks.eq_3 [SpectralCertificates.Returns.marks]
+project-deps SpectralCertificates.Returns.marks.match_1 []
+project-deps SpectralCertificates.Returns.nominal.eq_1 [SpectralCertificates.Returns.nominal,
+ SpectralCertificates.Returns.nominalSet]
+project-deps SpectralCertificates.Returns.prefixModule.eq_1 [SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Returns.nominal,
+ SpectralCertificates.Returns.prefixModule]
+project-deps SpectralCertificates.Returns.suffixModule.eq_1 [SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Returns.errors,
+ SpectralCertificates.Returns.nominal,
+ SpectralCertificates.Returns.suffixModule]
+project-deps SpectralCertificates.Returns.tailModule.eq_1 [SpectralCertificates.Compression.spanProduct,
+ SpectralCertificates.Returns.errors,
+ SpectralCertificates.Returns.exactModule,
+ SpectralCertificates.Returns.tailModule]
+project-deps SpectralCertificates.Returns.wordValue.eq_1 [SpectralCertificates.Returns.wordValue]
+project-deps SpectralCertificates.Separation.traceFunctional._proof_1 []
+project-deps SpectralCertificates.Separation.traceFunctional._proof_2 []
+project-deps SpectralCertificates.Separation.traceFunctional.eq_1 [SpectralCertificates.Separation.traceFunctional,
+ SpectralCertificates.Separation.traceFunctional._proof_1,
+ SpectralCertificates.Separation.traceFunctional._proof_2]
+project-deps SpectralCertificates.Switching.actualMarked.match_1 []
+project-deps SpectralCertificates.Switching.entryBall._proof_1 []
+project-deps SpectralCertificates.Switching.entryBall._proof_2 []
+project-deps SpectralCertificates.Switching.entryBall._proof_3 []
+project-deps SpectralCertificates.Switching.entryBall._proof_4 [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.entryBall._proof_1]
+project-deps SpectralCertificates.Switching.entryOrder.eq_1 [SpectralCertificates.Switching.entryOrder]
+project-deps SpectralCertificates.Switching.le_entryOrder_iff._proof_1 []
+project-deps SpectralCertificates.Switching.mapIntegral._proof_10 [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.mem_integers,
+ SpectralCertificates.Switching.mapIntegral._proof_5,
+ SpectralCertificates.Switching.mapIntegral._proof_6,
+ SpectralCertificates.Switching.mapIntegral._proof_9]
+project-deps SpectralCertificates.Switching.mapIntegral._proof_11 [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.mem_integers,
+ SpectralCertificates.Switching.mapIntegral._proof_5]
+project-deps SpectralCertificates.Switching.mapIntegral._proof_12 [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.mem_integers,
+ SpectralCertificates.Switching.mapIntegral._proof_11,
+ SpectralCertificates.Switching.mapIntegral._proof_5]
+project-deps SpectralCertificates.Switching.mapIntegral._proof_13 [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.mem_integers,
+ SpectralCertificates.Switching.mapIntegral._proof_5]
+project-deps SpectralCertificates.Switching.mapIntegral._proof_14 [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.mem_integers,
+ SpectralCertificates.Switching.mapIntegral._proof_13,
+ SpectralCertificates.Switching.mapIntegral._proof_5,
+ SpectralCertificates.Switching.mapIntegral._proof_6]
+project-deps SpectralCertificates.Switching.mapIntegral._proof_5 []
+project-deps SpectralCertificates.Switching.mapIntegral._proof_6 [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.mem_integers]
+project-deps SpectralCertificates.Switching.mapIntegral._proof_7 [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.mem_integers,
+ SpectralCertificates.Switching.mapIntegral._proof_5]
+project-deps SpectralCertificates.Switching.mapIntegral._proof_8 [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.mem_integers,
+ SpectralCertificates.Switching.mapIntegral._proof_5,
+ SpectralCertificates.Switching.mapIntegral._proof_7]
+project-deps SpectralCertificates.Switching.mapIntegral._proof_9 [SpectralCertificates.Switching.integers,
+ SpectralCertificates.Switching.mem_integers,
+ SpectralCertificates.Switching.mapIntegral._proof_5]
+project-deps SpectralCertificates.Switching.products._sunfold [SpectralCertificates.Switching.products,
+ SpectralCertificates.Switching.products.match_1]
+project-deps SpectralCertificates.Switching.products.eq_1 [SpectralCertificates.Switching.products]
+project-deps SpectralCertificates.Switching.products.eq_2 [SpectralCertificates.Switching.products]
+project-deps SpectralCertificates.Switching.products.match_1 []
+project-deps SpectralCertificates.Switching.rationalOrder._proof_1 []
+project-deps SpectralCertificates.Switching.rationalOrder._proof_2 []
+project-deps SpectralCertificates.Switching.rationalOrder._proof_3 []
+project-deps SpectralCertificates.Switching.rationalOrder._proof_4 []
+project-deps SpectralCertificates.Switching.rationalOrder.eq_1 [SpectralCertificates.Switching.rationalOrder,
+ SpectralCertificates.Switching.rationalOrder._proof_1,
+ SpectralCertificates.Switching.rationalOrder._proof_2,
+ SpectralCertificates.Switching.rationalOrder._proof_3,
+ SpectralCertificates.Switching.rationalOrder._proof_4]
+project-deps SpectralCertificates.Switching.unit_power_value._proof_5 []
+project-deps SpectralCertificates.Switching.word_span_congr._proof_1 []
+project-deps _private.SpectralCertificates.Core.0.SpectralCertificates.run.match_1.eq_1 [SpectralCertificates.run.match_1]
+project-deps _private.SpectralCertificates.Core.0.SpectralCertificates.run.match_1.eq_2 [SpectralCertificates.run.match_1]
+project-deps _private.SpectralCertificates.Core.0.SpectralCertificates.run.match_1.splitter []
+project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_1 [SpectralCertificates.pathWeight.match_1]
+project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_2 [SpectralCertificates.pathWeight.match_1]
+project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.splitter []
+project-deps SpectralCertificates.Observation.Realization.mk._flat_ctor [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization.mk]
+project-deps SpectralCertificates.Observation.Realization.mk.inj [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization.mk,
+ SpectralCertificates.Observation.Realization.noConfusion]
+project-deps SpectralCertificates.Observation.Realization.mk.injEq [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization.mk,
+ SpectralCertificates.Observation.Realization.noConfusion]
+project-deps SpectralCertificates.Observation.Realization.mk.sizeOf_spec [SpectralCertificates.Observation.Realization,
+ SpectralCertificates.Observation.Realization._sizeOf_inst,
+ SpectralCertificates.Observation.Realization.mk]
+project-deps SpectralCertificates.ResearchCalculus.Derives.below.casesOn [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.below,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Derives.seed,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchCalculus.Derives.below.rec,
+ SpectralCertificates.ResearchCalculus.Derives.below.rule,
+ SpectralCertificates.ResearchCalculus.Derives.below.seed]
+project-deps SpectralCertificates.ResearchCalculus.Derives.below.rec [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.below,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Derives.seed,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchCalculus.Derives.below.rule,
+ SpectralCertificates.ResearchCalculus.Derives.below.seed]
+project-deps SpectralCertificates.ResearchCalculus.Derives.below.rule [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.below,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises,
+ SpectralCertificates.ResearchCalculus.Derives.below.rule]
+project-deps SpectralCertificates.ResearchCalculus.Derives.below.seed [SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Derives.below,
+ SpectralCertificates.ResearchCalculus.Derives.seed,
+ SpectralCertificates.ResearchCalculus.Derives.below.seed]
+project-deps SpectralCertificates.ResearchCalculus.Rule.mk._flat_ctor [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps SpectralCertificates.ResearchCalculus.Rule.mk.inj [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.mk,
+ SpectralCertificates.ResearchCalculus.Rule.noConfusion]
+project-deps SpectralCertificates.ResearchCalculus.Rule.mk.injEq [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule.mk,
+ SpectralCertificates.ResearchCalculus.Rule.noConfusion]
+project-deps SpectralCertificates.ResearchCalculus.Rule.mk.sizeOf_spec [SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Rule._sizeOf_inst,
+ SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps _private.SpectralCertificates.ContextualObservation.0.SpectralCertificates.Observation.run.match_1.eq_1 [SpectralCertificates.Observation.run.match_1]
+project-deps _private.SpectralCertificates.ContextualObservation.0.SpectralCertificates.Observation.run.match_1.eq_2 [SpectralCertificates.Observation.run.match_1]
+project-deps _private.SpectralCertificates.ContextualObservation.0.SpectralCertificates.Observation.run.match_1.splitter []
+project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_1 [SpectralCertificates.Returns.marks.match_1]
+project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_2 [SpectralCertificates.Returns.marks.match_1]
+project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_3 [SpectralCertificates.Returns.marks.match_1]
+project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.splitter []
+project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.eq_1 [SpectralCertificates.Compression.wordReturn.match_1]
+project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.eq_2 [SpectralCertificates.Compression.wordReturn.match_1]
+project-deps _private.SpectralCertificates.ProbeModules.0.SpectralCertificates.Compression.wordReturn.match_1.splitter []
+project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.stage.match_1.eq_1 [SpectralCertificates.ResearchCalculus.stage.match_1]
+project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.stage.match_1.eq_2 [SpectralCertificates.ResearchCalculus.stage.match_1]
+project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.stage.match_1.splitter []
+project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.eq_1 [SpectralCertificates.Switching.products.match_1]
+project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.eq_2 [SpectralCertificates.Switching.products.match_1]
+project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.splitter []

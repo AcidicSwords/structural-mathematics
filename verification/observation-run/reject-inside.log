@@ -1,0 +1,55 @@
+/tmp/structural-math-tv823u9_/formal/ReplayCompression.lean:92:68: error: tactic 'decide' proved that the proposition
+  inside.length = 2 ∧
+    hitsEveryDirection inside = true ∧
+      globalRows = inside ∧ hitsEveryDirection [] = false ∧ ∀ (t : Bits), hitsEveryDirection [representative t] = false
+is false
+def SpectralCertificates.Fixture.source : List Row :=
+[(1, 0, 0, 0), (0, 2, 0, 0), (0, 0, 2, 0), (0, 0, 0, 2)]
+def SpectralCertificates.Fixture.directions : List Row :=
+[(0, 0, 0, 1), (0, 0, 1, 0), (0, 0, 1, 1), (0, 1, 0, 0), (1, 0, 0, 0), (1, 1, 0, 0), (0, 1, 0, 1), (1, 1, 0, 1),
+  (1, 0, 1, 0), (1, 0, 1, 1)]
+def SpectralCertificates.Fixture.inside : List Row :=
+[(1, 0, 0, 1)]
+def SpectralCertificates.Fixture.hull : List Row :=
+[(1, 0, 0, 0), (0, 2, 0, 0), (0, 0, 2, 0), (0, 0, 0, 2)]
+def SpectralCertificates.Fixture.globalRows : List Row :=
+[(1, 0, 0, 1), (0, 1, 1, 0)]
+SpectralCertificates.Fixture.fixture_bases :
+  source = [(1, 0, 0, 0), (0, 2, 0, 0), (0, 0, 2, 0), (0, 0, 0, 2)] ∧ hull = source
+'SpectralCertificates.Fixture.fixture_bases' does not depend on any axioms
+SpectralCertificates.Fixture.fixture_directions :
+  (∀ (x y : Fin 4 × Fin 4),
+      primitive (test x y) = true →
+        direction (test x y) ≠ SpectralCertificates.Fixture.zeroRow ∧ direction (test x y) ∈ directions) ∧
+    ∀ (i : Fin directions.length), ∃ x y, primitive (test x y) = true ∧ direction (test x y) = directions[i]
+'SpectralCertificates.Fixture.fixture_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.Fixture.fixture_minimum :
+  inside.length = 2 ∧
+    hitsEveryDirection inside = true ∧
+      globalRows = inside ∧ hitsEveryDirection [] = false ∧ ∀ (t : Bits), hitsEveryDirection [representative t] = false
+'SpectralCertificates.Fixture.fixture_minimum' depends on axioms: [sorryAx]
+SpectralCertificates.Fixture.fixture_hull (t : Bits) :
+  representative t ∈ residueSpan hull ↔
+    ∀ (x : Fin 2 × Fin 2), probe x (representative t) ∈ List.map (probe x) (residueSpan source)
+'SpectralCertificates.Fixture.fixture_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+project-deps SpectralCertificates.Fixture.fixture_bases [SpectralCertificates.Fixture.Row,
+ SpectralCertificates.Fixture.hull,
+ SpectralCertificates.Fixture.source]
+project-deps SpectralCertificates.Fixture.fixture_directions [SpectralCertificates.Fixture.Row,
+ SpectralCertificates.Fixture.direction,
+ SpectralCertificates.Fixture.directions,
+ SpectralCertificates.Fixture.primitive,
+ SpectralCertificates.Fixture.test]
+project-deps SpectralCertificates.Fixture.fixture_minimum [SpectralCertificates.Fixture.Bits,
+ SpectralCertificates.Fixture.Row,
+ SpectralCertificates.Fixture.globalRows,
+ SpectralCertificates.Fixture.hitsEveryDirection,
+ SpectralCertificates.Fixture.inside,
+ SpectralCertificates.Fixture.representative]
+project-deps SpectralCertificates.Fixture.fixture_hull [SpectralCertificates.Fixture.Bits,
+ SpectralCertificates.Fixture.Row,
+ SpectralCertificates.Fixture.hull,
+ SpectralCertificates.Fixture.probe,
+ SpectralCertificates.Fixture.representative,
+ SpectralCertificates.Fixture.residueSpan,
+ SpectralCertificates.Fixture.source]
