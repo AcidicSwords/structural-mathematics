@@ -286,7 +286,7 @@ def _record(root, payload):
     task.setdefault('attempts', []).append(attempt)
     output = json.dumps(queue, indent=2, ensure_ascii=False) + '\n'
     require(digest(queue_path) == original, 'Queue changed concurrently; reread before recording')
-    with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=queue_path.parent,
+    with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', newline='\n', dir=queue_path.parent,
                                      prefix='tasks-', suffix='.tmp', delete=False) as handle:
         temporary = Path(handle.name)
         handle.write(output)

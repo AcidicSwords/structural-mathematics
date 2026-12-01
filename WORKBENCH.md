@@ -1,6 +1,6 @@
 # Structural Mathematics · checked Lean workbench
 
-The pinned Lean **4.19.0** workbench checks **197 named theorems**: 193 library theorems and four proofs read from one retained compression certificate. The current extension adds **52 theorems** in `ResearchCalculus` and `ResearchBoundary`. It connects conditional theorem use, exact minimal premise interfaces, conservative macro extension, finite saturation, and contextual cost preservation to the existing operator/observation mathematics.
+The pinned Lean **4.19.0** workbench checks the operator and observation proofs, the conditional research calculus, and the serialized certificates. The corpus compiler now proves exact future-observation equivalence on a parsed four-coordinate system over `ZMod 8`. The active proof ledger records the current inventory. [Compile and replay the corpus rule](docs/RESEARCH_CORPUS.md)
 
 **Start with [Conditional research and exact boundaries](math/RESEARCH_CALCULUS.md).** Its five successor records, **RC.01–RC.05**, extend the [observation/operator contracts](math/OBSERVATION.md), CO.01–CO.05, and the 85 preserved source records to give **95 indexed records**. The [contract index](docs/CONTRACTS.md) and [proof ledger](docs/workbench_ledger.json) give the exact coverage and remaining obligations. [Definitions](docs/DEFINITIONS.md) · [Proof history and corrections](docs/PROOF_HISTORY.md) · [GitHub repository](https://github.com/AcidicSwords/structural-mathematics)
 

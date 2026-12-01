@@ -404,6 +404,35 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.ResearchBoundary.equivalent_optimal
 #print axioms SpectralCertificates.ResearchBoundary.equivalent_optimal
 
+#check SpectralCertificates.CorpusAdmission.short_iff_all
+#print axioms SpectralCertificates.CorpusAdmission.short_iff_all
+#check SpectralCertificates.CorpusAdmission.primitive_sound
+#print axioms SpectralCertificates.CorpusAdmission.primitive_sound
+#check SpectralCertificates.CorpusAdmission.primitive_derivation
+#print axioms SpectralCertificates.CorpusAdmission.primitive_derivation
+#check SpectralCertificates.CorpusAdmission.checked_replay
+#print axioms SpectralCertificates.CorpusAdmission.checked_replay
+#check SpectralCertificates.CorpusAdmission.checked_characterization
+#print axioms SpectralCertificates.CorpusAdmission.checked_characterization
+#check SpectralCertificates.CorpusAdmission.coordinate_rows_iff
+#print axioms SpectralCertificates.CorpusAdmission.coordinate_rows_iff
+#check SpectralCertificates.CorpusAdmission.coordinate_counterexamples
+#print axioms SpectralCertificates.CorpusAdmission.coordinate_counterexamples
+#check SpectralCertificates.CorpusReplay.accepted_data
+#print axioms SpectralCertificates.CorpusReplay.accepted_data
+#check SpectralCertificates.CorpusReplay.replay_sound
+#print axioms SpectralCertificates.CorpusReplay.replay_sound
+#check SpectralCertificates.CorpusReplay.replay_characterization
+#print axioms SpectralCertificates.CorpusReplay.replay_characterization
+#check SpectralCertificates.CorpusReplay.retained_accepted
+#print axioms SpectralCertificates.CorpusReplay.retained_accepted
+#check SpectralCertificates.CorpusReplay.retained_coordinate_characterization
+#print axioms SpectralCertificates.CorpusReplay.retained_coordinate_characterization
+#check SpectralCertificates.CorpusReplay.retained_current_output_insufficient
+#print axioms SpectralCertificates.CorpusReplay.retained_current_output_insufficient
+#check SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails
+#print axioms SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

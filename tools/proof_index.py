@@ -139,6 +139,8 @@ def assemble(audit, fixture):
     if (ROOT / "tests/verify_research_calculus.py").exists():
         files.update({"src/research_calculus.py", "tests/verify_research_calculus.py",
                       "evidence/research_calculus_results.json"})
+    files.update({"evidence/corpus/mod8.request", "evidence/corpus/mod8.rule",
+                  "tools/compile_research_corpus.py", "tests/verify_corpus_admission.py"})
     anchors = {cid: {k: r[k] for k in ("file", "lines", "sha256", "prerequisites")}
                for cid, r in by_id.items()}
     ledger = {

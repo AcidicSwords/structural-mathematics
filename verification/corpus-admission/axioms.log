@@ -1,0 +1,112 @@
+SpectralCertificates.CorpusAdmission.short_iff_all (s : SpectralCertificates.CorpusAdmission.Source)
+  (w : SpectralCertificates.CorpusAdmission.Witness)
+  (hProtected : SpectralCertificates.CorpusAdmission.ProtectedEquation s w)
+  (hPull : SpectralCertificates.CorpusAdmission.PullbackEquations s w)
+  (hGen : SpectralCertificates.CorpusAdmission.GenerationEquations w)
+  (x y : SpectralCertificates.CorpusAdmission.State) :
+  SpectralCertificates.CorpusAdmission.Short s x y ↔ SpectralCertificates.CorpusAdmission.AllWords s x y
+'SpectralCertificates.CorpusAdmission.short_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CorpusAdmission.primitive_sound (s : SpectralCertificates.CorpusAdmission.Source)
+  (w : SpectralCertificates.CorpusAdmission.Witness) (x y : SpectralCertificates.CorpusAdmission.State) :
+  SpectralCertificates.ResearchCalculus.Sound (SpectralCertificates.CorpusAdmission.Meaning s w x y)
+    ↑SpectralCertificates.CorpusAdmission.primitiveRules
+'SpectralCertificates.CorpusAdmission.primitive_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CorpusAdmission.primitive_derivation :
+  SpectralCertificates.ResearchCalculus.Derives (↑SpectralCertificates.CorpusAdmission.primitiveRules)
+    (↑SpectralCertificates.CorpusAdmission.premiseSeeds) SpectralCertificates.CorpusAdmission.Fact.future
+'SpectralCertificates.CorpusAdmission.primitive_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CorpusAdmission.checked_replay (s : SpectralCertificates.CorpusAdmission.Source)
+  (w : SpectralCertificates.CorpusAdmission.Witness) (x y : SpectralCertificates.CorpusAdmission.State)
+  (hProtected : SpectralCertificates.CorpusAdmission.ProtectedEquation s w)
+  (hPull : SpectralCertificates.CorpusAdmission.PullbackEquations s w)
+  (hGen : SpectralCertificates.CorpusAdmission.GenerationEquations w)
+  (hCode : w.interpret.mulVec x = w.interpret.mulVec y) : SpectralCertificates.CorpusAdmission.AllWords s x y
+'SpectralCertificates.CorpusAdmission.checked_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CorpusAdmission.checked_characterization (s : SpectralCertificates.CorpusAdmission.Source)
+  (w : SpectralCertificates.CorpusAdmission.Witness)
+  (hProtected : SpectralCertificates.CorpusAdmission.ProtectedEquation s w)
+  (hPull : SpectralCertificates.CorpusAdmission.PullbackEquations s w)
+  (hGen : SpectralCertificates.CorpusAdmission.GenerationEquations w)
+  (x y : SpectralCertificates.CorpusAdmission.State) :
+  SpectralCertificates.CorpusAdmission.AllWords s x y ↔ w.interpret.mulVec x = w.interpret.mulVec y
+'SpectralCertificates.CorpusAdmission.checked_characterization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.CorpusAdmission.coordinate_rows_iff (w : SpectralCertificates.CorpusAdmission.Witness)
+  (hRows : w.interpret = ![![1, 0, 0, 0], ![0, 4, 0, 0]]) (x y : SpectralCertificates.CorpusAdmission.State) :
+  w.interpret.mulVec x = w.interpret.mulVec y ↔ x 0 = y 0 ∧ 4 * x 1 = 4 * y 1
+'SpectralCertificates.CorpusAdmission.coordinate_rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CorpusAdmission.coordinate_counterexamples (s : SpectralCertificates.CorpusAdmission.Source)
+  (w : SpectralCertificates.CorpusAdmission.Witness)
+  (hProtected : SpectralCertificates.CorpusAdmission.ProtectedEquation s w)
+  (hPull : SpectralCertificates.CorpusAdmission.PullbackEquations s w)
+  (hGen : SpectralCertificates.CorpusAdmission.GenerationEquations w)
+  (hRows : w.interpret = ![![1, 0, 0, 0], ![0, 4, 0, 0]]) :
+  let zero := ![0, 0, 0, 0];
+  let oneY := ![0, 1, 0, 0];
+  let twoY := ![0, 2, 0, 0];
+  (s.observer ⬝ᵥ zero = s.observer ⬝ᵥ oneY ∧
+      s.observer ⬝ᵥ SpectralCertificates.run s.action zero [false] ≠
+        s.observer ⬝ᵥ SpectralCertificates.run s.action oneY [false]) ∧
+    SpectralCertificates.CorpusAdmission.AllWords s zero twoY ∧
+      ¬SpectralCertificates.CorpusAdmission.AllWords { step0 := s.step0, step1 := s.step1, observer := ![0, 1, 0, 0] }
+          zero twoY
+'SpectralCertificates.CorpusAdmission.coordinate_counterexamples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.CorpusReplay.accepted_data (expected supplied : String)
+  (h : SpectralCertificates.CorpusReplay.Accepted expected supplied) :
+  ∃ q b,
+    SpectralCertificates.CorpusReplay.parseRequest expected = some q ∧
+      SpectralCertificates.CorpusReplay.parseBundle supplied = some b ∧
+        b.requestBytes = expected ∧
+          b.request = q ∧
+            ∀ p ∈ SpectralCertificates.CorpusAdmission.premiseSeeds,
+              SpectralCertificates.CorpusAdmission.Meaning q.source b.witness q.left q.right p
+'SpectralCertificates.CorpusReplay.accepted_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CorpusReplay.replay_sound (expected supplied : String)
+  (h : SpectralCertificates.CorpusReplay.Accepted expected supplied) :
+  SpectralCertificates.CorpusReplay.Conclusion expected
+'SpectralCertificates.CorpusReplay.replay_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CorpusReplay.replay_characterization (expected supplied : String)
+  (h : SpectralCertificates.CorpusReplay.Accepted expected supplied) :
+  SpectralCertificates.CorpusReplay.Characterization expected supplied
+'SpectralCertificates.CorpusReplay.replay_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CorpusReplay.retained_accepted :
+  SpectralCertificates.CorpusReplay.Accepted SpectralCertificates.CorpusReplay.retainedRequestBytes
+    SpectralCertificates.CorpusReplay.retainedBundleBytes
+'SpectralCertificates.CorpusReplay.retained_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.CorpusReplay.retained_coordinate_characterization
+  (x y : SpectralCertificates.CorpusAdmission.State) :
+  SpectralCertificates.CorpusAdmission.AllWords SpectralCertificates.CorpusReplay.retainedRequest.source x y ↔
+    x 0 = y 0 ∧ 4 * x 1 = 4 * y 1
+'SpectralCertificates.CorpusReplay.retained_coordinate_characterization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.CorpusReplay.retained_current_output_insufficient :
+  ∃ x y,
+    x 0 = y 0 ∧
+      ¬SpectralCertificates.CorpusAdmission.AllWords SpectralCertificates.CorpusReplay.retainedRequest.source x y
+'SpectralCertificates.CorpusReplay.retained_current_output_insufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails :
+  SpectralCertificates.CorpusAdmission.AllWords SpectralCertificates.CorpusReplay.retainedRequest.source
+      SpectralCertificates.CorpusReplay.retainedRequest.left SpectralCertificates.CorpusReplay.retainedRequest.right ∧
+    SpectralCertificates.CorpusReplay.retainedRequest.left 1 ≠ SpectralCertificates.CorpusReplay.retainedRequest.right 1
+'SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

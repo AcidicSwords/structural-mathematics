@@ -120,6 +120,7 @@ def main():
     audit = run("axioms-and-kernel", ["lake", "env", "lean", "Audit.lean"], FORMAL)
     replay = run("lean-fixture", ["lake", "env", "lean", "ReplayCompression.lean"], FORMAL)
     apply_outputs(assemble(audit, replay))
+    run("corpus-admission", [sys.executable, "tests/verify_corpus_admission.py"])
     count = len(ledger["declarations"])
     if args.regressions:
         regressions(run, ledger)

@@ -1,6 +1,6 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 197 named Lean theorems mapped to 35 records. A fresh Lean environment rechecked 468 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 211 named Lean theorems mapped to 35 records. A fresh Lean environment rechecked 680 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
@@ -634,7 +634,7 @@ Checked proofs include [plateau_exact](../formal/SpectralCertificates/Contextual
 
 ### CO.03 · Uniform ideal observations from a finite detector span
 
-**Principal statement checked.** Equal detector spans preserve agreement modulo every ideal. For a supplied generated finite free detector module over a commutative local ring, the strict rank horizon holds for actual future state transitions with an explicit equivariant interpretation. Acquisition of this module and a finite input alphabet are not implied by the theorem.
+**Principal statement checked.** Uniform span transfer and the strict rank horizon hold for a supplied generated finite free equivariant chart over a local ring. The corpus replay checks a concrete two-action rank-two family over ZMod 8 and proves the four-coordinate characterization on serialized data. General lattice acquisition remains separate.
 
 [Written statement and proof, lines 154–216](../math/OBSERVATION.md?plain=1#L154-L216)
 Registered prerequisites include RR.01.
@@ -689,8 +689,8 @@ Registered prerequisites include RC.01, RC.02, RC.03.
 
 ### RC.05 · Rule-preserving transfer and research architecture boundaries
 
-**Principal statement checked.** Rule-by-rule mapped-premise derivations transport all source consequences forward, and an exact separate-witness counterexample is checked. Reflection/completeness, a typed real-corpus admission bridge, macro discovery, and context refinement after new rule admission remain explicit implementation/formalization obligations; no self-authorization of truth is provided.
+**Principal statement checked.** Rule transport and the shared-witness counterexample are checked. The corpus bridge admits two actual CO.03 rules on parsed sources, proves their joint semantic soundness and proves the all-pairs mod-8 fixture characterization. Other arithmetic carriers, FI adapters and general discovery and refinement remain outside this interface.
 
 [Written statement and proof, lines 160–206](../math/RESEARCH_CALCULUS.md?plain=1#L160-L206)
 Registered prerequisites include RC.01, RC.02, RC.03, FI.05.
-Checked proofs include [derivation_transport](../formal/SpectralCertificates/ResearchCalculus.lean#L68) · [independent_witness_breaker](../formal/SpectralCertificates/ResearchBoundary.lean#L250).
+Checked proofs include [derivation_transport](../formal/SpectralCertificates/ResearchCalculus.lean#L68) · [independent_witness_breaker](../formal/SpectralCertificates/ResearchBoundary.lean#L250) · [primitive_sound](../formal/SpectralCertificates/CorpusAdmission.lean#L171) · [replay_sound](../formal/SpectralCertificates/CorpusReplay.lean#L112).

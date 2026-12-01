@@ -1054,13 +1054,219 @@ SpectralCertificates.ResearchBoundary.equivalent_optimal.{u, v, w} {X : Type u} 
   SpectralCertificates.ResearchBoundary.optimal T q goal cost x word ↔
     SpectralCertificates.ResearchBoundary.optimal T q goal cost y word
 'SpectralCertificates.ResearchBoundary.equivalent_optimal' depends on axioms: [propext]
-Kernel replay passed for 468 project declarations over the pinned Mathlib.
+SpectralCertificates.CorpusAdmission.short_iff_all (s : SpectralCertificates.CorpusAdmission.Source)
+  (w : SpectralCertificates.CorpusAdmission.Witness)
+  (hProtected : SpectralCertificates.CorpusAdmission.ProtectedEquation s w)
+  (hPull : SpectralCertificates.CorpusAdmission.PullbackEquations s w)
+  (hGen : SpectralCertificates.CorpusAdmission.GenerationEquations w)
+  (x y : SpectralCertificates.CorpusAdmission.State) :
+  SpectralCertificates.CorpusAdmission.Short s x y ↔ SpectralCertificates.CorpusAdmission.AllWords s x y
+'SpectralCertificates.CorpusAdmission.short_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CorpusAdmission.primitive_sound (s : SpectralCertificates.CorpusAdmission.Source)
+  (w : SpectralCertificates.CorpusAdmission.Witness) (x y : SpectralCertificates.CorpusAdmission.State) :
+  SpectralCertificates.ResearchCalculus.Sound (SpectralCertificates.CorpusAdmission.Meaning s w x y)
+    ↑SpectralCertificates.CorpusAdmission.primitiveRules
+'SpectralCertificates.CorpusAdmission.primitive_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CorpusAdmission.primitive_derivation :
+  SpectralCertificates.ResearchCalculus.Derives (↑SpectralCertificates.CorpusAdmission.primitiveRules)
+    (↑SpectralCertificates.CorpusAdmission.premiseSeeds) SpectralCertificates.CorpusAdmission.Fact.future
+'SpectralCertificates.CorpusAdmission.primitive_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CorpusAdmission.checked_replay (s : SpectralCertificates.CorpusAdmission.Source)
+  (w : SpectralCertificates.CorpusAdmission.Witness) (x y : SpectralCertificates.CorpusAdmission.State)
+  (hProtected : SpectralCertificates.CorpusAdmission.ProtectedEquation s w)
+  (hPull : SpectralCertificates.CorpusAdmission.PullbackEquations s w)
+  (hGen : SpectralCertificates.CorpusAdmission.GenerationEquations w)
+  (hCode : w.interpret.mulVec x = w.interpret.mulVec y) : SpectralCertificates.CorpusAdmission.AllWords s x y
+'SpectralCertificates.CorpusAdmission.checked_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CorpusAdmission.checked_characterization (s : SpectralCertificates.CorpusAdmission.Source)
+  (w : SpectralCertificates.CorpusAdmission.Witness)
+  (hProtected : SpectralCertificates.CorpusAdmission.ProtectedEquation s w)
+  (hPull : SpectralCertificates.CorpusAdmission.PullbackEquations s w)
+  (hGen : SpectralCertificates.CorpusAdmission.GenerationEquations w)
+  (x y : SpectralCertificates.CorpusAdmission.State) :
+  SpectralCertificates.CorpusAdmission.AllWords s x y ↔ w.interpret.mulVec x = w.interpret.mulVec y
+'SpectralCertificates.CorpusAdmission.checked_characterization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.CorpusAdmission.coordinate_rows_iff (w : SpectralCertificates.CorpusAdmission.Witness)
+  (hRows : w.interpret = ![![1, 0, 0, 0], ![0, 4, 0, 0]]) (x y : SpectralCertificates.CorpusAdmission.State) :
+  w.interpret.mulVec x = w.interpret.mulVec y ↔ x 0 = y 0 ∧ 4 * x 1 = 4 * y 1
+'SpectralCertificates.CorpusAdmission.coordinate_rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CorpusAdmission.coordinate_counterexamples (s : SpectralCertificates.CorpusAdmission.Source)
+  (w : SpectralCertificates.CorpusAdmission.Witness)
+  (hProtected : SpectralCertificates.CorpusAdmission.ProtectedEquation s w)
+  (hPull : SpectralCertificates.CorpusAdmission.PullbackEquations s w)
+  (hGen : SpectralCertificates.CorpusAdmission.GenerationEquations w)
+  (hRows : w.interpret = ![![1, 0, 0, 0], ![0, 4, 0, 0]]) :
+  let zero := ![0, 0, 0, 0];
+  let oneY := ![0, 1, 0, 0];
+  let twoY := ![0, 2, 0, 0];
+  (s.observer ⬝ᵥ zero = s.observer ⬝ᵥ oneY ∧
+      s.observer ⬝ᵥ SpectralCertificates.run s.action zero [false] ≠
+        s.observer ⬝ᵥ SpectralCertificates.run s.action oneY [false]) ∧
+    SpectralCertificates.CorpusAdmission.AllWords s zero twoY ∧
+      ¬SpectralCertificates.CorpusAdmission.AllWords { step0 := s.step0, step1 := s.step1, observer := ![0, 1, 0, 0] }
+          zero twoY
+'SpectralCertificates.CorpusAdmission.coordinate_counterexamples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.CorpusReplay.accepted_data (expected supplied : String)
+  (h : SpectralCertificates.CorpusReplay.Accepted expected supplied) :
+  ∃ q b,
+    SpectralCertificates.CorpusReplay.parseRequest expected = some q ∧
+      SpectralCertificates.CorpusReplay.parseBundle supplied = some b ∧
+        b.requestBytes = expected ∧
+          b.request = q ∧
+            ∀ p ∈ SpectralCertificates.CorpusAdmission.premiseSeeds,
+              SpectralCertificates.CorpusAdmission.Meaning q.source b.witness q.left q.right p
+'SpectralCertificates.CorpusReplay.accepted_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CorpusReplay.replay_sound (expected supplied : String)
+  (h : SpectralCertificates.CorpusReplay.Accepted expected supplied) :
+  SpectralCertificates.CorpusReplay.Conclusion expected
+'SpectralCertificates.CorpusReplay.replay_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CorpusReplay.replay_characterization (expected supplied : String)
+  (h : SpectralCertificates.CorpusReplay.Accepted expected supplied) :
+  SpectralCertificates.CorpusReplay.Characterization expected supplied
+'SpectralCertificates.CorpusReplay.replay_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CorpusReplay.retained_accepted :
+  SpectralCertificates.CorpusReplay.Accepted SpectralCertificates.CorpusReplay.retainedRequestBytes
+    SpectralCertificates.CorpusReplay.retainedBundleBytes
+'SpectralCertificates.CorpusReplay.retained_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CorpusReplay.retained_coordinate_characterization
+  (x y : SpectralCertificates.CorpusAdmission.State) :
+  SpectralCertificates.CorpusAdmission.AllWords SpectralCertificates.CorpusReplay.retainedRequest.source x y ↔
+    x 0 = y 0 ∧ 4 * x 1 = 4 * y 1
+'SpectralCertificates.CorpusReplay.retained_coordinate_characterization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.CorpusReplay.retained_current_output_insufficient :
+  ∃ x y,
+    x 0 = y 0 ∧
+      ¬SpectralCertificates.CorpusAdmission.AllWords SpectralCertificates.CorpusReplay.retainedRequest.source x y
+'SpectralCertificates.CorpusReplay.retained_current_output_insufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails :
+  SpectralCertificates.CorpusAdmission.AllWords SpectralCertificates.CorpusReplay.retainedRequest.source
+      SpectralCertificates.CorpusReplay.retainedRequest.left SpectralCertificates.CorpusReplay.retainedRequest.right ∧
+    SpectralCertificates.CorpusReplay.retainedRequest.left 1 ≠ SpectralCertificates.CorpusReplay.retainedRequest.right 1
+'SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay passed for 680 project declarations over the pinned Mathlib.
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._@.SpectralCertificates.CorpusAdmission._hyg.72 [_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_1._@.SpectralCertificates.CorpusAdmission._hyg.72,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_2._@.SpectralCertificates.CorpusAdmission._hyg.72,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_3._@.SpectralCertificates.CorpusAdmission._hyg.72,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_4._@.SpectralCertificates.CorpusAdmission._hyg.72,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource.match_1._@.SpectralCertificates.CorpusAdmission._hyg.72,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.mk]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness._@.SpectralCertificates.CorpusAdmission._hyg.338 [_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness._proof_5._@.SpectralCertificates.CorpusAdmission._hyg.338,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness._proof_6._@.SpectralCertificates.CorpusAdmission._hyg.338,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness._proof_7._@.SpectralCertificates.CorpusAdmission._hyg.338,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness._proof_8._@.SpectralCertificates.CorpusAdmission._hyg.338,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness._proof_9._@.SpectralCertificates.CorpusAdmission._hyg.338,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness.match_1._@.SpectralCertificates.CorpusAdmission._hyg.338,
+ SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.mk]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.decEqRequest._@.SpectralCertificates.CorpusReplay._hyg.284 [_private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.decEqRequest._proof_3._@.SpectralCertificates.CorpusReplay._hyg.284,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.decEqRequest._proof_4._@.SpectralCertificates.CorpusReplay._hyg.284,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.decEqRequest._proof_5._@.SpectralCertificates.CorpusReplay._hyg.284,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.decEqRequest._proof_6._@.SpectralCertificates.CorpusReplay._hyg.284,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.decEqRequest.match_1._@.SpectralCertificates.CorpusReplay._hyg.284,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.instDecidableEqSource,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.mk]
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._@.SpectralCertificates.ResearchCalculus._hyg.34 [_private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_1._@.SpectralCertificates.ResearchCalculus._hyg.34,
  _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_2._@.SpectralCertificates.ResearchCalculus._hyg.34,
  _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_3._@.SpectralCertificates.ResearchCalculus._hyg.34,
  _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule.match_1._@.SpectralCertificates.ResearchCalculus._hyg.34,
  SpectralCertificates.ResearchCalculus.Rule,
  SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_1._@.SpectralCertificates.CorpusAdmission._hyg.72 [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.mk]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_2._@.SpectralCertificates.CorpusAdmission._hyg.72 [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.mk,
+ SpectralCertificates.CorpusAdmission.Source.noConfusion]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_3._@.SpectralCertificates.CorpusAdmission._hyg.72 [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.mk,
+ SpectralCertificates.CorpusAdmission.Source.noConfusion]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._proof_4._@.SpectralCertificates.CorpusAdmission._hyg.72 [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.mk,
+ SpectralCertificates.CorpusAdmission.Source.noConfusion]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource.match_1._@.SpectralCertificates.CorpusAdmission._hyg.72 [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.casesOn,
+ SpectralCertificates.CorpusAdmission.Source.mk]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness._proof_5._@.SpectralCertificates.CorpusAdmission._hyg.338 [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.mk]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness._proof_6._@.SpectralCertificates.CorpusAdmission._hyg.338 [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.mk,
+ SpectralCertificates.CorpusAdmission.Witness.noConfusion]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness._proof_7._@.SpectralCertificates.CorpusAdmission._hyg.338 [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.mk,
+ SpectralCertificates.CorpusAdmission.Witness.noConfusion]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness._proof_8._@.SpectralCertificates.CorpusAdmission._hyg.338 [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.mk,
+ SpectralCertificates.CorpusAdmission.Witness.noConfusion]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness._proof_9._@.SpectralCertificates.CorpusAdmission._hyg.338 [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.mk,
+ SpectralCertificates.CorpusAdmission.Witness.noConfusion]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness.match_1._@.SpectralCertificates.CorpusAdmission._hyg.338 [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.casesOn,
+ SpectralCertificates.CorpusAdmission.Witness.mk]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.decEqRequest._proof_3._@.SpectralCertificates.CorpusReplay._hyg.284 [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.mk]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.decEqRequest._proof_4._@.SpectralCertificates.CorpusReplay._hyg.284 [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.mk,
+ SpectralCertificates.CorpusReplay.Request.noConfusion]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.decEqRequest._proof_5._@.SpectralCertificates.CorpusReplay._hyg.284 [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.mk,
+ SpectralCertificates.CorpusReplay.Request.noConfusion]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.decEqRequest._proof_6._@.SpectralCertificates.CorpusReplay._hyg.284 [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.mk,
+ SpectralCertificates.CorpusReplay.Request.noConfusion]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.decEqRequest.match_1._@.SpectralCertificates.CorpusReplay._hyg.284 [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.casesOn,
+ SpectralCertificates.CorpusReplay.Request.mk]
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_1._@.SpectralCertificates.ResearchCalculus._hyg.34 [SpectralCertificates.ResearchCalculus.Rule,
  SpectralCertificates.ResearchCalculus.Rule.mk]
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_2._@.SpectralCertificates.ResearchCalculus._hyg.34 [SpectralCertificates.ResearchCalculus.Rule,
@@ -1168,6 +1374,433 @@ project-deps SpectralCertificates.Compression.spanProduct_span [SpectralCertific
  SpectralCertificates.Compression.spanProduct_eq_map₂]
 project-deps SpectralCertificates.Compression.spanProduct_square [SpectralCertificates.Compression.spanProduct]
 project-deps SpectralCertificates.Compression.wordReturn [SpectralCertificates.Compression.wordReturn.match_1]
+project-deps SpectralCertificates.CorpusAdmission.AllWords [SpectralCertificates.run,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.action,
+ SpectralCertificates.CorpusAdmission.Source.observer]
+project-deps SpectralCertificates.CorpusAdmission.Detector [SpectralCertificates.CorpusAdmission.R]
+project-deps SpectralCertificates.CorpusAdmission.Fact [SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.short]
+project-deps SpectralCertificates.CorpusAdmission.GenerationEquations [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.seed,
+ SpectralCertificates.CorpusAdmission.Witness.step0]
+project-deps SpectralCertificates.CorpusAdmission.Meaning [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.GenerationEquations,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Short,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Meaning.match_1,
+ SpectralCertificates.CorpusAdmission.Witness.interpret]
+project-deps SpectralCertificates.CorpusAdmission.ProtectedEquation [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Source.observer,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusAdmission.Witness.seed]
+project-deps SpectralCertificates.CorpusAdmission.PullbackEquations [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Source.step0,
+ SpectralCertificates.CorpusAdmission.Source.step1,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusAdmission.Witness.step0,
+ SpectralCertificates.CorpusAdmission.Witness.step1]
+project-deps SpectralCertificates.CorpusAdmission.R []
+project-deps SpectralCertificates.CorpusAdmission.Short [SpectralCertificates.run,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.action,
+ SpectralCertificates.CorpusAdmission.Source.observer]
+project-deps SpectralCertificates.CorpusAdmission.Source [SpectralCertificates.CorpusAdmission.Source.mk]
+project-deps SpectralCertificates.CorpusAdmission.State [SpectralCertificates.CorpusAdmission.R]
+project-deps SpectralCertificates.CorpusAdmission.Witness [SpectralCertificates.CorpusAdmission.Witness.mk]
+project-deps SpectralCertificates.CorpusAdmission.checked_characterization [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.GenerationEquations,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.checked_replay,
+ SpectralCertificates.CorpusAdmission.interpretation,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.intertwines,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.protected_eval,
+ SpectralCertificates.CorpusAdmission.Source.action,
+ SpectralCertificates.CorpusAdmission.Source.observer,
+ SpectralCertificates.CorpusAdmission.Witness.action,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusAdmission.Witness.seed,
+ SpectralCertificates.CorpusAdmission.Witness.step0,
+ SpectralCertificates.CorpusAdmission.checked_characterization._proof_19]
+project-deps SpectralCertificates.CorpusAdmission.checked_replay [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.GenerationEquations,
+ SpectralCertificates.CorpusAdmission.Meaning,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact,
+ SpectralCertificates.CorpusAdmission.premiseSeeds,
+ SpectralCertificates.CorpusAdmission.primitiveRules,
+ SpectralCertificates.CorpusAdmission.primitive_derivation,
+ SpectralCertificates.CorpusAdmission.primitive_sound,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.semantic_soundness,
+ SpectralCertificates.CorpusAdmission.Fact.casesOn,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.noConfusion,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.short,
+ SpectralCertificates.CorpusAdmission.Witness.interpret]
+project-deps SpectralCertificates.CorpusAdmission.coordinate_counterexamples [SpectralCertificates.run,
+ SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.GenerationEquations,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.checked_replay,
+ SpectralCertificates.CorpusAdmission.coordinate_rows_iff,
+ SpectralCertificates.CorpusAdmission.interpretation,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.intertwines,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.protected_eval,
+ SpectralCertificates.CorpusAdmission.Source.action,
+ SpectralCertificates.CorpusAdmission.Source.mk,
+ SpectralCertificates.CorpusAdmission.Source.observer,
+ SpectralCertificates.CorpusAdmission.Source.step0,
+ SpectralCertificates.CorpusAdmission.Source.step1,
+ SpectralCertificates.CorpusAdmission.Witness.action,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusAdmission.Witness.seed,
+ SpectralCertificates.CorpusAdmission.Witness.step0]
+project-deps SpectralCertificates.CorpusAdmission.coordinate_rows_iff [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.interpret]
+project-deps SpectralCertificates.CorpusAdmission.horizonRule [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.short,
+ SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps SpectralCertificates.CorpusAdmission.instDecidableEqFact [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.toCtorIdx,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact._proof_16,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact._proof_17]
+project-deps SpectralCertificates.CorpusAdmission.instDecidableEqSource [_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqSource._@.SpectralCertificates.CorpusAdmission._hyg.72,
+ SpectralCertificates.CorpusAdmission.Source]
+project-deps SpectralCertificates.CorpusAdmission.instDecidableEqWitness [_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.decEqWitness._@.SpectralCertificates.CorpusAdmission._hyg.338,
+ SpectralCertificates.CorpusAdmission.Witness]
+project-deps SpectralCertificates.CorpusAdmission.instFintypeFact [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.enumList,
+ SpectralCertificates.CorpusAdmission.Fact.enumList_nodup,
+ SpectralCertificates.CorpusAdmission.instFintypeFact._proof_18]
+project-deps SpectralCertificates.CorpusAdmission.interpretation [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Witness,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.rowMap,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusAdmission.interpretation._proof_12,
+ SpectralCertificates.CorpusAdmission.interpretation._proof_13,
+ SpectralCertificates.CorpusAdmission.interpretation._proof_14,
+ SpectralCertificates.CorpusAdmission.interpretation._proof_15]
+project-deps SpectralCertificates.CorpusAdmission.prefixRule [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.short,
+ SpectralCertificates.ResearchCalculus.Rule.mk]
+project-deps SpectralCertificates.CorpusAdmission.premiseSeeds [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback]
+project-deps SpectralCertificates.CorpusAdmission.primitiveRules [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.horizonRule,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact,
+ SpectralCertificates.CorpusAdmission.prefixRule,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.instDecidableEqRule]
+project-deps SpectralCertificates.CorpusAdmission.primitive_derivation [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.horizonRule,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact,
+ SpectralCertificates.CorpusAdmission.prefixRule,
+ SpectralCertificates.CorpusAdmission.premiseSeeds,
+ SpectralCertificates.CorpusAdmission.primitiveRules,
+ SpectralCertificates.ResearchCalculus.Derives,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.instDecidableEqRule,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.short,
+ SpectralCertificates.ResearchCalculus.Derives.rule,
+ SpectralCertificates.ResearchCalculus.Derives.seed,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.CorpusAdmission.primitive_sound [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Meaning,
+ SpectralCertificates.CorpusAdmission.Short,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.horizonRule,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact,
+ SpectralCertificates.CorpusAdmission.prefixRule,
+ SpectralCertificates.CorpusAdmission.primitiveRules,
+ SpectralCertificates.CorpusAdmission.short_iff_all,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.Sound,
+ SpectralCertificates.ResearchCalculus.instDecidableEqRule,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.code_short,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.short,
+ SpectralCertificates.ResearchCalculus.Rule.conclusion,
+ SpectralCertificates.ResearchCalculus.Rule.premises]
+project-deps SpectralCertificates.CorpusAdmission.short_iff_all [SpectralCertificates.run,
+ SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.GenerationEquations,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Short,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.interpretation,
+ SpectralCertificates.ObservableSpan.uniform_future_horizon,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.generated,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.instIsLocalRingR,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.instNontrivialR,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.intertwines,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.protected_eval,
+ SpectralCertificates.CorpusAdmission.Source.action,
+ SpectralCertificates.CorpusAdmission.Source.observer,
+ SpectralCertificates.CorpusAdmission.Witness.action,
+ SpectralCertificates.CorpusAdmission.Witness.seed,
+ SpectralCertificates.CorpusAdmission.short_iff_all._proof_16]
+project-deps SpectralCertificates.CorpusReplay.Accepted [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Valid,
+ SpectralCertificates.CorpusReplay.Accepted.match_1]
+project-deps SpectralCertificates.CorpusReplay.Bundle [SpectralCertificates.CorpusReplay.Bundle.mk]
+project-deps SpectralCertificates.CorpusReplay.Characterization [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusReplay.Accepted.match_1,
+ SpectralCertificates.CorpusReplay.Bundle.witness,
+ SpectralCertificates.CorpusReplay.Request.source]
+project-deps SpectralCertificates.CorpusReplay.Conclusion [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ SpectralCertificates.CorpusReplay.Conclusion.match_1,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source]
+project-deps SpectralCertificates.CorpusReplay.Request [SpectralCertificates.CorpusReplay.Request.mk]
+project-deps SpectralCertificates.CorpusReplay.accepted_data [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.GenerationEquations,
+ SpectralCertificates.CorpusAdmission.Meaning,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact,
+ SpectralCertificates.CorpusAdmission.premiseSeeds,
+ SpectralCertificates.CorpusReplay.Accepted,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Valid,
+ SpectralCertificates.CorpusAdmission.Fact.casesOn,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.noConfusion,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.short,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusReplay.Accepted.match_1,
+ SpectralCertificates.CorpusReplay.Bundle.request,
+ SpectralCertificates.CorpusReplay.Bundle.requestBytes,
+ SpectralCertificates.CorpusReplay.Bundle.witness,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source]
+project-deps SpectralCertificates.CorpusReplay.fields []
+project-deps SpectralCertificates.CorpusReplay.instDecidableAccepted [SpectralCertificates.CorpusReplay.Accepted,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Valid,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.instDecidableValid,
+ SpectralCertificates.CorpusReplay.Accepted.match_1,
+ SpectralCertificates.CorpusReplay.instDecidableAccepted._proof_10,
+ SpectralCertificates.CorpusReplay.instDecidableAccepted._proof_11,
+ SpectralCertificates.CorpusReplay.instDecidableAccepted._proof_7,
+ SpectralCertificates.CorpusReplay.instDecidableAccepted._proof_8,
+ SpectralCertificates.CorpusReplay.instDecidableAccepted._proof_9,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Accepted.match_1.splitter]
+project-deps SpectralCertificates.CorpusReplay.instDecidableEqRequest [_private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.decEqRequest._@.SpectralCertificates.CorpusReplay._hyg.284,
+ SpectralCertificates.CorpusReplay.Request]
+project-deps SpectralCertificates.CorpusReplay.parseBundle [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.fields,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.parseWitness,
+ SpectralCertificates.CorpusReplay.Bundle.mk,
+ SpectralCertificates.CorpusReplay.parseBundle.match_1]
+project-deps SpectralCertificates.CorpusReplay.parseRequest [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.fields,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.matrix,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector,
+ SpectralCertificates.CorpusAdmission.Source.mk,
+ SpectralCertificates.CorpusReplay.Request.mk,
+ SpectralCertificates.CorpusReplay.parseRequest.match_1]
+project-deps SpectralCertificates.CorpusReplay.replay_characterization [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.GenerationEquations,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.checked_characterization,
+ SpectralCertificates.CorpusReplay.Accepted,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Characterization,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Valid,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusReplay.Accepted.match_1,
+ SpectralCertificates.CorpusReplay.Bundle.request,
+ SpectralCertificates.CorpusReplay.Bundle.requestBytes,
+ SpectralCertificates.CorpusReplay.Bundle.witness,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source]
+project-deps SpectralCertificates.CorpusReplay.replay_sound [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.GenerationEquations,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.checked_replay,
+ SpectralCertificates.CorpusReplay.Accepted,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Conclusion,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Valid,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusReplay.Accepted.match_1,
+ SpectralCertificates.CorpusReplay.Bundle.request,
+ SpectralCertificates.CorpusReplay.Bundle.requestBytes,
+ SpectralCertificates.CorpusReplay.Bundle.witness,
+ SpectralCertificates.CorpusReplay.Conclusion.match_1,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source]
+project-deps SpectralCertificates.CorpusReplay.retainedBundleBytes []
+project-deps SpectralCertificates.CorpusReplay.retainedRequest [SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ SpectralCertificates.CorpusReplay.retainedRequestBytes,
+ SpectralCertificates.CorpusReplay.retainedRequest._proof_12]
+project-deps SpectralCertificates.CorpusReplay.retainedRequestBytes []
+project-deps SpectralCertificates.CorpusReplay.retained_accepted [SpectralCertificates.CorpusReplay.Accepted,
+ SpectralCertificates.CorpusReplay.instDecidableAccepted,
+ SpectralCertificates.CorpusReplay.retainedBundleBytes,
+ SpectralCertificates.CorpusReplay.retainedRequestBytes]
+project-deps SpectralCertificates.CorpusReplay.retained_coordinate_characterization [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.coordinate_rows_iff,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Characterization,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ SpectralCertificates.CorpusReplay.replay_characterization,
+ SpectralCertificates.CorpusReplay.retainedBundleBytes,
+ SpectralCertificates.CorpusReplay.retainedRequest,
+ SpectralCertificates.CorpusReplay.retainedRequestBytes,
+ SpectralCertificates.CorpusReplay.retained_accepted,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retainedBundle,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retained_parseBundle,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retained_parseRequest,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusReplay.Accepted.match_1,
+ SpectralCertificates.CorpusReplay.Bundle.witness,
+ SpectralCertificates.CorpusReplay.Characterization.eq_1,
+ SpectralCertificates.CorpusReplay.Request.source]
+project-deps SpectralCertificates.CorpusReplay.retained_current_output_insufficient [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.retainedRequest,
+ SpectralCertificates.CorpusReplay.retained_coordinate_characterization,
+ SpectralCertificates.CorpusReplay.Request.source]
+project-deps SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusReplay.Conclusion,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ SpectralCertificates.CorpusReplay.replay_sound,
+ SpectralCertificates.CorpusReplay.retainedBundleBytes,
+ SpectralCertificates.CorpusReplay.retainedRequest,
+ SpectralCertificates.CorpusReplay.retainedRequestBytes,
+ SpectralCertificates.CorpusReplay.retained_accepted,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retained_parseRequest,
+ SpectralCertificates.CorpusReplay.Conclusion.eq_1,
+ SpectralCertificates.CorpusReplay.Conclusion.match_1,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source]
 project-deps SpectralCertificates.Historical.involution_breaker []
 project-deps SpectralCertificates.Historical.no_path_mass []
 project-deps SpectralCertificates.Historical.pathGain []
@@ -1920,6 +2553,128 @@ project-deps SpectralCertificates.run._sunfold [SpectralCertificates.run, Spectr
 project-deps SpectralCertificates.run.eq_1 [SpectralCertificates.run]
 project-deps SpectralCertificates.run.eq_2 [SpectralCertificates.run]
 project-deps SpectralCertificates.run.match_1 []
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.code_short [SpectralCertificates.run,
+ SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Short,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.interpretation,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.intertwines,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.protected_eval,
+ SpectralCertificates.CorpusAdmission.Source.action,
+ SpectralCertificates.CorpusAdmission.Source.observer,
+ SpectralCertificates.CorpusAdmission.Witness.action,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusAdmission.Witness.seed,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.code_short._proof_16,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.code_short.match_1]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.generated [SpectralCertificates.run,
+ SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.GenerationEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.Horizon.wordValues,
+ SpectralCertificates.CorpusAdmission.Witness.action,
+ SpectralCertificates.CorpusAdmission.Witness.seed,
+ SpectralCertificates.CorpusAdmission.Witness.step0]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.instIsLocalRingR [SpectralCertificates.CorpusAdmission.R,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.instNontrivialR]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.instNontrivialR [SpectralCertificates.CorpusAdmission.R]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.intertwines [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.interpretation,
+ SpectralCertificates.CorpusAdmission.Source.action,
+ SpectralCertificates.CorpusAdmission.Source.matrix,
+ SpectralCertificates.CorpusAdmission.Source.step0,
+ SpectralCertificates.CorpusAdmission.Source.step1,
+ SpectralCertificates.CorpusAdmission.Witness.action,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusAdmission.Witness.matrix,
+ SpectralCertificates.CorpusAdmission.Witness.step0,
+ SpectralCertificates.CorpusAdmission.Witness.step1]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.protected_eval [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.interpretation,
+ SpectralCertificates.CorpusAdmission.Source.observer,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusAdmission.Witness.seed]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.rowMap [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.rowMap._proof_10,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.rowMap._proof_11]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Valid [SpectralCertificates.CorpusAdmission.GenerationEquations,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusReplay.Bundle.request,
+ SpectralCertificates.CorpusReplay.Bundle.requestBytes,
+ SpectralCertificates.CorpusReplay.Bundle.witness,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.digit [SpectralCertificates.CorpusAdmission.R]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.instDecidableValid [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.GenerationEquations,
+ SpectralCertificates.CorpusAdmission.ProtectedEquation,
+ SpectralCertificates.CorpusAdmission.PullbackEquations,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.instDecidableEqRequest,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Valid,
+ SpectralCertificates.CorpusAdmission.Source.observer,
+ SpectralCertificates.CorpusAdmission.Source.step0,
+ SpectralCertificates.CorpusAdmission.Source.step1,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusAdmission.Witness.seed,
+ SpectralCertificates.CorpusAdmission.Witness.step0,
+ SpectralCertificates.CorpusAdmission.Witness.step1,
+ SpectralCertificates.CorpusReplay.Bundle.request,
+ SpectralCertificates.CorpusReplay.Bundle.requestBytes,
+ SpectralCertificates.CorpusReplay.Bundle.witness,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.matrix [SpectralCertificates.CorpusAdmission.R,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.matrix._proof_2]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.parseWitness [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.fields,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.matrix,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector,
+ SpectralCertificates.CorpusAdmission.Witness.mk,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.parseWitness.match_1]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retainedBundle [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.retainedBundleBytes,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retainedBundle._proof_13]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retained_parseBundle [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.retainedBundleBytes,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retainedBundle]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retained_parseRequest [SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ SpectralCertificates.CorpusReplay.retainedRequest,
+ SpectralCertificates.CorpusReplay.retainedRequestBytes]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector [SpectralCertificates.CorpusAdmission.R,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.digit,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector._proof_1]
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_4 []
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_5 []
 project-deps SpectralCertificates.Compression.mem_probeHull._proof_6 []
@@ -1936,6 +2691,383 @@ project-deps SpectralCertificates.Compression.wordReturn._sunfold [SpectralCerti
 project-deps SpectralCertificates.Compression.wordReturn.eq_1 [SpectralCertificates.Compression.wordReturn]
 project-deps SpectralCertificates.Compression.wordReturn.eq_2 [SpectralCertificates.Compression.wordReturn]
 project-deps SpectralCertificates.Compression.wordReturn.match_1 []
+project-deps SpectralCertificates.CorpusAdmission.AllWords.eq_1 [SpectralCertificates.run,
+ SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.action,
+ SpectralCertificates.CorpusAdmission.Source.observer]
+project-deps SpectralCertificates.CorpusAdmission.Fact._sizeOf_1 [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.rec]
+project-deps SpectralCertificates.CorpusAdmission.Fact._sizeOf_inst [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact._sizeOf_1]
+project-deps SpectralCertificates.CorpusAdmission.Fact.casesOn [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.rec,
+ SpectralCertificates.CorpusAdmission.Fact.short]
+project-deps SpectralCertificates.CorpusAdmission.Fact.coordinates [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates]
+project-deps SpectralCertificates.CorpusAdmission.Fact.enumList [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.short]
+project-deps SpectralCertificates.CorpusAdmission.Fact.enumList_getElem?_to_CtorIdx_eq [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.casesOn,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.enumList,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.short,
+ SpectralCertificates.CorpusAdmission.Fact.toCtorIdx]
+project-deps SpectralCertificates.CorpusAdmission.Fact.enumList_nodup [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.enumList,
+ SpectralCertificates.CorpusAdmission.Fact.toCtorIdx]
+project-deps SpectralCertificates.CorpusAdmission.Fact.future [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.future]
+project-deps SpectralCertificates.CorpusAdmission.Fact.generated [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.generated]
+project-deps SpectralCertificates.CorpusAdmission.Fact.noConfusion [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.noConfusionType,
+ SpectralCertificates.CorpusAdmission.Fact.toCtorIdx]
+project-deps SpectralCertificates.CorpusAdmission.Fact.noConfusionType [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.toCtorIdx]
+project-deps SpectralCertificates.CorpusAdmission.Fact.ofNat [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.short]
+project-deps SpectralCertificates.CorpusAdmission.Fact.ofNat_toCtorIdx [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.casesOn,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.ofNat,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.short,
+ SpectralCertificates.CorpusAdmission.Fact.toCtorIdx]
+project-deps SpectralCertificates.CorpusAdmission.Fact.protected [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.protected]
+project-deps SpectralCertificates.CorpusAdmission.Fact.pullback [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.pullback]
+project-deps SpectralCertificates.CorpusAdmission.Fact.rec [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.short]
+project-deps SpectralCertificates.CorpusAdmission.Fact.recOn [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.rec,
+ SpectralCertificates.CorpusAdmission.Fact.short]
+project-deps SpectralCertificates.CorpusAdmission.Fact.short [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.short]
+project-deps SpectralCertificates.CorpusAdmission.Fact.toCtorIdx [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.casesOn]
+project-deps SpectralCertificates.CorpusAdmission.Meaning.match_1 [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.casesOn,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.future,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback,
+ SpectralCertificates.CorpusAdmission.Fact.short]
+project-deps SpectralCertificates.CorpusAdmission.Short.eq_1 [SpectralCertificates.run,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Short,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.action,
+ SpectralCertificates.CorpusAdmission.Source.observer]
+project-deps SpectralCertificates.CorpusAdmission.Source._sizeOf_1 [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.rec]
+project-deps SpectralCertificates.CorpusAdmission.Source._sizeOf_inst [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.Source._sizeOf_1]
+project-deps SpectralCertificates.CorpusAdmission.Source.action [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.matrix]
+project-deps SpectralCertificates.CorpusAdmission.Source.casesOn [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.mk,
+ SpectralCertificates.CorpusAdmission.Source.rec]
+project-deps SpectralCertificates.CorpusAdmission.Source.matrix [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.Source.step0,
+ SpectralCertificates.CorpusAdmission.Source.step1,
+ SpectralCertificates.CorpusAdmission.Source.matrix.match_1]
+project-deps SpectralCertificates.CorpusAdmission.Source.mk [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.mk]
+project-deps SpectralCertificates.CorpusAdmission.Source.noConfusion [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.casesOn,
+ SpectralCertificates.CorpusAdmission.Source.noConfusionType]
+project-deps SpectralCertificates.CorpusAdmission.Source.noConfusionType [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.casesOn]
+project-deps SpectralCertificates.CorpusAdmission.Source.observer [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State]
+project-deps SpectralCertificates.CorpusAdmission.Source.rec [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.mk]
+project-deps SpectralCertificates.CorpusAdmission.Source.recOn [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.mk,
+ SpectralCertificates.CorpusAdmission.Source.rec]
+project-deps SpectralCertificates.CorpusAdmission.Source.step0 [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source]
+project-deps SpectralCertificates.CorpusAdmission.Source.step1 [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source]
+project-deps SpectralCertificates.CorpusAdmission.Witness._sizeOf_1 [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.rec]
+project-deps SpectralCertificates.CorpusAdmission.Witness._sizeOf_inst [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness._sizeOf_1]
+project-deps SpectralCertificates.CorpusAdmission.Witness.action [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.matrix]
+project-deps SpectralCertificates.CorpusAdmission.Witness.casesOn [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.mk,
+ SpectralCertificates.CorpusAdmission.Witness.rec]
+project-deps SpectralCertificates.CorpusAdmission.Witness.interpret [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness]
+project-deps SpectralCertificates.CorpusAdmission.Witness.matrix [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.step0,
+ SpectralCertificates.CorpusAdmission.Witness.step1,
+ SpectralCertificates.CorpusAdmission.Source.matrix.match_1]
+project-deps SpectralCertificates.CorpusAdmission.Witness.mk [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.mk]
+project-deps SpectralCertificates.CorpusAdmission.Witness.noConfusion [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.casesOn,
+ SpectralCertificates.CorpusAdmission.Witness.noConfusionType]
+project-deps SpectralCertificates.CorpusAdmission.Witness.noConfusionType [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.casesOn]
+project-deps SpectralCertificates.CorpusAdmission.Witness.rec [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.mk]
+project-deps SpectralCertificates.CorpusAdmission.Witness.recOn [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.mk,
+ SpectralCertificates.CorpusAdmission.Witness.rec]
+project-deps SpectralCertificates.CorpusAdmission.Witness.seed [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.Witness]
+project-deps SpectralCertificates.CorpusAdmission.Witness.step0 [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness]
+project-deps SpectralCertificates.CorpusAdmission.Witness.step1 [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness]
+project-deps SpectralCertificates.CorpusAdmission.checked_characterization._proof_19 []
+project-deps SpectralCertificates.CorpusAdmission.instDecidableEqFact._proof_16 [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.ofNat,
+ SpectralCertificates.CorpusAdmission.Fact.ofNat_toCtorIdx,
+ SpectralCertificates.CorpusAdmission.Fact.toCtorIdx]
+project-deps SpectralCertificates.CorpusAdmission.instDecidableEqFact._proof_17 [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.toCtorIdx]
+project-deps SpectralCertificates.CorpusAdmission.instFintypeFact._proof_18 [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact.enumList,
+ SpectralCertificates.CorpusAdmission.Fact.enumList_getElem?_to_CtorIdx_eq,
+ SpectralCertificates.CorpusAdmission.Fact.enumList_nodup,
+ SpectralCertificates.CorpusAdmission.Fact.toCtorIdx]
+project-deps SpectralCertificates.CorpusAdmission.interpretation._proof_12 [SpectralCertificates.CorpusAdmission.R]
+project-deps SpectralCertificates.CorpusAdmission.interpretation._proof_13 [SpectralCertificates.CorpusAdmission.R]
+project-deps SpectralCertificates.CorpusAdmission.interpretation._proof_14 [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Witness,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.rowMap,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusAdmission.interpretation._proof_13]
+project-deps SpectralCertificates.CorpusAdmission.interpretation._proof_15 [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Witness,
+ _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.rowMap,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusAdmission.interpretation._proof_12,
+ SpectralCertificates.CorpusAdmission.interpretation._proof_13]
+project-deps SpectralCertificates.CorpusAdmission.premiseSeeds.eq_1 [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact,
+ SpectralCertificates.CorpusAdmission.premiseSeeds,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates,
+ SpectralCertificates.CorpusAdmission.Fact.generated,
+ SpectralCertificates.CorpusAdmission.Fact.protected,
+ SpectralCertificates.CorpusAdmission.Fact.pullback]
+project-deps SpectralCertificates.CorpusAdmission.primitiveRules.eq_1 [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.horizonRule,
+ SpectralCertificates.CorpusAdmission.instDecidableEqFact,
+ SpectralCertificates.CorpusAdmission.prefixRule,
+ SpectralCertificates.CorpusAdmission.primitiveRules,
+ SpectralCertificates.ResearchCalculus.Rule,
+ SpectralCertificates.ResearchCalculus.instDecidableEqRule]
+project-deps SpectralCertificates.CorpusAdmission.short_iff_all._proof_16 []
+project-deps SpectralCertificates.CorpusReplay.Accepted.eq_1 [SpectralCertificates.CorpusReplay.Accepted,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Valid,
+ SpectralCertificates.CorpusReplay.Accepted.match_1]
+project-deps SpectralCertificates.CorpusReplay.Accepted.match_1 [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request]
+project-deps SpectralCertificates.CorpusReplay.Bundle._sizeOf_1 [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusAdmission.Witness._sizeOf_inst,
+ SpectralCertificates.CorpusReplay.Bundle.rec,
+ SpectralCertificates.CorpusReplay.Request._sizeOf_inst]
+project-deps SpectralCertificates.CorpusReplay.Bundle._sizeOf_inst [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Bundle._sizeOf_1]
+project-deps SpectralCertificates.CorpusReplay.Bundle.casesOn [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Bundle.mk,
+ SpectralCertificates.CorpusReplay.Bundle.rec]
+project-deps SpectralCertificates.CorpusReplay.Bundle.mk [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Bundle.mk]
+project-deps SpectralCertificates.CorpusReplay.Bundle.noConfusion [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Bundle.casesOn,
+ SpectralCertificates.CorpusReplay.Bundle.noConfusionType]
+project-deps SpectralCertificates.CorpusReplay.Bundle.noConfusionType [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Bundle.casesOn]
+project-deps SpectralCertificates.CorpusReplay.Bundle.rec [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Bundle.mk]
+project-deps SpectralCertificates.CorpusReplay.Bundle.recOn [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Bundle.mk,
+ SpectralCertificates.CorpusReplay.Bundle.rec]
+project-deps SpectralCertificates.CorpusReplay.Bundle.request [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request]
+project-deps SpectralCertificates.CorpusReplay.Bundle.requestBytes [SpectralCertificates.CorpusReplay.Bundle]
+project-deps SpectralCertificates.CorpusReplay.Bundle.witness [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Bundle]
+project-deps SpectralCertificates.CorpusReplay.Characterization.eq_1 [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Characterization,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ SpectralCertificates.CorpusAdmission.Witness.interpret,
+ SpectralCertificates.CorpusReplay.Accepted.match_1,
+ SpectralCertificates.CorpusReplay.Bundle.witness,
+ SpectralCertificates.CorpusReplay.Request.source]
+project-deps SpectralCertificates.CorpusReplay.Conclusion.eq_1 [SpectralCertificates.CorpusAdmission.AllWords,
+ SpectralCertificates.CorpusReplay.Conclusion,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ SpectralCertificates.CorpusReplay.Conclusion.match_1,
+ SpectralCertificates.CorpusReplay.Request.left,
+ SpectralCertificates.CorpusReplay.Request.right,
+ SpectralCertificates.CorpusReplay.Request.source]
+project-deps SpectralCertificates.CorpusReplay.Conclusion.match_1 [SpectralCertificates.CorpusReplay.Request]
+project-deps SpectralCertificates.CorpusReplay.Request._sizeOf_1 [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusAdmission.Source._sizeOf_inst,
+ SpectralCertificates.CorpusReplay.Request.rec]
+project-deps SpectralCertificates.CorpusReplay.Request._sizeOf_inst [SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request._sizeOf_1]
+project-deps SpectralCertificates.CorpusReplay.Request.casesOn [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.mk,
+ SpectralCertificates.CorpusReplay.Request.rec]
+project-deps SpectralCertificates.CorpusReplay.Request.left [SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request]
+project-deps SpectralCertificates.CorpusReplay.Request.mk [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.mk]
+project-deps SpectralCertificates.CorpusReplay.Request.noConfusion [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.casesOn,
+ SpectralCertificates.CorpusReplay.Request.noConfusionType]
+project-deps SpectralCertificates.CorpusReplay.Request.noConfusionType [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.casesOn]
+project-deps SpectralCertificates.CorpusReplay.Request.rec [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.mk]
+project-deps SpectralCertificates.CorpusReplay.Request.recOn [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.mk,
+ SpectralCertificates.CorpusReplay.Request.rec]
+project-deps SpectralCertificates.CorpusReplay.Request.right [SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request]
+project-deps SpectralCertificates.CorpusReplay.Request.source [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusReplay.Request]
+project-deps SpectralCertificates.CorpusReplay.instDecidableAccepted._proof_10 [SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseRequest]
+project-deps SpectralCertificates.CorpusReplay.instDecidableAccepted._proof_11 [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Valid,
+ SpectralCertificates.CorpusReplay.Accepted.match_1,
+ _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Accepted.match_1.eq_2]
+project-deps SpectralCertificates.CorpusReplay.instDecidableAccepted._proof_7 [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.parseBundle]
+project-deps SpectralCertificates.CorpusReplay.instDecidableAccepted._proof_8 [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.parseBundle]
+project-deps SpectralCertificates.CorpusReplay.instDecidableAccepted._proof_9 [SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseRequest]
+project-deps SpectralCertificates.CorpusReplay.parseBundle.match_1 []
+project-deps SpectralCertificates.CorpusReplay.parseRequest.match_1 []
+project-deps SpectralCertificates.CorpusReplay.retainedRequest._proof_12 [SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.parseRequest,
+ SpectralCertificates.CorpusReplay.retainedRequestBytes]
 project-deps SpectralCertificates.Historical.pathGain.eq_1 [SpectralCertificates.Historical.pathGain]
 project-deps SpectralCertificates.Historical.pathGain_curve._proof_1 []
 project-deps SpectralCertificates.Historical.pathGain_curve._proof_2 []
@@ -2213,9 +3345,119 @@ project-deps SpectralCertificates.Switching.word_span_congr._proof_1 []
 project-deps _private.SpectralCertificates.Core.0.SpectralCertificates.run.match_1.eq_1 [SpectralCertificates.run.match_1]
 project-deps _private.SpectralCertificates.Core.0.SpectralCertificates.run.match_1.eq_2 [SpectralCertificates.run.match_1]
 project-deps _private.SpectralCertificates.Core.0.SpectralCertificates.run.match_1.splitter []
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.code_short._proof_16 []
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.code_short.match_1 []
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.rowMap._proof_10 [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R]
+project-deps _private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.rowMap._proof_11 [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.matrix._proof_2 []
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.parseWitness.match_1 []
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retainedBundle._proof_13 [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.parseBundle,
+ SpectralCertificates.CorpusReplay.retainedBundleBytes]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector._proof_1 [SpectralCertificates.CorpusAdmission.R]
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_1 [SpectralCertificates.pathWeight.match_1]
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.eq_2 [SpectralCertificates.pathWeight.match_1]
 project-deps _private.SpectralCertificates.Robust.0.SpectralCertificates.pathWeight.match_1.splitter []
+project-deps SpectralCertificates.CorpusAdmission.Fact.coordinates.sizeOf_spec [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact._sizeOf_inst,
+ SpectralCertificates.CorpusAdmission.Fact.coordinates]
+project-deps SpectralCertificates.CorpusAdmission.Fact.future.sizeOf_spec [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact._sizeOf_inst,
+ SpectralCertificates.CorpusAdmission.Fact.future]
+project-deps SpectralCertificates.CorpusAdmission.Fact.generated.sizeOf_spec [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact._sizeOf_inst,
+ SpectralCertificates.CorpusAdmission.Fact.generated]
+project-deps SpectralCertificates.CorpusAdmission.Fact.protected.sizeOf_spec [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact._sizeOf_inst,
+ SpectralCertificates.CorpusAdmission.Fact.protected]
+project-deps SpectralCertificates.CorpusAdmission.Fact.pullback.sizeOf_spec [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact._sizeOf_inst,
+ SpectralCertificates.CorpusAdmission.Fact.pullback]
+project-deps SpectralCertificates.CorpusAdmission.Fact.short.sizeOf_spec [SpectralCertificates.CorpusAdmission.Fact,
+ SpectralCertificates.CorpusAdmission.Fact._sizeOf_inst,
+ SpectralCertificates.CorpusAdmission.Fact.short]
+project-deps SpectralCertificates.CorpusAdmission.Source.matrix.match_1 []
+project-deps SpectralCertificates.CorpusAdmission.Source.mk._flat_ctor [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.mk]
+project-deps SpectralCertificates.CorpusAdmission.Source.mk.inj [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.mk,
+ SpectralCertificates.CorpusAdmission.Source.noConfusion]
+project-deps SpectralCertificates.CorpusAdmission.Source.mk.injEq [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source.mk,
+ SpectralCertificates.CorpusAdmission.Source.noConfusion]
+project-deps SpectralCertificates.CorpusAdmission.Source.mk.sizeOf_spec [SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusAdmission.Source._sizeOf_inst,
+ SpectralCertificates.CorpusAdmission.Source.mk]
+project-deps SpectralCertificates.CorpusAdmission.Witness.mk._flat_ctor [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.mk]
+project-deps SpectralCertificates.CorpusAdmission.Witness.mk.inj [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.mk,
+ SpectralCertificates.CorpusAdmission.Witness.noConfusion]
+project-deps SpectralCertificates.CorpusAdmission.Witness.mk.injEq [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness.mk,
+ SpectralCertificates.CorpusAdmission.Witness.noConfusion]
+project-deps SpectralCertificates.CorpusAdmission.Witness.mk.sizeOf_spec [SpectralCertificates.CorpusAdmission.Detector,
+ SpectralCertificates.CorpusAdmission.R,
+ SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusAdmission.Witness._sizeOf_inst,
+ SpectralCertificates.CorpusAdmission.Witness.mk]
+project-deps SpectralCertificates.CorpusReplay.Bundle.mk._flat_ctor [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Bundle.mk]
+project-deps SpectralCertificates.CorpusReplay.Bundle.mk.inj [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Bundle.mk,
+ SpectralCertificates.CorpusReplay.Bundle.noConfusion]
+project-deps SpectralCertificates.CorpusReplay.Bundle.mk.injEq [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Bundle.mk,
+ SpectralCertificates.CorpusReplay.Bundle.noConfusion]
+project-deps SpectralCertificates.CorpusReplay.Bundle.mk.sizeOf_spec [SpectralCertificates.CorpusAdmission.Witness,
+ SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusAdmission.Witness._sizeOf_inst,
+ SpectralCertificates.CorpusReplay.Bundle._sizeOf_inst,
+ SpectralCertificates.CorpusReplay.Bundle.mk,
+ SpectralCertificates.CorpusReplay.Request._sizeOf_inst]
+project-deps SpectralCertificates.CorpusReplay.Request.mk._flat_ctor [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.mk]
+project-deps SpectralCertificates.CorpusReplay.Request.mk.inj [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.mk,
+ SpectralCertificates.CorpusReplay.Request.noConfusion]
+project-deps SpectralCertificates.CorpusReplay.Request.mk.injEq [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Request.mk,
+ SpectralCertificates.CorpusReplay.Request.noConfusion]
+project-deps SpectralCertificates.CorpusReplay.Request.mk.sizeOf_spec [SpectralCertificates.CorpusAdmission.Source,
+ SpectralCertificates.CorpusAdmission.State,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusAdmission.Source._sizeOf_inst,
+ SpectralCertificates.CorpusReplay.Request._sizeOf_inst,
+ SpectralCertificates.CorpusReplay.Request.mk]
 project-deps SpectralCertificates.Observation.Realization.mk._flat_ctor [SpectralCertificates.Observation.Realization,
  SpectralCertificates.Observation.Realization.mk]
 project-deps SpectralCertificates.Observation.Realization.mk.inj [SpectralCertificates.Observation.Realization,
@@ -2272,6 +3514,14 @@ project-deps SpectralCertificates.ResearchCalculus.Rule.mk.sizeOf_spec [Spectral
 project-deps _private.SpectralCertificates.ContextualObservation.0.SpectralCertificates.Observation.run.match_1.eq_1 [SpectralCertificates.Observation.run.match_1]
 project-deps _private.SpectralCertificates.ContextualObservation.0.SpectralCertificates.Observation.run.match_1.eq_2 [SpectralCertificates.Observation.run.match_1]
 project-deps _private.SpectralCertificates.ContextualObservation.0.SpectralCertificates.Observation.run.match_1.splitter []
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Accepted.match_1.eq_1 [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Accepted.match_1]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Accepted.match_1.eq_2 [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request,
+ SpectralCertificates.CorpusReplay.Accepted.match_1]
+project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Accepted.match_1.splitter [SpectralCertificates.CorpusReplay.Bundle,
+ SpectralCertificates.CorpusReplay.Request]
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_1 [SpectralCertificates.Returns.marks.match_1]
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_2 [SpectralCertificates.Returns.marks.match_1]
 project-deps _private.SpectralCertificates.MarkedReturns.0.SpectralCertificates.Returns.marks.match_1.eq_3 [SpectralCertificates.Returns.marks.match_1]

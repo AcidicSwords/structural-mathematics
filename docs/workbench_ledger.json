@@ -70,12 +70,14 @@
     ],
     "RC.05": [
       "SpectralCertificates.ResearchCalculus.derivation_transport",
-      "SpectralCertificates.ResearchBoundary.independent_witness_breaker"
+      "SpectralCertificates.ResearchBoundary.independent_witness_breaker",
+      "SpectralCertificates.CorpusAdmission.primitive_sound",
+      "SpectralCertificates.CorpusReplay.replay_sound"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 468,
+  "kernel_replayed_library_declarations": 680,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -85,18 +87,22 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "af7ceb2261bc09f405c668b2999312eda41b0d0c68e9dc93ba536dad21469b8b",
-    "docs/proof_reviews.json": "9ecac1bbfd19ecadf6d977ca4102872aae82556f25b4398a1490b2ab430f473e",
+    "docs/contract_scope.json": "2871a9dc91a850730438d52e7414c3a2b0ae754ed7ed05697c51560d9f08189a",
+    "docs/proof_reviews.json": "3f2fb95e89e25c5672cc4baef56bbf858e9d173dac9b6ffc83039878c23b6794",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
+    "evidence/corpus/mod8.request": "8c9a32a22d8d908233a1fc0fbd4b191f4ec44c563ec076a600ee69476ba2808a",
+    "evidence/corpus/mod8.rule": "81fc2c0429bd596610483598e92632dd64c219ed3028e680cea5c51e187ff324",
     "evidence/observation_results.json": "170a108136a204cf8491999777faeb5b1f50b817968495bc80772da9b0999def",
     "evidence/research_calculus_results.json": "25b638c8377937450fe0c18131a5e178345b7d08a9590409c05bf535d17730b8",
-    "formal/Audit.lean": "4c2baa2324896e07ae0afc24da324c57c97b75983c74fbb91a7c13082908d59b",
+    "formal/Audit.lean": "47b1cff441e8fb598458382e6ebe6404a9ade7f3000e076d452f7aaaf3a4847c",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
     "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
     "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
     "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+    "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+    "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
     "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
     "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
     "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
@@ -111,16 +117,18 @@
     "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "9a0709da98e4f15d487223bf2d2ddbee945c204ce1496da9f1005aca1ee1cb1d",
+    "formal/SpectralCertificates/Workbench.lean": "acba7242bc0f1cbc0807c352c65b8455b0d377a19f41aa1d3f9373b95d6ef9d1",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
     "math/RESEARCH_CALCULUS.md": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
     "src/research_calculus.py": "ef8d7dd648ecb0f41f91cfee6085caf678b8ce047bf61c2fd4967f7d407113e8",
+    "tests/verify_corpus_admission.py": "7234618e36b79671c1ee86c0635a356abd9203d8e3bc19c1a44ae7db69e14413",
     "tests/verify_observation.py": "ad44f05610648961b98fbe8ff1939e7b85b8adbc396affa9db326111a4e070cb",
     "tests/verify_research_calculus.py": "744b04f5913c9df2a969eec9979b61565633ae18d74f767424329b82e93ee5e1",
-    "tools/check_workbench.py": "91c0b1a3f07ad169e33d6b970a55cda9afa3875307896e47894c09a8ecc15b89",
-    "tools/proof_index.py": "3c130e61d55eaeee99a6de3456b433c33ebaca92f8488c66e6b471863c64707b"
+    "tools/check_workbench.py": "177138c21643f9d91bf8bb5ed44d67f2ef7fad5325c99159c9e3fe05663b7c50",
+    "tools/compile_research_corpus.py": "6e06bc1675dda5c2e0608bd15c6a5162957853469104ca70f248fa4560c5c7d3",
+    "tools/proof_index.py": "4ce37f10b99c0064e536ff827c4e43c370286e784413159d9a93a5311f68b9d9"
   },
   "written_contracts": {
     "IG.01": {
@@ -1371,6 +1379,32 @@
         "formal/Audit.lean"
       ],
       "boundaries": "Meaning and sound rule certificates are explicit premises. The finite palette does not decide arbitrary mathematical truth or discover missing rules. The Python planner, serialized replay and corpus admission adapter are not proved correct by these abstract Lean theorems. Supports preserve logical sufficiency, not joint feasibility, runtime cost, witness identity or signed operator algebra unless those are represented in the exact contract."
+    },
+    "CorpusAdmission": {
+      "coverage": "Two-rule semantic admission of the protected rank-two mod-8 chart",
+      "implementation": [
+        "formal/SpectralCertificates/CorpusAdmission.lean",
+        "tools/compile_research_corpus.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_corpus_admission.py",
+        "evidence/corpus/mod8.request",
+        "evidence/corpus/mod8.rule"
+      ],
+      "boundaries": "Two actions on four state coordinates over ZMod 8, one observation and one shared two-coordinate witness. Generation uses the recorded empty and first-action basis."
+    },
+    "CorpusReplay": {
+      "coverage": "Kernel replay of the independently supplied source and the serialized CO.03 derivation",
+      "implementation": [
+        "formal/SpectralCertificates/CorpusReplay.lean",
+        "tools/compile_research_corpus.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_corpus_admission.py",
+        "evidence/corpus/mod8.request",
+        "evidence/corpus/mod8.rule"
+      ],
+      "boundaries": "An accepted ground pair has equal chart coordinates. The same witness also supplies an all-pairs theorem. Other observers, proof interfaces and arithmetic carriers require their own scoped proof."
     }
   },
   "declarations": [
@@ -5989,6 +6023,570 @@
         "SpectralCertificates.ResearchBoundary.optimal",
         "SpectralCertificates.ResearchBoundary.successful",
         "SpectralCertificates.ResearchBoundary.wordCost"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusAdmission.short_iff_all",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusAdmission",
+      "file": "formal/SpectralCertificates/CorpusAdmission.lean",
+      "lines": [
+        125,
+        131
+      ],
+      "statement_review": "The rank-two generation, observation and action equations on one witness make agreement on words shorter than two equivalent to all-word observation equality at the zero ideal over ZMod 8.",
+      "elaborated_type": "SpectralCertificates.CorpusAdmission.short_iff_all (s : SpectralCertificates.CorpusAdmission.Source)\n  (w : SpectralCertificates.CorpusAdmission.Witness)\n  (hProtected : SpectralCertificates.CorpusAdmission.ProtectedEquation s w)\n  (hPull : SpectralCertificates.CorpusAdmission.PullbackEquations s w)\n  (hGen : SpectralCertificates.CorpusAdmission.GenerationEquations w)\n  (x y : SpectralCertificates.CorpusAdmission.State) :\n  SpectralCertificates.CorpusAdmission.Short s x y ↔ SpectralCertificates.CorpusAdmission.AllWords s x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.CorpusAdmission.AllWords",
+        "SpectralCertificates.CorpusAdmission.Detector",
+        "SpectralCertificates.CorpusAdmission.GenerationEquations",
+        "SpectralCertificates.CorpusAdmission.ProtectedEquation",
+        "SpectralCertificates.CorpusAdmission.PullbackEquations",
+        "SpectralCertificates.CorpusAdmission.R",
+        "SpectralCertificates.CorpusAdmission.Short",
+        "SpectralCertificates.CorpusAdmission.Source",
+        "SpectralCertificates.CorpusAdmission.State",
+        "SpectralCertificates.CorpusAdmission.Witness",
+        "SpectralCertificates.CorpusAdmission.interpretation",
+        "SpectralCertificates.ObservableSpan.uniform_future_horizon",
+        "_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.generated",
+        "_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.instIsLocalRingR",
+        "_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.instNontrivialR",
+        "_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.intertwines",
+        "_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.protected_eval",
+        "SpectralCertificates.CorpusAdmission.Source.action",
+        "SpectralCertificates.CorpusAdmission.Source.observer",
+        "SpectralCertificates.CorpusAdmission.Witness.action",
+        "SpectralCertificates.CorpusAdmission.Witness.seed",
+        "SpectralCertificates.CorpusAdmission.short_iff_all._proof_16"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusAdmission.primitive_sound",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusAdmission",
+      "file": "formal/SpectralCertificates/CorpusAdmission.lean",
+      "lines": [
+        171,
+        178
+      ],
+      "statement_review": "Both fixed primitive rules preserve the indexed mathematical interpretation for the same source, witness, and two states.",
+      "elaborated_type": "SpectralCertificates.CorpusAdmission.primitive_sound (s : SpectralCertificates.CorpusAdmission.Source)\n  (w : SpectralCertificates.CorpusAdmission.Witness) (x y : SpectralCertificates.CorpusAdmission.State) :\n  SpectralCertificates.ResearchCalculus.Sound (SpectralCertificates.CorpusAdmission.Meaning s w x y)\n    ↑SpectralCertificates.CorpusAdmission.primitiveRules",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CorpusAdmission.AllWords",
+        "SpectralCertificates.CorpusAdmission.Fact",
+        "SpectralCertificates.CorpusAdmission.Meaning",
+        "SpectralCertificates.CorpusAdmission.Short",
+        "SpectralCertificates.CorpusAdmission.Source",
+        "SpectralCertificates.CorpusAdmission.State",
+        "SpectralCertificates.CorpusAdmission.Witness",
+        "SpectralCertificates.CorpusAdmission.horizonRule",
+        "SpectralCertificates.CorpusAdmission.instDecidableEqFact",
+        "SpectralCertificates.CorpusAdmission.prefixRule",
+        "SpectralCertificates.CorpusAdmission.primitiveRules",
+        "SpectralCertificates.CorpusAdmission.short_iff_all",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.Sound",
+        "SpectralCertificates.ResearchCalculus.instDecidableEqRule",
+        "_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.code_short",
+        "SpectralCertificates.CorpusAdmission.Fact.coordinates",
+        "SpectralCertificates.CorpusAdmission.Fact.generated",
+        "SpectralCertificates.CorpusAdmission.Fact.protected",
+        "SpectralCertificates.CorpusAdmission.Fact.pullback",
+        "SpectralCertificates.CorpusAdmission.Fact.short",
+        "SpectralCertificates.ResearchCalculus.Rule.conclusion",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusAdmission.primitive_derivation",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusAdmission",
+      "file": "formal/SpectralCertificates/CorpusAdmission.lean",
+      "lines": [
+        181,
+        194
+      ],
+      "statement_review": "From the four declared premise facts, the actual two-rule calculus derives the protected future-observation fact.",
+      "elaborated_type": "SpectralCertificates.CorpusAdmission.primitive_derivation :\n  SpectralCertificates.ResearchCalculus.Derives (↑SpectralCertificates.CorpusAdmission.primitiveRules)\n    (↑SpectralCertificates.CorpusAdmission.premiseSeeds) SpectralCertificates.CorpusAdmission.Fact.future",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CorpusAdmission.Fact",
+        "SpectralCertificates.CorpusAdmission.horizonRule",
+        "SpectralCertificates.CorpusAdmission.instDecidableEqFact",
+        "SpectralCertificates.CorpusAdmission.prefixRule",
+        "SpectralCertificates.CorpusAdmission.premiseSeeds",
+        "SpectralCertificates.CorpusAdmission.primitiveRules",
+        "SpectralCertificates.ResearchCalculus.Derives",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.instDecidableEqRule",
+        "SpectralCertificates.CorpusAdmission.Fact.future",
+        "SpectralCertificates.CorpusAdmission.Fact.short",
+        "SpectralCertificates.ResearchCalculus.Derives.rule",
+        "SpectralCertificates.ResearchCalculus.Derives.seed",
+        "SpectralCertificates.ResearchCalculus.Rule.premises"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusAdmission.checked_replay",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusAdmission",
+      "file": "formal/SpectralCertificates/CorpusAdmission.lean",
+      "lines": [
+        198,
+        205
+      ],
+      "statement_review": "For any supplied source, witness and pair satisfying the observation, both action equations, generation and chart equality, semantic soundness yields equality on every chronological protected word.",
+      "elaborated_type": "SpectralCertificates.CorpusAdmission.checked_replay (s : SpectralCertificates.CorpusAdmission.Source)\n  (w : SpectralCertificates.CorpusAdmission.Witness) (x y : SpectralCertificates.CorpusAdmission.State)\n  (hProtected : SpectralCertificates.CorpusAdmission.ProtectedEquation s w)\n  (hPull : SpectralCertificates.CorpusAdmission.PullbackEquations s w)\n  (hGen : SpectralCertificates.CorpusAdmission.GenerationEquations w)\n  (hCode : w.interpret.mulVec x = w.interpret.mulVec y) : SpectralCertificates.CorpusAdmission.AllWords s x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CorpusAdmission.AllWords",
+        "SpectralCertificates.CorpusAdmission.Fact",
+        "SpectralCertificates.CorpusAdmission.GenerationEquations",
+        "SpectralCertificates.CorpusAdmission.Meaning",
+        "SpectralCertificates.CorpusAdmission.ProtectedEquation",
+        "SpectralCertificates.CorpusAdmission.PullbackEquations",
+        "SpectralCertificates.CorpusAdmission.R",
+        "SpectralCertificates.CorpusAdmission.Source",
+        "SpectralCertificates.CorpusAdmission.State",
+        "SpectralCertificates.CorpusAdmission.Witness",
+        "SpectralCertificates.CorpusAdmission.instDecidableEqFact",
+        "SpectralCertificates.CorpusAdmission.premiseSeeds",
+        "SpectralCertificates.CorpusAdmission.primitiveRules",
+        "SpectralCertificates.CorpusAdmission.primitive_derivation",
+        "SpectralCertificates.CorpusAdmission.primitive_sound",
+        "SpectralCertificates.ResearchCalculus.Rule",
+        "SpectralCertificates.ResearchCalculus.semantic_soundness",
+        "SpectralCertificates.CorpusAdmission.Fact.casesOn",
+        "SpectralCertificates.CorpusAdmission.Fact.coordinates",
+        "SpectralCertificates.CorpusAdmission.Fact.future",
+        "SpectralCertificates.CorpusAdmission.Fact.generated",
+        "SpectralCertificates.CorpusAdmission.Fact.noConfusion",
+        "SpectralCertificates.CorpusAdmission.Fact.protected",
+        "SpectralCertificates.CorpusAdmission.Fact.pullback",
+        "SpectralCertificates.CorpusAdmission.Fact.short",
+        "SpectralCertificates.CorpusAdmission.Witness.interpret"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusAdmission.checked_characterization",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusAdmission",
+      "file": "formal/SpectralCertificates/CorpusAdmission.lean",
+      "lines": [
+        210,
+        230
+      ],
+      "statement_review": "Given the three source/chart equations, every pair agrees on all protected words exactly when the two chart-coordinate vectors agree. The seed and first pullback recover both coordinates.",
+      "elaborated_type": "SpectralCertificates.CorpusAdmission.checked_characterization (s : SpectralCertificates.CorpusAdmission.Source)\n  (w : SpectralCertificates.CorpusAdmission.Witness)\n  (hProtected : SpectralCertificates.CorpusAdmission.ProtectedEquation s w)\n  (hPull : SpectralCertificates.CorpusAdmission.PullbackEquations s w)\n  (hGen : SpectralCertificates.CorpusAdmission.GenerationEquations w)\n  (x y : SpectralCertificates.CorpusAdmission.State) :\n  SpectralCertificates.CorpusAdmission.AllWords s x y ↔ w.interpret.mulVec x = w.interpret.mulVec y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CorpusAdmission.AllWords",
+        "SpectralCertificates.CorpusAdmission.Detector",
+        "SpectralCertificates.CorpusAdmission.GenerationEquations",
+        "SpectralCertificates.CorpusAdmission.ProtectedEquation",
+        "SpectralCertificates.CorpusAdmission.PullbackEquations",
+        "SpectralCertificates.CorpusAdmission.R",
+        "SpectralCertificates.CorpusAdmission.Source",
+        "SpectralCertificates.CorpusAdmission.State",
+        "SpectralCertificates.CorpusAdmission.Witness",
+        "SpectralCertificates.CorpusAdmission.checked_replay",
+        "SpectralCertificates.CorpusAdmission.interpretation",
+        "_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.intertwines",
+        "_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.protected_eval",
+        "SpectralCertificates.CorpusAdmission.Source.action",
+        "SpectralCertificates.CorpusAdmission.Source.observer",
+        "SpectralCertificates.CorpusAdmission.Witness.action",
+        "SpectralCertificates.CorpusAdmission.Witness.interpret",
+        "SpectralCertificates.CorpusAdmission.Witness.seed",
+        "SpectralCertificates.CorpusAdmission.Witness.step0",
+        "SpectralCertificates.CorpusAdmission.checked_characterization._proof_19"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusAdmission.coordinate_rows_iff",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusAdmission",
+      "file": "formal/SpectralCertificates/CorpusAdmission.lean",
+      "lines": [
+        233,
+        237
+      ],
+      "statement_review": "When the supplied chart has the two reviewed rows, chart equality specializes at every pair to equality of x and 4y in ZMod 8.",
+      "elaborated_type": "SpectralCertificates.CorpusAdmission.coordinate_rows_iff (w : SpectralCertificates.CorpusAdmission.Witness)\n  (hRows : w.interpret = ![![1, 0, 0, 0], ![0, 4, 0, 0]]) (x y : SpectralCertificates.CorpusAdmission.State) :\n  w.interpret.mulVec x = w.interpret.mulVec y ↔ x 0 = y 0 ∧ 4 * x 1 = 4 * y 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CorpusAdmission.R",
+        "SpectralCertificates.CorpusAdmission.State",
+        "SpectralCertificates.CorpusAdmission.Witness",
+        "SpectralCertificates.CorpusAdmission.Witness.interpret"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusAdmission.coordinate_counterexamples",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusAdmission",
+      "file": "formal/SpectralCertificates/CorpusAdmission.lean",
+      "lines": [
+        242,
+        275
+      ],
+      "statement_review": "For a certified chart with the reviewed rows, zero and the unit second-coordinate state agree now and separate after action zero. Zero and twice that state agree forever for the protected output while a second-coordinate observer separates them.",
+      "elaborated_type": "SpectralCertificates.CorpusAdmission.coordinate_counterexamples (s : SpectralCertificates.CorpusAdmission.Source)\n  (w : SpectralCertificates.CorpusAdmission.Witness)\n  (hProtected : SpectralCertificates.CorpusAdmission.ProtectedEquation s w)\n  (hPull : SpectralCertificates.CorpusAdmission.PullbackEquations s w)\n  (hGen : SpectralCertificates.CorpusAdmission.GenerationEquations w)\n  (hRows : w.interpret = ![![1, 0, 0, 0], ![0, 4, 0, 0]]) :\n  let zero := ![0, 0, 0, 0];\n  let oneY := ![0, 1, 0, 0];\n  let twoY := ![0, 2, 0, 0];\n  (s.observer ⬝ᵥ zero = s.observer ⬝ᵥ oneY ∧\n      s.observer ⬝ᵥ SpectralCertificates.run s.action zero [false] ≠\n        s.observer ⬝ᵥ SpectralCertificates.run s.action oneY [false]) ∧\n    SpectralCertificates.CorpusAdmission.AllWords s zero twoY ∧\n      ¬SpectralCertificates.CorpusAdmission.AllWords { step0 := s.step0, step1 := s.step1, observer := ![0, 1, 0, 0] }\n          zero twoY",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.CorpusAdmission.AllWords",
+        "SpectralCertificates.CorpusAdmission.Detector",
+        "SpectralCertificates.CorpusAdmission.GenerationEquations",
+        "SpectralCertificates.CorpusAdmission.ProtectedEquation",
+        "SpectralCertificates.CorpusAdmission.PullbackEquations",
+        "SpectralCertificates.CorpusAdmission.R",
+        "SpectralCertificates.CorpusAdmission.Source",
+        "SpectralCertificates.CorpusAdmission.State",
+        "SpectralCertificates.CorpusAdmission.Witness",
+        "SpectralCertificates.CorpusAdmission.checked_replay",
+        "SpectralCertificates.CorpusAdmission.coordinate_rows_iff",
+        "SpectralCertificates.CorpusAdmission.interpretation",
+        "_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.intertwines",
+        "_private.SpectralCertificates.CorpusAdmission.0.SpectralCertificates.CorpusAdmission.protected_eval",
+        "SpectralCertificates.CorpusAdmission.Source.action",
+        "SpectralCertificates.CorpusAdmission.Source.mk",
+        "SpectralCertificates.CorpusAdmission.Source.observer",
+        "SpectralCertificates.CorpusAdmission.Source.step0",
+        "SpectralCertificates.CorpusAdmission.Source.step1",
+        "SpectralCertificates.CorpusAdmission.Witness.action",
+        "SpectralCertificates.CorpusAdmission.Witness.interpret",
+        "SpectralCertificates.CorpusAdmission.Witness.seed",
+        "SpectralCertificates.CorpusAdmission.Witness.step0"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusReplay.accepted_data",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusReplay",
+      "file": "formal/SpectralCertificates/CorpusReplay.lean",
+      "lines": [
+        81,
+        96
+      ],
+      "statement_review": "Acceptance yields the actual parsed request and bundle, structural and byte equality to the independently supplied request, and evidence for every premise under their common meaning.",
+      "elaborated_type": "SpectralCertificates.CorpusReplay.accepted_data (expected supplied : String)\n  (h : SpectralCertificates.CorpusReplay.Accepted expected supplied) :\n  ∃ q b,\n    SpectralCertificates.CorpusReplay.parseRequest expected = some q ∧\n      SpectralCertificates.CorpusReplay.parseBundle supplied = some b ∧\n        b.requestBytes = expected ∧\n          b.request = q ∧\n            ∀ p ∈ SpectralCertificates.CorpusAdmission.premiseSeeds,\n              SpectralCertificates.CorpusAdmission.Meaning q.source b.witness q.left q.right p",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CorpusAdmission.Fact",
+        "SpectralCertificates.CorpusAdmission.GenerationEquations",
+        "SpectralCertificates.CorpusAdmission.Meaning",
+        "SpectralCertificates.CorpusAdmission.ProtectedEquation",
+        "SpectralCertificates.CorpusAdmission.PullbackEquations",
+        "SpectralCertificates.CorpusAdmission.R",
+        "SpectralCertificates.CorpusAdmission.instDecidableEqFact",
+        "SpectralCertificates.CorpusAdmission.premiseSeeds",
+        "SpectralCertificates.CorpusReplay.Accepted",
+        "SpectralCertificates.CorpusReplay.Bundle",
+        "SpectralCertificates.CorpusReplay.Request",
+        "SpectralCertificates.CorpusReplay.parseBundle",
+        "SpectralCertificates.CorpusReplay.parseRequest",
+        "_private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Valid",
+        "SpectralCertificates.CorpusAdmission.Fact.casesOn",
+        "SpectralCertificates.CorpusAdmission.Fact.coordinates",
+        "SpectralCertificates.CorpusAdmission.Fact.future",
+        "SpectralCertificates.CorpusAdmission.Fact.generated",
+        "SpectralCertificates.CorpusAdmission.Fact.noConfusion",
+        "SpectralCertificates.CorpusAdmission.Fact.protected",
+        "SpectralCertificates.CorpusAdmission.Fact.pullback",
+        "SpectralCertificates.CorpusAdmission.Fact.short",
+        "SpectralCertificates.CorpusAdmission.Witness.interpret",
+        "SpectralCertificates.CorpusReplay.Accepted.match_1",
+        "SpectralCertificates.CorpusReplay.Bundle.request",
+        "SpectralCertificates.CorpusReplay.Bundle.requestBytes",
+        "SpectralCertificates.CorpusReplay.Bundle.witness",
+        "SpectralCertificates.CorpusReplay.Request.left",
+        "SpectralCertificates.CorpusReplay.Request.right",
+        "SpectralCertificates.CorpusReplay.Request.source"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusReplay.replay_sound",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusReplay",
+      "file": "formal/SpectralCertificates/CorpusReplay.lean",
+      "lines": [
+        112,
+        117
+      ],
+      "statement_review": "Acceptance of the two serialized strings implies all-word equality for the ground pair and protected observer in the independent request.",
+      "elaborated_type": "SpectralCertificates.CorpusReplay.replay_sound (expected supplied : String)\n  (h : SpectralCertificates.CorpusReplay.Accepted expected supplied) :\n  SpectralCertificates.CorpusReplay.Conclusion expected",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CorpusAdmission.AllWords",
+        "SpectralCertificates.CorpusAdmission.GenerationEquations",
+        "SpectralCertificates.CorpusAdmission.ProtectedEquation",
+        "SpectralCertificates.CorpusAdmission.PullbackEquations",
+        "SpectralCertificates.CorpusAdmission.R",
+        "SpectralCertificates.CorpusAdmission.checked_replay",
+        "SpectralCertificates.CorpusReplay.Accepted",
+        "SpectralCertificates.CorpusReplay.Bundle",
+        "SpectralCertificates.CorpusReplay.Conclusion",
+        "SpectralCertificates.CorpusReplay.Request",
+        "SpectralCertificates.CorpusReplay.parseBundle",
+        "SpectralCertificates.CorpusReplay.parseRequest",
+        "_private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Valid",
+        "SpectralCertificates.CorpusAdmission.Witness.interpret",
+        "SpectralCertificates.CorpusReplay.Accepted.match_1",
+        "SpectralCertificates.CorpusReplay.Bundle.request",
+        "SpectralCertificates.CorpusReplay.Bundle.requestBytes",
+        "SpectralCertificates.CorpusReplay.Bundle.witness",
+        "SpectralCertificates.CorpusReplay.Conclusion.match_1",
+        "SpectralCertificates.CorpusReplay.Request.left",
+        "SpectralCertificates.CorpusReplay.Request.right",
+        "SpectralCertificates.CorpusReplay.Request.source"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusReplay.replay_characterization",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusReplay",
+      "file": "formal/SpectralCertificates/CorpusReplay.lean",
+      "lines": [
+        120,
+        125
+      ],
+      "statement_review": "Every accepted request and bundle gives an equivalence on all state pairs between protected all-word equality and equality under its parsed witness matrix.",
+      "elaborated_type": "SpectralCertificates.CorpusReplay.replay_characterization (expected supplied : String)\n  (h : SpectralCertificates.CorpusReplay.Accepted expected supplied) :\n  SpectralCertificates.CorpusReplay.Characterization expected supplied",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CorpusAdmission.AllWords",
+        "SpectralCertificates.CorpusAdmission.GenerationEquations",
+        "SpectralCertificates.CorpusAdmission.ProtectedEquation",
+        "SpectralCertificates.CorpusAdmission.PullbackEquations",
+        "SpectralCertificates.CorpusAdmission.R",
+        "SpectralCertificates.CorpusAdmission.State",
+        "SpectralCertificates.CorpusAdmission.checked_characterization",
+        "SpectralCertificates.CorpusReplay.Accepted",
+        "SpectralCertificates.CorpusReplay.Bundle",
+        "SpectralCertificates.CorpusReplay.Characterization",
+        "SpectralCertificates.CorpusReplay.Request",
+        "SpectralCertificates.CorpusReplay.parseBundle",
+        "SpectralCertificates.CorpusReplay.parseRequest",
+        "_private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.Valid",
+        "SpectralCertificates.CorpusAdmission.Witness.interpret",
+        "SpectralCertificates.CorpusReplay.Accepted.match_1",
+        "SpectralCertificates.CorpusReplay.Bundle.request",
+        "SpectralCertificates.CorpusReplay.Bundle.requestBytes",
+        "SpectralCertificates.CorpusReplay.Bundle.witness",
+        "SpectralCertificates.CorpusReplay.Request.left",
+        "SpectralCertificates.CorpusReplay.Request.right",
+        "SpectralCertificates.CorpusReplay.Request.source"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusReplay.retained_accepted",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusReplay",
+      "file": "formal/SpectralCertificates/CorpusReplay.lean",
+      "lines": [
+        131,
+        131
+      ],
+      "statement_review": "The exact retained request and rule bytes parse and satisfy the source comparison and all four mathematically interpreted premises.",
+      "elaborated_type": "SpectralCertificates.CorpusReplay.retained_accepted :\n  SpectralCertificates.CorpusReplay.Accepted SpectralCertificates.CorpusReplay.retainedRequestBytes\n    SpectralCertificates.CorpusReplay.retainedBundleBytes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CorpusReplay.Accepted",
+        "SpectralCertificates.CorpusReplay.instDecidableAccepted",
+        "SpectralCertificates.CorpusReplay.retainedBundleBytes",
+        "SpectralCertificates.CorpusReplay.retainedRequestBytes"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusReplay.retained_coordinate_characterization",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusReplay",
+      "file": "formal/SpectralCertificates/CorpusReplay.lean",
+      "lines": [
+        141,
+        145
+      ],
+      "statement_review": "For every pair of four-coordinate states of the retained source, all protected future outputs agree exactly when the first coordinates and four times the second coordinates agree modulo eight.",
+      "elaborated_type": "SpectralCertificates.CorpusReplay.retained_coordinate_characterization\n  (x y : SpectralCertificates.CorpusAdmission.State) :\n  SpectralCertificates.CorpusAdmission.AllWords SpectralCertificates.CorpusReplay.retainedRequest.source x y ↔\n    x 0 = y 0 ∧ 4 * x 1 = 4 * y 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CorpusAdmission.AllWords",
+        "SpectralCertificates.CorpusAdmission.R",
+        "SpectralCertificates.CorpusAdmission.State",
+        "SpectralCertificates.CorpusAdmission.coordinate_rows_iff",
+        "SpectralCertificates.CorpusReplay.Bundle",
+        "SpectralCertificates.CorpusReplay.Characterization",
+        "SpectralCertificates.CorpusReplay.Request",
+        "SpectralCertificates.CorpusReplay.parseBundle",
+        "SpectralCertificates.CorpusReplay.parseRequest",
+        "SpectralCertificates.CorpusReplay.replay_characterization",
+        "SpectralCertificates.CorpusReplay.retainedBundleBytes",
+        "SpectralCertificates.CorpusReplay.retainedRequest",
+        "SpectralCertificates.CorpusReplay.retainedRequestBytes",
+        "SpectralCertificates.CorpusReplay.retained_accepted",
+        "_private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retainedBundle",
+        "_private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retained_parseBundle",
+        "_private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retained_parseRequest",
+        "SpectralCertificates.CorpusAdmission.Witness.interpret",
+        "SpectralCertificates.CorpusReplay.Accepted.match_1",
+        "SpectralCertificates.CorpusReplay.Bundle.witness",
+        "SpectralCertificates.CorpusReplay.Characterization.eq_1",
+        "SpectralCertificates.CorpusReplay.Request.source"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusReplay.retained_current_output_insufficient",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusReplay",
+      "file": "formal/SpectralCertificates/CorpusReplay.lean",
+      "lines": [
+        148,
+        153
+      ],
+      "statement_review": "There exist states of the parsed retained source with the same current first coordinate and different future protected observations.",
+      "elaborated_type": "SpectralCertificates.CorpusReplay.retained_current_output_insufficient :\n  ∃ x y,\n    x 0 = y 0 ∧\n      ¬SpectralCertificates.CorpusAdmission.AllWords SpectralCertificates.CorpusReplay.retainedRequest.source x y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CorpusAdmission.AllWords",
+        "SpectralCertificates.CorpusAdmission.R",
+        "SpectralCertificates.CorpusAdmission.State",
+        "SpectralCertificates.CorpusReplay.retainedRequest",
+        "SpectralCertificates.CorpusReplay.retained_coordinate_characterization",
+        "SpectralCertificates.CorpusReplay.Request.source"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails",
+      "contract_ids": [
+        "CO.03",
+        "RC.05"
+      ],
+      "group": "CorpusReplay",
+      "file": "formal/SpectralCertificates/CorpusReplay.lean",
+      "lines": [
+        156,
+        161
+      ],
+      "statement_review": "The independently supplied retained ground pair agrees on every protected future but has distinct second coordinates.",
+      "elaborated_type": "SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails :\n  SpectralCertificates.CorpusAdmission.AllWords SpectralCertificates.CorpusReplay.retainedRequest.source\n      SpectralCertificates.CorpusReplay.retainedRequest.left SpectralCertificates.CorpusReplay.retainedRequest.right ∧\n    SpectralCertificates.CorpusReplay.retainedRequest.left 1 ≠ SpectralCertificates.CorpusReplay.retainedRequest.right 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CorpusAdmission.AllWords",
+        "SpectralCertificates.CorpusAdmission.R",
+        "SpectralCertificates.CorpusReplay.Conclusion",
+        "SpectralCertificates.CorpusReplay.Request",
+        "SpectralCertificates.CorpusReplay.parseRequest",
+        "SpectralCertificates.CorpusReplay.replay_sound",
+        "SpectralCertificates.CorpusReplay.retainedBundleBytes",
+        "SpectralCertificates.CorpusReplay.retainedRequest",
+        "SpectralCertificates.CorpusReplay.retainedRequestBytes",
+        "SpectralCertificates.CorpusReplay.retained_accepted",
+        "_private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.retained_parseRequest",
+        "SpectralCertificates.CorpusReplay.Conclusion.eq_1",
+        "SpectralCertificates.CorpusReplay.Conclusion.match_1",
+        "SpectralCertificates.CorpusReplay.Request.left",
+        "SpectralCertificates.CorpusReplay.Request.right",
+        "SpectralCertificates.CorpusReplay.Request.source"
       ]
     },
     {

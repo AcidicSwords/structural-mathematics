@@ -659,7 +659,7 @@
         "research_conditional_boundary",
         "research_planning_reference"
       ],
-      "status": "pending",
+      "status": "done",
       "contracts": [
         "RC.01",
         "RC.02",
@@ -687,11 +687,218 @@
         "Do not assume arbitrary Lean dependent types have a complete automatic Horn extraction."
       ],
       "requires_new_declarations": true,
-      "declarations": [],
-      "statement_review": null,
-      "evidence": [],
-      "attempts": [],
-      "blocker": null
+      "declarations": [
+        "SpectralCertificates.CorpusAdmission.short_iff_all",
+        "SpectralCertificates.CorpusAdmission.primitive_sound",
+        "SpectralCertificates.CorpusAdmission.primitive_derivation",
+        "SpectralCertificates.CorpusAdmission.checked_replay",
+        "SpectralCertificates.CorpusAdmission.checked_characterization",
+        "SpectralCertificates.CorpusAdmission.coordinate_rows_iff",
+        "SpectralCertificates.CorpusAdmission.coordinate_counterexamples",
+        "SpectralCertificates.CorpusReplay.accepted_data",
+        "SpectralCertificates.CorpusReplay.replay_sound",
+        "SpectralCertificates.CorpusReplay.replay_characterization",
+        "SpectralCertificates.CorpusReplay.retained_accepted",
+        "SpectralCertificates.CorpusReplay.retained_coordinate_characterization",
+        "SpectralCertificates.CorpusReplay.retained_current_output_insufficient",
+        "SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails"
+      ],
+      "statement_review": "Both matrix pullbacks, the protected row, generation and ground coordinate equality are checked on the parsed data at the zero ideal. The all-pairs proof uses the same parsed witness. Twelve kernel rejection cases cover forged or incomplete rules, stronger consumers, changed sources and incompatible witnesses. A freshly verified hidden-coordinate change succeeds. The finite fixture count and the general DVR campaign remain distinct.",
+      "evidence": [
+        {
+          "path": "verification/corpus-admission/run.log",
+          "sha256": "f583f9fa77dfed0c838d387873a652d828d7addb0e4c0abb023c11d5cc050b9b"
+        },
+        {
+          "path": "verification/corpus-admission/axioms.log",
+          "sha256": "169d7173037955c3154bdb3e685bf90088486d2cf3a0d0ec9b0aa2abda392f0b"
+        },
+        {
+          "path": "verification/corpus-admission/corpus-admission.log",
+          "sha256": "02a96c6685b04d920eaf7118661747de7d0b8f6aacf4272f6cfd9961ef62d47e"
+        },
+        {
+          "path": "evidence/corpus/mod8.capability.json",
+          "sha256": "86bdf18479e44f5b3348151c4bd26c068378525b6a9ab168679701b4d4c026a2"
+        }
+      ],
+      "attempts": [
+        {
+          "status": "in_progress",
+          "summary": "Started the next research attempt.",
+          "evidence": [],
+          "declarations": [],
+          "statement_review": null,
+          "blocker": null,
+          "checkpoint": null,
+          "recorded_at": "2026-12-01T05:57:40.011712+00:00"
+        },
+        {
+          "status": "done",
+          "summary": "Proved sound admission of two CO.03 rules from the actual serialized source, common detector chart and mathematically checked premises over ZMod 8. For the retained source, every pair agrees on every future protected output exactly when its x and 4y coordinates agree.",
+          "evidence": [
+            {
+              "path": "verification/corpus-admission/run.log",
+              "sha256": "f583f9fa77dfed0c838d387873a652d828d7addb0e4c0abb023c11d5cc050b9b"
+            },
+            {
+              "path": "verification/corpus-admission/axioms.log",
+              "sha256": "169d7173037955c3154bdb3e685bf90088486d2cf3a0d0ec9b0aa2abda392f0b"
+            },
+            {
+              "path": "verification/corpus-admission/corpus-admission.log",
+              "sha256": "02a96c6685b04d920eaf7118661747de7d0b8f6aacf4272f6cfd9961ef62d47e"
+            },
+            {
+              "path": "evidence/corpus/mod8.capability.json",
+              "sha256": "86bdf18479e44f5b3348151c4bd26c068378525b6a9ab168679701b4d4c026a2"
+            }
+          ],
+          "declarations": [
+            "SpectralCertificates.CorpusAdmission.short_iff_all",
+            "SpectralCertificates.CorpusAdmission.primitive_sound",
+            "SpectralCertificates.CorpusAdmission.primitive_derivation",
+            "SpectralCertificates.CorpusAdmission.checked_replay",
+            "SpectralCertificates.CorpusAdmission.checked_characterization",
+            "SpectralCertificates.CorpusAdmission.coordinate_rows_iff",
+            "SpectralCertificates.CorpusAdmission.coordinate_counterexamples",
+            "SpectralCertificates.CorpusReplay.accepted_data",
+            "SpectralCertificates.CorpusReplay.replay_sound",
+            "SpectralCertificates.CorpusReplay.replay_characterization",
+            "SpectralCertificates.CorpusReplay.retained_accepted",
+            "SpectralCertificates.CorpusReplay.retained_coordinate_characterization",
+            "SpectralCertificates.CorpusReplay.retained_current_output_insufficient",
+            "SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails"
+          ],
+          "statement_review": "Both matrix pullbacks, the protected row, generation and ground coordinate equality are checked on the parsed data at the zero ideal. The all-pairs proof uses the same parsed witness. Twelve kernel rejection cases cover forged or incomplete rules, stronger consumers, changed sources and incompatible witnesses. A freshly verified hidden-coordinate change succeeds. The finite fixture count and the general DVR campaign remain distinct.",
+          "blocker": null,
+          "checkpoint": {
+            "specification": "3c609082ea0af15f7dee7c5bc340f9dd5c0785e4a8e89665fb84bc56d3ec81f6",
+            "evidence": {
+              "verification/corpus-admission/run.log": "f583f9fa77dfed0c838d387873a652d828d7addb0e4c0abb023c11d5cc050b9b",
+              "verification/corpus-admission/axioms.log": "169d7173037955c3154bdb3e685bf90088486d2cf3a0d0ec9b0aa2abda392f0b",
+              "verification/corpus-admission/corpus-admission.log": "02a96c6685b04d920eaf7118661747de7d0b8f6aacf4272f6cfd9961ef62d47e",
+              "evidence/corpus/mod8.capability.json": "86bdf18479e44f5b3348151c4bd26c068378525b6a9ab168679701b4d4c026a2"
+            },
+            "sources": {
+              "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+              "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+              "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+              "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+              "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+              "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+              "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+              "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+              "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+              "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+              "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+              "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+              "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+              "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+              "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+              "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+              "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+              "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+              "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+              "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+              "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+              "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+            },
+            "completion_review": "f336726027eb75021a220a98f3393fdaade052aabc08060dbbcb360508a94226",
+            "deliverables": {
+              "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+              "tools/compile_research_corpus.py": "6e06bc1675dda5c2e0608bd15c6a5162957853469104ca70f248fa4560c5c7d3",
+              "docs/RESEARCH_CORPUS.md": "d4d72012b8d1f7994c4134be79f540a70f7358ba8243bafcd83701ca0e4c1943",
+              "tests/verify_corpus_admission.py": "7234618e36b79671c1ee86c0635a356abd9203d8e3bc19c1a44ae7db69e14413"
+            },
+            "declarations": {
+              "SpectralCertificates.CorpusAdmission.short_iff_all": "86c1b03844e7f9da87e0357ee9b1d1d2132f92893598a3e2d31d071a75acc8b0",
+              "SpectralCertificates.CorpusAdmission.primitive_sound": "3b0a6517026ac2ff3a20c6d526b70df81cf052efa351cc0b81cd7cd49b3a08f9",
+              "SpectralCertificates.CorpusAdmission.primitive_derivation": "c75f14b88dc8c6c7132b13869809e23d91dd8804079ea696ba4e17eda66c84d4",
+              "SpectralCertificates.CorpusAdmission.checked_replay": "3ceb0b75ad53de8d5a490028087476bc27b8e6d5cd8355efc99e7016c4f3bc3a",
+              "SpectralCertificates.CorpusAdmission.checked_characterization": "6318c367fb0187038c82ba9fab5b05d96c2d1c453283471377af505e0c901928",
+              "SpectralCertificates.CorpusAdmission.coordinate_rows_iff": "9f82eab43855e8db7289a29de94172f0e16d35e26c7d2fae9a6ed54bc9468809",
+              "SpectralCertificates.CorpusAdmission.coordinate_counterexamples": "b248ce945367822f460df274d6d3f6412452981fd84f174ba095d6501927e07d",
+              "SpectralCertificates.CorpusReplay.accepted_data": "96ce7a2c2e7a2396cdb837b38e0355e09cae206a2dede6a3e4a2136e716fe016",
+              "SpectralCertificates.CorpusReplay.replay_sound": "fd24a7268250eae0c807711e7fd879171954868f859e9fc5789d8afbcd83f126",
+              "SpectralCertificates.CorpusReplay.replay_characterization": "4c7331de5deecb1240e7fabbd3b3473fcf93fab7716820b8f911184e39ba27e7",
+              "SpectralCertificates.CorpusReplay.retained_accepted": "289cf08b738fe62188183caf27801439bdd13632fcc2186bafce4fd045107f65",
+              "SpectralCertificates.CorpusReplay.retained_coordinate_characterization": "61280f002b463ec3f6f0b6ad5229c06558bd49a467a0b56775d04db693874ef8",
+              "SpectralCertificates.CorpusReplay.retained_current_output_insufficient": "bffdf8f1817be20cbc8ca0797cd8916e4efc990b7d149d318dcb65f5b1071496",
+              "SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails": "8bdcfe13ad96671b39f13b57876801c6a554c388532ebd0fd32c2d155a64c447"
+            },
+            "dependencies": {
+              "research_calculus_kernel": "a40620d1de34dddfb3745d18b98a17018bbed250301c8d66beb6e5ad96afec20",
+              "research_conditional_boundary": "651fb4aa680072737fbfb36d3b5ae659824b2442ee91b84419388d3d740591da",
+              "research_planning_reference": "550c13f061afa341df1a42c4f0965e073bf4c41d1aea7fcd4c411700cc502bdb"
+            }
+          },
+          "recorded_at": "2026-12-01T06:15:42.063254+00:00"
+        }
+      ],
+      "blocker": null,
+      "summary": "Proved sound admission of two CO.03 rules from the actual serialized source, common detector chart and mathematically checked premises over ZMod 8. For the retained source, every pair agrees on every future protected output exactly when its x and 4y coordinates agree.",
+      "checkpoint": {
+        "specification": "3c609082ea0af15f7dee7c5bc340f9dd5c0785e4a8e89665fb84bc56d3ec81f6",
+        "evidence": {
+          "verification/corpus-admission/run.log": "f583f9fa77dfed0c838d387873a652d828d7addb0e4c0abb023c11d5cc050b9b",
+          "verification/corpus-admission/axioms.log": "169d7173037955c3154bdb3e685bf90088486d2cf3a0d0ec9b0aa2abda392f0b",
+          "verification/corpus-admission/corpus-admission.log": "02a96c6685b04d920eaf7118661747de7d0b8f6aacf4272f6cfd9961ef62d47e",
+          "evidence/corpus/mod8.capability.json": "86bdf18479e44f5b3348151c4bd26c068378525b6a9ab168679701b4d4c026a2"
+        },
+        "sources": {
+          "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+          "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+          "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+          "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+          "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+          "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+          "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+          "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+          "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+          "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+          "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+          "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+          "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+          "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+          "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+          "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+          "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+          "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+          "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+          "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+          "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+          "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+        },
+        "completion_review": "f336726027eb75021a220a98f3393fdaade052aabc08060dbbcb360508a94226",
+        "deliverables": {
+          "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+          "tools/compile_research_corpus.py": "6e06bc1675dda5c2e0608bd15c6a5162957853469104ca70f248fa4560c5c7d3",
+          "docs/RESEARCH_CORPUS.md": "d4d72012b8d1f7994c4134be79f540a70f7358ba8243bafcd83701ca0e4c1943",
+          "tests/verify_corpus_admission.py": "7234618e36b79671c1ee86c0635a356abd9203d8e3bc19c1a44ae7db69e14413"
+        },
+        "declarations": {
+          "SpectralCertificates.CorpusAdmission.short_iff_all": "86c1b03844e7f9da87e0357ee9b1d1d2132f92893598a3e2d31d071a75acc8b0",
+          "SpectralCertificates.CorpusAdmission.primitive_sound": "3b0a6517026ac2ff3a20c6d526b70df81cf052efa351cc0b81cd7cd49b3a08f9",
+          "SpectralCertificates.CorpusAdmission.primitive_derivation": "c75f14b88dc8c6c7132b13869809e23d91dd8804079ea696ba4e17eda66c84d4",
+          "SpectralCertificates.CorpusAdmission.checked_replay": "3ceb0b75ad53de8d5a490028087476bc27b8e6d5cd8355efc99e7016c4f3bc3a",
+          "SpectralCertificates.CorpusAdmission.checked_characterization": "6318c367fb0187038c82ba9fab5b05d96c2d1c453283471377af505e0c901928",
+          "SpectralCertificates.CorpusAdmission.coordinate_rows_iff": "9f82eab43855e8db7289a29de94172f0e16d35e26c7d2fae9a6ed54bc9468809",
+          "SpectralCertificates.CorpusAdmission.coordinate_counterexamples": "b248ce945367822f460df274d6d3f6412452981fd84f174ba095d6501927e07d",
+          "SpectralCertificates.CorpusReplay.accepted_data": "96ce7a2c2e7a2396cdb837b38e0355e09cae206a2dede6a3e4a2136e716fe016",
+          "SpectralCertificates.CorpusReplay.replay_sound": "fd24a7268250eae0c807711e7fd879171954868f859e9fc5789d8afbcd83f126",
+          "SpectralCertificates.CorpusReplay.replay_characterization": "4c7331de5deecb1240e7fabbd3b3473fcf93fab7716820b8f911184e39ba27e7",
+          "SpectralCertificates.CorpusReplay.retained_accepted": "289cf08b738fe62188183caf27801439bdd13632fcc2186bafce4fd045107f65",
+          "SpectralCertificates.CorpusReplay.retained_coordinate_characterization": "61280f002b463ec3f6f0b6ad5229c06558bd49a467a0b56775d04db693874ef8",
+          "SpectralCertificates.CorpusReplay.retained_current_output_insufficient": "bffdf8f1817be20cbc8ca0797cd8916e4efc990b7d149d318dcb65f5b1071496",
+          "SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails": "8bdcfe13ad96671b39f13b57876801c6a554c388532ebd0fd32c2d155a64c447"
+        },
+        "dependencies": {
+          "research_calculus_kernel": "a40620d1de34dddfb3745d18b98a17018bbed250301c8d66beb6e5ad96afec20",
+          "research_conditional_boundary": "651fb4aa680072737fbfb36d3b5ae659824b2442ee91b84419388d3d740591da",
+          "research_planning_reference": "550c13f061afa341df1a42c4f0965e073bf4c41d1aea7fcd4c411700cc502bdb"
+        }
+      }
     },
     {
       "id": "research_macro_generation",

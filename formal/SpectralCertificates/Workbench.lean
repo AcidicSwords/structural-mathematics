@@ -10,3 +10,4 @@ import SpectralCertificates.ObservationBarrier
 import SpectralCertificates.ValuedSeparation
 import SpectralCertificates.ResearchCalculus
 import SpectralCertificates.ResearchBoundary
+import SpectralCertificates.CorpusReplay

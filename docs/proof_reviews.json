@@ -213,6 +213,32 @@
         "formal/Audit.lean"
       ],
       "boundaries": "Meaning and sound rule certificates are explicit premises. The finite palette does not decide arbitrary mathematical truth or discover missing rules. The Python planner, serialized replay and corpus admission adapter are not proved correct by these abstract Lean theorems. Supports preserve logical sufficiency, not joint feasibility, runtime cost, witness identity or signed operator algebra unless those are represented in the exact contract."
+    },
+    "CorpusAdmission": {
+      "coverage": "Two-rule semantic admission of the protected rank-two mod-8 chart",
+      "implementation": [
+        "formal/SpectralCertificates/CorpusAdmission.lean",
+        "tools/compile_research_corpus.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_corpus_admission.py",
+        "evidence/corpus/mod8.request",
+        "evidence/corpus/mod8.rule"
+      ],
+      "boundaries": "Two actions on four state coordinates over ZMod 8, one observation and one shared two-coordinate witness. Generation uses the recorded empty and first-action basis."
+    },
+    "CorpusReplay": {
+      "coverage": "Kernel replay of the independently supplied source and the serialized CO.03 derivation",
+      "implementation": [
+        "formal/SpectralCertificates/CorpusReplay.lean",
+        "tools/compile_research_corpus.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_corpus_admission.py",
+        "evidence/corpus/mod8.request",
+        "evidence/corpus/mod8.rule"
+      ],
+      "boundaries": "An accepted ground pair has equal chart coordinates. The same witness also supplies an all-pairs theorem. Other observers, proof interfaces and arithmetic carriers require their own scoped proof."
     }
   },
   "theorems": {
@@ -1626,6 +1652,118 @@
         "CO.01"
       ],
       "statement": "Under the same contextual equivalence and fixed state-independent natural action costs, a given word is minimum-cost successful from one state exactly when it is so from the other. This is not a proof of the Python Dijkstra implementation."
+    },
+    "SpectralCertificates.CorpusAdmission.short_iff_all": {
+      "module": "CorpusAdmission",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "The rank-two generation, observation and action equations on one witness make agreement on words shorter than two equivalent to all-word observation equality at the zero ideal over ZMod 8."
+    },
+    "SpectralCertificates.CorpusAdmission.primitive_sound": {
+      "module": "CorpusAdmission",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "Both fixed primitive rules preserve the indexed mathematical interpretation for the same source, witness, and two states."
+    },
+    "SpectralCertificates.CorpusAdmission.primitive_derivation": {
+      "module": "CorpusAdmission",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "From the four declared premise facts, the actual two-rule calculus derives the protected future-observation fact."
+    },
+    "SpectralCertificates.CorpusAdmission.checked_replay": {
+      "module": "CorpusAdmission",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "For any supplied source, witness and pair satisfying the observation, both action equations, generation and chart equality, semantic soundness yields equality on every chronological protected word."
+    },
+    "SpectralCertificates.CorpusAdmission.checked_characterization": {
+      "module": "CorpusAdmission",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "Given the three source/chart equations, every pair agrees on all protected words exactly when the two chart-coordinate vectors agree. The seed and first pullback recover both coordinates."
+    },
+    "SpectralCertificates.CorpusAdmission.coordinate_rows_iff": {
+      "module": "CorpusAdmission",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "When the supplied chart has the two reviewed rows, chart equality specializes at every pair to equality of x and 4y in ZMod 8."
+    },
+    "SpectralCertificates.CorpusAdmission.coordinate_counterexamples": {
+      "module": "CorpusAdmission",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "For a certified chart with the reviewed rows, zero and the unit second-coordinate state agree now and separate after action zero. Zero and twice that state agree forever for the protected output while a second-coordinate observer separates them."
+    },
+    "SpectralCertificates.CorpusReplay.accepted_data": {
+      "module": "CorpusReplay",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "Acceptance yields the actual parsed request and bundle, structural and byte equality to the independently supplied request, and evidence for every premise under their common meaning."
+    },
+    "SpectralCertificates.CorpusReplay.replay_sound": {
+      "module": "CorpusReplay",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "Acceptance of the two serialized strings implies all-word equality for the ground pair and protected observer in the independent request."
+    },
+    "SpectralCertificates.CorpusReplay.replay_characterization": {
+      "module": "CorpusReplay",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "Every accepted request and bundle gives an equivalence on all state pairs between protected all-word equality and equality under its parsed witness matrix."
+    },
+    "SpectralCertificates.CorpusReplay.retained_accepted": {
+      "module": "CorpusReplay",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "The exact retained request and rule bytes parse and satisfy the source comparison and all four mathematically interpreted premises."
+    },
+    "SpectralCertificates.CorpusReplay.retained_coordinate_characterization": {
+      "module": "CorpusReplay",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "For every pair of four-coordinate states of the retained source, all protected future outputs agree exactly when the first coordinates and four times the second coordinates agree modulo eight."
+    },
+    "SpectralCertificates.CorpusReplay.retained_current_output_insufficient": {
+      "module": "CorpusReplay",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "There exist states of the parsed retained source with the same current first coordinate and different future protected observations."
+    },
+    "SpectralCertificates.CorpusReplay.retained_stronger_consumer_fails": {
+      "module": "CorpusReplay",
+      "contracts": [
+        "CO.03",
+        "RC.05"
+      ],
+      "statement": "The independently supplied retained ground pair agrees on every protected future but has distinct second coordinates."
     }
   }
 }
