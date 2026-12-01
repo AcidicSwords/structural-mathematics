@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prime-integral operator and observation certificate",
+  "type": "object",
+  "required": [
+    "version",
+    "source",
+    "rank",
+    "tags",
+    "basis",
+    "reduced_actions",
+    "reduced_output",
+    "smith",
+    "alphabet"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "operator-observation-certificate/1"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "rank": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tag"
+      }
+    },
+    "basis": {
+      "$ref": "#/$defs/matrix"
+    },
+    "reduced_actions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/matrix"
+      }
+    },
+    "reduced_output": {
+      "$ref": "#/$defs/matrix"
+    },
+    "smith": {
+      "$ref": "#/$defs/smith"
+    },
+    "alphabet": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/alphabet"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "scalar": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string",
+          "pattern": "^-?[1-9][0-9]*/[1-9][0-9]*$"
+        }
+      ]
+    },
+    "matrix": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/scalar"
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "required": [
+        "rows",
+        "cols",
+        "probes",
+        "choice",
+        "nominal"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "probes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "choice": {
+          "const": "independent"
+        },
+        "nominal": {
+          "$ref": "#/$defs/matrix"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "version",
+        "prime",
+        "precision",
+        "dimension",
+        "outputs",
+        "actions",
+        "output",
+        "uncertainty"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "operator-observation/1"
+        },
+        "prime": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "precision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dimension": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outputs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/matrix"
+          }
+        },
+        "output": {
+          "$ref": "#/$defs/matrix"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "tag": {
+      "type": "object",
+      "required": [
+        "word",
+        "output"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "word": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "output": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "smith": {
+      "type": "object",
+      "required": [
+        "left",
+        "left_inverse",
+        "right",
+        "right_inverse",
+        "exponents"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "left": {
+          "$ref": "#/$defs/matrix"
+        },
+        "left_inverse": {
+          "$ref": "#/$defs/matrix"
+        },
+        "right": {
+          "$ref": "#/$defs/matrix"
+        },
+        "right_inverse": {
+          "$ref": "#/$defs/matrix"
+        },
+        "exponents": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "alphabet": {
+      "type": "object",
+      "required": [
+        "polynomial",
+        "generators"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "polynomial": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "generators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/matrix"
+          }
+        }
+      }
+    }
+  }
+}

@@ -150,6 +150,14 @@ def assemble(audit, fixture):
     files.update({
         "tests/verify_finite_field_probes.py",
     })
+    files.update({
+        "examples/compiler/shared_probe.json",
+        "examples/compiler/two_mode.json",
+        "schemas/observation_certificate.schema.json",
+        "src/observation_compiler.py",
+        "tests/verify_compiler_reference.py",
+        "tools/compile_observation.py",
+    })
     anchors = {cid: {k: r[k] for k in ("file", "lines", "sha256", "prerequisites")}
                for cid, r in by_id.items()}
     ledger = {

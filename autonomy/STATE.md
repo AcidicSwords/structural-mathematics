@@ -2,7 +2,7 @@
 
 ## Current position
 
-15 of 20 required tasks have current evidence. The latest verified task is `op_stress_transfer`. The next task is `compiler_reference`.
+16 of 20 required tasks have current evidence. The latest verified task is `compiler_reference`. The next task is `compiler_checker`.
 
 Work on `research/operator-observation` starts from public main at `40b196ca7e1fddf12b9b2406ef10e874c71c9b49`, which contains the required baseline `92c5680ffe010ec4654631b7dacca86b510c63b1`. The release verifier checked all 166 original files. The pinned Lean, Mathlib and SymPy versions are unchanged.
 
@@ -23,13 +23,14 @@ Work on `research/operator-observation` starts from public main at `40b196ca7e1f
 - **op_residue_lifting**. Proved the residue annihilator criterion for full integral matrix uncertainty and supplied one common operator witness across all positive precisions. [Record](records/op_residue_lifting.json)
 - **op_optimal_alphabet**. Constructed an optimal shared-probe alphabet over every finite field and proved the matching dimension lower bound, including rectangular shapes and dependent probe rows. [Record](records/op_optimal_alphabet.json)
 - **op_stress_transfer**. Lifted the optimal rectangular field alphabet to the full integral uncertainty lattice and proved a matching generator bound. For normalized square systems, one finite variant attains the full affine worst entry valuation on every fixed parent word. [Record](records/op_stress_transfer.json)
+- **compiler_reference**. Built an exact candidate constructor on finite prime-integral rational matrices. It selects actual source tags, checks integral closure, exports invertible Smith changes, and constructs rectangular linearized-polynomial alphabets. [Record](records/compiler_reference.json)
 
 ## Evidence and continuation
 
-Every occurrence chooses one whole matrix. The normalization keeps signed rates and strengths, and every reported threshold is on the same allowed language. The mod-two two-letter counterexample rules out extending the result to a reused unknown matrix.
+Independent arithmetic enumerates all 4,096 four-coordinate states and every binary joint probe in three rectangular cases. A nilpotent source exposed an overwritten single tagged column, repaired by private pivot storage. The tests check chronological tags, integral lattice growth at unchanged field rank, atomic output preservation and unresolved numeric resource limits. Certification is performed by the separate source-bound Lean replayer.
 
-The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/stress-transfer/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
+The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/compiler-reference/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
 
-Apply the proved source and operator criteria to exact acquisition on finite prime-integral rational inputs.
+Replay the exported source and certificate in Lean and certify only their actual checked conclusions.
 
 Run `python tools/research.py check` and `python tools/research.py next` for the live task and its criteria. The four optional frontiers remain separately scheduled.
