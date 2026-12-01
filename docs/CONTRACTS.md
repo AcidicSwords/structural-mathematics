@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 434 named Lean theorems mapped to 42 records. A fresh Lean environment rechecked 2290 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 473 named Lean theorems mapped to 43 records. A fresh Lean environment rechecked 2604 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-20 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+22 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -108,10 +108,11 @@ Registered prerequisites include RR.02.
 
 ### RR.05 · Exact worst-product valuation slope from a finite lattice horizon
 
-**Source only.** Move from finite lattice acquisition to the universal worst-product valuation slope and prove attainment as stated.
+**Principal statement checked.** From the original rational matrices, Lean proves the exact sharp uniform slope μ, convergence and supremum of normalized exact-length orders, denominator at most d, the joint spectral radius p^(−μ), nilpotent alternative, and p-integral error estimates. The source example with βₖ₊₁=k separates supremum from finite-length attainment. Acquisition by covolumes, cost of pivot arithmetic, and application to the observed defect sequence in RR.02 retain their own obligations.
 
 [Written statement and proof, lines 65–108](../research/relational_reconstruction/math/THEORY.md?plain=1#L65-L108)
 Registered prerequisites include RR.01, RR.02.
+Checked proofs include [exact_word_rate](../formal/SpectralCertificates/CriticalRate.lean#L1598) · [nilpotent_profile](../formal/SpectralCertificates/CriticalRate.lean#L1647) · [integral_order_bounds](../formal/SpectralCertificates/CriticalRate.lean#L1723) · [strict_finite_ratios](../formal/SpectralCertificates/CriticalRate.lean#L1761).
 
 ### RR.06 · The entire valuation profile is eventually affine-periodic (finite residue)
 
@@ -135,20 +136,20 @@ Registered prerequisites include RR.02, RR.03, RR.05, RR.07.
 
 ### RR.09 · Joint rate polyhedron and the sharp finite intercept
 
-**Partial.** Derive the joint rate region and attained sharp intercept. The checked convex-combination inequality is one scalar step.
+**Principal statement checked.** The real all-word region is convex, downward closed, and has a single finite rational half-space description derived from the actual short-word charts. At each admitted vector the least intercept is attained below length d in positive dimension. For E₁₂,pᵃE₂₁ the exact region is q₁+q₂≤a and C*=max(0,q₁,q₂−a). The Python pivot algorithm, its polynomial bit bound and the corollary for contextual defects are separate.
 
 [Written statement and proof, lines 153–177](../research/relational_reconstruction/math/THEORY.md?plain=1#L153-L177)
 Registered prerequisites include RR.01, RR.05.
-Checked proofs include [convex_bound](../formal/SpectralCertificates/Core.lean#L77).
+Checked proofs include [source_vector_region](../formal/SpectralCertificates/CriticalRate.lean#L891) · [sharp_real_intercept](../formal/SpectralCertificates/CriticalRate.lean#L914) · [single_rate_system](../formal/SpectralCertificates/CriticalRate.lean#L1256) · [coupled_rate_contract](../formal/SpectralCertificates/CriticalRate.lean#L1304).
 
 ## SC
 
 ### SC.01 · Finite lattice horizon and critical value (inherited RR, restated)
 
-**Principal statement checked.** For a fixed signed rational rate in a specified valued extension, boundedness is equivalent to finite integral generation and, for finite inputs, one-step closure of the actual short-word span. Its intrinsic-rank basis, full identity-seed rank and attained sharp intercept are proved. Variable critical shifts, their denominator bounds and the real-rate polyhedral extension remain open here.
+**Principal statement checked.** For any finite family of rational square matrices at a prime p, rational chart membership, eventual joint zero at length d, the attained critical shift of denominator at most Dd, the real chart union and the attained short-word intercept are proved directly from source products. A ramified scaling element is constructed and its normalized valuation restricts to the original rational order. The finite bound Dd is sharp. The implementation of pivot acquisition and the spectral-probe theorems have separate obligations.
 
 [Written statement and proof, lines 20–31](../research/spectral_certificates/math/THEORY.md?plain=1#L20-L31)
-Checked proofs include [exists_short_basis](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L126) · [bounded_iff_finite](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L198) · [bounded_iff_short_closure](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L253) · [sharp_tagged_intercept](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L350).
+Checked proofs include [exists_short_basis](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L126) · [bounded_iff_finite](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L198) · [bounded_iff_short_closure](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L253) · [sharp_tagged_intercept](../formal/SpectralCertificates/BoundedOrbitLattice.lean#L350) · [source_critical](../formal/SpectralCertificates/CriticalRate.lean#L628) · [source_vector_region](../formal/SpectralCertificates/CriticalRate.lean#L891) · [sharp_real_intercept](../formal/SpectralCertificates/CriticalRate.lean#L914) · [all_rates_iff_nilpotent](../formal/SpectralCertificates/CriticalRate.lean#L933) · [sharp_denominator_example](../formal/SpectralCertificates/CriticalRate.lean#L968).
 
 ### SC.02 · Finite spectral half-spaces and the critical excess function
 

@@ -90,7 +90,12 @@
       "SpectralCertificates.BoundedOrbitLattice.bounded_iff_finite",
       "SpectralCertificates.BoundedOrbitLattice.exists_short_basis",
       "SpectralCertificates.BoundedOrbitLattice.bounded_iff_short_closure",
-      "SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept"
+      "SpectralCertificates.BoundedOrbitLattice.sharp_tagged_intercept",
+      "SpectralCertificates.CriticalRate.source_critical",
+      "SpectralCertificates.CriticalRate.source_vector_region",
+      "SpectralCertificates.CriticalRate.sharp_real_intercept",
+      "SpectralCertificates.CriticalRate.all_rates_iff_nilpotent",
+      "SpectralCertificates.CriticalRate.sharp_denominator_example"
     ],
     "RS.02": [
       "SpectralCertificates.RankOneGraph.physical_bounded_iff",
@@ -117,6 +122,18 @@
     "AC.02": [
       "SpectralCertificates.HankelRealization.integer_word_bounds",
       "SpectralCertificates.HankelRealization.integer_basis_obstruction"
+    ],
+    "RR.09": [
+      "SpectralCertificates.CriticalRate.source_vector_region",
+      "SpectralCertificates.CriticalRate.sharp_real_intercept",
+      "SpectralCertificates.CriticalRate.single_rate_system",
+      "SpectralCertificates.CriticalRate.coupled_rate_contract"
+    ],
+    "RR.05": [
+      "SpectralCertificates.CriticalRate.exact_word_rate",
+      "SpectralCertificates.CriticalRate.nilpotent_profile",
+      "SpectralCertificates.CriticalRate.integral_order_bounds",
+      "SpectralCertificates.CriticalRate.strict_finite_ratios"
     ]
   },
   "remaining_review": {
@@ -134,12 +151,12 @@
     "RR.02": "Prove the equality of all contextual interaction ideals with the indicated powers.",
     "RR.03": "Derive exact interaction degree and reconstruction from the stated ideals, including vanishing cases.",
     "RR.04": "Construct the integer invariant and prove its equivalence with collapse for each prime.",
-    "RR.05": "Move from finite lattice acquisition to the universal worst-product valuation slope and prove attainment as stated.",
+    "RR.05": "From the original rational matrices, Lean proves the exact sharp uniform slope μ, convergence and supremum of normalized exact-length orders, denominator at most d, the joint spectral radius p^(−μ), nilpotent alternative, and p-integral error estimates. The source example with βₖ₊₁=k separates supremum from finite-length attainment. Acquisition by covolumes, cost of pivot arithmetic, and application to the observed defect sequence in RR.02 retain their own obligations.",
     "RR.06": "Construct the finite residue state evolution and prove the eventual affine-periodicity statement.",
     "RR.07": "Prove that the symmetric coefficient chart aggregates exactly the permutation statistic in the source.",
     "RR.08": "Formalize the stated reconstruction and complexity boundaries with their distinct input models.",
-    "RR.09": "Derive the joint rate region and attained sharp intercept. The checked convex-combination inequality is one scalar step.",
-    "SC.01": "For a fixed signed rational rate in a specified valued extension, boundedness is equivalent to finite integral generation and, for finite inputs, one-step closure of the actual short-word span. Its intrinsic-rank basis, full identity-seed rank and attained sharp intercept are proved. Variable critical shifts, their denominator bounds and the real-rate polyhedral extension remain open here.",
+    "RR.09": "The real all-word region is convex, downward closed, and has a single finite rational half-space description derived from the actual short-word charts. At each admitted vector the least intercept is attained below length d in positive dimension. For E₁₂,pᵃE₂₁ the exact region is q₁+q₂≤a and C*=max(0,q₁,q₂−a). The Python pivot algorithm, its polynomial bit bound and the corollary for contextual defects are separate.",
+    "SC.01": "For any finite family of rational square matrices at a prime p, rational chart membership, eventual joint zero at length d, the attained critical shift of denominator at most Dd, the real chart union and the attained short-word intercept are proved directly from source products. A ramified scaling element is constructed and its normalized valuation restricts to the original rational order. The finite bound Dd is sharp. The implementation of pivot acquisition and the spectral-probe theorems have separate obligations.",
     "SC.02": "Prove the short spectral witness and all finite half-space and critical-excess conclusions under the non-Archimedean hypotheses.",
     "SC.03": "The homogeneous continuation preserves an already certified finite-query spectral word if the finite word representation and rate bounds are supplied. Exact acquisition of the active supporting inequality and the essential attaining word from the input matrices remains open.",
     "SC.04": "Establish the complete trace-separation criterion and verify its small-characteristic obstruction.",

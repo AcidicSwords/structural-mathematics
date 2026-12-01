@@ -897,6 +897,85 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.HankelRealization.modular_word_orbit_boundary
 #print axioms SpectralCertificates.HankelRealization.modular_word_orbit_boundary
 
+#check SpectralCertificates.RamifiedValuation.valuation_prime
+#print axioms SpectralCertificates.RamifiedValuation.valuation_prime
+#check SpectralCertificates.RamifiedValuation.valuation_rational
+#print axioms SpectralCertificates.RamifiedValuation.valuation_rational
+#check SpectralCertificates.RamifiedValuation.rootUnit_pow
+#print axioms SpectralCertificates.RamifiedValuation.rootUnit_pow
+#check SpectralCertificates.RamifiedValuation.rootUnit_value
+#print axioms SpectralCertificates.RamifiedValuation.rootUnit_value
+#check SpectralCertificates.RamifiedValuation.rateUnit_value
+#print axioms SpectralCertificates.RamifiedValuation.rateUnit_value
+#check SpectralCertificates.CriticalRate.eventual_zero_iff_length_d
+#print axioms SpectralCertificates.CriticalRate.eventual_zero_iff_length_d
+#check SpectralCertificates.CriticalRate.expansion
+#print axioms SpectralCertificates.CriticalRate.expansion
+#check SpectralCertificates.CriticalRate.cut_formula
+#print axioms SpectralCertificates.CriticalRate.cut_formula
+#check SpectralCertificates.CriticalRate.cut_denominator
+#print axioms SpectralCertificates.CriticalRate.cut_denominator
+#check SpectralCertificates.CriticalRate.critical_endpoints
+#print axioms SpectralCertificates.CriticalRate.critical_endpoints
+#check SpectralCertificates.CriticalRate.scaled_row_iff
+#print axioms SpectralCertificates.CriticalRate.scaled_row_iff
+#check SpectralCertificates.CriticalRate.bounded_iff_chart
+#print axioms SpectralCertificates.CriticalRate.bounded_iff_chart
+#check SpectralCertificates.CriticalRate.real_shift_threshold
+#print axioms SpectralCertificates.CriticalRate.real_shift_threshold
+#check SpectralCertificates.CriticalRate.nilpotent_all_shifts
+#print axioms SpectralCertificates.CriticalRate.nilpotent_all_shifts
+#check SpectralCertificates.CriticalRate.nilpotent_real_shifts
+#print axioms SpectralCertificates.CriticalRate.nilpotent_real_shifts
+#check SpectralCertificates.CriticalRate.rational_chart_bounds
+#print axioms SpectralCertificates.CriticalRate.rational_chart_bounds
+#check SpectralCertificates.CriticalRate.source_critical
+#print axioms SpectralCertificates.CriticalRate.source_critical
+#check SpectralCertificates.CriticalRate.shifted_vector_iff
+#print axioms SpectralCertificates.CriticalRate.shifted_vector_iff
+#check SpectralCertificates.CriticalRate.closed_chart_union
+#print axioms SpectralCertificates.CriticalRate.closed_chart_union
+#check SpectralCertificates.CriticalRate.all_words_iff_short
+#print axioms SpectralCertificates.CriticalRate.all_words_iff_short
+#check SpectralCertificates.CriticalRate.chart_sharp_intercept
+#print axioms SpectralCertificates.CriticalRate.chart_sharp_intercept
+#check SpectralCertificates.CriticalRate.source_vector_region
+#print axioms SpectralCertificates.CriticalRate.source_vector_region
+#check SpectralCertificates.CriticalRate.sharp_real_intercept
+#print axioms SpectralCertificates.CriticalRate.sharp_real_intercept
+#check SpectralCertificates.CriticalRate.all_rates_iff_nilpotent
+#print axioms SpectralCertificates.CriticalRate.all_rates_iff_nilpotent
+#check SpectralCertificates.CriticalRate.sharp_denominator_example
+#print axioms SpectralCertificates.CriticalRate.sharp_denominator_example
+#check SpectralCertificates.CriticalRate.convex_downward_rates
+#print axioms SpectralCertificates.CriticalRate.convex_downward_rates
+#check SpectralCertificates.CriticalRate.single_rate_system
+#print axioms SpectralCertificates.CriticalRate.single_rate_system
+#check SpectralCertificates.CriticalRate.coupled_rate_contract
+#print axioms SpectralCertificates.CriticalRate.coupled_rate_contract
+#check SpectralCertificates.CriticalRate.wordOrder_top
+#print axioms SpectralCertificates.CriticalRate.wordOrder_top
+#check SpectralCertificates.CriticalRate.beta_attained
+#print axioms SpectralCertificates.CriticalRate.beta_attained
+#check SpectralCertificates.CriticalRate.beta_superadditive
+#print axioms SpectralCertificates.CriticalRate.beta_superadditive
+#check SpectralCertificates.CriticalRate.beta_max_norm
+#print axioms SpectralCertificates.CriticalRate.beta_max_norm
+#check SpectralCertificates.CriticalRate.exact_word_rate
+#print axioms SpectralCertificates.CriticalRate.exact_word_rate
+#check SpectralCertificates.CriticalRate.nilpotent_profile
+#print axioms SpectralCertificates.CriticalRate.nilpotent_profile
+#check SpectralCertificates.CriticalRate.short_length_intercept
+#print axioms SpectralCertificates.CriticalRate.short_length_intercept
+#check SpectralCertificates.CriticalRate.integral_order_bounds
+#print axioms SpectralCertificates.CriticalRate.integral_order_bounds
+#check SpectralCertificates.CriticalRate.strict_finite_ratios
+#print axioms SpectralCertificates.CriticalRate.strict_finite_ratios
+#check SpectralCertificates.RationalPolyhedron.project_rational_inequalities
+#print axioms SpectralCertificates.RationalPolyhedron.project_rational_inequalities
+#check SpectralCertificates.RationalPolyhedron.rational_witness
+#print axioms SpectralCertificates.RationalPolyhedron.rational_witness
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

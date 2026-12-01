@@ -469,6 +469,36 @@
         "docs/DEFINITIONS.md"
       ],
       "boundaries": "Word generation is required for the universal surjection from the whole state space. Unreachable observable states give a checked obstruction. Short integral words generate both lattices; a global integer basis can require combinations. The rectangular Smith chart comes from the original pairing, and the modulus-six example distinguishes additive profiles from individual word profiles. HNF implementation correctness is independent."
+    },
+    "RamifiedValuation": {
+      "coverage": "Constructs the rational-valued normalized valuation and scalar units required by the finite word-rate proofs from the indicated source prime.",
+      "implementation": [
+        "formal/SpectralCertificates/RamifiedValuation.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/CriticalRate.lean"
+      ],
+      "boundaries": "The construction supplies the required value group elements. Total ramification of the full splitting field and completeness of that number field are outside the statement."
+    },
+    "CriticalRate": {
+      "coverage": "For every finite rational matrix family, the nonnilpotent critical shift has denominator at most Dd. Its full real rate region has one finite rational inequality description and sharp short-word intercepts. The common rate equals the actual limit of βₖ/k and determines the p-adic joint spectral radius.",
+      "implementation": [
+        "formal/SpectralCertificates/CriticalRate.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/CriticalRate.lean"
+      ],
+      "boundaries": "The valuation agrees with the original rational order. The −1/6 example attains the denominator bound. A separate integral matrix has greatest rate 1 with every finite βₖ/k strictly below 1. Joint nilpotence, including dimension zero, gives infinite eventual orders and spectral radius zero. Spectral witness acquisition and bit complexity of the pivot implementation have separate obligations."
+    },
+    "RationalPolyhedron": {
+      "coverage": "Finite elimination preserves real projection, and rational affine fibers over rational points contain rational witnesses whenever they are nonempty.",
+      "implementation": [
+        "formal/SpectralCertificates/RationalPolyhedron.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/CriticalRate.lean"
+      ],
+      "boundaries": "The conclusions cover feasibility and elimination. They impose no runtime or output-size claim on an implementation."
     }
   },
   "theorems": {
@@ -3713,6 +3743,295 @@
         "RR.01"
       ],
       "statement": "At modulus six a specified one-dimensional identity system has three additive suffix profiles, only one word-reachable profile, and no constant odd profile."
+    },
+    "SpectralCertificates.RamifiedValuation.valuation_prime": {
+      "module": "RamifiedValuation",
+      "contracts": [
+        "SC.01",
+        "RR.09"
+      ],
+      "statement": "In a number field, the normalized discrete valuation chosen above the prime p takes the value one on p."
+    },
+    "SpectralCertificates.RamifiedValuation.valuation_rational": {
+      "module": "RamifiedValuation",
+      "contracts": [
+        "SC.01",
+        "RR.09"
+      ],
+      "statement": "The normalized valuation restricts to the original rational p-adic order, including the infinite order of zero."
+    },
+    "SpectralCertificates.RamifiedValuation.rootUnit_pow": {
+      "module": "RamifiedValuation",
+      "contracts": [
+        "SC.01",
+        "RR.09"
+      ],
+      "statement": "For every prime p and positive natural e, an actual unit of the field obtained by splitting X^e−p has e-th power p."
+    },
+    "SpectralCertificates.RamifiedValuation.rootUnit_value": {
+      "module": "RamifiedValuation",
+      "contracts": [
+        "SC.01",
+        "RR.09"
+      ],
+      "statement": "The normalized valuation of the chosen e-th root of p is exactly 1/e."
+    },
+    "SpectralCertificates.RamifiedValuation.rateUnit_value": {
+      "module": "RamifiedValuation",
+      "contracts": [
+        "SC.01",
+        "RR.09"
+      ],
+      "statement": "For each rational common shift t and positive denominator D, one finite number field supplies actual units of value t−n/D for every integer numerator n."
+    },
+    "SpectralCertificates.CriticalRate.eventual_zero_iff_length_d": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01",
+        "RR.05"
+      ],
+      "statement": "Joint eventual vanishing of products is equivalent to the vanishing of all products of precisely the matrix dimension d."
+    },
+    "SpectralCertificates.CriticalRate.expansion": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "Every coordinate of an actual length-d word row is recovered from a basis of actual rows tagged by shorter words."
+    },
+    "SpectralCertificates.CriticalRate.cut_formula": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "After clearing the source rate denominator, a nonzero actual expansion coefficient supplies an explicit rational threshold for a single tagged-row inequality."
+    },
+    "SpectralCertificates.CriticalRate.cut_denominator": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "The reduced denominator of each tagged-row threshold is at most the common rate denominator D times the ambient dimension d."
+    },
+    "SpectralCertificates.CriticalRate.critical_endpoints": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "If some length-d row is nonzero, the finite chart thresholds are attained by actual nonzero expansion coefficients and their least endpoint has denominator at most Dd."
+    },
+    "SpectralCertificates.CriticalRate.scaled_row_iff": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "For each actual tagged-basis expansion, normalized row membership in the selected valuation lattice is equivalent to the signed valuation inequalities at the original rational coordinates."
+    },
+    "SpectralCertificates.CriticalRate.bounded_iff_chart": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "With the indicated valuation extension and shifting units, universal bounds on original rational products at a rational common shift are equivalent to one exact tagged-row chart."
+    },
+    "SpectralCertificates.CriticalRate.real_shift_threshold": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "A rational ray classification of common shifts extends to arbitrary real shifts with the same threshold."
+    },
+    "SpectralCertificates.CriticalRate.nilpotent_all_shifts": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "When every length-d product vanishes, all rational common shifts admit finite bounds."
+    },
+    "SpectralCertificates.CriticalRate.nilpotent_real_shifts": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "When every length-d product vanishes, all real common shifts admit finite bounds."
+    },
+    "SpectralCertificates.CriticalRate.rational_chart_bounds": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01",
+        "RR.05",
+        "RR.09"
+      ],
+      "statement": "For the ordinary rational p-adic order, boundedness at a rational common shift is equivalent to the finite tagged-basis inequalities, with the required valuation extension constructed internally."
+    },
+    "SpectralCertificates.CriticalRate.source_critical": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01",
+        "RR.05"
+      ],
+      "statement": "If some length-d product is nonzero, rational and real admitted common shifts form the same closed upper ray. Its least endpoint is an actual source-row threshold with denominator at most Dd."
+    },
+    "SpectralCertificates.CriticalRate.shifted_vector_iff": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01",
+        "RR.09"
+      ],
+      "statement": "Admission of the real vector obtained by subtracting a common shift agrees exactly with scalar common-shift admission for each original word."
+    },
+    "SpectralCertificates.CriticalRate.closed_chart_union": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01",
+        "RR.09"
+      ],
+      "statement": "The finite union of actual basis-chart polyhedra is closed in the whole real rate space."
+    },
+    "SpectralCertificates.CriticalRate.all_words_iff_short": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01",
+        "RR.09"
+      ],
+      "statement": "Within a valid chart, its finite length-d inequalities imply that the universal bound at a proposed intercept is equivalent to the corresponding short-word inequalities."
+    },
+    "SpectralCertificates.CriticalRate.chart_sharp_intercept": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01",
+        "RR.09"
+      ],
+      "statement": "At every point of a valid chart in positive dimension one actual nonzero short-word entry gives the least global intercept."
+    },
+    "SpectralCertificates.CriticalRate.source_vector_region": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01",
+        "RR.09"
+      ],
+      "statement": "For the source rational matrices and every real rate vector, admission equals membership in the finite closed union of rational basis-chart polyhedra."
+    },
+    "SpectralCertificates.CriticalRate.sharp_real_intercept": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01",
+        "RR.09"
+      ],
+      "statement": "For every admitted real rate in positive dimension, including a boundary rate, an actual nonzero entry of a word shorter than d attains the least nonnegative intercept for all words."
+    },
+    "SpectralCertificates.CriticalRate.all_rates_iff_nilpotent": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01",
+        "RR.09"
+      ],
+      "statement": "Every real vector admits bounds exactly when all products of length d vanish, including dimension zero."
+    },
+    "SpectralCertificates.CriticalRate.sharp_denominator_example": {
+      "module": "CriticalRate",
+      "contracts": [
+        "SC.01"
+      ],
+      "statement": "For the rational two-dimensional single matrix whose square is twice the identity and source rate one third at two, the threshold is precisely −1/6 on both the rational and real lines and the denominator is Dd."
+    },
+    "SpectralCertificates.CriticalRate.convex_downward_rates": {
+      "module": "CriticalRate",
+      "contracts": [
+        "RR.09"
+      ],
+      "statement": "The real rate vectors admitted by the same rational matrix family form a convex set closed under all componentwise decreases."
+    },
+    "SpectralCertificates.CriticalRate.single_rate_system": {
+      "module": "CriticalRate",
+      "contracts": [
+        "RR.09"
+      ],
+      "statement": "At each source prime, one finite system of rational linear inequalities describes exactly the real vectors satisfying the original all-word bound."
+    },
+    "SpectralCertificates.CriticalRate.coupled_rate_contract": {
+      "module": "CriticalRate",
+      "contracts": [
+        "RR.09"
+      ],
+      "statement": "For E₁₂ and pᵃE₂₁, a fixed joint rate and intercept work for all words exactly when q₁+q₂≤a and max(0,q₁,q₂−a)≤C, for every nonnegative integer a and prime p."
+    },
+    "SpectralCertificates.CriticalRate.wordOrder_top": {
+      "module": "CriticalRate",
+      "contracts": [
+        "RR.05"
+      ],
+      "statement": "The order at length k is infinite exactly when every product of precisely that length is the zero matrix."
+    },
+    "SpectralCertificates.CriticalRate.beta_attained": {
+      "module": "CriticalRate",
+      "contracts": [
+        "RR.05"
+      ],
+      "statement": "In a nonnilpotent rational family, each exact-length minimum is finite, is realized by a specified nonzero entry of an actual word, and bounds all other entries at that length."
+    },
+    "SpectralCertificates.CriticalRate.beta_superadditive": {
+      "module": "CriticalRate",
+      "contracts": [
+        "RR.05"
+      ],
+      "statement": "Splitting actual matrix words and taking the valuation of the sum defining each entry proves superadditivity of the minima at exact lengths."
+    },
+    "SpectralCertificates.CriticalRate.beta_max_norm": {
+      "module": "CriticalRate",
+      "contracts": [
+        "RR.05"
+      ],
+      "statement": "The maximum of the actual p-adic entry norms at a fixed length is p raised to the negative of the realized least order."
+    },
+    "SpectralCertificates.CriticalRate.exact_word_rate": {
+      "module": "CriticalRate",
+      "contracts": [
+        "RR.05"
+      ],
+      "statement": "Outside joint nilpotence, the greatest uniform real rate μ is rational of denominator at most d. It equals the supremum over positive lengths and the limit of βₖ/k, and the joint spectral radius equals p^(−μ)."
+    },
+    "SpectralCertificates.CriticalRate.nilpotent_profile": {
+      "module": "CriticalRate",
+      "contracts": [
+        "RR.05"
+      ],
+      "statement": "If length-d products all vanish, every real rate is admitted, every exact-length order from d onward is infinite, and the observed maximum-norm roots tend to zero."
+    },
+    "SpectralCertificates.CriticalRate.short_length_intercept": {
+      "module": "CriticalRate",
+      "contracts": [
+        "RR.05"
+      ],
+      "statement": "For any admitted common real rate in a nonnilpotent family, the least intercept in the exact-length inequalities is attained at some length strictly below d."
+    },
+    "SpectralCertificates.CriticalRate.integral_order_bounds": {
+      "module": "CriticalRate",
+      "contracts": [
+        "RR.05"
+      ],
+      "statement": "With p-integral letter entries, the critical rate lies between zero and β_d and every length satisfies μk−μ(d−1)≤βₖ≤μk."
+    },
+    "SpectralCertificates.CriticalRate.strict_finite_ratios": {
+      "module": "CriticalRate",
+      "contracts": [
+        "RR.05"
+      ],
+      "statement": "At p=2 the one-letter integral matrix with rows (2,1) and (0,0) has βₖ₊₁=k and greatest uniform rate 1, while every βₖ/k at positive finite length is strictly below 1."
+    },
+    "SpectralCertificates.RationalPolyhedron.project_rational_inequalities": {
+      "module": "RationalPolyhedron",
+      "contracts": [
+        "RR.09"
+      ],
+      "statement": "Projection of an arbitrary finite rational system of affine inequalities is described exactly by a finite rational system on the retained coordinates, including one-sided or empty bounds."
+    },
+    "SpectralCertificates.RationalPolyhedron.rational_witness": {
+      "module": "RationalPolyhedron",
+      "contracts": [
+        "RR.09"
+      ],
+      "statement": "For rational external coordinates, a real feasible solution to a finite system of rational inequalities guarantees a rational feasible witness, including fibers reduced to a single point."
     }
   }
 }

@@ -32,3 +32,6 @@ import SpectralCertificates.RankOneGraph
 import SpectralCertificates.HomogeneousOracle
 import SpectralCertificates.PrecisionCompletion
 import SpectralCertificates.HankelRealization
+import SpectralCertificates.RamifiedValuation
+import SpectralCertificates.CriticalRate
+import SpectralCertificates.RationalPolyhedron
