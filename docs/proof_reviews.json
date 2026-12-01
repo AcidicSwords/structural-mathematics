@@ -674,6 +674,46 @@
       "examples_and_checks": [
         "formal/SpectralCertificates/SignedCircuit.lean"
       ]
+    },
+    "SpectralWords": {
+      "coverage": "Proves the dimension-squared nonnilpotent word criterion over every field. The irreducible witness is built over the algebraic closure and returned to the same matrix word over the original field.",
+      "boundaries": "A full-space nonzero trace is a sufficient witness over any field. In small positive characteristic its necessity requires extra assumptions.",
+      "implementation": [
+        "formal/SpectralCertificates/SpectralWords.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/SpectralWords.lean"
+      ]
+    },
+    "SpectralReduction": {
+      "coverage": "Tracks each characteristic coefficient through scaling, conjugation and residue reduction of the given word. Computes exactly the prime-scalar example where finite traces miss the optimum.",
+      "boundaries": "The unit criterion uses a local coefficient ring and the submitted integral chart. The prime-scalar obstruction distinguishes trace from the full spectral test.",
+      "implementation": [
+        "formal/SpectralCertificates/SpectralReduction.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/SpectralReduction.lean"
+      ]
+    },
+    "SpectralEndpoint": {
+      "coverage": "Builds the critical integral chart of the actual input, obtains a strict rate improvement from residue vanishing, and identifies its unit coefficients by their source valuation slack.",
+      "boundaries": "The rational input has a finite alphabet and a positive common denominator. The abstract positive-block gain uses a finite set of blocks.",
+      "implementation": [
+        "formal/SpectralCertificates/SpectralEndpoint.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/SpectralEndpoint.lean"
+      ]
+    },
+    "SpectralEnvelope": {
+      "coverage": "Establishes every real spectral halfspace on the original rational matrices and the attained convex piecewise-affine, 1-Lipschitz excess, including the empty criterion.",
+      "boundaries": "The excess as a finite real maximum requires a live family. Jointly nilpotent families admit every rate. The theorem applies at every prime and permits empty alphabets and zero dimension.",
+      "implementation": [
+        "formal/SpectralCertificates/SpectralEnvelope.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/SpectralEnvelope.lean"
+      ]
     }
   },
   "theorems": {
@@ -6264,6 +6304,325 @@
         "RR.08"
       ],
       "statement": "Padding either sign of a rational leaf coefficient keeps its reduced denominator at most the original denominator and increases the maximum numerator or denominator bit width by at most one."
+    },
+    "SpectralCertificates.SpectralWords.WordHorizon.nonempty_word_span": {
+      "module": "SpectralWords",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Nonempty words through the dimension of their span span the entire nonunital word space."
+    },
+    "SpectralCertificates.SpectralWords.WordHorizon.intrinsic_short_word": {
+      "module": "SpectralWords",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Every nonzero linear functional on the actual word space detects a nonempty word of length at most its dimension."
+    },
+    "SpectralCertificates.SpectralWords.WordHorizon.short_algebra_word": {
+      "module": "SpectralWords",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "A linear functional that detects any nonempty word in a finite-dimensional algebra detects one through the ambient dimension."
+    },
+    "SpectralCertificates.SpectralWords.WordHorizon.short_endomorphism_word": {
+      "module": "SpectralWords",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "For endomorphisms of a finite-dimensional vector space, a detecting word for a linear functional can be chosen of length at most the square of its dimension."
+    },
+    "SpectralCertificates.SpectralWords.WordHorizon.short_matrix_trace": {
+      "module": "SpectralWords",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "If a nonempty matrix word has nonzero trace, one of length at most d² has nonzero trace on the full space."
+    },
+    "SpectralCertificates.SpectralWords.IrreducibleTrace.exists_trace_word": {
+      "module": "SpectralWords",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "A nonzero irreducible family of endomorphisms over an algebraically closed field has an actual nonempty word of nonzero trace."
+    },
+    "SpectralCertificates.SpectralWords.SimpleFactor.word_transport": {
+      "module": "SpectralWords",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "The product for a given word restricts to an invariant subspace and induces that same word on its quotient."
+    },
+    "SpectralCertificates.SpectralWords.SimpleFactor.nilpotent_word_factors": {
+      "module": "SpectralWords",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Nilpotence of a specified matrix word descends to its actions on an invariant subspace and the corresponding quotient."
+    },
+    "SpectralCertificates.SpectralWords.SimpleFactor.joint_nilpotence_extension": {
+      "module": "SpectralWords",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Uniform vanishing after r letters on a subspace and q letters on the quotient forces vanishing after r+q letters on the full space."
+    },
+    "SpectralCertificates.SpectralWords.SimpleFactor.short_witness_from_irreducibles": {
+      "module": "SpectralWords",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "A dimension-squared witness on each active irreducible factor suffices for a nonnilpotent word within that horizon on the full space."
+    },
+    "SpectralCertificates.SpectralWords.lower_coefficient_iff": {
+      "module": "SpectralWords",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "A square matrix over a field has a nonzero characteristic coefficient strictly below degree d exactly when it is nonnilpotent."
+    },
+    "SpectralCertificates.SpectralWords.short_spectral_word": {
+      "module": "SpectralWords",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Over any field, failure of joint nilpotence is equivalent to a nonzero lower characteristic coefficient of a nonempty original word of length at most d²."
+    },
+    "SpectralCertificates.SpectralReduction.scaled_coefficient": {
+      "module": "SpectralReduction",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Scaling a matrix by q scales its degree d−k characteristic coefficient by qᵏ for every k≤d."
+    },
+    "SpectralCertificates.SpectralReduction.integral_word_coefficient": {
+      "module": "SpectralReduction",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "A nonleading coefficient of a given integral word survives the ring map to a field exactly when the mapped word is nonnilpotent."
+    },
+    "SpectralCertificates.SpectralReduction.chart_word_coefficient": {
+      "module": "SpectralReduction",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "The embedded integral coefficient of a given word equals the original coefficient multiplied by the k-th power of its scalar word weight in the submitted simultaneous chart."
+    },
+    "SpectralCertificates.SpectralReduction.nilpotent_residue_gain": {
+      "module": "SpectralReduction",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "If every length-m product vanishes modulo I, all entries of words of length at least mn lie in Iⁿ."
+    },
+    "SpectralCertificates.SpectralReduction.chart_unit_witness": {
+      "module": "SpectralReduction",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Failure of joint nilpotence in the submitted residue representation is equivalent to a short unit coefficient identified with the scaled characteristic coefficient of the same original word."
+    },
+    "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_live": {
+      "module": "SpectralReduction",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For the single input pIₚ over the rationals the family fails the length-p joint zero test."
+    },
+    "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_profile": {
+      "module": "SpectralReduction",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For every word of length n in the family pIₚ, the least entry order is n, the trace order is n+1, and the determinant order is pn."
+    },
+    "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_trace_gap": {
+      "module": "SpectralReduction",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "For every positive length, the trace of the actual word gives a normalized order strictly above one, and its determinant gives exactly one."
+    },
+    "SpectralCertificates.SpectralReduction.ScalarTrace.prime_scalar_rate": {
+      "module": "SpectralReduction",
+      "contracts": [
+        "SC.04"
+      ],
+      "statement": "The common real rates admitted by the family pIₚ are exactly the numbers at most one."
+    },
+    "SpectralCertificates.SpectralEndpoint.RateImprovement.positive_block_gain": {
+      "module": "SpectralEndpoint",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "When every m-letter word vanishes on the residue field, some common rational c>0 bounds the entry orders below by Nc on every word of length at least mN."
+    },
+    "SpectralCertificates.SpectralEndpoint.RateImprovement.nilpotent_improves_rate": {
+      "module": "SpectralEndpoint",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Joint residue vanishing at positive block length in a submitted integral chart makes a strictly smaller rational shift admissible for the original matrices."
+    },
+    "SpectralCertificates.SpectralEndpoint.RateImprovement.minimal_residue_survives": {
+      "module": "SpectralEndpoint",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "In any normalized chart at an actual least rational shift, the residue family fails joint nilpotence."
+    },
+    "SpectralCertificates.SpectralEndpoint.EndpointChart.normalized_word_valuation": {
+      "module": "SpectralEndpoint",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "The valuation of each entry of the actual normalized matrix word equals the original rational entry order plus that word’s rational charge shift."
+    },
+    "SpectralCertificates.SpectralEndpoint.EndpointChart.bounded_integral_chart": {
+      "module": "SpectralEndpoint",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Over a valued field with principal valuation ring and a positive-valued unit of the field, a bounded full matrix orbit lies in one simultaneous integral chart."
+    },
+    "SpectralCertificates.SpectralEndpoint.EndpointChart.admitted_chart": {
+      "module": "SpectralEndpoint",
+      "contracts": [
+        "SC.01",
+        "SC.02"
+      ],
+      "statement": "A rational shift admitted by the original rational matrix family gives a simultaneous integral chart over its specified ramified field."
+    },
+    "SpectralCertificates.SpectralEndpoint.EndpointChart.source_endpoint_chart": {
+      "module": "SpectralEndpoint",
+      "contracts": [
+        "SC.01",
+        "SC.02",
+        "SC.03"
+      ],
+      "statement": "For a live rational family and positive common denominator D the least shift has denominator at most Dd and an integral chart with non-jointly-nilpotent residue."
+    },
+    "SpectralCertificates.SpectralEndpoint.coefficient_slack": {
+      "module": "SpectralEndpoint",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "In a submitted simultaneous chart with the specified valuations, the slack for each nonzero source characteristic coefficient is nonnegative and vanishes exactly when its integral coefficient is a unit."
+    },
+    "SpectralCertificates.SpectralEnvelope.real_halfspaces": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Agreement of rational-source admission with the short inequalities at rational queries extends to every real query by closedness and downward monotonicity."
+    },
+    "SpectralCertificates.SpectralEnvelope.mem_indices": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "The finite index set consists exactly of nonempty words through length d² paired with positive indices at most d having nonzero source coefficient."
+    },
+    "SpectralCertificates.SpectralEnvelope.attained": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "For any real query on a nonempty finite system, one of its actual word/coefficient pairs attains the maximum."
+    },
+    "SpectralCertificates.SpectralEnvelope.shift_tests": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Uniformly shifting all coordinates by t makes the short inequalities hold exactly when t is at least their finite excess."
+    },
+    "SpectralCertificates.SpectralEnvelope.source_excess": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Given rational-query equivalence, the excess is the least real shift admitted by the original family at any query with a nonempty spectral system."
+    },
+    "SpectralCertificates.SpectralEnvelope.empty_iff_jointly_nilpotent": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Under the rational-query equivalence, the index set is empty exactly when all d-letter source words vanish."
+    },
+    "SpectralCertificates.SpectralEnvelope.simplex_piece": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Each affine form has slope given by its word’s normalized letter counts, with nonnegative coordinates summing to one."
+    },
+    "SpectralCertificates.SpectralEnvelope.active_cell_cover": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "The regions where a particular word/coefficient pair attains the maximum are closed convex sets covering all queries, with its exact affine formula throughout each region."
+    },
+    "SpectralCertificates.SpectralEnvelope.convex_excess": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "The actual finite maximum of the spectral affine forms is convex on all real weight vectors."
+    },
+    "SpectralCertificates.SpectralEnvelope.excess_shift": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "Subtracting t from each letter weight subtracts exactly t from the excess."
+    },
+    "SpectralCertificates.SpectralEnvelope.lipschitz_excess": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "The absolute change in the spectral excess is bounded by the sup-norm distance between the real queries."
+    },
+    "SpectralCertificates.SpectralEnvelope.critical_spectral_attainment": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02",
+        "SC.03"
+      ],
+      "statement": "For a live source with rational charges, a least shift of denominator at most Dd makes every surviving coefficient slack nonnegative and gives exact equality for an actual short word and positive coefficient index."
+    },
+    "SpectralCertificates.SpectralEnvelope.rational_halfspaces": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "For any finite rational matrix family at a prime, rational weight admission is equivalent to all short spectral inequalities of that very family."
+    },
+    "SpectralCertificates.SpectralEnvelope.spectral_halfspaces": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "For every real weight vector at any prime, the original family admits the vector exactly when every nonzero characteristic coefficient through the d² word horizon satisfies its inequality."
+    },
+    "SpectralCertificates.SpectralEnvelope.finite_spectral_excess": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "For every real query on a nonempty spectral system the finite maximum is the least uniform shift admitted by the original family, and all shifts above it are admitted."
+    },
+    "SpectralCertificates.SpectralEnvelope.empty_spectral_system": {
+      "module": "SpectralEnvelope",
+      "contracts": [
+        "SC.02"
+      ],
+      "statement": "At any prime the short spectral system is empty exactly when every length-d word in the original family vanishes."
     }
   }
 }

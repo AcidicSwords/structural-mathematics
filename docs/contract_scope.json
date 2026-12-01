@@ -226,6 +226,18 @@
       "SpectralCertificates.SignedCircuit.identityTest_correct",
       "SpectralCertificates.SignedCircuit.reduction_bit_bounds",
       "SpectralCertificates.KroneckerIdentity.guarded_order_test"
+    ],
+    "SC.02": [
+      "SpectralCertificates.SpectralWords.short_spectral_word",
+      "SpectralCertificates.SpectralEndpoint.EndpointChart.source_endpoint_chart",
+      "SpectralCertificates.SpectralEnvelope.critical_spectral_attainment",
+      "SpectralCertificates.SpectralEnvelope.spectral_halfspaces",
+      "SpectralCertificates.SpectralEnvelope.finite_spectral_excess",
+      "SpectralCertificates.SpectralEnvelope.empty_spectral_system",
+      "SpectralCertificates.SpectralEnvelope.simplex_piece",
+      "SpectralCertificates.SpectralEnvelope.active_cell_cover",
+      "SpectralCertificates.SpectralEnvelope.convex_excess",
+      "SpectralCertificates.SpectralEnvelope.lipschitz_excess"
     ]
   },
   "remaining_review": {
@@ -249,9 +261,9 @@
     "RR.08": "The source examples are checked on actual integer words and marked swaps, rank-one graph matrices, formal power series, real evaluations, and succinct signed circuits. Lean proves the counting identities and the oracle transfer. The external #P-completeness theorem and a full machine model for bit-complexity classes are separate. The examples do not decide the open extensions listed at the end of the record.",
     "RR.09": "The real all-word region is convex, downward closed, and has a single finite rational half-space description derived from the actual short-word charts. At each admitted vector the least intercept is attained below length d in positive dimension. For E₁₂,pᵃE₂₁ the exact region is q₁+q₂≤a and C*=max(0,q₁,q₂−a). The Python pivot algorithm, its polynomial bit bound and the corollary for contextual defects are separate.",
     "SC.01": "For any finite family of rational square matrices at a prime p, rational chart membership, eventual joint zero at length d, the attained critical shift of denominator at most Dd, the real chart union and the attained short-word intercept are proved directly from source products. A ramified scaling element is constructed and its normalized valuation restricts to the original rational order. The finite bound Dd is sharp. The implementation of pivot acquisition and the spectral-probe theorems have separate obligations.",
-    "SC.02": "Prove the short spectral witness and all finite half-space and critical-excess conclusions under the non-Archimedean hypotheses.",
-    "SC.03": "The homogeneous continuation preserves an already certified finite-query spectral word if the finite word representation and rate bounds are supplied. Exact acquisition of the active supporting inequality and the essential attaining word from the input matrices remains open.",
-    "SC.04": "Establish the complete trace-separation criterion and verify its small-characteristic obstruction.",
+    "SC.02": "The stated real finite halfspaces, the attained critical excess, its simplex slopes, closed affine cells, convexity, and sup-norm Lipschitz bound are proved for the original rational matrix family at every prime. The nilpotent and empty cases are included. The finite inequalities use the manuscript’s characteristic-coefficient definition of the spectral rate. Identifying this quantity with an eigenvalue valuation in an algebraic extension is a separate statement.",
+    "SC.03": "At every rational query a live family has an actual short word and nonzero coefficient realizing the least critical shift. The denominator bound and the simultaneous integral chart are proved. The proof of two-value active-normal extraction is being developed separately. Bit complexity and the executable acquisition and certificate-checking procedures have separate obligations.",
+    "SC.04": "The original pIₚ family has exact optimal rate one at every prime, its order-n+1 traces never attain this rate at finite positive length, and its determinants attain it. The full large-prime trace test, bounded all-prime zero-rate trace test and exterior-power method require separate proofs.",
     "SC.05": "Construct the count-graded chart and justify prime-independent reuse, including its degree bounds.",
     "SC.06": "Prove simultaneous integral-envelope acquisition and the exact denominator conclusion.",
     "SC.07": "Build the observable reduction and derive the attained sharp scalar intercept.",
