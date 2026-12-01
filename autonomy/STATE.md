@@ -1,6 +1,10 @@
 # Autonomous campaign checkpoint
 
-## Current position
+## Continue from a fresh checkout
+
+The active mathematical proofs are on `research/operator-observation`. Start there to see the checked results, their hypotheses and the next independent source records. The continuation branch holds any proof sources still being integrated. [Verified research and ledger](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/autonomy/STATE.md) · [Live handoff for Codex, Claude and Gemini](https://github.com/AcidicSwords/structural-mathematics/blob/research/proof-continuation/autonomy/STATE.md)
+
+## Historical main-branch snapshot
 
 - Objective: complete the checked research calculus's real-corpus and generation bridges, then use them to advance the verified operator/observation compiler. See GOAL.md.
 - Verified progress: `research_calculus_kernel`, `research_conditional_boundary`, and `research_planning_reference` are complete within their recorded scopes. The queue has 20 required tasks; 17 remain, plus four optional frontiers.

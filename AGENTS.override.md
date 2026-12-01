@@ -2,6 +2,8 @@
 
 This is the active root instruction wrapper for the ongoing Structural Mathematics project. Codex selects `AGENTS.override.md` before `AGENTS.md` in the same directory. **Read the preserved [AGENTS.md](AGENTS.md) explicitly**: its requirements for mathematical fidelity, source preservation, exact evidence and honest proof status remain part of this workflow. Its initial milestones, old proof-status statements and reference to the original “final ledger” describe the handoff, not the current workbench.
 
+For current research from a fresh clone, follow the branch links in the [main-branch handoff](autonomy/STATE.md). The source inventory below records the starting campaign.
+
 ## Start and continue
 
 1. Read [GOAL.md](GOAL.md), [AUTONOMY.md](AUTONOMY.md), [WORKBENCH.md](WORKBENCH.md), [math/RESEARCH_CALCULUS.md](math/RESEARCH_CALCULUS.md), [math/OBSERVATION.md](math/OBSERVATION.md), the active ledger and scope below, [autonomy/tasks.json](autonomy/tasks.json), and [autonomy/STATE.md](autonomy/STATE.md).
