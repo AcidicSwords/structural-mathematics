@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 707 named Lean theorems mapped to 53 records. A fresh Lean environment rechecked 3928 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 759 named Lean theorems mapped to 55 records. A fresh Lean environment rechecked 4263 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-32 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+34 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -68,10 +68,11 @@ Registered prerequisites include IG.02, IG.07.
 
 ### IG.09 · Signed cancellation barrier: general valuation is at least as hard as identity testing
 
-**Source only.** Formalize the identity-testing reduction with its input representation and precise output.
+**Principal statement checked.** From each rational signed circuit Lean constructs a shared positive DAG with at most 6(n+2) nodes whose two nonzero outputs have a nonzero difference. Its order equals the sentinel exactly when the input vanishes. One promised order query decides identity. The exponent and coefficient bit-size bounds are checked for d represented variables. A full bit-cost model is outside this theorem. A nonzero out-of-box input exhibits the failure of unbounded Kronecker substitution.
 
 [Written statement and proof, lines 250–265](../research/implicit_asymptotic_geometry/math/01_theory.md?plain=1#L250-L265)
 Registered prerequisites include IG.08.
+Checked proofs include [guarded_order_test](../formal/SpectralCertificates/KroneckerIdentity.lean#L129) · [compile_correct](../formal/SpectralCertificates/SignedCircuit.lean#L162) · [reduction_order_test](../formal/SpectralCertificates/SignedCircuit.lean#L304) · [identityTest_correct](../formal/SpectralCertificates/SignedCircuit.lean#L331) · [reduction_bit_bounds](../formal/SpectralCertificates/SignedCircuit.lean#L392).
 
 ### IG.10 · Exact coupling characterization for two fully implicit positive circuits
 
@@ -124,11 +125,11 @@ Checked proofs include [exact_word_rate](../formal/SpectralCertificates/Critical
 
 ### RR.06 · The entire valuation profile is eventually affine-periodic (finite residue)
 
-**Principal statement checked.** Lean proves the eventual affine law for raw and full-row-rank observed word products at every prime p, including rational sources with signed slope, and for actual mixed-defect gcds in the intrinsic chart. It proves the short integral lattice, finite-residue state bound, sufficient precision, sharp Smith reconstruction cost, and the period-two Jordan example. The counting and transition theorem works over PIDs at nonzero finite-residue primes. End-to-end word-product periodicity over other valued fields and certification of serialized Python HNF traces are outside the checked statements.
+**Principal statement checked.** Lean proves the eventual affine law for raw and full-row-rank observed word products at every prime p, including rational sources with signed slope, and for actual mixed-defect gcds in the intrinsic chart. It proves the short integral lattice, finite-residue state bound, sufficient precision, sharp Smith reconstruction cost, and the period-two Jordan example. The counting and transition theorem works over PIDs at nonzero finite-residue primes. End-to-end word-product periodicity over other valued fields and certification of serialized Python HNF traces are outside the checked statements. For the formal Jordan example over every field, the reduced state repeats across P exactly when the field characteristic divides P. In characteristic zero the minimum still has an affine tail with no state repetition.
 
 [Written statement and proof, lines 109–124](../research/relational_reconstruction/math/THEORY.md?plain=1#L109-L124)
 Registered prerequisites include RR.01, RR.05.
-Checked proofs include [common_period_at_precision](../formal/SpectralCertificates/ValuationProfile.lean#L580) · [affine_periodic](../formal/SpectralCertificates/ValuationProfile.lean#L607) · [binary_jordan_replay](../formal/SpectralCertificates/ValuationProfile.lean#L790) · [contextual_affine_periodic](../formal/SpectralCertificates/ValuationProfile.lean#L1016).
+Checked proofs include [common_period_at_precision](../formal/SpectralCertificates/ValuationProfile.lean#L580) · [affine_periodic](../formal/SpectralCertificates/ValuationProfile.lean#L607) · [binary_jordan_replay](../formal/SpectralCertificates/ValuationProfile.lean#L790) · [contextual_affine_periodic](../formal/SpectralCertificates/ValuationProfile.lean#L1016) · [jordan_state_shift](../formal/SpectralCertificates/FormalMagnitude.lean#L228) · [jordan_raw_order](../formal/SpectralCertificates/FormalMagnitude.lean#L264).
 
 ### RR.07 · Aggregate the full permutation space through a finite symmetric coefficient chart
 
@@ -139,10 +140,11 @@ Checked proofs include [nilpotent_permutation_chart](../formal/SpectralCertifica
 
 ### RR.08 · Boundaries of reconstruction and complexity
 
-**Source only.** Formalize the stated reconstruction and complexity boundaries with their distinct input models.
+**Principal statement checked.** The source examples are checked on actual integer words and marked swaps, rank-one graph matrices, formal power series, real evaluations, and succinct signed circuits. Lean proves the counting identities and the oracle transfer. The external #P-completeness theorem and a full machine model for bit-complexity classes are separate. The examples do not decide the open extensions listed at the end of the record.
 
 [Written statement and proof, lines 146–152](../research/relational_reconstruction/math/THEORY.md?plain=1#L146-L152)
 Registered prerequisites include RR.02, RR.03, RR.05, RR.07.
+Checked proofs include [swap_degree_and_cardinality](../formal/SpectralCertificates/DigitInteractions.lean#L193) · [graph_oracle_transfer](../formal/SpectralCertificates/HamiltonianAggregate.lean#L106) · [rooted_cycle_split_count](../formal/SpectralCertificates/HamiltonianAggregate.lean#L236) · [uniform_order_unbounded_evaluation](../formal/SpectralCertificates/FormalMagnitude.lean#L78) · [identityTest_correct](../formal/SpectralCertificates/SignedCircuit.lean#L331).
 
 ### RR.09 · Joint rate polyhedron and the sharp finite intercept
 
