@@ -784,6 +784,36 @@
       "examples_and_checks": [
         "formal/SpectralCertificates/TraceSearch.lean"
       ]
+    },
+    "ClearedWords": {
+      "coverage": "Transfers the actual cleared exterior-word traces to signed characteristic coefficients and records the exact correction for letter denominators.",
+      "boundaries": "The ring map, positive per-letter denominators and selected degree are explicit. The equalities of finite valuations require the observed coefficient to be nonzero.",
+      "implementation": [
+        "formal/SpectralCertificates/ClearedWords.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/ClearedWords.lean"
+      ]
+    },
+    "GradedLayers": {
+      "coverage": "Identifies count-graded integer matrix spans, their trace ideals, and their modular defects on actual words. The two-trace example separates the integer content from valuation attainment.",
+      "boundaries": "Spanning rows may be integral combinations. A particular HNF implementation and its bit cost are outside the theorem.",
+      "implementation": [
+        "formal/SpectralCertificates/GradedLayers.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/GradedLayers.lean"
+      ]
+    },
+    "PrimeChart": {
+      "coverage": "Identifies all real admission regions from one finite count chart, relates each modular word witness to its rational coefficient, and classifies the generic region away from a single positive lcm.",
+      "boundaries": "The chart is a mathematical construction. A nonzero gcd can be missing from the trace set. Its minimum valuation is always attained. No Python refinement or bit-complexity bound is claimed.",
+      "implementation": [
+        "formal/SpectralCertificates/PrimeChart.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/PrimeChart.lean"
+      ]
     }
   },
   "theorems": {
@@ -7183,6 +7213,230 @@
         "SC.04"
       ],
       "statement": "A failed retained exterior-word trace yields the strict inequality with the actual chronological source word, its count vector and its original characteristic coefficient."
+    },
+    "SpectralCertificates.ClearedWords.canonical_clearing": {
+      "module": "ClearedWords",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "The lcm of the reduced denominators of each rational input letter is positive, and the supplied integral letter maps to that lcm times the original letter."
+    },
+    "SpectralCertificates.ClearedWords.trace_normalization": {
+      "module": "ClearedWords",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "The exterior trace of the actual cleared word, cast to the rationals, is the signed source coefficient times the kth power of the product of its letter denominators."
+    },
+    "SpectralCertificates.ClearedWords.trace_zero_iff": {
+      "module": "ClearedWords",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "With positive clearing denominators, the cleared integer exterior trace vanishes exactly when the matching original characteristic coefficient vanishes."
+    },
+    "SpectralCertificates.ClearedWords.order_normalization": {
+      "module": "ClearedWords",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "At every prime, the order of a nonzero cleared trace is the coefficient order plus k times the word's accumulated denominator order."
+    },
+    "SpectralCertificates.ClearedWords.normalized_coefficient_order": {
+      "module": "ClearedWords",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "For a positive exterior degree, the original normalized coefficient order equals the integer trace order divided by k minus the exact count-weighted denominator correction."
+    },
+    "SpectralCertificates.ClearedWords.coefficient_recovery": {
+      "module": "ClearedWords",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "Dividing the actual integer trace by the product of the source denominators raised to k times their individual counts gives the signed rational coefficient."
+    },
+    "SpectralCertificates.ClearedWords.empty_trace": {
+      "module": "ClearedWords",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "The empty word's integer exterior trace is the binomial coefficient choosing k out of d."
+    },
+    "SpectralCertificates.ClearedWords.degree_zero_trace": {
+      "module": "ClearedWords",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "The zeroth exterior trace is one on every word."
+    },
+    "SpectralCertificates.ClearedWords.above_dimension_trace": {
+      "module": "ClearedWords",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "The integer exterior trace is zero on every word in degree greater than the source dimension."
+    },
+    "SpectralCertificates.GradedLayers.layer_zero": {
+      "module": "GradedLayers",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "The integral span of products with count zero is generated by the identity matrix."
+    },
+    "SpectralCertificates.GradedLayers.layer_rec": {
+      "module": "GradedLayers",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "A nonzero exact-count layer is the sum of its predecessor spans right-multiplied by all letters with a positive multiplicity."
+    },
+    "SpectralCertificates.GradedLayers.layer_basis": {
+      "module": "GradedLayers",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "Every exact-count integer matrix layer has an integral basis and rank at most the square of the matrix dimension."
+    },
+    "SpectralCertificates.GradedLayers.spanning_trace_ideal": {
+      "module": "GradedLayers",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "The ideal generated by the traces of any integral spanning set equals the ideal generated by all original word traces of the specified count."
+    },
+    "SpectralCertificates.GradedLayers.visible_iff_word": {
+      "module": "GradedLayers",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "For any spanning rows and fixed right suffix, a trace indivisible by the chosen modulus exists on the rows precisely when it exists on an actual word of that count."
+    },
+    "SpectralCertificates.GradedLayers.suffix_step": {
+      "module": "GradedLayers",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "A modular trace defect at a positive count exists exactly when an admissible last letter transports it to the corresponding predecessor layer."
+    },
+    "SpectralCertificates.GradedLayers.descent_sound": {
+      "module": "GradedLayers",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "Every accepted sequence of last-letter choices returns a word of exactly the supplied count with trace indivisible by the same modulus after applying the fixed suffix."
+    },
+    "SpectralCertificates.GradedLayers.modular_descent": {
+      "module": "GradedLayers",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "Every visible defect admits a terminating last-letter descent when the supplied rows span each exact-count layer."
+    },
+    "SpectralCertificates.GradedLayers.unattained_trace_content": {
+      "module": "GradedLayers",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "Three explicit 2-by-2 integer letters produce exactly the traces 6 and 10 among words using each once. Their trace ideal is generated by 2, which no such word realizes."
+    },
+    "SpectralCertificates.PrimeChart.content_divisibility": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "An integer divides the nonnegative generator of the ideal of a set of integer observations exactly when it divides every observation."
+    },
+    "SpectralCertificates.PrimeChart.content_zero": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "The nonnegative content of a set of integer observations vanishes exactly when every observation is zero, including the empty set."
+    },
+    "SpectralCertificates.PrimeChart.content_minimum": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "For any prime and any nonzero integer content, the least valuation of the nonzero observations equals the valuation of the content and is attained by an actual observation."
+    },
+    "SpectralCertificates.PrimeChart.mem_keys": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "The finite set of count vectors through H consists exactly of the nonzero vectors whose sum is at most H."
+    },
+    "SpectralCertificates.PrimeChart.count_layers": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "The number of nonzero count vectors through H plus one is (H+s) choose s, including zero letters and zero horizon."
+    },
+    "SpectralCertificates.PrimeChart.count_chart": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "For any positive integral clearing of the same rational letters, admission at a prime for any real weights is equivalent to the nonzero count-content inequalities on the horizon d squared."
+    },
+    "SpectralCertificates.PrimeChart.universal_chart": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "Using canonical clearing of each rational input letter, the same finite list of integer contents gives the full real admission region at every prime."
+    },
+    "SpectralCertificates.PrimeChart.large_prime_chart": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "For a prime greater than the dimension, it suffices to use degree one whenever it exists in the same canonically cleared count chart."
+    },
+    "SpectralCertificates.PrimeChart.exceptional_positive": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "The lcm of all source denominators and nonzero selected contents is positive whenever the letter clearings are positive, including empty collections."
+    },
+    "SpectralCertificates.PrimeChart.generic_cuts": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "Away from the divisors of the exceptional integer every selected nonzero count inequality has right-hand side zero, with exactly the same set of surviving count normals."
+    },
+    "SpectralCertificates.PrimeChart.generic_region": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "All primes outside the divisors of the one full exceptional integer have precisely the same homogeneous admission inequalities on the original rational family."
+    },
+    "SpectralCertificates.PrimeChart.large_prime_generic_region": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "For primes greater than the dimension the lcm made using degree-one contents alone gives the common generic region outside its prime divisors."
+    },
+    "SpectralCertificates.PrimeChart.attaining_descent": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "For an admissible exterior degree and nonzero content, modular descent on any integral spanning rows returns a word of the requested count. Its trace has the minimum order and its nonzero rational coefficient realizes the corrected chart order."
+    },
+    "SpectralCertificates.PrimeChart.free_nilpotent_direction": {
+      "module": "PrimeChart",
+      "contracts": [
+        "SC.05"
+      ],
+      "statement": "With scalar identity and zero letters at any prime, admission holds exactly when the identity letter has nonpositive weight. The zero letter's real weight is unrestricted."
     }
   }
 }

@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 874 named Lean theorems mapped to 57 records. A fresh Lean environment rechecked 4650 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 906 named Lean theorems mapped to 58 records. A fresh Lean environment rechecked 4768 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-37 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+38 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -189,10 +189,11 @@ Checked proofs include [coefficient_trace_sum](../formal/SpectralCertificates/Ma
 
 ### SC.05 · One prime-independent count-graded chart
 
-**Source only.** Construct the count-graded chart and justify prime-independent reuse, including its degree bounds.
+**Principal statement checked.** The all-prime count chart, the degree-one large-prime chart, the positive exceptional integers and the actual-word modular descent for the original rational coefficient are proved. Each integral basis gives the same trace ideal. Count and layer-rank bounds are exact in their stated form. The runtime, bit complexity and code-level correctness of the specific Python HNF implementation remain open.
 
 [Written statement and proof, lines 76–96](../research/spectral_certificates/math/THEORY.md?plain=1#L76-L96)
 Registered prerequisites include SC.02, SC.04.
+Checked proofs include [canonical_clearing](../formal/SpectralCertificates/ClearedWords.lean#L26) · [coefficient_recovery](../formal/SpectralCertificates/ClearedWords.lean#L162) · [layer_rec](../formal/SpectralCertificates/GradedLayers.lean#L88) · [spanning_trace_ideal](../formal/SpectralCertificates/GradedLayers.lean#L123) · [unattained_trace_content](../formal/SpectralCertificates/GradedLayers.lean#L228) · [count_layers](../formal/SpectralCertificates/PrimeChart.lean#L102) · [universal_chart](../formal/SpectralCertificates/PrimeChart.lean#L198) · [large_prime_chart](../formal/SpectralCertificates/PrimeChart.lean#L206) · [generic_region](../formal/SpectralCertificates/PrimeChart.lean#L292) · [large_prime_generic_region](../formal/SpectralCertificates/PrimeChart.lean#L301) · [attaining_descent](../formal/SpectralCertificates/PrimeChart.lean#L312) · [free_nilpotent_direction](../formal/SpectralCertificates/PrimeChart.lean#L356).
 
 ### SC.06 · Simultaneous integral envelope, exact denominator without factoring
 

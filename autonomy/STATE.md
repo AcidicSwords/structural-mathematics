@@ -1,6 +1,6 @@
 # Shared mathematical proof handoff
 
-Start from the [verified commit 9fedeb717955](https://github.com/AcidicSwords/structural-mathematics/commit/9fedeb717955462a84b77abaaffd5da88d364987) on `research/operator-observation`. Its full regression gate audited 874 named declarations and replayed 4,650 project declarations with the Lean kernel. The ledger records principal results for 37 of 95 indexed source records. The mathematical index gives the scope and open claims for each record. [Mathematical index](../docs/CONTRACTS.md) · [Reviewed statements](../docs/proof_reviews.json) · [Kernel transcript](../verification/axioms-and-kernel.log) · [Verified branch](https://github.com/AcidicSwords/structural-mathematics/tree/research/operator-observation)
+Start from the [verified commit 0e2e20a4368f](https://github.com/AcidicSwords/structural-mathematics/commit/0e2e20a4368f0b7ba2d14c19cce8e9896615bed3) on `research/operator-observation`. Its full regression gate audited 906 named declarations and replayed 4,768 project declarations with the Lean kernel. The ledger records principal results for 38 of 95 indexed source records. The mathematical index gives the scope and open claims for each record. [Mathematical index](../docs/CONTRACTS.md) · [Reviewed statements](../docs/proof_reviews.json) · [Kernel transcript](../verification/axioms-and-kernel.log) · [Verified branch](https://github.com/AcidicSwords/structural-mathematics/tree/research/operator-observation)
 
 ## Two independent proofs to take next
 
@@ -16,7 +16,7 @@ These records share established prerequisites and can be developed in separate w
 
 The positive exceptional lcm gives a common homogeneous region away from its prime divisors. Above dimension d the ordinary-trace contents alone suffice. For scalar identity and zero letters only the identity weight is bounded. The number of positive count vectors through H is exactly `(H+s).choose s − 1`. The bit cost and correctness of the particular Python HNF routine remain open. [SC.05, lines 76–95](../research/spectral_certificates/math/THEORY.md?plain=1#L76-L95)
 
-SC.05 is available here for independent review. All 32 named statements passed targeted Lean builds and standard-axiom checks. Its cumulative release gate is outstanding. The historical Python tests separately passed 32 gcd comparisons and 128 prime/chart comparisons. [Finite reference results](../research/spectral_certificates/evidence/results.json)
+SC.05 is included in the reviewed commit above. All 32 of its named statements passed the standard-axiom audit and the full workbench. The three source modules on this branch are byte-for-byte the integrated mathematical sources. The historical Python tests separately passed 32 gcd comparisons and 128 prime/chart comparisons. [Finite reference results](../research/spectral_certificates/evidence/results.json)
 
 The three SC.05 targets also rebuilt from a [fresh public checkout](https://github.com/AcidicSwords/structural-mathematics/commit/70103f3b3bef3e47b51db64c40b8ffc5dd718f63) using the pinned third-party packages and a new project build directory.
 
