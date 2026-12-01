@@ -1,4 +1,6 @@
 import SpectralCertificates.ContextualInteraction
+import SpectralCertificates.ClearedWords
+import SpectralCertificates.GradedLayers
 import Mathlib.Data.Sym.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
@@ -110,5 +112,74 @@ theorem count_layers (s H : ℕ) : (keys s H).card+1 = (H+s).choose s := by
   simp only [Fintype.card_option,Fintype.card_fin]
   rw [show s+1+H-1=H+s by omega]
   exact Nat.choose_symm_add
+
+open ClearedWords CriticalRate GradedLayers
+
+variable {d : ℕ}
+
+/-- The trace values are obtained from the exterior letters of this cleared source. -/
+def sourceTraces (B : Fin s → ZMat d) (k : ℕ) (n : Fin s → ℕ) : Set ℤ :=
+  traceValues (fun a => ExteriorObservation.compound k (B a)) n
+
+noncomputable def traceContent (B : Fin s → ZMat d) (k : ℕ) (n : Fin s → ℕ) : ℕ :=
+  content (sourceTraces B k n)
+
+/-- A vanishing content imposes no inequality. The integer contents and
+letter denominators are independent of the prime and of the real query. -/
+def CountCuts (D : Fin s → ℕ) (B : Fin s → ZMat d) (p : ℕ) (q : Fin s → ℝ) : Prop :=
+  ∀ n ∈ keys s (d^2), ∀ k : ℕ, 0 < k → k ≤ d → traceContent B k n ≠ 0 →
+    (∑ i, (n i : ℝ) * q i) ≤ (padicValNat p (traceContent B k n) : ℝ) / k -
+      (denominatorOrder p D n : ℝ)
+
+private theorem count_sum (w : List (Fin s)) : (∑ i, counts w i) = w.length := by
+  simpa [counts] using Multiset.sum_count_eq_card (m := (w : Multiset (Fin s)))
+    (fun _ _ => Finset.mem_univ _)
+
+open private counts_zero from SpectralCertificates.GradedLayers in
+private theorem short_count (w : List (Fin s)) :
+    counts w ∈ keys s H ↔ 0 < w.length ∧ w.length ≤ H := by
+  rw [mem_keys, count_sum]
+  simp only [ne_eq, counts_zero, List.length_pos_iff]
+
+open private charged_counts from SpectralCertificates.CriticalRate in
+/-- The gcd cut at each count is exactly the original family of characteristic
+coefficient cuts. At each prime its least valuation is attained by an actual word
+of that count, and each source word satisfies the same lower bound. -/
+theorem count_chart (A : Fin s → Mat d) (D : Fin s → ℕ) (B : Fin s → ZMat d)
+    (clear : Clears A D B) (pos : ∀ a, 0 < D a) (p : ℕ) [Fact p.Prime] (q : Fin s → ℝ) :
+    VectorAdmitted A p q ↔ CountCuts D B p q := by
+  rw [SpectralEnvelope.spectral_halfspaces]
+  constructor
+  · intro tests n hn k kp kd gn
+    obtain ⟨x, ⟨w, hw, ht⟩, nz, eq⟩ :=
+      (content_minimum (sourceTraces B k n) p Fact.out gn).1
+    change integerTrace B k w = x at ht
+    subst x
+    subst n
+    obtain ⟨lp, limit⟩ := (short_count w).1 hn
+    have coeff := mt (trace_zero_iff A D B clear pos k w kd).2 nz
+    have bound := tests w lp limit k kp kd coeff
+    rw [normalized_coefficient_order A D B clear pos p k w kd kp nz, charged_counts] at bound
+    change padicValInt p (integerTrace B k w) = padicValNat p (traceContent B k (counts w)) at eq
+    rw [← eq]
+    exact bound
+  · intro cuts w lp limit k kp kd coeff
+    have nz := mt (trace_zero_iff A D B clear pos k w kd).1 coeff
+    have mem : integerTrace B k w ∈ sourceTraces B k (counts w) := ⟨w, rfl, rfl⟩
+    have gn : traceContent B k (counts w) ≠ 0 := fun zero =>
+      nz ((content_zero _).1 zero _ mem)
+    have ord := (content_minimum (sourceTraces B k (counts w)) p Fact.out gn).2 _ mem nz
+    have leReal : (padicValNat p (traceContent B k (counts w)) : ℝ) ≤
+        (padicValInt p (integerTrace B k w) : ℝ) := by exact_mod_cast ord
+    rw [normalized_coefficient_order A D B clear pos p k w kd kp nz, charged_counts]
+    exact (cuts _ ((short_count w).2 ⟨lp, limit⟩) k kp kd gn).trans
+      (sub_le_sub_right (div_le_div_of_nonneg_right leReal (Nat.cast_nonneg k)) _)
+
+/-- Formula (4) for the same rational matrices at every prime and every real query.
+Both the letter clearings and every count content are fixed by the original source. -/
+theorem universal_chart (A : Fin s → Mat d) (p : ℕ) [Fact p.Prime] (q : Fin s → ℝ) :
+    VectorAdmitted A p q ↔
+      CountCuts (fun a => denominator (A a)) (fun a => integerMatrix (A a)) p q :=
+  count_chart A _ _ (canonical_clearing A).2 (canonical_clearing A).1 p q
 
 end SpectralCertificates.PrimeChart
