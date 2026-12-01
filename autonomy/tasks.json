@@ -2170,7 +2170,7 @@
       "depends_on": [
         "op_rank_factorization"
       ],
-      "status": "pending",
+      "status": "done",
       "contracts": [
         "OC.01",
         "FI.05"
@@ -2192,12 +2192,193 @@
         "Do not infer efficient acquisition of the direction set from its finiteness.",
         "If a claimed formula fails, preserve the exact counterexample and original failed statement; any repair must have its own reviewed scope."
       ],
-      "evidence": [],
-      "declarations": [],
-      "statement_review": null,
-      "attempts": [],
+      "evidence": [
+        {
+          "path": "verification/normalized-directions/run.log",
+          "sha256": "ae248283c430f07361dda423bbf9e8a7fe96b8631906e66325288a6742ea7016"
+        },
+        {
+          "path": "verification/normalized-directions/axioms.log",
+          "sha256": "9c7b215f4e34fd6b40caf7d7f364ce5528a10ff003c06d94a563c7587f28c21b"
+        }
+      ],
+      "declarations": [
+        "SpectralCertificates.NormalizedDirections.coordinates_kernel",
+        "SpectralCertificates.NormalizedDirections.coordinates_surjective",
+        "SpectralCertificates.NormalizedDirections.exists_normalization",
+        "SpectralCertificates.NormalizedDirections.normalization_line_unique",
+        "SpectralCertificates.NormalizedDirections.directions_finite",
+        "SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids",
+        "SpectralCertificates.NormalizedDirections.lift_subspace",
+        "SpectralCertificates.NormalizedDirections.generator_budget_iff",
+        "SpectralCertificates.NormalizedDirections.inside_optimum",
+        "SpectralCertificates.NormalizedDirections.ambient_residue_counterexample"
+      ],
+      "statement_review": "Normalization treats zero pairings separately. Finiteness is used only for the finite-direction assertion. The result is an inside optimum; a global minimum needs a separately justified maximal equivalent hull. The ambient-reduction counterexample is retained.",
+      "attempts": [
+        {
+          "status": "in_progress",
+          "summary": "Started the next research attempt.",
+          "evidence": [],
+          "declarations": [],
+          "statement_review": null,
+          "blocker": null,
+          "checkpoint": null,
+          "recorded_at": "2026-12-01T07:17:34.673275+00:00"
+        },
+        {
+          "status": "done",
+          "summary": "Proved the intrinsic normalized-direction criterion, its projective invariance, and the exact minimum generator budget inside a finite free source.",
+          "evidence": [
+            {
+              "path": "verification/normalized-directions/run.log",
+              "sha256": "ae248283c430f07361dda423bbf9e8a7fe96b8631906e66325288a6742ea7016"
+            },
+            {
+              "path": "verification/normalized-directions/axioms.log",
+              "sha256": "9c7b215f4e34fd6b40caf7d7f364ce5528a10ff003c06d94a563c7587f28c21b"
+            }
+          ],
+          "declarations": [
+            "SpectralCertificates.NormalizedDirections.coordinates_kernel",
+            "SpectralCertificates.NormalizedDirections.coordinates_surjective",
+            "SpectralCertificates.NormalizedDirections.exists_normalization",
+            "SpectralCertificates.NormalizedDirections.normalization_line_unique",
+            "SpectralCertificates.NormalizedDirections.directions_finite",
+            "SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids",
+            "SpectralCertificates.NormalizedDirections.lift_subspace",
+            "SpectralCertificates.NormalizedDirections.generator_budget_iff",
+            "SpectralCertificates.NormalizedDirections.inside_optimum",
+            "SpectralCertificates.NormalizedDirections.ambient_residue_counterexample"
+          ],
+          "statement_review": "Normalization treats zero pairings separately. Finiteness is used only for the finite-direction assertion. The result is an inside optimum; a global minimum needs a separately justified maximal equivalent hull. The ambient-reduction counterexample is retained.",
+          "blocker": null,
+          "checkpoint": {
+            "specification": "e88af6abdee225519eff0d42d2f0141c01d6e9f477fb8a01ccbb6f6fab79571a",
+            "evidence": {
+              "verification/normalized-directions/run.log": "ae248283c430f07361dda423bbf9e8a7fe96b8631906e66325288a6742ea7016",
+              "verification/normalized-directions/axioms.log": "9c7b215f4e34fd6b40caf7d7f364ce5528a10ff003c06d94a563c7587f28c21b"
+            },
+            "sources": {
+              "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+              "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+              "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+              "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+              "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+              "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+              "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+              "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+              "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+              "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+              "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+              "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+              "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+              "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+              "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+              "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+              "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+              "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+              "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+              "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+              "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+              "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+              "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+              "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+              "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+              "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+              "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+              "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+              "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+              "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+              "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+            },
+            "completion_review": "2862965490b3d7720b0c82085416dbe5a589c07f9a5c2a8513a71ac54306a365",
+            "deliverables": {
+              "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+              "docs/research/op_normalized_directions.md": "8d28f7ffbdbac42509162e9753f048790f17a2c8b2c940a8abf952c4749ffd47"
+            },
+            "declarations": {
+              "SpectralCertificates.NormalizedDirections.coordinates_kernel": "d75efd5d52ef1dc205f520a483dabd2500a870fbb89a0d4530a70814157dcd9c",
+              "SpectralCertificates.NormalizedDirections.coordinates_surjective": "2082667b8fd3a1c97f711bb8608b460a8f8ed116440d745c854afedd7a637173",
+              "SpectralCertificates.NormalizedDirections.exists_normalization": "edf5f407c89703145cbe40dbc4ebcf0aed9ed5a65de00a6efad360b962580357",
+              "SpectralCertificates.NormalizedDirections.normalization_line_unique": "e9b428f439d7305da5a463fbd04a4a0e0170c88be34b8bb33ab1e04254371e3a",
+              "SpectralCertificates.NormalizedDirections.directions_finite": "65ed4fa91f7cadbf24d2f26d33a5b7a6a2163211713a4633877da75a2a4add24",
+              "SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids": "1ab6b1428ab8f9966c3589fd3aaefcbfc6e34f6d18be1cd782ab123d4db032fb",
+              "SpectralCertificates.NormalizedDirections.lift_subspace": "15633f9dfcead8dea68ed0214053300ae2d1b57150bcfafc9c7c186ac9e4e686",
+              "SpectralCertificates.NormalizedDirections.generator_budget_iff": "258aa9fe5235401e97f73a07ae1d99d003d0f6387670e418e7066d45cdebdf16",
+              "SpectralCertificates.NormalizedDirections.inside_optimum": "e9fc0d1ace57c3dfa25b597d73fd1ff4ad750681bd984c1884d50cde42e32e14",
+              "SpectralCertificates.NormalizedDirections.ambient_residue_counterexample": "19deaeb20ac2734960d8d7140eef55464e1613ec7e97ba094ac97895c4100d86"
+            },
+            "dependencies": {
+              "op_rank_factorization": "d57ab806428bcae2639a5294d31f5bd89c4871856d45ddd375c588696cd1d591"
+            }
+          },
+          "recorded_at": "2026-12-01T07:25:01.607074+00:00"
+        }
+      ],
       "blocker": null,
-      "requires_new_declarations": true
+      "requires_new_declarations": true,
+      "summary": "Proved the intrinsic normalized-direction criterion, its projective invariance, and the exact minimum generator budget inside a finite free source.",
+      "checkpoint": {
+        "specification": "e88af6abdee225519eff0d42d2f0141c01d6e9f477fb8a01ccbb6f6fab79571a",
+        "evidence": {
+          "verification/normalized-directions/run.log": "ae248283c430f07361dda423bbf9e8a7fe96b8631906e66325288a6742ea7016",
+          "verification/normalized-directions/axioms.log": "9c7b215f4e34fd6b40caf7d7f364ce5528a10ff003c06d94a563c7587f28c21b"
+        },
+        "sources": {
+          "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+          "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+          "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+          "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+          "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+          "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+          "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+          "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+          "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+          "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+          "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+          "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+          "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+          "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+          "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+          "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+          "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+          "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+          "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+          "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+          "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+          "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+          "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+          "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+          "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+          "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+          "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+          "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+          "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+          "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+          "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+        },
+        "completion_review": "2862965490b3d7720b0c82085416dbe5a589c07f9a5c2a8513a71ac54306a365",
+        "deliverables": {
+          "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+          "docs/research/op_normalized_directions.md": "8d28f7ffbdbac42509162e9753f048790f17a2c8b2c940a8abf952c4749ffd47"
+        },
+        "declarations": {
+          "SpectralCertificates.NormalizedDirections.coordinates_kernel": "d75efd5d52ef1dc205f520a483dabd2500a870fbb89a0d4530a70814157dcd9c",
+          "SpectralCertificates.NormalizedDirections.coordinates_surjective": "2082667b8fd3a1c97f711bb8608b460a8f8ed116440d745c854afedd7a637173",
+          "SpectralCertificates.NormalizedDirections.exists_normalization": "edf5f407c89703145cbe40dbc4ebcf0aed9ed5a65de00a6efad360b962580357",
+          "SpectralCertificates.NormalizedDirections.normalization_line_unique": "e9b428f439d7305da5a463fbd04a4a0e0170c88be34b8bb33ab1e04254371e3a",
+          "SpectralCertificates.NormalizedDirections.directions_finite": "65ed4fa91f7cadbf24d2f26d33a5b7a6a2163211713a4633877da75a2a4add24",
+          "SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids": "1ab6b1428ab8f9966c3589fd3aaefcbfc6e34f6d18be1cd782ab123d4db032fb",
+          "SpectralCertificates.NormalizedDirections.lift_subspace": "15633f9dfcead8dea68ed0214053300ae2d1b57150bcfafc9c7c186ac9e4e686",
+          "SpectralCertificates.NormalizedDirections.generator_budget_iff": "258aa9fe5235401e97f73a07ae1d99d003d0f6387670e418e7066d45cdebdf16",
+          "SpectralCertificates.NormalizedDirections.inside_optimum": "e9fc0d1ace57c3dfa25b597d73fd1ff4ad750681bd984c1884d50cde42e32e14",
+          "SpectralCertificates.NormalizedDirections.ambient_residue_counterexample": "19deaeb20ac2734960d8d7140eef55464e1613ec7e97ba094ac97895c4100d86"
+        },
+        "dependencies": {
+          "op_rank_factorization": "d57ab806428bcae2639a5294d31f5bd89c4871856d45ddd375c588696cd1d591"
+        }
+      }
     },
     {
       "id": "op_residue_lifting",

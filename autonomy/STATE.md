@@ -2,7 +2,7 @@
 
 ## Current position
 
-12 of 20 required tasks have current evidence. The latest verified task is `op_residue_lifting`. The next task is `op_normalized_directions`.
+13 of 20 required tasks have current evidence. The latest verified task is `op_normalized_directions`. The next task is `obs_smith_count`.
 
 Work on `research/operator-observation` starts from public main at `40b196ca7e1fddf12b9b2406ef10e874c71c9b49`, which contains the required baseline `92c5680ffe010ec4654631b7dacca86b510c63b1`. The release verifier checked all 166 original files. The pinned Lean, Mathlib and SymPy versions are unchanged.
 
@@ -18,15 +18,16 @@ Work on `research/operator-observation` starts from public main at `40b196ca7e1f
 - **obs_tagged_basis**. Selected a basis of exactly the intrinsic rank from bounded chronological source tags and proved a two-sided seed and closure criterion for the span of submitted tags. [Record](records/obs_tagged_basis.json)
 - **obs_precision_quotient**. Identified all protected futures at each ideal with equality in the attained image quotient and proved reduced transitions, output, surjectivity, and minimality over all initial states. [Record](records/obs_precision_quotient.json)
 - **op_rank_factorization**. Proved that rank at most k is exactly rectangular factorization through k rows, including zero and padded factors. Converted finite PID trace and valuation separation to intrinsic rank tests and established hull saturation at the smaller matrix dimension. [Record](records/op_rank_factorization.json)
+- **op_normalized_directions**. Proved the intrinsic normalized-direction criterion, its projective invariance, and the exact minimum generator budget inside a finite free source. [Record](records/op_normalized_directions.json)
 - **op_residue_lifting**. Proved the residue annihilator criterion for full integral matrix uncertainty and supplied one common operator witness across all positive precisions. [Record](records/op_residue_lifting.json)
 - **op_optimal_alphabet**. Constructed an optimal shared-probe alphabet over every finite field and proved the matching dimension lower bound, including rectangular shapes and dependent probe rows. [Record](records/op_optimal_alphabet.json)
 
 ## Evidence and continuation
 
-The two factors are lifted together. The proof scales nonzero tests by a real pivot with minimum additive valuation and preserves the zero test. Its valuation-ring PID hypotheses do not require a finite residue field. A mod-four determinant obstruction rules out naive entrywise rank lifts.
+Normalization treats zero pairings separately. Finiteness is used only for the finite-direction assertion. The result is an inside optimum; a global minimum needs a separately justified maximal equivalent hull. The ambient-reduction counterexample is retained.
 
-The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/residue-lifting/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
+The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/normalized-directions/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
 
-Return to the intrinsic direction criterion and the Smith count, then combine the independently proved alphabet construction and valuation transfer with the actual switching semantics.
+Compare the precision quotient with its Smith chart and apply the full-lattice result in actual independent switching contexts.
 
 Run `python tools/research.py check` and `python tools/research.py next` for the live task and its criteria. The four optional frontiers remain separately scheduled.

@@ -1568,7 +1568,107 @@ SpectralCertificates.ResidueLifting.one_witness_all_precisions.{u_1, u_2, u_3, u
 SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample :
   2 * 2 = 0 ∧ ∀ (a b c d : ℤ), (2 + 4 * a) * (2 + 4 * d) - 4 * b * (4 * c) ≠ 0
 'SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample' depends on axioms: [propext, Quot.sound]
-Kernel replay passed for 1128 project declarations over the pinned Mathlib.
+SpectralCertificates.NormalizedDirections.coordinates_kernel.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
+  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M) :
+  LinearMap.ker (SpectralCertificates.NormalizedDirections.reduceCoordinates v B) =
+    IsLocalRing.maximalIdeal ↥v.valuationSubring • ⊤
+'SpectralCertificates.NormalizedDirections.coordinates_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.NormalizedDirections.coordinates_surjective.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
+  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M) :
+  Function.Surjective ⇑(SpectralCertificates.NormalizedDirections.reduceCoordinates v B)
+'SpectralCertificates.NormalizedDirections.coordinates_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.NormalizedDirections.exists_normalization.{u_1, u_2, u_5} {K : Type u_1} {Γ : Type u_2}
+  {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) [Fintype m] (p : m → K)
+  (hp : ∃ j, p j ≠ 0) :
+  ∃ c d, SpectralCertificates.NormalizedDirections.Normalizes v p c d ∧ ∃ j, c = p j ∧ ∀ (i : m), v (p i) ≤ v c
+'SpectralCertificates.NormalizedDirections.exists_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.NormalizedDirections.normalization_line_unique.{u_1, u_2, u_5} {K : Type u_1} {Γ : Type u_2}
+  {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) [Fintype m] (p : m → K) {c c' : K}
+  {d d' : m → ↥v.valuationSubring} (hn : SpectralCertificates.NormalizedDirections.Normalizes v p c d)
+  (hn' : SpectralCertificates.NormalizedDirections.Normalizes v p c' d') :
+  Submodule.span (IsLocalRing.ResidueField ↥v.valuationSubring)
+      {SpectralCertificates.NormalizedDirections.dualRow (⇑(IsLocalRing.residue ↥v.valuationSubring) ∘ d)} =
+    Submodule.span (IsLocalRing.ResidueField ↥v.valuationSubring)
+      {SpectralCertificates.NormalizedDirections.dualRow (⇑(IsLocalRing.residue ↥v.valuationSubring) ∘ d')}
+'SpectralCertificates.NormalizedDirections.normalization_line_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.NormalizedDirections.directions_finite.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
+  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M) [Fintype a]
+  [Fintype b] (k : Type u_6) [Fintype k] [Finite (IsLocalRing.ResidueField ↥v.valuationSubring)] :
+  (SpectralCertificates.NormalizedDirections.directions v B k).Finite
+'SpectralCertificates.NormalizedDirections.directions_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1}
+  {Γ : Type u_2} {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ]
+  (v : Valuation K Γ) {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m]
+  (B : Basis m ↥v.valuationSubring ↥M) [Fintype a] [Fintype b] (k : Type u_6) [Fintype k]
+  [IsPrincipalIdealRing ↥v.valuationSubring] (N : Submodule ↥v.valuationSubring ↥M) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (Submodule.map M.subtype N) M ↔
+    SpectralCertificates.NormalizedDirections.Avoids v B k
+      (SpectralCertificates.NormalizedDirections.intrinsicResidue v B N)
+'SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.NormalizedDirections.lift_subspace.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
+  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M)
+  (U : Submodule (IsLocalRing.ResidueField ↥v.valuationSubring) (m → IsLocalRing.ResidueField ↥v.valuationSubring)) :
+  ∃ g,
+    SpectralCertificates.NormalizedDirections.intrinsicResidue v B
+        (Submodule.span (↥v.valuationSubring) (Set.range g)) =
+      U
+'SpectralCertificates.NormalizedDirections.lift_subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.NormalizedDirections.generator_budget_iff.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1}
+  {Γ : Type u_2} {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ]
+  (v : Valuation K Γ) {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m]
+  (B : Basis m ↥v.valuationSubring ↥M) [Fintype a] [Fintype b] (k : Type u_6) [Fintype k]
+  [IsPrincipalIdealRing ↥v.valuationSubring] (t : ℕ) :
+  (∃ n ≤ t,
+      ∃ g,
+        SpectralCertificates.Compression.ModuleProbeEquiv k
+          (Submodule.map M.subtype (Submodule.span (↥v.valuationSubring) (Set.range g))) M) ↔
+    ∃ U,
+      Module.finrank (IsLocalRing.ResidueField ↥v.valuationSubring) ↥U ≤ t ∧
+        SpectralCertificates.NormalizedDirections.Avoids v B k U
+'SpectralCertificates.NormalizedDirections.generator_budget_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.NormalizedDirections.inside_optimum.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
+  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M) [Fintype a]
+  [Fintype b] (k : Type u_6) [Fintype k] [IsPrincipalIdealRing ↥v.valuationSubring] (t : ℕ) :
+  (∃ n ≤ t,
+      ∃ g,
+        SpectralCertificates.Compression.ModuleProbeEquiv k
+          (Submodule.map M.subtype (Submodule.span (↥v.valuationSubring) (Set.range g))) M) ↔
+    Fintype.card m - SpectralCertificates.NormalizedDirections.maxFreeDimension v B k ≤ t
+'SpectralCertificates.NormalizedDirections.inside_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.NormalizedDirections.ambient_residue_counterexample.{u_1, u_2} {K : Type u_1} {Γ : Type u_2}
+  [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) (π : ↥v.valuationSubring) (hπ : π ≠ 0)
+  (hResidue : (IsLocalRing.residue ↥v.valuationSubring) π = 0) :
+  (∀ (r : ↥v.valuationSubring),
+      (IsLocalRing.residue ↥v.valuationSubring) (r * π) = 0 ∧
+        (IsLocalRing.residue ↥v.valuationSubring) (r * π ^ 2) = 0) ∧
+    let A := fun r x x => (algebraMap (↥v.valuationSubring) K) r;
+    ¬SpectralCertificates.Compression.ModuleProbeEquiv (Fin 1) (Submodule.span ↥v.valuationSubring {A (π ^ 2)})
+        (Submodule.span ↥v.valuationSubring {A π})
+'SpectralCertificates.NormalizedDirections.ambient_residue_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay passed for 1180 project declarations over the pinned Mathlib.
+project-deps SpectralCertificates.NormalizedDirections.termO._@.SpectralCertificates.NormalizedDirections._hyg.42 []
+project-deps SpectralCertificates.NormalizedDirections.termι._@.SpectralCertificates.NormalizedDirections._hyg.1148 []
+project-deps SpectralCertificates.NormalizedDirections.termκ._@.SpectralCertificates.NormalizedDirections._hyg.241 []
+project-deps SpectralCertificates.NormalizedDirections.termρ._@.SpectralCertificates.NormalizedDirections._hyg.696 []
 project-deps SpectralCertificates.ResidueLifting.termO._@.SpectralCertificates.ResidueLifting._hyg.426 []
 project-deps SpectralCertificates.ResidueLifting.termO._@.SpectralCertificates.ResidueLifting._hyg.2387 []
 project-deps SpectralCertificates.ResidueLifting.termι._@.SpectralCertificates.ResidueLifting._hyg.1664 []
@@ -2417,6 +2517,97 @@ project-deps SpectralCertificates.Horizon.top_of_plateau [SpectralCertificates.r
  SpectralCertificates.Horizon.step_mem,
  SpectralCertificates.Horizon.wordValues]
 project-deps SpectralCertificates.Horizon.wordValues [SpectralCertificates.run]
+project-deps SpectralCertificates.NormalizedDirections.Avoids [SpectralCertificates.NormalizedDirections.directions,
+ SpectralCertificates.NormalizedDirections.directions._proof_9,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
+project-deps SpectralCertificates.NormalizedDirections.FreeDimension [SpectralCertificates.NormalizedDirections.directions,
+ SpectralCertificates.NormalizedDirections.directions._proof_9,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
+project-deps SpectralCertificates.NormalizedDirections.Normalizes [SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1]
+project-deps SpectralCertificates.NormalizedDirections._aux_SpectralCertificates_NormalizedDirections___macroRules_SpectralCertificates_NormalizedDirections_termO_1 []
+project-deps SpectralCertificates.NormalizedDirections._aux_SpectralCertificates_NormalizedDirections___macroRules_SpectralCertificates_NormalizedDirections_termι_1 []
+project-deps SpectralCertificates.NormalizedDirections._aux_SpectralCertificates_NormalizedDirections___macroRules_SpectralCertificates_NormalizedDirections_termκ_1 []
+project-deps SpectralCertificates.NormalizedDirections._aux_SpectralCertificates_NormalizedDirections___macroRules_SpectralCertificates_NormalizedDirections_termρ_1 []
+project-deps SpectralCertificates.NormalizedDirections._aux_SpectralCertificates_NormalizedDirections___unexpand_IsLocalRing_ResidueField_1 []
+project-deps SpectralCertificates.NormalizedDirections._aux_SpectralCertificates_NormalizedDirections___unexpand_IsLocalRing_residue_1 []
+project-deps SpectralCertificates.NormalizedDirections._aux_SpectralCertificates_NormalizedDirections___unexpand_algebraMap_1 []
+project-deps SpectralCertificates.NormalizedDirections.ambient_residue_counterexample [SpectralCertificates.Compression.ModuleProbeEquiv]
+project-deps SpectralCertificates.NormalizedDirections.coefficients [SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1]
+project-deps SpectralCertificates.NormalizedDirections.coordinates_kernel [SpectralCertificates.NormalizedDirections.reduceCoordinates]
+project-deps SpectralCertificates.NormalizedDirections.coordinates_surjective [SpectralCertificates.NormalizedDirections.reduceCoordinates]
+project-deps SpectralCertificates.NormalizedDirections.directions [SpectralCertificates.NormalizedDirections.Normalizes,
+ SpectralCertificates.NormalizedDirections.coefficients,
+ SpectralCertificates.NormalizedDirections.dualRow,
+ SpectralCertificates.NormalizedDirections.directions._proof_10,
+ SpectralCertificates.NormalizedDirections.directions._proof_9,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
+project-deps SpectralCertificates.NormalizedDirections.directions_finite [SpectralCertificates.NormalizedDirections.directions]
+project-deps SpectralCertificates.NormalizedDirections.dualRow [SpectralCertificates.NormalizedDirections.dualRow._proof_7,
+ SpectralCertificates.NormalizedDirections.dualRow._proof_8]
+project-deps SpectralCertificates.NormalizedDirections.exists_normalization [SpectralCertificates.NormalizedDirections.Normalizes,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1]
+project-deps SpectralCertificates.NormalizedDirections.generator_budget_iff [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.NormalizedDirections.Avoids,
+ SpectralCertificates.NormalizedDirections.intrinsicResidue,
+ SpectralCertificates.NormalizedDirections.lift_subspace,
+ SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates,
+ _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.residue_span]
+project-deps SpectralCertificates.NormalizedDirections.inside_optimum [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.NormalizedDirections.Avoids,
+ SpectralCertificates.NormalizedDirections.FreeDimension,
+ SpectralCertificates.NormalizedDirections.directions,
+ SpectralCertificates.NormalizedDirections.generator_budget_iff,
+ SpectralCertificates.NormalizedDirections.maxFreeDimension,
+ _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.directions_ne_bot,
+ SpectralCertificates.NormalizedDirections.directions._proof_9,
+ SpectralCertificates.NormalizedDirections.inside_optimum._proof_11,
+ SpectralCertificates.NormalizedDirections.inside_optimum._proof_12,
+ SpectralCertificates.NormalizedDirections.inside_optimum._proof_13,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
+project-deps SpectralCertificates.NormalizedDirections.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates []
+project-deps SpectralCertificates.NormalizedDirections.intrinsicResidue [SpectralCertificates.NormalizedDirections.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates,
+ SpectralCertificates.NormalizedDirections.intrinsicResidue._proof_6,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
+project-deps SpectralCertificates.NormalizedDirections.lift_subspace [SpectralCertificates.NormalizedDirections.coordinates_surjective,
+ SpectralCertificates.NormalizedDirections.intrinsicResidue,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates,
+ _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.residue_span,
+ SpectralCertificates.NormalizedDirections.lift_subspace._proof_11]
+project-deps SpectralCertificates.NormalizedDirections.maxFreeDimension [SpectralCertificates.NormalizedDirections.FreeDimension,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1]
+project-deps SpectralCertificates.NormalizedDirections.normalization_line_unique [SpectralCertificates.NormalizedDirections.Normalizes,
+ SpectralCertificates.NormalizedDirections.dualRow,
+ _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.normalization_line_le]
+project-deps SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids [SpectralCertificates.Compression.ModuleProbeEquiv,
+ SpectralCertificates.NormalizedDirections.Avoids,
+ SpectralCertificates.NormalizedDirections.Normalizes,
+ SpectralCertificates.NormalizedDirections.coefficients,
+ SpectralCertificates.NormalizedDirections.directions,
+ SpectralCertificates.NormalizedDirections.dualRow,
+ SpectralCertificates.NormalizedDirections.exists_normalization,
+ SpectralCertificates.NormalizedDirections.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates,
+ SpectralCertificates.NormalizedDirections.intrinsicResidue,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates,
+ SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images,
+ _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.pairing_in_coordinates,
+ _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.pairing_normalized,
+ _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.residue_eval,
+ SpectralCertificates.NormalizedDirections.directions._proof_10,
+ SpectralCertificates.NormalizedDirections.directions._proof_9,
+ SpectralCertificates.NormalizedDirections.intrinsicResidue._proof_6,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
+project-deps SpectralCertificates.NormalizedDirections.reduceCoordinates [SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_3,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_4,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_5]
 project-deps SpectralCertificates.ObservableSpan.AgreesModulo []
 project-deps SpectralCertificates.ObservableSpan.agreementModule [SpectralCertificates.ObservableSpan.detectorEval,
  SpectralCertificates.ObservableSpan.agreementModule._proof_4,
@@ -3866,6 +4057,35 @@ project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertifica
  SpectralCertificates.FiniteFieldProbes.extension_finrank,
  SpectralCertificates.FiniteFieldProbes.parameters]
 project-deps _private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored [SpectralCertificates.RankTests.rank_le_iff_factor]
+project-deps _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.directions_ne_bot [SpectralCertificates.NormalizedDirections.Normalizes,
+ SpectralCertificates.NormalizedDirections.coefficients,
+ SpectralCertificates.NormalizedDirections.directions,
+ SpectralCertificates.NormalizedDirections.dualRow,
+ SpectralCertificates.NormalizedDirections.directions._proof_10,
+ SpectralCertificates.NormalizedDirections.directions._proof_9,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
+project-deps _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.normalization_line_le [SpectralCertificates.NormalizedDirections.Normalizes,
+ SpectralCertificates.NormalizedDirections.dualRow,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1]
+project-deps _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.pairing_in_coordinates [SpectralCertificates.NormalizedDirections.coefficients,
+ SpectralCertificates.Separation.traceFunctional]
+project-deps _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.pairing_normalized [SpectralCertificates.NormalizedDirections.Normalizes,
+ SpectralCertificates.NormalizedDirections.coefficients,
+ SpectralCertificates.NormalizedDirections.dualRow,
+ _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.pairing_in_coordinates,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1]
+project-deps _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.residue_eval [SpectralCertificates.NormalizedDirections.dualRow,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_3]
+project-deps _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.residue_span [SpectralCertificates.NormalizedDirections.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates,
+ SpectralCertificates.NormalizedDirections.intrinsicResidue,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates,
+ SpectralCertificates.NormalizedDirections.intrinsicResidue._proof_6,
+ SpectralCertificates.NormalizedDirections.intrinsicResidue.eq_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number [_private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number.match_1]
 project-deps _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.numbers [SpectralCertificates.CorpusReplay.fields,
  _private.SpectralCertificates.ResearchMacroReplay.0.SpectralCertificates.ResearchMacroReplay.number]
@@ -4595,6 +4815,33 @@ project-deps SpectralCertificates.Horizon.field_horizon._proof_1 []
 project-deps SpectralCertificates.Horizon.field_horizon._proof_2 []
 project-deps SpectralCertificates.Horizon.layer.eq_1 [SpectralCertificates.Horizon.layer,
  SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.NormalizedDirections.directions._proof_10 [SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
+project-deps SpectralCertificates.NormalizedDirections.directions._proof_9 [SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
+project-deps SpectralCertificates.NormalizedDirections.dualRow._proof_7 []
+project-deps SpectralCertificates.NormalizedDirections.dualRow._proof_8 []
+project-deps SpectralCertificates.NormalizedDirections.inside_optimum._proof_11 []
+project-deps SpectralCertificates.NormalizedDirections.inside_optimum._proof_12 [SpectralCertificates.NormalizedDirections.maxFreeDimension]
+project-deps SpectralCertificates.NormalizedDirections.inside_optimum._proof_13 [SpectralCertificates.NormalizedDirections.maxFreeDimension,
+ SpectralCertificates.NormalizedDirections.directions._proof_9,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
+project-deps SpectralCertificates.NormalizedDirections.intrinsicResidue._proof_6 [SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
+project-deps SpectralCertificates.NormalizedDirections.intrinsicResidue.eq_1 [SpectralCertificates.NormalizedDirections.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates,
+ SpectralCertificates.NormalizedDirections.intrinsicResidue,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates,
+ SpectralCertificates.NormalizedDirections.intrinsicResidue._proof_6,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2]
+project-deps SpectralCertificates.NormalizedDirections.lift_subspace._proof_11 []
+project-deps SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1 []
+project-deps SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2 [SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1]
+project-deps SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_3 [SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1]
+project-deps SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_4 [SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_3]
+project-deps SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_5 [SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2,
+ SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_3]
 project-deps SpectralCertificates.ObservableSpan.AgreesModulo.eq_1 [SpectralCertificates.ObservableSpan.AgreesModulo]
 project-deps SpectralCertificates.ObservableSpan.agreementModule._proof_4 [SpectralCertificates.ObservableSpan.detectorEval._proof_1]
 project-deps SpectralCertificates.ObservableSpan.agreesModulo_zero._proof_5 []

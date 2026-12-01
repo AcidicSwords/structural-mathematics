@@ -77,7 +77,7 @@
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 1128,
+  "kernel_replayed_library_declarations": 1180,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -88,7 +88,7 @@
   ],
   "reviewed_files": {
     "docs/contract_scope.json": "68f959513d5030a4f30842d825276b01946b37fa968b048076673df76256d622",
-    "docs/proof_reviews.json": "f20f91a3382c57225d344fc2ae333264fee3580f1c1114e40c1d3aa47cbf7e38",
+    "docs/proof_reviews.json": "df062e0b053507fd0bd175dd64341fef679e7a9da1fb6c24c885adf1511c61ca",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
     "evidence/corpus/mod8.request": "8c9a32a22d8d908233a1fc0fbd4b191f4ec44c563ec076a600ee69476ba2808a",
@@ -97,7 +97,7 @@
     "evidence/research_calculus_results.json": "25b638c8377937450fe0c18131a5e178345b7d08a9590409c05bf535d17730b8",
     "evidence/research_macro.co03": "417eba95a46674496a015b570ab1a5e4cc0d6046b3badabdf2e948941294c80a",
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
-    "formal/Audit.lean": "97d7d9f1e407f1bf73793b96a6487f7348674ce1a21799105d0134320a6dd2c6",
+    "formal/Audit.lean": "af2a32e7b4d8367667480d030cd3d81fe0c8f3ff96557403de80dc40d157ba4f",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
     "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
@@ -112,6 +112,7 @@
     "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
     "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
     "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+    "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
     "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
     "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
     "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
@@ -127,7 +128,7 @@
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "48ae27d815ee773679e4ab46bbc14ecc2a7d7ab05fa539dfbb40bb0ab5324419",
+    "formal/SpectralCertificates/Workbench.lean": "92da5faa20cbe8a72bf513f19f179297ad74f78e243132c8e876eab246eefe2b",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1511,6 +1512,17 @@
         "verification/residue-lifting/axioms.log"
       ],
       "boundaries": "The two factors are lifted together. The proof scales nonzero tests by a real pivot with minimum additive valuation and preserves the zero test. Its valuation-ring PID hypotheses do not require a finite residue field. A mod-four determinant obstruction rules out naive entrywise rank lifts."
+    },
+    "NormalizedDirections": {
+      "coverage": "Proved the intrinsic normalized-direction criterion, its projective invariance, and the exact minimum generator budget inside a finite free source.",
+      "implementation": [
+        "formal/SpectralCertificates/NormalizedDirections.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/op_normalized_directions.md",
+        "verification/normalized-directions/axioms.log"
+      ],
+      "boundaries": "Normalization treats zero pairings separately. Finiteness is used only for the finite-direction assertion. The result is an inside optimum; a global minimum needs a separately justified maximal equivalent hull. The ambient-reduction counterexample is retained."
     }
   },
   "declarations": [
@@ -8505,6 +8517,278 @@
       ],
       "project_dependencies": [
         "SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.NormalizedDirections.coordinates_kernel",
+      "contract_ids": [
+        "OC.01",
+        "FI.05"
+      ],
+      "group": "NormalizedDirections",
+      "file": "formal/SpectralCertificates/NormalizedDirections.lean",
+      "lines": [
+        36,
+        48
+      ],
+      "statement_review": "The kernel of basis-coordinate reduction is the maximal ideal times the intrinsic source module.",
+      "elaborated_type": "SpectralCertificates.NormalizedDirections.coordinates_kernel.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}\n  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)\n  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M) :\n  LinearMap.ker (SpectralCertificates.NormalizedDirections.reduceCoordinates v B) =\n    IsLocalRing.maximalIdeal ↥v.valuationSubring • ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.NormalizedDirections.reduceCoordinates"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.NormalizedDirections.coordinates_surjective",
+      "contract_ids": [
+        "OC.01",
+        "FI.05"
+      ],
+      "group": "NormalizedDirections",
+      "file": "formal/SpectralCertificates/NormalizedDirections.lean",
+      "lines": [
+        50,
+        56
+      ],
+      "statement_review": "Every intrinsic residue-coordinate vector lifts to an operator in the source module.",
+      "elaborated_type": "SpectralCertificates.NormalizedDirections.coordinates_surjective.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}\n  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)\n  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M) :\n  Function.Surjective ⇑(SpectralCertificates.NormalizedDirections.reduceCoordinates v B)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.NormalizedDirections.reduceCoordinates"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.NormalizedDirections.exists_normalization",
+      "contract_ids": [
+        "OC.01",
+        "FI.05"
+      ],
+      "group": "NormalizedDirections",
+      "file": "formal/SpectralCertificates/NormalizedDirections.lean",
+      "lines": [
+        74,
+        91
+      ],
+      "statement_review": "For a nonzero pairing vector, one of its actual basis pairings supplies a normalizing scalar and primitive integral coordinate vector.",
+      "elaborated_type": "SpectralCertificates.NormalizedDirections.exists_normalization.{u_1, u_2, u_5} {K : Type u_1} {Γ : Type u_2}\n  {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) [Fintype m] (p : m → K)\n  (hp : ∃ j, p j ≠ 0) :\n  ∃ c d, SpectralCertificates.NormalizedDirections.Normalizes v p c d ∧ ∃ j, c = p j ∧ ∀ (i : m), v (p i) ≤ v c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.NormalizedDirections.Normalizes",
+        "SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.NormalizedDirections.normalization_line_unique",
+      "contract_ids": [
+        "OC.01",
+        "FI.05"
+      ],
+      "group": "NormalizedDirections",
+      "file": "formal/SpectralCertificates/NormalizedDirections.lean",
+      "lines": [
+        121,
+        124
+      ],
+      "statement_review": "Two primitive normalizations of the same nonzero pairing define the same projective residue line.",
+      "elaborated_type": "SpectralCertificates.NormalizedDirections.normalization_line_unique.{u_1, u_2, u_5} {K : Type u_1} {Γ : Type u_2}\n  {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) [Fintype m] (p : m → K) {c c' : K}\n  {d d' : m → ↥v.valuationSubring} (hn : SpectralCertificates.NormalizedDirections.Normalizes v p c d)\n  (hn' : SpectralCertificates.NormalizedDirections.Normalizes v p c' d') :\n  Submodule.span (IsLocalRing.ResidueField ↥v.valuationSubring)\n      {SpectralCertificates.NormalizedDirections.dualRow (⇑(IsLocalRing.residue ↥v.valuationSubring) ∘ d)} =\n    Submodule.span (IsLocalRing.ResidueField ↥v.valuationSubring)\n      {SpectralCertificates.NormalizedDirections.dualRow (⇑(IsLocalRing.residue ↥v.valuationSubring) ∘ d')}",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.NormalizedDirections.Normalizes",
+        "SpectralCertificates.NormalizedDirections.dualRow",
+        "_private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.normalization_line_le"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.NormalizedDirections.directions_finite",
+      "contract_ids": [
+        "OC.01",
+        "FI.05"
+      ],
+      "group": "NormalizedDirections",
+      "file": "formal/SpectralCertificates/NormalizedDirections.lean",
+      "lines": [
+        139,
+        148
+      ],
+      "statement_review": "Over a finite residue field the set of normalized directions in the finite coordinate system is finite.",
+      "elaborated_type": "SpectralCertificates.NormalizedDirections.directions_finite.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1} {Γ : Type u_2}\n  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)\n  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M) [Fintype a]\n  [Fintype b] (k : Type u_6) [Fintype k] [Finite (IsLocalRing.ResidueField ↥v.valuationSubring)] :\n  (SpectralCertificates.NormalizedDirections.directions v B k).Finite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.NormalizedDirections.directions"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids",
+      "contract_ids": [
+        "OC.01",
+        "FI.05"
+      ],
+      "group": "NormalizedDirections",
+      "file": "formal/SpectralCertificates/NormalizedDirections.lean",
+      "lines": [
+        184,
+        240
+      ],
+      "statement_review": "For an inside source submodule, probe equivalence holds precisely when its intrinsic-residue annihilator avoids all normalized nonzero test directions.",
+      "elaborated_type": "SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1}\n  {Γ : Type u_2} {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ]\n  (v : Valuation K Γ) {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m]\n  (B : Basis m ↥v.valuationSubring ↥M) [Fintype a] [Fintype b] (k : Type u_6) [Fintype k]\n  [IsPrincipalIdealRing ↥v.valuationSubring] (N : Submodule ↥v.valuationSubring ↥M) :\n  SpectralCertificates.Compression.ModuleProbeEquiv k (Submodule.map M.subtype N) M ↔\n    SpectralCertificates.NormalizedDirections.Avoids v B k\n      (SpectralCertificates.NormalizedDirections.intrinsicResidue v B N)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.NormalizedDirections.Avoids",
+        "SpectralCertificates.NormalizedDirections.Normalizes",
+        "SpectralCertificates.NormalizedDirections.coefficients",
+        "SpectralCertificates.NormalizedDirections.directions",
+        "SpectralCertificates.NormalizedDirections.dualRow",
+        "SpectralCertificates.NormalizedDirections.exists_normalization",
+        "SpectralCertificates.NormalizedDirections.instRingHomSurjectiveSubtypeMemValuationSubringValuationSubringResidueFieldResidue_spectralCertificates",
+        "SpectralCertificates.NormalizedDirections.intrinsicResidue",
+        "SpectralCertificates.NormalizedDirections.reduceCoordinates",
+        "SpectralCertificates.RankTests.probeEquiv_iff_rank_trace_images",
+        "_private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.pairing_in_coordinates",
+        "_private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.pairing_normalized",
+        "_private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.residue_eval",
+        "SpectralCertificates.NormalizedDirections.directions._proof_10",
+        "SpectralCertificates.NormalizedDirections.directions._proof_9",
+        "SpectralCertificates.NormalizedDirections.intrinsicResidue._proof_6",
+        "SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_1",
+        "SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.NormalizedDirections.lift_subspace",
+      "contract_ids": [
+        "OC.01",
+        "FI.05"
+      ],
+      "group": "NormalizedDirections",
+      "file": "formal/SpectralCertificates/NormalizedDirections.lean",
+      "lines": [
+        254,
+        265
+      ],
+      "statement_review": "Each intrinsic-residue subspace is attained by an inside submodule with an integral generating family of its dimension.",
+      "elaborated_type": "SpectralCertificates.NormalizedDirections.lift_subspace.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}\n  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)\n  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M)\n  (U : Submodule (IsLocalRing.ResidueField ↥v.valuationSubring) (m → IsLocalRing.ResidueField ↥v.valuationSubring)) :\n  ∃ g,\n    SpectralCertificates.NormalizedDirections.intrinsicResidue v B\n        (Submodule.span (↥v.valuationSubring) (Set.range g)) =\n      U",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.NormalizedDirections.coordinates_surjective",
+        "SpectralCertificates.NormalizedDirections.intrinsicResidue",
+        "SpectralCertificates.NormalizedDirections.reduceCoordinates",
+        "_private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.residue_span",
+        "SpectralCertificates.NormalizedDirections.lift_subspace._proof_11"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.NormalizedDirections.generator_budget_iff",
+      "contract_ids": [
+        "OC.01",
+        "FI.05"
+      ],
+      "group": "NormalizedDirections",
+      "file": "formal/SpectralCertificates/NormalizedDirections.lean",
+      "lines": [
+        269,
+        285
+      ],
+      "statement_review": "An inside representative satisfies the generator budget exactly when there is a sufficiently small admissible intrinsic residue subspace.",
+      "elaborated_type": "SpectralCertificates.NormalizedDirections.generator_budget_iff.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1}\n  {Γ : Type u_2} {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ]\n  (v : Valuation K Γ) {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m]\n  (B : Basis m ↥v.valuationSubring ↥M) [Fintype a] [Fintype b] (k : Type u_6) [Fintype k]\n  [IsPrincipalIdealRing ↥v.valuationSubring] (t : ℕ) :\n  (∃ n ≤ t,\n      ∃ g,\n        SpectralCertificates.Compression.ModuleProbeEquiv k\n          (Submodule.map M.subtype (Submodule.span (↥v.valuationSubring) (Set.range g))) M) ↔\n    ∃ U,\n      Module.finrank (IsLocalRing.ResidueField ↥v.valuationSubring) ↥U ≤ t ∧\n        SpectralCertificates.NormalizedDirections.Avoids v B k U",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.NormalizedDirections.Avoids",
+        "SpectralCertificates.NormalizedDirections.intrinsicResidue",
+        "SpectralCertificates.NormalizedDirections.lift_subspace",
+        "SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids",
+        "SpectralCertificates.NormalizedDirections.reduceCoordinates",
+        "_private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.residue_span"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.NormalizedDirections.inside_optimum",
+      "contract_ids": [
+        "OC.01",
+        "FI.05"
+      ],
+      "group": "NormalizedDirections",
+      "file": "formal/SpectralCertificates/NormalizedDirections.lean",
+      "lines": [
+        312,
+        346
+      ],
+      "statement_review": "The attainable inside generator budget is exactly bounded below by the source dimension minus the largest dimension of a subspace avoiding the normalized directions.",
+      "elaborated_type": "SpectralCertificates.NormalizedDirections.inside_optimum.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1} {Γ : Type u_2}\n  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)\n  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M) [Fintype a]\n  [Fintype b] (k : Type u_6) [Fintype k] [IsPrincipalIdealRing ↥v.valuationSubring] (t : ℕ) :\n  (∃ n ≤ t,\n      ∃ g,\n        SpectralCertificates.Compression.ModuleProbeEquiv k\n          (Submodule.map M.subtype (Submodule.span (↥v.valuationSubring) (Set.range g))) M) ↔\n    Fintype.card m - SpectralCertificates.NormalizedDirections.maxFreeDimension v B k ≤ t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv",
+        "SpectralCertificates.NormalizedDirections.Avoids",
+        "SpectralCertificates.NormalizedDirections.FreeDimension",
+        "SpectralCertificates.NormalizedDirections.directions",
+        "SpectralCertificates.NormalizedDirections.generator_budget_iff",
+        "SpectralCertificates.NormalizedDirections.maxFreeDimension",
+        "_private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.directions_ne_bot",
+        "SpectralCertificates.NormalizedDirections.directions._proof_9",
+        "SpectralCertificates.NormalizedDirections.inside_optimum._proof_11",
+        "SpectralCertificates.NormalizedDirections.inside_optimum._proof_12",
+        "SpectralCertificates.NormalizedDirections.inside_optimum._proof_13",
+        "SpectralCertificates.NormalizedDirections.reduceCoordinates._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.NormalizedDirections.ambient_residue_counterexample",
+      "contract_ids": [
+        "OC.01",
+        "FI.05"
+      ],
+      "group": "NormalizedDirections",
+      "file": "formal/SpectralCertificates/NormalizedDirections.lean",
+      "lines": [
+        353,
+        374
+      ],
+      "statement_review": "The scalar modules generated by π and π² can have zero ambient residues and still have different field probe images.",
+      "elaborated_type": "SpectralCertificates.NormalizedDirections.ambient_residue_counterexample.{u_1, u_2} {K : Type u_1} {Γ : Type u_2}\n  [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) (π : ↥v.valuationSubring) (hπ : π ≠ 0)\n  (hResidue : (IsLocalRing.residue ↥v.valuationSubring) π = 0) :\n  (∀ (r : ↥v.valuationSubring),\n      (IsLocalRing.residue ↥v.valuationSubring) (r * π) = 0 ∧\n        (IsLocalRing.residue ↥v.valuationSubring) (r * π ^ 2) = 0) ∧\n    let A := fun r x x => (algebraMap (↥v.valuationSubring) K) r;\n    ¬SpectralCertificates.Compression.ModuleProbeEquiv (Fin 1) (Submodule.span ↥v.valuationSubring {A (π ^ 2)})\n        (Submodule.span ↥v.valuationSubring {A π})",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.Compression.ModuleProbeEquiv"
       ]
     },
     {

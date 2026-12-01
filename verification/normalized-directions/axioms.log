@@ -1,0 +1,105 @@
+SpectralCertificates.NormalizedDirections.coordinates_kernel.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
+  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M) :
+  LinearMap.ker (SpectralCertificates.NormalizedDirections.reduceCoordinates v B) =
+    IsLocalRing.maximalIdeal ↥v.valuationSubring • ⊤
+'SpectralCertificates.NormalizedDirections.coordinates_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.NormalizedDirections.coordinates_surjective.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
+  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M) :
+  Function.Surjective ⇑(SpectralCertificates.NormalizedDirections.reduceCoordinates v B)
+'SpectralCertificates.NormalizedDirections.coordinates_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.NormalizedDirections.exists_normalization.{u_1, u_2, u_5} {K : Type u_1} {Γ : Type u_2}
+  {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) [Fintype m] (p : m → K)
+  (hp : ∃ j, p j ≠ 0) :
+  ∃ c d, SpectralCertificates.NormalizedDirections.Normalizes v p c d ∧ ∃ j, c = p j ∧ ∀ (i : m), v (p i) ≤ v c
+'SpectralCertificates.NormalizedDirections.exists_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.NormalizedDirections.normalization_line_unique.{u_1, u_2, u_5} {K : Type u_1} {Γ : Type u_2}
+  {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) [Fintype m] (p : m → K) {c c' : K}
+  {d d' : m → ↥v.valuationSubring} (hn : SpectralCertificates.NormalizedDirections.Normalizes v p c d)
+  (hn' : SpectralCertificates.NormalizedDirections.Normalizes v p c' d') :
+  Submodule.span (IsLocalRing.ResidueField ↥v.valuationSubring)
+      {SpectralCertificates.NormalizedDirections.dualRow (⇑(IsLocalRing.residue ↥v.valuationSubring) ∘ d)} =
+    Submodule.span (IsLocalRing.ResidueField ↥v.valuationSubring)
+      {SpectralCertificates.NormalizedDirections.dualRow (⇑(IsLocalRing.residue ↥v.valuationSubring) ∘ d')}
+'SpectralCertificates.NormalizedDirections.normalization_line_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.NormalizedDirections.directions_finite.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
+  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M) [Fintype a]
+  [Fintype b] (k : Type u_6) [Fintype k] [Finite (IsLocalRing.ResidueField ↥v.valuationSubring)] :
+  (SpectralCertificates.NormalizedDirections.directions v B k).Finite
+'SpectralCertificates.NormalizedDirections.directions_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1}
+  {Γ : Type u_2} {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ]
+  (v : Valuation K Γ) {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m]
+  (B : Basis m ↥v.valuationSubring ↥M) [Fintype a] [Fintype b] (k : Type u_6) [Fintype k]
+  [IsPrincipalIdealRing ↥v.valuationSubring] (N : Submodule ↥v.valuationSubring ↥M) :
+  SpectralCertificates.Compression.ModuleProbeEquiv k (Submodule.map M.subtype N) M ↔
+    SpectralCertificates.NormalizedDirections.Avoids v B k
+      (SpectralCertificates.NormalizedDirections.intrinsicResidue v B N)
+'SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.NormalizedDirections.lift_subspace.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
+  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M)
+  (U : Submodule (IsLocalRing.ResidueField ↥v.valuationSubring) (m → IsLocalRing.ResidueField ↥v.valuationSubring)) :
+  ∃ g,
+    SpectralCertificates.NormalizedDirections.intrinsicResidue v B
+        (Submodule.span (↥v.valuationSubring) (Set.range g)) =
+      U
+'SpectralCertificates.NormalizedDirections.lift_subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.NormalizedDirections.generator_budget_iff.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1}
+  {Γ : Type u_2} {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ]
+  (v : Valuation K Γ) {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m]
+  (B : Basis m ↥v.valuationSubring ↥M) [Fintype a] [Fintype b] (k : Type u_6) [Fintype k]
+  [IsPrincipalIdealRing ↥v.valuationSubring] (t : ℕ) :
+  (∃ n ≤ t,
+      ∃ g,
+        SpectralCertificates.Compression.ModuleProbeEquiv k
+          (Submodule.map M.subtype (Submodule.span (↥v.valuationSubring) (Set.range g))) M) ↔
+    ∃ U,
+      Module.finrank (IsLocalRing.ResidueField ↥v.valuationSubring) ↥U ≤ t ∧
+        SpectralCertificates.NormalizedDirections.Avoids v B k U
+'SpectralCertificates.NormalizedDirections.generator_budget_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.NormalizedDirections.inside_optimum.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1} {Γ : Type u_2}
+  {a : Type u_3} {b : Type u_4} {m : Type u_5} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
+  {M : Submodule (↥v.valuationSubring) (Matrix a b K)} [Fintype m] (B : Basis m ↥v.valuationSubring ↥M) [Fintype a]
+  [Fintype b] (k : Type u_6) [Fintype k] [IsPrincipalIdealRing ↥v.valuationSubring] (t : ℕ) :
+  (∃ n ≤ t,
+      ∃ g,
+        SpectralCertificates.Compression.ModuleProbeEquiv k
+          (Submodule.map M.subtype (Submodule.span (↥v.valuationSubring) (Set.range g))) M) ↔
+    Fintype.card m - SpectralCertificates.NormalizedDirections.maxFreeDimension v B k ≤ t
+'SpectralCertificates.NormalizedDirections.inside_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpectralCertificates.NormalizedDirections.ambient_residue_counterexample.{u_1, u_2} {K : Type u_1} {Γ : Type u_2}
+  [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) (π : ↥v.valuationSubring) (hπ : π ≠ 0)
+  (hResidue : (IsLocalRing.residue ↥v.valuationSubring) π = 0) :
+  (∀ (r : ↥v.valuationSubring),
+      (IsLocalRing.residue ↥v.valuationSubring) (r * π) = 0 ∧
+        (IsLocalRing.residue ↥v.valuationSubring) (r * π ^ 2) = 0) ∧
+    let A := fun r x x => (algebraMap (↥v.valuationSubring) K) r;
+    ¬SpectralCertificates.Compression.ModuleProbeEquiv (Fin 1) (Submodule.span ↥v.valuationSubring {A (π ^ 2)})
+        (Submodule.span ↥v.valuationSubring {A π})
+'SpectralCertificates.NormalizedDirections.ambient_residue_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

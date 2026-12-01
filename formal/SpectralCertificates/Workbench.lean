@@ -19,3 +19,4 @@ import SpectralCertificates.TaggedDetectors
 import SpectralCertificates.FiniteFieldProbes
 import SpectralCertificates.PrecisionQuotient
 import SpectralCertificates.ResidueLifting
+import SpectralCertificates.NormalizedDirections

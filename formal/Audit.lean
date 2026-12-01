@@ -565,6 +565,27 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample
 #print axioms SpectralCertificates.ResidueLifting.mod_four_determinant_counterexample
 
+#check SpectralCertificates.NormalizedDirections.coordinates_kernel
+#print axioms SpectralCertificates.NormalizedDirections.coordinates_kernel
+#check SpectralCertificates.NormalizedDirections.coordinates_surjective
+#print axioms SpectralCertificates.NormalizedDirections.coordinates_surjective
+#check SpectralCertificates.NormalizedDirections.exists_normalization
+#print axioms SpectralCertificates.NormalizedDirections.exists_normalization
+#check SpectralCertificates.NormalizedDirections.normalization_line_unique
+#print axioms SpectralCertificates.NormalizedDirections.normalization_line_unique
+#check SpectralCertificates.NormalizedDirections.directions_finite
+#print axioms SpectralCertificates.NormalizedDirections.directions_finite
+#check SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids
+#print axioms SpectralCertificates.NormalizedDirections.probeEquiv_iff_avoids
+#check SpectralCertificates.NormalizedDirections.lift_subspace
+#print axioms SpectralCertificates.NormalizedDirections.lift_subspace
+#check SpectralCertificates.NormalizedDirections.generator_budget_iff
+#print axioms SpectralCertificates.NormalizedDirections.generator_budget_iff
+#check SpectralCertificates.NormalizedDirections.inside_optimum
+#print axioms SpectralCertificates.NormalizedDirections.inside_optimum
+#check SpectralCertificates.NormalizedDirections.ambient_residue_counterexample
+#print axioms SpectralCertificates.NormalizedDirections.ambient_residue_counterexample
+
 open Lean in
 run_cmd
   let header := (← getEnv).header
