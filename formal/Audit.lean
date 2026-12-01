@@ -667,6 +667,11 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.CompilerCertificate.optional_query_sound
 #print axioms SpectralCertificates.CompilerCertificate.optional_query_sound
 
+#check SpectralCertificates.ExecutorCoordinates.compact_representative_correct
+#print axioms SpectralCertificates.ExecutorCoordinates.compact_representative_correct
+#check SpectralCertificates.ExecutorCoordinates.replayed_code_observations
+#print axioms SpectralCertificates.ExecutorCoordinates.replayed_code_observations
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

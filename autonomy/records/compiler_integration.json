@@ -1,0 +1,24 @@
+{
+  "task_id": "compiler_integration",
+  "status": "done",
+  "summary": "Joined exact construction, source-bound certificate replay, compact Smith-coordinate execution and a second checked replay of the submitted state, word and output.",
+  "statement_review": "Chronological orders separate on the mod-eight example. The kernel checks compact digits against the actual full source states, including a deliberately mistranslated compact input. Tests cover invalid digits, rational reduction, the independent rectangular operator, tied choices, a corrupted current-output-only reduction and precision zero. Both published examples run from a clean, independently provisioned checkout.",
+  "evidence": [
+    {
+      "path": "verification/compiler-integration/run.log"
+    },
+    {
+      "path": "verification/compiler-integration/axioms.log"
+    },
+    {
+      "path": "verification/compiler-integration/compiler-integration.log"
+    },
+    {
+      "path": "verification/compiler-integration/clean-replay.log"
+    }
+  ],
+  "declarations": [
+    "SpectralCertificates.ExecutorCoordinates.compact_representative_correct",
+    "SpectralCertificates.ExecutorCoordinates.replayed_code_observations"
+  ]
+}

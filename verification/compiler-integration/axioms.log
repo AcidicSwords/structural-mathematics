@@ -1,0 +1,43 @@
+SpectralCertificates.ExecutorCoordinates.compact_representative_correct
+  (s : SpectralCertificates.CompilerCertificate.Source) (c : SpectralCertificates.CompilerCertificate.Certificate)
+  (h : SpectralCertificates.CompilerCertificate.Accepted s c) (d : Fin c.rank → ℕ)
+  (hd : ∀ (i : Fin c.rank), d i < s.prime ^ (s.precision - SpectralCertificates.CompilerCertificate.exponent c i)) :
+  let M :=
+    SpectralCertificates.CompilerCertificate.interpret
+      (SpectralCertificates.CompilerCertificate.Entry.fraction s.modulus) s c;
+  let r := SpectralCertificates.ExecutorCoordinates.compactRepresentative s c d;
+  SpectralCertificates.CompilerCertificate.Represents s c (Matrix.vecMul (Matrix.vecMul r M.P) M.V) d ∧
+    ∀ (x : Fin s.dimension → ZMod s.modulus),
+      SpectralCertificates.CompilerCertificate.Represents s c (Matrix.vecMul (Matrix.vecMul x M.P) M.V) d ↔
+        SpectralCertificates.CompilerCertificate.sourceObservations s x =
+          SpectralCertificates.CompilerCertificate.sourceObservations s r
+'SpectralCertificates.ExecutorCoordinates.compact_representative_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SpectralCertificates.ExecutorCoordinates.replayed_code_observations
+  (s : SpectralCertificates.CompilerCertificate.Source) (c : SpectralCertificates.CompilerCertificate.Certificate)
+  (q : SpectralCertificates.CompilerCertificate.Query) (k : SpectralCertificates.CompilerCertificate.Codes)
+  (hc : SpectralCertificates.CompilerCertificate.Accepted s c)
+  (hq : SpectralCertificates.CompilerCertificate.QueryAccepted s c q)
+  (hk : SpectralCertificates.CompilerCertificate.CodesOK s c q k) :
+  let M :=
+    SpectralCertificates.CompilerCertificate.interpret
+      (SpectralCertificates.CompilerCertificate.Entry.fraction s.modulus) s c;
+  let x :=
+    (SpectralCertificates.CompilerCertificate.matrix (SpectralCertificates.CompilerCertificate.Entry.fraction s.modulus)
+          [q.state]).row
+      0;
+  match List.mapM (SpectralCertificates.CompilerCertificate.castIndex s.actions.length) q.word with
+  | none => False
+  | some w =>
+    SpectralCertificates.CompilerCertificate.sourceObservations s x =
+        SpectralCertificates.CompilerCertificate.sourceObservations s
+          (SpectralCertificates.ExecutorCoordinates.compactRepresentative s c fun i => k.initialCode.getD (↑i) 0) ∧
+      SpectralCertificates.CompilerCertificate.sourceObservations s
+          (Matrix.vecMul x (SpectralCertificates.CompilerCertificate.product M.A w)) =
+        SpectralCertificates.CompilerCertificate.sourceObservations s
+          (SpectralCertificates.ExecutorCoordinates.compactRepresentative s c fun i => k.finalCode.getD (↑i) 0)
+'SpectralCertificates.ExecutorCoordinates.replayed_code_observations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

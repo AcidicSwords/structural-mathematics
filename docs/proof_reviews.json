@@ -407,6 +407,18 @@
         "verification/compiler-checker/axioms.log"
       ],
       "boundaries": "The protected map and dynamics come from the independent serialized source. Finite results refer to the declared prime power; each non-null affine alphabet has its own proved all-precision scope. The checker accepts no arbitrary normalized-direction chart."
+    },
+    "ExecutorCoordinates": {
+      "coverage": "Proved totality of the runner's explicit Smith decoder and characterized each reconstructed representative by all chronological protected outputs of the independent source.",
+      "implementation": [
+        "formal/SpectralCertificates/ExecutorCoordinates.lean",
+        "tools/run_verified_compiler.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_compiler_integration.py",
+        "verification/compiler-integration/axioms.log"
+      ],
+      "boundaries": "Each digit must lie in its own attained Smith interval at the declared precision. The representative pads the digits by zero and applies the supplied left change of basis."
     }
   },
   "theorems": {
@@ -2855,6 +2867,22 @@
         "CO.03"
       ],
       "statement": "Acceptance of a certificate and a supplied optional query yields the corresponding source-bound conclusion, with a ground output claim exactly when a query is supplied."
+    },
+    "SpectralCertificates.ExecutorCoordinates.compact_representative_correct": {
+      "module": "ExecutorCoordinates",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "For every bounded compact digit tuple of an accepted certificate, the exact padded-row-times-left-matrix decoder realizes those digits. A full state has the same digits exactly when it has every protected future output of that representative."
+    },
+    "SpectralCertificates.ExecutorCoordinates.replayed_code_observations": {
+      "module": "ExecutorCoordinates",
+      "contracts": [
+        "CO.03",
+        "CO.04"
+      ],
+      "statement": "For the actual submitted state and chronological word of a checked query, each of the two supplied compact codes reconstructs a representative having the same full future-observation function as the corresponding source initial or final state."
     }
   }
 }

@@ -166,6 +166,10 @@ def assemble(audit, fixture):
         "tests/verify_compiler_rejections.py",
         "tools/replay_compiler.py",
     })
+    files.update({
+        "tests/verify_compiler_integration.py",
+        "tools/run_verified_compiler.py",
+    })
     anchors = {cid: {k: r[k] for k in ("file", "lines", "sha256", "prerequisites")}
                for cid, r in by_id.items()}
     ledger = {

@@ -1993,7 +1993,49 @@ SpectralCertificates.CompilerCertificate.optional_query_sound (s : SpectralCerti
 'SpectralCertificates.CompilerCertificate.optional_query_sound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Kernel replay passed for 1786 project declarations over the pinned Mathlib.
+SpectralCertificates.ExecutorCoordinates.compact_representative_correct
+  (s : SpectralCertificates.CompilerCertificate.Source) (c : SpectralCertificates.CompilerCertificate.Certificate)
+  (h : SpectralCertificates.CompilerCertificate.Accepted s c) (d : Fin c.rank → ℕ)
+  (hd : ∀ (i : Fin c.rank), d i < s.prime ^ (s.precision - SpectralCertificates.CompilerCertificate.exponent c i)) :
+  let M :=
+    SpectralCertificates.CompilerCertificate.interpret
+      (SpectralCertificates.CompilerCertificate.Entry.fraction s.modulus) s c;
+  let r := SpectralCertificates.ExecutorCoordinates.compactRepresentative s c d;
+  SpectralCertificates.CompilerCertificate.Represents s c (Matrix.vecMul (Matrix.vecMul r M.P) M.V) d ∧
+    ∀ (x : Fin s.dimension → ZMod s.modulus),
+      SpectralCertificates.CompilerCertificate.Represents s c (Matrix.vecMul (Matrix.vecMul x M.P) M.V) d ↔
+        SpectralCertificates.CompilerCertificate.sourceObservations s x =
+          SpectralCertificates.CompilerCertificate.sourceObservations s r
+'SpectralCertificates.ExecutorCoordinates.compact_representative_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ExecutorCoordinates.replayed_code_observations
+  (s : SpectralCertificates.CompilerCertificate.Source) (c : SpectralCertificates.CompilerCertificate.Certificate)
+  (q : SpectralCertificates.CompilerCertificate.Query) (k : SpectralCertificates.CompilerCertificate.Codes)
+  (hc : SpectralCertificates.CompilerCertificate.Accepted s c)
+  (hq : SpectralCertificates.CompilerCertificate.QueryAccepted s c q)
+  (hk : SpectralCertificates.CompilerCertificate.CodesOK s c q k) :
+  let M :=
+    SpectralCertificates.CompilerCertificate.interpret
+      (SpectralCertificates.CompilerCertificate.Entry.fraction s.modulus) s c;
+  let x :=
+    (SpectralCertificates.CompilerCertificate.matrix (SpectralCertificates.CompilerCertificate.Entry.fraction s.modulus)
+          [q.state]).row
+      0;
+  match List.mapM (SpectralCertificates.CompilerCertificate.castIndex s.actions.length) q.word with
+  | none => False
+  | some w =>
+    SpectralCertificates.CompilerCertificate.sourceObservations s x =
+        SpectralCertificates.CompilerCertificate.sourceObservations s
+          (SpectralCertificates.ExecutorCoordinates.compactRepresentative s c fun i => k.initialCode.getD (↑i) 0) ∧
+      SpectralCertificates.CompilerCertificate.sourceObservations s
+          (Matrix.vecMul x (SpectralCertificates.CompilerCertificate.product M.A w)) =
+        SpectralCertificates.CompilerCertificate.sourceObservations s
+          (SpectralCertificates.ExecutorCoordinates.compactRepresentative s c fun i => k.finalCode.getD (↑i) 0)
+'SpectralCertificates.ExecutorCoordinates.replayed_code_observations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay passed for 1791 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.NormalizedDirections.termO._@.SpectralCertificates.NormalizedDirections._hyg.42 []
 project-deps SpectralCertificates.NormalizedDirections.termι._@.SpectralCertificates.NormalizedDirections._hyg.1148 []
 project-deps SpectralCertificates.NormalizedDirections.termκ._@.SpectralCertificates.NormalizedDirections._hyg.241 []
@@ -4007,6 +4049,100 @@ project-deps SpectralCertificates.DetectorLattice.seed [SpectralCertificates.Det
 project-deps SpectralCertificates.DetectorLattice.wordsBelow [SpectralCertificates.DetectorLattice.wordsBelow.match_1]
 project-deps SpectralCertificates.DetectorLattice.zero_rank_outputs [SpectralCertificates.DetectorLattice.lattice,
  SpectralCertificates.DetectorLattice.seed]
+project-deps SpectralCertificates.ExecutorCoordinates.compactRepresentative [SpectralCertificates.CompilerCertificate.Certificate,
+ SpectralCertificates.CompilerCertificate.RawMatrix,
+ SpectralCertificates.CompilerCertificate.Source,
+ SpectralCertificates.CompilerCertificate.interpret,
+ SpectralCertificates.CompilerCertificate.Certificate.rank,
+ SpectralCertificates.CompilerCertificate.Entry.fraction,
+ SpectralCertificates.CompilerCertificate.Model.U,
+ SpectralCertificates.CompilerCertificate.Source.actions,
+ SpectralCertificates.CompilerCertificate.Source.dimension,
+ SpectralCertificates.CompilerCertificate.Source.modulus,
+ SpectralCertificates.CompilerCertificate.Source.outputs]
+project-deps SpectralCertificates.ExecutorCoordinates.compact_representative_correct [SpectralCertificates.CompilerCertificate.Accepted,
+ SpectralCertificates.CompilerCertificate.Certificate,
+ SpectralCertificates.CompilerCertificate.Model,
+ SpectralCertificates.CompilerCertificate.OptionalOK,
+ SpectralCertificates.CompilerCertificate.RawMatrix,
+ SpectralCertificates.CompilerCertificate.Represents,
+ SpectralCertificates.CompilerCertificate.Source,
+ SpectralCertificates.CompilerCertificate.accepted_canonical,
+ SpectralCertificates.CompilerCertificate.diagonal,
+ SpectralCertificates.CompilerCertificate.exponent,
+ SpectralCertificates.CompilerCertificate.interpret,
+ SpectralCertificates.CompilerCertificate.interpret_residue_eq,
+ SpectralCertificates.CompilerCertificate.product,
+ SpectralCertificates.CompilerCertificate.scales,
+ SpectralCertificates.CompilerCertificate.sourceObservations,
+ SpectralCertificates.CompilerCertificate.wellFormed,
+ SpectralCertificates.ExecutorCoordinates.compactRepresentative,
+ _private.SpectralCertificates.CompilerCertificate.0.SpectralCertificates.CompilerCertificate.tags,
+ SpectralCertificates.CompilerCertificate.Certificate.rank,
+ SpectralCertificates.CompilerCertificate.Certificate.source,
+ SpectralCertificates.CompilerCertificate.Entry.fraction,
+ SpectralCertificates.CompilerCertificate.Entry.rational,
+ SpectralCertificates.CompilerCertificate.Entry.residue,
+ SpectralCertificates.CompilerCertificate.Model.A,
+ SpectralCertificates.CompilerCertificate.Model.B,
+ SpectralCertificates.CompilerCertificate.Model.C,
+ SpectralCertificates.CompilerCertificate.Model.Equations,
+ SpectralCertificates.CompilerCertificate.Model.P,
+ SpectralCertificates.CompilerCertificate.Model.T,
+ SpectralCertificates.CompilerCertificate.Model.U,
+ SpectralCertificates.CompilerCertificate.Model.Ui,
+ SpectralCertificates.CompilerCertificate.Model.V,
+ SpectralCertificates.CompilerCertificate.Model.Vi,
+ SpectralCertificates.CompilerCertificate.Model.tagOK,
+ SpectralCertificates.CompilerCertificate.Source.actions,
+ SpectralCertificates.CompilerCertificate.Source.dimension,
+ SpectralCertificates.CompilerCertificate.Source.modulus,
+ SpectralCertificates.CompilerCertificate.Source.outputs,
+ SpectralCertificates.CompilerCertificate.Source.precision,
+ SpectralCertificates.CompilerCertificate.Source.prime]
+project-deps SpectralCertificates.ExecutorCoordinates.replayed_code_observations [SpectralCertificates.CompilerCertificate.Accepted,
+ SpectralCertificates.CompilerCertificate.Certificate,
+ SpectralCertificates.CompilerCertificate.Codes,
+ SpectralCertificates.CompilerCertificate.CodesConclusion,
+ SpectralCertificates.CompilerCertificate.CodesOK,
+ SpectralCertificates.CompilerCertificate.Entry,
+ SpectralCertificates.CompilerCertificate.ExactCode,
+ SpectralCertificates.CompilerCertificate.Model,
+ SpectralCertificates.CompilerCertificate.Query,
+ SpectralCertificates.CompilerCertificate.QueryAccepted,
+ SpectralCertificates.CompilerCertificate.RawMatrix,
+ SpectralCertificates.CompilerCertificate.Represents,
+ SpectralCertificates.CompilerCertificate.Source,
+ SpectralCertificates.CompilerCertificate.castIndex,
+ SpectralCertificates.CompilerCertificate.codes_sound,
+ SpectralCertificates.CompilerCertificate.exponent,
+ SpectralCertificates.CompilerCertificate.interpret,
+ SpectralCertificates.CompilerCertificate.matrix,
+ SpectralCertificates.CompilerCertificate.product,
+ SpectralCertificates.CompilerCertificate.scales,
+ SpectralCertificates.CompilerCertificate.sourceObservations,
+ SpectralCertificates.ExecutorCoordinates.compactRepresentative,
+ SpectralCertificates.ExecutorCoordinates.compact_representative_correct,
+ _private.SpectralCertificates.CompilerCodes.0.SpectralCertificates.CompilerCertificate.codeAt,
+ _private.SpectralCertificates.CompilerCodes.0.SpectralCertificates.CompilerCertificate.digits,
+ _private.SpectralCertificates.CompilerCodes.0.SpectralCertificates.CompilerCertificate.inputRow,
+ SpectralCertificates.CompilerCertificate.Certificate.rank,
+ SpectralCertificates.CompilerCertificate.Codes.finalCode,
+ SpectralCertificates.CompilerCertificate.Codes.initialCode,
+ SpectralCertificates.CompilerCertificate.CodesOK.match_1,
+ SpectralCertificates.CompilerCertificate.Entry.fraction,
+ SpectralCertificates.CompilerCertificate.Model.A,
+ SpectralCertificates.CompilerCertificate.Model.P,
+ SpectralCertificates.CompilerCertificate.Model.V,
+ SpectralCertificates.CompilerCertificate.Query.state,
+ SpectralCertificates.CompilerCertificate.Query.word,
+ SpectralCertificates.CompilerCertificate.Source.actions,
+ SpectralCertificates.CompilerCertificate.Source.dimension,
+ SpectralCertificates.CompilerCertificate.Source.modulus,
+ SpectralCertificates.CompilerCertificate.Source.outputs,
+ SpectralCertificates.CompilerCertificate.Source.precision,
+ SpectralCertificates.CompilerCertificate.Source.prime,
+ SpectralCertificates.ExecutorCoordinates.replayed_code_observations.match_1]
 project-deps SpectralCertificates.FiniteFieldProbes.Extension []
 project-deps SpectralCertificates.FiniteFieldProbes.basis_chart_universal [SpectralCertificates.Compression.ModuleProbeEquiv,
  SpectralCertificates.FiniteFieldProbes.evaluation,
@@ -6638,6 +6774,30 @@ project-deps SpectralCertificates.CompilerCertificate.Codes.rec [SpectralCertifi
 project-deps SpectralCertificates.CompilerCertificate.Codes.recOn [SpectralCertificates.CompilerCertificate.Codes,
  SpectralCertificates.CompilerCertificate.Codes.mk,
  SpectralCertificates.CompilerCertificate.Codes.rec]
+project-deps SpectralCertificates.CompilerCertificate.CodesConclusion.eq_1 [SpectralCertificates.CompilerCertificate.Certificate,
+ SpectralCertificates.CompilerCertificate.Codes,
+ SpectralCertificates.CompilerCertificate.CodesConclusion,
+ SpectralCertificates.CompilerCertificate.ExactCode,
+ SpectralCertificates.CompilerCertificate.Query,
+ SpectralCertificates.CompilerCertificate.RawMatrix,
+ SpectralCertificates.CompilerCertificate.Source,
+ SpectralCertificates.CompilerCertificate.castIndex,
+ SpectralCertificates.CompilerCertificate.interpret,
+ SpectralCertificates.CompilerCertificate.product,
+ _private.SpectralCertificates.CompilerCodes.0.SpectralCertificates.CompilerCertificate.inputRow,
+ SpectralCertificates.CompilerCertificate.Certificate.rank,
+ SpectralCertificates.CompilerCertificate.Codes.finalCode,
+ SpectralCertificates.CompilerCertificate.Codes.initialCode,
+ SpectralCertificates.CompilerCertificate.CodesOK.match_1,
+ SpectralCertificates.CompilerCertificate.Entry.fraction,
+ SpectralCertificates.CompilerCertificate.Model.A,
+ SpectralCertificates.CompilerCertificate.Model.P,
+ SpectralCertificates.CompilerCertificate.Model.V,
+ SpectralCertificates.CompilerCertificate.Query.word,
+ SpectralCertificates.CompilerCertificate.Source.actions,
+ SpectralCertificates.CompilerCertificate.Source.dimension,
+ SpectralCertificates.CompilerCertificate.Source.modulus,
+ SpectralCertificates.CompilerCertificate.Source.outputs]
 project-deps SpectralCertificates.CompilerCertificate.CodesOK.eq_1 [SpectralCertificates.CompilerCertificate.Certificate,
  SpectralCertificates.CompilerCertificate.Codes,
  SpectralCertificates.CompilerCertificate.CodesOK,
@@ -7573,6 +7733,9 @@ project-deps SpectralCertificates.DetectorLattice.wordsBelow._sunfold [SpectralC
 project-deps SpectralCertificates.DetectorLattice.wordsBelow.eq_1 [SpectralCertificates.DetectorLattice.wordsBelow]
 project-deps SpectralCertificates.DetectorLattice.wordsBelow.eq_2 [SpectralCertificates.DetectorLattice.wordsBelow]
 project-deps SpectralCertificates.DetectorLattice.wordsBelow.match_1 []
+project-deps SpectralCertificates.ExecutorCoordinates.replayed_code_observations.match_1 [SpectralCertificates.CompilerCertificate.RawMatrix,
+ SpectralCertificates.CompilerCertificate.Source,
+ SpectralCertificates.CompilerCertificate.Source.actions]
 project-deps SpectralCertificates.FiniteFieldProbes.evaluation._proof_1 []
 project-deps SpectralCertificates.FiniteFieldProbes.evaluation.eq_1 [SpectralCertificates.FiniteFieldProbes.evaluation,
  SpectralCertificates.FiniteFieldProbes.evaluation._proof_1]

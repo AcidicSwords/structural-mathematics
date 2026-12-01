@@ -2,7 +2,7 @@
 
 ## Current position
 
-17 of 20 required tasks have current evidence. The latest verified task is `compiler_checker`. The next task is `compiler_integration`.
+18 of 20 required tasks have current evidence. The latest verified task is `compiler_integration`. The next task is `lifecycle_benchmarks`.
 
 Work on `research/operator-observation` starts from public main at `40b196ca7e1fddf12b9b2406ef10e874c71c9b49`, which contains the required baseline `92c5680ffe010ec4654631b7dacca86b510c63b1`. The release verifier checked all 166 original files. The pinned Lean, Mathlib and SymPy versions are unchanged.
 
@@ -25,13 +25,14 @@ Work on `research/operator-observation` starts from public main at `40b196ca7e1f
 - **op_stress_transfer**. Lifted the optimal rectangular field alphabet to the full integral uncertainty lattice and proved a matching generator bound. For normalized square systems, one finite variant attains the full affine worst entry valuation on every fixed parent word. [Record](records/op_stress_transfer.json)
 - **compiler_reference**. Built an exact candidate constructor on finite prime-integral rational matrices. It selects actual source tags, checks integral closure, exports invertible Smith changes, and constructs rectangular linearized-polynomial alphabets. [Record](records/compiler_reference.json)
 - **compiler_checker**. Implemented source-bound Lean replay of rational matrix certificates, finite-precision all-word observations, actual state counts, ground queries and independently chosen rectangular affine uncertainty at every precision. [Record](records/compiler_checker.json)
+- **compiler_integration**. Joined exact construction, source-bound certificate replay, compact Smith-coordinate execution and a second checked replay of the submitted state, word and output. [Record](records/compiler_integration.json)
 
 ## Evidence and continuation
 
-The frontend reads the separately supplied source, certificate and requested query, and the interpreted data instantiate the soundness theorems. Source equality, invertible denominators, actual tags, matrix identities, Smith changes, whole joint probe images and the conditional operator scope each have independent checks. A semantic refusal requires a successful proof of rejection.
+Chronological orders separate on the mod-eight example. The kernel checks compact digits against the actual full source states, including a deliberately mistranslated compact input. Tests cover invalid digits, rational reduction, the independent rectangular operator, tied choices, a corrupted current-output-only reduction and precision zero. Both published examples run from a clean, independently provisioned checkout.
 
-The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/compiler-checker/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
+The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/compiler-integration/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
 
-Execute the certified reduced model from independently supplied source and certificate bytes, including the documented rectangular example.
+Measure acquisition, replay and retained query costs, including exact-result baselines and certified-route losses.
 
 Run `python tools/research.py check` and `python tools/research.py next` for the live task and its criteria. The four optional frontiers remain separately scheduled.
