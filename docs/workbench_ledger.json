@@ -263,11 +263,22 @@
       "SpectralCertificates.SpectralEnvelope.active_cell_cover",
       "SpectralCertificates.SpectralEnvelope.convex_excess",
       "SpectralCertificates.SpectralEnvelope.lipschitz_excess"
+    ],
+    "SC.03": [
+      "SpectralCertificates.CriticalRecovery.source_critical_recovery",
+      "SpectralCertificates.CriticalRecovery.nearest_iff_endpoint",
+      "SpectralCertificates.SupportingNormal.two_value_normal",
+      "SpectralCertificates.SupportingNormal.largest_active_normal",
+      "SpectralCertificates.SupportingNormal.supporting_word",
+      "SpectralCertificates.SupportingNormal.checked_critical_certificate",
+      "SpectralCertificates.SupportingNormal.perturbation_bit_bounds",
+      "SpectralCertificates.SupportingNormal.PrimitiveCounts.primitive_failure",
+      "SpectralCertificates.SpectralEnvelope.critical_spectral_attainment"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 4397,
+  "kernel_replayed_library_declarations": 4511,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -277,8 +288,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "0f7b6f491733e1e3f22e1db90b413b1d1536816d0ea9e2f0a619f0c772e0d55b",
-    "docs/proof_reviews.json": "065a02aa8f3dd9cc73eaa139a89e5a0f3430996d72d00b2b36e9c1b7fe52de15",
+    "docs/contract_scope.json": "9103aaf2454d316ee838af2c6293ec2380fb1d0de415e8f80100f974bcd99bac",
+    "docs/proof_reviews.json": "37065b2eee6aff2ab1a0eda1aee9876d2ae89dd009a9f618ed360842673b6e19",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
@@ -290,7 +301,7 @@
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
     "examples/compiler/shared_probe.json": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
     "examples/compiler/two_mode.json": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
-    "formal/Audit.lean": "12350c4b19c22c429fbd1b49dc2f61a8baf7c87d5e8cc1b18fa710917da2370b",
+    "formal/Audit.lean": "aa6492a87dd6c335c3e5746e19749e4c4a01d59e721dd078e44212fa41ebd4f4",
     "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
@@ -308,6 +319,7 @@
     "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
     "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
     "formal/SpectralCertificates/CriticalRate.lean": "ed953a76da0470a1f113cacbe6acb3cf199fe3691930ea224e03191884ae1061",
+    "formal/SpectralCertificates/CriticalRecovery.lean": "62604e639ca0200e6b26de70138c368d43a2f03b7e20090b9f357d6af9c276ae",
     "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
     "formal/SpectralCertificates/DigitInteractions.lean": "1868d7ac10fbfdb188384332b0cc53113f73a2f798ac59cbc43da70fc1672aac",
     "formal/SpectralCertificates/ExecutorCoordinates.lean": "e731776b56de68489ccd63dbe92ba5b9c8120191008e9e03cdd2e2361ed94d50",
@@ -352,13 +364,14 @@
     "formal/SpectralCertificates/SpectralReduction.lean": "75123cc8a60e48163b7d52ea24b47891ab97d6239a6bdf334fa6660344f14d9d",
     "formal/SpectralCertificates/SpectralWords.lean": "7437ebda29edcc95127006cc7448d0e471e8171125eb0043ae1a3c216a22c9ed",
     "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
+    "formal/SpectralCertificates/SupportingNormal.lean": "718e451e2d1cbbe203842cc714ee1ef0995392d411454d46e6bcb111c453505a",
     "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/TensorMoments.lean": "ab56c08800bfa64b022591d8a6e0f5e429a46f5ebafdea6f0d252017ba39229f",
     "formal/SpectralCertificates/ValuationProfile.lean": "d2a3c869ce725695c67aad67c45469488dddc5c092a00db5be477385ea8f14d6",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "c8cc49219cbd4f00c0dcc4af5783bcb9ae88c25c0cbb23502b0cbc6a4a351012",
+    "formal/SpectralCertificates/Workbench.lean": "031b7abe48ec2588c9c2915827b995f289cb96d022e38e926459122312372606",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -2135,6 +2148,26 @@
       ],
       "examples_and_checks": [
         "formal/SpectralCertificates/SpectralEnvelope.lean"
+      ]
+    },
+    "SupportingNormal": {
+      "coverage": "Obtains a supporting normal using two exact values and proves the independent finite certificate on the given source. The four-state family distinguishes a primitive count from an attaining word.",
+      "boundaries": "The two-query result assumes the family is live and the input weights are rational. The supporting inequality itself applies across all real queries. The explicit bit bound concerns the perturbation representation.",
+      "implementation": [
+        "formal/SpectralCertificates/SupportingNormal.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/SupportingNormal.lean"
+      ]
+    },
+    "CriticalRecovery": {
+      "coverage": "Recovers the actual rational source endpoint from an entrywise initial bound, exact midpoint membership decisions, and a bounded-denominator conclusion with a sharp checked numerical example.",
+      "boundaries": "The mathematical nearest-rational characterization covers any exact implementation. The verified reconstruction scans denominators and carries no logarithmic-in-M runtime claim.",
+      "implementation": [
+        "formal/SpectralCertificates/CriticalRecovery.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/CriticalRecovery.lean"
       ]
     }
   },
@@ -25514,6 +25547,930 @@
         "SpectralCertificates.SpectralEnvelope.empty_iff_jointly_nilpotent",
         "SpectralCertificates.SpectralEnvelope.indices",
         "SpectralCertificates.SpectralEnvelope.rational_halfspaces"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.certify_shift",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        18,
+        28
+      ],
+      "statement_review": "A true upper bound at a proposed shift and an observed source word attaining that same value certify it as the least real shift.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.certify_shift {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) [Fact (Nat.Prime p)] (q : Fin s → ℝ) (t : ℝ) (z : SpectralCertificates.SpectralEnvelope.WordIndex s)\n  (hz : z ∈ SpectralCertificates.SpectralEnvelope.indices A)\n  (upper : SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => q i - t)\n  (lower : SpectralCertificates.SpectralEnvelope.piece A p z q = t) :\n  IsLeast {v | SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => q i - v} t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.finite_spectral_excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.piece"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.supporting_word",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        32,
+        48
+      ],
+      "statement_review": "An actual maximizing word gives a linear inequality valid throughout the admitted region, tight at the uniformly shifted boundary and separating any query of positive excess.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.supporting_word {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) [Fact (Nat.Prime p)] (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (q : Fin s → ℝ)\n  (z : SpectralCertificates.SpectralEnvelope.WordIndex s) (hz : z ∈ SpectralCertificates.SpectralEnvelope.indices A)\n  (active :\n    SpectralCertificates.SpectralEnvelope.excess A p live q = SpectralCertificates.SpectralEnvelope.piece A p z q) :\n  let b :=\n    ∑ i, SpectralCertificates.SpectralEnvelope.slope z i * q i -\n      SpectralCertificates.SpectralEnvelope.excess A p live q;\n  (∀ (x : Fin s → ℝ),\n      SpectralCertificates.CriticalRate.VectorAdmitted A p x →\n        ∑ i, SpectralCertificates.SpectralEnvelope.slope z i * x i ≤ b) ∧\n    ∑ i,\n          SpectralCertificates.SpectralEnvelope.slope z i *\n            (q i - SpectralCertificates.SpectralEnvelope.excess A p live q) =\n        b ∧\n      (b < ∑ i, SpectralCertificates.SpectralEnvelope.slope z i * q i ↔\n        0 < SpectralCertificates.SpectralEnvelope.excess A p live q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.finite_spectral_excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "SpectralCertificates.SpectralEnvelope.simplex_piece",
+        "SpectralCertificates.SpectralEnvelope.slope",
+        "SpectralCertificates.SupportingNormal.supporting_word._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.value_gap",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        93,
+        101
+      ],
+      "statement_review": "At a rational query with common denominator D, distinct values of contributing word forms differ by at least the reciprocal of (Dd³)².",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.value_gap {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p D : ℕ) (hD : 0 < D) (n : Fin s → ℤ) (z y : SpectralCertificates.SpectralEnvelope.WordIndex s)\n  (hz : z ∈ SpectralCertificates.SpectralEnvelope.indices A) (hy : y ∈ SpectralCertificates.SpectralEnvelope.indices A)\n  (lt :\n    SpectralCertificates.SpectralEnvelope.piece A p z (SpectralCertificates.SupportingNormal.rationalWeights D n) <\n      SpectralCertificates.SpectralEnvelope.piece A p y (SpectralCertificates.SupportingNormal.rationalWeights D n)) :\n  1 / ↑(D * d * d ^ 2) ^ 2 ≤\n    SpectralCertificates.SpectralEnvelope.piece A p y (SpectralCertificates.SupportingNormal.rationalWeights D n) -\n      SpectralCertificates.SpectralEnvelope.piece A p z (SpectralCertificates.SupportingNormal.rationalWeights D n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.total",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "SpectralCertificates.SupportingNormal.rationalWeights",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.integer_gap",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.piece_fraction"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.perturbation_selects",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        122,
+        146
+      ],
+      "statement_review": "An active word of a sufficiently small nonnegative perturbation was active at the original rational query, and its slope times the perturbation is exactly the change in excess.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.perturbation_selects {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) (hD : 0 < D)\n  (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (n : Fin s → ℤ) (h : Fin s → ℝ) (η : ℝ)\n  (small : η < 1 / ↑(D * d * d ^ 2) ^ 2) (hh : ∀ (i : Fin s), 0 ≤ h i ∧ h i ≤ η)\n  (z : SpectralCertificates.SpectralEnvelope.WordIndex s) (hz : z ∈ SpectralCertificates.SpectralEnvelope.indices A)\n  (selected :\n    SpectralCertificates.SpectralEnvelope.excess A p live\n        (SpectralCertificates.SupportingNormal.rationalWeights D n + h) =\n      SpectralCertificates.SpectralEnvelope.piece A p z\n        (SpectralCertificates.SupportingNormal.rationalWeights D n + h)) :\n  SpectralCertificates.SpectralEnvelope.excess A p live (SpectralCertificates.SupportingNormal.rationalWeights D n) =\n      SpectralCertificates.SpectralEnvelope.piece A p z (SpectralCertificates.SupportingNormal.rationalWeights D n) ∧\n    SpectralCertificates.SpectralEnvelope.excess A p live\n          (SpectralCertificates.SupportingNormal.rationalWeights D n + h) -\n        SpectralCertificates.SpectralEnvelope.excess A p live\n          (SpectralCertificates.SupportingNormal.rationalWeights D n) =\n      ∑ i, SpectralCertificates.SpectralEnvelope.slope z i * h i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.attained",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "SpectralCertificates.SpectralEnvelope.slope",
+        "SpectralCertificates.SupportingNormal.rationalWeights",
+        "SpectralCertificates.SupportingNormal.value_gap",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.affine_change",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.perturb_bounds"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.two_value_normal",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        253,
+        279
+      ],
+      "statement_review": "From the original and perturbed excess at the prescribed radius, integer digit extraction recovers the normalized count of one source word attaining both maxima in every coordinate.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.two_value_normal {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p D : ℕ) (hD : 0 < D) (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (n : Fin s → ℤ) :\n  let q := SpectralCertificates.SupportingNormal.rationalWeights D n;\n  let η := SpectralCertificates.SupportingNormal.radius D d;\n  let h := SpectralCertificates.SupportingNormal.perturbation d η;\n  let f := SpectralCertificates.SpectralEnvelope.excess A p live;\n  let c := SpectralCertificates.SupportingNormal.valueCode s d η (f q) (f (q + h));\n  ∃ z ∈ SpectralCertificates.SpectralEnvelope.indices A,\n    f q = SpectralCertificates.SpectralEnvelope.piece A p z q ∧\n      f (q + h) = SpectralCertificates.SpectralEnvelope.piece A p z (q + h) ∧\n        c = SpectralCertificates.SupportingNormal.encoded d z ∧\n          ∀ (i : Fin s),\n            ↑(SpectralCertificates.SupportingNormal.readDigit d c i) /\n                ↑(SpectralCertificates.SupportingNormal.commonScale d) =\n              SpectralCertificates.SpectralEnvelope.slope z i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.attained",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.mem_indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "SpectralCertificates.SpectralEnvelope.slope",
+        "SpectralCertificates.SupportingNormal.commonScale",
+        "SpectralCertificates.SupportingNormal.digit",
+        "SpectralCertificates.SupportingNormal.encoded",
+        "SpectralCertificates.SupportingNormal.perturbation",
+        "SpectralCertificates.SupportingNormal.perturbation_selects",
+        "SpectralCertificates.SupportingNormal.radius",
+        "SpectralCertificates.SupportingNormal.rationalWeights",
+        "SpectralCertificates.SupportingNormal.readDigit",
+        "SpectralCertificates.SupportingNormal.valueCode",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.digit_eq",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.perturbation_bounds",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.perturbation_code",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.read_encoded",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.scale_pos",
+        "SpectralCertificates.SupportingNormal.radius._proof_1",
+        "SpectralCertificates.SupportingNormal.valueCode.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.largest_active_normal",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        316,
+        342
+      ],
+      "statement_review": "Among pieces tied at the original query, a maximizing word of the prescribed perturbation has the largest slope in lexicographic letter order.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.largest_active_normal {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ)\n  (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (q : Fin s → ℝ) (η : ℝ) (pos : 0 < η)\n  (z y : SpectralCertificates.SpectralEnvelope.WordIndex s) (hz : z ∈ SpectralCertificates.SpectralEnvelope.indices A)\n  (hy : y ∈ SpectralCertificates.SpectralEnvelope.indices A)\n  (active :\n    SpectralCertificates.SpectralEnvelope.excess A p live q = SpectralCertificates.SpectralEnvelope.piece A p z q)\n  (tie : SpectralCertificates.SpectralEnvelope.excess A p live q = SpectralCertificates.SpectralEnvelope.piece A p y q)\n  (best :\n    SpectralCertificates.SpectralEnvelope.excess A p live (q + SpectralCertificates.SupportingNormal.perturbation d η) =\n      SpectralCertificates.SpectralEnvelope.piece A p z (q + SpectralCertificates.SupportingNormal.perturbation d η))\n  (i : Fin s)\n  (earlier :\n    ∀ j < i, SpectralCertificates.SpectralEnvelope.slope y j = SpectralCertificates.SpectralEnvelope.slope z j) :\n  SpectralCertificates.SpectralEnvelope.slope y i ≤ SpectralCertificates.SpectralEnvelope.slope z i",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "SpectralCertificates.SpectralEnvelope.slope",
+        "SpectralCertificates.SupportingNormal.commonScale",
+        "SpectralCertificates.SupportingNormal.digit",
+        "SpectralCertificates.SupportingNormal.encoded",
+        "SpectralCertificates.SupportingNormal.perturbation",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.affine_change",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.bigEndian",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.digit_eq",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.digit_lt",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.lex_less",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.perturbation_code",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.scale_pos",
+        "SpectralCertificates.SupportingNormal.largest_active_normal._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.perturbation_coordinate",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        345,
+        357
+      ],
+      "statement_review": "The perturbation applied to input coordinate i is exactly the radius divided by the base to the power i+1 in manuscript order.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.perturbation_coordinate {s : ℕ} (d : ℕ) (η : ℝ) (i : Fin s) :\n  SpectralCertificates.SupportingNormal.perturbation d η i =\n    η / ↑(SpectralCertificates.SupportingNormal.commonScale d + 1) ^ (↑i + 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SupportingNormal.commonScale",
+        "SpectralCertificates.SupportingNormal.perturbation",
+        "SpectralCertificates.SupportingNormal.perturbation_coordinate._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.checked_basis_admits",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        371,
+        412
+      ],
+      "statement_review": "The submitted tagged rows, their scales, the unit-row containment check and the one-letter invariance inequalities imply admission of the original family on all words.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.checked_basis_admits {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)] (q : Fin s → ℝ)\n  (b : SpectralCertificates.CriticalRate.Chart s d) (S : Fin d → ℝ)\n  (tests : SpectralCertificates.SupportingNormal.BasisChecks A p q b S) :\n  SpectralCertificates.CriticalRate.VectorAdmitted A p q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Chart",
+        "SpectralCertificates.CriticalRate.LongTag",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.Valid",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.CriticalRate.chartUnion",
+        "SpectralCertificates.CriticalRate.coordinate",
+        "SpectralCertificates.CriticalRate.longWord",
+        "SpectralCertificates.CriticalRate.polyhedron",
+        "SpectralCertificates.CriticalRate.rows",
+        "SpectralCertificates.CriticalRate.shortWord",
+        "SpectralCertificates.CriticalRate.source_vector_region",
+        "SpectralCertificates.SupportingNormal.BasisChecks",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.finite_sum_order",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.membership"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.checked_critical_certificate",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        417,
+        434
+      ],
+      "statement_review": "A finite tagged basis of the original matrices and spectral equality on the submitted actual short word prove the true least uniform shift and its admission verdict.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.checked_critical_certificate {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)] (q : Fin s → ℝ) (f : ℝ)\n  (b : SpectralCertificates.CriticalRate.Chart s d) (S : Fin d → ℝ)\n  (z : SpectralCertificates.SpectralEnvelope.WordIndex s)\n  (upper : SpectralCertificates.SupportingNormal.BasisChecks A p (fun i => q i - f) b S)\n  (hz : z ∈ SpectralCertificates.SpectralEnvelope.indices A)\n  (same :\n    SpectralCertificates.CriticalRate.charge (fun i => q i - f) z.1 =\n      ↑(padicValRat p (SpectralCertificates.SpectralEnvelope.coefficient A z)) / ↑z.2) :\n  IsLeast {t | SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => q i - t} f ∧\n    (SpectralCertificates.CriticalRate.VectorAdmitted A p q ↔ f ≤ 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Chart",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.finite_spectral_excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.mem_indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "SpectralCertificates.SupportingNormal.BasisChecks",
+        "SpectralCertificates.SupportingNormal.certify_shift",
+        "SpectralCertificates.SupportingNormal.checked_basis_admits",
+        "_private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.charge_shift",
+        "SpectralCertificates.SpectralEnvelope.piece.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.perturbation_bit_bounds",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        438,
+        466
+      ],
+      "statement_review": "The common slope denominator divides H! and the denominator of all prescribed perturbation coordinates has the stated polynomial width in binary input widths and the dimension and alphabet size.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.perturbation_bit_bounds (s d D : ℕ) :\n  let H := d ^ 2;\n  let M := D * d * H;\n  let E := SpectralCertificates.SupportingNormal.commonScale d;\n  E ∣ H.factorial ∧\n    E.size ≤ H.size * H + 1 ∧\n      (4 * M ^ 2 * (E + 1) ^ s).size ≤ 2 + (D.size + d.size + d.size * 2) * 2 + (H.size * H + 1) * s + 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SupportingNormal.commonScale",
+        "SpectralCertificates.SupportingNormal.perturbation_bit_bounds._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.PrimitiveCounts.word_products",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        502,
+        508
+      ],
+      "statement_review": "For the four-state family the chronological word AABB is the first coordinate projection, while AB and BA each have square zero.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.PrimitiveCounts.word_products :\n  (List.map SpectralCertificates.SupportingNormal.PrimitiveCounts.family\n          SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate.1).prod =\n      Matrix.stdBasisMatrix 0 0 1 ∧\n    (List.map SpectralCertificates.SupportingNormal.PrimitiveCounts.family [0, 1]).prod ^ 2 = 0 ∧\n      (List.map SpectralCertificates.SupportingNormal.PrimitiveCounts.family [1, 0]).prod ^ 2 = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.family",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.first_letter",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.second_letter"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_data",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        521,
+        529
+      ],
+      "statement_review": "The word AABB contributes its actual nonzero characteristic coefficient and has counts (2,2) and normalized slope (1/2,1/2).",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_data :\n  SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate ∈\n      SpectralCertificates.SpectralEnvelope.indices SpectralCertificates.SupportingNormal.PrimitiveCounts.family ∧\n    (∀ (i : Fin 2),\n        List.count i SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate.1 = 2 ∧\n          SpectralCertificates.SpectralEnvelope.slope SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate\n              i =\n            1 / 2) ∧\n      SpectralCertificates.SpectralEnvelope.coefficient SpectralCertificates.SupportingNormal.PrimitiveCounts.family\n          SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate =\n        -1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.mem_indices",
+        "SpectralCertificates.SpectralEnvelope.slope",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.family",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.unit_coefficient",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.PrimitiveCounts.zero_admitted",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        533,
+        546
+      ],
+      "statement_review": "Zero weight is admitted at every prime by the integral four-state example.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.PrimitiveCounts.zero_admitted (p : ℕ) [Fact (Nat.Prime p)] :\n  SpectralCertificates.CriticalRate.VectorAdmitted SpectralCertificates.SupportingNormal.PrimitiveCounts.family p 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.actual",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.CriticalRate.actual.eq_1",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.family",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_attains",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        549,
+        558
+      ],
+      "statement_review": "At every prime AABB attains the actual zero query excess with value zero.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_attains (p : ℕ) [Fact (Nat.Prime p)] :\n  let live := ⋯;\n  SpectralCertificates.SpectralEnvelope.piece SpectralCertificates.SupportingNormal.PrimitiveCounts.family p\n        SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate 0 =\n      0 ∧\n    SpectralCertificates.SpectralEnvelope.excess SpectralCertificates.SupportingNormal.PrimitiveCounts.family p live 0 =\n      SpectralCertificates.SpectralEnvelope.piece SpectralCertificates.SupportingNormal.PrimitiveCounts.family p\n        SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.charge",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.finite_spectral_excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "SpectralCertificates.SpectralEnvelope.slope",
+        "SpectralCertificates.SpectralEnvelope.piece.eq_1",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_data",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.family",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.zero_admitted",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.unit_coefficient",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.PrimitiveCounts.primitive_failure",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        562,
+        576
+      ],
+      "statement_review": "Every word with counts (1,1) in the example is one of two square-zero products and all of its nonleading characteristic coefficients vanish.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.PrimitiveCounts.primitive_failure (w : List (Fin 2))\n  (cw : ∀ (a : Fin 2), List.count a w = 1) :\n  (w = [0, 1] ∨ w = [1, 0]) ∧\n    (List.map SpectralCertificates.SupportingNormal.PrimitiveCounts.family w).prod ^ 2 = 0 ∧\n      ∀ j < 4,\n        (Matrix.charpoly (List.map SpectralCertificates.SupportingNormal.PrimitiveCounts.family w).prod).coeff j = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.SpectralWords.lower_coefficient_iff",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.family",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.word_products"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        619,
+        649
+      ],
+      "statement_review": "Every contributing word in the four-state example has equal letter counts and exactly the same normalized slope (1/2,1/2).",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal\n  (z : SpectralCertificates.SpectralEnvelope.WordIndex 2)\n  (hz :\n    z ∈ SpectralCertificates.SpectralEnvelope.indices SpectralCertificates.SupportingNormal.PrimitiveCounts.family) :\n  List.count 0 z.1 = List.count 1 z.1 ∧ ∀ (i : Fin 2), SpectralCertificates.SpectralEnvelope.slope z i = 1 / 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.mem_indices",
+        "SpectralCertificates.SpectralEnvelope.slope",
+        "SpectralCertificates.SpectralWords.lower_coefficient_iff",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.family",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.height",
+        "_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.path_height",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal._proof_4",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal._proof_5",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal._proof_6",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal._proof_7"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.SupportingNormal.PrimitiveCounts.cycle_excess",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "SupportingNormal",
+      "file": "formal/SpectralCertificates/SupportingNormal.lean",
+      "lines": [
+        653,
+        682
+      ],
+      "statement_review": "For every real query the excess of the four-state family is the mean of the two input weights, attained by AABB, and the source region is q₀+q₁≤0.",
+      "elaborated_type": "SpectralCertificates.SupportingNormal.PrimitiveCounts.cycle_excess (p : ℕ) [Fact (Nat.Prime p)] (q : Fin 2 → ℝ) :\n  let live := ⋯;\n  SpectralCertificates.SpectralEnvelope.excess SpectralCertificates.SupportingNormal.PrimitiveCounts.family p live q =\n      (q 0 + q 1) / 2 ∧\n    SpectralCertificates.SpectralEnvelope.excess SpectralCertificates.SupportingNormal.PrimitiveCounts.family p live q =\n        SpectralCertificates.SpectralEnvelope.piece SpectralCertificates.SupportingNormal.PrimitiveCounts.family p\n          SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate q ∧\n      (SpectralCertificates.CriticalRate.VectorAdmitted SpectralCertificates.SupportingNormal.PrimitiveCounts.family p\n          q ↔\n        q 0 + q 1 ≤ 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.attained",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.excess",
+        "SpectralCertificates.SpectralEnvelope.finite_spectral_excess",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.piece",
+        "SpectralCertificates.SpectralEnvelope.simplex_piece",
+        "SpectralCertificates.SpectralEnvelope.slope",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_attains",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_data",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.family",
+        "SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CriticalRecovery.bisection_bracket",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "CriticalRecovery",
+      "file": "formal/SpectralCertificates/CriticalRecovery.lean",
+      "lines": [
+        17,
+        38
+      ],
+      "statement_review": "A midpoint membership oracle for a closed upper ray preserves the rejected-lower and accepted-upper interval through every bisection and divides its width by 2 at each step.",
+      "elaborated_type": "SpectralCertificates.CriticalRecovery.bisection_bracket (member : ℚ → Bool) (f lo hi : ℚ)\n  (ray : ∀ (t : ℚ), member t = true ↔ f ≤ t) (rejected : lo < f) (accepted : f ≤ hi) (k : ℕ) :\n  let b := SpectralCertificates.CriticalRecovery.bisect member lo hi k;\n  b.1 < f ∧ f ≤ b.2 ∧ b.2 - b.1 = (hi - lo) / 2 ^ k",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRecovery.bisect"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CriticalRecovery.denominator_spacing",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "CriticalRecovery",
+      "file": "formal/SpectralCertificates/CriticalRecovery.lean",
+      "lines": [
+        46,
+        65
+      ],
+      "statement_review": "Distinct reduced rationals of denominators at most M are separated by at least 1/M².",
+      "elaborated_type": "SpectralCertificates.CriticalRecovery.denominator_spacing {a b : ℚ} (lt : a < b) (M : ℕ) (ha : a.den ≤ M)\n  (hb : b.den ≤ M) : 1 / ↑M ^ 2 ≤ b - a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "_private.SpectralCertificates.CriticalRecovery.0.SpectralCertificates.CriticalRecovery.clear_num",
+        "SpectralCertificates.CriticalRecovery.denominator_spacing._proof_1",
+        "SpectralCertificates.CriticalRecovery.denominator_spacing._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CriticalRecovery.midpoint_recovery",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "CriticalRecovery",
+      "file": "formal/SpectralCertificates/CriticalRecovery.lean",
+      "lines": [
+        69,
+        101
+      ],
+      "statement_review": "For a sufficiently narrow half-open bracket the rational endpoint is within 1/(4M²) of its midpoint and is the unique nearest candidate of denominator at most M.",
+      "elaborated_type": "SpectralCertificates.CriticalRecovery.midpoint_recovery {lo hi f : ℚ} (M : ℕ) (small : hi - lo < 1 / (2 * ↑M ^ 2))\n  (left : lo < f) (right : f ≤ hi) (den : f.den ≤ M) :\n  let mid := (lo + hi) / 2;\n  |mid - f| < 1 / (4 * ↑M ^ 2) ∧\n    (∀ (r : ℚ), r.den ≤ M → lo < r → r ≤ hi → r = f) ∧ ∀ (r : ℚ), r.den ≤ M → r ≠ f → |mid - f| < |mid - r|",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRecovery.denominator_spacing"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CriticalRecovery.smallest_denominator_tie",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "CriticalRecovery",
+      "file": "formal/SpectralCertificates/CriticalRecovery.lean",
+      "lines": [
+        105,
+        118
+      ],
+      "statement_review": "Outside the strict precision condition, the midpoint 1/2 has a genuine nearest-candidate tie at denominator cap one.",
+      "elaborated_type": "SpectralCertificates.CriticalRecovery.smallest_denominator_tie :\n  Rat.den 0 = 1 ∧ Rat.den 1 = 1 ∧ |1 / 2 - 0| = |1 / 2 - 1| ∧ ∀ (r : ℚ), r.den ≤ 1 → 1 / 2 ≤ |1 / 2 - r|",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRecovery.smallest_denominator_tie._proof_1",
+        "SpectralCertificates.CriticalRecovery.smallest_denominator_tie._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CriticalRecovery.source_membership",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "CriticalRecovery",
+      "file": "formal/SpectralCertificates/CriticalRecovery.lean",
+      "lines": [
+        126,
+        154
+      ],
+      "statement_review": "The finite test on the actual source characteristic coefficients accepts a rational shift exactly when the original family admits it, including jointly nilpotent inputs.",
+      "elaborated_type": "SpectralCertificates.CriticalRecovery.source_membership {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ) (t : ℚ) :\n  SpectralCertificates.CriticalRecovery.member A p D n t = true ↔ SpectralCertificates.CriticalRate.Admitted A p D n t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Admitted",
+        "SpectralCertificates.CriticalRate.Chart",
+        "SpectralCertificates.CriticalRate.ChartAdmits",
+        "SpectralCertificates.CriticalRate.LongTag",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.RealAdmitted",
+        "SpectralCertificates.CriticalRate.Valid",
+        "SpectralCertificates.CriticalRate.coordinate",
+        "SpectralCertificates.CriticalRate.cut",
+        "SpectralCertificates.CriticalRate.nilpotent_all_shifts",
+        "SpectralCertificates.CriticalRate.shift",
+        "SpectralCertificates.CriticalRate.source_critical",
+        "SpectralCertificates.CriticalRate.total",
+        "SpectralCertificates.CriticalRecovery.member",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.critical_spectral_attainment",
+        "SpectralCertificates.SpectralEnvelope.empty_spectral_system",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.mem_indices",
+        "SpectralCertificates.CriticalRecovery.member.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CriticalRecovery.initial_upper_admitted",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "CriticalRecovery",
+      "file": "formal/SpectralCertificates/CriticalRecovery.lean",
+      "lines": [
+        184,
+        222
+      ],
+      "statement_review": "The largest letter weight minus the valuation of a nonzero original entry is an admitted starting upper bound whenever such an entry exists.",
+      "elaborated_type": "SpectralCertificates.CriticalRecovery.initial_upper_admitted {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ)\n  (present : (SpectralCertificates.CriticalRecovery.nonzeroEntries A).Nonempty) :\n  SpectralCertificates.CriticalRate.Admitted A p D n (SpectralCertificates.CriticalRecovery.entryUpper A p D n present)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Admitted",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.actual",
+        "SpectralCertificates.CriticalRate.shift",
+        "SpectralCertificates.CriticalRecovery.entryUpper",
+        "SpectralCertificates.CriticalRecovery.nonzeroEntries",
+        "SpectralCertificates.RamifiedValuation.RateField",
+        "SpectralCertificates.RamifiedValuation.fieldAtNumberField",
+        "SpectralCertificates.RamifiedValuation.valuation",
+        "SpectralCertificates.Switching.rationalOrder",
+        "SpectralCertificates.SpectralEndpoint.EndpointChart.normalizedLetter",
+        "SpectralCertificates.SpectralEndpoint.EndpointChart.normalized_word_valuation"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CriticalRecovery.recover_exact",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "CriticalRecovery",
+      "file": "formal/SpectralCertificates/CriticalRecovery.lean",
+      "lines": [
+        236,
+        258
+      ],
+      "statement_review": "The executable denominator scan returns exactly the supplied endpoint if the half-open bracket is sufficiently narrow and its denominator fits the budget.",
+      "elaborated_type": "SpectralCertificates.CriticalRecovery.recover_exact (M : ℕ) {lo hi f : ℚ} (small : hi - lo < 1 / (2 * ↑M ^ 2))\n  (left : lo < f) (right : f ≤ hi) (den : f.den ≤ M) : SpectralCertificates.CriticalRecovery.recover M lo hi = some f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRecovery.candidates",
+        "SpectralCertificates.CriticalRecovery.midpoint_recovery",
+        "SpectralCertificates.CriticalRecovery.recover",
+        "_private.SpectralCertificates.CriticalRecovery.0.SpectralCertificates.CriticalRecovery.clear_num"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CriticalRecovery.precision_at_step",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "CriticalRecovery",
+      "file": "formal/SpectralCertificates/CriticalRecovery.lean",
+      "lines": [
+        262,
+        281
+      ],
+      "statement_review": "The explicitly chosen base-two logarithmic number of midpoint iterations after downward doubling achieves the prescribed strict rational recovery precision.",
+      "elaborated_type": "SpectralCertificates.CriticalRecovery.precision_at_step (M j k : ℕ) (hM : 0 < M) :\n  2 ^ j / 2 ^ k < 1 / (2 * ↑M ^ 2) ↔ j + Nat.log 2 (2 * M ^ 2) + 1 ≤ k",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRecovery.precision_at_step._proof_1",
+        "SpectralCertificates.CriticalRecovery.precision_at_step._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CriticalRecovery.short_word_rejection",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "CriticalRecovery",
+      "file": "formal/SpectralCertificates/CriticalRecovery.lean",
+      "lines": [
+        286,
+        300
+      ],
+      "statement_review": "A violated actual short-word coefficient inequality rejects shifts below its rational threshold, supplying a lower obstruction for bracketing.",
+      "elaborated_type": "SpectralCertificates.CriticalRecovery.short_word_rejection {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) (n : Fin s → ℤ)\n  (z : SpectralCertificates.SpectralEnvelope.WordIndex s) (valid : z ∈ SpectralCertificates.SpectralEnvelope.indices A)\n  (t : ℚ)\n  (below :\n    t <\n      (↑(SpectralCertificates.CriticalRate.total n z.1) / ↑D -\n          ↑(padicValRat p (SpectralCertificates.SpectralEnvelope.coefficient A z)) / ↑z.2) /\n        ↑z.1.length) :\n  SpectralCertificates.CriticalRecovery.member A p D n t = false",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.shift",
+        "SpectralCertificates.CriticalRate.total",
+        "SpectralCertificates.CriticalRecovery.member",
+        "SpectralCertificates.SpectralEnvelope.WordIndex",
+        "SpectralCertificates.SpectralEnvelope.coefficient",
+        "SpectralCertificates.SpectralEnvelope.indices",
+        "SpectralCertificates.SpectralEnvelope.mem_indices"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CriticalRecovery.source_critical_recovery",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "CriticalRecovery",
+      "file": "formal/SpectralCertificates/CriticalRecovery.lean",
+      "lines": [
+        306,
+        349
+      ],
+      "statement_review": "For every live rational matrix input, downward doubling brackets the finite source endpoint. Membership bisection and bounded-denominator reconstruction then return the genuine critical shift.",
+      "elaborated_type": "SpectralCertificates.CriticalRecovery.source_critical_recovery {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ)\n  (live : ¬∀ (w : List (Fin s)), w.length = d → (List.map A w).prod = 0) (M : ℕ) (budget : D * d ≤ M) :\n  let hi := SpectralCertificates.CriticalRecovery.entryUpper A p D n ⋯;\n  ∃ f j,\n    f.den ≤ D * d ∧\n      IsLeast {t | SpectralCertificates.CriticalRate.Admitted A p D n t} f ∧\n        SpectralCertificates.CriticalRecovery.member A p D n hi = true ∧\n          SpectralCertificates.CriticalRecovery.member A p D n (hi - 2 ^ j) = false ∧\n            (∀ k < j, SpectralCertificates.CriticalRecovery.member A p D n (hi - 2 ^ k) = true) ∧\n              ∀ k ≥ j + Nat.log 2 (2 * M ^ 2) + 1,\n                let b :=\n                  SpectralCertificates.CriticalRecovery.bisect (SpectralCertificates.CriticalRecovery.member A p D n)\n                    (hi - 2 ^ j) hi k;\n                b.1 < f ∧\n                  f ≤ b.2 ∧\n                    b.2 - b.1 = 2 ^ j / 2 ^ k ∧\n                      b.2 - b.1 < 1 / (2 * ↑M ^ 2) ∧\n                        SpectralCertificates.CriticalRecovery.recover M b.1 b.2 = some f ∧\n                          SpectralCertificates.CriticalRecovery.member A p D n f = true ∧\n                            (∀ (r : ℚ), r.den ≤ M → b.1 < r → r ≤ b.2 → r = f) ∧\n                              ∀ (r : ℚ), r.den ≤ M → r ≠ f → |(b.1 + b.2) / 2 - f| < |(b.1 + b.2) / 2 - r|",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Admitted",
+        "SpectralCertificates.CriticalRate.Chart",
+        "SpectralCertificates.CriticalRate.ChartAdmits",
+        "SpectralCertificates.CriticalRate.LongTag",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.RealAdmitted",
+        "SpectralCertificates.CriticalRate.Valid",
+        "SpectralCertificates.CriticalRate.coordinate",
+        "SpectralCertificates.CriticalRate.cut",
+        "SpectralCertificates.CriticalRate.source_critical",
+        "SpectralCertificates.CriticalRecovery.bisect",
+        "SpectralCertificates.CriticalRecovery.bisection_bracket",
+        "SpectralCertificates.CriticalRecovery.entryUpper",
+        "SpectralCertificates.CriticalRecovery.initial_upper_admitted",
+        "SpectralCertificates.CriticalRecovery.member",
+        "SpectralCertificates.CriticalRecovery.midpoint_recovery",
+        "SpectralCertificates.CriticalRecovery.precision_at_step",
+        "SpectralCertificates.CriticalRecovery.recover",
+        "SpectralCertificates.CriticalRecovery.recover_exact",
+        "SpectralCertificates.CriticalRecovery.source_membership",
+        "_private.SpectralCertificates.CriticalRecovery.0.SpectralCertificates.CriticalRecovery.has_entry"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CriticalRecovery.rational_query",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "CriticalRecovery",
+      "file": "formal/SpectralCertificates/CriticalRecovery.lean",
+      "lines": [
+        354,
+        380
+      ],
+      "statement_review": "The common denominator from the submitted rational weights is positive and its signed numerators give the same admitted-shift decisions on the original real vector.",
+      "elaborated_type": "SpectralCertificates.CriticalRecovery.rational_query {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) [Fact (Nat.Prime p)] (q : Fin s → ℚ) :\n  let D := Finset.univ.lcm fun a => (q a).den;\n  ∃ n,\n    0 < D ∧\n      (∀ (a : Fin s), q a = ↑(n a) / ↑D) ∧\n        ∀ (t : ℚ),\n          SpectralCertificates.CriticalRecovery.member A p D n t = true ↔\n            SpectralCertificates.CriticalRate.VectorAdmitted A p fun a => ↑(q a) - ↑t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Admitted",
+        "SpectralCertificates.CriticalRate.Chart",
+        "SpectralCertificates.CriticalRate.ChartAdmits",
+        "SpectralCertificates.CriticalRate.LongTag",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.RealAdmitted",
+        "SpectralCertificates.CriticalRate.Valid",
+        "SpectralCertificates.CriticalRate.VectorAdmitted",
+        "SpectralCertificates.CriticalRate.all_rates_iff_nilpotent",
+        "SpectralCertificates.CriticalRate.coordinate",
+        "SpectralCertificates.CriticalRate.cut",
+        "SpectralCertificates.CriticalRate.nilpotent_all_shifts",
+        "SpectralCertificates.CriticalRate.shifted_vector_iff",
+        "SpectralCertificates.CriticalRate.source_critical",
+        "SpectralCertificates.CriticalRecovery.member",
+        "SpectralCertificates.CriticalRecovery.source_membership",
+        "_private.SpectralCertificates.CriticalRecovery.0.SpectralCertificates.CriticalRecovery.clear_num",
+        "SpectralCertificates.CriticalRecovery.rational_query._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CriticalRecovery.nearest_iff_endpoint",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "CriticalRecovery",
+      "file": "formal/SpectralCertificates/CriticalRecovery.lean",
+      "lines": [
+        384,
+        397
+      ],
+      "statement_review": "A bounded-denominator result minimizes the midpoint distance exactly when it equals the unique critical endpoint in the sufficiently narrow bracket.",
+      "elaborated_type": "SpectralCertificates.CriticalRecovery.nearest_iff_endpoint {lo hi f r : ℚ} (M : ℕ) (small : hi - lo < 1 / (2 * ↑M ^ 2))\n  (left : lo < f) (right : f ≤ hi) (den : f.den ≤ M) (rden : r.den ≤ M) :\n  (∀ (z : ℚ), z.den ≤ M → |(lo + hi) / 2 - r| ≤ |(lo + hi) / 2 - z|) ↔ r = f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRecovery.midpoint_recovery"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.CriticalRecovery.sharp_source_replay",
+      "contract_ids": [
+        "SC.03"
+      ],
+      "group": "CriticalRecovery",
+      "file": "formal/SpectralCertificates/CriticalRecovery.lean",
+      "lines": [
+        402,
+        429
+      ],
+      "statement_review": "The original two-dimensional example at p=2 with thirds recovers exactly −1/6 in its checked half-open bracket. A denominator cap of five fails and the exact endpoint is admitted.",
+      "elaborated_type": "SpectralCertificates.CriticalRecovery.sharp_source_replay :\n  (∃ (h : (SpectralCertificates.CriticalRecovery.nonzeroEntries SpectralCertificates.CriticalRate.halfSlope).Nonempty),\n      SpectralCertificates.CriticalRecovery.entryUpper SpectralCertificates.CriticalRate.halfSlope 2 3 (fun x => 1) h =\n        1 / 3) ∧\n    let b :=\n      SpectralCertificates.CriticalRecovery.bisect\n        (SpectralCertificates.CriticalRecovery.member SpectralCertificates.CriticalRate.halfSlope 2 3 fun x => 1)\n        (1 / 3 - 1) (1 / 3) 11;\n    b = (-(1027 / 6144), -(1 / 6)) ∧\n      SpectralCertificates.CriticalRecovery.recover 24 b.1 b.2 = some (-(1 / 6)) ∧\n        SpectralCertificates.CriticalRecovery.recover 6 b.1 b.2 = some (-(1 / 6)) ∧\n          SpectralCertificates.CriticalRecovery.recover 5 b.1 b.2 = none ∧\n            SpectralCertificates.CriticalRecovery.member SpectralCertificates.CriticalRate.halfSlope 2 3 (fun x => 1)\n                (-(1 / 6)) =\n              true",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Admitted",
+        "SpectralCertificates.CriticalRate.RealAdmitted",
+        "SpectralCertificates.CriticalRate.halfSlope",
+        "SpectralCertificates.CriticalRate.sharp_denominator_example",
+        "SpectralCertificates.CriticalRecovery.bisect",
+        "SpectralCertificates.CriticalRecovery.entryUpper",
+        "SpectralCertificates.CriticalRecovery.member",
+        "SpectralCertificates.CriticalRecovery.nonzeroEntries",
+        "SpectralCertificates.CriticalRecovery.recover",
+        "SpectralCertificates.CriticalRecovery.source_membership",
+        "SpectralCertificates.CriticalRecovery.sharp_source_replay._proof_1"
       ]
     },
     {

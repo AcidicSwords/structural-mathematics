@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 804 named Lean theorems mapped to 57 records. A fresh Lean environment rechecked 4397 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 834 named Lean theorems mapped to 57 records. A fresh Lean environment rechecked 4511 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-35 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+36 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -173,11 +173,11 @@ Checked proofs include [short_spectral_word](../formal/SpectralCertificates/Spec
 
 ### SC.03 · Exact critical value, supporting inequality and attaining-word certificate
 
-**Partial.** At every rational query a live family has an actual short word and nonzero coefficient realizing the least critical shift. The denominator bound and the simultaneous integral chart are proved. The proof of two-value active-normal extraction is being developed separately. Bit complexity and the executable acquisition and certificate-checking procedures have separate obligations.
+**Principal statement checked.** The exact rational critical value, two-value active supporting inequality, lexicographic tie rule, existence of an actual short attaining word, and the independent finite source-tagged basis/word certificate are proved. The kernel checks the half-open bisection bracket, nearest bounded-denominator uniqueness, explicit stopping rule after bracketing, exact decoding and perturbation bit width. The primitive-count counterexample applies at all primes and real queries. The direct Lean reconstruction scans denominators. The reference continued-fraction implementation, decomposition/backend refinement and full polynomial bit-cost analysis are separate obligations.
 
 [Written statement and proof, lines 52–65](../research/spectral_certificates/math/THEORY.md?plain=1#L52-L65)
 Registered prerequisites include SC.01, SC.02.
-Checked proofs include [inactive_cannot_win](../formal/SpectralCertificates/Core.lean#L60) · [matching_bounds](../formal/SpectralCertificates/Core.lean#L66) · [separates](../formal/SpectralCertificates/Core.lean#L70) · [word_family_bounds](../formal/SpectralCertificates/HomogeneousOracle.lean#L389) · [word_oracle](../formal/SpectralCertificates/HomogeneousOracle.lean#L418) · [source_endpoint_chart](../formal/SpectralCertificates/SpectralEndpoint.lean#L301) · [critical_spectral_attainment](../formal/SpectralCertificates/SpectralEnvelope.lean#L317).
+Checked proofs include [critical_spectral_attainment](../formal/SpectralCertificates/SpectralEnvelope.lean#L317) · [supporting_word](../formal/SpectralCertificates/SupportingNormal.lean#L32) · [two_value_normal](../formal/SpectralCertificates/SupportingNormal.lean#L253) · [largest_active_normal](../formal/SpectralCertificates/SupportingNormal.lean#L316) · [checked_critical_certificate](../formal/SpectralCertificates/SupportingNormal.lean#L417) · [perturbation_bit_bounds](../formal/SpectralCertificates/SupportingNormal.lean#L438) · [primitive_failure](../formal/SpectralCertificates/SupportingNormal.lean#L562) · [source_critical_recovery](../formal/SpectralCertificates/CriticalRecovery.lean#L306) · [nearest_iff_endpoint](../formal/SpectralCertificates/CriticalRecovery.lean#L384).
 
 ### SC.04 · Trace-only separation and the small-characteristic obstruction
 

@@ -6469,7 +6469,299 @@ SpectralCertificates.SpectralEnvelope.empty_spectral_system {s d : ℕ}
   (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)] :
   SpectralCertificates.SpectralEnvelope.indices A = ∅ ↔ ∀ (w : List (Fin s)), w.length = d → (List.map A w).prod = 0
 'SpectralCertificates.SpectralEnvelope.empty_spectral_system' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kernel replay passed for 4397 project declarations over the pinned Mathlib.
+SpectralCertificates.SupportingNormal.certify_shift {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)
+  (p : ℕ) [Fact (Nat.Prime p)] (q : Fin s → ℝ) (t : ℝ) (z : SpectralCertificates.SpectralEnvelope.WordIndex s)
+  (hz : z ∈ SpectralCertificates.SpectralEnvelope.indices A)
+  (upper : SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => q i - t)
+  (lower : SpectralCertificates.SpectralEnvelope.piece A p z q = t) :
+  IsLeast {v | SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => q i - v} t
+'SpectralCertificates.SupportingNormal.certify_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SupportingNormal.supporting_word {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)
+  (p : ℕ) [Fact (Nat.Prime p)] (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (q : Fin s → ℝ)
+  (z : SpectralCertificates.SpectralEnvelope.WordIndex s) (hz : z ∈ SpectralCertificates.SpectralEnvelope.indices A)
+  (active :
+    SpectralCertificates.SpectralEnvelope.excess A p live q = SpectralCertificates.SpectralEnvelope.piece A p z q) :
+  let b :=
+    ∑ i, SpectralCertificates.SpectralEnvelope.slope z i * q i -
+      SpectralCertificates.SpectralEnvelope.excess A p live q;
+  (∀ (x : Fin s → ℝ),
+      SpectralCertificates.CriticalRate.VectorAdmitted A p x →
+        ∑ i, SpectralCertificates.SpectralEnvelope.slope z i * x i ≤ b) ∧
+    ∑ i,
+          SpectralCertificates.SpectralEnvelope.slope z i *
+            (q i - SpectralCertificates.SpectralEnvelope.excess A p live q) =
+        b ∧
+      (b < ∑ i, SpectralCertificates.SpectralEnvelope.slope z i * q i ↔
+        0 < SpectralCertificates.SpectralEnvelope.excess A p live q)
+'SpectralCertificates.SupportingNormal.supporting_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SupportingNormal.value_gap {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)
+  (p D : ℕ) (hD : 0 < D) (n : Fin s → ℤ) (z y : SpectralCertificates.SpectralEnvelope.WordIndex s)
+  (hz : z ∈ SpectralCertificates.SpectralEnvelope.indices A) (hy : y ∈ SpectralCertificates.SpectralEnvelope.indices A)
+  (lt :
+    SpectralCertificates.SpectralEnvelope.piece A p z (SpectralCertificates.SupportingNormal.rationalWeights D n) <
+      SpectralCertificates.SpectralEnvelope.piece A p y (SpectralCertificates.SupportingNormal.rationalWeights D n)) :
+  1 / ↑(D * d * d ^ 2) ^ 2 ≤
+    SpectralCertificates.SpectralEnvelope.piece A p y (SpectralCertificates.SupportingNormal.rationalWeights D n) -
+      SpectralCertificates.SpectralEnvelope.piece A p z (SpectralCertificates.SupportingNormal.rationalWeights D n)
+'SpectralCertificates.SupportingNormal.value_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SupportingNormal.perturbation_selects {s d : ℕ}
+  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) (hD : 0 < D)
+  (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (n : Fin s → ℤ) (h : Fin s → ℝ) (η : ℝ)
+  (small : η < 1 / ↑(D * d * d ^ 2) ^ 2) (hh : ∀ (i : Fin s), 0 ≤ h i ∧ h i ≤ η)
+  (z : SpectralCertificates.SpectralEnvelope.WordIndex s) (hz : z ∈ SpectralCertificates.SpectralEnvelope.indices A)
+  (selected :
+    SpectralCertificates.SpectralEnvelope.excess A p live
+        (SpectralCertificates.SupportingNormal.rationalWeights D n + h) =
+      SpectralCertificates.SpectralEnvelope.piece A p z
+        (SpectralCertificates.SupportingNormal.rationalWeights D n + h)) :
+  SpectralCertificates.SpectralEnvelope.excess A p live (SpectralCertificates.SupportingNormal.rationalWeights D n) =
+      SpectralCertificates.SpectralEnvelope.piece A p z (SpectralCertificates.SupportingNormal.rationalWeights D n) ∧
+    SpectralCertificates.SpectralEnvelope.excess A p live
+          (SpectralCertificates.SupportingNormal.rationalWeights D n + h) -
+        SpectralCertificates.SpectralEnvelope.excess A p live
+          (SpectralCertificates.SupportingNormal.rationalWeights D n) =
+      ∑ i, SpectralCertificates.SpectralEnvelope.slope z i * h i
+'SpectralCertificates.SupportingNormal.perturbation_selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SupportingNormal.two_value_normal {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)
+  (p D : ℕ) (hD : 0 < D) (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (n : Fin s → ℤ) :
+  let q := SpectralCertificates.SupportingNormal.rationalWeights D n;
+  let η := SpectralCertificates.SupportingNormal.radius D d;
+  let h := SpectralCertificates.SupportingNormal.perturbation d η;
+  let f := SpectralCertificates.SpectralEnvelope.excess A p live;
+  let c := SpectralCertificates.SupportingNormal.valueCode s d η (f q) (f (q + h));
+  ∃ z ∈ SpectralCertificates.SpectralEnvelope.indices A,
+    f q = SpectralCertificates.SpectralEnvelope.piece A p z q ∧
+      f (q + h) = SpectralCertificates.SpectralEnvelope.piece A p z (q + h) ∧
+        c = SpectralCertificates.SupportingNormal.encoded d z ∧
+          ∀ (i : Fin s),
+            ↑(SpectralCertificates.SupportingNormal.readDigit d c i) /
+                ↑(SpectralCertificates.SupportingNormal.commonScale d) =
+              SpectralCertificates.SpectralEnvelope.slope z i
+'SpectralCertificates.SupportingNormal.two_value_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SupportingNormal.largest_active_normal {s d : ℕ}
+  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ)
+  (live : (SpectralCertificates.SpectralEnvelope.indices A).Nonempty) (q : Fin s → ℝ) (η : ℝ) (pos : 0 < η)
+  (z y : SpectralCertificates.SpectralEnvelope.WordIndex s) (hz : z ∈ SpectralCertificates.SpectralEnvelope.indices A)
+  (hy : y ∈ SpectralCertificates.SpectralEnvelope.indices A)
+  (active :
+    SpectralCertificates.SpectralEnvelope.excess A p live q = SpectralCertificates.SpectralEnvelope.piece A p z q)
+  (tie : SpectralCertificates.SpectralEnvelope.excess A p live q = SpectralCertificates.SpectralEnvelope.piece A p y q)
+  (best :
+    SpectralCertificates.SpectralEnvelope.excess A p live (q + SpectralCertificates.SupportingNormal.perturbation d η) =
+      SpectralCertificates.SpectralEnvelope.piece A p z (q + SpectralCertificates.SupportingNormal.perturbation d η))
+  (i : Fin s)
+  (earlier :
+    ∀ j < i, SpectralCertificates.SpectralEnvelope.slope y j = SpectralCertificates.SpectralEnvelope.slope z j) :
+  SpectralCertificates.SpectralEnvelope.slope y i ≤ SpectralCertificates.SpectralEnvelope.slope z i
+'SpectralCertificates.SupportingNormal.largest_active_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SupportingNormal.perturbation_coordinate {s : ℕ} (d : ℕ) (η : ℝ) (i : Fin s) :
+  SpectralCertificates.SupportingNormal.perturbation d η i =
+    η / ↑(SpectralCertificates.SupportingNormal.commonScale d + 1) ^ (↑i + 1)
+'SpectralCertificates.SupportingNormal.perturbation_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.SupportingNormal.checked_basis_admits {s d : ℕ}
+  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)] (q : Fin s → ℝ)
+  (b : SpectralCertificates.CriticalRate.Chart s d) (S : Fin d → ℝ)
+  (tests : SpectralCertificates.SupportingNormal.BasisChecks A p q b S) :
+  SpectralCertificates.CriticalRate.VectorAdmitted A p q
+'SpectralCertificates.SupportingNormal.checked_basis_admits' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.SupportingNormal.checked_critical_certificate {s d : ℕ}
+  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [Fact (Nat.Prime p)] (q : Fin s → ℝ) (f : ℝ)
+  (b : SpectralCertificates.CriticalRate.Chart s d) (S : Fin d → ℝ)
+  (z : SpectralCertificates.SpectralEnvelope.WordIndex s)
+  (upper : SpectralCertificates.SupportingNormal.BasisChecks A p (fun i => q i - f) b S)
+  (hz : z ∈ SpectralCertificates.SpectralEnvelope.indices A)
+  (same :
+    SpectralCertificates.CriticalRate.charge (fun i => q i - f) z.1 =
+      ↑(padicValRat p (SpectralCertificates.SpectralEnvelope.coefficient A z)) / ↑z.2) :
+  IsLeast {t | SpectralCertificates.CriticalRate.VectorAdmitted A p fun i => q i - t} f ∧
+    (SpectralCertificates.CriticalRate.VectorAdmitted A p q ↔ f ≤ 0)
+'SpectralCertificates.SupportingNormal.checked_critical_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.SupportingNormal.perturbation_bit_bounds (s d D : ℕ) :
+  let H := d ^ 2;
+  let M := D * d * H;
+  let E := SpectralCertificates.SupportingNormal.commonScale d;
+  E ∣ H.factorial ∧
+    E.size ≤ H.size * H + 1 ∧
+      (4 * M ^ 2 * (E + 1) ^ s).size ≤ 2 + (D.size + d.size + d.size * 2) * 2 + (H.size * H + 1) * s + 1
+'SpectralCertificates.SupportingNormal.perturbation_bit_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.SupportingNormal.PrimitiveCounts.word_products :
+  (List.map SpectralCertificates.SupportingNormal.PrimitiveCounts.family
+          SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate.1).prod =
+      Matrix.stdBasisMatrix 0 0 1 ∧
+    (List.map SpectralCertificates.SupportingNormal.PrimitiveCounts.family [0, 1]).prod ^ 2 = 0 ∧
+      (List.map SpectralCertificates.SupportingNormal.PrimitiveCounts.family [1, 0]).prod ^ 2 = 0
+'SpectralCertificates.SupportingNormal.PrimitiveCounts.word_products' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_data :
+  SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate ∈
+      SpectralCertificates.SpectralEnvelope.indices SpectralCertificates.SupportingNormal.PrimitiveCounts.family ∧
+    (∀ (i : Fin 2),
+        List.count i SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate.1 = 2 ∧
+          SpectralCertificates.SpectralEnvelope.slope SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate
+              i =
+            1 / 2) ∧
+      SpectralCertificates.SpectralEnvelope.coefficient SpectralCertificates.SupportingNormal.PrimitiveCounts.family
+          SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate =
+        -1
+'SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.SupportingNormal.PrimitiveCounts.zero_admitted (p : ℕ) [Fact (Nat.Prime p)] :
+  SpectralCertificates.CriticalRate.VectorAdmitted SpectralCertificates.SupportingNormal.PrimitiveCounts.family p 0
+'SpectralCertificates.SupportingNormal.PrimitiveCounts.zero_admitted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_attains (p : ℕ) [Fact (Nat.Prime p)] :
+  let live := ⋯;
+  SpectralCertificates.SpectralEnvelope.piece SpectralCertificates.SupportingNormal.PrimitiveCounts.family p
+        SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate 0 =
+      0 ∧
+    SpectralCertificates.SpectralEnvelope.excess SpectralCertificates.SupportingNormal.PrimitiveCounts.family p live 0 =
+      SpectralCertificates.SpectralEnvelope.piece SpectralCertificates.SupportingNormal.PrimitiveCounts.family p
+        SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate 0
+'SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_attains' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.SupportingNormal.PrimitiveCounts.primitive_failure (w : List (Fin 2))
+  (cw : ∀ (a : Fin 2), List.count a w = 1) :
+  (w = [0, 1] ∨ w = [1, 0]) ∧
+    (List.map SpectralCertificates.SupportingNormal.PrimitiveCounts.family w).prod ^ 2 = 0 ∧
+      ∀ j < 4,
+        (Matrix.charpoly (List.map SpectralCertificates.SupportingNormal.PrimitiveCounts.family w).prod).coeff j = 0
+'SpectralCertificates.SupportingNormal.PrimitiveCounts.primitive_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal
+  (z : SpectralCertificates.SpectralEnvelope.WordIndex 2)
+  (hz :
+    z ∈ SpectralCertificates.SpectralEnvelope.indices SpectralCertificates.SupportingNormal.PrimitiveCounts.family) :
+  List.count 0 z.1 = List.count 1 z.1 ∧ ∀ (i : Fin 2), SpectralCertificates.SpectralEnvelope.slope z i = 1 / 2
+'SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.SupportingNormal.PrimitiveCounts.cycle_excess (p : ℕ) [Fact (Nat.Prime p)] (q : Fin 2 → ℝ) :
+  let live := ⋯;
+  SpectralCertificates.SpectralEnvelope.excess SpectralCertificates.SupportingNormal.PrimitiveCounts.family p live q =
+      (q 0 + q 1) / 2 ∧
+    SpectralCertificates.SpectralEnvelope.excess SpectralCertificates.SupportingNormal.PrimitiveCounts.family p live q =
+        SpectralCertificates.SpectralEnvelope.piece SpectralCertificates.SupportingNormal.PrimitiveCounts.family p
+          SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate q ∧
+      (SpectralCertificates.CriticalRate.VectorAdmitted SpectralCertificates.SupportingNormal.PrimitiveCounts.family p
+          q ↔
+        q 0 + q 1 ≤ 0)
+'SpectralCertificates.SupportingNormal.PrimitiveCounts.cycle_excess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.CriticalRecovery.bisection_bracket (member : ℚ → Bool) (f lo hi : ℚ)
+  (ray : ∀ (t : ℚ), member t = true ↔ f ≤ t) (rejected : lo < f) (accepted : f ≤ hi) (k : ℕ) :
+  let b := SpectralCertificates.CriticalRecovery.bisect member lo hi k;
+  b.1 < f ∧ f ≤ b.2 ∧ b.2 - b.1 = (hi - lo) / 2 ^ k
+'SpectralCertificates.CriticalRecovery.bisection_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CriticalRecovery.denominator_spacing {a b : ℚ} (lt : a < b) (M : ℕ) (ha : a.den ≤ M)
+  (hb : b.den ≤ M) : 1 / ↑M ^ 2 ≤ b - a
+'SpectralCertificates.CriticalRecovery.denominator_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CriticalRecovery.midpoint_recovery {lo hi f : ℚ} (M : ℕ) (small : hi - lo < 1 / (2 * ↑M ^ 2))
+  (left : lo < f) (right : f ≤ hi) (den : f.den ≤ M) :
+  let mid := (lo + hi) / 2;
+  |mid - f| < 1 / (4 * ↑M ^ 2) ∧
+    (∀ (r : ℚ), r.den ≤ M → lo < r → r ≤ hi → r = f) ∧ ∀ (r : ℚ), r.den ≤ M → r ≠ f → |mid - f| < |mid - r|
+'SpectralCertificates.CriticalRecovery.midpoint_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CriticalRecovery.smallest_denominator_tie :
+  Rat.den 0 = 1 ∧ Rat.den 1 = 1 ∧ |1 / 2 - 0| = |1 / 2 - 1| ∧ ∀ (r : ℚ), r.den ≤ 1 → 1 / 2 ≤ |1 / 2 - r|
+'SpectralCertificates.CriticalRecovery.smallest_denominator_tie' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.CriticalRecovery.source_membership {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)
+  (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ) (t : ℚ) :
+  SpectralCertificates.CriticalRecovery.member A p D n t = true ↔ SpectralCertificates.CriticalRate.Admitted A p D n t
+'SpectralCertificates.CriticalRecovery.source_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CriticalRecovery.initial_upper_admitted {s d : ℕ}
+  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ)
+  (present : (SpectralCertificates.CriticalRecovery.nonzeroEntries A).Nonempty) :
+  SpectralCertificates.CriticalRate.Admitted A p D n (SpectralCertificates.CriticalRecovery.entryUpper A p D n present)
+'SpectralCertificates.CriticalRecovery.initial_upper_admitted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.CriticalRecovery.recover_exact (M : ℕ) {lo hi f : ℚ} (small : hi - lo < 1 / (2 * ↑M ^ 2))
+  (left : lo < f) (right : f ≤ hi) (den : f.den ≤ M) : SpectralCertificates.CriticalRecovery.recover M lo hi = some f
+'SpectralCertificates.CriticalRecovery.recover_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CriticalRecovery.precision_at_step (M j k : ℕ) (hM : 0 < M) :
+  2 ^ j / 2 ^ k < 1 / (2 * ↑M ^ 2) ↔ j + Nat.log 2 (2 * M ^ 2) + 1 ≤ k
+'SpectralCertificates.CriticalRecovery.precision_at_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CriticalRecovery.short_word_rejection {s d : ℕ}
+  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) (n : Fin s → ℤ)
+  (z : SpectralCertificates.SpectralEnvelope.WordIndex s) (valid : z ∈ SpectralCertificates.SpectralEnvelope.indices A)
+  (t : ℚ)
+  (below :
+    t <
+      (↑(SpectralCertificates.CriticalRate.total n z.1) / ↑D -
+          ↑(padicValRat p (SpectralCertificates.SpectralEnvelope.coefficient A z)) / ↑z.2) /
+        ↑z.1.length) :
+  SpectralCertificates.CriticalRecovery.member A p D n t = false
+'SpectralCertificates.CriticalRecovery.short_word_rejection' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CriticalRecovery.source_critical_recovery {s d : ℕ}
+  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p D : ℕ) [Fact (Nat.Prime p)] (hD : 0 < D) (n : Fin s → ℤ)
+  (live : ¬∀ (w : List (Fin s)), w.length = d → (List.map A w).prod = 0) (M : ℕ) (budget : D * d ≤ M) :
+  let hi := SpectralCertificates.CriticalRecovery.entryUpper A p D n ⋯;
+  ∃ f j,
+    f.den ≤ D * d ∧
+      IsLeast {t | SpectralCertificates.CriticalRate.Admitted A p D n t} f ∧
+        SpectralCertificates.CriticalRecovery.member A p D n hi = true ∧
+          SpectralCertificates.CriticalRecovery.member A p D n (hi - 2 ^ j) = false ∧
+            (∀ k < j, SpectralCertificates.CriticalRecovery.member A p D n (hi - 2 ^ k) = true) ∧
+              ∀ k ≥ j + Nat.log 2 (2 * M ^ 2) + 1,
+                let b :=
+                  SpectralCertificates.CriticalRecovery.bisect (SpectralCertificates.CriticalRecovery.member A p D n)
+                    (hi - 2 ^ j) hi k;
+                b.1 < f ∧
+                  f ≤ b.2 ∧
+                    b.2 - b.1 = 2 ^ j / 2 ^ k ∧
+                      b.2 - b.1 < 1 / (2 * ↑M ^ 2) ∧
+                        SpectralCertificates.CriticalRecovery.recover M b.1 b.2 = some f ∧
+                          SpectralCertificates.CriticalRecovery.member A p D n f = true ∧
+                            (∀ (r : ℚ), r.den ≤ M → b.1 < r → r ≤ b.2 → r = f) ∧
+                              ∀ (r : ℚ), r.den ≤ M → r ≠ f → |(b.1 + b.2) / 2 - f| < |(b.1 + b.2) / 2 - r|
+'SpectralCertificates.CriticalRecovery.source_critical_recovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.CriticalRecovery.rational_query {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)
+  (p : ℕ) [Fact (Nat.Prime p)] (q : Fin s → ℚ) :
+  let D := Finset.univ.lcm fun a => (q a).den;
+  ∃ n,
+    0 < D ∧
+      (∀ (a : Fin s), q a = ↑(n a) / ↑D) ∧
+        ∀ (t : ℚ),
+          SpectralCertificates.CriticalRecovery.member A p D n t = true ↔
+            SpectralCertificates.CriticalRate.VectorAdmitted A p fun a => ↑(q a) - ↑t
+'SpectralCertificates.CriticalRecovery.rational_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CriticalRecovery.nearest_iff_endpoint {lo hi f r : ℚ} (M : ℕ) (small : hi - lo < 1 / (2 * ↑M ^ 2))
+  (left : lo < f) (right : f ≤ hi) (den : f.den ≤ M) (rden : r.den ≤ M) :
+  (∀ (z : ℚ), z.den ≤ M → |(lo + hi) / 2 - r| ≤ |(lo + hi) / 2 - z|) ↔ r = f
+'SpectralCertificates.CriticalRecovery.nearest_iff_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.CriticalRecovery.sharp_source_replay :
+  (∃ (h : (SpectralCertificates.CriticalRecovery.nonzeroEntries SpectralCertificates.CriticalRate.halfSlope).Nonempty),
+      SpectralCertificates.CriticalRecovery.entryUpper SpectralCertificates.CriticalRate.halfSlope 2 3 (fun x => 1) h =
+        1 / 3) ∧
+    let b :=
+      SpectralCertificates.CriticalRecovery.bisect
+        (SpectralCertificates.CriticalRecovery.member SpectralCertificates.CriticalRate.halfSlope 2 3 fun x => 1)
+        (1 / 3 - 1) (1 / 3) 11;
+    b = (-(1027 / 6144), -(1 / 6)) ∧
+      SpectralCertificates.CriticalRecovery.recover 24 b.1 b.2 = some (-(1 / 6)) ∧
+        SpectralCertificates.CriticalRecovery.recover 6 b.1 b.2 = some (-(1 / 6)) ∧
+          SpectralCertificates.CriticalRecovery.recover 5 b.1 b.2 = none ∧
+            SpectralCertificates.CriticalRecovery.member SpectralCertificates.CriticalRate.halfSlope 2 3 (fun x => 1)
+                (-(1 / 6)) =
+              true
+'SpectralCertificates.CriticalRecovery.sharp_source_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 4511 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.BoundedOrbitLattice.termO._@.SpectralCertificates.BoundedOrbitLattice._hyg.51 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.1971 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.2861 []
@@ -9734,6 +10026,122 @@ project-deps SpectralCertificates.CriticalRate.wordOrder_top [SpectralCertificat
  _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.mem_orderValues,
  _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.orderValues,
  SpectralCertificates.CriticalRate.wordOrder.eq_1]
+project-deps SpectralCertificates.CriticalRecovery.bisect [SpectralCertificates.CriticalRecovery.bisect.match_1]
+project-deps SpectralCertificates.CriticalRecovery.bisection_bracket [SpectralCertificates.CriticalRecovery.bisect]
+project-deps SpectralCertificates.CriticalRecovery.candidates []
+project-deps SpectralCertificates.CriticalRecovery.denominator_spacing [_private.SpectralCertificates.CriticalRecovery.0.SpectralCertificates.CriticalRecovery.clear_num,
+ SpectralCertificates.CriticalRecovery.denominator_spacing._proof_1,
+ SpectralCertificates.CriticalRecovery.denominator_spacing._proof_2]
+project-deps SpectralCertificates.CriticalRecovery.entryUpper [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRecovery.nonzeroEntries]
+project-deps SpectralCertificates.CriticalRecovery.initial_upper_admitted [SpectralCertificates.CriticalRate.Admitted,
+ SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.actual,
+ SpectralCertificates.CriticalRate.shift,
+ SpectralCertificates.CriticalRecovery.entryUpper,
+ SpectralCertificates.CriticalRecovery.nonzeroEntries,
+ SpectralCertificates.RamifiedValuation.RateField,
+ SpectralCertificates.RamifiedValuation.fieldAtNumberField,
+ SpectralCertificates.RamifiedValuation.valuation,
+ SpectralCertificates.Switching.rationalOrder,
+ SpectralCertificates.SpectralEndpoint.EndpointChart.normalizedLetter,
+ SpectralCertificates.SpectralEndpoint.EndpointChart.normalized_word_valuation]
+project-deps SpectralCertificates.CriticalRecovery.member [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.shift,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.indices]
+project-deps SpectralCertificates.CriticalRecovery.midpoint_recovery [SpectralCertificates.CriticalRecovery.denominator_spacing]
+project-deps SpectralCertificates.CriticalRecovery.nearest_iff_endpoint [SpectralCertificates.CriticalRecovery.midpoint_recovery]
+project-deps SpectralCertificates.CriticalRecovery.nonzeroEntries [SpectralCertificates.CriticalRate.Mat]
+project-deps SpectralCertificates.CriticalRecovery.precision_at_step [SpectralCertificates.CriticalRecovery.precision_at_step._proof_1,
+ SpectralCertificates.CriticalRecovery.precision_at_step._proof_2]
+project-deps SpectralCertificates.CriticalRecovery.rational_query [SpectralCertificates.CriticalRate.Admitted,
+ SpectralCertificates.CriticalRate.Chart,
+ SpectralCertificates.CriticalRate.ChartAdmits,
+ SpectralCertificates.CriticalRate.LongTag,
+ SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.RealAdmitted,
+ SpectralCertificates.CriticalRate.Valid,
+ SpectralCertificates.CriticalRate.VectorAdmitted,
+ SpectralCertificates.CriticalRate.all_rates_iff_nilpotent,
+ SpectralCertificates.CriticalRate.coordinate,
+ SpectralCertificates.CriticalRate.cut,
+ SpectralCertificates.CriticalRate.nilpotent_all_shifts,
+ SpectralCertificates.CriticalRate.shifted_vector_iff,
+ SpectralCertificates.CriticalRate.source_critical,
+ SpectralCertificates.CriticalRecovery.member,
+ SpectralCertificates.CriticalRecovery.source_membership,
+ _private.SpectralCertificates.CriticalRecovery.0.SpectralCertificates.CriticalRecovery.clear_num,
+ SpectralCertificates.CriticalRecovery.rational_query._proof_1]
+project-deps SpectralCertificates.CriticalRecovery.recover [SpectralCertificates.CriticalRecovery.candidates]
+project-deps SpectralCertificates.CriticalRecovery.recover_exact [SpectralCertificates.CriticalRecovery.candidates,
+ SpectralCertificates.CriticalRecovery.midpoint_recovery,
+ SpectralCertificates.CriticalRecovery.recover,
+ _private.SpectralCertificates.CriticalRecovery.0.SpectralCertificates.CriticalRecovery.clear_num]
+project-deps SpectralCertificates.CriticalRecovery.sharp_source_replay [SpectralCertificates.CriticalRate.Admitted,
+ SpectralCertificates.CriticalRate.RealAdmitted,
+ SpectralCertificates.CriticalRate.halfSlope,
+ SpectralCertificates.CriticalRate.sharp_denominator_example,
+ SpectralCertificates.CriticalRecovery.bisect,
+ SpectralCertificates.CriticalRecovery.entryUpper,
+ SpectralCertificates.CriticalRecovery.member,
+ SpectralCertificates.CriticalRecovery.nonzeroEntries,
+ SpectralCertificates.CriticalRecovery.recover,
+ SpectralCertificates.CriticalRecovery.source_membership,
+ SpectralCertificates.CriticalRecovery.sharp_source_replay._proof_1]
+project-deps SpectralCertificates.CriticalRecovery.short_word_rejection [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.shift,
+ SpectralCertificates.CriticalRate.total,
+ SpectralCertificates.CriticalRecovery.member,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.mem_indices]
+project-deps SpectralCertificates.CriticalRecovery.smallest_denominator_tie [SpectralCertificates.CriticalRecovery.smallest_denominator_tie._proof_1,
+ SpectralCertificates.CriticalRecovery.smallest_denominator_tie._proof_2]
+project-deps SpectralCertificates.CriticalRecovery.source_critical_recovery [SpectralCertificates.CriticalRate.Admitted,
+ SpectralCertificates.CriticalRate.Chart,
+ SpectralCertificates.CriticalRate.ChartAdmits,
+ SpectralCertificates.CriticalRate.LongTag,
+ SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.RealAdmitted,
+ SpectralCertificates.CriticalRate.Valid,
+ SpectralCertificates.CriticalRate.coordinate,
+ SpectralCertificates.CriticalRate.cut,
+ SpectralCertificates.CriticalRate.source_critical,
+ SpectralCertificates.CriticalRecovery.bisect,
+ SpectralCertificates.CriticalRecovery.bisection_bracket,
+ SpectralCertificates.CriticalRecovery.entryUpper,
+ SpectralCertificates.CriticalRecovery.initial_upper_admitted,
+ SpectralCertificates.CriticalRecovery.member,
+ SpectralCertificates.CriticalRecovery.midpoint_recovery,
+ SpectralCertificates.CriticalRecovery.precision_at_step,
+ SpectralCertificates.CriticalRecovery.recover,
+ SpectralCertificates.CriticalRecovery.recover_exact,
+ SpectralCertificates.CriticalRecovery.source_membership,
+ _private.SpectralCertificates.CriticalRecovery.0.SpectralCertificates.CriticalRecovery.has_entry]
+project-deps SpectralCertificates.CriticalRecovery.source_membership [SpectralCertificates.CriticalRate.Admitted,
+ SpectralCertificates.CriticalRate.Chart,
+ SpectralCertificates.CriticalRate.ChartAdmits,
+ SpectralCertificates.CriticalRate.LongTag,
+ SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.RealAdmitted,
+ SpectralCertificates.CriticalRate.Valid,
+ SpectralCertificates.CriticalRate.coordinate,
+ SpectralCertificates.CriticalRate.cut,
+ SpectralCertificates.CriticalRate.nilpotent_all_shifts,
+ SpectralCertificates.CriticalRate.shift,
+ SpectralCertificates.CriticalRate.source_critical,
+ SpectralCertificates.CriticalRate.total,
+ SpectralCertificates.CriticalRecovery.member,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.critical_spectral_attainment,
+ SpectralCertificates.SpectralEnvelope.empty_spectral_system,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.mem_indices,
+ SpectralCertificates.CriticalRecovery.member.eq_1]
 project-deps SpectralCertificates.DetectorLattice.action [SpectralCertificates.DetectorLattice.invariant,
  SpectralCertificates.DetectorLattice.lattice]
 project-deps SpectralCertificates.DetectorLattice.actual_future_horizon [SpectralCertificates.run,
@@ -15018,6 +15426,142 @@ project-deps SpectralCertificates.StressAlphabet.word_rank_trace [SpectralCertif
  SpectralCertificates.RankTests.rank_le_iff_factor,
  SpectralCertificates.StressAlphabet.word_probe,
  SpectralCertificates.Switching.products]
+project-deps SpectralCertificates.SupportingNormal.BasisChecks [SpectralCertificates.CriticalRate.Chart,
+ SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.Valid,
+ SpectralCertificates.CriticalRate.charge,
+ SpectralCertificates.CriticalRate.rows,
+ SpectralCertificates.CriticalRate.shortWord]
+project-deps SpectralCertificates.SupportingNormal.certify_shift [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.VectorAdmitted,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.excess,
+ SpectralCertificates.SpectralEnvelope.finite_spectral_excess,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.piece]
+project-deps SpectralCertificates.SupportingNormal.checked_basis_admits [SpectralCertificates.CriticalRate.Chart,
+ SpectralCertificates.CriticalRate.LongTag,
+ SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.Valid,
+ SpectralCertificates.CriticalRate.VectorAdmitted,
+ SpectralCertificates.CriticalRate.charge,
+ SpectralCertificates.CriticalRate.chartUnion,
+ SpectralCertificates.CriticalRate.coordinate,
+ SpectralCertificates.CriticalRate.longWord,
+ SpectralCertificates.CriticalRate.polyhedron,
+ SpectralCertificates.CriticalRate.rows,
+ SpectralCertificates.CriticalRate.shortWord,
+ SpectralCertificates.CriticalRate.source_vector_region,
+ SpectralCertificates.SupportingNormal.BasisChecks,
+ _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.finite_sum_order,
+ _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.membership]
+project-deps SpectralCertificates.SupportingNormal.checked_critical_certificate [SpectralCertificates.CriticalRate.Chart,
+ SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.VectorAdmitted,
+ SpectralCertificates.CriticalRate.charge,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.excess,
+ SpectralCertificates.SpectralEnvelope.finite_spectral_excess,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.mem_indices,
+ SpectralCertificates.SpectralEnvelope.piece,
+ SpectralCertificates.SupportingNormal.BasisChecks,
+ SpectralCertificates.SupportingNormal.certify_shift,
+ SpectralCertificates.SupportingNormal.checked_basis_admits,
+ _private.SpectralCertificates.SpectralEnvelope.0.SpectralCertificates.SpectralEnvelope.charge_shift,
+ SpectralCertificates.SpectralEnvelope.piece.eq_1]
+project-deps SpectralCertificates.SupportingNormal.commonScale []
+project-deps SpectralCertificates.SupportingNormal.digit [SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SupportingNormal.commonScale]
+project-deps SpectralCertificates.SupportingNormal.encoded [SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.digit]
+project-deps SpectralCertificates.SupportingNormal.largest_active_normal [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.excess,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.piece,
+ SpectralCertificates.SpectralEnvelope.slope,
+ SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.digit,
+ SpectralCertificates.SupportingNormal.encoded,
+ SpectralCertificates.SupportingNormal.perturbation,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.affine_change,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.bigEndian,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.digit_eq,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.digit_lt,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.lex_less,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.perturbation_code,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.scale_pos,
+ SpectralCertificates.SupportingNormal.largest_active_normal._proof_2]
+project-deps SpectralCertificates.SupportingNormal.perturbation [SpectralCertificates.SupportingNormal.commonScale]
+project-deps SpectralCertificates.SupportingNormal.perturbation_bit_bounds [SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.perturbation_bit_bounds._proof_2]
+project-deps SpectralCertificates.SupportingNormal.perturbation_coordinate [SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.perturbation,
+ SpectralCertificates.SupportingNormal.perturbation_coordinate._proof_2]
+project-deps SpectralCertificates.SupportingNormal.perturbation_selects [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.attained,
+ SpectralCertificates.SpectralEnvelope.excess,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.piece,
+ SpectralCertificates.SpectralEnvelope.slope,
+ SpectralCertificates.SupportingNormal.rationalWeights,
+ SpectralCertificates.SupportingNormal.value_gap,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.affine_change,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.perturb_bounds]
+project-deps SpectralCertificates.SupportingNormal.radius [SpectralCertificates.SupportingNormal.radius._proof_1]
+project-deps SpectralCertificates.SupportingNormal.rationalWeights []
+project-deps SpectralCertificates.SupportingNormal.readDigit [SpectralCertificates.SupportingNormal.commonScale]
+project-deps SpectralCertificates.SupportingNormal.supporting_word [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.VectorAdmitted,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.excess,
+ SpectralCertificates.SpectralEnvelope.finite_spectral_excess,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.piece,
+ SpectralCertificates.SpectralEnvelope.simplex_piece,
+ SpectralCertificates.SpectralEnvelope.slope,
+ SpectralCertificates.SupportingNormal.supporting_word._proof_1]
+project-deps SpectralCertificates.SupportingNormal.two_value_normal [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.attained,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.excess,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.mem_indices,
+ SpectralCertificates.SpectralEnvelope.piece,
+ SpectralCertificates.SpectralEnvelope.slope,
+ SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.digit,
+ SpectralCertificates.SupportingNormal.encoded,
+ SpectralCertificates.SupportingNormal.perturbation,
+ SpectralCertificates.SupportingNormal.perturbation_selects,
+ SpectralCertificates.SupportingNormal.radius,
+ SpectralCertificates.SupportingNormal.rationalWeights,
+ SpectralCertificates.SupportingNormal.readDigit,
+ SpectralCertificates.SupportingNormal.valueCode,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.digit_eq,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.perturbation_bounds,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.perturbation_code,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.read_encoded,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.scale_pos,
+ SpectralCertificates.SupportingNormal.radius._proof_1,
+ SpectralCertificates.SupportingNormal.valueCode.eq_1]
+project-deps SpectralCertificates.SupportingNormal.valueCode [SpectralCertificates.SupportingNormal.commonScale]
+project-deps SpectralCertificates.SupportingNormal.value_gap [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.total,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.piece,
+ SpectralCertificates.SupportingNormal.rationalWeights,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.integer_gap,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.piece_fraction]
 project-deps SpectralCertificates.Switching.actual []
 project-deps SpectralCertificates.Switching.actualMarked [SpectralCertificates.Switching.actualMarked.match_1]
 project-deps SpectralCertificates.Switching.augmented []
@@ -16617,6 +17161,9 @@ project-deps _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.C
 project-deps _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.weighted_membership [SpectralCertificates.CriticalRate.Mat,
  SpectralCertificates.Switching.integers,
  SpectralCertificates.CriticalRate.weighted_membership._proof_3]
+project-deps _private.SpectralCertificates.CriticalRecovery.0.SpectralCertificates.CriticalRecovery.clear_num []
+project-deps _private.SpectralCertificates.CriticalRecovery.0.SpectralCertificates.CriticalRecovery.has_entry [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRecovery.nonzeroEntries]
 project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.mem_wordsBelow [SpectralCertificates.DetectorLattice.wordsBelow,
  SpectralCertificates.DetectorLattice.mem_wordsBelow._proof_2]
 project-deps _private.SpectralCertificates.DigitInteractions.0.SpectralCertificates.DigitInteractions.defect_form [SpectralCertificates.ContextualInteraction.Mat,
@@ -19038,6 +19585,96 @@ project-deps _private.SpectralCertificates.StressAlphabet.0.SpectralCertificates
  SpectralCertificates.StressAlphabet.reduceMatrix,
  SpectralCertificates.ResidueLifting.ResidueSeparates._proof_4,
  SpectralCertificates.ResidueLifting.fieldModule._proof_1]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.affine_change [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.piece,
+ SpectralCertificates.SpectralEnvelope.simplex_piece,
+ SpectralCertificates.SpectralEnvelope.slope]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.bigEndian [SpectralCertificates.KroneckerIdentity.encodeDigits]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.charge_weights [SpectralCertificates.CriticalRate.charge,
+ SpectralCertificates.CriticalRate.total,
+ SpectralCertificates.SupportingNormal.rationalWeights]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.digit_eq [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.mem_indices,
+ SpectralCertificates.SpectralEnvelope.slope,
+ SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.digit,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.length_dvd,
+ SpectralCertificates.SpectralEnvelope.slope.eq_1,
+ SpectralCertificates.SupportingNormal.digit.eq_1]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.digit_lt [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.digit,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.length_dvd]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.integer_gap [_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.integer_gap._proof_1]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.leading_digit [SpectralCertificates.KroneckerIdentity.encodeDigits,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.bigEndian]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.length_dvd [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.mem_indices,
+ SpectralCertificates.SupportingNormal.commonScale]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.lex_less [SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.KroneckerIdentity.encode_lt,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.bigEndian,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.leading_digit,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.lex_less._proof_2]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.perturb_bounds [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.piece,
+ SpectralCertificates.SpectralEnvelope.simplex_piece,
+ SpectralCertificates.SpectralEnvelope.slope]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.perturbation_bounds [SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.perturbation]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.perturbation_code [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.slope,
+ SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.digit,
+ SpectralCertificates.SupportingNormal.encoded,
+ SpectralCertificates.SupportingNormal.perturbation,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.digit_eq,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.real_code,
+ SpectralCertificates.SupportingNormal.perturbation.eq_1]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.piece_fraction [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.charge,
+ SpectralCertificates.CriticalRate.total,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.mem_indices,
+ SpectralCertificates.SpectralEnvelope.piece,
+ SpectralCertificates.SupportingNormal.rationalWeights,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.charge_weights,
+ SpectralCertificates.SpectralEnvelope.piece.eq_1]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.read_encoded [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.digit,
+ SpectralCertificates.SupportingNormal.encoded,
+ SpectralCertificates.SupportingNormal.readDigit,
+ _private.SpectralCertificates.KroneckerIdentity.0.SpectralCertificates.KroneckerIdentity.encode_eq_ofDigits,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.digit_lt]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.real_code [SpectralCertificates.KroneckerIdentity.encodeDigits,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.digit,
+ SpectralCertificates.SupportingNormal.encoded]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.scale_pos [SpectralCertificates.SupportingNormal.commonScale,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.scale_pos._proof_1]
 project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.deviation_layer [SpectralCertificates.TensorMoments.Mat,
  SpectralCertificates.TensorMoments.TensorMat,
  SpectralCertificates.TensorMoments.tensorMatrix,
@@ -20639,6 +21276,30 @@ project-deps SpectralCertificates.CriticalRate.weighted_membership._proof_3 []
 project-deps SpectralCertificates.CriticalRate.wordOrder.eq_1 [SpectralCertificates.CriticalRate.Mat,
  SpectralCertificates.CriticalRate.wordOrder,
  _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.orderValues]
+project-deps SpectralCertificates.CriticalRecovery.bisect._sunfold [SpectralCertificates.CriticalRecovery.bisect,
+ SpectralCertificates.CriticalRecovery.bisect.match_1]
+project-deps SpectralCertificates.CriticalRecovery.bisect.eq_1 [SpectralCertificates.CriticalRecovery.bisect]
+project-deps SpectralCertificates.CriticalRecovery.bisect.eq_2 [SpectralCertificates.CriticalRecovery.bisect]
+project-deps SpectralCertificates.CriticalRecovery.bisect.match_1 []
+project-deps SpectralCertificates.CriticalRecovery.denominator_spacing._proof_1 []
+project-deps SpectralCertificates.CriticalRecovery.denominator_spacing._proof_2 []
+project-deps SpectralCertificates.CriticalRecovery.member.eq_1 [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.shift,
+ SpectralCertificates.CriticalRecovery.member,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.indices]
+project-deps SpectralCertificates.CriticalRecovery.nonzeroEntries.eq_1 [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRecovery.nonzeroEntries]
+project-deps SpectralCertificates.CriticalRecovery.precision_at_step._proof_1 []
+project-deps SpectralCertificates.CriticalRecovery.precision_at_step._proof_2 []
+project-deps SpectralCertificates.CriticalRecovery.rational_query._proof_1 []
+project-deps SpectralCertificates.CriticalRecovery.recover.eq_1 [SpectralCertificates.CriticalRecovery.candidates,
+ SpectralCertificates.CriticalRecovery.recover]
+project-deps SpectralCertificates.CriticalRecovery.sharp_source_replay._proof_1 [SpectralCertificates.CriticalRecovery.bisect,
+ SpectralCertificates.CriticalRecovery.recover]
+project-deps SpectralCertificates.CriticalRecovery.smallest_denominator_tie._proof_1 []
+project-deps SpectralCertificates.CriticalRecovery.smallest_denominator_tie._proof_2 []
 project-deps SpectralCertificates.DetectorLattice.actual_future_horizon._proof_11 []
 project-deps SpectralCertificates.DetectorLattice.finiteColumns.eq_1 [SpectralCertificates.DetectorLattice.finiteColumns,
  SpectralCertificates.DetectorLattice.wordsBelow]
@@ -23279,6 +23940,98 @@ project-deps SpectralCertificates.StressAlphabet.reduceMatrix._proof_2 [Spectral
 project-deps SpectralCertificates.StressAlphabet.reduceMatrix._proof_3 [SpectralCertificates.StressAlphabet.reduceMatrix._proof_2]
 project-deps SpectralCertificates.StressAlphabet.reduceMatrix._proof_4 [SpectralCertificates.StressAlphabet.reduceMatrix._proof_2]
 project-deps SpectralCertificates.StressAlphabet.rejects_larger_probe._proof_5 []
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate [SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_2]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_attains [SpectralCertificates.CriticalRate.VectorAdmitted,
+ SpectralCertificates.CriticalRate.charge,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.excess,
+ SpectralCertificates.SpectralEnvelope.finite_spectral_excess,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.piece,
+ SpectralCertificates.SpectralEnvelope.slope,
+ SpectralCertificates.SpectralEnvelope.piece.eq_1,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_data,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.family,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.zero_admitted,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.unit_coefficient,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_2]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_data [SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.mem_indices,
+ SpectralCertificates.SpectralEnvelope.slope,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.family,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.unit_coefficient,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_2]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.cycle_excess [SpectralCertificates.CriticalRate.VectorAdmitted,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.attained,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.excess,
+ SpectralCertificates.SpectralEnvelope.finite_spectral_excess,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.piece,
+ SpectralCertificates.SpectralEnvelope.simplex_piece,
+ SpectralCertificates.SpectralEnvelope.slope,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_attains,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_data,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.family,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.family [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter [SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_2,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_3]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.primitive_failure [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SpectralWords.lower_coefficient_iff,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.family,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.word_products]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SpectralEnvelope.indices,
+ SpectralCertificates.SpectralEnvelope.mem_indices,
+ SpectralCertificates.SpectralEnvelope.slope,
+ SpectralCertificates.SpectralWords.lower_coefficient_iff,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.family,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.height,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.path_height,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal._proof_4,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal._proof_5,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal._proof_6,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal._proof_7]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.word_products [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.family,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.first_letter,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.second_letter]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.zero_admitted [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.CriticalRate.VectorAdmitted,
+ SpectralCertificates.CriticalRate.actual,
+ SpectralCertificates.CriticalRate.charge,
+ SpectralCertificates.CriticalRate.actual.eq_1,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.family,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter]
+project-deps SpectralCertificates.SupportingNormal.digit.eq_1 [SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.digit]
+project-deps SpectralCertificates.SupportingNormal.largest_active_normal._proof_2 [SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.encoded]
+project-deps SpectralCertificates.SupportingNormal.perturbation.eq_1 [SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.perturbation]
+project-deps SpectralCertificates.SupportingNormal.perturbation_bit_bounds._proof_2 [SpectralCertificates.SupportingNormal.commonScale]
+project-deps SpectralCertificates.SupportingNormal.perturbation_coordinate._proof_2 []
+project-deps SpectralCertificates.SupportingNormal.radius._proof_1 []
+project-deps SpectralCertificates.SupportingNormal.rationalWeights.eq_1 [SpectralCertificates.SupportingNormal.rationalWeights]
+project-deps SpectralCertificates.SupportingNormal.supporting_word._proof_1 []
+project-deps SpectralCertificates.SupportingNormal.valueCode.eq_1 [SpectralCertificates.SupportingNormal.commonScale,
+ SpectralCertificates.SupportingNormal.valueCode]
 project-deps SpectralCertificates.Switching.actualMarked.match_1 []
 project-deps SpectralCertificates.Switching.entryBall._proof_1 []
 project-deps SpectralCertificates.Switching.entryBall._proof_2 []
@@ -24278,6 +25031,39 @@ project-deps _private.SpectralCertificates.SpectralWords.0.SpectralCertificates.
 project-deps _private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.SimpleFactor.has_generator [SpectralCertificates.SpectralWords.SimpleFactor.JointlyNilpotent]
 project-deps _private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.SimpleFactor.powers_transport []
 project-deps _private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.WordHorizon.product_mem [SpectralCertificates.SpectralWords.WordHorizon.wordSpan]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.cast_unit []
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.changeOf [SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_2]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.edge_height [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.family,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.changeOf,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.first_letter,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.height,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.second_letter]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.first_letter [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.family,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.cast_unit,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_3]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.height []
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.path_height [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.family,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.changeOf,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.edge_height,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.height,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_2,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.path_height._proof_4,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.path_height._proof_5]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.second_letter [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.family,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.cast_unit,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_3]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.unit_coefficient [SpectralCertificates.CriticalRate.Mat,
+ SpectralCertificates.SpectralEnvelope.coefficient,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.family,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.word_products]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.integer_gap._proof_1 []
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.lex_less._proof_2 [_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.bigEndian]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.scale_pos._proof_1 [SpectralCertificates.SupportingNormal.commonScale]
 project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.long_slot_zero._proof_1 []
 project-deps _private.SpectralCertificates.TensorMoments.0.SpectralCertificates.TensorMoments.maskTerm.eq_1 [SpectralCertificates.TensorMoments.Mat,
  SpectralCertificates.TensorMoments.TensorMat,
@@ -25280,6 +26066,18 @@ project-deps SpectralCertificates.SpectralWords.SimpleFactor.joint_nilpotence_ex
 project-deps SpectralCertificates.SpectralWords.SimpleFactor.short_witness_from_irreducibles._proof_3 []
 project-deps SpectralCertificates.SpectralWords.WordHorizon.intrinsic_short_word._proof_1 []
 project-deps SpectralCertificates.SpectralWords.WordHorizon.wordSpan.eq_1 [SpectralCertificates.SpectralWords.WordHorizon.wordSpan]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate.eq_1 [SpectralCertificates.SpectralEnvelope.WordIndex,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_2]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_2 []
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_3 []
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal._proof_4 [SpectralCertificates.SpectralEnvelope.WordIndex]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal._proof_5 [SpectralCertificates.SpectralEnvelope.WordIndex,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.height]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal._proof_6 [SpectralCertificates.SpectralEnvelope.WordIndex,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.height]
+project-deps SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal._proof_7 [SpectralCertificates.SpectralEnvelope.WordIndex,
+ _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.height]
 project-deps _private.SpectralCertificates.CompilerCertificate.0.SpectralCertificates.CompilerCertificate.OptionalOK.match_1.eq_1 [SpectralCertificates.CompilerCertificate.Alphabet,
  SpectralCertificates.CompilerCertificate.Uncertainty,
  SpectralCertificates.CompilerCertificate.OptionalOK.match_1]
@@ -25351,6 +26149,9 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
 project-deps _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.exactLayer.match_1.eq_1 [SpectralCertificates.CriticalRate.exactLayer.match_1]
 project-deps _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.exactLayer.match_1.eq_2 [SpectralCertificates.CriticalRate.exactLayer.match_1]
 project-deps _private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.exactLayer.match_1.splitter []
+project-deps _private.SpectralCertificates.CriticalRecovery.0.SpectralCertificates.CriticalRecovery.bisect.match_1.eq_1 [SpectralCertificates.CriticalRecovery.bisect.match_1]
+project-deps _private.SpectralCertificates.CriticalRecovery.0.SpectralCertificates.CriticalRecovery.bisect.match_1.eq_2 [SpectralCertificates.CriticalRecovery.bisect.match_1]
+project-deps _private.SpectralCertificates.CriticalRecovery.0.SpectralCertificates.CriticalRecovery.bisect.match_1.splitter []
 project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.wordsBelow.match_1.eq_1 [SpectralCertificates.DetectorLattice.wordsBelow.match_1]
 project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.wordsBelow.match_1.eq_2 [SpectralCertificates.DetectorLattice.wordsBelow.match_1]
 project-deps _private.SpectralCertificates.DetectorLattice.0.SpectralCertificates.DetectorLattice.wordsBelow.match_1.splitter []
@@ -25658,6 +26459,10 @@ project-deps _private.SpectralCertificates.SpectralEndpoint.0.SpectralCertificat
 project-deps _private.SpectralCertificates.SpectralEndpoint.0.SpectralCertificates.SpectralEndpoint.RateImprovement.orderIdeal._proof_4 [SpectralCertificates.Switching.integers,
  _private.SpectralCertificates.SpectralEndpoint.0.SpectralCertificates.SpectralEndpoint.RateImprovement.orderIdeal._proof_1]
 project-deps _private.SpectralCertificates.SpectralWords.0.SpectralCertificates.SpectralWords.IrreducibleTrace.wordSpan._proof_1 []
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.changeOf.eq_1 [_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.changeOf,
+ SpectralCertificates.SupportingNormal.PrimitiveCounts.integralLetter._proof_2]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.path_height._proof_4 [_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.height]
+project-deps _private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.path_height._proof_5 [_private.SpectralCertificates.SupportingNormal.0.SpectralCertificates.SupportingNormal.PrimitiveCounts.height]
 project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.eq_1 [SpectralCertificates.Switching.products.match_1]
 project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.eq_2 [SpectralCertificates.Switching.products.match_1]
 project-deps _private.SpectralCertificates.Switching.0.SpectralCertificates.Switching.products.match_1.splitter []

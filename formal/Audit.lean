@@ -1645,6 +1645,67 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.SpectralEnvelope.empty_spectral_system
 #print axioms SpectralCertificates.SpectralEnvelope.empty_spectral_system
 
+#check SpectralCertificates.SupportingNormal.certify_shift
+#print axioms SpectralCertificates.SupportingNormal.certify_shift
+#check SpectralCertificates.SupportingNormal.supporting_word
+#print axioms SpectralCertificates.SupportingNormal.supporting_word
+#check SpectralCertificates.SupportingNormal.value_gap
+#print axioms SpectralCertificates.SupportingNormal.value_gap
+#check SpectralCertificates.SupportingNormal.perturbation_selects
+#print axioms SpectralCertificates.SupportingNormal.perturbation_selects
+#check SpectralCertificates.SupportingNormal.two_value_normal
+#print axioms SpectralCertificates.SupportingNormal.two_value_normal
+#check SpectralCertificates.SupportingNormal.largest_active_normal
+#print axioms SpectralCertificates.SupportingNormal.largest_active_normal
+#check SpectralCertificates.SupportingNormal.perturbation_coordinate
+#print axioms SpectralCertificates.SupportingNormal.perturbation_coordinate
+#check SpectralCertificates.SupportingNormal.checked_basis_admits
+#print axioms SpectralCertificates.SupportingNormal.checked_basis_admits
+#check SpectralCertificates.SupportingNormal.checked_critical_certificate
+#print axioms SpectralCertificates.SupportingNormal.checked_critical_certificate
+#check SpectralCertificates.SupportingNormal.perturbation_bit_bounds
+#print axioms SpectralCertificates.SupportingNormal.perturbation_bit_bounds
+#check SpectralCertificates.SupportingNormal.PrimitiveCounts.word_products
+#print axioms SpectralCertificates.SupportingNormal.PrimitiveCounts.word_products
+#check SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_data
+#print axioms SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_data
+#check SpectralCertificates.SupportingNormal.PrimitiveCounts.zero_admitted
+#print axioms SpectralCertificates.SupportingNormal.PrimitiveCounts.zero_admitted
+#check SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_attains
+#print axioms SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_attains
+#check SpectralCertificates.SupportingNormal.PrimitiveCounts.primitive_failure
+#print axioms SpectralCertificates.SupportingNormal.PrimitiveCounts.primitive_failure
+#check SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal
+#print axioms SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal
+#check SpectralCertificates.SupportingNormal.PrimitiveCounts.cycle_excess
+#print axioms SpectralCertificates.SupportingNormal.PrimitiveCounts.cycle_excess
+#check SpectralCertificates.CriticalRecovery.bisection_bracket
+#print axioms SpectralCertificates.CriticalRecovery.bisection_bracket
+#check SpectralCertificates.CriticalRecovery.denominator_spacing
+#print axioms SpectralCertificates.CriticalRecovery.denominator_spacing
+#check SpectralCertificates.CriticalRecovery.midpoint_recovery
+#print axioms SpectralCertificates.CriticalRecovery.midpoint_recovery
+#check SpectralCertificates.CriticalRecovery.smallest_denominator_tie
+#print axioms SpectralCertificates.CriticalRecovery.smallest_denominator_tie
+#check SpectralCertificates.CriticalRecovery.source_membership
+#print axioms SpectralCertificates.CriticalRecovery.source_membership
+#check SpectralCertificates.CriticalRecovery.initial_upper_admitted
+#print axioms SpectralCertificates.CriticalRecovery.initial_upper_admitted
+#check SpectralCertificates.CriticalRecovery.recover_exact
+#print axioms SpectralCertificates.CriticalRecovery.recover_exact
+#check SpectralCertificates.CriticalRecovery.precision_at_step
+#print axioms SpectralCertificates.CriticalRecovery.precision_at_step
+#check SpectralCertificates.CriticalRecovery.short_word_rejection
+#print axioms SpectralCertificates.CriticalRecovery.short_word_rejection
+#check SpectralCertificates.CriticalRecovery.source_critical_recovery
+#print axioms SpectralCertificates.CriticalRecovery.source_critical_recovery
+#check SpectralCertificates.CriticalRecovery.rational_query
+#print axioms SpectralCertificates.CriticalRecovery.rational_query
+#check SpectralCertificates.CriticalRecovery.nearest_iff_endpoint
+#print axioms SpectralCertificates.CriticalRecovery.nearest_iff_endpoint
+#check SpectralCertificates.CriticalRecovery.sharp_source_replay
+#print axioms SpectralCertificates.CriticalRecovery.sharp_source_replay
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

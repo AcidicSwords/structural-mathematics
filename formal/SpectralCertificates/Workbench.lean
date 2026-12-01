@@ -56,3 +56,5 @@ import SpectralCertificates.SpectralWords
 import SpectralCertificates.SpectralReduction
 import SpectralCertificates.SpectralEndpoint
 import SpectralCertificates.SpectralEnvelope
+import SpectralCertificates.SupportingNormal
+import SpectralCertificates.CriticalRecovery

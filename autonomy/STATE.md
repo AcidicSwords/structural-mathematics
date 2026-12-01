@@ -1,6 +1,6 @@
 # Shared mathematical proof handoff
 
-Start from the [verified commit cf39fcfd9277](https://github.com/AcidicSwords/structural-mathematics/commit/cf39fcfd92776ef2190ce0e0797c1085a69c33e0) on `research/operator-observation`. Its full regression gate audited 804 named declarations and replayed 4,397 project declarations with the Lean kernel. The ledger records principal results for 35 of 95 indexed source records. The mathematical index gives the scope and open claims for each record. [Mathematical index](../docs/CONTRACTS.md) · [Reviewed statements](../docs/proof_reviews.json) · [Verified branch](https://github.com/AcidicSwords/structural-mathematics/tree/research/operator-observation)
+Start from the [verified commit cb1d5a8a13bb](https://github.com/AcidicSwords/structural-mathematics/commit/cb1d5a8a13bb0bb555337d495d4b1ce4484c3e8e) on `research/operator-observation`. Its full regression gate audited 834 named declarations and replayed 4,511 project declarations with the Lean kernel. The ledger records principal results for 36 of 95 indexed source records. The mathematical index gives the scope and open claims for each record. [Mathematical index](../docs/CONTRACTS.md) · [Reviewed statements](../docs/proof_reviews.json) · [Verified branch](https://github.com/AcidicSwords/structural-mathematics/tree/research/operator-observation)
 
 ## Two independent proofs to take next
 
@@ -31,7 +31,6 @@ These commands start the two topic worktrees at the same verified commit. If a t
 
 The following reviewed proof sources are awaiting their complete release gates. Restore them only in a working checkout of this continuation before building the SC.05 modules. The files in the reviewed branch take precedence once integrated.
 
-- SC.03  [SupportingNormal](continuation/SpectralCertificates/SupportingNormal.lean) · [PrimitiveCounts](continuation/SpectralCertificates/PrimitiveCounts.lean) · [CriticalRecovery](continuation/SpectralCertificates/CriticalRecovery.lean)
 - SC.04  [MatrixNewton](continuation/SpectralCertificates/MatrixNewton.lean) · [PrimeTraceBound](continuation/SpectralCertificates/PrimeTraceBound.lean) · [LargePrimeTrace](continuation/SpectralCertificates/LargePrimeTrace.lean) · [IntegralTrace](continuation/SpectralCertificates/IntegralTrace.lean) · [ExteriorObservation](continuation/SpectralCertificates/ExteriorObservation.lean) · [TraceSearch](continuation/SpectralCertificates/TraceSearch.lean)
 
 ~~~sh
