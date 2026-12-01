@@ -7,7 +7,7 @@
 - Current proof inventory: 197 named theorems, 468 kernel-replayed project declarations, and 95 source records. Ten records have mapped principal statements; this does not assert every claim in those records is formalized.
 - Immutable starting inventory: autonomy/baseline.json retains the earlier 145 named theorems and 90 source records.
 - Product state: no native Codex Goal was activated by these files. The user activates the prepared objective in their supported Codex surface.
-- GitHub base: 62b18d07e3b1dbc9728b6822b5b4907329cb7e5e. Local observation, autonomy and research-calculus extensions are supplied as reviewable changes; no remote publication is assumed.
+- GitHub continuation: `main` in https://github.com/AcidicSwords/structural-mathematics. The checked research baseline is `92c5680ffe010ec4654631b7dacca86b510c63b1`, extending original base `62b18d07e3b1dbc9728b6822b5b4907329cb7e5e`. See `ASTRA_HANDOFF.md` for checkout verification and continuation; preserve later work containing that baseline.
 
 ## Next substantive action
 
