@@ -1,5 +1,26 @@
 # Autonomous campaign checkpoint
 
+## Resume the open proof
+
+This branch preserves work in progress as of 2026-12-01. Release commits go to `research/operator-observation`. Start by checking its newest entry in `autonomy/STATE.md`. The last fully verified ancestor of this checkpoint is `75c24d251e3d57d30e5d007f108d5477c186ff55`, which proves RR.07. RR.06 is its parent. Both are publicly available. [Verified research branch](https://github.com/AcidicSwords/structural-mathematics/tree/research/operator-observation)
+
+The five RR.08 and IG.09 modules passed targeted builds and an axiom audit covering 52 public statements. They prove the square-zero swap ideal with factorially many distinct outputs, the graph-counting identity, the formal Jordan orbit over every field, and the promised-nonzero signed-circuit reduction. At this snapshot their full regression run is underway on the release branch. Check for its commit before doing any work on these records. [Proof sources](continuation/SpectralCertificates)
+
+For SC.02, `SpectralWords.short_spectral_word` proves that a non-jointly-nilpotent matrix family over any field has a genuine word of positive length at most d² with a nonzero nonleading characteristic coefficient. `SpectralReduction.chart_unit_witness` follows that same word back through the integral chart to its original scaled coefficient. Its `ScalarTrace` section gives the pIₚ trace obstruction of SC.04. These modules compiled against the pinned library. `EndpointChart.admitted_chart` obtains the common integral chart from actual rational source admission. `SpectralRates.coefficient_slack` identifies the p-adic slack with the order of the submitted coefficient. `SpectralEnvelope.real_halfspaces` reduces the real-rate conclusion to its rational case. The latter three modules passed targeted Lean checks. [Short word](continuation/SpectralCertificates/SpectralWords.lean) · [Residue and trace](continuation/SpectralCertificates/SpectralReduction.lean) · [Chart](continuation/SpectralCertificates/EndpointChart.lean) · [Coefficient](continuation/SpectralCertificates/ValuedCoefficient.lean) · [Actual finite envelope](continuation/SpectralCertificates/SpectralEnvelope.lean)
+
+The endpoint implication has also been checked. If all products of a fixed positive length m vanish in the residue, their finitely many entries have a positive common valuation floor. A block argument and conjugation back through the same Q then admit a strictly smaller shift. Hence `EndpointChart.source_endpoint_chart` returns a nonnilpotent residual family at the actual least shift. [Rate improvement](continuation/SpectralCertificates/RateImprovement.lean)
+
+The next proof step is to use its short unit coefficient and `coefficient_slack` to prove `VectorAdmitted A p q ↔ ShortTests A p q` for rational q, then discharge the premise of `real_halfspaces`. This would establish the real halfspaces and attained maximum in SC.02. The p>d trace-only sufficiency and the all-prime integral trace length bound of SC.04 have distinct obligations. [SC.02 manuscript](../research/spectral_certificates/math/THEORY.md?plain=1#L32) · [SC.04 manuscript](../research/spectral_certificates/math/THEORY.md?plain=1#L66)
+
+To replay these sources, start a fresh checkout of this branch, follow the pinned setup in `WORKBENCH.md`, and run the following from the repository root. The copy puts the preserved modules into the Lean project's import path. The release ledger applies to the last integrated checkpoint. Upon integrating a result, register its exact statements and scopes with the existing audit, regenerate the ledger, run the complete gate, and commit to the research branch. [Workbench verification](../WORKBENCH.md)
+
+```text
+python -c "import shutil; shutil.copytree('autonomy/continuation/SpectralCertificates', 'formal/SpectralCertificates', dirs_exist_ok=True)"
+cd formal
+lake build SpectralCertificates.DigitInteractions SpectralCertificates.HamiltonianAggregate SpectralCertificates.FormalMagnitude SpectralCertificates.SignedCircuit
+lake build SpectralCertificates.SpectralReduction SpectralCertificates.EndpointChart SpectralCertificates.ValuedCoefficient SpectralCertificates.SpectralEnvelope
+```
+
 ## Current position
 
 20 of 20 required tasks have current evidence. The compiler release is complete. Subsequent research addresses the original source mathematics in the checkpoints below.
