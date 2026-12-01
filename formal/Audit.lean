@@ -1299,6 +1299,85 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.RationalPolyhedron.rational_piecewise_selection
 #print axioms SpectralCertificates.RationalPolyhedron.rational_piecewise_selection
 
+#check SpectralCertificates.BlockLattice.normalizedRow_apply
+#print axioms SpectralCertificates.BlockLattice.normalizedRow_apply
+#check SpectralCertificates.BlockLattice.layer_le_lattice
+#print axioms SpectralCertificates.BlockLattice.layer_le_lattice
+#check SpectralCertificates.BlockLattice.inside_map
+#print axioms SpectralCertificates.BlockLattice.inside_map
+#check SpectralCertificates.BlockLattice.inside_advance
+#print axioms SpectralCertificates.BlockLattice.inside_advance
+#check SpectralCertificates.BlockLattice.lattice_clearing
+#print axioms SpectralCertificates.BlockLattice.lattice_clearing
+#check SpectralCertificates.BlockLattice.lattice_full
+#print axioms SpectralCertificates.BlockLattice.lattice_full
+#check SpectralCertificates.BlockLattice.integral_short_lattice
+#print axioms SpectralCertificates.BlockLattice.integral_short_lattice
+#check SpectralCertificates.FiniteResidueProfile.step_eq_of_span_eq
+#print axioms SpectralCertificates.FiniteResidueProfile.step_eq_of_span_eq
+#check SpectralCertificates.FiniteResidueProfile.reduce_surjective
+#print axioms SpectralCertificates.FiniteResidueProfile.reduce_surjective
+#check SpectralCertificates.FiniteResidueProfile.ker_reduce
+#print axioms SpectralCertificates.FiniteResidueProfile.ker_reduce
+#check SpectralCertificates.FiniteResidueProfile.ker_reduce_power
+#print axioms SpectralCertificates.FiniteResidueProfile.ker_reduce_power
+#check SpectralCertificates.FiniteResidueProfile.reduced_eq_iff
+#print axioms SpectralCertificates.FiniteResidueProfile.reduced_eq_iff
+#check SpectralCertificates.FiniteResidueProfile.reduce_action
+#print axioms SpectralCertificates.FiniteResidueProfile.reduce_action
+#check SpectralCertificates.FiniteResidueProfile.reduce_step
+#print axioms SpectralCertificates.FiniteResidueProfile.reduce_step
+#check SpectralCertificates.FiniteResidueProfile.residue_generators
+#print axioms SpectralCertificates.FiniteResidueProfile.residue_generators
+#check SpectralCertificates.FiniteResidueProfile.state_card
+#print axioms SpectralCertificates.FiniteResidueProfile.state_card
+#check SpectralCertificates.FiniteResidueProfile.replay
+#print axioms SpectralCertificates.FiniteResidueProfile.replay
+#check SpectralCertificates.FiniteResidueProfile.finite_replay
+#print axioms SpectralCertificates.FiniteResidueProfile.finite_replay
+#check SpectralCertificates.ValuationProfile.observed_minimum
+#print axioms SpectralCertificates.ValuationProfile.observed_minimum
+#check SpectralCertificates.ValuationProfile.identity_minimum
+#print axioms SpectralCertificates.ValuationProfile.identity_minimum
+#check SpectralCertificates.ValuationProfile.reconstruction_bound
+#print axioms SpectralCertificates.ValuationProfile.reconstruction_bound
+#check SpectralCertificates.ValuationProfile.smith_reconstruction
+#print axioms SpectralCertificates.ValuationProfile.smith_reconstruction
+#check SpectralCertificates.ValuationProfile.smith_observation_bounds
+#print axioms SpectralCertificates.ValuationProfile.smith_observation_bounds
+#check SpectralCertificates.ValuationProfile.smith_denominator_optimal
+#print axioms SpectralCertificates.ValuationProfile.smith_denominator_optimal
+#check SpectralCertificates.ValuationProfile.basis_floor_iff
+#print axioms SpectralCertificates.ValuationProfile.basis_floor_iff
+#check SpectralCertificates.ValuationProfile.truncated_minima
+#print axioms SpectralCertificates.ValuationProfile.truncated_minima
+#check SpectralCertificates.ValuationProfile.reading_survives
+#print axioms SpectralCertificates.ValuationProfile.reading_survives
+#check SpectralCertificates.ValuationProfile.normalized_layer_cut
+#print axioms SpectralCertificates.ValuationProfile.normalized_layer_cut
+#check SpectralCertificates.ValuationProfile.period_from_repeat
+#print axioms SpectralCertificates.ValuationProfile.period_from_repeat
+#check SpectralCertificates.ValuationProfile.common_period_at_precision
+#print axioms SpectralCertificates.ValuationProfile.common_period_at_precision
+#check SpectralCertificates.ValuationProfile.affine_periodic
+#print axioms SpectralCertificates.ValuationProfile.affine_periodic
+#check SpectralCertificates.ValuationProfile.jordan_power
+#print axioms SpectralCertificates.ValuationProfile.jordan_power
+#check SpectralCertificates.ValuationProfile.jordan_prime_profile
+#print axioms SpectralCertificates.ValuationProfile.jordan_prime_profile
+#check SpectralCertificates.ValuationProfile.binary_jordan_replay
+#print axioms SpectralCertificates.ValuationProfile.binary_jordan_replay
+#check SpectralCertificates.ValuationProfile.scalar_reading_collision
+#print axioms SpectralCertificates.ValuationProfile.scalar_reading_collision
+#check SpectralCertificates.ValuationProfile.insufficient_precision
+#print axioms SpectralCertificates.ValuationProfile.insufficient_precision
+#check SpectralCertificates.ValuationProfile.contextual_observation_divisibility
+#print axioms SpectralCertificates.ValuationProfile.contextual_observation_divisibility
+#check SpectralCertificates.ValuationProfile.observed_mixed_valuation
+#print axioms SpectralCertificates.ValuationProfile.observed_mixed_valuation
+#check SpectralCertificates.ValuationProfile.contextual_affine_periodic
+#print axioms SpectralCertificates.ValuationProfile.contextual_affine_periodic
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

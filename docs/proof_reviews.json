@@ -560,6 +560,37 @@
         "docs/DEFINITIONS.md"
       ],
       "boundaries": "The all-precision criterion and finite-precision visibility have different quantifiers. The matrix-unit example supplies every-order witnesses at the next precision."
+    },
+    "BlockLattice": {
+      "coverage": "Builds the normalized lattice and its exact transition directly from the original rational word products.",
+      "implementation": [
+        "formal/SpectralCertificates/BlockLattice.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/ValuationProfile.lean"
+      ],
+      "boundaries": "The finite short formula assumes p-integral input. The common all-residue lattice and the recurrence apply to arbitrary rational input at a supported slope."
+    },
+    "FiniteResidueProfile": {
+      "coverage": "Derives the finite state bound and exact replay for reduced submodules from their quotient coordinate representation.",
+      "implementation": [
+        "formal/SpectralCertificates/FiniteResidueProfile.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/ValuationProfile.lean"
+      ],
+      "boundaries": "Finiteness and the explicit count require a nonzero prime ideal with finite residue in a principal ideal domain. The complete tuple, common transitions, and fixed precision enter the replay theorem."
+    },
+    "ValuationProfile": {
+      "coverage": "Proves the law for actual rational word products and relates it to the intrinsic integer gcd of original marked relation words. Computes the sharp Smith cost and exact Jordan examples.",
+      "implementation": [
+        "formal/SpectralCertificates/ValuationProfile.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/ValuationProfile.lean",
+        "research/relational_reconstruction/src/reconstruct.py"
+      ],
+      "boundaries": "The word and contextual conclusions are p-adic. The Jordan calculation distinguishes full-state and scalar repetition, and period existence does not give a polynomial search bound. The Python lookup consumes the scalar table of the producing run."
     }
   },
   "theorems": {
@@ -5233,6 +5264,283 @@
         "IG.10"
       ],
       "statement": "Every finite system of weak rational affine constraints has one continuous piecewise rational-affine selector for all of its nonempty fibers, returning rational coordinates for rational parameters."
+    },
+    "SpectralCertificates.BlockLattice.normalizedRow_apply": {
+      "module": "BlockLattice",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Each normalized row entry is precisely the p-adic image of the scaled entry of the original word."
+    },
+    "SpectralCertificates.BlockLattice.layer_le_lattice": {
+      "module": "BlockLattice",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Every block length and every residual word length contributes a submodule of a single invariant lattice."
+    },
+    "SpectralCertificates.BlockLattice.inside_map": {
+      "module": "BlockLattice",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Embedding a normalized block layer into the ambient row space recovers exactly the span of the original normalized rows."
+    },
+    "SpectralCertificates.BlockLattice.inside_advance": {
+      "module": "BlockLattice",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "The next actual block layer is the sum of images under the fixed integral endomorphisms induced by length-b words."
+    },
+    "SpectralCertificates.BlockLattice.lattice_clearing": {
+      "module": "BlockLattice",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "At any supported rational slope a single p-power makes all coordinates of all normalized row layers integral."
+    },
+    "SpectralCertificates.BlockLattice.lattice_full": {
+      "module": "BlockLattice",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "At a supported rational slope the common normalized lattice over the p-adic integers is finite free of full ambient rank."
+    },
+    "SpectralCertificates.BlockLattice.integral_short_lattice": {
+      "module": "BlockLattice",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "For p-integral letters the full lattice equals the sum of normalized zero-residue layers at block indices strictly below the matrix dimension."
+    },
+    "SpectralCertificates.FiniteResidueProfile.step_eq_of_span_eq": {
+      "module": "FiniteResidueProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Equal integral spans of block operators induce the same sum-of-images transition on every submodule."
+    },
+    "SpectralCertificates.FiniteResidueProfile.reduce_surjective": {
+      "module": "FiniteResidueProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Coordinate reduction of a free lattice onto the finite-rank quotient coordinate module is surjective."
+    },
+    "SpectralCertificates.FiniteResidueProfile.ker_reduce": {
+      "module": "FiniteResidueProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "The kernel of coordinate reduction by an ideal is its product with the entire lattice."
+    },
+    "SpectralCertificates.FiniteResidueProfile.ker_reduce_power": {
+      "module": "FiniteResidueProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Reduction by a power of a principal ideal has kernel equal to that generator power times the lattice."
+    },
+    "SpectralCertificates.FiniteResidueProfile.reduced_eq_iff": {
+      "module": "FiniteResidueProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Two submodules reduce to the same stored state exactly when adjoining the precision lattice gives the same submodule."
+    },
+    "SpectralCertificates.FiniteResidueProfile.reduce_action": {
+      "module": "FiniteResidueProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Reducing an actual linear action commutes with applying its induced action in the quotient coordinates."
+    },
+    "SpectralCertificates.FiniteResidueProfile.reduce_step": {
+      "module": "FiniteResidueProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Complete sum-of-images transitions commute with reduction, including the empty operator family."
+    },
+    "SpectralCertificates.FiniteResidueProfile.residue_generators": {
+      "module": "FiniteResidueProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Over a principal ideal domain, each submodule of a quotient of a free rank-r lattice is generated by at most r elements."
+    },
+    "SpectralCertificates.FiniteResidueProfile.state_card": {
+      "module": "FiniteResidueProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "At residue size q the number of b-tuples of reduced modules is bounded by q^(N r² b) at precision N."
+    },
+    "SpectralCertificates.FiniteResidueProfile.replay": {
+      "module": "FiniteResidueProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "An equality of all reduced components at two block indices gives equality of all later paired components."
+    },
+    "SpectralCertificates.FiniteResidueProfile.finite_replay": {
+      "module": "FiniteResidueProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "The complete reduced tuple repeats at a positive period T with n₀+T within the explicit state bound, and repeats at every subsequent block."
+    },
+    "SpectralCertificates.ValuationProfile.observed_minimum": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "The minimum is attained by a nonzero entry of an actual observed length-k word, and bounds every such entry."
+    },
+    "SpectralCertificates.ValuationProfile.identity_minimum": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Using the identity observation recovers the previously proved raw finite word order."
+    },
+    "SpectralCertificates.ValuationProfile.reconstruction_bound": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "An actual rational right inverse with entries of order at least −e bounds the excess observed order by e for all word lengths."
+    },
+    "SpectralCertificates.ValuationProfile.smith_reconstruction": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "An integral observation of full rational row rank has a rational right inverse satisfying the strongest Smith-denominator bound simultaneously at every prime."
+    },
+    "SpectralCertificates.ValuationProfile.smith_observation_bounds": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.02",
+        "RR.06"
+      ],
+      "statement": "At every order an integral observation increases the raw valuation minimum by an amount between zero and the largest p-order of the Smith coefficients of its column lattice."
+    },
+    "SpectralCertificates.ValuationProfile.smith_denominator_optimal": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Every rational right inverse obeying an entrywise bound −B forces B to be at least the largest order of the integral column lattice's Smith coefficients."
+    },
+    "SpectralCertificates.ValuationProfile.basis_floor_iff": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "A valuation lower bound on all readings of a lattice is equivalent to the coordinate inequalities on any full integral basis."
+    },
+    "SpectralCertificates.ValuationProfile.truncated_minima": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Equal complete reductions have equal attained minima when both are known to lie at most N+ell, including equality at the upper bound."
+    },
+    "SpectralCertificates.ValuationProfile.reading_survives": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "Every representative of a residue class has the same valuation in an output coordinate whose original reading lies strictly below the precision floor."
+    },
+    "SpectralCertificates.ValuationProfile.normalized_layer_cut": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "A valuation cut contains the normalized source row layer exactly when its threshold is at most the raw observed minimum minus the block drift."
+    },
+    "SpectralCertificates.ValuationProfile.period_from_repeat": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "A repeated full state at sufficient precision for a chosen observation certifies all future affine equalities for actual word products."
+    },
+    "SpectralCertificates.ValuationProfile.common_period_at_precision": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "At precision N a single pair of complete reduced source states within p^(N d² b) serves every full-row-rank observation meeting that precision."
+    },
+    "SpectralCertificates.ValuationProfile.affine_periodic": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "For the optimal reduced rational rate μ=a/b, raw and observed orders share a positive eventual shift bP and gain aP for every finite nonnilpotent rational family and every full-row-rank rational observation."
+    },
+    "SpectralCertificates.ValuationProfile.jordan_power": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "The exact positive powers of the two-by-two prime Jordan matrix have diagonal p^k and superdiagonal k p^(k−1)."
+    },
+    "SpectralCertificates.ValuationProfile.jordan_prime_profile": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "The actual prime-Jordan minimum at k equals k minus the indicator that p does not divide k, with optimal rate one and affine periods exactly the multiples of p."
+    },
+    "SpectralCertificates.ValuationProfile.binary_jordan_replay": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "At p=2 the parity profile holds from the empty word, and the exact order at 10^100+1 is 10^100."
+    },
+    "SpectralCertificates.ValuationProfile.scalar_reading_collision": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "At p=3 the normalized Jordan readings have equal values and different successors on every tail, excluding every deterministic scalar-only recurrence."
+    },
+    "SpectralCertificates.ValuationProfile.insufficient_precision": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.06"
+      ],
+      "statement": "In the actual binary Jordan example, full repeated states at precision zero give a false period-one prediction for the raw orders."
+    },
+    "SpectralCertificates.ValuationProfile.contextual_observation_divisibility": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.02",
+        "RR.06"
+      ],
+      "statement": "Divisibility of the true mixed gcd is exactly simultaneous divisibility of the observed entries of all products of integral generators of the original contextual ideal."
+    },
+    "SpectralCertificates.ValuationProfile.observed_mixed_valuation": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.02",
+        "RR.06"
+      ],
+      "statement": "The observed minimum of the generator products equals the p-order of the original mixed gcd and is attained by an actual marked relation word."
+    },
+    "SpectralCertificates.ValuationProfile.contextual_affine_periodic": {
+      "module": "ValuationProfile",
+      "contracts": [
+        "RR.02",
+        "RR.06"
+      ],
+      "statement": "Under full reachability, full suffix rank and a nonzero marked layer at intrinsic dimension, the valuations of the original row content and mixed gcd have a common eventual affine law at the actual nonnegative rational slope."
     }
   }
 }

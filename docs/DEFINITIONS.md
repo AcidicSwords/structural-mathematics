@@ -69,6 +69,14 @@ Pullback reverses a chronological state word; the checked interpretation lemma a
 
 The formal coefficient restriction uses a unital homomorphism into $O$. A valuation-preserving embedding of fields restricts to `mapIntegral` between their rings of integers. Choosing the identity gives all coefficients in the extension. Choosing the rational valuation ring and an embedding extending its valuation gives the rational coefficient case. [Valuations and affine choices](../formal/SpectralCertificates/Switching.lean) · [Rational order and normalization](../formal/SpectralCertificates/TaggedSwitching.lean)
 
+### Exact word and observation profiles
+
+For a finite rational matrix family $A$, let $A_w$ be the product in word order. At prime $p$, $\beta_k$ is the least valuation of a nonzero entry of any $A_w$ with $|w|=k$. For a full-row-rank rational matrix $O$, $\gamma_k(O)$ uses the entries of $A_wO$. The empty word contributes the identity. If some length-$d$ matrix product survives, both minima exist at every length, where $d$ is the matrix dimension. In a fully reachable marked-relation chart with full suffix rank, the observed minimum of the contextual ideal generators and suffix basis equals the valuation of the gcd of the actual order-$k$ marked observations. A marked word attains it. [Word and contextual proofs](../formal/SpectralCertificates/ValuationProfile.lean)
+
+Write the optimal rate in lowest terms as $a/b$. At block $n$, residue $j<b$ stores the integral row span of $p^{-an}A_w$ for $|w|=bn+j$, reduced modulo $p^NL$ in the common lattice $L$. A basis reading floor $\ell$ means every entry of the basis times $O$ has valuation at least $\ell$. Readings strictly below $N+\ell$ survive every choice of representative. If both minima are known to be at most $N+\ell$, equal reductions determine equal minima even at that endpoint. For integral $O$, the largest Smith valuation is the least denominator exponent for a rational right inverse. [Block lattice](../formal/SpectralCertificates/BlockLattice.lean) · [Precision and Smith bounds](../formal/SpectralCertificates/ValuationProfile.lean)
+
+Equality of the complete $b$-tuple at blocks $n_0$ and $n_0+P$ gives $\gamma_{k+bP}=\gamma_k+aP$ for all $k\ge bn_0$ at sufficient precision. The same pair can serve the identity and a chosen observation. At most $p^{Nd^2b}$ states suffice. The binary Jordan family has least affine period two, while its ternary counterpart has equal normalized readings with different successors in every cycle. [Finite-state replay](../formal/SpectralCertificates/FiniteResidueProfile.lean) · [Affine law and examples](../formal/SpectralCertificates/ValuationProfile.lean)
+
 ### RS.01
 
 For each parent $a$ with finite error index set $J_a$, the following are sets of full matrices.
@@ -145,7 +153,7 @@ $$
 \exists A\in S,\qquad v(\operatorname{tr}((YX)A))\le t.
 $$
 
-These are tests of complete, correlated operators. Products and sums are formed before taking scalar valuations. The formal statements quantify explicitly over the two factors $Y,X$; replacing these factors by the intrinsic matrix predicate $\operatorname{rank}(Z)\le k$ is a remaining rank-factorization bridge. The theorems do not prove the normalized residue direction or precision-lifting claims of OC.01–02. [Fourteen checked separation theorems](../formal/SpectralCertificates/ValuedSeparation.lean)
+Products and sums use the complete operators before taking scalar valuations. The trace tests quantify over the two factors $Y,X$. Over a field, the matrices $Z=YX$ are exactly those with $\operatorname{rank}(Z)\le k$, so the same tests have an intrinsic rank formulation. [Valued separation](../formal/SpectralCertificates/ValuedSeparation.lean) · [Rank factorization](../formal/SpectralCertificates/MatrixRankTests.lean)
 
 ## Effective acquisition and the bounded observation
 

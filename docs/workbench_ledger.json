@@ -222,11 +222,17 @@
       "SpectralCertificates.PositiveRate.identical_circuit_needs_dependent_flow",
       "SpectralCertificates.PositiveRate.one_matching_pair_does_not_bound",
       "SpectralCertificates.PositiveRate.endpoint_entropy_does_not_interpolate"
+    ],
+    "RR.06": [
+      "SpectralCertificates.ValuationProfile.affine_periodic",
+      "SpectralCertificates.ValuationProfile.common_period_at_precision",
+      "SpectralCertificates.ValuationProfile.contextual_affine_periodic",
+      "SpectralCertificates.ValuationProfile.binary_jordan_replay"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 3566,
+  "kernel_replayed_library_declarations": 3742,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -236,8 +242,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "8fac06b9624806c26d9fd6495629b4994de339bafe1927874e1592b70c6b9eff",
-    "docs/proof_reviews.json": "afb574afba9c279dc4f522fd18bd9d4aa07be00b6ffe67e278052c201b7c72ef",
+    "docs/contract_scope.json": "e5f469638a34dd05548b247092362b1f2b74e25a3a21a13ba173b46a7a777139",
+    "docs/proof_reviews.json": "18669f13c45dd8087f8a53498fc0e7ab3a74b815143dedc41beb0e747b0602d5",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
@@ -249,10 +255,11 @@
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
     "examples/compiler/shared_probe.json": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
     "examples/compiler/two_mode.json": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
-    "formal/Audit.lean": "783ce25f691346264fac34449c23c86c941ecae88e3a81f3660030baf10348ff",
+    "formal/Audit.lean": "5002feb8a1317b075f79dc9c10b3957052c69af69ee86a32510ee2b6569270e3",
     "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
+    "formal/SpectralCertificates/BlockLattice.lean": "3d9dd34ed68f47fb4b5094ee3b353f1523e6307e7703ea6103f612e19443a4a2",
     "formal/SpectralCertificates/BoundedOrbitLattice.lean": "173d380e128b421465fc63310c5a61109d0ca2d3a3540d7eaef8e66c3c8b1776",
     "formal/SpectralCertificates/CompilerAlphabet.lean": "ed4d6ca4f8ed7f3141fba5ee41de10d1839ff282f30552446597669b8478d4e8",
     "formal/SpectralCertificates/CompilerCertificate.lean": "3f97abb09788865fb389abfb4e6c94c16b4390a32796256b68f22ebc8d31daa2",
@@ -269,6 +276,7 @@
     "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
     "formal/SpectralCertificates/ExecutorCoordinates.lean": "e731776b56de68489ccd63dbe92ba5b9c8120191008e9e03cdd2e2361ed94d50",
     "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+    "formal/SpectralCertificates/FiniteResidueProfile.lean": "4a0ea99e98dbc96023be232802a2e88726308ce4d34eef963c0f94b098d2673c",
     "formal/SpectralCertificates/FiniteScale.lean": "c12ebdf0ea9f1d039468bd21e0cea8e206d2809c5066905af16883b12e4d8035",
     "formal/SpectralCertificates/HankelRealization.lean": "443944fcc9f62be0927ad304ce94d51851bdf8dd83daf04c99403932057f4315",
     "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
@@ -301,8 +309,9 @@
     "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+    "formal/SpectralCertificates/ValuationProfile.lean": "d2a3c869ce725695c67aad67c45469488dddc5c092a00db5be477385ea8f14d6",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "895c4d9658d9d6e7eb1834fa5817795b6a3691e846a571107674b3746d1f2818",
+    "formal/SpectralCertificates/Workbench.lean": "34d626260b46f40cf30e274f8d87eccbec49fb42771d68597ec26380de3cea6e",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1926,6 +1935,37 @@
         "docs/DEFINITIONS.md"
       ],
       "boundaries": "The all-precision criterion and finite-precision visibility have different quantifiers. The matrix-unit example supplies every-order witnesses at the next precision."
+    },
+    "BlockLattice": {
+      "coverage": "Builds the normalized lattice and its exact transition directly from the original rational word products.",
+      "implementation": [
+        "formal/SpectralCertificates/BlockLattice.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/ValuationProfile.lean"
+      ],
+      "boundaries": "The finite short formula assumes p-integral input. The common all-residue lattice and the recurrence apply to arbitrary rational input at a supported slope."
+    },
+    "FiniteResidueProfile": {
+      "coverage": "Derives the finite state bound and exact replay for reduced submodules from their quotient coordinate representation.",
+      "implementation": [
+        "formal/SpectralCertificates/FiniteResidueProfile.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/ValuationProfile.lean"
+      ],
+      "boundaries": "Finiteness and the explicit count require a nonzero prime ideal with finite residue in a principal ideal domain. The complete tuple, common transitions, and fixed precision enter the replay theorem."
+    },
+    "ValuationProfile": {
+      "coverage": "Proves the law for actual rational word products and relates it to the intrinsic integer gcd of original marked relation words. Computes the sharp Smith cost and exact Jordan examples.",
+      "implementation": [
+        "formal/SpectralCertificates/ValuationProfile.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/ValuationProfile.lean",
+        "research/relational_reconstruction/src/reconstruct.py"
+      ],
+      "boundaries": "The word and contextual conclusions are p-adic. The Jordan calculation distinguishes full-state and scalar repetition, and period existence does not give a polynomial search bound. The Python lookup consumes the scalar table of the producing run."
     }
   },
   "declarations": [
@@ -20411,6 +20451,1147 @@
         "_private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.removeVariable",
         "_private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.remove_iff",
         "_private.SpectralCertificates.RationalPolyhedron.0.SpectralCertificates.RationalPolyhedron.select_head"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BlockLattice.normalizedRow_apply",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "BlockLattice",
+      "file": "formal/SpectralCertificates/BlockLattice.lean",
+      "lines": [
+        24,
+        26
+      ],
+      "statement_review": "Each normalized row entry is precisely the p-adic image of the scaled entry of the original word.",
+      "elaborated_type": "SpectralCertificates.BlockLattice.normalizedRow_apply {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) [Fact (Nat.Prime p)] (a : ℤ) (n : ℕ) (w : List (Fin s)) (i j : Fin d) :\n  SpectralCertificates.BlockLattice.normalizedRow A p a n w i j =\n    ↑(↑p ^ (-a * ↑n) * SpectralCertificates.CriticalRate.actual A w i j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BlockLattice.normalizedRow",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.actual"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BlockLattice.layer_le_lattice",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "BlockLattice",
+      "file": "formal/SpectralCertificates/BlockLattice.lean",
+      "lines": [
+        39,
+        41
+      ],
+      "statement_review": "Every block length and every residual word length contributes a submodule of a single invariant lattice.",
+      "elaborated_type": "SpectralCertificates.BlockLattice.layer_le_lattice {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) [Fact (Nat.Prime p)] (a : ℤ) (b n : ℕ) (j : Fin b) :\n  SpectralCertificates.BlockLattice.layer A p a b n ↑j ≤ SpectralCertificates.BlockLattice.lattice A p a b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BlockLattice.lattice",
+        "SpectralCertificates.BlockLattice.layer",
+        "SpectralCertificates.CriticalRate.Mat"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BlockLattice.inside_map",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "BlockLattice",
+      "file": "formal/SpectralCertificates/BlockLattice.lean",
+      "lines": [
+        101,
+        103
+      ],
+      "statement_review": "Embedding a normalized block layer into the ambient row space recovers exactly the span of the original normalized rows.",
+      "elaborated_type": "SpectralCertificates.BlockLattice.inside_map {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ)\n  [Fact (Nat.Prime p)] (a : ℤ) (b n : ℕ) (j : Fin b) :\n  Submodule.map (SpectralCertificates.BlockLattice.lattice A p a b).subtype\n      (SpectralCertificates.BlockLattice.inside A p a b n j) =\n    SpectralCertificates.BlockLattice.layer A p a b n ↑j",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BlockLattice.inside",
+        "SpectralCertificates.BlockLattice.lattice",
+        "SpectralCertificates.BlockLattice.layer",
+        "SpectralCertificates.BlockLattice.layer_le_lattice",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.BlockLattice.inside._proof_2",
+        "SpectralCertificates.BlockLattice.inside.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BlockLattice.inside_advance",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "BlockLattice",
+      "file": "formal/SpectralCertificates/BlockLattice.lean",
+      "lines": [
+        106,
+        113
+      ],
+      "statement_review": "The next actual block layer is the sum of images under the fixed integral endomorphisms induced by length-b words.",
+      "elaborated_type": "SpectralCertificates.BlockLattice.inside_advance {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ)\n  [Fact (Nat.Prime p)] (a : ℤ) (b n : ℕ) (j : Fin b) :\n  SpectralCertificates.BlockLattice.inside A p a b (n + 1) j =\n    ⨆ u,\n      Submodule.map (SpectralCertificates.BlockLattice.transition A p a b u)\n        (SpectralCertificates.BlockLattice.inside A p a b n j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BlockLattice.Block",
+        "SpectralCertificates.BlockLattice.inside",
+        "SpectralCertificates.BlockLattice.inside_map",
+        "SpectralCertificates.BlockLattice.lattice",
+        "SpectralCertificates.BlockLattice.layer",
+        "SpectralCertificates.BlockLattice.transition",
+        "SpectralCertificates.CriticalRate.Mat",
+        "_private.SpectralCertificates.BlockLattice.0.SpectralCertificates.BlockLattice.ambientTransition",
+        "_private.SpectralCertificates.BlockLattice.0.SpectralCertificates.BlockLattice.layer_advance"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BlockLattice.lattice_clearing",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "BlockLattice",
+      "file": "formal/SpectralCertificates/BlockLattice.lean",
+      "lines": [
+        135,
+        170
+      ],
+      "statement_review": "At any supported rational slope a single p-power makes all coordinates of all normalized row layers integral.",
+      "elaborated_type": "SpectralCertificates.BlockLattice.lattice_clearing {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) [hp : Fact (Nat.Prime p)] (a : ℤ) (b : ℕ) (hb : 0 < b)\n  (rate : SpectralCertificates.CriticalRate.CommonRate A p (↑a / ↑b)) :\n  ∃ N, ∀ x ∈ SpectralCertificates.BlockLattice.lattice A p a b, ∀ (i : Fin d), ‖↑p ^ N * x i‖ ≤ 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BlockLattice.lattice",
+        "SpectralCertificates.BlockLattice.layer",
+        "SpectralCertificates.BlockLattice.normalizedRow",
+        "SpectralCertificates.BlockLattice.normalizedRow_apply",
+        "SpectralCertificates.CriticalRate.CommonRate",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.actual",
+        "_private.SpectralCertificates.BlockLattice.0.SpectralCertificates.BlockLattice.coordinateEmbedding",
+        "_private.SpectralCertificates.BlockLattice.0.SpectralCertificates.BlockLattice.mem_integral_range",
+        "_private.SpectralCertificates.BlockLattice.0.SpectralCertificates.BlockLattice.scaleMap"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BlockLattice.lattice_full",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "BlockLattice",
+      "file": "formal/SpectralCertificates/BlockLattice.lean",
+      "lines": [
+        190,
+        216
+      ],
+      "statement_review": "At a supported rational slope the common normalized lattice over the p-adic integers is finite free of full ambient rank.",
+      "elaborated_type": "SpectralCertificates.BlockLattice.lattice_full {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ)\n  [hp : Fact (Nat.Prime p)] (a : ℤ) (b : ℕ) (hb : 0 < b)\n  (rate : SpectralCertificates.CriticalRate.CommonRate A p (↑a / ↑b)) :\n  Module.Finite ℤ_[p] ↥(SpectralCertificates.BlockLattice.lattice A p a b) ∧\n    Module.Free ℤ_[p] ↥(SpectralCertificates.BlockLattice.lattice A p a b) ∧\n      Module.finrank ℤ_[p] ↥(SpectralCertificates.BlockLattice.lattice A p a b) = d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BlockLattice.lattice",
+        "SpectralCertificates.BlockLattice.lattice_clearing",
+        "SpectralCertificates.BlockLattice.layer_le_lattice",
+        "SpectralCertificates.CriticalRate.CommonRate",
+        "SpectralCertificates.CriticalRate.Mat",
+        "_private.SpectralCertificates.BlockLattice.0.SpectralCertificates.BlockLattice.coordinateEmbedding",
+        "_private.SpectralCertificates.BlockLattice.0.SpectralCertificates.BlockLattice.standard_in_zero"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.BlockLattice.integral_short_lattice",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "BlockLattice",
+      "file": "formal/SpectralCertificates/BlockLattice.lean",
+      "lines": [
+        251,
+        304
+      ],
+      "statement_review": "For p-integral letters the full lattice equals the sum of normalized zero-residue layers at block indices strictly below the matrix dimension.",
+      "elaborated_type": "SpectralCertificates.BlockLattice.integral_short_lattice {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) [Fact (Nat.Prime p)] (a : ℤ) (b : ℕ) (hb : 0 < b)\n  (rate : SpectralCertificates.CriticalRate.CommonRate A p (↑a / ↑b))\n  (integral : ∀ (t : Fin s) (i k : Fin d), A t i k ≠ 0 → 0 ≤ padicValRat p (A t i k)) :\n  SpectralCertificates.BlockLattice.lattice A p a b = ⨆ n, SpectralCertificates.BlockLattice.layer A p a b (↑n) 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.run",
+        "SpectralCertificates.BlockLattice.Block",
+        "SpectralCertificates.BlockLattice.inside",
+        "SpectralCertificates.BlockLattice.inside_advance",
+        "SpectralCertificates.BlockLattice.inside_map",
+        "SpectralCertificates.BlockLattice.lattice",
+        "SpectralCertificates.BlockLattice.lattice_full",
+        "SpectralCertificates.BlockLattice.layer",
+        "SpectralCertificates.BlockLattice.layer_le_lattice",
+        "SpectralCertificates.BlockLattice.transition",
+        "SpectralCertificates.CriticalRate.CommonRate",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.Horizon.layer",
+        "SpectralCertificates.Horizon.local_horizon",
+        "SpectralCertificates.Horizon.run_append",
+        "SpectralCertificates.Horizon.wordValues",
+        "_private.SpectralCertificates.BlockLattice.0.SpectralCertificates.BlockLattice.integral_residues"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteResidueProfile.step_eq_of_span_eq",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "FiniteResidueProfile",
+      "file": "formal/SpectralCertificates/FiniteResidueProfile.lean",
+      "lines": [
+        34,
+        37
+      ],
+      "statement_review": "Equal integral spans of block operators induce the same sum-of-images transition on every submodule.",
+      "elaborated_type": "SpectralCertificates.FiniteResidueProfile.step_eq_of_span_eq.{u_1, u_2, u_4, u_5} {R : Type u_1} {L : Type u_2}\n  {ι : Type u_4} [CommRing R] [AddCommGroup L] [Module R L] {κ : Type u_5} (A : ι → L →ₗ[R] L) (C : κ → L →ₗ[R] L)\n  (S : Submodule R L) (equal : Submodule.span R (Set.range A) = Submodule.span R (Set.range C)) :\n  SpectralCertificates.FiniteResidueProfile.step A S = SpectralCertificates.FiniteResidueProfile.step C S",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteResidueProfile.step",
+        "_private.SpectralCertificates.FiniteResidueProfile.0.SpectralCertificates.FiniteResidueProfile.step_le_of_span_le"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteResidueProfile.reduce_surjective",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "FiniteResidueProfile",
+      "file": "formal/SpectralCertificates/FiniteResidueProfile.lean",
+      "lines": [
+        43,
+        50
+      ],
+      "statement_review": "Coordinate reduction of a free lattice onto the finite-rank quotient coordinate module is surjective.",
+      "elaborated_type": "SpectralCertificates.FiniteResidueProfile.reduce_surjective.{u_1, u_2} {R : Type u_1} {L : Type u_2} [CommRing R]\n  [AddCommGroup L] [Module R L] {r : ℕ} (B : Basis (Fin r) R L) (I : Ideal R) :\n  Function.Surjective ⇑(SpectralCertificates.FiniteResidueProfile.reduce B I)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteResidueProfile.reduce"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteResidueProfile.ker_reduce",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "FiniteResidueProfile",
+      "file": "formal/SpectralCertificates/FiniteResidueProfile.lean",
+      "lines": [
+        53,
+        68
+      ],
+      "statement_review": "The kernel of coordinate reduction by an ideal is its product with the entire lattice.",
+      "elaborated_type": "SpectralCertificates.FiniteResidueProfile.ker_reduce.{u_1, u_2} {R : Type u_1} {L : Type u_2} [CommRing R]\n  [AddCommGroup L] [Module R L] {r : ℕ} (B : Basis (Fin r) R L) (I : Ideal R) :\n  LinearMap.ker (SpectralCertificates.FiniteResidueProfile.reduce B I) = I • ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteResidueProfile.reduce"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteResidueProfile.ker_reduce_power",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "FiniteResidueProfile",
+      "file": "formal/SpectralCertificates/FiniteResidueProfile.lean",
+      "lines": [
+        70,
+        72
+      ],
+      "statement_review": "Reduction by a power of a principal ideal has kernel equal to that generator power times the lattice.",
+      "elaborated_type": "SpectralCertificates.FiniteResidueProfile.ker_reduce_power.{u_1, u_2} {R : Type u_1} {L : Type u_2} [CommRing R]\n  [AddCommGroup L] [Module R L] {r : ℕ} (B : Basis (Fin r) R L) (π : R) (N : ℕ) :\n  LinearMap.ker (SpectralCertificates.FiniteResidueProfile.reduce B (Ideal.span {π} ^ N)) = π ^ N • ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteResidueProfile.ker_reduce",
+        "SpectralCertificates.FiniteResidueProfile.reduce"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteResidueProfile.reduced_eq_iff",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "FiniteResidueProfile",
+      "file": "formal/SpectralCertificates/FiniteResidueProfile.lean",
+      "lines": [
+        75,
+        88
+      ],
+      "statement_review": "Two submodules reduce to the same stored state exactly when adjoining the precision lattice gives the same submodule.",
+      "elaborated_type": "SpectralCertificates.FiniteResidueProfile.reduced_eq_iff.{u_1, u_2} {R : Type u_1} {L : Type u_2} [CommRing R]\n  [AddCommGroup L] [Module R L] {r : ℕ} (B : Basis (Fin r) R L) (I : Ideal R) (S T : Submodule R L) :\n  Submodule.map (SpectralCertificates.FiniteResidueProfile.reduce B I) S =\n      Submodule.map (SpectralCertificates.FiniteResidueProfile.reduce B I) T ↔\n    S ⊔ I • ⊤ = T ⊔ I • ⊤",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteResidueProfile.ker_reduce",
+        "SpectralCertificates.FiniteResidueProfile.reduce",
+        "SpectralCertificates.FiniteResidueProfile.reduce_surjective"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteResidueProfile.reduce_action",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "FiniteResidueProfile",
+      "file": "formal/SpectralCertificates/FiniteResidueProfile.lean",
+      "lines": [
+        95,
+        105
+      ],
+      "statement_review": "Reducing an actual linear action commutes with applying its induced action in the quotient coordinates.",
+      "elaborated_type": "SpectralCertificates.FiniteResidueProfile.reduce_action.{u_1, u_2} {R : Type u_1} {L : Type u_2} [CommRing R]\n  [AddCommGroup L] [Module R L] {r : ℕ} (B : Basis (Fin r) R L) (I : Ideal R) (A : L →ₗ[R] L) (x : L) :\n  (SpectralCertificates.FiniteResidueProfile.reduce B I) (A x) =\n    (SpectralCertificates.FiniteResidueProfile.reducedAction B I A)\n      ((SpectralCertificates.FiniteResidueProfile.reduce B I) x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteResidueProfile.reduce",
+        "SpectralCertificates.FiniteResidueProfile.reducedAction"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteResidueProfile.reduce_step",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "FiniteResidueProfile",
+      "file": "formal/SpectralCertificates/FiniteResidueProfile.lean",
+      "lines": [
+        107,
+        116
+      ],
+      "statement_review": "Complete sum-of-images transitions commute with reduction, including the empty operator family.",
+      "elaborated_type": "SpectralCertificates.FiniteResidueProfile.reduce_step.{u_1, u_2, u_4} {R : Type u_1} {L : Type u_2} {ι : Type u_4}\n  [CommRing R] [AddCommGroup L] [Module R L] {r : ℕ} (B : Basis (Fin r) R L) (I : Ideal R) (A : ι → L →ₗ[R] L)\n  (S : Submodule R L) :\n  Submodule.map (SpectralCertificates.FiniteResidueProfile.reduce B I)\n      (SpectralCertificates.FiniteResidueProfile.step A S) =\n    SpectralCertificates.FiniteResidueProfile.step\n      (fun a => SpectralCertificates.FiniteResidueProfile.reducedAction B I (A a))\n      (Submodule.map (SpectralCertificates.FiniteResidueProfile.reduce B I) S)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteResidueProfile.reduce",
+        "SpectralCertificates.FiniteResidueProfile.reduce_action",
+        "SpectralCertificates.FiniteResidueProfile.reducedAction",
+        "SpectralCertificates.FiniteResidueProfile.step",
+        "SpectralCertificates.FiniteResidueProfile.reduce_step._proof_7",
+        "SpectralCertificates.FiniteResidueProfile.step._proof_1",
+        "SpectralCertificates.FiniteResidueProfile.step._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteResidueProfile.residue_generators",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "FiniteResidueProfile",
+      "file": "formal/SpectralCertificates/FiniteResidueProfile.lean",
+      "lines": [
+        119,
+        138
+      ],
+      "statement_review": "Over a principal ideal domain, each submodule of a quotient of a free rank-r lattice is generated by at most r elements.",
+      "elaborated_type": "SpectralCertificates.FiniteResidueProfile.residue_generators.{u_1, u_2, u_3} {R : Type u_1} {L : Type u_2}\n  {Q : Type u_3} [CommRing R] [AddCommGroup L] [Module R L] [AddCommGroup Q] [Module R Q] {r : ℕ} [IsDomain R]\n  [IsPrincipalIdealRing R] (B : Basis (Fin r) R L) (q : L →ₗ[R] Q) (hq : Function.Surjective ⇑q) (S : Submodule R Q) :\n  ∃ g, Submodule.span R (Set.range g) = S",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteResidueProfile.state_card",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "FiniteResidueProfile",
+      "file": "formal/SpectralCertificates/FiniteResidueProfile.lean",
+      "lines": [
+        145,
+        162
+      ],
+      "statement_review": "At residue size q the number of b-tuples of reduced modules is bounded by q^(N r² b) at precision N.",
+      "elaborated_type": "SpectralCertificates.FiniteResidueProfile.state_card.{u_1} {R : Type u_1} [CommRing R] [IsDomain R]\n  [IsPrincipalIdealRing R] (P : Ideal R) [P.IsPrime] (hp : P ≠ ⊥) [Finite (R ⧸ P)] (N r b : ℕ) :\n  Nat.card (Fin b → Submodule R (Fin r → R ⧸ P ^ N)) ≤ Nat.card (R ⧸ P) ^ (N * r ^ 2 * b)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteResidueProfile.reduce",
+        "SpectralCertificates.FiniteResidueProfile.reduce_surjective",
+        "SpectralCertificates.FiniteResidueProfile.residue_generators",
+        "_private.SpectralCertificates.FiniteResidueProfile.0.SpectralCertificates.FiniteResidueProfile.residue_card",
+        "SpectralCertificates.FiniteResidueProfile.state_card._proof_7"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteResidueProfile.replay",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "FiniteResidueProfile",
+      "file": "formal/SpectralCertificates/FiniteResidueProfile.lean",
+      "lines": [
+        165,
+        174
+      ],
+      "statement_review": "An equality of all reduced components at two block indices gives equality of all later paired components.",
+      "elaborated_type": "SpectralCertificates.FiniteResidueProfile.replay.{u_1, u_2, u_4} {R : Type u_1} {L : Type u_2} {ι : Type u_4}\n  [CommRing R] [AddCommGroup L] [Module R L] {r b : ℕ} (B : Basis (Fin r) R L) (I : Ideal R) (A : ι → L →ₗ[R] L)\n  (U : ℕ → Fin b → Submodule R L)\n  (next : ∀ (n : ℕ) (j : Fin b), U (n + 1) j = SpectralCertificates.FiniteResidueProfile.step A (U n j)) {n₀ T : ℕ}\n  (same :\n    ∀ (j : Fin b),\n      Submodule.map (SpectralCertificates.FiniteResidueProfile.reduce B I) (U (n₀ + T) j) =\n        Submodule.map (SpectralCertificates.FiniteResidueProfile.reduce B I) (U n₀ j))\n  (n : ℕ) :\n  n ≥ n₀ →\n    ∀ (j : Fin b),\n      Submodule.map (SpectralCertificates.FiniteResidueProfile.reduce B I) (U (n + T) j) =\n        Submodule.map (SpectralCertificates.FiniteResidueProfile.reduce B I) (U n j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteResidueProfile.reduce",
+        "SpectralCertificates.FiniteResidueProfile.reduce_step",
+        "SpectralCertificates.FiniteResidueProfile.reducedAction",
+        "SpectralCertificates.FiniteResidueProfile.step",
+        "SpectralCertificates.FiniteResidueProfile.replay._proof_7"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.FiniteResidueProfile.finite_replay",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "FiniteResidueProfile",
+      "file": "formal/SpectralCertificates/FiniteResidueProfile.lean",
+      "lines": [
+        177,
+        204
+      ],
+      "statement_review": "The complete reduced tuple repeats at a positive period T with n₀+T within the explicit state bound, and repeats at every subsequent block.",
+      "elaborated_type": "SpectralCertificates.FiniteResidueProfile.finite_replay.{u_1, u_2, u_4} {R : Type u_1} {L : Type u_2} {ι : Type u_4}\n  [CommRing R] [AddCommGroup L] [Module R L] {r b : ℕ} [IsDomain R] [IsPrincipalIdealRing R] (B : Basis (Fin r) R L)\n  (P : Ideal R) [P.IsPrime] (hp : P ≠ ⊥) [Finite (R ⧸ P)] (N : ℕ) (A : ι → L →ₗ[R] L) (U : ℕ → Fin b → Submodule R L)\n  (next : ∀ (n : ℕ) (j : Fin b), U (n + 1) j = SpectralCertificates.FiniteResidueProfile.step A (U n j)) :\n  ∃ n₀ T,\n    0 < T ∧\n      n₀ + T ≤ Nat.card (R ⧸ P) ^ (N * r ^ 2 * b) ∧\n        ∀ n ≥ n₀,\n          ∀ (j : Fin b),\n            Submodule.map (SpectralCertificates.FiniteResidueProfile.reduce B (P ^ N)) (U (n + T) j) =\n              Submodule.map (SpectralCertificates.FiniteResidueProfile.reduce B (P ^ N)) (U n j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.FiniteResidueProfile.reduce",
+        "SpectralCertificates.FiniteResidueProfile.replay",
+        "SpectralCertificates.FiniteResidueProfile.state_card",
+        "SpectralCertificates.FiniteResidueProfile.step",
+        "_private.SpectralCertificates.FiniteResidueProfile.0.SpectralCertificates.FiniteResidueProfile.residue_card",
+        "SpectralCertificates.FiniteResidueProfile.finite_replay._proof_7"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.observed_minimum",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        75,
+        82
+      ],
+      "statement_review": "The minimum is attained by a nonzero entry of an actual observed length-k word, and bounds every such entry.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.observed_minimum {s d t : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (O : Matrix (Fin d) (Fin t) ℚ) (p : ℕ) (live : SpectralCertificates.ValuationProfile.Live A) (full : O.rank = d)\n  (k : ℕ) :\n  (∃ w i j,\n      w.length = k ∧\n        SpectralCertificates.ValuationProfile.reading A O w i j ≠ 0 ∧\n          padicValRat p (SpectralCertificates.ValuationProfile.reading A O w i j) =\n            SpectralCertificates.ValuationProfile.observedMin A O p live full k) ∧\n    ∀ (w : List (Fin s)) (i : Fin d) (j : Fin t),\n      w.length = k →\n        SpectralCertificates.ValuationProfile.reading A O w i j ≠ 0 →\n          SpectralCertificates.ValuationProfile.observedMin A O p live full k ≤\n            padicValRat p (SpectralCertificates.ValuationProfile.reading A O w i j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.ValuationProfile.Live",
+        "SpectralCertificates.ValuationProfile.observedMin",
+        "SpectralCertificates.ValuationProfile.reading",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.mem_values",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.values",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.values_nonempty"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.identity_minimum",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        84,
+        91
+      ],
+      "statement_review": "Using the identity observation recovers the previously proved raw finite word order.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.identity_minimum {s d : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (p : ℕ) (live : SpectralCertificates.ValuationProfile.Live A) (k : ℕ) :\n  SpectralCertificates.ValuationProfile.observedMin A 1 p live ⋯ k =\n    SpectralCertificates.CriticalRate.finiteBeta A p live k",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.actual",
+        "SpectralCertificates.CriticalRate.beta_attained",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.CriticalRate.wordOrder",
+        "SpectralCertificates.ValuationProfile.Live",
+        "SpectralCertificates.ValuationProfile.observedMin",
+        "SpectralCertificates.ValuationProfile.observed_minimum",
+        "SpectralCertificates.ValuationProfile.reading"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.reconstruction_bound",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        96,
+        114
+      ],
+      "statement_review": "An actual rational right inverse with entries of order at least −e bounds the excess observed order by e for all word lengths.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.reconstruction_bound {s d t : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (O : Matrix (Fin d) (Fin t) ℚ) (p : ℕ) [Fact (Nat.Prime p)]\n  (live : SpectralCertificates.ValuationProfile.Live A) (full : O.rank = d) (H : Matrix (Fin t) (Fin d) ℚ)\n  (recover : O * H = 1) (e : ℤ) (denom : ∀ (l : Fin t) (j : Fin d), H l j ≠ 0 → -e ≤ padicValRat p (H l j)) (k : ℕ) :\n  SpectralCertificates.ValuationProfile.observedMin A O p live full k ≤\n    SpectralCertificates.CriticalRate.finiteBeta A p live k + e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.actual",
+        "SpectralCertificates.CriticalRate.beta_attained",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.CriticalRate.wordOrder",
+        "SpectralCertificates.ValuationProfile.Live",
+        "SpectralCertificates.ValuationProfile.observedMin",
+        "SpectralCertificates.ValuationProfile.observed_minimum",
+        "SpectralCertificates.ValuationProfile.reading",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.finite_sum_order"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.smith_reconstruction",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        165,
+        225
+      ],
+      "statement_review": "An integral observation of full rational row rank has a rational right inverse satisfying the strongest Smith-denominator bound simultaneously at every prime.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.smith_reconstruction {d t : ℕ} (O : Matrix (Fin d) (Fin t) ℤ)\n  (full : (O.map ⇑(Int.castRingHom ℚ)).rank = d) :\n  let N := LinearMap.range O.mulVecLin;\n  ∃ (h : Module.finrank ℤ ↥N = Module.finrank ℤ (Fin d → ℤ)),\n    let a := Submodule.smithNormalFormCoeffs (Pi.basisFun ℤ (Fin d)) h;\n    ∃ H,\n      O.map ⇑(Int.castRingHom ℚ) * H = 1 ∧\n        ∀ (p : ℕ),\n          Nat.Prime p →\n            ∀ (l : Fin t) (j : Fin d),\n              H l j ≠ 0 → -↑(Finset.univ.sup fun i => padicValNat p (a i).natAbs) ≤ padicValRat p (H l j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "_private.SpectralCertificates.ContextualInteraction.0.SpectralCertificates.ContextualInteraction.lcm_order",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.integral_column_rank",
+        "SpectralCertificates.ValuationProfile.smith_reconstruction._proof_2",
+        "SpectralCertificates.ValuationProfile.smith_reconstruction._proof_3"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.smith_observation_bounds",
+      "contract_ids": [
+        "RR.02",
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        230,
+        250
+      ],
+      "statement_review": "At every order an integral observation increases the raw valuation minimum by an amount between zero and the largest p-order of the Smith coefficients of its column lattice.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.smith_observation_bounds {s d t : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (O : Matrix (Fin d) (Fin t) ℤ) (p : ℕ) [hp : Fact (Nat.Prime p)]\n  (live : SpectralCertificates.ValuationProfile.Live A) (full : (O.map ⇑(Int.castRingHom ℚ)).rank = d) :\n  let N := LinearMap.range O.mulVecLin;\n  ∃ (h : Module.finrank ℤ ↥N = Module.finrank ℤ (Fin d → ℤ)),\n    let a := Submodule.smithNormalFormCoeffs (Pi.basisFun ℤ (Fin d)) h;\n    ∀ (k : ℕ),\n      SpectralCertificates.CriticalRate.finiteBeta A p live k ≤\n          SpectralCertificates.ValuationProfile.observedMin A (O.map ⇑(Int.castRingHom ℚ)) p live full k ∧\n        SpectralCertificates.ValuationProfile.observedMin A (O.map ⇑(Int.castRingHom ℚ)) p live full k ≤\n          SpectralCertificates.CriticalRate.finiteBeta A p live k +\n            ↑(Finset.univ.sup fun i => padicValNat p (a i).natAbs)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.actual",
+        "SpectralCertificates.CriticalRate.beta_attained",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.CriticalRate.wordOrder",
+        "SpectralCertificates.ValuationProfile.Live",
+        "SpectralCertificates.ValuationProfile.observedMin",
+        "SpectralCertificates.ValuationProfile.observed_minimum",
+        "SpectralCertificates.ValuationProfile.reading",
+        "SpectralCertificates.ValuationProfile.reconstruction_bound",
+        "SpectralCertificates.ValuationProfile.smith_reconstruction",
+        "_private.SpectralCertificates.CriticalRate.0.SpectralCertificates.CriticalRate.finite_sum_order"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.smith_denominator_optimal",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        273,
+        338
+      ],
+      "statement_review": "Every rational right inverse obeying an entrywise bound −B forces B to be at least the largest order of the integral column lattice's Smith coefficients.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.smith_denominator_optimal {d t : ℕ} (O : Matrix (Fin d) (Fin t) ℤ)\n  (rank : Module.finrank ℤ ↥(LinearMap.range O.mulVecLin) = Module.finrank ℤ (Fin d → ℤ)) (p : ℕ) [Fact (Nat.Prime p)]\n  (B : ℕ) (G : Matrix (Fin t) (Fin d) ℚ) (right : O.map ⇑(Int.castRingHom ℚ) * G = 1)\n  (bound : ∀ (l : Fin t) (j : Fin d), G l j ≠ 0 → -↑B ≤ padicValRat p (G l j)) :\n  (Finset.univ.sup fun i => padicValNat p (Submodule.smithNormalFormCoeffs (Pi.basisFun ℤ (Fin d)) rank i).natAbs) ≤ B",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.smith_product_order",
+        "SpectralCertificates.ValuationProfile.smith_denominator_optimal._proof_2"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.basis_floor_iff",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        379,
+        389
+      ],
+      "statement_review": "A valuation lower bound on all readings of a lattice is equivalent to the coordinate inequalities on any full integral basis.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.basis_floor_iff {d t : ℕ} (p : ℕ) [Fact (Nat.Prime p)]\n  (O : Matrix (Fin d) (Fin t) ℚ) (L : Submodule ℤ_[p] (Fin d → ℚ_[p])) {r : ℕ} (B : Basis (Fin r) ℤ_[p] ↥L) (c : ℤ) :\n  L ≤ SpectralCertificates.ValuationProfile.observationCut p O c ↔\n    ∀ (i : Fin r) (j : Fin t), ↑c ≤ Padic.addValuation ((SpectralCertificates.ValuationProfile.observer p O) (↑(B i)) j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ValuationProfile.observationCut",
+        "SpectralCertificates.ValuationProfile.observer"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.truncated_minima",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        418,
+        439
+      ],
+      "statement_review": "Equal complete reductions have equal attained minima when both are known to lie at most N+ell, including equality at the upper bound.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.truncated_minima.{u_1} {d t : ℕ} (p : ℕ) [Fact (Nat.Prime p)] {E : Type u_1}\n  [AddCommGroup E] [Module ℤ_[p] E] (O : Matrix (Fin d) (Fin t) ℚ) (L : Submodule ℤ_[p] (Fin d → ℚ_[p]))\n  (red : ↥L →ₗ[ℤ_[p]] E) (N : ℕ) (kernel : LinearMap.ker red = ↑p ^ N • ⊤) (ell : ℤ)\n  (floorL : L ≤ SpectralCertificates.ValuationProfile.observationCut p O ell) (U V : Submodule ℤ_[p] ↥L)\n  (same : Submodule.map red U = Submodule.map red V) (u v : ℤ)\n  (readsU :\n    ∀ (c : ℤ), U ≤ Submodule.comap L.subtype (SpectralCertificates.ValuationProfile.observationCut p O c) ↔ c ≤ u)\n  (readsV :\n    ∀ (c : ℤ), V ≤ Submodule.comap L.subtype (SpectralCertificates.ValuationProfile.observationCut p O c) ↔ c ≤ v)\n  (hu : u ≤ ↑N + ell) (hv : v ≤ ↑N + ell) : u = v",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ValuationProfile.observationCut",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.cut_antitone",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.scaled_cut",
+        "SpectralCertificates.ValuationProfile.truncated_minima._proof_9"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.reading_survives",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        442,
+        450
+      ],
+      "statement_review": "Every representative of a residue class has the same valuation in an output coordinate whose original reading lies strictly below the precision floor.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.reading_survives {d t : ℕ} (p : ℕ) [Fact (Nat.Prime p)]\n  (O : Matrix (Fin d) (Fin t) ℚ) (L : Submodule ℤ_[p] (Fin d → ℚ_[p])) (ell : ℤ)\n  (floorL : L ≤ SpectralCertificates.ValuationProfile.observationCut p O ell) (N : ℕ) (x : Fin d → ℚ_[p]) (y : ↥L)\n  (j : Fin t) (low : Padic.addValuation ((SpectralCertificates.ValuationProfile.observer p O) x j) < ↑(↑N + ell)) :\n  Padic.addValuation ((SpectralCertificates.ValuationProfile.observer p O) (x + ↑p ^ N • ↑y) j) =\n    Padic.addValuation ((SpectralCertificates.ValuationProfile.observer p O) x j)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ValuationProfile.observationCut",
+        "SpectralCertificates.ValuationProfile.observer",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.scaled_cut"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.normalized_layer_cut",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        484,
+        496
+      ],
+      "statement_review": "A valuation cut contains the normalized source row layer exactly when its threshold is at most the raw observed minimum minus the block drift.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.normalized_layer_cut {s d t : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (O : Matrix (Fin d) (Fin t) ℚ) (p : ℕ) [hp : Fact (Nat.Prime p)]\n  (live : SpectralCertificates.ValuationProfile.Live A) (full : O.rank = d) (a : ℤ) (b n : ℕ) (j : Fin b) (c : ℤ) :\n  SpectralCertificates.BlockLattice.inside A p a b n j ≤\n      Submodule.comap (SpectralCertificates.BlockLattice.lattice A p a b).subtype\n        (SpectralCertificates.ValuationProfile.observationCut p O c) ↔\n    c ≤ SpectralCertificates.ValuationProfile.observedMin A O p live full (b * n + ↑j) - a * ↑n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BlockLattice.inside",
+        "SpectralCertificates.BlockLattice.inside_map",
+        "SpectralCertificates.BlockLattice.lattice",
+        "SpectralCertificates.BlockLattice.layer",
+        "SpectralCertificates.BlockLattice.normalizedRow",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.ValuationProfile.Live",
+        "SpectralCertificates.ValuationProfile.observationCut",
+        "SpectralCertificates.ValuationProfile.observedMin",
+        "SpectralCertificates.ValuationProfile.observed_minimum",
+        "SpectralCertificates.ValuationProfile.observer",
+        "SpectralCertificates.ValuationProfile.reading",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.reading_in_cut",
+        "SpectralCertificates.BlockLattice.layer.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.period_from_repeat",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        548,
+        571
+      ],
+      "statement_review": "A repeated full state at sufficient precision for a chosen observation certifies all future affine equalities for actual word products.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.period_from_repeat {s d t : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (O : Matrix (Fin d) (Fin t) ℚ) (p : ℕ) [Fact (Nat.Prime p)]\n  (live : SpectralCertificates.ValuationProfile.Live A) (full : O.rank = d) (a : ℤ) (b : ℕ) (hb : 0 < b)\n  (great : IsGreatest {q | SpectralCertificates.CriticalRate.CommonRate A p q} (↑a / ↑b))\n  (B : Basis (Fin d) ℤ_[p] ↥(SpectralCertificates.BlockLattice.lattice A p a b)) (N n₀ T : ℕ)\n  (same :\n    ∀ (j : Fin b),\n      SpectralCertificates.ValuationProfile.reducedLayer A p a b B N (n₀ + T) j =\n        SpectralCertificates.ValuationProfile.reducedLayer A p a b B N n₀ j)\n  (ell e : ℤ)\n  (floorL :\n    SpectralCertificates.BlockLattice.lattice A p a b ≤ SpectralCertificates.ValuationProfile.observationCut p O ell)\n  (offset :\n    ∀ (k : ℕ),\n      SpectralCertificates.ValuationProfile.observedMin A O p live full k ≤\n        SpectralCertificates.CriticalRate.finiteBeta A p live k + e)\n  (precision : SpectralCertificates.ValuationProfile.ceilingFor a b e ≤ ↑N + ell) (k : ℕ) :\n  k ≥ b * n₀ →\n    SpectralCertificates.ValuationProfile.observedMin A O p live full (k + b * T) =\n      SpectralCertificates.ValuationProfile.observedMin A O p live full k + a * ↑T",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BlockLattice.Block",
+        "SpectralCertificates.BlockLattice.inside",
+        "SpectralCertificates.BlockLattice.inside_advance",
+        "SpectralCertificates.BlockLattice.lattice",
+        "SpectralCertificates.BlockLattice.transition",
+        "SpectralCertificates.CriticalRate.CommonRate",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.FiniteResidueProfile.ker_reduce_power",
+        "SpectralCertificates.FiniteResidueProfile.reduce",
+        "SpectralCertificates.FiniteResidueProfile.replay",
+        "SpectralCertificates.ValuationProfile.Live",
+        "SpectralCertificates.ValuationProfile.ceilingFor",
+        "SpectralCertificates.ValuationProfile.normalized_layer_cut",
+        "SpectralCertificates.ValuationProfile.observationCut",
+        "SpectralCertificates.ValuationProfile.observedMin",
+        "SpectralCertificates.ValuationProfile.reducedLayer",
+        "SpectralCertificates.ValuationProfile.truncated_minima",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.normalized_ceiling",
+        "SpectralCertificates.ValuationProfile.period_from_repeat._proof_13"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.common_period_at_precision",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        580,
+        602
+      ],
+      "statement_review": "At precision N a single pair of complete reduced source states within p^(N d² b) serves every full-row-rank observation meeting that precision.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.common_period_at_precision {s d : ℕ}\n  (A : Fin s → SpectralCertificates.CriticalRate.Mat d) (p : ℕ) [hp : Fact (Nat.Prime p)]\n  (live : SpectralCertificates.ValuationProfile.Live A) (a : ℤ) (b : ℕ) (hb : 0 < b)\n  (great : IsGreatest {q | SpectralCertificates.CriticalRate.CommonRate A p q} (↑a / ↑b))\n  (B : Basis (Fin d) ℤ_[p] ↥(SpectralCertificates.BlockLattice.lattice A p a b)) (N : ℕ) :\n  ∃ n₀ T,\n    0 < T ∧\n      n₀ + T ≤ p ^ (N * d ^ 2 * b) ∧\n        (∀ (j : Fin b),\n            SpectralCertificates.ValuationProfile.reducedLayer A p a b B N (n₀ + T) j =\n              SpectralCertificates.ValuationProfile.reducedLayer A p a b B N n₀ j) ∧\n          ∀ (t : ℕ) (O : Matrix (Fin d) (Fin t) ℚ) (full : O.rank = d) (ell e : ℤ),\n            SpectralCertificates.BlockLattice.lattice A p a b ≤\n                SpectralCertificates.ValuationProfile.observationCut p O ell →\n              (∀ (k : ℕ),\n                  SpectralCertificates.ValuationProfile.observedMin A O p live full k ≤\n                    SpectralCertificates.CriticalRate.finiteBeta A p live k + e) →\n                SpectralCertificates.ValuationProfile.ceilingFor a b e ≤ ↑N + ell →\n                  ∀ k ≥ b * n₀,\n                    SpectralCertificates.ValuationProfile.observedMin A O p live full (k + b * T) =\n                      SpectralCertificates.ValuationProfile.observedMin A O p live full k + a * ↑T",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BlockLattice.Block",
+        "SpectralCertificates.BlockLattice.inside",
+        "SpectralCertificates.BlockLattice.inside_advance",
+        "SpectralCertificates.BlockLattice.lattice",
+        "SpectralCertificates.BlockLattice.transition",
+        "SpectralCertificates.CriticalRate.CommonRate",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.FiniteResidueProfile.finite_replay",
+        "SpectralCertificates.FiniteResidueProfile.reduce",
+        "SpectralCertificates.ValuationProfile.Live",
+        "SpectralCertificates.ValuationProfile.ceilingFor",
+        "SpectralCertificates.ValuationProfile.observationCut",
+        "SpectralCertificates.ValuationProfile.observedMin",
+        "SpectralCertificates.ValuationProfile.period_from_repeat",
+        "SpectralCertificates.ValuationProfile.reducedLayer",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.residue_order"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.affine_periodic",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        607,
+        641
+      ],
+      "statement_review": "For the optimal reduced rational rate μ=a/b, raw and observed orders share a positive eventual shift bP and gain aP for every finite nonnilpotent rational family and every full-row-rank rational observation.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.affine_periodic {s d t : ℕ} (A : Fin s → SpectralCertificates.CriticalRate.Mat d)\n  (O : Matrix (Fin d) (Fin t) ℚ) (p : ℕ) [hp : Fact (Nat.Prime p)] (live : SpectralCertificates.ValuationProfile.Live A)\n  (full : O.rank = d) :\n  ∃ μ,\n    μ.den ≤ d ∧\n      IsGreatest {q | SpectralCertificates.CriticalRate.CommonRate A p q} ↑μ ∧\n        ∃ n₀ T,\n          0 < T ∧\n            ∀ k ≥ μ.den * n₀,\n              SpectralCertificates.ValuationProfile.observedMin A O p live full (k + μ.den * T) =\n                  SpectralCertificates.ValuationProfile.observedMin A O p live full k + μ.num * ↑T ∧\n                SpectralCertificates.CriticalRate.finiteBeta A p live (k + μ.den * T) =\n                  SpectralCertificates.CriticalRate.finiteBeta A p live k + μ.num * ↑T",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BlockLattice.lattice",
+        "SpectralCertificates.BlockLattice.lattice_full",
+        "SpectralCertificates.CriticalRate.CommonRate",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.exact_word_rate",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.CriticalRate.maxLengthNorm",
+        "SpectralCertificates.ValuationProfile.Live",
+        "SpectralCertificates.ValuationProfile.ceilingFor",
+        "SpectralCertificates.ValuationProfile.common_period_at_precision",
+        "SpectralCertificates.ValuationProfile.identity_minimum",
+        "SpectralCertificates.ValuationProfile.observationCut",
+        "SpectralCertificates.ValuationProfile.observedMin",
+        "SpectralCertificates.ValuationProfile.reducedLayer",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.exists_offset",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.floor_basis",
+        "SpectralCertificates.ValuationProfile.affine_periodic._proof_13",
+        "SpectralCertificates.ValuationProfile.affine_periodic._proof_14",
+        "SpectralCertificates.ValuationProfile.affine_periodic._proof_15"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.jordan_power",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        661,
+        669
+      ],
+      "statement_review": "The exact positive powers of the two-by-two prime Jordan matrix have diagonal p^k and superdiagonal k p^(k−1).",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.jordan_power (p k : ℕ) :\n  SpectralCertificates.ValuationProfile.jordanFamily p 0 ^ (k + 1) = ↑p ^ k • !![↑p, ↑(k + 1); 0, ↑p]",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.ValuationProfile.jordanFamily"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.jordan_prime_profile",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        746,
+        786
+      ],
+      "statement_review": "The actual prime-Jordan minimum at k equals k minus the indicator that p does not divide k, with optimal rate one and affine periods exactly the multiples of p.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.jordan_prime_profile (p : ℕ) [hp : Fact (Nat.Prime p)] :\n  ∃ (live :\n    ¬∀ (w : List (Fin 1)), w.length = 2 → (List.map (SpectralCertificates.ValuationProfile.jordanFamily p) w).prod = 0),\n    (∀ (k : ℕ),\n        SpectralCertificates.CriticalRate.finiteBeta (SpectralCertificates.ValuationProfile.jordanFamily p) p live k =\n          ↑k - if p ∣ k then 0 else 1) ∧\n      (∀ (k : ℕ),\n          SpectralCertificates.CriticalRate.wordOrder (SpectralCertificates.ValuationProfile.jordanFamily p) p k =\n            ↑(↑k - if p ∣ k then 0 else 1)) ∧\n        IsGreatest\n            {a |\n              SpectralCertificates.CriticalRate.CommonRate (SpectralCertificates.ValuationProfile.jordanFamily p) p a}\n            1 ∧\n          ∀ (t : ℕ),\n            (∃ N,\n                ∀ k ≥ N,\n                  SpectralCertificates.CriticalRate.finiteBeta (SpectralCertificates.ValuationProfile.jordanFamily p) p\n                      live (k + t) =\n                    SpectralCertificates.CriticalRate.finiteBeta (SpectralCertificates.ValuationProfile.jordanFamily p)\n                        p live k +\n                      ↑t) ↔\n              p ∣ t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.CommonRate",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.actual",
+        "SpectralCertificates.CriticalRate.beta_attained",
+        "SpectralCertificates.CriticalRate.exact_word_rate",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.CriticalRate.maxLengthNorm",
+        "SpectralCertificates.CriticalRate.wordOrder",
+        "SpectralCertificates.ValuationProfile.jordanFamily",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.jordan_beta",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.jordan_live",
+        "SpectralCertificates.ValuationProfile.jordan_prime_profile._proof_13",
+        "SpectralCertificates.ValuationProfile.jordan_prime_profile._proof_14",
+        "SpectralCertificates.ValuationProfile.jordan_prime_profile._proof_15",
+        "SpectralCertificates.ValuationProfile.jordan_prime_profile._proof_16",
+        "SpectralCertificates.ValuationProfile.jordan_prime_profile._proof_17"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.binary_jordan_replay",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        790,
+        807
+      ],
+      "statement_review": "At p=2 the parity profile holds from the empty word, and the exact order at 10^100+1 is 10^100.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.binary_jordan_replay :\n  (∀ (q : ℕ),\n      SpectralCertificates.CriticalRate.wordOrder (SpectralCertificates.ValuationProfile.jordanFamily 2) 2 (2 * q) =\n          ↑(2 * ↑q) ∧\n        SpectralCertificates.CriticalRate.wordOrder (SpectralCertificates.ValuationProfile.jordanFamily 2) 2\n            (2 * q + 1) =\n          ↑(2 * ↑q)) ∧\n    (∀ (k : ℕ),\n        SpectralCertificates.CriticalRate.wordOrder (SpectralCertificates.ValuationProfile.jordanFamily 2) 2 (k + 2) =\n          SpectralCertificates.CriticalRate.wordOrder (SpectralCertificates.ValuationProfile.jordanFamily 2) 2 k + 2) ∧\n      SpectralCertificates.CriticalRate.wordOrder (SpectralCertificates.ValuationProfile.jordanFamily 2) 2\n          (10 ^ 100 + 1) =\n        ↑10 ^ 100",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.CommonRate",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.CriticalRate.wordOrder",
+        "SpectralCertificates.ValuationProfile.jordanFamily",
+        "SpectralCertificates.ValuationProfile.jordan_prime_profile",
+        "SpectralCertificates.ValuationProfile.binary_jordan_replay._proof_13",
+        "SpectralCertificates.ValuationProfile.binary_jordan_replay._proof_14",
+        "SpectralCertificates.ValuationProfile.binary_jordan_replay._proof_15",
+        "SpectralCertificates.ValuationProfile.binary_jordan_replay._proof_16",
+        "SpectralCertificates.ValuationProfile.binary_jordan_replay._proof_17"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.scalar_reading_collision",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        811,
+        832
+      ],
+      "statement_review": "At p=3 the normalized Jordan readings have equal values and different successors on every tail, excluding every deterministic scalar-only recurrence.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.scalar_reading_collision :\n  ∃ (live :\n    ¬∀ (w : List (Fin 1)), w.length = 2 → (List.map (SpectralCertificates.ValuationProfile.jordanFamily 3) w).prod = 0),\n    let e := fun k =>\n      SpectralCertificates.CriticalRate.finiteBeta (SpectralCertificates.ValuationProfile.jordanFamily 3) 3 live k - ↑k;\n    (∀ (q : ℕ), e (3 * q + 1) = -1 ∧ e (3 * q + 2) = -1 ∧ e (3 * q + 3) = 0) ∧\n      ¬∃ N next, ∀ k ≥ N, next (e k) = e (k + 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.CriticalRate.CommonRate",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.CriticalRate.wordOrder",
+        "SpectralCertificates.ValuationProfile.jordanFamily",
+        "SpectralCertificates.ValuationProfile.jordan_prime_profile",
+        "SpectralCertificates.ValuationProfile.scalar_reading_collision._proof_13",
+        "SpectralCertificates.ValuationProfile.scalar_reading_collision._proof_14",
+        "SpectralCertificates.ValuationProfile.scalar_reading_collision._proof_15",
+        "SpectralCertificates.ValuationProfile.scalar_reading_collision._proof_16",
+        "SpectralCertificates.ValuationProfile.scalar_reading_collision._proof_17",
+        "SpectralCertificates.ValuationProfile.scalar_reading_collision._proof_18",
+        "SpectralCertificates.ValuationProfile.scalar_reading_collision._proof_19"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.insufficient_precision",
+      "contract_ids": [
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        836,
+        852
+      ],
+      "statement_review": "In the actual binary Jordan example, full repeated states at precision zero give a false period-one prediction for the raw orders.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.insufficient_precision :\n  ∃ (live : SpectralCertificates.ValuationProfile.Live (SpectralCertificates.ValuationProfile.jordanFamily 2)),\n    ∃ B,\n      (∀ (j : Fin 1),\n          SpectralCertificates.ValuationProfile.reducedLayer (SpectralCertificates.ValuationProfile.jordanFamily 2) 2 1\n              1 B 0 1 j =\n            SpectralCertificates.ValuationProfile.reducedLayer (SpectralCertificates.ValuationProfile.jordanFamily 2) 2\n              1 1 B 0 0 j) ∧\n        SpectralCertificates.CriticalRate.finiteBeta (SpectralCertificates.ValuationProfile.jordanFamily 2) 2 live 1 ≠\n          SpectralCertificates.CriticalRate.finiteBeta (SpectralCertificates.ValuationProfile.jordanFamily 2) 2 live 0 +\n            1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.BlockLattice.inside",
+        "SpectralCertificates.BlockLattice.lattice",
+        "SpectralCertificates.BlockLattice.lattice_full",
+        "SpectralCertificates.CriticalRate.CommonRate",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.CriticalRate.wordOrder",
+        "SpectralCertificates.FiniteResidueProfile.reduce",
+        "SpectralCertificates.FiniteResidueProfile.reduced_eq_iff",
+        "SpectralCertificates.ValuationProfile.Live",
+        "SpectralCertificates.ValuationProfile.jordanFamily",
+        "SpectralCertificates.ValuationProfile.jordan_prime_profile",
+        "SpectralCertificates.ValuationProfile.reducedLayer",
+        "SpectralCertificates.ValuationProfile.reducedLayer._proof_10",
+        "SpectralCertificates.ValuationProfile.reducedLayer._proof_11",
+        "SpectralCertificates.ValuationProfile.reducedLayer._proof_12",
+        "SpectralCertificates.ValuationProfile.reducedLayer._proof_9"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.contextual_observation_divisibility",
+      "contract_ids": [
+        "RR.02",
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        912,
+        928
+      ],
+      "statement_review": "Divisibility of the true mixed gcd is exactly simultaneous divisibility of the observed entries of all products of integral generators of the original contextual ideal.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.contextual_observation_divisibility.{u_1, u_2, u_3} {α : Type u_1} {J : Type u_2}\n  {r t : ℕ} {I : Type u_3} (T : α → SpectralCertificates.ContextualInteraction.Mat r) (left right : J → List α)\n  (c b : Fin r → ℤ) (A : I → SpectralCertificates.ContextualInteraction.Mat r) (O : Matrix (Fin r) (Fin t) ℤ)\n  (gen : Submodule.span ℤ (Set.range A) = SpectralCertificates.ContextualInteraction.contextualIdeal T left right)\n  (reach : SpectralCertificates.ContextualInteraction.rowLayer T left right c 0 = ⊤)\n  (suffix : Submodule.span ℤ (Set.range O.col) = SpectralCertificates.ContextualInteraction.suffixSpan T b) (k : ℕ)\n  (m : ℤ) :\n  m ∣ ↑(SpectralCertificates.ContextualInteraction.mixedGCD T left right c b k) ↔\n    ∀ (w : List I), w.length = k → ∀ (i : Fin r) (j : Fin t), m ∣ ((List.map A w).prod * O) i j",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ContextualInteraction.Mat",
+        "SpectralCertificates.ContextualInteraction.contextualIdeal",
+        "SpectralCertificates.ContextualInteraction.generator_pairing_ideal",
+        "SpectralCertificates.ContextualInteraction.mixedGCD",
+        "SpectralCertificates.ContextualInteraction.mixedIdeal",
+        "SpectralCertificates.ContextualInteraction.mixed_principal",
+        "SpectralCertificates.ContextualInteraction.rowLayer",
+        "SpectralCertificates.ContextualInteraction.suffixSpan",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.basis_rows_span",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.wordRow"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.observed_mixed_valuation",
+      "contract_ids": [
+        "RR.02",
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        956,
+        1010
+      ],
+      "statement_review": "The observed minimum of the generator products equals the p-order of the original mixed gcd and is attained by an actual marked relation word.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.observed_mixed_valuation.{u_1, u_2} {α : Type u_1} {J : Type u_2} {r n t : ℕ}\n  (T : α → SpectralCertificates.ContextualInteraction.Mat r) (left right : J → List α) (c b : Fin r → ℤ)\n  (A : Fin n → SpectralCertificates.ContextualInteraction.Mat r) (O : Matrix (Fin r) (Fin t) ℤ)\n  (gen : Submodule.span ℤ (Set.range A) = SpectralCertificates.ContextualInteraction.contextualIdeal T left right)\n  (reach : SpectralCertificates.ContextualInteraction.rowLayer T left right c 0 = ⊤)\n  (suffix : Submodule.span ℤ (Set.range O.col) = SpectralCertificates.ContextualInteraction.suffixSpan T b)\n  (live : SpectralCertificates.ValuationProfile.Live (SpectralCertificates.ContextualInteraction.rationalLetters A))\n  (full : (O.map ⇑(Int.castRingHom ℚ)).rank = r) (p : ℕ) [hp : Fact (Nat.Prime p)] (k : ℕ) :\n  let v :=\n    SpectralCertificates.ValuationProfile.observedMin (SpectralCertificates.ContextualInteraction.rationalLetters A)\n      (O.map ⇑(Int.castRingHom ℚ)) p live full k;\n  SpectralCertificates.ContextualInteraction.mixedGCD T left right c b k ≠ 0 ∧\n    v = ↑(padicValNat p (SpectralCertificates.ContextualInteraction.mixedGCD T left right c b k)) ∧\n      ∃ w,\n        SpectralCertificates.Returns.marks w = k ∧\n          SpectralCertificates.ContextualInteraction.observation T left right c b w ≠ 0 ∧\n            ↑(padicValNat p (SpectralCertificates.ContextualInteraction.observation T left right c b w).natAbs) = v",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ContextualInteraction.Mat",
+        "SpectralCertificates.ContextualInteraction.attained_mixed_valuation",
+        "SpectralCertificates.ContextualInteraction.contextualIdeal",
+        "SpectralCertificates.ContextualInteraction.mixedGCD",
+        "SpectralCertificates.ContextualInteraction.observation",
+        "SpectralCertificates.ContextualInteraction.rationalLetters",
+        "SpectralCertificates.ContextualInteraction.rowLayer",
+        "SpectralCertificates.ContextualInteraction.suffixSpan",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.Returns.marks",
+        "SpectralCertificates.ValuationProfile.Live",
+        "SpectralCertificates.ValuationProfile.contextual_observation_divisibility",
+        "SpectralCertificates.ValuationProfile.observedMin",
+        "SpectralCertificates.ValuationProfile.observed_minimum",
+        "SpectralCertificates.ValuationProfile.reading",
+        "_private.SpectralCertificates.ContextualInteraction.0.SpectralCertificates.ContextualInteraction.prime_power_test",
+        "_private.SpectralCertificates.ContextualInteraction.0.SpectralCertificates.ContextualInteraction.rational_product",
+        "SpectralCertificates.ValuationProfile.observed_mixed_valuation._proof_13",
+        "SpectralCertificates.ValuationProfile.observed_mixed_valuation._proof_14",
+        "SpectralCertificates.ValuationProfile.reading.eq_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ValuationProfile.contextual_affine_periodic",
+      "contract_ids": [
+        "RR.02",
+        "RR.06"
+      ],
+      "group": "ValuationProfile",
+      "file": "formal/SpectralCertificates/ValuationProfile.lean",
+      "lines": [
+        1016,
+        1042
+      ],
+      "statement_review": "Under full reachability, full suffix rank and a nonzero marked layer at intrinsic dimension, the valuations of the original row content and mixed gcd have a common eventual affine law at the actual nonnegative rational slope.",
+      "elaborated_type": "SpectralCertificates.ValuationProfile.contextual_affine_periodic.{u_1, u_2} {α : Type u_1} {J : Type u_2} {r : ℕ}\n  (T : α → SpectralCertificates.ContextualInteraction.Mat r) (left right : J → List α) (c b : Fin r → ℤ)\n  (reach : SpectralCertificates.ContextualInteraction.rowLayer T left right c 0 = ⊤)\n  (full : Module.finrank ℤ ↥(SpectralCertificates.ContextualInteraction.suffixSpan T b) = r)\n  (nonzero : SpectralCertificates.ContextualInteraction.rowContent T left right c r ≠ 0) (p : ℕ)\n  [hp : Fact (Nat.Prime p)] :\n  ∃ μ,\n    0 ≤ μ ∧\n      μ.den ≤ r ∧\n        Filter.Tendsto\n            (fun k => ↑(padicValNat p (SpectralCertificates.ContextualInteraction.mixedGCD T left right c b k)) / ↑k)\n            Filter.atTop (nhds ↑μ) ∧\n          (∀ (k : ℕ), SpectralCertificates.ContextualInteraction.mixedGCD T left right c b k ≠ 0) ∧\n            ∃ n₀ P,\n              0 < P ∧\n                ∀ k ≥ μ.den * n₀,\n                  ↑(padicValNat p\n                          (SpectralCertificates.ContextualInteraction.mixedGCD T left right c b (k + μ.den * P))) =\n                      ↑(padicValNat p (SpectralCertificates.ContextualInteraction.mixedGCD T left right c b k)) +\n                        μ.num * ↑P ∧\n                    ↑(padicValNat p\n                          (SpectralCertificates.ContextualInteraction.rowContent T left right c (k + μ.den * P))) =\n                      ↑(padicValNat p (SpectralCertificates.ContextualInteraction.rowContent T left right c k)) +\n                        μ.num * ↑P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ContextualInteraction.Mat",
+        "SpectralCertificates.ContextualInteraction.contextualIdeal",
+        "SpectralCertificates.ContextualInteraction.contextual_rate",
+        "SpectralCertificates.ContextualInteraction.mixedGCD",
+        "SpectralCertificates.ContextualInteraction.observation",
+        "SpectralCertificates.ContextualInteraction.rationalLetters",
+        "SpectralCertificates.ContextualInteraction.rowContent",
+        "SpectralCertificates.ContextualInteraction.rowLayer",
+        "SpectralCertificates.ContextualInteraction.suffixSpan",
+        "SpectralCertificates.CriticalRate.CommonRate",
+        "SpectralCertificates.CriticalRate.Mat",
+        "SpectralCertificates.CriticalRate.finiteBeta",
+        "SpectralCertificates.Returns.marks",
+        "SpectralCertificates.ValuationProfile.affine_periodic",
+        "SpectralCertificates.ValuationProfile.observedMin",
+        "SpectralCertificates.ValuationProfile.observed_mixed_valuation",
+        "_private.SpectralCertificates.ValuationProfile.0.SpectralCertificates.ValuationProfile.suffix_matrix"
       ]
     },
     {

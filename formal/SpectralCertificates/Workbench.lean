@@ -41,3 +41,6 @@ import SpectralCertificates.FiniteScale
 import SpectralCertificates.ContextualInteraction
 import SpectralCertificates.ContextualDegree
 import SpectralCertificates.InteractionCollapse
+import SpectralCertificates.BlockLattice
+import SpectralCertificates.FiniteResidueProfile
+import SpectralCertificates.ValuationProfile

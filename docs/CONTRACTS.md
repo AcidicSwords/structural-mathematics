@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 633 named Lean theorems mapped to 51 records. A fresh Lean environment rechecked 3566 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 672 named Lean theorems mapped to 52 records. A fresh Lean environment rechecked 3742 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-30 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+31 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -124,10 +124,11 @@ Checked proofs include [exact_word_rate](../formal/SpectralCertificates/Critical
 
 ### RR.06 · The entire valuation profile is eventually affine-periodic (finite residue)
 
-**Source only.** Construct the finite residue state evolution and prove the eventual affine-periodicity statement.
+**Principal statement checked.** Lean proves the eventual affine law for raw and full-row-rank observed word products at every prime p, including rational sources with signed slope, and for actual mixed-defect gcds in the intrinsic chart. It proves the short integral lattice, finite-residue state bound, sufficient precision, sharp Smith reconstruction cost, and the period-two Jordan example. The counting and transition theorem works over PIDs at nonzero finite-residue primes. End-to-end word-product periodicity over other valued fields and certification of serialized Python HNF traces are outside the checked statements.
 
 [Written statement and proof, lines 109–124](../research/relational_reconstruction/math/THEORY.md?plain=1#L109-L124)
 Registered prerequisites include RR.01, RR.05.
+Checked proofs include [common_period_at_precision](../formal/SpectralCertificates/ValuationProfile.lean#L580) · [affine_periodic](../formal/SpectralCertificates/ValuationProfile.lean#L607) · [binary_jordan_replay](../formal/SpectralCertificates/ValuationProfile.lean#L790) · [contextual_affine_periodic](../formal/SpectralCertificates/ValuationProfile.lean#L1016).
 
 ### RR.07 · Aggregate the full permutation space through a finite symmetric coefficient chart
 
