@@ -6,8 +6,8 @@ For Claude, Gemini or a returning Codex session, use the [verified state](autono
 
 ## Start and continue
 
-1. Read [GOAL.md](GOAL.md), [AUTONOMY.md](AUTONOMY.md), [WORKBENCH.md](WORKBENCH.md), [math/RESEARCH_CALCULUS.md](math/RESEARCH_CALCULUS.md), [math/OBSERVATION.md](math/OBSERVATION.md), the active ledger and scope below, [autonomy/tasks.json](autonomy/tasks.json), and [autonomy/STATE.md](autonomy/STATE.md).
-2. From the repository root run `python tools/research.py check`, then `python tools/research.py next`. Use `python tools/research.py status` to inspect the campaign. Use the tool's structured task mutations as documented in `AUTONOMY.md`; do not refresh stale evidence merely to pass a status check. Resolve the actual prerequisites of the next task before changing its conclusion or dependencies.
+1. Read the [mathematical objective](GOAL.md), [verified checkpoints](autonomy/STATE.md), and [verification guide](WORKBENCH.md). Find the selected record in the [mathematical index](docs/CONTRACTS.md). Retrieve its exact text with `python -X utf8 tools/proof_index.py --show ID`.
+2. For a compiler campaign record, use `python tools/research.py check` and its [recorded evidence](autonomy/records). The completed compiler queue returns a null `next`. For original mathematical records, use the open obligations in the index and the shared handoff.
 3. State a short plan, then do the research: inspect the exact source, develop proofs or counterexamples, implement the relevant algorithm or checker, and execute the appropriate verification. Documentation and scheduling support that work; they do not replace it.
 4. Continue through independent unblocked tasks while the user’s campaign is active and the app provides execution budget. A completed small subtask is a checkpoint, not automatically the end of the campaign.
 
@@ -17,15 +17,17 @@ These files organize work. They do not activate Goal mode, choose a model, alter
 
 | Question | Authority |
 |---|---|
-| Current campaign and priority | `GOAL.md`, `autonomy/tasks.json`, the current user’s steering |
+| Current objective and proof priorities | `GOAL.md`, the shared proof handoff, and the current user’s steering |
 | Exact written statement and prerequisites | Original source maps plus `docs/successor_registry.json`; retrieve the hash-checked text with `python tools/proof_index.py --show ID` |
 | What has actually been checked | `docs/workbench_ledger.json`, actual Lean types and axiom/build transcripts |
 | Statement fidelity and remaining obligations | `docs/proof_reviews.json`, `docs/contract_scope.json`, `docs/CONTRACTS.md` |
 | Resume point and attempted approaches | `autonomy/STATE.md` and the task’s recorded evidence |
 
-The immutable campaign baseline records the earlier 145 named theorems and 90 source records. The research-calculus extension adds new checked results; read the current generated counts rather than perpetuating the baseline. Neither inventory is a quota or completion criterion. `docs/formalization_ledger.json` and the original manifest remain historical source artifacts. Preserve all manifest-covered bytes; add successor proofs and corrected contracts separately.
+The campaign baseline records 145 named theorems and 90 source records at that checkpoint. The generated mathematical index reports current coverage. The original manifest and `docs/formalization_ledger.json` preserve the supplied evidence. Keep all manifest-covered bytes intact and register corrected source contracts as successors. [Fixed baseline](autonomy/baseline.json) · [Current coverage](docs/CONTRACTS.md)
 
 ## Research standard
+
+Keep live coverage totals in the generated mathematical index. Date or pin historical inventories. When a result changes an open obligation, update its existing scope and handoff entry.
 
 - Establish the requested mathematical statement under its exact hypotheses. Preserve quantifiers, zero cases, correlations, chronology, coefficient rings and distinctions between a finite instance and a universal theorem.
 - No `sorry`, `admit`, `sorryAx`, custom axioms, unverifiable native oracles, or silent weakening. Check actual elaborated types, dependencies and axioms. A compilation pass does not by itself establish fidelity to the source contract.

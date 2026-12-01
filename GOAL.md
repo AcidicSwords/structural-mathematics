@@ -1,72 +1,37 @@
-# Structural Mathematics formalization
+# Structural Mathematics · formalization roadmap
 
-The primary objective is a Lean formalization of the original mathematics and its registered extensions. For each source claim, establish the hypotheses under which it holds, the consequences that follow, and a counterexample when a proposed extension fails. The mathematical index records the proved statement and the remaining scope for each of the 95 source records. [Mathematical index](docs/CONTRACTS.md) · [Definitions](docs/DEFINITIONS.md)
+The goal is to establish exactly which claims in the preserved manuscripts and their registered successors follow from which hypotheses. For a true claim, connect the original definitions to the Lean theorem and its consequences. For a false claim, exhibit the failing input and identify the strongest repaired statement the proof supports. The mathematical index records the current scope of every source record. [Mathematical index](docs/CONTRACTS.md) · [Definitions](docs/DEFINITIONS.md) · [Proof history and corrections](docs/PROOF_HISTORY.md)
 
-The operator and observation compiler is a completed application of these theorems. Its campaign brief and acceptance criteria are preserved below. Current work follows the remaining source claims. [Compiler release](docs/COMPILER_RELEASE.md) · [Mathematical checkpoints](autonomy/STATE.md)
+## Where to resume
 
-## Original compiler campaign brief
+Use `research/operator-observation` for verified proofs. The shared handoff records the last verified commit, active topics and the first outstanding implication. Both immediate records use SC.01 and can proceed independently on separate branches from the same verified base. [Shared proof handoff](https://github.com/AcidicSwords/structural-mathematics/blob/research/proof-continuation/autonomy/STATE.md) · [Verified checkpoints](autonomy/STATE.md)
 
-Open this repository as the Codex project, select the available Astra model, and activate a Goal with the following objective. The text is short enough for the documented 4,000-character Goal limit. The longer operating instructions remain in repository files.
+| Record | Starting mathematics | Next result |
+| --- | --- | --- |
+| SC.06, simultaneous integral envelope | SC.01 supplies the local finite lattice horizon. | Express each actual word row in a basis of the short integer lattice. Show that integrality of those coordinates at every prime gives integer coordinates. Prove the four characterizations. When they hold, identify the least common denominator as the lcm of the reduced entry denominators of words of length below the dimension. Include dimension zero. [Source](research/spectral_certificates/math/THEORY.md?plain=1#L97-L107) |
+| SC.07, observable rate and intercept | SC.01 and SC.02 control the matrix-word bounds. | In a minimal reachable and observable realization of rank $r>0$, choose bases of actual prefix rows and suffix columns. Transfer boundedness of the normalized scalar observations to every normalized matrix entry. At an admitted rational weight, prove that a word of length at most $r-1$ attains the least scalar intercept. Handle the zero series separately. [Source](research/spectral_certificates/math/THEORY.md?plain=1#L108-L117) |
 
-~~~text
-/goal Develop and use the checked research calculus in math/RESEARCH_CALCULUS.md to complete the research-and-compiler campaign in GOAL.md. Follow AGENTS.override.md and AUTONOMY.md. Use autonomy/tasks.json for dependencies and autonomy/STATE.md for continuation. Start with python tools/research.py check and python tools/research.py next, then do substantive work without routine confirmations. Compile targets into explicit conditions, retain source and witness correlations, propose and test missing lemmas, construct exact breakers, and check actual Lean statements. Keep candidate rules separate from certified consequences. After each verified result, admit only its justified capability, update affected conditional boundaries and evidence, and continue. Build the real-corpus admission bridge, proof-producing macro generation, verified planning/replay, and the operator/observation compiler. Delegate independent work when supported. Preserve the original release, exact hypotheses and verification standard. Do not declare success from documentation, theorem counts or closed task labels. Require the campaign's implemented system and current acceptance evidence. If blocked, record distinct failed approaches and advance another justified prerequisite or independent required task. Respect pauses, permissions and budgets; leave an exact resume checkpoint at any interruption without claiming completion.
-~~~
+## From these proofs to the rest of the corpus
 
-This file does not activate a Goal by itself. Goals are persisted thread objectives controlled by Codex; repository files supply the durable research contract and checkpoints. In supported Codex surfaces, use /goal to inspect the objective and /goal pause, /goal resume, or /goal clear to control it. Select Astra before starting the Goal and use the product's status/model controls to confirm the active model.
+The following are routes through the registered mathematics. A contributor can take an independent route when another is occupied or a proof is blocked. Each index entry supplies its precise remaining scope. The source dependency table distinguishes written prerequisites, extensions and other relationships. The active dependency table also records actual Lean references. [Source dependencies](docs/dependencies.tsv) · [Active dependencies](docs/workbench_dependencies.tsv)
 
-References: [Using Goals in Codex](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex), [developer commands](https://learn.chatgpt.com/docs/developer-commands), and [repository instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md). These product references establish the launch behavior; they are not mathematical authority.
+| Area | How to advance |
+| --- | --- |
+| Spectral certificates and reconstruction | After SC.07, combine it with SC.03 for the actual observable witness and repetition window in SC.08. SC.09 can proceed from SC.02 and SC.03 by deriving its comparison inequalities from the perturbed matrices. Revisit the acquisition and complexity clauses of the RR records even where the principal mathematical results are checked. SC.10 identifies research questions. [SC](docs/CONTRACTS.md#sc) · [RR](docs/CONTRACTS.md#rr) |
+| Switching uncertainty and global geometry | Derive the sharp unrestricted threshold in RS.04 from RS.01 and SC.01–02, then address RS.05. For the geometry, OR.02 must establish reconstruction and termination from OR.01. OR.03 then requires an independent certificate for the complete region under its listed spectral prerequisites. [RS](docs/CONTRACTS.md#rs) · [OR](docs/CONTRACTS.md#or) |
+| Operator interfaces and compression | Use FI.01, RR.01 and SC.01 for finite return acquisition in FI.02. It feeds the error-count and finite-budget results in FI.03–04. On the separate compression route, prove the general precision and lifting conditions in OC.04 before using them for OC.05. The existing binary example remains a finite instance. [FI](docs/CONTRACTS.md#fi) · [OC](docs/CONTRACTS.md#oc) |
+| Implicit geometry and singular systems | Use the checked positive-flow results for IG.05, then address both directions of the complexity claim in IG.06. For the historical GS records, read the associated AU counterexample or qualification first. Track the reconstructed AC and PS sources under their own provenance. [IG](docs/CONTRACTS.md#ig) · [GS](docs/CONTRACTS.md#gs) · [AU](docs/CONTRACTS.md#au) · [AC](docs/CONTRACTS.md#ac) · [PS](docs/CONTRACTS.md#ps) |
+| Contextual observation and research calculus | The released compiler exercises CO and RC on supported finite inputs. Review the remaining clauses of each source record separately, including the scope of plan prices in RC.04. A finite replay establishes exactly the submitted instance. [CO](docs/CONTRACTS.md#co) · [RC](docs/CONTRACTS.md#rc) · [Compiler release](docs/COMPILER_RELEASE.md) |
 
-## Compiler campaign outcome
+## How to close an obligation
 
-Build a research system that uses the project's own consequence and observation mathematics to organize its next discoveries, then apply it to the verified operator and observation compiler. The checked foundation and its explicit limits are in [math/RESEARCH_CALCULUS.md](math/RESEARCH_CALCULUS.md). A target has conditional supports; newly established conditions update them; proved macro rules can be retained and reused; genuinely new theorem rules require sound admission and may require refining an old representation.
+1. **Read the record.** Run `python -X utf8 tools/proof_index.py --show ID`. Identify the precise carrier, quantifiers, zero cases, shared witnesses and conclusion. Compare the source to the existing Lean types and the record's remaining-scope text.
+2. **Prove the missing implication.** Build the relevant module while developing the proof. For a failure, retain an exact counterexample, state which implication it refutes, and trace the effect on downstream claims. For an algorithmic claim, distinguish existence, construction, replay soundness and the stated cost model.
+3. **Verify and integrate.** Review the elaborated theorem, its axioms and its connection to the source data. Run the full workbench checks at the integration checkpoint. Update the existing statement review, affected scopes and generated index. [Workbench procedure](WORKBENCH.md#extend-the-workbench) · [Statement reviews](docs/proof_reviews.json) · [Remaining scopes](docs/contract_scope.json)
+4. **Hand off the next implication.** Push the topic branch and record the base and resulting commit or pull request, theorem with hypotheses, checks run and first open implication. Recheck each affected dependent record and update this roadmap when a listed starting point or prerequisite changes. Keep independent work on separate topic branches. [Shared handoff](https://github.com/AcidicSwords/structural-mathematics/blob/research/proof-continuation/autonomy/STATE.md)
 
-Complete the missing bridge from actual reviewed Lean declarations and source contracts to concrete admitted rules. Implement proof-producing macro generation and a checked planning/replay interface. Metadata labels and theorem-name similarity cannot establish that bridge. A candidate lemma is an unresolved research question until its proof and exact instantiation are checked.
+For a corpus-wide completion review, visit every entry, including those marked **Principal statement checked**. Account for each construction, converse, implementation claim and complexity bound in its remaining-scope text. Record a correction or an explicitly open research question wherever the source requires one. Theorem counts and a completed compiler queue measure different things from whole-record coverage. [Coverage and exact theorem types](docs/workbench_ledger.json)
 
-The application outcome remains a mathematically specified, executable compiler for finite operator families and protected linear observations in the supported arithmetic domains. It must acquire a sufficient observable representation, emit exact source-bound certificates, and connect those certificates to checked Lean soundness results. Its output must preserve the future-observation and shared-probe contracts at the claimed precision.
+## Completed compiler campaign
 
-Start with finitely encoded exact input data, such as integer matrices or rational matrices integral at a specified prime. General claims about arbitrary real or noncomputably presented p-adic coefficients require a separate input and computability contract. A Python finite instance, a successful benchmark, and a universal Lean theorem are separate evidence channels.
-
-The campaign's required task IDs and dependencies are in autonomy/tasks.json. The initial campaign included these obligations.
-
-- The checked conditional-rule kernel, support/contextual boundary theorems, and finite planning reference already established in this update.
-- Actual corpus admission, proof-producing macro generation, and a Lean-linked replay and optimality proof.
-- Acquisition of the finite observable lattice, actual tagged generators, and compatible operator actions.
-- The precision quotient and Smith cardinality theorem for their stated domains.
-- The factored-test/rank bridge, intrinsic normalized directions, residue lifting, and justified finite probe compression.
-- An exact reference constructor, certificate format, and source-bound checker with a soundness bridge.
-- Integration, adversarial replay, lifecycle measurements, and a final statement/evidence audit.
-
-The broader remaining programme is preserved in docs/contract_scope.json and the queue's optional frontier tasks. The default scheduler selects required tasks and their transitive prerequisites; optional frontier work is available for explicit selection or incorporation as a justified prerequisite. Split tasks and add necessary supporting obligations autonomously. Keep the campaign outcome and acceptance standard fixed; expanding the queue is not permission to substitute a weaker target.
-
-## What counts as progress
-
-Progress changes the mathematical or executable state of the project. Examples include a proved missing implication, a checked counterexample exposing a false premise, an acquired actual witness, a source-bound certificate and soundness argument, or a measured implementation whose exact contract is preserved.
-
-A counterexample is valuable progress. It does not make the original theorem true or discharge a dependent task. Record the refuted statement and inputs, invalidate affected assumptions, and formulate an explicit repaired or restricted successor contract. Continue work whose premises remain justified. If the requested compiler contract itself is impossible, supply the exact obstruction and strongest justified alternative, and report the original campaign as blocked rather than silently completed.
-
-Keep failed approaches and negative performance results. Repeatedly rephrasing the same conjecture, adding unsupported claim IDs, or making a proof compile after weakening its statement is not progress.
-
-## Acceptance
-
-Completion requires all of the following, with evidence current for the delivered source:
-
-1. Every required task satisfies its actual acceptance criteria. The queue's dependency and evidence checks pass.
-2. The research layer consumes actual source-bound theorem interfaces, emits replayable derived capabilities, and uses them on the operator campaign. It preserves witness identity and conditional status. It measures reuse and search cost against a declared baseline; a finite reference fixture alone is insufficient.
-3. The compiler consumes explicit supported source inputs and emits the promised representation and certificates. Its input, output, refusal, and unsupported cases are documented.
-4. The relevant general Lean statements express the intended soundness, precision, correlation, and minimality claims under their actual hypotheses. Each has a statement review, declaration mapping, actual type, permitted axiom report, and successful build/kernel evidence.
-5. Exact positive fixtures and meaningful invalid/counterexample fixtures exercise the complete path from source through construction and checking. A fixture proof is never promoted to a universal checker theorem.
-6. Lifecycle measurements separate construction, verification, repeated use, edits, representation/bit size, and failures. An expected gain need not materialize; reporting an honest loss is part of the evaluation.
-7. The full workbench verification gate passes on the integrated candidate. Original release bytes remain intact. The active ledgers and documentation agree with the source.
-8. The final audit identifies what was proved, what was refuted, what remains conditional, and which broader obligations remain outside this campaign. A reproducible local commit or reviewable patch captures the result.
-
-The queue tool is a provenance and scheduling aid. Its acceptance of a record is not a substitute for mathematical statement review or execution of the existing proof checks.
-
-## Authority and continuation
-
-The user has requested autonomous research and implementation within this project. Routine local investigation, reversible edits, targeted dependency setup within the project, exact experiments, proof attempts, documentation, tests, branches, and local commits do not require a new conversational confirmation at every step.
-
-Use the session's actual authorization for remote branch publication, draft pull requests, external communication, paid resources, or changes outside the project. A repository prompt cannot override tool permissions or create account access. Lack of publication access does not stop useful local research: keep a concrete verified patch ready.
-
-Work on an isolated research branch or checkout and preserve unrelated user edits. Subagents may work on independent mathematical obligations, counterexample searches, implementation, or review when that capability is available. Give each writer clear file ownership, and integrate their results through the same proof and evidence gates.
-
-Do not end the campaign after the first successful subtask. Continue while a required task or a necessary supporting step can be advanced within the active Goal and available resources. If a task is blocked, record its blocker and choose another eligible task. If all productive authorized paths are blocked, identify what would unblock them and leave the exact next command or proof obligation in autonomy/STATE.md. A budget limit or user pause means incomplete work with a checkpoint, not success.
+The operator and observation compiler is a completed application for finite rational inputs integral at the specified prime. Its records retain the required proofs, executable replay, negative cases and measured workloads. The original campaign brief and acceptance criteria remain available at their published baseline. [Compiler goal and acceptance criteria](https://github.com/AcidicSwords/structural-mathematics/blob/92c5680ffe010ec4654631b7dacca86b510c63b1/GOAL.md) · [Completed task records](autonomy/records) · [Operating protocol](AUTONOMY.md)

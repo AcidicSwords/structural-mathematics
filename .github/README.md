@@ -1,30 +1,27 @@
 # Structural Mathematics
 
-This repository contains the preserved research handoff and a machine-checked Lean 4 workbench with **197 named theorems**: 193 library theorems and four finite certificate proofs. The latest extension adds **52 theorems** giving a conditional research calculus: sound rules, conservative macros, exact remaining-condition boundaries, finite saturation, contextual reuse, and explicit transfer conditions.
+How much of a matrix system do we need to observe to know what it can do after every finite sequence of actions? This project formalizes questions like this in Lean 4. It brings together results on matrix products, arithmetic observations, reconstruction and implicit polynomial systems. The mathematical index pairs each written claim with its hypotheses, checked Lean declarations and open questions. Its totals come from the proof audit. [Read the mathematical index](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/CONTRACTS.md)
 
-**Start with [Conditional research and exact boundaries](../math/RESEARCH_CALCULUS.md).** RC.01–RC.05 connect the research process to the earlier [observation and operator structure](../math/OBSERVATION.md), CO.01–CO.05. Together they extend the 85 original records to a 95-record catalog. Exact source coverage, principal statements and remaining obligations are recorded in the [contract index](../docs/CONTRACTS.md). A finite symbolic planner is tested separately; actual corpus admission and a Lean-linked executable checker remain explicit work.
+## Two results you can follow
 
-**For autonomous development, start with [GOAL.md](../GOAL.md).** It contains the ready-to-paste Codex Goal: complete the research calculus's real-corpus and generation bridges, then use them on the verified operator and observation compiler. The [research protocol](../AUTONOMY.md), [dependency queue](../autonomy/tasks.json), and [continuation checkpoint](../autonomy/STATE.md) let an agent select useful work, preserve failed approaches, validate results, and continue. The abstract foundation does not complete that engineering campaign.
+- **Future observations modulo eight.** In the four-coordinate example, two states agree on the protected output after every action word exactly when their $x$ and $4y$ coordinates agree modulo eight. This gives 16 observable classes among 4,096 states. Lean checks the matrices and witnesses read from the example. [Source, theorem and replay](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/RESEARCH_CORPUS.md)
+- **One spectral chart for every prime.** For a finite family of square rational matrices, a finite chart of integer trace gcds characterizes the admissible real weights at each prime. For each nonzero gcd and each prime, an actual word with the prescribed letter counts has an integer trace with the same valuation as that gcd. In one example the traces are exactly 6 and 10, so a word attains the required valuation even though no word has trace 2. [Definitions and formula](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/DEFINITIONS.md#one-integer-chart-for-every-prime) · [Lean proof](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/formal/SpectralCertificates/PrimeChart.lean)
 
-| To find | Open |
-|---|---|
-| Setup, verification commands and results | [Workbench](../WORKBENCH.md) |
-| Autonomous research objective and operating instructions | [Goal](../GOAL.md), [active instructions](../AGENTS.override.md), and [protocol](../AUTONOMY.md) |
-| Next task, dependencies and resume state | [Task queue](../autonomy/tasks.json) and [checkpoint](../autonomy/STATE.md) |
-| Current theorem development and its scope | [Research calculus](../math/RESEARCH_CALCULUS.md), [observation note](../math/OBSERVATION.md), and [successor registry](../docs/successor_registry.json) |
-| Definitions, hypotheses and quantifiers | [Definitions](../docs/DEFINITIONS.md) |
-| Proofs, implications and counterexamples | [Proof history](../docs/PROOF_HISTORY.md) |
-| Every audited declaration and actual Lean type | [Proof ledger](../docs/workbench_ledger.json) |
-| Source-specific remaining work | [Contract index](../docs/CONTRACTS.md) and [roadmap](../ROADMAP.md) |
-| Original files and their provenance | [Handoff edition](https://github.com/AcidicSwords/structural-mathematics/tree/handoff-2026-11-30) |
-| Cross-platform verification | [GitHub Actions](https://github.com/AcidicSwords/structural-mathematics/actions/workflows/check.yml) |
+## Work with the repository
 
-The active Lean package is in `formal/`. With its Python requirements installed and Git and elan on the path, run the complete active check from the repository root.
+| To | Start here |
+| --- | --- |
+| Build the pinned workbench or reproduce the checks | [Setup and verification](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/WORKBENCH.md) |
+| Run an observation or rectangular operator example | [Verified compiler](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/COMPILER.md) |
+| Inspect a definition, an exact theorem type or a corrected claim | [Definitions](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/DEFINITIONS.md) · [Proof ledger](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/workbench_ledger.json) · [Proof history](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/PROOF_HISTORY.md) |
+| Follow the path through the source families | [Formalization roadmap](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/GOAL.md) |
+| Continue a proof or hand it to another agent | [Shared handoff and open proofs](https://github.com/AcidicSwords/structural-mathematics/blob/research/proof-continuation/autonomy/STATE.md) |
+
+The default branch, `main`, preserves an earlier workbench checkpoint. For the verified mathematical sources, clone the research branch. From an existing clone, use `git fetch origin` and `git switch research/operator-observation`.
 
 ```sh
-python tools/check_workbench.py --regressions --log-dir check-logs
+git clone --branch research/operator-observation https://github.com/AcidicSwords/structural-mathematics.git
+cd structural-mathematics
 ```
 
-The checker builds the proofs, audits their axioms, replays the finite Lean certificate, and compares the independently recomputed observation example with its retained output. With `--regressions`, it also runs the reference suites and deliberate certificate rejection tests. The GitHub workflow runs this same command on Ubuntu.
-
-The original edition's README, instructions and formalization ledger are preserved historical artifacts, including their original uncompiled status. Current proof status is maintained in this front page, the workbench and its generated proof ledger. The original source manifest remains unchanged.
+The root README, the README under `formal/`, and the individual research editions describe the original distribution as it was delivered. Its 166 manifest-covered files are preserved for comparison. [Original handoff](https://github.com/AcidicSwords/structural-mathematics/tree/handoff-2026-11-30)
