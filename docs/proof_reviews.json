@@ -714,6 +714,26 @@
       "examples_and_checks": [
         "formal/SpectralCertificates/SpectralEnvelope.lean"
       ]
+    },
+    "SupportingNormal": {
+      "coverage": "Obtains a supporting normal using two exact values and proves the independent finite certificate on the given source. The four-state family distinguishes a primitive count from an attaining word.",
+      "boundaries": "The two-query result assumes the family is live and the input weights are rational. The supporting inequality itself applies across all real queries. The explicit bit bound concerns the perturbation representation.",
+      "implementation": [
+        "formal/SpectralCertificates/SupportingNormal.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/SupportingNormal.lean"
+      ]
+    },
+    "CriticalRecovery": {
+      "coverage": "Recovers the actual rational source endpoint from an entrywise initial bound, exact midpoint membership decisions, and a bounded-denominator conclusion with a sharp checked numerical example.",
+      "boundaries": "The mathematical nearest-rational characterization covers any exact implementation. The verified reconstruction scans denominators and carries no logarithmic-in-M runtime claim.",
+      "implementation": [
+        "formal/SpectralCertificates/CriticalRecovery.lean"
+      ],
+      "examples_and_checks": [
+        "formal/SpectralCertificates/CriticalRecovery.lean"
+      ]
     }
   },
   "theorems": {
@@ -6623,6 +6643,216 @@
         "SC.02"
       ],
       "statement": "At any prime the short spectral system is empty exactly when every length-d word in the original family vanishes."
+    },
+    "SpectralCertificates.SupportingNormal.certify_shift": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "A true upper bound at a proposed shift and an observed source word attaining that same value certify it as the least real shift."
+    },
+    "SpectralCertificates.SupportingNormal.supporting_word": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "An actual maximizing word gives a linear inequality valid throughout the admitted region, tight at the uniformly shifted boundary and separating any query of positive excess."
+    },
+    "SpectralCertificates.SupportingNormal.value_gap": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "At a rational query with common denominator D, distinct values of contributing word forms differ by at least the reciprocal of (Dd³)²."
+    },
+    "SpectralCertificates.SupportingNormal.perturbation_selects": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "An active word of a sufficiently small nonnegative perturbation was active at the original rational query, and its slope times the perturbation is exactly the change in excess."
+    },
+    "SpectralCertificates.SupportingNormal.two_value_normal": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "From the original and perturbed excess at the prescribed radius, integer digit extraction recovers the normalized count of one source word attaining both maxima in every coordinate."
+    },
+    "SpectralCertificates.SupportingNormal.largest_active_normal": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "Among pieces tied at the original query, a maximizing word of the prescribed perturbation has the largest slope in lexicographic letter order."
+    },
+    "SpectralCertificates.SupportingNormal.perturbation_coordinate": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "The perturbation applied to input coordinate i is exactly the radius divided by the base to the power i+1 in manuscript order."
+    },
+    "SpectralCertificates.SupportingNormal.checked_basis_admits": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "The submitted tagged rows, their scales, the unit-row containment check and the one-letter invariance inequalities imply admission of the original family on all words."
+    },
+    "SpectralCertificates.SupportingNormal.checked_critical_certificate": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "A finite tagged basis of the original matrices and spectral equality on the submitted actual short word prove the true least uniform shift and its admission verdict."
+    },
+    "SpectralCertificates.SupportingNormal.perturbation_bit_bounds": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "The common slope denominator divides H! and the denominator of all prescribed perturbation coordinates has the stated polynomial width in binary input widths and the dimension and alphabet size."
+    },
+    "SpectralCertificates.SupportingNormal.PrimitiveCounts.word_products": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "For the four-state family the chronological word AABB is the first coordinate projection, while AB and BA each have square zero."
+    },
+    "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_data": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "The word AABB contributes its actual nonzero characteristic coefficient and has counts (2,2) and normalized slope (1/2,1/2)."
+    },
+    "SpectralCertificates.SupportingNormal.PrimitiveCounts.zero_admitted": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "Zero weight is admitted at every prime by the integral four-state example."
+    },
+    "SpectralCertificates.SupportingNormal.PrimitiveCounts.candidate_attains": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "At every prime AABB attains the actual zero query excess with value zero."
+    },
+    "SpectralCertificates.SupportingNormal.PrimitiveCounts.primitive_failure": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "Every word with counts (1,1) in the example is one of two square-zero products and all of its nonleading characteristic coefficients vanish."
+    },
+    "SpectralCertificates.SupportingNormal.PrimitiveCounts.surviving_normal": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "Every contributing word in the four-state example has equal letter counts and exactly the same normalized slope (1/2,1/2)."
+    },
+    "SpectralCertificates.SupportingNormal.PrimitiveCounts.cycle_excess": {
+      "module": "SupportingNormal",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "For every real query the excess of the four-state family is the mean of the two input weights, attained by AABB, and the source region is q₀+q₁≤0."
+    },
+    "SpectralCertificates.CriticalRecovery.bisection_bracket": {
+      "module": "CriticalRecovery",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "A midpoint membership oracle for a closed upper ray preserves the rejected-lower and accepted-upper interval through every bisection and divides its width by 2 at each step."
+    },
+    "SpectralCertificates.CriticalRecovery.denominator_spacing": {
+      "module": "CriticalRecovery",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "Distinct reduced rationals of denominators at most M are separated by at least 1/M²."
+    },
+    "SpectralCertificates.CriticalRecovery.midpoint_recovery": {
+      "module": "CriticalRecovery",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "For a sufficiently narrow half-open bracket the rational endpoint is within 1/(4M²) of its midpoint and is the unique nearest candidate of denominator at most M."
+    },
+    "SpectralCertificates.CriticalRecovery.smallest_denominator_tie": {
+      "module": "CriticalRecovery",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "Outside the strict precision condition, the midpoint 1/2 has a genuine nearest-candidate tie at denominator cap one."
+    },
+    "SpectralCertificates.CriticalRecovery.source_membership": {
+      "module": "CriticalRecovery",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "The finite test on the actual source characteristic coefficients accepts a rational shift exactly when the original family admits it, including jointly nilpotent inputs."
+    },
+    "SpectralCertificates.CriticalRecovery.initial_upper_admitted": {
+      "module": "CriticalRecovery",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "The largest letter weight minus the valuation of a nonzero original entry is an admitted starting upper bound whenever such an entry exists."
+    },
+    "SpectralCertificates.CriticalRecovery.recover_exact": {
+      "module": "CriticalRecovery",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "The executable denominator scan returns exactly the supplied endpoint if the half-open bracket is sufficiently narrow and its denominator fits the budget."
+    },
+    "SpectralCertificates.CriticalRecovery.precision_at_step": {
+      "module": "CriticalRecovery",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "The explicitly chosen base-two logarithmic number of midpoint iterations after downward doubling achieves the prescribed strict rational recovery precision."
+    },
+    "SpectralCertificates.CriticalRecovery.short_word_rejection": {
+      "module": "CriticalRecovery",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "A violated actual short-word coefficient inequality rejects shifts below its rational threshold, supplying a lower obstruction for bracketing."
+    },
+    "SpectralCertificates.CriticalRecovery.source_critical_recovery": {
+      "module": "CriticalRecovery",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "For every live rational matrix input, downward doubling brackets the finite source endpoint. Membership bisection and bounded-denominator reconstruction then return the genuine critical shift."
+    },
+    "SpectralCertificates.CriticalRecovery.rational_query": {
+      "module": "CriticalRecovery",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "The common denominator from the submitted rational weights is positive and its signed numerators give the same admitted-shift decisions on the original real vector."
+    },
+    "SpectralCertificates.CriticalRecovery.nearest_iff_endpoint": {
+      "module": "CriticalRecovery",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "A bounded-denominator result minimizes the midpoint distance exactly when it equals the unique critical endpoint in the sufficiently narrow bracket."
+    },
+    "SpectralCertificates.CriticalRecovery.sharp_source_replay": {
+      "module": "CriticalRecovery",
+      "contracts": [
+        "SC.03"
+      ],
+      "statement": "The original two-dimensional example at p=2 with thirds recovers exactly −1/6 in its checked half-open bracket. A denominator cap of five fails and the exact endpoint is admitted."
     }
   }
 }
