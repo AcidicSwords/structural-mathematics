@@ -758,6 +758,43 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.RankOneGraph.rank_two_cancellation
 #print axioms SpectralCertificates.RankOneGraph.rank_two_cancellation
 
+#check SpectralCertificates.HomogeneousOracle.direction_grid
+#print axioms SpectralCertificates.HomogeneousOracle.direction_grid
+#check SpectralCertificates.HomogeneousOracle.directional_gap
+#print axioms SpectralCertificates.HomogeneousOracle.directional_gap
+#check SpectralCertificates.HomogeneousOracle.perturbation_margin
+#print axioms SpectralCertificates.HomogeneousOracle.perturbation_margin
+#check SpectralCertificates.HomogeneousOracle.piece_perspective
+#print axioms SpectralCertificates.HomogeneousOracle.piece_perspective
+#check SpectralCertificates.HomogeneousOracle.positive_active
+#print axioms SpectralCertificates.HomogeneousOracle.positive_active
+#check SpectralCertificates.HomogeneousOracle.positive_value
+#print axioms SpectralCertificates.HomogeneousOracle.positive_value
+#check SpectralCertificates.HomogeneousOracle.at_infinity
+#print axioms SpectralCertificates.HomogeneousOracle.at_infinity
+#check SpectralCertificates.HomogeneousOracle.homogeneous_oracle
+#print axioms SpectralCertificates.HomogeneousOracle.homogeneous_oracle
+#check SpectralCertificates.HomogeneousOracle.compact_coordinates
+#print axioms SpectralCertificates.HomogeneousOracle.compact_coordinates
+#check SpectralCertificates.HomogeneousOracle.compact_determines_global
+#print axioms SpectralCertificates.HomogeneousOracle.compact_determines_global
+#check SpectralCertificates.HomogeneousOracle.continuous_real_value
+#print axioms SpectralCertificates.HomogeneousOracle.continuous_real_value
+#check SpectralCertificates.HomogeneousOracle.real_box_determined
+#print axioms SpectralCertificates.HomogeneousOracle.real_box_determined
+#check SpectralCertificates.HomogeneousOracle.global_determines_homogeneous
+#print axioms SpectralCertificates.HomogeneousOracle.global_determines_homogeneous
+#check SpectralCertificates.HomogeneousOracle.essential_iff_real
+#print axioms SpectralCertificates.HomogeneousOracle.essential_iff_real
+#check SpectralCertificates.HomogeneousOracle.large_scale_counterexample
+#print axioms SpectralCertificates.HomogeneousOracle.large_scale_counterexample
+#check SpectralCertificates.HomogeneousOracle.active_nonessential
+#print axioms SpectralCertificates.HomogeneousOracle.active_nonessential
+#check SpectralCertificates.HomogeneousOracle.word_family_bounds
+#print axioms SpectralCertificates.HomogeneousOracle.word_family_bounds
+#check SpectralCertificates.HomogeneousOracle.word_oracle
+#print axioms SpectralCertificates.HomogeneousOracle.word_oracle
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

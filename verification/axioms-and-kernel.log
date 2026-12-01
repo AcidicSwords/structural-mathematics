@@ -2551,7 +2551,157 @@ SpectralCertificates.RankOneGraph.rank_two_cancellation :
           ∀ (v : AddValuation ℚ (WithTop ℚ)),
             SpectralCertificates.Switching.entryOrder v X = 0 ∧ SpectralCertificates.Switching.entryOrder v (X * X) = ⊤
 'SpectralCertificates.RankOneGraph.rank_two_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kernel replay passed for 1969 project declarations over the pinned Mathlib.
+SpectralCertificates.HomogeneousOracle.direction_grid {s : ℕ} (H : ℕ) (a x : Fin s → ℚ)
+  (h : SpectralCertificates.HomogeneousOracle.denominator a ≤ H) :
+  ∃ z, SpectralCertificates.HomogeneousOracle.grid H x * SpectralCertificates.HomogeneousOracle.direction a x = ↑z
+'SpectralCertificates.HomogeneousOracle.direction_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HomogeneousOracle.directional_gap {s : ℕ} (H : ℕ) (a c x : Fin s → ℚ)
+  (ha : SpectralCertificates.HomogeneousOracle.denominator a ≤ H)
+  (hc : SpectralCertificates.HomogeneousOracle.denominator c ≤ H)
+  (hlt : SpectralCertificates.HomogeneousOracle.direction a x < SpectralCertificates.HomogeneousOracle.direction c x) :
+  1 / SpectralCertificates.HomogeneousOracle.grid H x ≤
+    SpectralCertificates.HomogeneousOracle.direction c x - SpectralCertificates.HomogeneousOracle.direction a x
+'SpectralCertificates.HomogeneousOracle.directional_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HomogeneousOracle.perturbation_margin {s : ℕ} (H : ℕ) {B : ℚ} (hB : 0 ≤ B) (x : Fin s → ℚ) :
+  0 < SpectralCertificates.HomogeneousOracle.epsilon H B x ∧
+    2 * B * SpectralCertificates.HomogeneousOracle.epsilon H B x < 1 / SpectralCertificates.HomogeneousOracle.grid H x
+'SpectralCertificates.HomogeneousOracle.perturbation_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HomogeneousOracle.piece_perspective {s : ℕ} (p : SpectralCertificates.HomogeneousOracle.Piece s)
+  (x : Fin s → ℚ) {t : ℚ} (ht : t ≠ 0) :
+  SpectralCertificates.HomogeneousOracle.score p x t =
+    t * SpectralCertificates.HomogeneousOracle.score p (fun i => x i / t) 1
+'SpectralCertificates.HomogeneousOracle.piece_perspective' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HomogeneousOracle.positive_active {s : ℕ}
+  (F : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (p : SpectralCertificates.HomogeneousOracle.Piece s)
+  (x : Fin s → ℚ) {t : ℚ} (ht : 0 < t) :
+  SpectralCertificates.HomogeneousOracle.Active F p x t ↔
+    SpectralCertificates.HomogeneousOracle.Active F p (fun i => x i / t) 1
+'SpectralCertificates.HomogeneousOracle.positive_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HomogeneousOracle.positive_value {s : ℕ}
+  (F : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (hf : F.Nonempty) (x : Fin s → ℚ) {t : ℚ} (ht : 0 < t) :
+  SpectralCertificates.HomogeneousOracle.value F hf x t =
+    t * SpectralCertificates.HomogeneousOracle.value F hf (fun i => x i / t) 1
+'SpectralCertificates.HomogeneousOracle.positive_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HomogeneousOracle.at_infinity {s : ℕ} {F : Finset (SpectralCertificates.HomogeneousOracle.Piece s)}
+  {H : ℕ} {B : ℚ} (bounds : SpectralCertificates.HomogeneousOracle.Bounds F H B) (x : Fin s → ℚ)
+  (p : SpectralCertificates.HomogeneousOracle.Piece s)
+  (chosen :
+    SpectralCertificates.HomogeneousOracle.Active F p
+      (fun i => x i / SpectralCertificates.HomogeneousOracle.epsilon H B x) 1) :
+  SpectralCertificates.HomogeneousOracle.Active F p x 0
+'SpectralCertificates.HomogeneousOracle.at_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HomogeneousOracle.homogeneous_oracle {s : ℕ}
+  {F : Finset (SpectralCertificates.HomogeneousOracle.Piece s)} (hf : F.Nonempty) {H : ℕ} {B : ℚ}
+  (bounds : SpectralCertificates.HomogeneousOracle.Bounds F H B)
+  (oracle : SpectralCertificates.HomogeneousOracle.Oracle F) (x : Fin s → ℚ) {t : ℚ} (ht : 0 ≤ t) :
+  let p := oracle.select (SpectralCertificates.HomogeneousOracle.query H B x t);
+  SpectralCertificates.HomogeneousOracle.Active F p x t ∧
+    SpectralCertificates.HomogeneousOracle.Essential F p ∧
+      SpectralCertificates.HomogeneousOracle.value F hf x t = SpectralCertificates.HomogeneousOracle.score p x t
+'SpectralCertificates.HomogeneousOracle.homogeneous_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HomogeneousOracle.compact_coordinates {s : ℕ} (q : Fin s → ℚ) :
+  0 < SpectralCertificates.HomogeneousOracle.compactScale q ∧
+    SpectralCertificates.HomogeneousOracle.Box (fun i => SpectralCertificates.HomogeneousOracle.compactScale q * q i)
+        (SpectralCertificates.HomogeneousOracle.compactScale q) ∧
+      (fun i =>
+          SpectralCertificates.HomogeneousOracle.compactScale q * q i /
+            SpectralCertificates.HomogeneousOracle.compactScale q) =
+        q
+'SpectralCertificates.HomogeneousOracle.compact_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HomogeneousOracle.compact_determines_global {s : ℕ}
+  (F G : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (hf : F.Nonempty) (hg : G.Nonempty)
+  (same :
+    ∀ (x : Fin s → ℚ) (t : ℚ),
+      SpectralCertificates.HomogeneousOracle.Box x t →
+        SpectralCertificates.HomogeneousOracle.value F hf x t = SpectralCertificates.HomogeneousOracle.value G hg x t)
+  (q : Fin s → ℚ) :
+  SpectralCertificates.HomogeneousOracle.value F hf q 1 = SpectralCertificates.HomogeneousOracle.value G hg q 1
+'SpectralCertificates.HomogeneousOracle.compact_determines_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.HomogeneousOracle.continuous_real_value {s : ℕ}
+  (F : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (hf : F.Nonempty) :
+  Continuous (SpectralCertificates.HomogeneousOracle.realValue F hf)
+'SpectralCertificates.HomogeneousOracle.continuous_real_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.HomogeneousOracle.real_box_determined {s : ℕ}
+  (F G : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (hf : F.Nonempty) (hg : G.Nonempty)
+  (same :
+    ∀ (x : Fin s → ℚ) (t : ℚ),
+      SpectralCertificates.HomogeneousOracle.Box x t →
+        SpectralCertificates.HomogeneousOracle.value F hf x t = SpectralCertificates.HomogeneousOracle.value G hg x t)
+  (x : Fin s → ℝ) (t : ℝ) (hx : ∀ (i : Fin s), |x i| ≤ 1) (ht : 0 ≤ t) (ht' : t ≤ 1) :
+  SpectralCertificates.HomogeneousOracle.realValue F hf (x, t) =
+    SpectralCertificates.HomogeneousOracle.realValue G hg (x, t)
+'SpectralCertificates.HomogeneousOracle.real_box_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HomogeneousOracle.global_determines_homogeneous {s : ℕ}
+  (F G : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (hf : F.Nonempty) (hg : G.Nonempty)
+  (same :
+    ∀ (q : Fin s → ℚ),
+      SpectralCertificates.HomogeneousOracle.value F hf q 1 = SpectralCertificates.HomogeneousOracle.value G hg q 1)
+  (x : Fin s → ℝ) (t : ℝ) (ht : 0 ≤ t) :
+  SpectralCertificates.HomogeneousOracle.realValue F hf (x, t) =
+    SpectralCertificates.HomogeneousOracle.realValue G hg (x, t)
+'SpectralCertificates.HomogeneousOracle.global_determines_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.HomogeneousOracle.essential_iff_real {s : ℕ}
+  (F : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (p : SpectralCertificates.HomogeneousOracle.Piece s) :
+  SpectralCertificates.HomogeneousOracle.Essential F p ↔
+    ∃ x,
+      ∀ z ∈ F,
+        z ≠ p →
+          SpectralCertificates.HomogeneousOracle.realAffine z x < SpectralCertificates.HomogeneousOracle.realAffine p x
+'SpectralCertificates.HomogeneousOracle.essential_iff_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HomogeneousOracle.large_scale_counterexample :
+  let p := { slope := ![1, 0], intercept := 1 };
+  let z := { slope := ![0, 1], intercept := 0 };
+  let x := ![1 / 8, 0];
+  SpectralCertificates.HomogeneousOracle.Active {p, z} z x 1 ∧
+    ¬SpectralCertificates.HomogeneousOracle.Active {p, z} z x 0
+'SpectralCertificates.HomogeneousOracle.large_scale_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.HomogeneousOracle.active_nonessential :
+  let l := { slope := ![1, 0], intercept := 0 };
+  let r := { slope := ![0, 1], intercept := 0 };
+  let m := { slope := ![1 / 2, 1 / 2], intercept := 0 };
+  SpectralCertificates.HomogeneousOracle.Active {l, r, m} m (fun x => 0) 1 ∧
+    ¬SpectralCertificates.HomogeneousOracle.Essential {l, r, m} m
+'SpectralCertificates.HomogeneousOracle.active_nonessential' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HomogeneousOracle.word_family_bounds {s : ℕ} (W : Finset (List (Fin s))) (rate : List (Fin s) → ℚ)
+  {H : ℕ} {B : ℚ} (hB : 0 ≤ B) (hw : ∀ w ∈ W, 0 < w.length ∧ w.length ≤ H ∧ |rate w| ≤ B * ↑w.length) :
+  SpectralCertificates.HomogeneousOracle.Bounds (Finset.image (SpectralCertificates.HomogeneousOracle.wordPiece rate) W)
+    H B
+'SpectralCertificates.HomogeneousOracle.word_family_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.HomogeneousOracle.word_oracle {s : ℕ} (W : Finset (List (Fin s))) (hw0 : W.Nonempty)
+  (rate : List (Fin s) → ℚ) {H : ℕ} {B : ℚ} (hB : 0 ≤ B)
+  (bounds : ∀ w ∈ W, 0 < w.length ∧ w.length ≤ H ∧ |rate w| ≤ B * ↑w.length) (chooseWord : (Fin s → ℚ) → List (Fin s))
+  (checked :
+    ∀ (q : Fin s → ℚ),
+      chooseWord q ∈ W ∧
+        SpectralCertificates.HomogeneousOracle.Active
+            (Finset.image (SpectralCertificates.HomogeneousOracle.wordPiece rate) W)
+            (SpectralCertificates.HomogeneousOracle.wordPiece rate (chooseWord q)) q 1 ∧
+          SpectralCertificates.HomogeneousOracle.Essential
+            (Finset.image (SpectralCertificates.HomogeneousOracle.wordPiece rate) W)
+            (SpectralCertificates.HomogeneousOracle.wordPiece rate (chooseWord q)))
+  (x : Fin s → ℚ) {t : ℚ} (ht : 0 ≤ t) :
+  let w := chooseWord (SpectralCertificates.HomogeneousOracle.query H B x t);
+  w ∈ W ∧
+    SpectralCertificates.HomogeneousOracle.Active
+        (Finset.image (SpectralCertificates.HomogeneousOracle.wordPiece rate) W)
+        (SpectralCertificates.HomogeneousOracle.wordPiece rate w) x t ∧
+      SpectralCertificates.HomogeneousOracle.Essential
+          (Finset.image (SpectralCertificates.HomogeneousOracle.wordPiece rate) W)
+          (SpectralCertificates.HomogeneousOracle.wordPiece rate w) ∧
+        SpectralCertificates.HomogeneousOracle.value
+            (Finset.image (SpectralCertificates.HomogeneousOracle.wordPiece rate) W) ⋯ x t =
+          SpectralCertificates.HomogeneousOracle.direction (fun i => ↑(List.count i w) / ↑w.length) x -
+            rate w / ↑w.length * t
+'SpectralCertificates.HomogeneousOracle.word_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 2076 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.BoundedOrbitLattice.termO._@.SpectralCertificates.BoundedOrbitLattice._hyg.51 []
 project-deps SpectralCertificates.NormalizedDirections.termO._@.SpectralCertificates.NormalizedDirections._hyg.42 []
 project-deps SpectralCertificates.NormalizedDirections.termι._@.SpectralCertificates.NormalizedDirections._hyg.1148 []
@@ -2730,6 +2880,12 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
  SpectralCertificates.CorpusAdmission.instDecidableEqSource,
  SpectralCertificates.CorpusReplay.Request,
  SpectralCertificates.CorpusReplay.Request.mk]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.decEqPiece._@.SpectralCertificates.HomogeneousOracle._hyg.42 [_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.decEqPiece._proof_1._@.SpectralCertificates.HomogeneousOracle._hyg.42,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.decEqPiece._proof_2._@.SpectralCertificates.HomogeneousOracle._hyg.42,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.decEqPiece._proof_3._@.SpectralCertificates.HomogeneousOracle._hyg.42,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.decEqPiece.match_1._@.SpectralCertificates.HomogeneousOracle._hyg.42,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.mk]
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._@.SpectralCertificates.ResearchCalculus._hyg.34 [_private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_1._@.SpectralCertificates.ResearchCalculus._hyg.34,
  _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_2._@.SpectralCertificates.ResearchCalculus._hyg.34,
  _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_3._@.SpectralCertificates.ResearchCalculus._hyg.34,
@@ -3077,6 +3233,17 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
  SpectralCertificates.CorpusReplay.Request,
  SpectralCertificates.CorpusReplay.Request.casesOn,
  SpectralCertificates.CorpusReplay.Request.mk]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.decEqPiece._proof_1._@.SpectralCertificates.HomogeneousOracle._hyg.42 [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.mk]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.decEqPiece._proof_2._@.SpectralCertificates.HomogeneousOracle._hyg.42 [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.mk,
+ SpectralCertificates.HomogeneousOracle.Piece.noConfusion]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.decEqPiece._proof_3._@.SpectralCertificates.HomogeneousOracle._hyg.42 [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.mk,
+ SpectralCertificates.HomogeneousOracle.Piece.noConfusion]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.decEqPiece.match_1._@.SpectralCertificates.HomogeneousOracle._hyg.42 [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.casesOn,
+ SpectralCertificates.HomogeneousOracle.Piece.mk]
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_1._@.SpectralCertificates.ResearchCalculus._hyg.34 [SpectralCertificates.ResearchCalculus.Rule,
  SpectralCertificates.ResearchCalculus.Rule.mk]
 project-deps _private.SpectralCertificates.ResearchCalculus.0.SpectralCertificates.ResearchCalculus.decEqRule._proof_2._@.SpectralCertificates.ResearchCalculus._hyg.34 [SpectralCertificates.ResearchCalculus.Rule,
@@ -4812,6 +4979,180 @@ project-deps SpectralCertificates.Historical.restore_signed_cost [SpectralCertif
 project-deps SpectralCertificates.Historical.selectionCost []
 project-deps SpectralCertificates.Historical.signed_gap_invariant [SpectralCertificates.Historical.restore_signed_cost,
  SpectralCertificates.Historical.selectionCost]
+project-deps SpectralCertificates.HomogeneousOracle.Active [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.score]
+project-deps SpectralCertificates.HomogeneousOracle.Bounds [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Bounds.mk]
+project-deps SpectralCertificates.HomogeneousOracle.Box []
+project-deps SpectralCertificates.HomogeneousOracle.Essential [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.score]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle.mk]
+project-deps SpectralCertificates.HomogeneousOracle.Piece [SpectralCertificates.HomogeneousOracle.Piece.mk]
+project-deps SpectralCertificates.HomogeneousOracle.active_nonessential [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.instDecidableEqPiece,
+ SpectralCertificates.HomogeneousOracle.score,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.mk,
+ SpectralCertificates.HomogeneousOracle.Piece.slope,
+ SpectralCertificates.HomogeneousOracle.Piece.mk.injEq]
+project-deps SpectralCertificates.HomogeneousOracle.at_infinity [SpectralCertificates.gap_survives,
+ SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.direction,
+ SpectralCertificates.HomogeneousOracle.directional_gap,
+ SpectralCertificates.HomogeneousOracle.epsilon,
+ SpectralCertificates.HomogeneousOracle.grid,
+ SpectralCertificates.HomogeneousOracle.perturbation_margin,
+ SpectralCertificates.HomogeneousOracle.positive_active,
+ SpectralCertificates.HomogeneousOracle.score,
+ SpectralCertificates.HomogeneousOracle.Bounds.denominators,
+ SpectralCertificates.HomogeneousOracle.Bounds.intercepts,
+ SpectralCertificates.HomogeneousOracle.Bounds.nonnegative,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.common []
+project-deps SpectralCertificates.HomogeneousOracle.compactScale [_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.radii,
+ SpectralCertificates.HomogeneousOracle.compactScale._proof_4]
+project-deps SpectralCertificates.HomogeneousOracle.compact_coordinates [SpectralCertificates.HomogeneousOracle.Box,
+ SpectralCertificates.HomogeneousOracle.compactScale,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.radii,
+ SpectralCertificates.HomogeneousOracle.compactScale._proof_4]
+project-deps SpectralCertificates.HomogeneousOracle.compact_determines_global [SpectralCertificates.HomogeneousOracle.Box,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.compactScale,
+ SpectralCertificates.HomogeneousOracle.compact_coordinates,
+ SpectralCertificates.HomogeneousOracle.positive_value,
+ SpectralCertificates.HomogeneousOracle.value]
+project-deps SpectralCertificates.HomogeneousOracle.continuous_real_value [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.realValue,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.denominator []
+project-deps SpectralCertificates.HomogeneousOracle.direction []
+project-deps SpectralCertificates.HomogeneousOracle.direction_grid [SpectralCertificates.HomogeneousOracle.common,
+ SpectralCertificates.HomogeneousOracle.denominator,
+ SpectralCertificates.HomogeneousOracle.direction,
+ SpectralCertificates.HomogeneousOracle.grid,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clear_coordinate,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.denominator_pos]
+project-deps SpectralCertificates.HomogeneousOracle.directional_gap [SpectralCertificates.HomogeneousOracle.denominator,
+ SpectralCertificates.HomogeneousOracle.direction,
+ SpectralCertificates.HomogeneousOracle.direction_grid,
+ SpectralCertificates.HomogeneousOracle.grid,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.grid_pos,
+ SpectralCertificates.HomogeneousOracle.directional_gap._proof_4]
+project-deps SpectralCertificates.HomogeneousOracle.epsilon [SpectralCertificates.HomogeneousOracle.grid]
+project-deps SpectralCertificates.HomogeneousOracle.essential_iff_real [SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.instDecidableEqPiece,
+ SpectralCertificates.HomogeneousOracle.realAffine,
+ SpectralCertificates.HomogeneousOracle.score,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.strict_cast,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope,
+ SpectralCertificates.HomogeneousOracle.essential_iff_real._proof_5]
+project-deps SpectralCertificates.HomogeneousOracle.global_determines_homogeneous [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.continuous_real_value,
+ SpectralCertificates.HomogeneousOracle.realValue,
+ SpectralCertificates.HomogeneousOracle.value,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.cast_value,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.embed,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.real_perspective]
+project-deps SpectralCertificates.HomogeneousOracle.grid [SpectralCertificates.HomogeneousOracle.common,
+ SpectralCertificates.HomogeneousOracle.denominator]
+project-deps SpectralCertificates.HomogeneousOracle.homogeneous_oracle [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.at_infinity,
+ SpectralCertificates.HomogeneousOracle.epsilon,
+ SpectralCertificates.HomogeneousOracle.positive_active,
+ SpectralCertificates.HomogeneousOracle.query,
+ SpectralCertificates.HomogeneousOracle.score,
+ SpectralCertificates.HomogeneousOracle.value,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.active_value,
+ SpectralCertificates.HomogeneousOracle.Oracle.active,
+ SpectralCertificates.HomogeneousOracle.Oracle.essential,
+ SpectralCertificates.HomogeneousOracle.Oracle.select]
+project-deps SpectralCertificates.HomogeneousOracle.instDecidableEqPiece [_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.decEqPiece._@.SpectralCertificates.HomogeneousOracle._hyg.42,
+ SpectralCertificates.HomogeneousOracle.Piece]
+project-deps SpectralCertificates.HomogeneousOracle.large_scale_counterexample [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.instDecidableEqPiece,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.mk,
+ SpectralCertificates.HomogeneousOracle.Piece.slope,
+ SpectralCertificates.HomogeneousOracle.Piece.mk.injEq]
+project-deps SpectralCertificates.HomogeneousOracle.perturbation_margin [SpectralCertificates.HomogeneousOracle.epsilon,
+ SpectralCertificates.HomogeneousOracle.grid,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.grid_pos]
+project-deps SpectralCertificates.HomogeneousOracle.piece_perspective [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.direction,
+ SpectralCertificates.HomogeneousOracle.score,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.positive_active [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.piece_perspective,
+ SpectralCertificates.HomogeneousOracle.score]
+project-deps SpectralCertificates.HomogeneousOracle.positive_value [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.piece_perspective,
+ SpectralCertificates.HomogeneousOracle.positive_active,
+ SpectralCertificates.HomogeneousOracle.score,
+ SpectralCertificates.HomogeneousOracle.value,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.active_value]
+project-deps SpectralCertificates.HomogeneousOracle.query [SpectralCertificates.HomogeneousOracle.epsilon]
+project-deps SpectralCertificates.HomogeneousOracle.realAffine [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.realValue [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.real_box_determined [SpectralCertificates.HomogeneousOracle.Box,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.continuous_real_value,
+ SpectralCertificates.HomogeneousOracle.realValue,
+ SpectralCertificates.HomogeneousOracle.value,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.cast_value,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clip,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clip_box,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.embed]
+project-deps SpectralCertificates.HomogeneousOracle.score [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.direction,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.value [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.score]
+project-deps SpectralCertificates.HomogeneousOracle.wordPiece [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.mk]
+project-deps SpectralCertificates.HomogeneousOracle.word_family_bounds [SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.denominator,
+ SpectralCertificates.HomogeneousOracle.instDecidableEqPiece,
+ SpectralCertificates.HomogeneousOracle.wordPiece,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.sum_counts,
+ SpectralCertificates.HomogeneousOracle.Bounds.mk,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope,
+ SpectralCertificates.HomogeneousOracle.word_family_bounds._proof_5]
+project-deps SpectralCertificates.HomogeneousOracle.word_oracle [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.direction,
+ SpectralCertificates.HomogeneousOracle.homogeneous_oracle,
+ SpectralCertificates.HomogeneousOracle.instDecidableEqPiece,
+ SpectralCertificates.HomogeneousOracle.query,
+ SpectralCertificates.HomogeneousOracle.value,
+ SpectralCertificates.HomogeneousOracle.wordPiece,
+ SpectralCertificates.HomogeneousOracle.word_family_bounds,
+ SpectralCertificates.HomogeneousOracle.Oracle.mk]
 project-deps SpectralCertificates.Horizon.field_horizon [SpectralCertificates.Horizon.layer,
  SpectralCertificates.Horizon.layer_mono,
  SpectralCertificates.Horizon.top_of_plateau,
@@ -7354,6 +7695,41 @@ project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertifica
  SpectralCertificates.FiniteFieldProbes.basis_chart_universal,
  SpectralCertificates.FiniteFieldProbes.extension_finrank,
  SpectralCertificates.FiniteFieldProbes.parameters]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.active_value [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.score,
+ SpectralCertificates.HomogeneousOracle.value]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.cast_value [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.realValue,
+ SpectralCertificates.HomogeneousOracle.score,
+ SpectralCertificates.HomogeneousOracle.value,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.embed,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clear_coordinate []
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clip []
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clip_box [SpectralCertificates.HomogeneousOracle.Box,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clip]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.common_pos [SpectralCertificates.HomogeneousOracle.common]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.denominator_pos [SpectralCertificates.HomogeneousOracle.denominator]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.embed []
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.grid_pos [SpectralCertificates.HomogeneousOracle.common,
+ SpectralCertificates.HomogeneousOracle.denominator,
+ SpectralCertificates.HomogeneousOracle.grid,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.common_pos,
+ _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.denominator_pos]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.radii []
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.real_perspective [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.realValue,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.strict_cast [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.direction,
+ SpectralCertificates.HomogeneousOracle.realAffine,
+ SpectralCertificates.HomogeneousOracle.score,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.sum_counts []
 project-deps _private.SpectralCertificates.MatrixRankTests.0.SpectralCertificates.RankTests.forall_rank_iff_factored [SpectralCertificates.RankTests.rank_le_iff_factor]
 project-deps _private.SpectralCertificates.NormalizedDirections.0.SpectralCertificates.NormalizedDirections.directions_ne_bot [SpectralCertificates.NormalizedDirections.Normalizes,
  SpectralCertificates.NormalizedDirections.coefficients,
@@ -8925,6 +9301,148 @@ project-deps SpectralCertificates.Historical.pathGain.eq_1 [SpectralCertificates
 project-deps SpectralCertificates.Historical.pathGain_curve._proof_1 []
 project-deps SpectralCertificates.Historical.pathGain_curve._proof_2 []
 project-deps SpectralCertificates.Historical.selectionCost.eq_1 [SpectralCertificates.Historical.selectionCost]
+project-deps SpectralCertificates.HomogeneousOracle.Active.eq_1 [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.score]
+project-deps SpectralCertificates.HomogeneousOracle.Bounds.casesOn [SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.denominator,
+ SpectralCertificates.HomogeneousOracle.Bounds.mk,
+ SpectralCertificates.HomogeneousOracle.Bounds.rec,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.Bounds.denominators [SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.denominator,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.Bounds.intercepts [SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept]
+project-deps SpectralCertificates.HomogeneousOracle.Bounds.mk [SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.denominator,
+ SpectralCertificates.HomogeneousOracle.Bounds.mk,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.Bounds.noConfusion [SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.denominator,
+ SpectralCertificates.HomogeneousOracle.Bounds.casesOn,
+ SpectralCertificates.HomogeneousOracle.Bounds.noConfusionType,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.Bounds.noConfusionType [SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.denominator,
+ SpectralCertificates.HomogeneousOracle.Bounds.casesOn,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.Bounds.nonnegative [SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Piece]
+project-deps SpectralCertificates.HomogeneousOracle.Bounds.rec [SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.denominator,
+ SpectralCertificates.HomogeneousOracle.Bounds.mk,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.Bounds.recOn [SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.denominator,
+ SpectralCertificates.HomogeneousOracle.Bounds.mk,
+ SpectralCertificates.HomogeneousOracle.Bounds.rec,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.Bounds.simplex [SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle._sizeOf_1 [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle.rec]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle._sizeOf_inst [SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle._sizeOf_1]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle.active [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle.select]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle.casesOn [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle.mk,
+ SpectralCertificates.HomogeneousOracle.Oracle.rec]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle.essential [SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle.select]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle.mk [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle.mk]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle.noConfusion [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle.casesOn,
+ SpectralCertificates.HomogeneousOracle.Oracle.noConfusionType]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle.noConfusionType [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle.casesOn]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle.rec [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle.mk]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle.recOn [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle.mk,
+ SpectralCertificates.HomogeneousOracle.Oracle.rec]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle.select [SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece]
+project-deps SpectralCertificates.HomogeneousOracle.Piece._sizeOf_1 [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.rec]
+project-deps SpectralCertificates.HomogeneousOracle.Piece._sizeOf_inst [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece._sizeOf_1]
+project-deps SpectralCertificates.HomogeneousOracle.Piece.casesOn [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.mk,
+ SpectralCertificates.HomogeneousOracle.Piece.rec]
+project-deps SpectralCertificates.HomogeneousOracle.Piece.intercept [SpectralCertificates.HomogeneousOracle.Piece]
+project-deps SpectralCertificates.HomogeneousOracle.Piece.mk [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.mk]
+project-deps SpectralCertificates.HomogeneousOracle.Piece.noConfusion [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.casesOn,
+ SpectralCertificates.HomogeneousOracle.Piece.noConfusionType]
+project-deps SpectralCertificates.HomogeneousOracle.Piece.noConfusionType [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.casesOn]
+project-deps SpectralCertificates.HomogeneousOracle.Piece.rec [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.mk]
+project-deps SpectralCertificates.HomogeneousOracle.Piece.recOn [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.mk,
+ SpectralCertificates.HomogeneousOracle.Piece.rec]
+project-deps SpectralCertificates.HomogeneousOracle.Piece.slope [SpectralCertificates.HomogeneousOracle.Piece]
+project-deps SpectralCertificates.HomogeneousOracle.compactScale._proof_4 []
+project-deps SpectralCertificates.HomogeneousOracle.direction.eq_1 [SpectralCertificates.HomogeneousOracle.direction]
+project-deps SpectralCertificates.HomogeneousOracle.directional_gap._proof_4 [SpectralCertificates.HomogeneousOracle.denominator]
+project-deps SpectralCertificates.HomogeneousOracle.essential_iff_real._proof_5 []
+project-deps SpectralCertificates.HomogeneousOracle.grid.eq_1 [SpectralCertificates.HomogeneousOracle.common,
+ SpectralCertificates.HomogeneousOracle.denominator,
+ SpectralCertificates.HomogeneousOracle.grid]
+project-deps SpectralCertificates.HomogeneousOracle.large_scale_counterexample._proof_5 []
+project-deps SpectralCertificates.HomogeneousOracle.query.eq_1 [SpectralCertificates.HomogeneousOracle.epsilon,
+ SpectralCertificates.HomogeneousOracle.query]
+project-deps SpectralCertificates.HomogeneousOracle.score.eq_1 [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.direction,
+ SpectralCertificates.HomogeneousOracle.score,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.word_family_bounds._proof_5 []
 project-deps SpectralCertificates.Horizon.field_horizon._proof_1 []
 project-deps SpectralCertificates.Horizon.field_horizon._proof_2 []
 project-deps SpectralCertificates.Horizon.layer.eq_1 [SpectralCertificates.Horizon.layer,
@@ -10098,6 +10616,8 @@ project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.C
 project-deps _private.SpectralCertificates.CorpusReplay.0.SpectralCertificates.CorpusReplay.vector._proof_1 [SpectralCertificates.CorpusAdmission.R]
 project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates.eq_1 [_private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.coordinates]
 project-deps _private.SpectralCertificates.FiniteFieldProbes.0.SpectralCertificates.FiniteFieldProbes.transMap._proof_6 []
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clip.eq_1 [_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clip]
+project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.embed.eq_1 [_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.embed]
 project-deps _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.Chart.coordinates [SpectralCertificates.PrecisionCardinality.Chart,
  _private.SpectralCertificates.PrecisionCardinality.0.SpectralCertificates.PrecisionCardinality.scale,
  SpectralCertificates.PrecisionCardinality.Chart.ambient,
@@ -10480,6 +11000,46 @@ project-deps SpectralCertificates.CorpusReplay.Request.mk.sizeOf_spec [SpectralC
  SpectralCertificates.CorpusAdmission.Source._sizeOf_inst,
  SpectralCertificates.CorpusReplay.Request._sizeOf_inst,
  SpectralCertificates.CorpusReplay.Request.mk]
+project-deps SpectralCertificates.HomogeneousOracle.Bounds.mk._flat_ctor [SpectralCertificates.HomogeneousOracle.Bounds,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.denominator,
+ SpectralCertificates.HomogeneousOracle.Bounds.mk,
+ SpectralCertificates.HomogeneousOracle.Piece.intercept,
+ SpectralCertificates.HomogeneousOracle.Piece.slope]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle.mk._flat_ctor [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle.mk]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle.mk.inj [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle.mk,
+ SpectralCertificates.HomogeneousOracle.Oracle.noConfusion]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle.mk.injEq [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle.mk,
+ SpectralCertificates.HomogeneousOracle.Oracle.noConfusion]
+project-deps SpectralCertificates.HomogeneousOracle.Oracle.mk.sizeOf_spec [SpectralCertificates.HomogeneousOracle.Active,
+ SpectralCertificates.HomogeneousOracle.Essential,
+ SpectralCertificates.HomogeneousOracle.Oracle,
+ SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Oracle._sizeOf_inst,
+ SpectralCertificates.HomogeneousOracle.Oracle.mk]
+project-deps SpectralCertificates.HomogeneousOracle.Piece.mk._flat_ctor [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.mk]
+project-deps SpectralCertificates.HomogeneousOracle.Piece.mk.inj [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.mk,
+ SpectralCertificates.HomogeneousOracle.Piece.noConfusion]
+project-deps SpectralCertificates.HomogeneousOracle.Piece.mk.injEq [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece.mk,
+ SpectralCertificates.HomogeneousOracle.Piece.noConfusion]
+project-deps SpectralCertificates.HomogeneousOracle.Piece.mk.sizeOf_spec [SpectralCertificates.HomogeneousOracle.Piece,
+ SpectralCertificates.HomogeneousOracle.Piece._sizeOf_inst,
+ SpectralCertificates.HomogeneousOracle.Piece.mk]
 project-deps SpectralCertificates.Observation.Realization.mk._flat_ctor [SpectralCertificates.Observation.Realization,
  SpectralCertificates.Observation.Realization.mk]
 project-deps SpectralCertificates.Observation.Realization.mk.inj [SpectralCertificates.Observation.Realization,

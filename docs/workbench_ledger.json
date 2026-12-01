@@ -118,11 +118,16 @@
       "SpectralCertificates.RankOneGraph.endpoint_formula",
       "SpectralCertificates.RankOneGraph.physical_sharp",
       "SpectralCertificates.RankOneGraph.actual_epigraph"
+    ],
+    "OR.01": [
+      "SpectralCertificates.HomogeneousOracle.homogeneous_oracle",
+      "SpectralCertificates.HomogeneousOracle.global_determines_homogeneous",
+      "SpectralCertificates.HomogeneousOracle.word_oracle"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 1969,
+  "kernel_replayed_library_declarations": 2076,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -132,8 +137,8 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "1c5d26aadcfdc7d9b74f73fd4b7845e41682a4a7efeda7a8d48ad7d6021e44c6",
-    "docs/proof_reviews.json": "3157d7bd4cdb12846a92bf0f4cfd7bca6ffeb9c6e46a099d8ce52979bb08a296",
+    "docs/contract_scope.json": "0c60af66e90c03df5e138f807e630cf246911a53bbd694e01e5d9f6aad19e2c7",
+    "docs/proof_reviews.json": "3288fc2a584a5779e8d7f6baf6cc09d913b18e002a574e81319dc3aebd5af965",
     "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
@@ -145,7 +150,7 @@
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
     "examples/compiler/shared_probe.json": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
     "examples/compiler/two_mode.json": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
-    "formal/Audit.lean": "7984610642b80141c28b190565ff2ba61124a482de679b60ca3407da7dd33f9d",
+    "formal/Audit.lean": "3daf4a054ad61d370742778386d4f2323e040487c730d347002e46e20f6a34b6",
     "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
@@ -163,6 +168,7 @@
     "formal/SpectralCertificates/ExecutorCoordinates.lean": "e731776b56de68489ccd63dbe92ba5b9c8120191008e9e03cdd2e2361ed94d50",
     "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
     "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+    "formal/SpectralCertificates/HomogeneousOracle.lean": "0798cd2c170c019a2b3230c465a7308ddc19bb0b1d1f5a6129feb6bad161f6ac",
     "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
     "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
     "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
@@ -186,7 +192,7 @@
     "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
     "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "e080306e3b5813f44055d614bc8b4941a9b0384116926b7b43c5bf95201f2b4c",
+    "formal/SpectralCertificates/Workbench.lean": "8e42502ab520ce3b2bef5eec283e0e75d33dfb12bcee7c511f2256b4164cc864",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
@@ -1689,6 +1695,16 @@
         "docs/research/frontier_rank_one_graph.md"
       ],
       "boundaries": "The signed coupling of actual nominal words determines each edge. Factors and strengths belong to their physical parent letters. Independent occurrence choices realize the short variants. Identically zero couplings have infinite weight; the theorem allows zero ports. The rational rank-two square-zero matrix tests the boundary beyond rank one."
+    },
+    "HomogeneousOracle": {
+      "coverage": "Proved the exact homogeneous law for a finite family of rational affine pieces, including a certified scale-zero query and the two-way determination of the real compact function by its rational finite queries.",
+      "implementation": [
+        "formal/SpectralCertificates/HomogeneousOracle.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/frontier_homogeneous_oracle.md"
+      ],
+      "boundaries": "The rational gap and perturbation are derived from denominators, directions and an intercept bound. The selected piece must already be active and globally essential at finite queries. The word theorem retains that same source word and its count normalization. The spectral finite representation, word acquisition and matrix-derived intercept bounds remain independent hypotheses."
     }
   },
   "declarations": [
@@ -11775,6 +11791,525 @@
         "SpectralCertificates.Switching.entryOrder",
         "SpectralCertificates.Switching.entryOrder_eq_top",
         "SpectralCertificates.Switching.le_entryOrder_iff"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.direction_grid",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        76,
+        91
+      ],
+      "statement_review": "Clearing the common slope and direction denominators makes the scaled directional value an integer.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.direction_grid {s : ℕ} (H : ℕ) (a x : Fin s → ℚ)\n  (h : SpectralCertificates.HomogeneousOracle.denominator a ≤ H) :\n  ∃ z, SpectralCertificates.HomogeneousOracle.grid H x * SpectralCertificates.HomogeneousOracle.direction a x = ↑z",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.common",
+        "SpectralCertificates.HomogeneousOracle.denominator",
+        "SpectralCertificates.HomogeneousOracle.direction",
+        "SpectralCertificates.HomogeneousOracle.grid",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clear_coordinate",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.denominator_pos"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.directional_gap",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        93,
+        104
+      ],
+      "statement_review": "A strict comparison between rational directional values has gap at least the inverse of the cleared denominator.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.directional_gap {s : ℕ} (H : ℕ) (a c x : Fin s → ℚ)\n  (ha : SpectralCertificates.HomogeneousOracle.denominator a ≤ H)\n  (hc : SpectralCertificates.HomogeneousOracle.denominator c ≤ H)\n  (hlt : SpectralCertificates.HomogeneousOracle.direction a x < SpectralCertificates.HomogeneousOracle.direction c x) :\n  1 / SpectralCertificates.HomogeneousOracle.grid H x ≤\n    SpectralCertificates.HomogeneousOracle.direction c x - SpectralCertificates.HomogeneousOracle.direction a x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.denominator",
+        "SpectralCertificates.HomogeneousOracle.direction",
+        "SpectralCertificates.HomogeneousOracle.direction_grid",
+        "SpectralCertificates.HomogeneousOracle.grid",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.grid_pos",
+        "SpectralCertificates.HomogeneousOracle.directional_gap._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.perturbation_margin",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        108,
+        115
+      ],
+      "statement_review": "The specified positive scale bounds the perturbation of two intercepts strictly below the derived directional gap.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.perturbation_margin {s : ℕ} (H : ℕ) {B : ℚ} (hB : 0 ≤ B) (x : Fin s → ℚ) :\n  0 < SpectralCertificates.HomogeneousOracle.epsilon H B x ∧\n    2 * B * SpectralCertificates.HomogeneousOracle.epsilon H B x < 1 / SpectralCertificates.HomogeneousOracle.grid H x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.epsilon",
+        "SpectralCertificates.HomogeneousOracle.grid",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.grid_pos"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.piece_perspective",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        117,
+        124
+      ],
+      "statement_review": "At a nonzero scale, each homogeneous piece score equals the scale times its finite-query score.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.piece_perspective {s : ℕ} (p : SpectralCertificates.HomogeneousOracle.Piece s)\n  (x : Fin s → ℚ) {t : ℚ} (ht : t ≠ 0) :\n  SpectralCertificates.HomogeneousOracle.score p x t =\n    t * SpectralCertificates.HomogeneousOracle.score p (fun i => x i / t) 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.direction",
+        "SpectralCertificates.HomogeneousOracle.score",
+        "SpectralCertificates.HomogeneousOracle.Piece.intercept",
+        "SpectralCertificates.HomogeneousOracle.Piece.slope"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.positive_active",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        126,
+        128
+      ],
+      "statement_review": "For positive scale the active pieces are precisely those active at the rescaled affine query.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.positive_active {s : ℕ}\n  (F : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (p : SpectralCertificates.HomogeneousOracle.Piece s)\n  (x : Fin s → ℚ) {t : ℚ} (ht : 0 < t) :\n  SpectralCertificates.HomogeneousOracle.Active F p x t ↔\n    SpectralCertificates.HomogeneousOracle.Active F p (fun i => x i / t) 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Active",
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.piece_perspective",
+        "SpectralCertificates.HomogeneousOracle.score"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.positive_value",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        134,
+        139
+      ],
+      "statement_review": "A positive-scale maximum equals the scale times the maximum at the rescaled finite query.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.positive_value {s : ℕ}\n  (F : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (hf : F.Nonempty) (x : Fin s → ℚ) {t : ℚ} (ht : 0 < t) :\n  SpectralCertificates.HomogeneousOracle.value F hf x t =\n    t * SpectralCertificates.HomogeneousOracle.value F hf (fun i => x i / t) 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Active",
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.piece_perspective",
+        "SpectralCertificates.HomogeneousOracle.positive_active",
+        "SpectralCertificates.HomogeneousOracle.score",
+        "SpectralCertificates.HomogeneousOracle.value",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.active_value"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.at_infinity",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        143,
+        163
+      ],
+      "statement_review": "A piece active at the prescribed rational perturbation maximizes the original directional score at scale zero.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.at_infinity {s : ℕ} {F : Finset (SpectralCertificates.HomogeneousOracle.Piece s)}\n  {H : ℕ} {B : ℚ} (bounds : SpectralCertificates.HomogeneousOracle.Bounds F H B) (x : Fin s → ℚ)\n  (p : SpectralCertificates.HomogeneousOracle.Piece s)\n  (chosen :\n    SpectralCertificates.HomogeneousOracle.Active F p\n      (fun i => x i / SpectralCertificates.HomogeneousOracle.epsilon H B x) 1) :\n  SpectralCertificates.HomogeneousOracle.Active F p x 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.gap_survives",
+        "SpectralCertificates.HomogeneousOracle.Active",
+        "SpectralCertificates.HomogeneousOracle.Bounds",
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.direction",
+        "SpectralCertificates.HomogeneousOracle.directional_gap",
+        "SpectralCertificates.HomogeneousOracle.epsilon",
+        "SpectralCertificates.HomogeneousOracle.grid",
+        "SpectralCertificates.HomogeneousOracle.perturbation_margin",
+        "SpectralCertificates.HomogeneousOracle.positive_active",
+        "SpectralCertificates.HomogeneousOracle.score",
+        "SpectralCertificates.HomogeneousOracle.Bounds.denominators",
+        "SpectralCertificates.HomogeneousOracle.Bounds.intercepts",
+        "SpectralCertificates.HomogeneousOracle.Bounds.nonnegative",
+        "SpectralCertificates.HomogeneousOracle.Piece.intercept",
+        "SpectralCertificates.HomogeneousOracle.Piece.slope"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.homogeneous_oracle",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        168,
+        180
+      ],
+      "statement_review": "At every nonnegative rational scale the same finite-oracle selection is active and globally essential and its score equals the homogeneous maximum.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.homogeneous_oracle {s : ℕ}\n  {F : Finset (SpectralCertificates.HomogeneousOracle.Piece s)} (hf : F.Nonempty) {H : ℕ} {B : ℚ}\n  (bounds : SpectralCertificates.HomogeneousOracle.Bounds F H B)\n  (oracle : SpectralCertificates.HomogeneousOracle.Oracle F) (x : Fin s → ℚ) {t : ℚ} (ht : 0 ≤ t) :\n  let p := oracle.select (SpectralCertificates.HomogeneousOracle.query H B x t);\n  SpectralCertificates.HomogeneousOracle.Active F p x t ∧\n    SpectralCertificates.HomogeneousOracle.Essential F p ∧\n      SpectralCertificates.HomogeneousOracle.value F hf x t = SpectralCertificates.HomogeneousOracle.score p x t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Active",
+        "SpectralCertificates.HomogeneousOracle.Bounds",
+        "SpectralCertificates.HomogeneousOracle.Essential",
+        "SpectralCertificates.HomogeneousOracle.Oracle",
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.at_infinity",
+        "SpectralCertificates.HomogeneousOracle.epsilon",
+        "SpectralCertificates.HomogeneousOracle.positive_active",
+        "SpectralCertificates.HomogeneousOracle.query",
+        "SpectralCertificates.HomogeneousOracle.score",
+        "SpectralCertificates.HomogeneousOracle.value",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.active_value",
+        "SpectralCertificates.HomogeneousOracle.Oracle.active",
+        "SpectralCertificates.HomogeneousOracle.Oracle.essential",
+        "SpectralCertificates.HomogeneousOracle.Oracle.select"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.compact_coordinates",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        190,
+        206
+      ],
+      "statement_review": "Every rational finite query has a bounded homogeneous representative at a positive scale in the compact box.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.compact_coordinates {s : ℕ} (q : Fin s → ℚ) :\n  0 < SpectralCertificates.HomogeneousOracle.compactScale q ∧\n    SpectralCertificates.HomogeneousOracle.Box (fun i => SpectralCertificates.HomogeneousOracle.compactScale q * q i)\n        (SpectralCertificates.HomogeneousOracle.compactScale q) ∧\n      (fun i =>\n          SpectralCertificates.HomogeneousOracle.compactScale q * q i /\n            SpectralCertificates.HomogeneousOracle.compactScale q) =\n        q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Box",
+        "SpectralCertificates.HomogeneousOracle.compactScale",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.radii",
+        "SpectralCertificates.HomogeneousOracle.compactScale._proof_4"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.compact_determines_global",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        208,
+        214
+      ],
+      "statement_review": "Equality on the rational homogeneous box forces agreement of the finite affine functions on every rational query.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.compact_determines_global {s : ℕ}\n  (F G : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (hf : F.Nonempty) (hg : G.Nonempty)\n  (same :\n    ∀ (x : Fin s → ℚ) (t : ℚ),\n      SpectralCertificates.HomogeneousOracle.Box x t →\n        SpectralCertificates.HomogeneousOracle.value F hf x t = SpectralCertificates.HomogeneousOracle.value G hg x t)\n  (q : Fin s → ℚ) :\n  SpectralCertificates.HomogeneousOracle.value F hf q 1 = SpectralCertificates.HomogeneousOracle.value G hg q 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Box",
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.compactScale",
+        "SpectralCertificates.HomogeneousOracle.compact_coordinates",
+        "SpectralCertificates.HomogeneousOracle.positive_value",
+        "SpectralCertificates.HomogeneousOracle.value"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.continuous_real_value",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        220,
+        224
+      ],
+      "statement_review": "The real homogeneous value of a nonempty finite family of rational affine pieces is continuous.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.continuous_real_value {s : ℕ}\n  (F : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (hf : F.Nonempty) :\n  Continuous (SpectralCertificates.HomogeneousOracle.realValue F hf)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.realValue",
+        "SpectralCertificates.HomogeneousOracle.Piece.intercept",
+        "SpectralCertificates.HomogeneousOracle.Piece.slope"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.real_box_determined",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        247,
+        267
+      ],
+      "statement_review": "Equality of values on rational box points gives equality at every real point of the closed box.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.real_box_determined {s : ℕ}\n  (F G : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (hf : F.Nonempty) (hg : G.Nonempty)\n  (same :\n    ∀ (x : Fin s → ℚ) (t : ℚ),\n      SpectralCertificates.HomogeneousOracle.Box x t →\n        SpectralCertificates.HomogeneousOracle.value F hf x t = SpectralCertificates.HomogeneousOracle.value G hg x t)\n  (x : Fin s → ℝ) (t : ℝ) (hx : ∀ (i : Fin s), |x i| ≤ 1) (ht : 0 ≤ t) (ht' : t ≤ 1) :\n  SpectralCertificates.HomogeneousOracle.realValue F hf (x, t) =\n    SpectralCertificates.HomogeneousOracle.realValue G hg (x, t)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Box",
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.continuous_real_value",
+        "SpectralCertificates.HomogeneousOracle.realValue",
+        "SpectralCertificates.HomogeneousOracle.value",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.cast_value",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clip",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clip_box",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.embed"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.global_determines_homogeneous",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        289,
+        311
+      ],
+      "statement_review": "Agreement of finite-query maxima on every rational direction gives agreement at every real homogeneous point of nonnegative scale.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.global_determines_homogeneous {s : ℕ}\n  (F G : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (hf : F.Nonempty) (hg : G.Nonempty)\n  (same :\n    ∀ (q : Fin s → ℚ),\n      SpectralCertificates.HomogeneousOracle.value F hf q 1 = SpectralCertificates.HomogeneousOracle.value G hg q 1)\n  (x : Fin s → ℝ) (t : ℝ) (ht : 0 ≤ t) :\n  SpectralCertificates.HomogeneousOracle.realValue F hf (x, t) =\n    SpectralCertificates.HomogeneousOracle.realValue G hg (x, t)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.continuous_real_value",
+        "SpectralCertificates.HomogeneousOracle.realValue",
+        "SpectralCertificates.HomogeneousOracle.value",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.cast_value",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.embed",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.real_perspective"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.essential_iff_real",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        324,
+        343
+      ],
+      "statement_review": "A rational piece is uniquely active somewhere over the rationals precisely when it is uniquely active somewhere over the reals.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.essential_iff_real {s : ℕ}\n  (F : Finset (SpectralCertificates.HomogeneousOracle.Piece s)) (p : SpectralCertificates.HomogeneousOracle.Piece s) :\n  SpectralCertificates.HomogeneousOracle.Essential F p ↔\n    ∃ x,\n      ∀ z ∈ F,\n        z ≠ p →\n          SpectralCertificates.HomogeneousOracle.realAffine z x < SpectralCertificates.HomogeneousOracle.realAffine p x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Essential",
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.instDecidableEqPiece",
+        "SpectralCertificates.HomogeneousOracle.realAffine",
+        "SpectralCertificates.HomogeneousOracle.score",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.strict_cast",
+        "SpectralCertificates.HomogeneousOracle.Piece.intercept",
+        "SpectralCertificates.HomogeneousOracle.Piece.slope",
+        "SpectralCertificates.HomogeneousOracle.essential_iff_real._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.large_scale_counterexample",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        347,
+        352
+      ],
+      "statement_review": "A unit perturbation can select a piece with strictly inferior directional value at infinity.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.large_scale_counterexample :\n  let p := { slope := ![1, 0], intercept := 1 };\n  let z := { slope := ![0, 1], intercept := 0 };\n  let x := ![1 / 8, 0];\n  SpectralCertificates.HomogeneousOracle.Active {p, z} z x 1 ∧\n    ¬SpectralCertificates.HomogeneousOracle.Active {p, z} z x 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Active",
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.instDecidableEqPiece",
+        "SpectralCertificates.HomogeneousOracle.Piece.intercept",
+        "SpectralCertificates.HomogeneousOracle.Piece.mk",
+        "SpectralCertificates.HomogeneousOracle.Piece.slope",
+        "SpectralCertificates.HomogeneousOracle.Piece.mk.injEq"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.active_nonessential",
+      "contract_ids": [
+        "OR.01"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        356,
+        374
+      ],
+      "statement_review": "An affine piece can tie for the maximum while being uniquely active nowhere.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.active_nonessential :\n  let l := { slope := ![1, 0], intercept := 0 };\n  let r := { slope := ![0, 1], intercept := 0 };\n  let m := { slope := ![1 / 2, 1 / 2], intercept := 0 };\n  SpectralCertificates.HomogeneousOracle.Active {l, r, m} m (fun x => 0) 1 ∧\n    ¬SpectralCertificates.HomogeneousOracle.Essential {l, r, m} m",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Active",
+        "SpectralCertificates.HomogeneousOracle.Essential",
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.instDecidableEqPiece",
+        "SpectralCertificates.HomogeneousOracle.score",
+        "SpectralCertificates.HomogeneousOracle.Piece.intercept",
+        "SpectralCertificates.HomogeneousOracle.Piece.mk",
+        "SpectralCertificates.HomogeneousOracle.Piece.slope",
+        "SpectralCertificates.HomogeneousOracle.Piece.mk.injEq"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.word_family_bounds",
+      "contract_ids": [
+        "OR.01",
+        "SC.03"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        389,
+        414
+      ],
+      "statement_review": "For a bounded finite family of nonempty source words, empirical letter frequencies satisfy simplex and denominator bounds; the rate hypothesis gives the normalized intercept bound.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.word_family_bounds {s : ℕ} (W : Finset (List (Fin s))) (rate : List (Fin s) → ℚ)\n  {H : ℕ} {B : ℚ} (hB : 0 ≤ B) (hw : ∀ w ∈ W, 0 < w.length ∧ w.length ≤ H ∧ |rate w| ≤ B * ↑w.length) :\n  SpectralCertificates.HomogeneousOracle.Bounds (Finset.image (SpectralCertificates.HomogeneousOracle.wordPiece rate) W)\n    H B",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Bounds",
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.denominator",
+        "SpectralCertificates.HomogeneousOracle.instDecidableEqPiece",
+        "SpectralCertificates.HomogeneousOracle.wordPiece",
+        "_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.sum_counts",
+        "SpectralCertificates.HomogeneousOracle.Bounds.mk",
+        "SpectralCertificates.HomogeneousOracle.Piece.intercept",
+        "SpectralCertificates.HomogeneousOracle.Piece.slope",
+        "SpectralCertificates.HomogeneousOracle.word_family_bounds._proof_5"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.HomogeneousOracle.word_oracle",
+      "contract_ids": [
+        "OR.01",
+        "SC.03"
+      ],
+      "group": "HomogeneousOracle",
+      "file": "formal/SpectralCertificates/HomogeneousOracle.lean",
+      "lines": [
+        418,
+        434
+      ],
+      "statement_review": "With a certified active and essential finite-query word, the homogeneous selection preserves that actual word, its normalized letter frequencies, and its signed rate term through scale zero.",
+      "elaborated_type": "SpectralCertificates.HomogeneousOracle.word_oracle {s : ℕ} (W : Finset (List (Fin s))) (hw0 : W.Nonempty)\n  (rate : List (Fin s) → ℚ) {H : ℕ} {B : ℚ} (hB : 0 ≤ B)\n  (bounds : ∀ w ∈ W, 0 < w.length ∧ w.length ≤ H ∧ |rate w| ≤ B * ↑w.length) (chooseWord : (Fin s → ℚ) → List (Fin s))\n  (checked :\n    ∀ (q : Fin s → ℚ),\n      chooseWord q ∈ W ∧\n        SpectralCertificates.HomogeneousOracle.Active\n            (Finset.image (SpectralCertificates.HomogeneousOracle.wordPiece rate) W)\n            (SpectralCertificates.HomogeneousOracle.wordPiece rate (chooseWord q)) q 1 ∧\n          SpectralCertificates.HomogeneousOracle.Essential\n            (Finset.image (SpectralCertificates.HomogeneousOracle.wordPiece rate) W)\n            (SpectralCertificates.HomogeneousOracle.wordPiece rate (chooseWord q)))\n  (x : Fin s → ℚ) {t : ℚ} (ht : 0 ≤ t) :\n  let w := chooseWord (SpectralCertificates.HomogeneousOracle.query H B x t);\n  w ∈ W ∧\n    SpectralCertificates.HomogeneousOracle.Active\n        (Finset.image (SpectralCertificates.HomogeneousOracle.wordPiece rate) W)\n        (SpectralCertificates.HomogeneousOracle.wordPiece rate w) x t ∧\n      SpectralCertificates.HomogeneousOracle.Essential\n          (Finset.image (SpectralCertificates.HomogeneousOracle.wordPiece rate) W)\n          (SpectralCertificates.HomogeneousOracle.wordPiece rate w) ∧\n        SpectralCertificates.HomogeneousOracle.value\n            (Finset.image (SpectralCertificates.HomogeneousOracle.wordPiece rate) W) ⋯ x t =\n          SpectralCertificates.HomogeneousOracle.direction (fun i => ↑(List.count i w) / ↑w.length) x -\n            rate w / ↑w.length * t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.HomogeneousOracle.Active",
+        "SpectralCertificates.HomogeneousOracle.Essential",
+        "SpectralCertificates.HomogeneousOracle.Oracle",
+        "SpectralCertificates.HomogeneousOracle.Piece",
+        "SpectralCertificates.HomogeneousOracle.direction",
+        "SpectralCertificates.HomogeneousOracle.homogeneous_oracle",
+        "SpectralCertificates.HomogeneousOracle.instDecidableEqPiece",
+        "SpectralCertificates.HomogeneousOracle.query",
+        "SpectralCertificates.HomogeneousOracle.value",
+        "SpectralCertificates.HomogeneousOracle.wordPiece",
+        "SpectralCertificates.HomogeneousOracle.word_family_bounds",
+        "SpectralCertificates.HomogeneousOracle.Oracle.mk"
       ]
     },
     {

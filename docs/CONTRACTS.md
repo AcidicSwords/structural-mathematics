@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 366 named Lean theorems mapped to 41 records. A fresh Lean environment rechecked 1969 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 384 named Lean theorems mapped to 41 records. A fresh Lean environment rechecked 2076 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-17 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+18 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -159,11 +159,11 @@ Registered prerequisites include SC.01.
 
 ### SC.03 · Exact critical value, supporting inequality and attaining-word certificate
 
-**Partial.** Acquire the active supporting inequality and attaining word from the input and prove the exact critical-value certificate.
+**Partial.** The homogeneous continuation preserves an already certified finite-query spectral word if the finite word representation and rate bounds are supplied. Exact acquisition of the active supporting inequality and the essential attaining word from the input matrices remains open.
 
 [Written statement and proof, lines 52–65](../research/spectral_certificates/math/THEORY.md?plain=1#L52-L65)
 Registered prerequisites include SC.01, SC.02.
-Checked proofs include [inactive_cannot_win](../formal/SpectralCertificates/Core.lean#L60) · [matching_bounds](../formal/SpectralCertificates/Core.lean#L66) · [separates](../formal/SpectralCertificates/Core.lean#L70).
+Checked proofs include [inactive_cannot_win](../formal/SpectralCertificates/Core.lean#L60) · [matching_bounds](../formal/SpectralCertificates/Core.lean#L66) · [separates](../formal/SpectralCertificates/Core.lean#L70) · [word_family_bounds](../formal/SpectralCertificates/HomogeneousOracle.lean#L389) · [word_oracle](../formal/SpectralCertificates/HomogeneousOracle.lean#L418).
 
 ### SC.04 · Trace-only separation and the small-characteristic obstruction
 
@@ -475,11 +475,11 @@ Registered prerequisites include RS.03, RS.05.
 
 ### OR.01 · Exact homogeneous oracle on a compact domain, including infinity
 
-**Partial.** Derive the homogeneous oracle, including the boundary at scale zero and exact acquisition of supporting data.
+**Principal statement checked.** The finite-affine theorem covers exact perturbation at the zero boundary, all positive scales, globally essential selection and the relation between the real compact box and all finite queries. The normalized-word specialization retains the actual word. Instantiation on spectral matrix data still needs SC.02, essential-word acquisition in SC.03, and an input-derived intercept bound.
 
 [Written statement and proof, lines 108–115](../math/THEORY.md?plain=1#L108-L115)
 Registered prerequisites include SC.02, SC.03.
-Checked proofs include [homogenize_scalar](../formal/SpectralCertificates/Robust.lean#L63) · [gap_survives](../formal/SpectralCertificates/Robust.lean#L70).
+Checked proofs include [homogeneous_oracle](../formal/SpectralCertificates/HomogeneousOracle.lean#L168) · [global_determines_homogeneous](../formal/SpectralCertificates/HomogeneousOracle.lean#L289) · [word_oracle](../formal/SpectralCertificates/HomogeneousOracle.lean#L418).
 
 ### OR.02 · Output-sensitive global reconstruction for a fixed number of action types
 

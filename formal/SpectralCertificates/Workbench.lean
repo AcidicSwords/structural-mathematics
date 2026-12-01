@@ -29,3 +29,4 @@ import SpectralCertificates.CompilerCertificate
 import SpectralCertificates.ExecutorCoordinates
 import SpectralCertificates.BoundedOrbitLattice
 import SpectralCertificates.RankOneGraph
+import SpectralCertificates.HomogeneousOracle

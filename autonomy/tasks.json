@@ -4923,7 +4923,7 @@
       "kind": "research",
       "priority": 130,
       "depends_on": [],
-      "status": "in_progress",
+      "status": "done",
       "contracts": [
         "OR.01",
         "SC.03"
@@ -4944,9 +4944,37 @@
         "Do not claim unrestricted polynomial polyhedral enumeration or a solved SC.03 contract from a conditional oracle lemma.",
         "Do not import an unproved external oracle as an axiom."
       ],
-      "evidence": [],
-      "declarations": [],
-      "statement_review": null,
+      "evidence": [
+        {
+          "path": "formal/SpectralCertificates/HomogeneousOracle.lean",
+          "sha256": "0798cd2c170c019a2b3230c465a7308ddc19bb0b1d1f5a6129feb6bad161f6ac"
+        },
+        {
+          "path": "docs/research/frontier_homogeneous_oracle.md",
+          "sha256": "1159bfc1ca5180dcb71cd50ed5d55660166c51315340946a9f1d824a55be105f"
+        }
+      ],
+      "declarations": [
+        "SpectralCertificates.HomogeneousOracle.direction_grid",
+        "SpectralCertificates.HomogeneousOracle.directional_gap",
+        "SpectralCertificates.HomogeneousOracle.perturbation_margin",
+        "SpectralCertificates.HomogeneousOracle.piece_perspective",
+        "SpectralCertificates.HomogeneousOracle.positive_active",
+        "SpectralCertificates.HomogeneousOracle.positive_value",
+        "SpectralCertificates.HomogeneousOracle.at_infinity",
+        "SpectralCertificates.HomogeneousOracle.homogeneous_oracle",
+        "SpectralCertificates.HomogeneousOracle.compact_coordinates",
+        "SpectralCertificates.HomogeneousOracle.compact_determines_global",
+        "SpectralCertificates.HomogeneousOracle.continuous_real_value",
+        "SpectralCertificates.HomogeneousOracle.real_box_determined",
+        "SpectralCertificates.HomogeneousOracle.global_determines_homogeneous",
+        "SpectralCertificates.HomogeneousOracle.essential_iff_real",
+        "SpectralCertificates.HomogeneousOracle.large_scale_counterexample",
+        "SpectralCertificates.HomogeneousOracle.active_nonessential",
+        "SpectralCertificates.HomogeneousOracle.word_family_bounds",
+        "SpectralCertificates.HomogeneousOracle.word_oracle"
+      ],
+      "statement_review": "The rational gap and perturbation are derived from denominators, directions and an intercept bound. The selected piece must already be active and globally essential at finite queries. The word theorem retains that same source word and its count normalization. The spectral finite representation, word acquisition and matrix-derived intercept bounds remain independent hypotheses.",
       "attempts": [
         {
           "status": "in_progress",
@@ -4957,11 +4985,202 @@
           "blocker": null,
           "checkpoint": null,
           "recorded_at": "2026-12-01T09:04:40.899092+00:00"
+        },
+        {
+          "status": "done",
+          "summary": "Proved the exact homogeneous law for a finite family of rational affine pieces, including a certified scale-zero query and the two-way determination of the real compact function by its rational finite queries.",
+          "evidence": [
+            {
+              "path": "formal/SpectralCertificates/HomogeneousOracle.lean",
+              "sha256": "0798cd2c170c019a2b3230c465a7308ddc19bb0b1d1f5a6129feb6bad161f6ac"
+            },
+            {
+              "path": "docs/research/frontier_homogeneous_oracle.md",
+              "sha256": "1159bfc1ca5180dcb71cd50ed5d55660166c51315340946a9f1d824a55be105f"
+            }
+          ],
+          "declarations": [
+            "SpectralCertificates.HomogeneousOracle.direction_grid",
+            "SpectralCertificates.HomogeneousOracle.directional_gap",
+            "SpectralCertificates.HomogeneousOracle.perturbation_margin",
+            "SpectralCertificates.HomogeneousOracle.piece_perspective",
+            "SpectralCertificates.HomogeneousOracle.positive_active",
+            "SpectralCertificates.HomogeneousOracle.positive_value",
+            "SpectralCertificates.HomogeneousOracle.at_infinity",
+            "SpectralCertificates.HomogeneousOracle.homogeneous_oracle",
+            "SpectralCertificates.HomogeneousOracle.compact_coordinates",
+            "SpectralCertificates.HomogeneousOracle.compact_determines_global",
+            "SpectralCertificates.HomogeneousOracle.continuous_real_value",
+            "SpectralCertificates.HomogeneousOracle.real_box_determined",
+            "SpectralCertificates.HomogeneousOracle.global_determines_homogeneous",
+            "SpectralCertificates.HomogeneousOracle.essential_iff_real",
+            "SpectralCertificates.HomogeneousOracle.large_scale_counterexample",
+            "SpectralCertificates.HomogeneousOracle.active_nonessential",
+            "SpectralCertificates.HomogeneousOracle.word_family_bounds",
+            "SpectralCertificates.HomogeneousOracle.word_oracle"
+          ],
+          "statement_review": "The rational gap and perturbation are derived from denominators, directions and an intercept bound. The selected piece must already be active and globally essential at finite queries. The word theorem retains that same source word and its count normalization. The spectral finite representation, word acquisition and matrix-derived intercept bounds remain independent hypotheses.",
+          "blocker": null,
+          "checkpoint": {
+            "specification": "c96c24a2fe23487cd372fbe5277401fa79b950a03379c8c80eca9a0cf40596cd",
+            "evidence": {
+              "formal/SpectralCertificates/HomogeneousOracle.lean": "0798cd2c170c019a2b3230c465a7308ddc19bb0b1d1f5a6129feb6bad161f6ac",
+              "docs/research/frontier_homogeneous_oracle.md": "1159bfc1ca5180dcb71cd50ed5d55660166c51315340946a9f1d824a55be105f"
+            },
+            "sources": {
+              "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
+              "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+              "formal/SpectralCertificates/BoundedOrbitLattice.lean": "173d380e128b421465fc63310c5a61109d0ca2d3a3540d7eaef8e66c3c8b1776",
+              "formal/SpectralCertificates/CompilerAlphabet.lean": "ed4d6ca4f8ed7f3141fba5ee41de10d1839ff282f30552446597669b8478d4e8",
+              "formal/SpectralCertificates/CompilerCertificate.lean": "3f97abb09788865fb389abfb4e6c94c16b4390a32796256b68f22ebc8d31daa2",
+              "formal/SpectralCertificates/CompilerCodes.lean": "5f0c229396287f33e72bfe186f9ebba5307c2007f39beef69ea7ba16a14dfb40",
+              "formal/SpectralCertificates/CompilerInput.lean": "7c3676f13973622e25ca55425b8da6f27baf41c017c63805a077bc84a2bc6319",
+              "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+              "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+              "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+              "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+              "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+              "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+              "formal/SpectralCertificates/ExecutorCoordinates.lean": "e731776b56de68489ccd63dbe92ba5b9c8120191008e9e03cdd2e2361ed94d50",
+              "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+              "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+              "formal/SpectralCertificates/HomogeneousOracle.lean": "0798cd2c170c019a2b3230c465a7308ddc19bb0b1d1f5a6129feb6bad161f6ac",
+              "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+              "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+              "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+              "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+              "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+              "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+              "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+              "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+              "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+              "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+              "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+              "formal/SpectralCertificates/RankOneGraph.lean": "4ccaa9548053011f7ae6fc3eef7daa06ecd1461981210d0efa98edab79d8f789",
+              "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+              "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+              "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+              "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+              "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+              "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+              "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
+              "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+              "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+              "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+              "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+              "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+              "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+            },
+            "completion_review": "2c3825e7d8f8668046134e1b44907785df9e6f8e0177f80fc35653117f5ca08f",
+            "deliverables": {
+              "formal/SpectralCertificates/HomogeneousOracle.lean": "0798cd2c170c019a2b3230c465a7308ddc19bb0b1d1f5a6129feb6bad161f6ac",
+              "docs/research/frontier_homogeneous_oracle.md": "1159bfc1ca5180dcb71cd50ed5d55660166c51315340946a9f1d824a55be105f"
+            },
+            "declarations": {
+              "SpectralCertificates.HomogeneousOracle.direction_grid": "e6ecc77612e52a7747b0ab466ee61d934dad13945e63aaec472cf240f767fab1",
+              "SpectralCertificates.HomogeneousOracle.directional_gap": "fb0098df5a43e8473eed0c52820c830cfccdd15ee97f84187eca348ebe747a9d",
+              "SpectralCertificates.HomogeneousOracle.perturbation_margin": "95a5602b643a884e90146a574c9bf0ce3809a06a31c1bee093eaafb04eab9d74",
+              "SpectralCertificates.HomogeneousOracle.piece_perspective": "6aa6e12a67883a7a8553a5339a81173c43185d326b3b7172074f0035d3837f49",
+              "SpectralCertificates.HomogeneousOracle.positive_active": "ee569fdbada2671b731c949cb14106e5392a044cefbd2a6dfab5b31fcde982ab",
+              "SpectralCertificates.HomogeneousOracle.positive_value": "7ad33cc90f7162f715a485a62bbacbd24cc3126a77aff792556c4208a94ae37f",
+              "SpectralCertificates.HomogeneousOracle.at_infinity": "d9facfe49e9f05ab585cdcd50a4f8b665264afffcd37073abf59072978f5d066",
+              "SpectralCertificates.HomogeneousOracle.homogeneous_oracle": "03eaa30b1b452103eaa11e533038826dfa3482c354b0dd95d4b19dc6a31471ad",
+              "SpectralCertificates.HomogeneousOracle.compact_coordinates": "8119b36e0d365e9172dce4caf391396abb51827b87e4a26e8a941dfae464cb04",
+              "SpectralCertificates.HomogeneousOracle.compact_determines_global": "21ca3607e975b58777b29558b497518578d968ae58dcdec42b1a4b9c69be09f1",
+              "SpectralCertificates.HomogeneousOracle.continuous_real_value": "2ecfb2df6f152902e5486c39756e04dad55815cf9eeb854295fbc0193195d4c4",
+              "SpectralCertificates.HomogeneousOracle.real_box_determined": "1c8fea69cf626c6579025bc0f19b38bb867064d25bb3653168cf1bbecf3dc689",
+              "SpectralCertificates.HomogeneousOracle.global_determines_homogeneous": "5f498c83ae04660119bf3e4c890e6c1729c79ca630fbe60401bf69ca2f99195b",
+              "SpectralCertificates.HomogeneousOracle.essential_iff_real": "4837f347bd4005b8873e04783416403309f8a13f927a90177e4f5678f9d48f82",
+              "SpectralCertificates.HomogeneousOracle.large_scale_counterexample": "3b13f9d5c559f18468bfcd610a7b4249c7f746c4742586e87bd454e59c0d042b",
+              "SpectralCertificates.HomogeneousOracle.active_nonessential": "cd43d0f653fdd1b720fe339511b790cc70d6cbec341d3f06d375d8db932e5f5a",
+              "SpectralCertificates.HomogeneousOracle.word_family_bounds": "cb9dd1b3b9211f8a3b3113243e212918fa8230158a974fd8852cc102edbb2a29",
+              "SpectralCertificates.HomogeneousOracle.word_oracle": "3e48489cb0a1713b42d0ae0c323a1567923bda87a58db1225cd996dc115a2352"
+            },
+            "dependencies": {}
+          },
+          "recorded_at": "2026-12-01T10:11:51.653118+00:00"
         }
       ],
       "blocker": null,
       "requires_new_declarations": true,
-      "summary": "Started the next research attempt."
+      "summary": "Proved the exact homogeneous law for a finite family of rational affine pieces, including a certified scale-zero query and the two-way determination of the real compact function by its rational finite queries.",
+      "checkpoint": {
+        "specification": "c96c24a2fe23487cd372fbe5277401fa79b950a03379c8c80eca9a0cf40596cd",
+        "evidence": {
+          "formal/SpectralCertificates/HomogeneousOracle.lean": "0798cd2c170c019a2b3230c465a7308ddc19bb0b1d1f5a6129feb6bad161f6ac",
+          "docs/research/frontier_homogeneous_oracle.md": "1159bfc1ca5180dcb71cd50ed5d55660166c51315340946a9f1d824a55be105f"
+        },
+        "sources": {
+          "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
+          "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
+          "formal/SpectralCertificates/BoundedOrbitLattice.lean": "173d380e128b421465fc63310c5a61109d0ca2d3a3540d7eaef8e66c3c8b1776",
+          "formal/SpectralCertificates/CompilerAlphabet.lean": "ed4d6ca4f8ed7f3141fba5ee41de10d1839ff282f30552446597669b8478d4e8",
+          "formal/SpectralCertificates/CompilerCertificate.lean": "3f97abb09788865fb389abfb4e6c94c16b4390a32796256b68f22ebc8d31daa2",
+          "formal/SpectralCertificates/CompilerCodes.lean": "5f0c229396287f33e72bfe186f9ebba5307c2007f39beef69ea7ba16a14dfb40",
+          "formal/SpectralCertificates/CompilerInput.lean": "7c3676f13973622e25ca55425b8da6f27baf41c017c63805a077bc84a2bc6319",
+          "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+          "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+          "formal/SpectralCertificates/Core.lean": "13d878dc1fec22beda2be207e700ea1c198419e0bcd1de3866d42b044428e86a",
+          "formal/SpectralCertificates/CorpusAdmission.lean": "8d2fd0883ae110d5fdac31edc765982343133b9ef8493cc02205708d6b22ea24",
+          "formal/SpectralCertificates/CorpusReplay.lean": "fb51bf7cc1a86aacf38a7111e9b591126543cc1a18c160f615a0521090a41fc8",
+          "formal/SpectralCertificates/DetectorLattice.lean": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+          "formal/SpectralCertificates/ExecutorCoordinates.lean": "e731776b56de68489ccd63dbe92ba5b9c8120191008e9e03cdd2e2361ed94d50",
+          "formal/SpectralCertificates/FiniteFieldProbes.lean": "ad252ae82874e2624d7fc02df98d46edffb9c669d275b10a0ead01b3b33213ca",
+          "formal/SpectralCertificates/HistoricalCorrections.lean": "802c20c4b54d577045e3bd3c394c4b486ae222048068c8995b990224273301ad",
+          "formal/SpectralCertificates/HomogeneousOracle.lean": "0798cd2c170c019a2b3230c465a7308ddc19bb0b1d1f5a6129feb6bad161f6ac",
+          "formal/SpectralCertificates/Horizon.lean": "279fd36cdff4229895aa1c978a796ea1a28566c519a5a99430f769fe84a4f07f",
+          "formal/SpectralCertificates/Interfaces.lean": "ba0559549d119e7be63cbea68bdbada9e84e03e00b9b1da2bf268788d3858e79",
+          "formal/SpectralCertificates/MarkedReturns.lean": "f06f2aba350ff17767ee5a82aceab8fd6f1d7aedfc8e980f5ac4eda0fd2cefb2",
+          "formal/SpectralCertificates/MatrixRankTests.lean": "15605d9201f8629b744515fa0949556ccb5f32c7bc6648b9d64b1c8511925bd9",
+          "formal/SpectralCertificates/NormalizedDirections.lean": "e28290a7ac21d4694edc71b562399019f9aa81e2ce966d61396c027376d0e7a8",
+          "formal/SpectralCertificates/ObservableSpan.lean": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+          "formal/SpectralCertificates/ObservationBarrier.lean": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+          "formal/SpectralCertificates/OperatorProduct.lean": "1cb53ef7959d4578b0cb1f2d60c1bd600e210c49e8177c4b733b52428e5aa638",
+          "formal/SpectralCertificates/PrecisionCardinality.lean": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+          "formal/SpectralCertificates/PrecisionQuotient.lean": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+          "formal/SpectralCertificates/ProbeModules.lean": "49dd201413d9978435d45b56dd2a6c4c91c1b9142da287f1928113666a4921fc",
+          "formal/SpectralCertificates/RankOneGraph.lean": "4ccaa9548053011f7ae6fc3eef7daa06ecd1461981210d0efa98edab79d8f789",
+          "formal/SpectralCertificates/ResearchBoundary.lean": "b0978ea3084e784a54dbf761c7bcda46522201e72e6b052f0d9b0edc1323e302",
+          "formal/SpectralCertificates/ResearchCalculus.lean": "d3ce9c8c245de696de14aeb14c07070ce1439c3a2d97dc1d7ccfd21ad98455e3",
+          "formal/SpectralCertificates/ResearchMacroReplay.lean": "cc6f8c09251650b65359d0d675d4ffb0e82ab52210607f0587f6df857b2d1ad2",
+          "formal/SpectralCertificates/ResearchPlanCertificate.lean": "8ff87435e05d185fdfae2c07378d4c9b3d88fa44454dd4a565aba11914d92541",
+          "formal/SpectralCertificates/ResidueLifting.lean": "2402ec55294c0589e07e42b6fedbeca01b255f422ac68ba6db9cdfca11139a5f",
+          "formal/SpectralCertificates/Robust.lean": "80e49540215948f4d4590965d971374f80d2509c4cb402099083237e20cac378",
+          "formal/SpectralCertificates/StressAlphabet.lean": "1fd13e6c1da613f3fbf9a99f2ae69f3530fe0c514cda8c0099dc350bb41cbe28",
+          "formal/SpectralCertificates/Switching.lean": "29b7821ea85a722b9dacc0a4650c060a542343160dfce0445edb8fb75b082554",
+          "formal/SpectralCertificates/TaggedDetectors.lean": "130d1a0e154a416eb1fdb3d8ff2170ce985ebe1986c8d5dd952e54d5268b72b4",
+          "formal/SpectralCertificates/TaggedSwitching.lean": "0a4d8ce10b8194d2a38ead824d88dc689fe356f15233cfb0808180b31198207e",
+          "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
+          "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+          "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+        },
+        "completion_review": "2c3825e7d8f8668046134e1b44907785df9e6f8e0177f80fc35653117f5ca08f",
+        "deliverables": {
+          "formal/SpectralCertificates/HomogeneousOracle.lean": "0798cd2c170c019a2b3230c465a7308ddc19bb0b1d1f5a6129feb6bad161f6ac",
+          "docs/research/frontier_homogeneous_oracle.md": "1159bfc1ca5180dcb71cd50ed5d55660166c51315340946a9f1d824a55be105f"
+        },
+        "declarations": {
+          "SpectralCertificates.HomogeneousOracle.direction_grid": "e6ecc77612e52a7747b0ab466ee61d934dad13945e63aaec472cf240f767fab1",
+          "SpectralCertificates.HomogeneousOracle.directional_gap": "fb0098df5a43e8473eed0c52820c830cfccdd15ee97f84187eca348ebe747a9d",
+          "SpectralCertificates.HomogeneousOracle.perturbation_margin": "95a5602b643a884e90146a574c9bf0ce3809a06a31c1bee093eaafb04eab9d74",
+          "SpectralCertificates.HomogeneousOracle.piece_perspective": "6aa6e12a67883a7a8553a5339a81173c43185d326b3b7172074f0035d3837f49",
+          "SpectralCertificates.HomogeneousOracle.positive_active": "ee569fdbada2671b731c949cb14106e5392a044cefbd2a6dfab5b31fcde982ab",
+          "SpectralCertificates.HomogeneousOracle.positive_value": "7ad33cc90f7162f715a485a62bbacbd24cc3126a77aff792556c4208a94ae37f",
+          "SpectralCertificates.HomogeneousOracle.at_infinity": "d9facfe49e9f05ab585cdcd50a4f8b665264afffcd37073abf59072978f5d066",
+          "SpectralCertificates.HomogeneousOracle.homogeneous_oracle": "03eaa30b1b452103eaa11e533038826dfa3482c354b0dd95d4b19dc6a31471ad",
+          "SpectralCertificates.HomogeneousOracle.compact_coordinates": "8119b36e0d365e9172dce4caf391396abb51827b87e4a26e8a941dfae464cb04",
+          "SpectralCertificates.HomogeneousOracle.compact_determines_global": "21ca3607e975b58777b29558b497518578d968ae58dcdec42b1a4b9c69be09f1",
+          "SpectralCertificates.HomogeneousOracle.continuous_real_value": "2ecfb2df6f152902e5486c39756e04dad55815cf9eeb854295fbc0193195d4c4",
+          "SpectralCertificates.HomogeneousOracle.real_box_determined": "1c8fea69cf626c6579025bc0f19b38bb867064d25bb3653168cf1bbecf3dc689",
+          "SpectralCertificates.HomogeneousOracle.global_determines_homogeneous": "5f498c83ae04660119bf3e4c890e6c1729c79ca630fbe60401bf69ca2f99195b",
+          "SpectralCertificates.HomogeneousOracle.essential_iff_real": "4837f347bd4005b8873e04783416403309f8a13f927a90177e4f5678f9d48f82",
+          "SpectralCertificates.HomogeneousOracle.large_scale_counterexample": "3b13f9d5c559f18468bfcd610a7b4249c7f746c4742586e87bd454e59c0d042b",
+          "SpectralCertificates.HomogeneousOracle.active_nonessential": "cd43d0f653fdd1b720fe339511b790cc70d6cbec341d3f06d375d8db932e5f5a",
+          "SpectralCertificates.HomogeneousOracle.word_family_bounds": "cb9dd1b3b9211f8a3b3113243e212918fa8230158a974fd8852cc102edbb2a29",
+          "SpectralCertificates.HomogeneousOracle.word_oracle": "3e48489cb0a1713b42d0ae0c323a1567923bda87a58db1225cd996dc115a2352"
+        },
+        "dependencies": {}
+      }
     },
     {
       "id": "frontier_precision_completion",

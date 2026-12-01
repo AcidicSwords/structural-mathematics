@@ -439,6 +439,16 @@
         "docs/research/frontier_rank_one_graph.md"
       ],
       "boundaries": "The signed coupling of actual nominal words determines each edge. Factors and strengths belong to their physical parent letters. Independent occurrence choices realize the short variants. Identically zero couplings have infinite weight; the theorem allows zero ports. The rational rank-two square-zero matrix tests the boundary beyond rank one."
+    },
+    "HomogeneousOracle": {
+      "coverage": "Proved the exact homogeneous law for a finite family of rational affine pieces, including a certified scale-zero query and the two-way determination of the real compact function by its rational finite queries.",
+      "implementation": [
+        "formal/SpectralCertificates/HomogeneousOracle.lean"
+      ],
+      "examples_and_checks": [
+        "docs/research/frontier_homogeneous_oracle.md"
+      ],
+      "boundaries": "The rational gap and perturbation are derived from denominators, directions and an intercept bound. The selected piece must already be active and globally essential at finite queries. The word theorem retains that same source word and its count normalization. The spectral finite representation, word acquisition and matrix-derived intercept bounds remain independent hypotheses."
     }
   },
   "theorems": {
@@ -3203,6 +3213,134 @@
         "RS.02"
       ],
       "statement": "An explicit rank-two rational four-dimensional matrix has every entry ±1 but has square zero, with entry orders zero and infinity under any stated additive valuation."
+    },
+    "SpectralCertificates.HomogeneousOracle.direction_grid": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "Clearing the common slope and direction denominators makes the scaled directional value an integer."
+    },
+    "SpectralCertificates.HomogeneousOracle.directional_gap": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "A strict comparison between rational directional values has gap at least the inverse of the cleared denominator."
+    },
+    "SpectralCertificates.HomogeneousOracle.perturbation_margin": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "The specified positive scale bounds the perturbation of two intercepts strictly below the derived directional gap."
+    },
+    "SpectralCertificates.HomogeneousOracle.piece_perspective": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "At a nonzero scale, each homogeneous piece score equals the scale times its finite-query score."
+    },
+    "SpectralCertificates.HomogeneousOracle.positive_active": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "For positive scale the active pieces are precisely those active at the rescaled affine query."
+    },
+    "SpectralCertificates.HomogeneousOracle.positive_value": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "A positive-scale maximum equals the scale times the maximum at the rescaled finite query."
+    },
+    "SpectralCertificates.HomogeneousOracle.at_infinity": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "A piece active at the prescribed rational perturbation maximizes the original directional score at scale zero."
+    },
+    "SpectralCertificates.HomogeneousOracle.homogeneous_oracle": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "At every nonnegative rational scale the same finite-oracle selection is active and globally essential and its score equals the homogeneous maximum."
+    },
+    "SpectralCertificates.HomogeneousOracle.compact_coordinates": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "Every rational finite query has a bounded homogeneous representative at a positive scale in the compact box."
+    },
+    "SpectralCertificates.HomogeneousOracle.compact_determines_global": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "Equality on the rational homogeneous box forces agreement of the finite affine functions on every rational query."
+    },
+    "SpectralCertificates.HomogeneousOracle.continuous_real_value": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "The real homogeneous value of a nonempty finite family of rational affine pieces is continuous."
+    },
+    "SpectralCertificates.HomogeneousOracle.real_box_determined": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "Equality of values on rational box points gives equality at every real point of the closed box."
+    },
+    "SpectralCertificates.HomogeneousOracle.global_determines_homogeneous": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "Agreement of finite-query maxima on every rational direction gives agreement at every real homogeneous point of nonnegative scale."
+    },
+    "SpectralCertificates.HomogeneousOracle.essential_iff_real": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "A rational piece is uniquely active somewhere over the rationals precisely when it is uniquely active somewhere over the reals."
+    },
+    "SpectralCertificates.HomogeneousOracle.large_scale_counterexample": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "A unit perturbation can select a piece with strictly inferior directional value at infinity."
+    },
+    "SpectralCertificates.HomogeneousOracle.active_nonessential": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01"
+      ],
+      "statement": "An affine piece can tie for the maximum while being uniquely active nowhere."
+    },
+    "SpectralCertificates.HomogeneousOracle.word_family_bounds": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01",
+        "SC.03"
+      ],
+      "statement": "For a bounded finite family of nonempty source words, empirical letter frequencies satisfy simplex and denominator bounds; the rate hypothesis gives the normalized intercept bound."
+    },
+    "SpectralCertificates.HomogeneousOracle.word_oracle": {
+      "module": "HomogeneousOracle",
+      "contracts": [
+        "OR.01",
+        "SC.03"
+      ],
+      "statement": "With a certified active and essential finite-query word, the homogeneous selection preserves that actual word, its normalized letter frequencies, and its signed rate term through scale zero."
     }
   }
 }
