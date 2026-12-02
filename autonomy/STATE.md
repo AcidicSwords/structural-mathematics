@@ -4,7 +4,7 @@ Start a topic from an up-to-date `main`. It contains the mathematical workbench,
 
 ## Branches and worktrees
 
-Branch review, 2 December 2026. `main` is the integration branch. The quantum trajectory topic builds on the observer topic; PR #6 builds on PR #5, which targets `main`. [Public branches](https://github.com/AcidicSwords/structural-mathematics/branches) · [Open pull requests](https://github.com/AcidicSwords/structural-mathematics/pulls)
+Branch review, 2 December 2026. `main` is the integration branch. Trajectory PR #7 builds on observer PR #6, which builds on portfolio PR #5 targeting `main`. The boundary-representation topic builds on the published trajectory tip. [Public branches](https://github.com/AcidicSwords/structural-mathematics/branches) · [Open pull requests](https://github.com/AcidicSwords/structural-mathematics/pulls)
 
 | Branch | Role |
 | --- | --- |
@@ -12,21 +12,22 @@ Branch review, 2 December 2026. `main` is the integration branch. The quantum tr
 | `research/quantum-contextual-compilation` | Active quantum work in draft PR #5. Its v6 handoff records circuit bytes, local organizer measurements, sparse-input counterexamples and the next decoder experiment. Read it before starting quantum work. [Draft PR](https://github.com/AcidicSwords/structural-mathematics/pull/5) · [Live competition handoff](https://github.com/AcidicSwords/structural-mathematics/blob/research/quantum-contextual-compilation/competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run/HANDOFF.md) |
 | `research/quantum-observer-reduction` | Active follow-on in draft PR #6, targeting the quantum portfolio branch. Its new contribution is an executable DQI phase compiler and an algebraic description of the native scan phase. The checkpoint reproduces v6 and leaves a cheaper complete submission open. [Draft PR #6](https://github.com/AcidicSwords/structural-mathematics/pull/6) · [Observer compiler and its limits](https://github.com/AcidicSwords/structural-mathematics/blob/research/quantum-observer-reduction/competitions/google-verifiable-quantum-circuit-compilation/observer_compilation/README.md) |
 | `research/quantum-trajectory-compilation` | Follow-on to the observer topic. The recovered checkpoint contains 24 inverse contractions and the DQI/chemistry interface compilers. Its continuation adds complete cubic and shared four-carry constructions, the factored degree-six carry observer, an exact eight-layer DQI rational transfer and a pulled-back six-plus-six receiver with a Clifford terminal readout. No complete charged-cost improvement is established. [Trajectory checkpoint](../competitions/google-verifiable-quantum-circuit-compilation/trajectory_compilation/README.md) · [Continuation and exact scopes](../competitions/google-verifiable-quantum-circuit-compilation/trajectory_compilation/continuation/README.md) |
+| `research/quantum-boundary-representations` | Follow-on from published trajectory commit `ff83cf0`. Proves an eight-bit-root quadratic approximation; independently checks three integer phase maps over every legal input; verifies the half-degree Forney inverse and its zero top coefficient; emits a 420-bit 5-by-7 Fourier frame with exact shared locator feedback. Complete portfolio cost is unchanged. [Results, source bindings and first remaining construction](../competitions/google-verifiable-quantum-circuit-compilation/gemini_boundary_audit/README.md) |
 | `research/operator-observation` | The completed compiler integration branch also backs the prepared local Lean checkout. Its published mathematics is in `main`; a new proof can take its own topic branch. |
 | `research/proof-continuation` | The former handoff branch has no unique work. This page on `main` is the current handoff. |
 | `perf/compiled-observation-runtime` and `perf/networkx-laplacian-energy` | The complete histories of both contributions are in `main`. Their branch tips identify the reviewed implementations. [Merged runtime PR #3](https://github.com/AcidicSwords/structural-mathematics/pull/3) · [Merged NetworkX PR #4](https://github.com/AcidicSwords/structural-mathematics/pull/4) |
 
 To refresh the list, run `git fetch origin` and `git branch -r --no-merged origin/main`. Read each open PR's base with `gh pr list --json headRefName,baseRefName,isDraft`. Compare the topic to that base with `git log --oneline origin/BASE..origin/TOPIC` so inherited work is counted once. Use `git worktree list` and inspect `git status --short --branch` in the relevant checkout for unpublished edits. A branch name or a clean checkout alone cannot tell you who is working.
 
-**Trajectory publication pending, 2 December 2026.** The recovered checkpoint
-and continuation are committed locally as `b60941b` and `5e273aa`. Automatic
-approval review rejected the push because the repository is public and the
-research request did not explicitly authorize public disclosure of the
-generated evidence and derived competition material. Do not retry publication
-without that authorization. The local [prepared PR description](../competitions/google-verifiable-quantum-circuit-compilation/trajectory_compilation/PULL_REQUEST.md)
-states the completed changes, exact verification and remaining cost gap.
-Once explicitly authorized, publish this topic without force and open a draft
-targeting `research/quantum-observer-reduction`; do not merge or submit to Kaggle.
+**Trajectory publication resolved, 2 December 2026.** The owner explicitly
+authorized modification and publication. GitHub now contains the recovered
+checkpoint and continuation as `0952761`, `27bf183` and `ff83cf0`, corresponding
+to local checkpoints `b60941b`, `5e273aa` and `9a21f72`. These remote commits
+were verified before starting the boundary-representation continuation. The
+earlier automatic approval rejection is historical and no longer blocks this
+authorized topic publication. The [trajectory PR description](../competitions/google-verifiable-quantum-circuit-compilation/trajectory_compilation/PULL_REQUEST.md)
+retains its exact verification and cost scope. The new boundary topic targets
+the trajectory branch; neither a merge nor a Kaggle submission is part of it.
 
 ## Current work
 
@@ -46,6 +47,20 @@ The integrated checkout passed the full core regression gate (906 named theorems
 **SC.07** starts with SC.01 and SC.02. In a minimal reachable and observable realization of positive rank, choose bases of actual short prefixes and suffixes. Transfer a scalar bound to all matrix entries and prove short-word attainment at an admitted rational weight. Treat the zero series separately. [Manuscript, lines 108–117](../research/spectral_certificates/math/THEORY.md?plain=1#L108-L117) · [Minimal realization](../formal/SpectralCertificates/HankelRealization.lean) · [Matrix intercept](../formal/SpectralCertificates/CriticalRate.lean)
 
 ## Returning work
+
+**2026-12-02 · Change the representation at a claimed boundary.** The
+[boundary-representation continuation](../competitions/google-verifiable-quantum-circuit-compilation/gemini_boundary_audit/README.md)
+replaces the reported ten-bit quadratic-root limit with a proved eight-bit
+scalar construction and three independently checked integer phase maps, each
+passing all 3,133,452 legal inputs. It verifies the characteristic-two
+half-degree Forney inverse, including the degree-33 bound for degree-35
+locators. A source-bound 5-by-7 Fourier chart links 35 to the actual GF(4096)
+field and exposes a shared rank-one locator feedback. Its emitted 25,487-CNOT
+transform uses 420 existing qubits and no helpers, with independent and native
+replay. The Gemini audit records existing arithmetic, observer-sensitive error
+rates, gauge-baseline corrections and unexecuted chemistry projections. No
+complete portfolio gain or new Lean build is claimed. The current complete
+local score remains 33.62268064917154.
 
 **2026-12-02 · Compile through reachable encodings and measurement history.**
 The [trajectory checkpoint](../competitions/google-verifiable-quantum-circuit-compilation/trajectory_compilation/README.md)
