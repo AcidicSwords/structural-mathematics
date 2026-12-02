@@ -1,6 +1,6 @@
 # Start here · Structural Mathematics
 
-Start from the Git checkout you will actually edit. Read the [original research contract](AGENTS.md), [notation](math/NOTATION.md), [checked definitions](docs/DEFINITIONS.md) and [roadmap](GOAL.md). The [shared handoff](autonomy/STATE.md#branches-and-worktrees) distinguishes integrated results, active branches and open mathematics. A topic can have its own newer handoff. Use `git fetch origin`, `git status --short --branch` and `git worktree list` to locate work already in progress.
+Start from the Git checkout you will actually edit. Read the [original research contract](AGENTS.md), [notation](math/NOTATION.md), [checked definitions](docs/DEFINITIONS.md) and [roadmap](GOAL.md). The [shared handoff](autonomy/STATE.md#branches-and-worktrees) distinguishes integrated results, active branches and open mathematics. A topic can have its own newer handoff. In an older checkout, consult the [published branch map](https://github.com/AcidicSwords/structural-mathematics/blob/main/autonomy/STATE.md#branches-and-worktrees) for newly opened topics and their bases. Use `git fetch origin`, `git status --short --branch` and `git worktree list` to locate work already in progress.
 
 ## How the mathematics fits together
 
