@@ -21,6 +21,8 @@ The integrated checkout passed the full core regression gate (906 named theorems
 
 ## Returning work
 
+**2026-12-02 · First quantum portfolio with lower charged costs.** A seventh DQI gauge anchor saved 70,048 Toffoli-like gates over 102,400 paired shots, and a fixed-geometry FeMoCo refit lowered chemistry cost by 0.13037. The combined ZIP scored 33.40546 on a full local organizer replay. The team is preserving the Kaggle slot for the 35.08412 frontier. A new Lean proof and verified host-data binding place the best possible chemistry normalization at the present gate and qubit counts within 0.266% of the public parameters. Work continues on the circuit costs. [Run, builders and receipts](../competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run/README.md)
+
 **2026-12-02 · Current quantum circuits and compiler optimization.** The
 [new component handoff](../competitions/google-verifiable-quantum-circuit-compilation/structure_transport/HANDOFF.md)
 pins the two user-supplied notebooks and downloads their actual current public

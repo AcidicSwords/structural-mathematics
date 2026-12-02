@@ -16,6 +16,14 @@ The parent scored **33.40550** on this component-level replay, with zero sampled
 
 An independent end-to-end run used the organizer's metric notebook, its Linux Kickmix binary, and the same predeclared full-length salt for the organizer sample and both ZIPs. The public parent scored **33.272527** and the published branch components plus the identical public DQI scored **33.272522**. DQI cost was 308,693,003,708 on this draw. The organizer also accepted all four individual source/candidate comparisons. Both chemistry instances have 13,108 charged Toffolis, 405 qubits, and $\lambda_{\rm eff}=46.91053542$. The cleaned inverse and its parent both have 36 qubits, an exact expected 1,433.75 Toffolis, 4.5 T gates and 33 other rotations. The 117,341-CNOT reduction is a simulator improvement. [Public ZIP replay](evidence/public_portfolio.json) · [Combined ZIP replay](evidence/combined_portfolio.json) · [Published component comparisons](evidence/published_components.json) · [Kaggle metric](https://www.kaggle.com/code/metric/google-quantum-ai-metric)
 
+### First portfolio with lower measured component costs
+
+The seventh-anchor DQI circuit and the fixed-geometry chemistry refit, combined with the cleaned 36-qubit inverse, scored **33.4054576121** in a full local run of the organizer's metric. The complete ZIP has SHA-256 `e0d82e6cdcc80a3af1dd01b1feafe92eeb69968d604dac2ed923acb326734298`. The submission slot is reserved for a candidate at the current leading score. [Full portfolio replay](evidence/priced_portfolio_v1.json)
+
+On 102,400 identical DQI shots, both the public decoder and the new decoder had zero value and phase errors. The new decoder skipped 6,368 additional eleven-gate cells, saving **70,048 executed Toffoli-like gates in aggregate**, or **0.6840625 per shot**, at 900 qubits. The fixed-geometry chemistry change reduced its deterministic cost by **0.13037** at 405 qubits. Changing a circuit also changes the organizer's random seed, even when the salt stays fixed. The paired comparisons isolate the circuit savings. [DQI builder and comparison](../dqi_research/README.md) · [Chemistry builder and comparison](../chemistry_research/README.md)
+
+Rebuild the chemistry directory with `chemistry_research/materialize.py` and the DQI circuit with `dqi_research/build_selector.py`, using the inputs named in each component guide. Pass both outputs and the cleaned inverse to `leaderboard_run/assemble_portfolio.py`. Include the upstream DQI `NOTICE`, the published `structure_transport/NOTICE.md` and `LICENSE`, and the [portfolio changes](CHANGES.md). The organizer scores the extracted circuit and parameter files. The receipt also identifies the particular ZIP evaluated.
+
 ## Program of experiments
 
 | Track | Protected observation | Experiment and decision |
