@@ -7,10 +7,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-import kickmix as km
 import numpy as np
 
-from dqi.verify_submission_dqi import FieldTables, ProblemSpecDQI, sample_shots
 
 
 PARENT_KMB = "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f"
@@ -20,12 +18,42 @@ N_INPUT = 840
 N_QUBITS = 900
 
 
-def fixed_mask_bits():
+def declared_registers(source):
+    """Read the named organizer registers in logical word and bit order."""
+    buffers = {}
+    registers = {}
+    with source.open("rb") as tape:
+        for line in tape:
+            parts = line.split()
+            if parts[0] == b"APPEND_TO_REGISTER":
+                wire, register = parts[1:]
+                buffers.setdefault(register, []).append((wire[:1], int(wire[1:])))
+            elif parts[0] == b"REGISTER":
+                register, name = parts[1:]
+                registers[name.strip(b'"').decode("ascii")] = buffers.pop(register)
+            else:
+                break
+
+    def flatten(prefix, count, kind):
+        result = []
+        for i in range(count):
+            word = registers[f"{prefix}{i}"]
+            if len(word) != 12 or any(wire_kind != kind for wire_kind, _ in word):
+                raise ValueError(f"Invalid register {prefix}{i}")
+            result.extend(wire_id for _, wire_id in word)
+        if len(set(result)) != len(result):
+            raise ValueError(f"Repeated physical wire in {prefix} registers")
+        return result
+
+    return flatten("S", 70, b"q"), flatten("E", 4095, b"b")
+
+
+def fixed_mask_bits(mask_wires):
     """A single public deterministic mask for every physical syndrome and measurement history."""
     result = bytearray(1_000_000)
     state = 13_377_339
     word = (1 << 64) - 1
-    for index in range(4095 * 12):
+    for index in mask_wires:
         state = (state + 0x9E3779B97F4A7C15) & word
         value = ((state ^ (state >> 30)) * 0xBF58476D1CE4E5B9) & word
         value = ((value ^ (value >> 27)) * 0x94D049BB133111EB) & word
@@ -33,14 +61,15 @@ def fixed_mask_bits():
     return result
 
 
-def write_basis_projection(source, destination):
+def write_basis_projection(source, destination, cut=CUT):
     """Evaluate the classical transcript and emit its effective operations on basis values."""
-    classical = fixed_mask_bits()
+    data_wires, mask_wires = declared_registers(source)
+    classical = fixed_mask_bits(mask_wires)
     parent_guards = []
     enabled = True
     with source.open("rb") as tape, destination.open("wb") as out:
         for index, line in enumerate(tape, 1):
-            if index > CUT:
+            if index > cut:
                 break
             if line.startswith(b"PUSH_CONDITION "):
                 parent_guards.append(enabled)
@@ -72,11 +101,15 @@ def write_basis_projection(source, destination):
                 elif not instruction.startswith((b"APPEND_TO_REGISTER ", b"REGISTER ", b"INFO_TAG ",
                                                   b"Z ", b"CZ ", b"CCZ ", b"NEG")):
                     raise ValueError(f"Unexpected opcode at line {index}: {instruction[:70]!r}")
-        if index < CUT:
+        if index < cut:
             raise ValueError("Input ends before the public witness")
+    return data_wires
 
 
 def physical_inputs():
+    import kickmix as km
+    from dqi.verify_submission_dqi import FieldTables, ProblemSpecDQI, sample_shots
+
     spec = ProblemSpecDQI.benchmark_instance()
     tables = FieldTables(km.GF2Field(12))
     random = np.random.default_rng(67_341_260)
@@ -139,14 +172,16 @@ def count_affine_products(rows, basis):
 
 
 def audit(path):
+    import kickmix as km
+
     values = physical_inputs()
     with TemporaryDirectory() as temp:
         projection = Path(temp) / "prefix.kmx"
-        write_basis_projection(path, projection)
+        input_ids = write_basis_projection(path, projection)
         circuit = km.Circuit.from_file(str(projection))
     wires = km.array([km.q(i) for i in range(N_QUBITS)])
     simulator = km.Simulator(batch_size=SHOTS, seed=12345)
-    simulator.write_across_shots(wires[:N_INPUT], values)
+    simulator.write_across_shots(km.array([km.q(i) for i in input_ids]), values)
     simulator.do(circuit)
     observed = simulator.read_across_shots(wires)
     rows = bit_rows(observed)
@@ -162,6 +197,8 @@ def audit(path):
         "physical_organizer_inputs": SHOTS, "fixed_input_mask_generator": "SplitMix64 low bits; seed 13377339",
         "fixed_hmr_transcript": "zero at every enabled HMR",
         "value_projection_operations": len(circuit), "qubits": circuit.num_qubits,
+        "input_binding": "S0 through S69, each named register in its declared bit order",
+        "raw_qubit_ids_equal_to_logical_indices": sum(i == q for i, q in enumerate(input_ids)),
         "input_sha256": digest(values), "quantum_values_sha256": digest(observed),
         "affine_rank": rank, "distinct_physical_control_pairs": len(rows) * (len(rows) - 1) // 2,
         "pair_products_in_affine_span": affine_pairs,

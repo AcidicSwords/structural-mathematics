@@ -206,9 +206,31 @@ def install_direct(v7):
     exec(compile(ret, "<direct projective seed return>", "exec"), namespace)
     end.SeqEnd.forward = namespace["forward"]
     end.SeqEnd.reverse = namespace["reverse"]
+    return namespace, fwd, ret
 
 
-def build(source_build, official, out, mode):
+def install_reciprocal(v7):
+    from reciprocal_endpoint import install
+    install(v7)
+
+
+def install_narrow(v7):
+    from narrow_projective_key import install
+    install(v7)
+
+
+def install_narrow901(v7):
+    from narrow_projective_key import install
+    install(v7, tight=True)
+
+
+def build(source_build, official, out, mode, mixed_places=None):
+    if mixed_places is not None:
+        if mixed_places not in range(4) or mode == "reciprocal":
+            raise ValueError("The mixed finish needs a monic gauge and zero through three displaced places")
+        chart_source = Path(__file__).resolve().parent.parent / "leaderboard_run"
+        if not (chart_source / "native_quotient_chart.py").is_file():
+            raise FileNotFoundError(f"Expected the sibling finish generator at {chart_source}")
     with (source_build / "full.kmb").open("rb") as stream:
         if file_digest(stream, "sha256").hexdigest() != RAW:
             raise ValueError("Expected the reproduced 889-qubit source build")
@@ -221,7 +243,13 @@ def build(source_build, official, out, mode):
         source = replace_one(source, "Path('/tmp/conf_build')", f"Path({str(work / 'sources')!r})")
         source = replace_one(source, "a.mode = 'full'; a.maxq = 889", "a.mode = 'full'; a.maxq = 930")
         old = "import atexit,held_scalar_handoffs;atexit.register(held_scalar_handoffs.install(V7,a.out,False,False,True))"
-        source = replace_one(source, old, "pass  # Restore each native scalar phase at its original site.")
+        if mode != "reciprocal":
+            source = replace_one(source, old, "pass  # Restore each native scalar phase at its original site.")
+        if mixed_places is not None:
+            hook = "import held_stage_hook;held_stage_hook.install"
+            overlay = (f"sys.path.insert(0, {str(chart_source)!r});"
+                       f"import native_quotient_chart;native_quotient_chart.install({mixed_places});")
+            source = replace_one(source, hook, overlay + hook)
         lines = source.splitlines()
         for prefix in ("old_ext.write_text(_ap(", "import symmetric_debts;symmetric_debts.fix(", "terminal_guard.patch(CODE/"):
             matches = [line for line in lines if line.strip().startswith(prefix)]
@@ -261,6 +289,7 @@ if __name__ == "__main__":
     parser.add_argument("source_build", type=Path)
     parser.add_argument("official", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--mode", choices=("reference", "direct"), default="reference")
+    parser.add_argument("--mode", choices=("reference", "direct", "narrow", "narrow901", "reciprocal"), default="reference")
+    parser.add_argument("--mixed-places", type=int, choices=range(4), metavar="{0,1,2,3}")
     args = parser.parse_args()
-    build(args.source_build.resolve(), args.official.resolve(), args.out.resolve(), args.mode)
+    build(args.source_build.resolve(), args.official.resolve(), args.out.resolve(), args.mode, args.mixed_places)

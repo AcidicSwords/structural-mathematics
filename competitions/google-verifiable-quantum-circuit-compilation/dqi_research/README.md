@@ -15,6 +15,8 @@ The reduction is 63,680 CCX and 6,368 CCZ in total. At a portfolio score of 33.4
 
 [The residue-phase experiment](RESIDUE_OBSERVER.md) removes the converter and scan algebraically on an editable synthesis chart. Its GF(8) native circuit passes the entire input domain; the costed full-field implementation needs more workspace than the competition candidate.
 
+The current native decoder also exposes a monic locator, a masked amplitude polynomial, and an earlier pre-division numerator. The early and late banks obey the same polynomial congruence on 4,608 trajectories. The measured forward interval and root scan together contain 84,647 static CCX or CCZ operations. [Physical locator](NATIVE_LOCATOR.md) · [Numerator, phase and reproduction](NATIVE_NUMERATOR.md)
+
 ## Which observations survive a change of gauge?
 
 DQI promises a weight-at-most-35 error vector over a Reed–Solomon code. The input gives 70 syndrome words and a classical mask with 4,095 field elements. The circuit's output is the phase of the mask paired with the decoded error. Adding any syndrome row to the mask changes that pairing by a known linear function of the syndrome, which the native circuit applies as a compensating phase. This freedom lets different gauges represent the same physical transformation. A change that merely preserves the decoded error string would miss the observable the organizer actually tests.
