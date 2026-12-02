@@ -1,0 +1,66 @@
+{
+  "status": "PASS_INDEPENDENT_EXACT_POLYNOMIAL_AND_ALGEBRA_REVIEW",
+  "reviewer": "refresh_math_inverse",
+  "review_script_sha256": "cdb5250deb3de9c49be5fbb359ff246986defff6eb29ff27fa41f5805498ebee",
+  "reviewed_report_sha256": "a5c0738b5fbde38116f8f93e3d3b317b9763669e54d1b5a87e8f2732c5edaf9c",
+  "reviewed_implementation_sha256": "2f6089a0c0bb6dab52cca223c39c40bdc07d2ae1d8f07e351d6f17402c5df9c6",
+  "literal_block_sha256": "1801199e2c2e7cfd1d2f7b04ee797134976d3001a67f87ad489ca3c92d0d1e1b",
+  "source_block_lines": 4997,
+  "source_operations": {
+    "CX": 4871,
+    "CCX": 126
+  },
+  "native_block_identity": {
+    "method": "Independent exact bit-parallel execution on zero, every support basis vector, and every support basis pair",
+    "active_physical_wires": 84,
+    "determining_probes": 3571,
+    "degree_at_most_two_verified": true,
+    "all_Toffoli_controls_linear": true,
+    "outside_support_wires_are_identity": true,
+    "scope": "Complete 900-wire ambient Boolean map by degree-two determination plus identity on untouched wires",
+    "final_CNOT_matrix_rank": 900,
+    "control_covector_rank": 48,
+    "result_direction_rank": 36,
+    "control_output_pairings_all_zero": true
+  },
+  "field": {
+    "modulus": "0x19b1",
+    "degree": 12,
+    "irreducibility_method": "No monic factor of degrees one through six",
+    "factor_trials": 126,
+    "k": "0x3cd",
+    "k_inverse": "0x38f",
+    "square_correction_coefficient": "0xb"
+  },
+  "convolution_identity": {
+    "input_GL4_determinant": "1",
+    "output_product_coordinate_determinant": "0x3cd",
+    "independent_complete_degree_two_probes": 1177,
+    "probe_sufficiency": "A degree-two Boolean polynomial is determined by f(0), f(e_i), f(e_i+e_j); count is 1+48+C(48,2)=1177",
+    "bilinear_probe_sufficiency": "Two bilinear maps on 12-by-12 binary coordinates agree everywhere if they agree on all 144 ordered basis pairs",
+    "squaring_linear_coordinate_checks": 4096,
+    "squaring_binary_rank": 12,
+    "qualification": "Squaring is F2-linear, generally not F4096-linear; the field-linear input/output transformation also requires the displayed free binary-linear square corrections"
+  },
+  "source_intervals": {
+    "convention": "One-based inclusive physical KMX lines",
+    "current": [
+      128792610,
+      128797606
+    ],
+    "parent": [
+      113582729,
+      113587725
+    ],
+    "literal_parent_current_bytes_equal": true,
+    "snapshot_pre_line": 128792609,
+    "tracker_semantics": "lifetime_pack.cc increments its one-based line counter and captures the snapshot before processing that line",
+    "snapshot_boundary": "One intervening declared diagonal CZ leaves basis values unchanged; its phase is outside the value-map certificate",
+    "membership_scope": "Fresh full-source extraction was not repeated. Membership uses the retained source bindings and the DQI agent's extraction provenance; the literal blocks and interval lengths were independently checked"
+  },
+  "affine_history": {
+    "formal_affine_rank": 60,
+    "qualification": "Rank is in the retained conservative formal-coordinate model, not a claim of independent reachable nonlinear inputs"
+  },
+  "conclusion": "The algebra and determining families are valid. This certifies the displayed value-map reconception; it does not certify a lower-cost circuit, measurement-record removal, a complete instrument replacement, or a leaderboard improvement."
+}

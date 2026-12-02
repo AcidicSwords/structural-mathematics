@@ -4,13 +4,14 @@ Start a topic from an up-to-date `main`. It contains the mathematical workbench,
 
 ## Branches and worktrees
 
-Branch review, 2 December 2026. `main` is the integration branch. Two draft branches carry quantum work. PR #6 builds on PR #5, which targets `main`. [Public branches](https://github.com/AcidicSwords/structural-mathematics/branches) · [Open pull requests](https://github.com/AcidicSwords/structural-mathematics/pulls)
+Branch review, 2 December 2026. `main` is the integration branch. The quantum trajectory topic builds on the observer topic; PR #6 builds on PR #5, which targets `main`. [Public branches](https://github.com/AcidicSwords/structural-mathematics/branches) · [Open pull requests](https://github.com/AcidicSwords/structural-mathematics/pulls)
 
 | Branch | Role |
 | --- | --- |
 | `main` | Start here for the integrated corpus, applications and Santa workspace. SC.06 and SC.07 are open proof directions. Santa has no separate published topic at this review. |
 | `research/quantum-contextual-compilation` | Active quantum work in draft PR #5. Its v6 handoff records circuit bytes, local organizer measurements, sparse-input counterexamples and the next decoder experiment. Read it before starting quantum work. [Draft PR](https://github.com/AcidicSwords/structural-mathematics/pull/5) · [Live competition handoff](https://github.com/AcidicSwords/structural-mathematics/blob/research/quantum-contextual-compilation/competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run/HANDOFF.md) |
 | `research/quantum-observer-reduction` | Active follow-on in draft PR #6, targeting the quantum portfolio branch. Its new contribution is an executable DQI phase compiler and an algebraic description of the native scan phase. The checkpoint reproduces v6 and leaves a cheaper complete submission open. [Draft PR #6](https://github.com/AcidicSwords/structural-mathematics/pull/6) · [Observer compiler and its limits](https://github.com/AcidicSwords/structural-mathematics/blob/research/quantum-observer-reduction/competitions/google-verifiable-quantum-circuit-compilation/observer_compilation/README.md) |
+| `research/quantum-trajectory-compilation` | Follow-on to the observer topic. Contains 24 exact inverse layer contractions, source-bound reachable-chart compilation, a hidden finite-field convolution in DQI, and a complete chemistry interface compiler. Exact correctness and charged-cost gains are reported separately. [Trajectory checkpoint](../competitions/google-verifiable-quantum-circuit-compilation/trajectory_compilation/README.md) |
 | `research/operator-observation` | The completed compiler integration branch also backs the prepared local Lean checkout. Its published mathematics is in `main`; a new proof can take its own topic branch. |
 | `research/proof-continuation` | The former handoff branch has no unique work. This page on `main` is the current handoff. |
 | `perf/compiled-observation-runtime` and `perf/networkx-laplacian-energy` | The complete histories of both contributions are in `main`. Their branch tips identify the reviewed implementations. [Merged runtime PR #3](https://github.com/AcidicSwords/structural-mathematics/pull/3) · [Merged NetworkX PR #4](https://github.com/AcidicSwords/structural-mathematics/pull/4) |
@@ -23,7 +24,7 @@ To refresh the list, run `git fetch origin` and `git branch -r --no-merged origi
 | --- | --- | --- |
 | Observation runtime | Every attained code occurs exactly once in a checked table. Its transitions preserve the protected output after every finite action word. | If scaling the table checker, prove that a replacement for the pairwise distinctness check rejects both repeated and missing codes. The separate dense example still has no completed kernel replay. [Runtime and evidence](../docs/OBSERVATION_RUNTIME.md) |
 | NetworkX contribution | The energy change of the specified deletion is an exact local expression for every finite real square matrix. The implementation includes a patch against pinned upstream source and tested floating-point fallbacks. | Compare the patch with current upstream semantics and its existing tests before proposing it to NetworkX. The in-project integration and an upstream acceptance are separate milestones. [Application](../applications/networkx_laplacian/README.md) |
-| Google Quantum AI | Retained v6 has local organizer score 33.62268064917154. New observer work compiles two Cartier operations into a phase with at most 2,856 CCZ and no helper qubits, and gives a complete degree-12 reference for the actual fixed native scan mask. | Factor the locator-dependent receiver into a cheaper complete circuit, implement the runtime-mask interface, then splice and price it. The retained DQI still has sparse-input counterexamples. [Current results and exact boundaries](../competitions/google-verifiable-quantum-circuit-compilation/observer_compilation/README.md) |
+| Google Quantum AI | Retained v6 has local organizer score 33.62268064917154. The trajectory checkpoint adds exact whole-circuit inverse contractions, a DQI convolution certificate and a measured chemistry interface compiler; it has no new charged-cost gain. Earlier observer work supplies the Cartier phase compiler. | Change the whole carry encoding, fuse DQI arithmetic with its retained history and cleanup, or reduce the complete chemistry product interface. Price a complete accepted candidate. The retained DQI still has sparse-input counterexamples. [Trajectory results and scope](../competitions/google-verifiable-quantum-circuit-compilation/trajectory_compilation/README.md) · [Observer work](../competitions/google-verifiable-quantum-circuit-compilation/observer_compilation/README.md) |
 | Santa 2026 | The organizer's scorer replayed the official sample in 1,490,379 steps over 1,000 puzzles, including overwrites and targets credited when first seen. | Prove sound replay with register overwrites and cumulative target coverage. Derive the lower bound from distinct targets still unseen and test a suffix-preserving program edit. [Santa workspace](../competitions/santa-2026/README.md) |
 
 The integrated checkout passed the full core regression gate (906 named theorems), replay of all five historical editions, the table runtime gate and the NetworkX gate (75 upstream tests and 101 independent oracle cases). The two application audits have distinct scopes and the runtime imports core proofs. The competition guides record the starting baselines and open experiments. [Integrated verification](https://github.com/AcidicSwords/structural-mathematics/commit/a732dc1dd2a2fb7962f3025327b7b27c50beecd5) · [Core statement ledger](../docs/workbench_ledger.json) · [Runtime check](../verification/observation-runtime/summary.json) · [NetworkX check](../verification/networkx-laplacian/result.json)
@@ -35,6 +36,24 @@ The integrated checkout passed the full core regression gate (906 named theorems
 **SC.07** starts with SC.01 and SC.02. In a minimal reachable and observable realization of positive rank, choose bases of actual short prefixes and suffixes. Transfer a scalar bound to all matrix entries and prove short-word attainment at an admitted rational weight. Treat the zero series separately. [Manuscript, lines 108–117](../research/spectral_certificates/math/THEORY.md?plain=1#L108-L117) · [Minimal realization](../formal/SpectralCertificates/HankelRealization.lean) · [Matrix intercept](../formal/SpectralCertificates/CriticalRate.lean)
 
 ## Returning work
+
+**2026-12-02 · Compile through reachable encodings and measurement history.**
+The [trajectory checkpoint](../competitions/google-verifiable-quantum-circuit-compilation/trajectory_compilation/README.md)
+adds 24 exact inverse layer replacements, with complete 3,133,452-input and
+symbolic all-record certification. It still uses 36 qubits and the same
+expected paid gates. A shared one-AND receiver exposes four separated
+phase features, but the tested smaller receivers do not meet the price and
+accuracy contract. The actual DQI 126-CCX quadratic block is conjugate to
+degree-one polynomial convolution over GF(4096), with explicitly checked
+binary-linear square corrections. A separate complete-source analysis
+finds 682 entries at the 900-value width peak; one exact local history-chart
+replacement removes a temporary lifetime without reducing the complete
+width. Chemistry's changed nonlinear interface passes the unchanged host
+on 78,016 shots at the same cost. Independent review found and fixed a
+branch-only classical-write omission, bounded-window liveness gaps and
+output-write failure handling. Source extraction and all replacement
+receipts are bound to the actual bytes. The 166-file/core preflight passed;
+no fresh Lean build or new official Kaggle score is claimed.
 
 **2026-12-02 · Updated portfolio audit and exact observer compilation.** The
 new [observer checkpoint](../competitions/google-verifiable-quantum-circuit-compilation/observer_compilation/README.md)
