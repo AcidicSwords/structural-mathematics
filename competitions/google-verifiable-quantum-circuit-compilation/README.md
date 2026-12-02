@@ -41,6 +41,18 @@ the sign $(-1)^{c\cdot\mathrm{bin}(e)}$ in the host’s bit order. [Host paper, 
 
 ## Contextual compilation research
 
+The latest [current-circuit work](structure_transport/README.md) starts from the
+two supplied high-scoring notebook exports and their actual public assets. Its
+chemistry compiler removes **117,341 CNOTs (22.7777%)** from the 15 current
+loaders, with universal rewrite checks and an independently measured **1.2133x**
+local simulator execution speedup. An exact cleanup of the current 36-qubit
+inverse removes 707 unreachable instructions. Both changes preserve the
+score-relevant resources; no higher leaderboard score is claimed. The
+[shared-agent handoff](structure_transport/HANDOFF.md) includes ready component
+artifacts, source hashes, source-bound failed phase searches, a temporal Z4
+phase module, and a command for the agent with host data to run the official
+source/candidate comparisons.
+
 The [research handoff](contextual_compilation/HANDOFF.md) supplies executable
 translations of the repo's observation and context principles, a source-bound
 44-qubit public inverse-square-root reference, exact all-measurement-record

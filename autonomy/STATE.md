@@ -21,6 +21,21 @@ The integrated checkout passed the full core regression gate (906 named theorems
 
 ## Returning work
 
+**2026-12-02 · Current quantum circuits and compiler optimization.** The
+[new component handoff](../competitions/google-verifiable-quantum-circuit-compilation/structure_transport/HANDOFF.md)
+pins the two user-supplied notebooks and downloads their actual current public
+assets. An exact Clifford compiler removes 117,341 CNOTs (22.7777%) from the
+15 chemistry loaders; the independent actual-workload replay checks 4,680,960
+shot-passes and observes 1.2133x local simulator execution speed. The current
+36-qubit inverse passes all specified inputs and all symbolic measurement
+records. Removing 707 instructions with provably false guards preserves the
+same expected priced resources. No new leaderboard score or Lean theorem is
+claimed. The temporal Z4 phase module and scoped failures are retained for a
+changed nonlinear representation. The agent with the downloaded host data
+should run `structure_transport/run_official.py` in its compatible Linux
+environment; the host verifiers are absent from this checkout. The preceding
+44-qubit research package and all core proof/release files remain preserved.
+
 **2026-12-02 · Quantum compilation handoff.** The
 [competition research directory](../competitions/google-verifiable-quantum-circuit-compilation/contextual_compilation/HANDOFF.md)
 now contains exact ideal-gate verification of a pinned public 44-qubit circuit
