@@ -18,6 +18,16 @@ Branch review, 2 December 2026. `main` is the integration branch. The quantum tr
 
 To refresh the list, run `git fetch origin` and `git branch -r --no-merged origin/main`. Read each open PR's base with `gh pr list --json headRefName,baseRefName,isDraft`. Compare the topic to that base with `git log --oneline origin/BASE..origin/TOPIC` so inherited work is counted once. Use `git worktree list` and inspect `git status --short --branch` in the relevant checkout for unpublished edits. A branch name or a clean checkout alone cannot tell you who is working.
 
+**Trajectory publication pending, 2 December 2026.** The recovered checkpoint
+and continuation are committed locally as `b60941b` and `5e273aa`. Automatic
+approval review rejected the push because the repository is public and the
+research request did not explicitly authorize public disclosure of the
+generated evidence and derived competition material. Do not retry publication
+without that authorization. The local [prepared PR description](../competitions/google-verifiable-quantum-circuit-compilation/trajectory_compilation/PULL_REQUEST.md)
+states the completed changes, exact verification and remaining cost gap.
+Once explicitly authorized, publish this topic without force and open a draft
+targeting `research/quantum-observer-reduction`; do not merge or submit to Kaggle.
+
 ## Current work
 
 | Area | Established | First open step |
