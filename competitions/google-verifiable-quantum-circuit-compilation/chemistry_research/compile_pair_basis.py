@@ -145,7 +145,8 @@ def main():
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("source", type=Path, help="Canonical-order component made by coarse_basis.py")
     parser.add_argument("destination", type=Path, help="New component directory")
-    parser.add_argument("--batches", type=int, nargs="+", default=[1, 3, 5, 8, 10, 15])
+    parser.add_argument("--batches", type=int, nargs="+",
+                        help="Batch widths to test. The default tests every width fitting the 128-qubit compiler.")
     args = parser.parse_args()
     sys.path[:0] = [str(args.data / "kickmix"), str(args.data / "verifiers")]
     from dfthcsos.example_submission.angle_k_reference_circuit import batch_deltas, write_kmx_family
@@ -168,8 +169,10 @@ def main():
     words = result["angle_words"] = result["angle_words"][permutation]
     price = np.inf
     trials = []
-    for batch in args.batches:
-        if batch < 1 or (len(words)-1).bit_length()*2-1 + batch*bits > 128:
+    address_workspace = 2 * (len(words) - 1).bit_length() - 1
+    batches = args.batches if args.batches is not None else range(1, (128 - address_workspace) // bits + 1)
+    for batch in batches:
+        if batch < 1 or address_workspace + batch * bits > 128:
             raise ValueError(f"Invalid batch or required angle workspace exceeds the cap: {batch}")
         circuits = [build(delta, shapes, bits) for delta in batch_deltas(words, batch)]
         recovered, _, gates = recover_words_from_circuits(

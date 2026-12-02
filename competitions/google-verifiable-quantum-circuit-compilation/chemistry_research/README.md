@@ -2,7 +2,11 @@
 
 The organizer’s chemistry verifier accepted the released weights on the published 15 optimized angle loaders. The chemistry cost fell from 249,035,835.81753036 to **249,035,835.68716118**. Both use 405 qubits and 13,108 Toffolis. This 0.13037 reduction is smaller than one displayed portfolio-score digit. The [full local verification receipt](official_local.json) contains the errors, resource counts and circuit-set digest.
 
-The six-bit study produced a second fully verified FeMoCo representation, an exact transfer from seven-bit projectors, and a compiler that removes 81.8% of the six-bit reference loader's priced gates at fixed batch size. Its absolute chemistry cost is 11.38 billion. The study also records compact quantization-aware fits and numerical lower bounds on simpler dictionaries. [Six-bit constructions, experiments and reproduction commands](SIX_BIT.md)
+The later public version 4 passed at **249,034,678.1707479** with the same priced circuit counts. Its 426 word edits and new square coefficients are the newer comparison point. The reproducible candidates below pin their stated source releases. [Version 4 dataset](https://www.kaggle.com/datasets/konradbhopenottaken/qcc-light-mu-selector-dqi/versions/4) · [Comparison and rank studies](v4_experiments.json)
+
+The coarse-angle study proves that three rotation bits are necessary and sufficient for a passing FeMoCo component. It includes an exact transfer from seven-bit projectors and a compiler that removes 81.8% of the six-bit reference loader's priced gates at fixed batch size. Its best six-bit chemistry cost is 11.24 billion. Five bits give the lowest cost for that physical construction and compiler at 11.10 billion. [Constructions, experiments and reproduction commands](SIX_BIT.md)
+
+A compact seven-bit experiment reduced one priced transition plane from eight standalone mixed products to two across all 1,219 addresses. It passed the full verifier at a chemistry cost of 271,555,145.08. A second fit changed exactly 215 words in one bit and kept the first 14 loaders. Its native final loader and fitted normalization bring the complete cost to **250,746,544.05**, 0.687% above its seven-bit source. [Paid transition and circuit measurements](SIX_BIT.md#a-priced-transition-with-two-mixed-products) · [Native compiler and receipt](SIX_BIT.md#a-sparse-replacement-inside-the-shared-loader)
 
 ## Rebuild the checked component
 
@@ -33,6 +37,8 @@ python rank_bounds.py --data /host source/dfthcsos/submission.npz
 ```
 
 ## How far the rank can fall
+
+Each of the nine public groups **needs exactly 127 orbital atoms** to preserve its own two-body Gram matrix. This applies to both the original geometry and the December 2 version 4. The certificate uses the true seven-bit Givens angles and the submitted binary floating-point weights in exact finite-field arithmetic. It allows arbitrary replacement orbitals and any number of square factors for each group. Moving a contribution between groups or accepting physical error changes the question. [Dictionary proof and approximation margins](SIX_BIT.md#exact-orbital-rank-of-the-public-groups) · [Nonzero determinants for both releases](dictionary_rank.json)
 
 The shifted FeMoCo two-body target is a symmetric matrix on 2,926 unordered orbital pairs. The off-diagonal pair coordinates carry a factor of √2 so the matrix Frobenius norm equals the organizer’s four-index norm. Each of the `R C` factors contributes one positive-semidefinite outer product. Keeping the largest positive eigenvalues gives the best possible Frobenius approximation at each rank. For a prescribed projector span, the residual outside that span adds in quadrature.
 
