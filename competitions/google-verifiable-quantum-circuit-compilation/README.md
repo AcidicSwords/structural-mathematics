@@ -38,3 +38,23 @@ the sign $(-1)^{c\cdot\mathrm{bin}(e)}$ in the host’s bit order. [Host paper, 
    Test a changed phase bit and a dirty scratch wire. [Kickmix circuit semantics](https://github.com/quantumlib/Qualtran/blob/main/docs/kickmix/kickmix_format.md)
 3. **Measure the change.** Replay the official sample, then replace only its DQI circuit. Compare costs under identical local settings.
    Record the circuit digest, verifier version, local salt, shots, failure bound, qubits and Toffolis. Link a leaderboard result when Kaggle evaluates the archive.
+
+## Contextual compilation research
+
+The [research handoff](contextual_compilation/HANDOFF.md) supplies executable
+translations of the repo's observation and context principles, a source-bound
+44-qubit public inverse-square-root reference, exact all-measurement-record
+verification, an independently audited exact phase pass, DQI field/mask
+certificates, and retained impossibility witnesses for tested rewrite families.
+The [research overview](contextual_compilation/README.md) gives reproduction
+commands and the precise scope of every result.
+
+On the same actual circuit and full input domain, the complete new verification
+pipeline took 7.48 seconds versus 27.31 seconds for the previous complete
+pipeline in a sequential paired run (3.65x). This is a local verification gain;
+no new quantum leaderboard score is claimed. Matching the current leader
+remains the competitive target. Use the already downloaded host data and
+verifiers to establish the current team/leader component costs before the next
+joint arithmetic-truncation and phase-resynthesis experiment. The proposed
+application theorem is not yet registered as Lean-verified, and the existing
+syndrome-uniqueness formalization remains a separate task.

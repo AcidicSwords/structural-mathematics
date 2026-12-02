@@ -21,6 +21,20 @@ The integrated checkout passed the full core regression gate (906 named theorems
 
 ## Returning work
 
+**2026-12-02 · Quantum compilation handoff.** The
+[competition research directory](../competitions/google-verifiable-quantum-circuit-compilation/contextual_compilation/HANDOFF.md)
+now contains exact ideal-gate verification of a pinned public 44-qubit circuit
+over all 3,133,452 legal inputs and every padded measurement record. The
+independently audited sparse-record and exact dyadic-phase passes compose on
+identical source bytes. A sequential paired run reduced complete local
+verification time from 27.31 to 7.48 seconds. Written quantum/Kraus and DQI
+field-mask bridges, real-source corruption tests, and exact failed rewrite
+witnesses are retained. These are Python-checked application results, not new
+Lean declarations or a top-matching submission. The current leader and team
+component costs must be pinned with the existing authenticated competition
+workspace; the next compiler experiment changes arithmetic and phase fitting
+together. Host data and central formal ledgers are unchanged.
+
 Check the open topic branches and pull requests before starting. Use one branch or worktree per independent result. On integration record the commit, theorem and hypotheses, executed checks, consequences for dependent claims, and the first unresolved implication here. Put detailed logs in the relevant verification record. [Open pull requests](https://github.com/AcidicSwords/structural-mathematics/pulls) · [Proof procedure](../WORKBENCH.md#extend-the-workbench)
 
 ## Completed compiler campaign

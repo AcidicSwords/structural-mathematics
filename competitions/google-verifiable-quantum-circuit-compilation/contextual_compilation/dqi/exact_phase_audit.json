@@ -1,0 +1,1007 @@
+{
+  "status": "PASS_INDEPENDENT_EXACT_PHASE_AUDIT",
+  "checker_sha256": "8df2846fe7c2e8a44e3744d14cc622d792497e47c9c48a8653aa993b1d68cbaf",
+  "audit_sha256": "06a0321c30b112acbd01bbe8ac463fbf1b6e982d691626bd8a1121516484524a",
+  "oracle_sha256": "17d880a05c15cb82668416c0b21c9b6836a6df3b8192924eef196566fcdaac7d",
+  "kickmix_module_sha256": "d965e0ad42e7e3a147d4b28d6971a517f772dd79795cfc364be2fe9ffe3a7b80",
+  "actual_circuit_sha256": "d0227f3c548ae7f1a409159a143cf4a401de56a2414a5230a3efc4b38e0a8160",
+  "modular_arithmetic_lane_checks": 339660,
+  "modular_arithmetic_widths": [
+    1,
+    2,
+    3,
+    31,
+    63,
+    64,
+    65,
+    127,
+    128,
+    129,
+    255,
+    256
+  ],
+  "modular_arithmetic_lane_counts": [
+    1,
+    3,
+    63,
+    64,
+    65,
+    137
+  ],
+  "accepted_small_programs": 72,
+  "refused_small_programs": 11,
+  "small_program_scalar_input_checks": 216,
+  "exact_tolerance_boundary_checks": [
+    {
+      "case": "x1_exact_zero_turns",
+      "status": "PASS",
+      "actual_phase_turns": "0"
+    },
+    {
+      "case": "x1_upper_boundary",
+      "status": "PASS",
+      "actual_phase_turns": "1/16777216"
+    },
+    {
+      "case": "x1_lower_boundary_wrapped",
+      "status": "PASS",
+      "actual_phase_turns": "16777215/16777216"
+    },
+    {
+      "case": "x1_upper_outside",
+      "status": "REFUSED",
+      "reason": "phase outside required interval at x=1"
+    },
+    {
+      "case": "x1_lower_outside_wrapped",
+      "status": "REFUSED",
+      "reason": "phase outside required interval at x=1"
+    },
+    {
+      "case": "x4_exact",
+      "status": "PASS",
+      "actual_phase_turns": "1/2"
+    },
+    {
+      "case": "x4_lower_boundary",
+      "status": "PASS",
+      "actual_phase_turns": "16777215/33554432"
+    },
+    {
+      "case": "x4_upper_boundary",
+      "status": "PASS",
+      "actual_phase_turns": "16777217/33554432"
+    },
+    {
+      "case": "x4_lower_outside",
+      "status": "REFUSED",
+      "reason": "phase outside required interval at x=4"
+    },
+    {
+      "case": "x4_upper_outside",
+      "status": "REFUSED",
+      "reason": "phase outside required interval at x=4"
+    }
+  ],
+  "binary_interface_rejections": [
+    {
+      "case": "classical_x",
+      "status": "REFUSED",
+      "reason": "expected exactly one named quantum input register x"
+    },
+    {
+      "case": "mixed_x",
+      "status": "REFUSED",
+      "reason": "expected exactly one named quantum input register x"
+    },
+    {
+      "case": "duplicate_input_wire",
+      "status": "REFUSED",
+      "reason": "duplicate input wires"
+    },
+    {
+      "case": "extra_named_register",
+      "status": "REFUSED",
+      "reason": "expected exactly one named quantum input register x"
+    }
+  ],
+  "actual_circuit_scalar_input_checks": 81,
+  "actual_circuit_selected_input_results": [
+    {
+      "x": 1,
+      "exact_phase_numerator": "36893487498810730753",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 2,
+      "exact_phase_numerator": "26087635522501506689",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 3,
+      "exact_phase_numerator": "10650232590946947461",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 4,
+      "exact_phase_numerator": "18446743700080211875",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 5,
+      "exact_phase_numerator": "16499269465640708891",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 6,
+      "exact_phase_numerator": "15061703660071012387",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 7,
+      "exact_phase_numerator": "6972214029721383109",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 8,
+      "exact_phase_numerator": "407619303151290353",
+      "exact_phase_denominator": "1152921504606846976"
+    },
+    {
+      "x": 9,
+      "exact_phase_numerator": "6148914655980063467",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 10,
+      "exact_phase_numerator": "2916686272699023249",
+      "exact_phase_denominator": "9223372036854775808"
+    },
+    {
+      "x": 11,
+      "exact_phase_numerator": "11123805451889572459",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 12,
+      "exact_phase_numerator": "10650232596669362163",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 13,
+      "exact_phase_numerator": "1279051552988450383",
+      "exact_phase_denominator": "4611686018427387904"
+    },
+    {
+      "x": 14,
+      "exact_phase_numerator": "2465049854884907821",
+      "exact_phase_denominator": "9223372036854775808"
+    },
+    {
+      "x": 15,
+      "exact_phase_numerator": "1190732215355880895",
+      "exact_phase_denominator": "4611686018427387904"
+    },
+    {
+      "x": 16,
+      "exact_phase_numerator": "9223371800678745817",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 17,
+      "exact_phase_numerator": "8947985089560656161",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 18,
+      "exact_phase_numerator": "8695878614644738039",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 19,
+      "exact_phase_numerator": "8463946807525256565",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 20,
+      "exact_phase_numerator": "1031204333858041469",
+      "exact_phase_denominator": "4611686018427387904"
+    },
+    {
+      "x": 21,
+      "exact_phase_numerator": "4025409607051517563",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 22,
+      "exact_phase_numerator": "3932858970006517257",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 23,
+      "exact_phase_numerator": "60100187462572797",
+      "exact_phase_denominator": "288230376151711744"
+    },
+    {
+      "x": 24,
+      "exact_phase_numerator": "1838586858689645",
+      "exact_phase_denominator": "9007199254740992"
+    },
+    {
+      "x": 25,
+      "exact_phase_numerator": "115292148553195173",
+      "exact_phase_denominator": "576460752303423488"
+    },
+    {
+      "x": 26,
+      "exact_phase_numerator": "7235408324813727965",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 27,
+      "exact_phase_numerator": "3550077530886984183",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 28,
+      "exact_phase_numerator": "217881686320458851",
+      "exact_phase_denominator": "1152921504606846976"
+    },
+    {
+      "x": 29,
+      "exact_phase_numerator": "6850948858946115213",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 30,
+      "exact_phase_numerator": "1683949663240970695",
+      "exact_phase_denominator": "9223372036854775808"
+    },
+    {
+      "x": 31,
+      "exact_phase_numerator": "6626266128149750559",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 32,
+      "exact_phase_numerator": "3260954433400206261",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 33,
+      "exact_phase_numerator": "3211165934448054437",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 34,
+      "exact_phase_numerator": "3163590548986379789",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 35,
+      "exact_phase_numerator": "6236137685131263073",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 36,
+      "exact_phase_numerator": "6148914662929218809",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 37,
+      "exact_phase_numerator": "3032626067132788403",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 38,
+      "exact_phase_numerator": "748114264753548499",
+      "exact_phase_denominator": "4611686018427387904"
+    },
+    {
+      "x": 39,
+      "exact_phase_numerator": "2953843103103691803",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 40,
+      "exact_phase_numerator": "2916686275045911557",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 41,
+      "exact_phase_numerator": "2880897390241347709",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 42,
+      "exact_phase_numerator": "2846394371313518431",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 43,
+      "exact_phase_numerator": "2813102120612388639",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 44,
+      "exact_phase_numerator": "5561902738436942025",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 45,
+      "exact_phase_numerator": "5499756553186284765",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 46,
+      "exact_phase_numerator": "5439648039213987539",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 47,
+      "exact_phase_numerator": "2690734171176771111",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 48,
+      "exact_phase_numerator": "2662558154375765305",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 49,
+      "exact_phase_numerator": "2635249102572939095",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 50,
+      "exact_phase_numerator": "326095439520938429",
+      "exact_phase_denominator": "2305843009213693952"
+    },
+    {
+      "x": 51,
+      "exact_phase_numerator": "5166121706508784301",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 52,
+      "exact_phase_numerator": "2558103107185575341",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 53,
+      "exact_phase_numerator": "2533855164372941069",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 54,
+      "exact_phase_numerator": "313785487803761907",
+      "exact_phase_denominator": "2305843009213693952"
+    },
+    {
+      "x": 55,
+      "exact_phase_numerator": "4974716932351956407",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 56,
+      "exact_phase_numerator": "4930099711435469981",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 57,
+      "exact_phase_numerator": "1221665463952803229",
+      "exact_phase_denominator": "9223372036854775808"
+    },
+    {
+      "x": 58,
+      "exact_phase_numerator": "302772014683503253",
+      "exact_phase_denominator": "2305843009213693952"
+    },
+    {
+      "x": 59,
+      "exact_phase_numerator": "2401561510967777773",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 60,
+      "exact_phase_numerator": "4762928862300812813",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 61,
+      "exact_phase_numerator": "1180931787190937413",
+      "exact_phase_denominator": "9223372036854775808"
+    },
+    {
+      "x": 62,
+      "exact_phase_numerator": "2342738806211772999",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 63,
+      "exact_phase_numerator": "4648142594855441951",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 64,
+      "exact_phase_numerator": "4611685850903563219",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 127,
+      "exact_phase_numerator": "818441901518816747",
+      "exact_phase_denominator": "9223372036854775808"
+    },
+    {
+      "x": 128,
+      "exact_phase_numerator": "3260954378360374935",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 129,
+      "exact_phase_numerator": "406036309764899097",
+      "exact_phase_denominator": "4611686018427387904"
+    },
+    {
+      "x": 1023,
+      "exact_phase_numerator": "288371213830090647",
+      "exact_phase_denominator": "9223372036854775808"
+    },
+    {
+      "x": 1024,
+      "exact_phase_numerator": "1152921484700752239",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 1025,
+      "exact_phase_numerator": "72022435265391809",
+      "exact_phase_denominator": "2305843009213693952"
+    },
+    {
+      "x": 65535,
+      "exact_phase_numerator": "36029072564511561",
+      "exact_phase_denominator": "9223372036854775808"
+    },
+    {
+      "x": 65536,
+      "exact_phase_numerator": "144115186248070965",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 65537,
+      "exact_phase_numerator": "144114088878145317",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 1048575,
+      "exact_phase_numerator": "18014407470054273",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 1048576,
+      "exact_phase_numerator": "36028796202128125",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 1048577,
+      "exact_phase_numerator": "36028779505543551",
+      "exact_phase_denominator": "36893488147419103232"
+    },
+    {
+      "x": 2097151,
+      "exact_phase_numerator": "6369053109777745",
+      "exact_phase_denominator": "9223372036854775808"
+    },
+    {
+      "x": 2097152,
+      "exact_phase_numerator": "6369051652424255",
+      "exact_phase_denominator": "9223372036854775808"
+    },
+    {
+      "x": 2097153,
+      "exact_phase_numerator": "12738100352557829",
+      "exact_phase_denominator": "18446744073709551616"
+    },
+    {
+      "x": 3133451,
+      "exact_phase_numerator": "162827699395749",
+      "exact_phase_denominator": "288230376151711744"
+    },
+    {
+      "x": 3133452,
+      "exact_phase_numerator": "5210485556019113",
+      "exact_phase_denominator": "9223372036854775808"
+    }
+  ],
+  "small_program_cases": [
+    {
+      "case": "condition_snapshot_after_source_clear",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 4
+    },
+    {
+      "case": "inactive_measurement_retains_classical_destination",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 3
+    },
+    {
+      "case": "active_self_guarded_measurement_clears_old_destination",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 1
+    },
+    {
+      "case": "inactive_dirty_measurement_does_not_reset",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 1
+    },
+    {
+      "case": "same_cbit_reuse_fresh_zero_records",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 1
+    },
+    {
+      "case": "nested_snapshot_with_mutated_source",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 3
+    },
+    {
+      "case": "fixed_record_is_not_all_record_certification",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 1
+    },
+    {
+      "case": "input_erased_after_copy_then_restored",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 1
+    },
+    {
+      "case": "all_diagonal_gate_forms",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 1
+    },
+    {
+      "case": "wide_phase_65_bits",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 65
+    },
+    {
+      "case": "wide_phase_256_bits",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 256
+    },
+    {
+      "case": "clean_resets_and_zero_conditions",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 1
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_0",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_1",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 7
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_2",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_3",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 5
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_4",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_5",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 3
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_6",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 8
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_7",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 1
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_8",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_9",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 7
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_10",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_11",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_12",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_13",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_14",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 7
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_15",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_16",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_17",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_18",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_19",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 8
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_20",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_21",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 7
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_22",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 3
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_23",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 7
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_24",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_25",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_26",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_27",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_28",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_29",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_30",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_31",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 5
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_32",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 7
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_33",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_34",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 2
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_35",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_36",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 7
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_37",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 8
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_38",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_39",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 1
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_40",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 8
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_41",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_42",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_43",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_44",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 6
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_45",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 7
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_46",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 8
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_47",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 3
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_48",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_49",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 5
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_50",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 4
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_51",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_52",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_53",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_54",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_55",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 9
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_56",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 8
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_57",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 5
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_58",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "generated_reversible_phase_trajectory_59",
+      "status": "PASS",
+      "inputs": 3,
+      "phase_denominator_bits": 10
+    },
+    {
+      "case": "dirty_reset",
+      "status": "REFUSED",
+      "reason": "dirty reset"
+    },
+    {
+      "case": "lost_input",
+      "status": "REFUSED",
+      "reason": "quantum output mismatch on q0"
+    },
+    {
+      "case": "dirty_scratch",
+      "status": "REFUSED",
+      "reason": "quantum output mismatch on q2"
+    },
+    {
+      "case": "non_dyadic_decimal",
+      "status": "REFUSED",
+      "reason": "non-dyadic angle"
+    },
+    {
+      "case": "phase_denominator_above_budget",
+      "status": "REFUSED",
+      "reason": "phase denominator exceeds declared 256-bit budget"
+    },
+    {
+      "case": "unknown_nonclassical_gate",
+      "status": "REFUSED",
+      "reason": "unsupported instruction: H"
+    },
+    {
+      "case": "aliased_nondiagonal_operands",
+      "status": "REFUSED",
+      "reason": "aliased quantum operands"
+    },
+    {
+      "case": "unclosed_condition",
+      "status": "REFUSED",
+      "reason": "unclosed conditions"
+    },
+    {
+      "case": "conditional_pop",
+      "status": "REFUSED",
+      "reason": "pop arity or stack"
+    },
+    {
+      "case": "wire_type_confusion",
+      "status": "REFUSED",
+      "reason": "invalid wire"
+    },
+    {
+      "case": "classical_bounds",
+      "status": "REFUSED",
+      "reason": "wire outside declared range"
+    }
+  ],
+  "official_evaluator_run": false,
+  "scope": "Independent scalar integers/Fraction trajectories verify packed dyadic arithmetic, exact acceptance endpoints, metadata guards, small adversarial programs, and selected actual 44-qubit inputs. This audit neither replaces the separate full-domain receipt nor proves all-record equivalence by itself."
+}
