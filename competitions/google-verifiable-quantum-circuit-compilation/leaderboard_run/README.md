@@ -1,0 +1,62 @@
+# Quantum compilation leaderboard run
+
+The 2 December 2026 09:18 UTC public snapshot has 4,059 teams. Entangled Team leads at **35.08412**. Goodpjw2008's public **33.40544** is rank 125. The account used for this work had zero entries at that snapshot. Kaggle publishes a combined leaderboard score, so its leader's three component costs are unknown. [Leaderboard](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard) · [Snapshot and circuit receipts](evidence/frontier.json)
+
+## Portfolio and price targets
+
+The public parent is Kaggle version 50 of Goodpjw2008's notebook. Its circuit-generation narrative is marked version 47. All 18 circuit/factorization members are pinned by the producer's receipt. The organizer sample, an older public v16 entry and this public parent were evaluated with full shot budgets and the same local component salt. The original builder is Syed Asad Ali. The measured public circuits incorporate subsequent work by Maoxin123, Elias T.-H. Shieh, Konradbhopenottaken, Goodpjw2008 and other credited contributors. [Producer notebook](https://www.kaggle.com/code/goodpjw2008/qcc-shorter-chemistry-loaders-lb-33-40544) · [Source and license history](../structure_transport/NOTICE.md)
+
+| Component | Organizer sample | Public parent | Single-component cost needed to tie |
+| --- | ---: | ---: | ---: |
+| Inverse square root | 2,076,774 | 60,145.78 | 51,919.11 |
+| DQI | 24,439,467,022,283 | 305,021,413,222 | 263,300,913,242 |
+| Chemistry | 3,355,599,588 | 249,035,835.82 | 214,972,982.74 |
+
+The parent scored **33.40550** on this component-level replay, with zero sampled DQI failures. Let $C_i$ be its component costs and $C_i'$ those of a candidate. At those reference costs the threshold is $\prod_i C_i'/C_i\le(33.40549668/35.08412)^3=0.86322108$. Equal reductions need **4.7847% per leg**. At 900 DQI qubits and the same zero-failure penalty, the mean Toffoli target is **272,873** against 316,110. At fixed chemistry normalization and width, one would need to remove **897 ANGLE Toffolis per forward pass**. These are design thresholds conditional on the other legs and measured error rate. [Full component measurements](evidence/frontier.json)
+
+An independent end-to-end run used the organizer's metric notebook, its Linux Kickmix binary, and the same predeclared full-length salt for the organizer sample and both ZIPs. The public parent scored **33.272527** and the published branch components plus the identical public DQI scored **33.272522**. DQI cost was 308,693,003,708 on this draw. The organizer also accepted all four individual source/candidate comparisons. Both chemistry instances have 13,108 charged Toffolis, 405 qubits, and $\lambda_{\rm eff}=46.91053542$. The cleaned inverse and its parent both have 36 qubits, an exact expected 1,433.75 Toffolis, 4.5 T gates and 33 other rotations. The 117,341-CNOT reduction is a simulator improvement. [Public ZIP replay](evidence/public_portfolio.json) · [Combined ZIP replay](evidence/combined_portfolio.json) · [Published component comparisons](evidence/published_components.json) · [Kaggle metric](https://www.kaggle.com/code/metric/google-quantum-ai-metric)
+
+## Program of experiments
+
+| Track | Protected observation | Experiment and decision |
+| --- | --- | --- |
+| DQI | Signed character of the decoded error for every supplied classical mask, restored syndrome and clean scratch | Translate the error-recovery step into the final character pairing. Preserve mask duality when changing field coordinates. Bind any replacement to a repeated kernel in the current 900-qubit decoder and measure $R(\epsilon_+) Q^2 T$ on the complete circuit. |
+| Inverse square root | Encoded phase on every $1\le x\le3{,}133{,}452$, with restored input, clean scratch and record-independent phase | Probe arithmetic stages and shared phase repairs. Fit phases after changing the available intermediate functions. Run both the all-input/all-record certificate and the organizer's charged rotation-synthesis check on the same bytes. |
+| FeMoCo chemistry | One- and two-body Hamiltonians, positive SOS gap and the complete block-encoding cost | Fit lower-rank copy ensembles against the actual integral tensor and construct address-aware Givens encodings. Price every preparation, the forward and reverse ANGLE circuits, the precision and the qubits together. |
+
+The repository's observation principle applies at a specific interface. An inverse arithmetic bit can be discarded when every remaining phase observation and cleanup obligation is preserved. An orbital-vector sign can be changed because the chemistry calculation consumes $u u^\mathsf{T}$. DQI's linear mask is an observation on an error register with dual coordinates. The existing Lean declarations supply the abstraction. The quantum interface and artifact checks have separate proof obligations. [Formal core and dependencies](../../../docs/CONTRACTS.md) · [Quantum bridge](../contextual_compilation/math_bridge/CORE_AUDIT.md) · [Organizer paper](https://arxiv.org/abs/2610.23832)
+
+### Planting charged address products in angle words
+
+For a discrete rotation word $w$ of period $P$, choose a Boolean readout $b$ with $b(w+P/2)=1-b(w)$. At each split, independently prescribe its value as any function of the address. One can satisfy all these prescriptions simultaneously while preserving the final vector up to a row sign.
+
+To see this, assign sign bits $p,l,r$ to the amplitude before the split and to its two continuations. The transformed rotation word is
+```text
+w' = (-1)^(l XOR r) w + (P/2)(p XOR l)   mod P.
+```
+Its cosine and sine transport the specified signs on the left and right continuations. For this transformation the new readout equals $b(w)\oplus p\oplus s$, where $s=l$ if $b(-w)=b(w)$ and $s=r$ otherwise. Each prescribed bit therefore gives one equation along one child of the split. Starting with equal signs on all leaves, back substitution fixes every internal sign. Flipping every sign together sets the root input sign to positive. This argument includes the discrete angles with zero sine or cosine. [Integer construction](projective_words.py)
+
+On the actual seven-bit chemistry family, $b(w)=w_6\oplus w_5$ exposed **35 independent-within-loader charged address products** in the words on both sides of seven loader transitions. All **91,425** readouts matched their prescriptions. **43,093** words changed; **579** vectors changed overall sign. The maximum signed-vector discrepancy was $7.8\times10^{-16}$ in floating-point decoding, and the organizer's effective normalization was identical. A newly generated family of 15 organizer-style unary QROM circuits passed all **78,016** verifier shots. It costs **18,255 ANGLE Toffolis per pass**, against **3,304** for the public compiler. This is an end-to-end control for the representation. The next compiler must exploit the planted products in both directions while bringing down that cost. [Source-bound products and Hamiltonian checks](evidence/projective_control_build.json) · [Official chemistry control](evidence/projective_control_host.json)
+
+## Reproduce
+
+Run from the event directory in a Linux environment compatible with the downloaded organizer binary, with Python, pandas, NumPy and SciPy. Set `DATA` to the downloaded host directory, `PUBLIC` to the extracted public portfolio and `RUN` to an existing working directory. Keep the organizer files and large generated submissions in the ignored data/run directories.
+
+```sh
+export PYTHONPATH="$DATA/kickmix:$DATA/verifiers"
+python structure_transport/verify_package.py
+python structure_transport/run_official.py --host-data "$DATA" --workers 8 \
+    --output "$RUN/published-components.json"
+python leaderboard_run/test_projective_encoding.py "$PUBLIC/dfthcsos" \
+    --output "$RUN/encoding.json" --build-control "$RUN/projective-control"
+python "$DATA/verifiers/dfthcsos/verify.py" "$RUN/projective-control"
+python leaderboard_run/assemble_portfolio.py \
+    --inverse structure_transport/outputs/invsqrt_dead_guard_cleanup.kmb \
+    --dqi "$PUBLIC/dqi.kmb" --chemistry structure_transport/outputs/chemistry_candidate.zip \
+    --notice "$RUN/license/NOTICE" --notice structure_transport/NOTICE.md \
+    --notice structure_transport/LICENSE --output "$RUN/portfolio.zip"
+python leaderboard_run/replay_portfolio.py "$RUN/portfolio.zip" \
+    --data "$DATA" --metric "$RUN/host-metric/google-quantum-ai-metric.ipynb"
+```
+
+The assembler carries the original credits, license and changes in the archive. The DQI dataset supplies the upstream `NOTICE`. The replayer executes the downloaded organizer metric notebook as Python and records the hashes of the input files. The two locally recorded geometric means above follow different, explicitly named salt settings. [DQI source and NOTICE](https://www.kaggle.com/datasets/konradbhopenottaken/qcc-light-mu-selector-dqi)

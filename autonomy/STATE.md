@@ -31,10 +31,11 @@ shot-passes and observes 1.2133x local simulator execution speed. The current
 records. Removing 707 instructions with provably false guards preserves the
 same expected priced resources. No new leaderboard score or Lean theorem is
 claimed. The temporal Z4 phase module and scoped failures are retained for a
-changed nonlinear representation. The agent with the downloaded host data
-should run `structure_transport/run_official.py` in its compatible Linux
-environment; the host verifiers are absent from this checkout. The preceding
-44-qubit research package and all core proof/release files remain preserved.
+changed nonlinear representation. On the host-data worktree, all four official
+source/candidate component replays passed. The leading public score was
+35.08412 across 4,059 teams in the 09:18 UTC snapshot. The reproducible
+[leaderboard run](../competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run/README.md)
+binds the public parent, same-salt metric, cost targets and current experiments.
 
 **2026-12-02 · Quantum compilation handoff.** The
 [competition research directory](../competitions/google-verifiable-quantum-circuit-compilation/contextual_compilation/HANDOFF.md)
