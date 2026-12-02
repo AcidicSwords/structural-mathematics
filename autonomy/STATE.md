@@ -1,53 +1,33 @@
-# Autonomous campaign checkpoint
+# Project handoff
 
-## Current position
+Start a topic from an up-to-date `main`. It contains the mathematical workbench, both verified applications and both competition workspaces. Use the roadmap for priorities and the relevant proof ledger for the exact hypotheses. [Formalization roadmap](../GOAL.md) · [Setup and verification](../WORKBENCH.md)
 
-**Research handoff.** SC.02 through SC.05 now have reviewed principal results. One integer chart decides every prime, and modular descent recovers an attaining word in the submitted family. The next independent proofs are the simultaneous integral envelope (SC.06) and the observable scalar intercept (SC.07). The [shared handoff](https://github.com/AcidicSwords/structural-mathematics/blob/research/proof-continuation/autonomy/STATE.md) gives source lines, suggested branches and the precise first obligations.
+## Current work
 
-20 of 20 required tasks have current evidence. The compiler release is complete. Subsequent research addresses the original source mathematics in the checkpoints below.
+| Area | Established | First open step |
+| --- | --- | --- |
+| Observation runtime | Every attained code occurs exactly once in a checked table. Its transitions preserve the protected output after every finite action word. | If scaling the table checker, prove that a replacement for the pairwise distinctness check rejects both repeated and missing codes. The separate dense example still has no completed kernel replay. [Runtime and evidence](../docs/OBSERVATION_RUNTIME.md) |
+| NetworkX contribution | The energy change of the specified deletion is an exact local expression for every finite real square matrix. The implementation includes a patch against pinned upstream source and tested floating-point fallbacks. | Compare the patch with current upstream semantics and its existing tests before proposing it to NetworkX. The in-project integration and an upstream acceptance are separate milestones. [Application](../applications/networkx_laplacian/README.md) |
+| Google Quantum AI | The event specifies three verified circuit benchmarks. | Prove that the DQI syndrome determines the promised error and phase, then bind the result to one serialized circuit block. [Quantum workspace](../competitions/google-verifiable-quantum-circuit-compilation/README.md) |
+| Santa 2026 | The organizer supplies an executable arithmetic-program scorer. | Prove sound replay with register overwrites and cumulative target coverage. Derive the lower bound from distinct targets still unseen and test a suffix-preserving program edit. [Santa workspace](../competitions/santa-2026/README.md) |
 
-Work on `research/operator-observation` starts from public main at `40b196ca7e1fddf12b9b2406ef10e874c71c9b49`, which contains the required baseline `92c5680ffe010ec4654631b7dacca86b510c63b1`. The release verifier checked all 166 original files. The pinned Lean, Mathlib and SymPy versions are unchanged.
+## Independent manuscript proofs
 
-## Verified compiler results
+**SC.06** starts with SC.01. Express an actual rational matrix-word row in a basis of the short integer lattice. Use integrality at every prime to recover integer coordinates and then the least common denominator. The zero-dimensional and empty-alphabet cases, bounded shear and unbounded scalar matrix belong in the review. [Manuscript, lines 97–107](../research/spectral_certificates/math/THEORY.md?plain=1#L97-L107) · [Bounded lattice](../formal/SpectralCertificates/BoundedOrbitLattice.lean)
 
-- **research_calculus_kernel**. Established the abstract conditional-rule kernel, semantic soundness/completeness, cut, conservative macro extension, forward rule transport and finite-support decision theorem. [Record](records/research_calculus_kernel.json)
-- **research_conditional_boundary**. Established exact minimal-support boundaries, residual and revocation laws, actual Horn specialization, contextual characterization and fixed-action-cost transfer. [Record](records/research_conditional_boundary.json)
-- **research_planning_reference**. Implemented and exercised the finite symbolic planner, exact support reference and independent source-bound plan replay. [Record](records/research_planning_reference.json)
-- **research_corpus_bridge**. Proved sound admission of two CO.03 rules from the actual serialized source, common detector chart and mathematically checked premises over ZMod 8. For the retained source, every pair agrees on every future protected output exactly when its x and 4y coordinates agree. [Record](records/research_corpus_bridge.json)
-- **research_macro_generation**. Generated and replayed an observed two-step macro from its four declared assumptions. Proved conservative extension and the residual-support law for checked macros, and applied the serialized trace to the parsed CO.03 source. [Record](records/research_macro_generation.json)
-- **research_planner_soundness**. Established replay in both directions against paid walks, proved their semantic preservation and a global lower bound through potential_path, and connected feasible, minimum and unreachability verdicts to the actual serialized observation request. [Record](records/research_planner_soundness.json)
-- **obs_lattice**. Constructed the actual integral span of all source-word columns, its restricted dynamics, generation, finite search window, and equivariant interpretation. Derived its strict-rank horizon at every ideal, including rank zero. [Record](records/obs_lattice.json)
-- **obs_tagged_basis**. Selected a basis of exactly the intrinsic rank from bounded chronological source tags and proved a two-sided seed and closure criterion for the span of submitted tags. [Record](records/obs_tagged_basis.json)
-- **obs_precision_quotient**. Identified all protected futures at each ideal with equality in the attained image quotient and proved reduced transitions, output, surjectivity, and minimality over all initial states. [Record](records/obs_precision_quotient.json)
-- **obs_smith_count**. Proved the exact Smith cardinality of the attained observation quotient at every natural precision, including zero rank and zero precision. A checked rectangular matrix chart yields the same count. [Record](records/obs_smith_count.json)
-- **op_rank_factorization**. Proved that rank at most k is exactly rectangular factorization through k rows, including zero and padded factors. Converted finite PID trace and valuation separation to intrinsic rank tests and established hull saturation at the smaller matrix dimension. [Record](records/op_rank_factorization.json)
-- **op_normalized_directions**. Proved the intrinsic normalized-direction criterion, its projective invariance, and the exact minimum generator budget inside a finite free source. [Record](records/op_normalized_directions.json)
-- **op_residue_lifting**. Proved the residue annihilator criterion for full integral matrix uncertainty and supplied one common operator witness across all positive precisions. [Record](records/op_residue_lifting.json)
-- **op_optimal_alphabet**. Constructed an optimal shared-probe alphabet over every finite field and proved the matching dimension lower bound, including rectangular shapes and dependent probe rows. [Record](records/op_optimal_alphabet.json)
-- **op_stress_transfer**. Lifted the optimal rectangular field alphabet to the full integral uncertainty lattice and proved a matching generator bound. For normalized square systems, one finite variant attains the full affine worst entry valuation on every fixed parent word. [Record](records/op_stress_transfer.json)
-- **compiler_reference**. Built an exact candidate constructor on finite prime-integral rational matrices. It selects actual source tags, checks integral closure, exports invertible Smith changes, and constructs rectangular linearized-polynomial alphabets. [Record](records/compiler_reference.json)
-- **compiler_checker**. Implemented source-bound Lean replay of rational matrix certificates, finite-precision all-word observations, actual state counts, ground queries and independently chosen rectangular affine uncertainty at every precision. [Record](records/compiler_checker.json)
-- **compiler_integration**. Joined exact construction, source-bound certificate replay, compact Smith-coordinate execution and a second checked replay of the submitted state, word and output. [Record](records/compiler_integration.json)
-- **lifecycle_benchmarks**. Measured construction, kernel replay, retained queries, richer probes, invalid certificates and repairs on the exact same inputs. Retained two-mode execution was faster on the measured batch, while the rectangular observation was slower; the analytic unrestricted-entry RS.04 method was fastest on the square workload. [Record](records/lifecycle_benchmarks.json)
-- **campaign_release**. Released the checked compiler for explicit prime-integral rational observation systems and optional independent rectangular full-matrix uncertainty, with reproducible construction, source-bound replay, exact arithmetic, scoped counterexamples and workload measurements. [Record](records/campaign_release.json)
+**SC.07** starts with SC.01 and SC.02. In a minimal reachable and observable realization of positive rank, choose bases of actual short prefixes and suffixes. Transfer a scalar bound to all matrix entries and prove short-word attainment at an admitted rational weight. Treat the zero series separately. [Manuscript, lines 108–117](../research/spectral_certificates/math/THEORY.md?plain=1#L108-L117) · [Minimal realization](../formal/SpectralCertificates/HankelRealization.lean) · [Matrix intercept](../formal/SpectralCertificates/CriticalRate.lean)
 
-## Compiler release evidence
+## Returning work
 
-The release gate ran from an independent checkout with its own project build and pinned dependencies. Both examples were replayed there, including a state with coordinate 1/3. The evidence binds accepted soundness statements, a global price lower bound, the supported finite arithmetic domain, and the all-initial-states image. The four subsequent frontier records and the source-mathematics checkpoints below give the later results and their hypotheses.
+Check the open topic branches and pull requests before starting. Use one branch or worktree per independent result. On integration record the commit, theorem and hypotheses, executed checks, consequences for dependent claims, and the first unresolved implication here. Put detailed logs in the relevant verification record. [Open pull requests](https://github.com/AcidicSwords/structural-mathematics/pulls) · [Proof procedure](../WORKBENCH.md#extend-the-workbench)
 
-The integrated gate ran `python tools/check_workbench.py --regressions --log-dir check-logs`. [Full gate](../verification/compiler-release/run.log) · [Declaration ledger](../docs/workbench_ledger.json)
+## Completed compiler campaign
 
-The required campaign is closed at its declared arithmetic and observation scope. Subsequent entries track the mathematical frontiers.
-
-Use `python tools/research.py check` to inspect the compiler evidence. The queue returns a null `next` for the completed required tasks. The [formalization roadmap](../GOAL.md) and shared proof handoff give the next original mathematical obligations.
-
-## Continuing from another agent
-
-Start a topic branch from the latest published `research/operator-observation`. The [shared handoff](https://github.com/AcidicSwords/structural-mathematics/blob/research/proof-continuation/autonomy/STATE.md) identifies the reviewed commit, work in progress, and independent source records. Use separate worktrees for concurrent proofs. When passing work on, record the commit or pull request, the precise theorem and hypotheses, the checks run, and the first remaining obligation there. The [workbench](../WORKBENCH.md) gives the pinned setup and full gate.
+The 20 required tasks and four follow-on tasks have recorded evidence. `python tools/research.py check` verifies those bindings. The compiler release covers the attained observation quotient and the supported rectangular shared-probe model. Its exact input, rejection cases, and individual task records remain available. [Release](../docs/COMPILER_RELEASE.md) · [Task records](records) · [Full release replay](../verification/compiler-release/run.log)
 
 ## Mathematical checkpoints
 
-These entries record what was proved at each integration point. Earlier follow-up notes describe the questions at the time. The current proof priorities appear at the top of this file.
+These entries record what was proved at each integration point. Earlier follow-up notes describe the questions at the time. The roadmap and the handoff above identify the present priorities.
 
 **2026-12-01 · Prove bounded orbit lattices and sharp short-word valuation witnesses.** Characterized bounded chronological row orbits by finite generation and finite short-word closure. Derived a source-word basis, full rank for identity seeds and the sharp attainable intercept at every fixed accepted signed rational rate. The original order and signed integer exponents survive a valuation-preserving embedding. The principal valuation ring, positive value of the clearing unit and positive dimension where a witness is promised are explicit. Finiteness of the alphabet is needed for the finite closure test. The variable critical shift and real-rate characterization remain open. The full regression gate passed with 1828 library declarations replayed. [Lean proof](../formal/SpectralCertificates/BoundedOrbitLattice.lean)
 
