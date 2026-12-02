@@ -1,0 +1,35 @@
+DQI contextual inverse-phase adapters and integration experiment
+
+This directory contains new adapters, exact verifiers, source-bound receipts,
+and generated circuit components. It uses existing public arithmetic source
+from Acceleratorer/quantum-circuit-compilation-clean, commit
+884620713e9a074503f90b4435500b4d941f7817, specifically src/dqi/pro_q2_897/.
+
+The upstream source credits Agniv Banerjee (SomeJoint) and the contributors
+listed in UPSTREAM_NOTICE.txt. The 18-AND GF64 inversion DAG, its field bases,
+the tower arithmetic, measurement-cleanup helpers, and the baseline decoder
+are upstream work. They are not claimed as inventions of this package.
+
+UPSTREAM_LICENSE.txt and UPSTREAM_NOTICE.txt are exact copies of src/dqi/LICENSE
+and src/dqi/NOTICE from that pinned checkout. The upstream notice says that
+the ported code has an Apache-2.0 grant while an earlier design lineage passed
+through an unavailable repository without a stated license. The original
+notice and that caveat are retained in full. The bundled upstream license is
+scoped to that upstream material; it is not a statement that this package
+has resolved rights for every historical design contribution or for Kickmix.
+
+New changes in this directory:
+- phase33.py: compose the existing 18-AND scalar DAG with the inverse12 phase
+  receptor while retaining the nonlinear prefix for exact measurement cleanup.
+- phase32.py: replace the scalar output at norm zero by the field element
+  encoded as 53; eliminate its zero-indicator AND because the outer input
+  annihilates that error, and update the cleanup expressions accordingly.
+- Exact full-domain, all-record checks and independent source binding.
+- integrate_897.py: inject the new phase adapter only in the current process;
+  all public source files remain unchanged. The source-owned baseline build
+  reproduces the public decoder binary exactly.
+
+The baseline KMB is a reproduction of upstream work. The adapted KMB is that
+same decoder with the scoped phase replacement documented above. No change to
+the dominant held-zero-flag kernels is claimed, and no public leaderboard or
+official full-decoder acceptance result is implied by local resource counts.

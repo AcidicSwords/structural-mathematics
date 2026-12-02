@@ -1,0 +1,485 @@
+{
+  "status": "PASS_EXACT_CONTEXTUAL_32_62_PHASE",
+  "formula": {
+    "omitted_gate_index": 0,
+    "omitted_gate_affine_controls": [
+      63688,
+      65242
+    ],
+    "zero_indicator_expression": {
+      "affine_prefix_mask": 1555,
+      "gate_mask": 65536
+    },
+    "tower_output_error_vector": 11,
+    "polynomial_output_error_vector": 53,
+    "TO6_columns": [
+      1,
+      17,
+      37,
+      54,
+      49,
+      30
+    ],
+    "FROM6_columns": [
+      1,
+      14,
+      23,
+      58,
+      3,
+      18
+    ],
+    "identity": "out_modified(D) = inv0(D) XOR polynomial_output_error_vector * [D=0]",
+    "observer_identity": "x * [Norm_GF4096_GF64(x)=0] = 0, including x=0",
+    "cleanup": "measurement outputs are repaid against modified output expressions"
+  },
+  "cases": {
+    "phase32": {
+      "status": "PASS_EXACT_RECORD_POLYNOMIALS",
+      "minimum_x": 0,
+      "maximum_x": 4095,
+      "input_count": 4096,
+      "domain_exhaustive": true,
+      "measurement_outcomes_exhaustive": true,
+      "symbolic_fresh_hmr_variables": 21,
+      "record_space": "2^21 padded raw outcome assignments",
+      "conditional_measurements": true,
+      "clean_resets": 6,
+      "input_restored": true,
+      "scratch_clean": true,
+      "measurement_dependent_phase_coefficients": 0,
+      "phase_ring": "Z/8 in quarter-half-turn units; deterministic fine-angle phase separate",
+      "phase_accuracy_checked": false,
+      "official_verifier": false,
+      "peak_quantum_terms_per_wire": 5,
+      "peak_classical_terms_per_bit": 5,
+      "peak_phase_monomials": 6,
+      "largest_intermediate_record_degree": 1,
+      "quantum_polynomial_pair_products": 340,
+      "operation_counts": {
+        "BIT_INVERT": 286,
+        "BIT_STORE0": 19,
+        "CCX": 32,
+        "CX": 1202,
+        "CZ": 99,
+        "HMR": 21,
+        "NEG": 3,
+        "R": 6,
+        "SWAP": 16,
+        "X": 3,
+        "Z": 110
+      },
+      "seconds": 0.009159904999251012,
+      "scope": "Exact full-domain Boolean data and Z/8 phase-polynomial execution, including conditional data and measurements. Every final record-dependent coefficient vanishes. Fine-angle deterministic phase accuracy remains a separate same-artifact obligation.",
+      "circuit_sha256": "dfaa58785e166505d516e6f76b8fdad3767d57cfbfecb95015bbc1f5bac45821",
+      "deterministic_phase_checked": true,
+      "deterministic_phase_truth_sha256": "a9cba360e375fa598a18fdb0118044e611237579609b517fedec71f97a174eed",
+      "qubits": 33,
+      "bits": 25,
+      "toffoli_like": 32,
+      "complete_check_seconds": 0.01105129400093574
+    },
+    "phase32_zero": {
+      "status": "PASS_EXACT_RECORD_POLYNOMIALS",
+      "minimum_x": 0,
+      "maximum_x": 4095,
+      "input_count": 4096,
+      "domain_exhaustive": true,
+      "measurement_outcomes_exhaustive": true,
+      "symbolic_fresh_hmr_variables": 21,
+      "record_space": "2^21 padded raw outcome assignments",
+      "conditional_measurements": true,
+      "clean_resets": 6,
+      "input_restored": true,
+      "scratch_clean": true,
+      "measurement_dependent_phase_coefficients": 0,
+      "phase_ring": "Z/8 in quarter-half-turn units; deterministic fine-angle phase separate",
+      "phase_accuracy_checked": false,
+      "official_verifier": false,
+      "peak_quantum_terms_per_wire": 5,
+      "peak_classical_terms_per_bit": 5,
+      "peak_phase_monomials": 6,
+      "largest_intermediate_record_degree": 1,
+      "quantum_polynomial_pair_products": 362,
+      "operation_counts": {
+        "BIT_INVERT": 288,
+        "BIT_STORE0": 20,
+        "BIT_STORE1": 1,
+        "CCX": 32,
+        "CX": 1388,
+        "CZ": 108,
+        "HMR": 21,
+        "NEG": 4,
+        "R": 6,
+        "SWAP": 16,
+        "X": 3,
+        "Z": 114
+      },
+      "seconds": 0.010455871997692157,
+      "scope": "Exact full-domain Boolean data and Z/8 phase-polynomial execution, including conditional data and measurements. Every final record-dependent coefficient vanishes. Fine-angle deterministic phase accuracy remains a separate same-artifact obligation.",
+      "circuit_sha256": "d1797e4f2a15b7f35aaea1ea2eead04fc068601914cd3a2fa1c3a5c139781426",
+      "deterministic_phase_checked": true,
+      "deterministic_phase_truth_sha256": "21c4697a379b33857f8284ba8d7385271e5fd757cf80792178943e7deaf9b46f",
+      "qubits": 33,
+      "bits": 26,
+      "toffoli_like": 32,
+      "complete_check_seconds": 0.012156231001426931
+    },
+    "phase62_quantum": {
+      "status": "PASS_EXACT_RECORD_POLYNOMIALS",
+      "minimum_x": 0,
+      "maximum_x": 16777215,
+      "input_count": 16777216,
+      "domain_exhaustive": true,
+      "measurement_outcomes_exhaustive": true,
+      "symbolic_fresh_hmr_variables": 21,
+      "record_space": "2^21 padded raw outcome assignments",
+      "conditional_measurements": true,
+      "clean_resets": 6,
+      "input_restored": true,
+      "scratch_clean": true,
+      "measurement_dependent_phase_coefficients": 0,
+      "phase_ring": "Z/8 in quarter-half-turn units; deterministic fine-angle phase separate",
+      "phase_accuracy_checked": false,
+      "official_verifier": false,
+      "peak_quantum_terms_per_wire": 5,
+      "peak_classical_terms_per_bit": 5,
+      "peak_phase_monomials": 6,
+      "largest_intermediate_record_degree": 1,
+      "quantum_polynomial_pair_products": 370,
+      "operation_counts": {
+        "BIT_INVERT": 68,
+        "BIT_STORE0": 7,
+        "CCX": 32,
+        "CCZ": 30,
+        "CX": 1401,
+        "CZ": 69,
+        "HMR": 21,
+        "NEG": 3,
+        "R": 6,
+        "SWAP": 22,
+        "X": 3,
+        "Z": 110
+      },
+      "seconds": 1.1397383200019249,
+      "scope": "Exact full-domain Boolean data and Z/8 phase-polynomial execution, including conditional data and measurements. Every final record-dependent coefficient vanishes. Fine-angle deterministic phase accuracy remains a separate same-artifact obligation.",
+      "circuit_sha256": "c2df368710b251cbe841e4884ae6c7afa7649473782dd88a7f77a9b9aa1fe96d",
+      "deterministic_phase_checked": true,
+      "deterministic_phase_truth_sha256": "c70d2bfed0baa186608c2488c797f7aa27f7f2a4f9d92fa3fc1a73b62b1f8b87",
+      "qubits": 45,
+      "bits": 13,
+      "toffoli_like": 62,
+      "complete_check_seconds": 2.3773652509989915
+    }
+  },
+  "public_baseline_receipt_sha256": "a5bdeabeb56cb0a7a2646a3a68d8efe799666662ad83f988dfb7eb89a69daf25",
+  "upstream_commit": "884620713e9a074503f90b4435500b4d941f7817",
+  "coefficient_basis": [
+    {
+      "mask": 0,
+      "zero_phase": false,
+      "sha256": "4a91d0b4689bd9be649fb0e64fd3b8bcd3ef4bdf2e940b878cca20ea5b6af737",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 0,
+      "zero_phase": true,
+      "sha256": "ae52417c9df0f4d68bc57dff4708863589f5e279fbb0b8f792748a5b5107ed7d",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 1,
+      "zero_phase": false,
+      "sha256": "dfaa58785e166505d516e6f76b8fdad3767d57cfbfecb95015bbc1f5bac45821",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 1,
+      "zero_phase": true,
+      "sha256": "d1797e4f2a15b7f35aaea1ea2eead04fc068601914cd3a2fa1c3a5c139781426",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 2,
+      "zero_phase": false,
+      "sha256": "648021ecadf3ef7048bdb4f1b49ecce4c38bff3f048316e74e6cd6dac9e8784e",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 2,
+      "zero_phase": true,
+      "sha256": "a77037aec14e1a0e7665f3d88f3ff1be7d0ac0f8b98db7147b9c62114db001b7",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 4,
+      "zero_phase": false,
+      "sha256": "56556850dbe2f93a4f02fbc4c7c0f18771025b8170e3d6b5247f349f57906507",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 4,
+      "zero_phase": true,
+      "sha256": "5aa6199e8bc09db233ad50b9e8d38fbc79d0e2027cf7a1d84605620aafc3dd7e",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 8,
+      "zero_phase": false,
+      "sha256": "fd22de5cb5eb6e9cdb94d099ba2b0235729ad8381a92fbec84af6da49874c1b4",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 8,
+      "zero_phase": true,
+      "sha256": "7a0635ec808f98b4466e9c5687a4c5c65d3f42ac76cc9c25463347f67945c50e",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 16,
+      "zero_phase": false,
+      "sha256": "7903645dc7da8ddd1e3de28d02a69667c948a1d9178f59ea4a9866f6e5f532c7",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 16,
+      "zero_phase": true,
+      "sha256": "1077894a4f1afc1f7f4cf384d59e9c50036772a39f0b9910001c5a760e645c61",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 32,
+      "zero_phase": false,
+      "sha256": "b46ae3a1cb37c9e5761f5c69cc71c73b09d66c34c8aa4ce64bc9e6423ba83465",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 32,
+      "zero_phase": true,
+      "sha256": "f9fe0436ba30fc9b45f4eebb2e4aa07b3acae8101cc49f4ea03f73721bffe127",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 64,
+      "zero_phase": false,
+      "sha256": "2f4950d44f0d2de8b6a9e7c8b3dbed46121c79fce563d35aacd18ba2f3af2dcd",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 64,
+      "zero_phase": true,
+      "sha256": "df778500144ddb874b1869b04eedc1f64f7fd2f68284e8c731183461ae57da60",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 128,
+      "zero_phase": false,
+      "sha256": "0e6378f040b12522f5852bca9a4d32540c54049266b75af6400d5f7985680794",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 128,
+      "zero_phase": true,
+      "sha256": "21fafa78facbfa854382c9704346e429ed7caef0378878ed4c63025c297e26a2",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 256,
+      "zero_phase": false,
+      "sha256": "3085c1af92c105a5c27cb723528ab9c26a6c7768b46cb8f9195366cdbf719ec0",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 256,
+      "zero_phase": true,
+      "sha256": "a9b2b5ea3ece7b58c0088c3c56cbd38bd82e8b3b9e1844f7a4eef12ff72d512e",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 512,
+      "zero_phase": false,
+      "sha256": "370fb353e392e23d54793992eee5853c8a19a6376962b7b91338602ef8321ec7",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 512,
+      "zero_phase": true,
+      "sha256": "df0b4a5c9e4acb6c78acb847e51f3eca8beac06a9c287b0e78845477fb3a8cc2",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 1024,
+      "zero_phase": false,
+      "sha256": "41d8e5427a382cb3eba66c172a98605be2b331ddb7df78a3764f9d04f814e609",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 1024,
+      "zero_phase": true,
+      "sha256": "b7c7cd0140b6f4b6013338131e4c55c1ce2342bf45184b0045f32450ceb6d784",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 2048,
+      "zero_phase": false,
+      "sha256": "50b7beec91a9c5d4210a86b064a6ad09d49256e0fcc8fb51eab546aed6db6259",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    },
+    {
+      "mask": 2048,
+      "zero_phase": true,
+      "sha256": "e27ba9e9923e2f427e0b8464a9c7582e6ea76ffb29fb653042c28b5d02c06a46",
+      "input_count": 4096,
+      "all_records": true,
+      "toffoli_like": 32
+    }
+  ],
+  "norm_lemma": {
+    "all_inputs": 4096,
+    "zero_preimage": [
+      0
+    ],
+    "tower12_TO_columns": [
+      1,
+      533,
+      223,
+      1673,
+      348,
+      982,
+      753,
+      550,
+      1089,
+      800,
+      1469,
+      3433
+    ],
+    "tower12_FROM_columns": [
+      1,
+      270,
+      1380,
+      196,
+      876,
+      737,
+      54,
+      2033,
+      1770,
+      1547,
+      311,
+      3535
+    ],
+    "tower12_K": 63,
+    "gf64_modulus": 67,
+    "formula": "N(a+b*t)=a^2+a*b+K*b^2"
+  },
+  "modified_scalar_lemma": {
+    "all_inputs": 64,
+    "error_only_at": [
+      0
+    ],
+    "zero_output": 53,
+    "all_outputs_sha256": "df5ac7ce6b3e7498f7bea6000beedc47b1bfdea1e9a6f1b1394f0f2c16129416"
+  },
+  "negative_control": {
+    "fault": "append Z q0",
+    "deterministic_phase_rejected": true
+  },
+  "source_files_sha256": {
+    "exp/arithmetic/field.py": "c1b8b2ff583ffd5997856605c35d37f7116aa5811e52a3ce04a1ae7215d381c3",
+    "exp/noscratch/kernels.py": "fa64bb5d5c359c507ac9a488c3f73363d5390bd43a4697daa67df57c322d7370",
+    "exp/inverse_search/baseline.py": "7aecb36f951122861fe0443eee92f1d65a10484fc86f2e535f3db44f5dd553da",
+    "exp/inverse_search/inverse20.py": "e36162777e51361a7ceb47ae6b86a34ce492b23c2fde8083113b03985b98060d",
+    "exp/inverse_search/inverse20_iso.py": "1b4ffd1d35b12ca4f327c8885063fb76eef459eeabed1fddae371e2e4bb4f635",
+    "exp/arithmetic/division.py": "28567073545c805e32636668cc0bb33f0dbc441a1de0dee2825774b3a33d2832",
+    "exp/arithmetic/lowwidth.py": "c536fa2b42393b83aae2bef80eeda22d83a6c799ef555178e94e09f1f5abc22a",
+    "exp/inverse_width/kernel.py": "accdd344715e6972ebe22e1679ca872d455a75466f1b1236b83bb636f6466409",
+    "exp/inverse_width_subspaces/kernel19.py": "2cb588e60d5fe22ea59d625164e0a0d285cbcd352a80f5bf86f53f76050c9f4b",
+    "exp/noscratch/phase39.py": "a47a3ad3ce8787f868b93b40156e3496eead5200b187244b5db13ec0f0c79f1a",
+    "exp/noscratch/schedules.py": "6871354632e828b1b3efed382d84c39bac42e278f5ac700728efc3f1745cfa8d",
+    "exp/mul99/kernels.py": "8f93d0a23f465cf72045e02f702b0b40d629b72d1618952a8fc79c22e23ee6ec",
+    "exp/safe_scalar/phase.py": "30fdcd43d2234c6476344c1608449684199c8f3e8fb403f96aca80ae2379b048",
+    "exp/safe_scalar/kernel.py": "72fbedc923066741e50cf4372de75ade749844c3554005b2f72ea5594190e84a",
+    "exp/inverse19_joint/kernel.py": "035152593a105b8178522a6edbf7cda3b709d8a86f51ae2148e71b01a1274913",
+    "exp/inverse12_escape/zero1.py": "c9274f825d452082d88a98ded25a269aab247626a17032287c26ca1d8a71c724",
+    "exp/inverse12_escape/joint.py": "4bcc5614693d646bd910b9ed4748b278d2ec8dc1584bf8a45d3e465dd757cdc1",
+    "exp/jet24/kernel.py": "f490e6205c678135dc2273d1f02e5ce9540087995f52c37e174b51dce0b4a5f6",
+    "exp/jet24/pro_jet.py": "168975c442003084f644852b5bc012c44f7ea681d224ca736bf438fffffd377b"
+  },
+  "own_sources_sha256": {
+    "phase32.py": "e287fab8934cba462b1051e4fabecf08b091f60c6f0098bb4fbff4f16e1d255b",
+    "phase33.py": "b3bceab3c78847d1e4d0dc91dd8f6df869af679a45df00d2b99410569b3ed620",
+    "verify_phase32.py": "3f43b9c257f32617fef8dce99e666ef582e30844c60443aff6e52a82001279de",
+    "verify_phase33.py": "3c28afc1a14dab0613b513e45cabeb9aa0aa013c1447b6836e15fea5c220b8f3"
+  },
+  "checker_sha256": "5a1a9e19ba55cbd50726d7226696f720f6bbf18288202e3da5d3d218507b9567",
+  "checker_helper_sha256": "4131658c2b35fca309769012ebd9ea11e7deb9bfbdb70f75287b61d6e856350d",
+  "same_interface_comparison": {
+    "classical": {
+      "public_toffoli": 34,
+      "candidate_toffoli": 32,
+      "qubits_both": 33,
+      "relative_reduction": "1/17"
+    },
+    "quantum": {
+      "public_toffoli": 64,
+      "candidate_toffoli": 62,
+      "qubits_both": 45,
+      "relative_reduction": "1/32"
+    }
+  },
+  "not_claimed": [
+    "scalar inversion output preserved at zero",
+    "optimality",
+    "official verifier acceptance",
+    "current 900Q decoder resource reduction",
+    "public leaderboard improvement"
+  ]
+}

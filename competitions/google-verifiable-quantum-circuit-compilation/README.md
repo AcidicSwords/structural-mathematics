@@ -1,6 +1,6 @@
 # Google Quantum AI – Verifiable Quantum Circuit Compilation
 
-**Project status, 2 December 2026.** The 34-file host inventory includes the sample circuits and all three reference verifiers. The first proposed Lean result concerns the decoder used in decoded quantum interferometry (DQI). A verified team circuit and a Kaggle score are open milestones. [Project roadmap](../../GOAL.md) · [Competition](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation)
+**Project status, 2 December 2026.** The 34-file host inventory includes the sample circuits and all three reference verifiers. Exact-checked DQI phase components now reduce the public 34/64-Toffoli interfaces to 32/62, and the older source-available 897Q decoder has been rebuilt with 76 fewer static Toffolis. General receiver and covariance lemmas have been kernel-checked in an isolated application module. A current full-submission official pass and a new Kaggle score remain open milestones. [Project roadmap](../../GOAL.md) · [Competition](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation)
 
 Entry and team mergers close **13 January 2027 at 23:59 UTC**. Final submissions close **20 January 2027 at 23:59 UTC**.
 A team may submit five times per day and select up to two final submissions. Download the host files to this workspace's ignored `data/` directory. [Timeline](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/overview/timeline) · [Rules](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/rules)
@@ -40,6 +40,23 @@ the sign $(-1)^{c\cdot\mathrm{bin}(e)}$ in the host’s bit order. [Host paper, 
    Record the circuit digest, verifier version, local salt, shots, failure bound, qubits and Toffolis. Link a leaderboard result when Kaggle evaluates the archive.
 
 ## Contextual compilation research
+
+The newest [latent-structure package](latent_structure/README.md) delivers
+**34→32 and 64→62 Toffoli-like inverse-phase components**, with unchanged
+quantum widths and exact complete-input, all-record verification. An internal
+inverse changes at norm zero; its actual receiver annihilates that discrepancy,
+and the modified measurement cleanup preserves the full phase contract. The
+complete older 897Q source build saves **76 static Toffolis**, while adding
+9,318 instructions. This is a small whole-decoder improvement and has not been
+applied to the current 900Q submission or officially scored.
+
+The same package proves a global fixed-covariance chemistry normalization
+floor, with at most **0.00714%** remaining two-body reduction in that domain;
+one source group attains the floor exactly. It supplies exact restrictions on
+the existing loader caches and inverse local rewrites, nine general application
+theorems freshly checked in Lean, and an independent component audit. The
+[shared handoff](latent_structure/HANDOFF.md) records source pins, ready
+interfaces, and the first unresolved current-decoder integration step.
 
 The [Gemini proposal translation](gemini_translation/README.md) checks the
 supplied theoretical ideas against those same current artifacts. It verifies
@@ -82,5 +99,6 @@ no new quantum leaderboard score is claimed. Matching the current leader
 remains the competitive target. Use the already downloaded host data and
 verifiers to establish the current team/leader component costs before the next
 joint arithmetic-truncation and phase-resynthesis experiment. The proposed
-application theorem is not yet registered as Lean-verified, and the existing
-syndrome-uniqueness formalization remains a separate task.
+syndrome-uniqueness theorem remains a separate unfinished formalization; the
+new isolated application lemmas establish the receiver and covariance results
+described above.
