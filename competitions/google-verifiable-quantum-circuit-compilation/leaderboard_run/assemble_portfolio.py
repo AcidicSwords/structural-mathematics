@@ -47,6 +47,8 @@ def assemble(inverse, dqi, chemistry, notices, output):
 
         def copy(stream, name, dest):
             info = ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+            # The recorded portfolios use ZIP host ID zero on all members.
+            info.create_system = 0
             info.compress_type = ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             with stream as src, dest.open(info, "w", force_zip64=True) as member:

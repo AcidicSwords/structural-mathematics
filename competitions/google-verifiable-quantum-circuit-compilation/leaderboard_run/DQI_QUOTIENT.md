@@ -37,6 +37,8 @@ The native comparison uses the same 1,024 root-constrained inputs at each settin
 
 On the conservative normalized-key source the original complete circuit uses 339,171 static Toffolis. The two-place complete circuit uses **338,631**. The extra saving beyond 252 comes from specializing the border division to a monic leading coefficient. The first matched run of 2,048 organizer trajectories gave mean Toffoli counts of 338,462.28 and 337,921.38. Both circuits returned the correct phase and restored their data and workspace on every shot. This 901-qubit construction costs more than the portfolio's 900-qubit decoder. [Complete-circuit measurements](evidence/mixed_quotient_full.json)
 
+The narrower native keys also accept the two-place chart. At 903 qubits the mean falls from 333,954.65 to 333,413.42. At 901 qubits the mean falls from 333,953.73 to **333,413.87**, with 333,713 static Toffolis. Both comparisons use the same 2,048 organizer shots at seed 681516 and return zero value or phase errors. The paired 901-qubit saving is 539.86 mean Toffolis. [Per-circuit hashes and measurements](evidence/mixed_quotient_narrow.json)
+
 ## Reproduce
 
 Run with the host's Kickmix 0.1 and the pinned 889-qubit generator sources. `BUILD` is the completed kit's build directory. `SRC` is the extracted `dqi_source/src` tree used by its driver.
@@ -47,4 +49,11 @@ python leaderboard_run/check_native_quotient_chart.py "$BUILD" "$SRC" \
     --shots 1024 --places 0 1 2 3 --output "$RUN/native-chart.json"
 ```
 
-For a full build, install `native_quotient_chart.install(2)` before `held_stage_hook.install` constructs the conversion and the public scan multiplier. Pair it with a native monic KEY. The round trip on arbitrary monic, invertible chart inputs is independently testable with the commands above. The full organizer verifier also counts trajectories that leave the regular chart.
+For a full build the projective-key driver installs the chart before the source constructs its conversion and public scan multiplier. The complete organizer verifier includes trajectories that leave the regular chart.
+
+```sh
+python dqi_research/projective_key.py "$BUILD" "$HOST" "$RUN/monic-mixed" \
+    --mode narrow901 --mixed-places 2
+python "$HOST/verifiers/dqi/verify_submission_dqi.py" "$RUN/monic-mixed/full.kmb" \
+    --seed 681516 --num-shots 2048 --max-workers 1
+```
