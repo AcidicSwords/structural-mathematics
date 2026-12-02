@@ -2,13 +2,27 @@
 
 Start a topic from an up-to-date `main`. It contains the mathematical workbench, both verified applications and both competition workspaces. Use the roadmap for priorities and the relevant proof ledger for the exact hypotheses. [Formalization roadmap](../GOAL.md) · [Setup and verification](../WORKBENCH.md)
 
+## Branches and worktrees
+
+Branch review, 2 December 2026. `main` is the integration branch. The sole published topic with work outside it at this review is the quantum competition. [Public branches](https://github.com/AcidicSwords/structural-mathematics/branches) · [Open pull requests](https://github.com/AcidicSwords/structural-mathematics/pulls)
+
+| Branch | Role |
+| --- | --- |
+| `main` | Start here for the integrated corpus, applications and Santa workspace. SC.06 and SC.07 are open proof directions. Santa has no separate published topic at this review. |
+| `research/quantum-contextual-compilation` | Active quantum work in draft PR #5. Its v6 handoff records circuit bytes, local organizer measurements, sparse-input counterexamples and the next decoder experiment. Read it before starting quantum work. [Draft PR](https://github.com/AcidicSwords/structural-mathematics/pull/5) · [Live competition handoff](https://github.com/AcidicSwords/structural-mathematics/blob/research/quantum-contextual-compilation/competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run/HANDOFF.md) |
+| `research/operator-observation` | The completed compiler integration branch also backs the prepared local Lean checkout. Its published mathematics is in `main`; a new proof can take its own topic branch. |
+| `research/proof-continuation` | The former handoff branch has no unique work. This page on `main` is the current handoff. |
+| `perf/compiled-observation-runtime` and `perf/networkx-laplacian-energy` | The complete histories of both contributions are in `main`. Their branch tips identify the reviewed implementations. [Merged runtime PR #3](https://github.com/AcidicSwords/structural-mathematics/pull/3) · [Merged NetworkX PR #4](https://github.com/AcidicSwords/structural-mathematics/pull/4) |
+
+To refresh the list, run `git fetch origin` and `git branch -r --no-merged origin/main`. Use `git worktree list` and inspect `git status --short --branch` in the relevant checkout for unpublished edits. A branch name or a clean checkout alone cannot tell you who is working.
+
 ## Current work
 
 | Area | Established | First open step |
 | --- | --- | --- |
 | Observation runtime | Every attained code occurs exactly once in a checked table. Its transitions preserve the protected output after every finite action word. | If scaling the table checker, prove that a replacement for the pairwise distinctness check rejects both repeated and missing codes. The separate dense example still has no completed kernel replay. [Runtime and evidence](../docs/OBSERVATION_RUNTIME.md) |
 | NetworkX contribution | The energy change of the specified deletion is an exact local expression for every finite real square matrix. The implementation includes a patch against pinned upstream source and tested floating-point fallbacks. | Compare the patch with current upstream semantics and its existing tests before proposing it to NetworkX. The in-project integration and an upstream acceptance are separate milestones. [Application](../applications/networkx_laplacian/README.md) |
-| Google Quantum AI | The event specifies three verified circuit benchmarks. | Prove that the DQI syndrome determines the promised error and phase, then bind the result to one serialized circuit block. [Quantum workspace](../competitions/google-verifiable-quantum-circuit-compilation/README.md) |
+| Google Quantum AI | The draft's v6 archive scored 33.6226806492 on the local organizer metric. Sparse-input failures give counterexamples to universal restoration for the tested decoder. | Use the branch handoff to target the measured decoder boundary. For a replacement establish the phase, restored syndrome and cleared scratch, then measure the priced circuit. An official score for v6 is still open. [v6 handoff and receipts](https://github.com/AcidicSwords/structural-mathematics/blob/a53d1959b9c44ce1a2eab8ccac6b3b11b0544cb1/competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run/HANDOFF.md) |
 | Santa 2026 | The organizer's scorer replayed the official sample in 1,490,379 steps over 1,000 puzzles, including overwrites and targets credited when first seen. | Prove sound replay with register overwrites and cumulative target coverage. Derive the lower bound from distinct targets still unseen and test a suffix-preserving program edit. [Santa workspace](../competitions/santa-2026/README.md) |
 
 The integrated checkout passed the full core regression gate (906 named theorems), replay of all five historical editions, the table runtime gate and the NetworkX gate (75 upstream tests and 101 independent oracle cases). The two application audits have distinct scopes and the runtime imports core proofs. The competition guides record the starting baselines and open experiments. [Integrated verification](https://github.com/AcidicSwords/structural-mathematics/commit/a732dc1dd2a2fb7962f3025327b7b27c50beecd5) · [Core statement ledger](../docs/workbench_ledger.json) · [Runtime check](../verification/observation-runtime/summary.json) · [NetworkX check](../verification/networkx-laplacian/result.json)

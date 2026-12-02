@@ -2,6 +2,8 @@
 
 This project studies which observations determine a system's behavior and which computations can be simplified without changing those observations. Lean records the precise hypotheses and proofs. The executable applications bind those results to actual inputs and compare their behavior and cost with independent references.
 
+**Start here if you are working in this repository.** The common agent instructions show how to trace a claim from its definitions and prerequisites to its proof, consumer and counterexample. The branch handoff identifies work already underway. [Agent entry point](../AGENTS.override.md) · [Branches and worktrees](../autonomy/STATE.md#branches-and-worktrees)
+
 ## Work on the project
 
 | Area | What you can do |
