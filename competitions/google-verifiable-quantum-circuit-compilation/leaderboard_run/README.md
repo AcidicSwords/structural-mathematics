@@ -26,6 +26,21 @@ An independent end-to-end run used the organizer's metric notebook, its Linux Ki
 
 The repository's observation principle applies at a specific interface. An inverse arithmetic bit can be discarded when every remaining phase observation and cleanup obligation is preserved. An orbital-vector sign can be changed because the chemistry calculation consumes $u u^\mathsf{T}$. DQI's linear mask is an observation on an error register with dual coordinates. The existing Lean declarations supply the abstraction. The quantum interface and artifact checks have separate proof obligations. [Formal core and dependencies](../../../docs/CONTRACTS.md) · [Quantum bridge](../contextual_compilation/math_bridge/CORE_AUDIT.md) · [Organizer paper](https://arxiv.org/abs/2610.23832)
 
+### A lower bound for every passing chemistry factorization
+
+The public chemistry normalization **46.91053542** is within **0.266%** of a universal lower bound for FeMoCo. Holding 405 qubits and 13,108 Toffolis fixed, even the limiting normalization would move the zero-failure portfolio only to **33.43507**. Substantial gains from chemistry must change the preparation or ANGLE resource counts. [Lean theorem](NormalizationFloor.lean) · [Organizer constants and rational certificate](evidence/normalization_floor.json)
+
+Write $g=E_{\mathrm{gap}}$, $e_j$ for the one-body eigenvalues, $W_i$ for the native identity offsets, and $w_{bi}$ for the factor weights. The mode index $i$ combines $\rho$ and $c$. Let $a_i=|W_i+\sum_b w_{bi}|+\sum_b|w_{bi}|$. The triangle inequality gives $a_i\ge |W_i|$. Subtracting the organizer’s exact SOS gap expression from twice its LCU normalization gives
+
+$$
+2\Lambda-g=(E_{\rm core}-\eta\beta_1-E_{\rm upper})
+   +\sum_j (|e_j|+e_j)+\tfrac12\sum_i(a_i^2-W_i^2).
+$$
+
+Both sums are nonnegative for every factor rank, angle table and weight choice. The host fixes $E_{\rm core}-\eta\beta_1-E_{\rm upper}=559.1324731485\ldots$ and requires $g>3.914898$. Thus $\lambda_{\rm eff}=\sqrt{g(2\Lambda-g)}$ exceeds a threshold of **46.786179592526…**. The kernel proof covers the real scoring equations. The Python binding extracts the host constants as exact binary rationals and brackets their square root between consecutive trillionths. [Kernel declaration and axioms](evidence/normalization_lean.txt) · [Data binding](bind_normalization_floor.py)
+
+To replay, run `lake env lean /absolute/path/to/leaderboard_run/NormalizationFloor.lean` from the repository’s pinned `formal/` workspace. In the host environment run `python leaderboard_run/bind_normalization_floor.py "$PUBLIC/dfthcsos/submission.npz" --output "$RUN/normalization-floor.json"`.
+
 ### Planting charged address products in angle words
 
 For a discrete rotation word $w$ of period $P$, choose a Boolean readout $b$ with $b(w+P/2)=1-b(w)$. At each split, independently prescribe its value as any function of the address. One can satisfy all these prescriptions simultaneously while preserving the final vector up to a row sign.
