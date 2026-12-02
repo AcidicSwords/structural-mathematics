@@ -1,0 +1,242 @@
+SpectralCertificates.ObservationTable.run_image.{u_1, u_2, u_3} {R : Type u_1} {State : Type u_2} {Action : Type u_3}
+  [CommRing R] {r : ℕ} (T : Action → Matrix (Fin r) (Fin r) R) (next : State → Action → State)
+  (image : State → Fin r → R) (valid : State → Prop)
+  (closed : ∀ (q : State), valid q → ∀ (a : Action), valid (next q a))
+  (step : ∀ (q : State), valid q → ∀ (a : Action), image (next q a) = Matrix.vecMul (image q) (T a)) (q : State)
+  (hq : valid q) (w : List Action) :
+  valid (SpectralCertificates.ObservationTable.runState next q w) ∧
+    image (SpectralCertificates.ObservationTable.runState next q w) =
+      Matrix.vecMul (image q) (SpectralCertificates.CompilerCertificate.product T w)
+'SpectralCertificates.ObservationTable.run_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ObservationTable.checked_iff (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate) (t : SpectralCertificates.ObservationTable.RawTable) :
+  SpectralCertificates.ObservationTable.check s c t = true ↔ SpectralCertificates.ObservationTable.TableOK s c t
+'SpectralCertificates.ObservationTable.checked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ObservationTable.digit_bounds (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate) (t : SpectralCertificates.ObservationTable.RawTable)
+  (h : SpectralCertificates.ObservationTable.TableOK s c t) (q : Fin t.codes.length) (i : Fin c.rank) :
+  SpectralCertificates.ObservationTable.digits c t (↑q) i <
+    s.prime ^ (s.precision - SpectralCertificates.CompilerCertificate.exponent c i)
+'SpectralCertificates.ObservationTable.digit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ObservationTable.carrier_complete (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate) (t : SpectralCertificates.ObservationTable.RawTable)
+  (h : SpectralCertificates.ObservationTable.TableOK s c t) (d : Fin c.rank → ℕ)
+  (hd : ∀ (i : Fin c.rank), d i < s.prime ^ (s.precision - SpectralCertificates.CompilerCertificate.exponent c i)) :
+  ∃! q, ∀ (i : Fin c.rank), SpectralCertificates.ObservationTable.digits c t (↑q) i = d i
+'SpectralCertificates.ObservationTable.carrier_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ObservationTable.image_representative (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate) (t : SpectralCertificates.ObservationTable.RawTable)
+  (hc : SpectralCertificates.CompilerCertificate.Accepted s c)
+  (ht : SpectralCertificates.ObservationTable.TableOK s c t) (q : Fin t.codes.length) :
+  SpectralCertificates.ObservationTable.image s c t ↑q =
+    Matrix.vecMul
+      (SpectralCertificates.ExecutorCoordinates.compactRepresentative s c
+        (SpectralCertificates.ObservationTable.digits c t ↑q))
+      (SpectralCertificates.CompilerCertificate.interpret
+          (SpectralCertificates.CompilerCertificate.Entry.fraction s.modulus) s c).P
+'SpectralCertificates.ObservationTable.image_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ObservationTable.table_sound (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate) (t : SpectralCertificates.ObservationTable.RawTable)
+  (hc : SpectralCertificates.CompilerCertificate.Accepted s c)
+  (ht : SpectralCertificates.ObservationTable.TableOK s c t) : SpectralCertificates.ObservationTable.Conclusion s c t
+'SpectralCertificates.ObservationTable.table_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ObservationTable.check_sound (s : SpectralCertificates.CompilerCertificate.Source)
+  (c : SpectralCertificates.CompilerCertificate.Certificate) (t : SpectralCertificates.ObservationTable.RawTable)
+  (hc : SpectralCertificates.CompilerCertificate.Accepted s c)
+  (h : SpectralCertificates.ObservationTable.check s c t = true) :
+  SpectralCertificates.ObservationTable.Conclusion s c t
+'SpectralCertificates.ObservationTable.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Runtime kernel replay passed for 664 project declarations over the pinned Mathlib.
+runtime-deps SpectralCertificates.ObservationTable.carrier_complete [SpectralCertificates.CompilerCertificate.Certificate,
+ SpectralCertificates.CompilerCertificate.RawMatrix,
+ SpectralCertificates.CompilerCertificate.Source,
+ SpectralCertificates.CompilerCertificate.exponent,
+ SpectralCertificates.CompilerCertificate.interpret,
+ SpectralCertificates.ObservationTable.RawTable,
+ SpectralCertificates.ObservationTable.Shape,
+ SpectralCertificates.ObservationTable.TableOK,
+ SpectralCertificates.ObservationTable.digit_bounds,
+ SpectralCertificates.ObservationTable.digits,
+ SpectralCertificates.ObservationTable.image,
+ SpectralCertificates.ObservationTable.next,
+ SpectralCertificates.ObservationTable.output,
+ SpectralCertificates.CompilerCertificate.Certificate.rank,
+ SpectralCertificates.CompilerCertificate.Entry.residue,
+ SpectralCertificates.CompilerCertificate.Model.C,
+ SpectralCertificates.CompilerCertificate.Model.T,
+ SpectralCertificates.CompilerCertificate.Source.actions,
+ SpectralCertificates.CompilerCertificate.Source.dimension,
+ SpectralCertificates.CompilerCertificate.Source.modulus,
+ SpectralCertificates.CompilerCertificate.Source.outputs,
+ SpectralCertificates.CompilerCertificate.Source.precision,
+ SpectralCertificates.CompilerCertificate.Source.prime,
+ SpectralCertificates.ObservationTable.RawTable.codes,
+ SpectralCertificates.ObservationTable.RawTable.outputs,
+ SpectralCertificates.ObservationTable.RawTable.transitions,
+ SpectralCertificates.ObservationTable.carrier_complete._proof_1]
+runtime-deps SpectralCertificates.ObservationTable.check_sound [SpectralCertificates.CompilerCertificate.Accepted,
+ SpectralCertificates.CompilerCertificate.Certificate,
+ SpectralCertificates.CompilerCertificate.Source,
+ SpectralCertificates.ObservationTable.Conclusion,
+ SpectralCertificates.ObservationTable.RawTable,
+ SpectralCertificates.ObservationTable.TableOK,
+ SpectralCertificates.ObservationTable.check,
+ SpectralCertificates.ObservationTable.checked_iff,
+ SpectralCertificates.ObservationTable.table_sound]
+runtime-deps SpectralCertificates.ObservationTable.checked_iff [SpectralCertificates.CompilerCertificate.Certificate,
+ SpectralCertificates.CompilerCertificate.Source,
+ SpectralCertificates.ObservationTable.RawTable,
+ SpectralCertificates.ObservationTable.TableOK,
+ SpectralCertificates.ObservationTable.check,
+ SpectralCertificates.ObservationTable.instDecidableTableOK]
+runtime-deps SpectralCertificates.ObservationTable.digit_bounds [SpectralCertificates.CompilerCertificate.Certificate,
+ SpectralCertificates.CompilerCertificate.RawMatrix,
+ SpectralCertificates.CompilerCertificate.Source,
+ SpectralCertificates.CompilerCertificate.exponent,
+ SpectralCertificates.CompilerCertificate.interpret,
+ SpectralCertificates.ObservationTable.RawTable,
+ SpectralCertificates.ObservationTable.Shape,
+ SpectralCertificates.ObservationTable.TableOK,
+ SpectralCertificates.ObservationTable.digits,
+ SpectralCertificates.ObservationTable.image,
+ SpectralCertificates.ObservationTable.next,
+ SpectralCertificates.ObservationTable.output,
+ SpectralCertificates.CompilerCertificate.Certificate.rank,
+ SpectralCertificates.CompilerCertificate.Entry.residue,
+ SpectralCertificates.CompilerCertificate.Model.C,
+ SpectralCertificates.CompilerCertificate.Model.T,
+ SpectralCertificates.CompilerCertificate.Source.actions,
+ SpectralCertificates.CompilerCertificate.Source.dimension,
+ SpectralCertificates.CompilerCertificate.Source.modulus,
+ SpectralCertificates.CompilerCertificate.Source.outputs,
+ SpectralCertificates.CompilerCertificate.Source.precision,
+ SpectralCertificates.CompilerCertificate.Source.prime,
+ SpectralCertificates.ObservationTable.RawTable.codes,
+ SpectralCertificates.ObservationTable.RawTable.outputs,
+ SpectralCertificates.ObservationTable.RawTable.transitions]
+runtime-deps SpectralCertificates.ObservationTable.image_representative [SpectralCertificates.CompilerCertificate.Accepted,
+ SpectralCertificates.CompilerCertificate.Certificate,
+ SpectralCertificates.CompilerCertificate.Model,
+ SpectralCertificates.CompilerCertificate.OptionalOK,
+ SpectralCertificates.CompilerCertificate.RawMatrix,
+ SpectralCertificates.CompilerCertificate.Represents,
+ SpectralCertificates.CompilerCertificate.Source,
+ SpectralCertificates.CompilerCertificate.diagonal,
+ SpectralCertificates.CompilerCertificate.exponent,
+ SpectralCertificates.CompilerCertificate.interpret,
+ SpectralCertificates.CompilerCertificate.interpret_residue_eq,
+ SpectralCertificates.CompilerCertificate.scales,
+ SpectralCertificates.CompilerCertificate.sourceObservations,
+ SpectralCertificates.CompilerCertificate.wellFormed,
+ SpectralCertificates.ExecutorCoordinates.compactRepresentative,
+ SpectralCertificates.ExecutorCoordinates.compact_representative_correct,
+ SpectralCertificates.ObservationTable.RawTable,
+ SpectralCertificates.ObservationTable.TableOK,
+ SpectralCertificates.ObservationTable.digit_bounds,
+ SpectralCertificates.ObservationTable.digits,
+ SpectralCertificates.ObservationTable.image,
+ _private.SpectralCertificates.CompilerCertificate.0.SpectralCertificates.CompilerCertificate.tags,
+ SpectralCertificates.CompilerCertificate.Certificate.rank,
+ SpectralCertificates.CompilerCertificate.Certificate.source,
+ SpectralCertificates.CompilerCertificate.Entry.fraction,
+ SpectralCertificates.CompilerCertificate.Entry.rational,
+ SpectralCertificates.CompilerCertificate.Entry.residue,
+ SpectralCertificates.CompilerCertificate.Model.A,
+ SpectralCertificates.CompilerCertificate.Model.B,
+ SpectralCertificates.CompilerCertificate.Model.C,
+ SpectralCertificates.CompilerCertificate.Model.Equations,
+ SpectralCertificates.CompilerCertificate.Model.P,
+ SpectralCertificates.CompilerCertificate.Model.T,
+ SpectralCertificates.CompilerCertificate.Model.U,
+ SpectralCertificates.CompilerCertificate.Model.Ui,
+ SpectralCertificates.CompilerCertificate.Model.V,
+ SpectralCertificates.CompilerCertificate.Model.Vi,
+ SpectralCertificates.CompilerCertificate.Model.tagOK,
+ SpectralCertificates.CompilerCertificate.Source.actions,
+ SpectralCertificates.CompilerCertificate.Source.dimension,
+ SpectralCertificates.CompilerCertificate.Source.modulus,
+ SpectralCertificates.CompilerCertificate.Source.outputs,
+ SpectralCertificates.CompilerCertificate.Source.precision,
+ SpectralCertificates.CompilerCertificate.Source.prime,
+ SpectralCertificates.ObservationTable.RawTable.codes]
+runtime-deps SpectralCertificates.ObservationTable.run_image [SpectralCertificates.CompilerCertificate.product,
+ SpectralCertificates.ObservationTable.runState]
+runtime-deps SpectralCertificates.ObservationTable.table_sound [SpectralCertificates.CompilerCertificate.Accepted,
+ SpectralCertificates.CompilerCertificate.Certificate,
+ SpectralCertificates.CompilerCertificate.Model,
+ SpectralCertificates.CompilerCertificate.OptionalOK,
+ SpectralCertificates.CompilerCertificate.RawMatrix,
+ SpectralCertificates.CompilerCertificate.Source,
+ SpectralCertificates.CompilerCertificate.accepted_canonical,
+ SpectralCertificates.CompilerCertificate.diagonal,
+ SpectralCertificates.CompilerCertificate.exponent,
+ SpectralCertificates.CompilerCertificate.future_outputs,
+ SpectralCertificates.CompilerCertificate.interpret,
+ SpectralCertificates.CompilerCertificate.interpret_residue_eq,
+ SpectralCertificates.CompilerCertificate.product,
+ SpectralCertificates.CompilerCertificate.scales,
+ SpectralCertificates.CompilerCertificate.sourceObservations,
+ SpectralCertificates.CompilerCertificate.wellFormed,
+ SpectralCertificates.ExecutorCoordinates.compactRepresentative,
+ SpectralCertificates.ObservationTable.Conclusion,
+ SpectralCertificates.ObservationTable.RawTable,
+ SpectralCertificates.ObservationTable.Shape,
+ SpectralCertificates.ObservationTable.TableOK,
+ SpectralCertificates.ObservationTable.digits,
+ SpectralCertificates.ObservationTable.image,
+ SpectralCertificates.ObservationTable.image_representative,
+ SpectralCertificates.ObservationTable.next,
+ SpectralCertificates.ObservationTable.output,
+ SpectralCertificates.ObservationTable.runState,
+ SpectralCertificates.ObservationTable.run_image,
+ _private.SpectralCertificates.CompilerCertificate.0.SpectralCertificates.CompilerCertificate.tags,
+ SpectralCertificates.CompilerCertificate.Certificate.rank,
+ SpectralCertificates.CompilerCertificate.Certificate.source,
+ SpectralCertificates.CompilerCertificate.Entry.fraction,
+ SpectralCertificates.CompilerCertificate.Entry.rational,
+ SpectralCertificates.CompilerCertificate.Entry.residue,
+ SpectralCertificates.CompilerCertificate.Model.A,
+ SpectralCertificates.CompilerCertificate.Model.B,
+ SpectralCertificates.CompilerCertificate.Model.C,
+ SpectralCertificates.CompilerCertificate.Model.Equations,
+ SpectralCertificates.CompilerCertificate.Model.P,
+ SpectralCertificates.CompilerCertificate.Model.T,
+ SpectralCertificates.CompilerCertificate.Model.U,
+ SpectralCertificates.CompilerCertificate.Model.Ui,
+ SpectralCertificates.CompilerCertificate.Model.V,
+ SpectralCertificates.CompilerCertificate.Model.Vi,
+ SpectralCertificates.CompilerCertificate.Model.tagOK,
+ SpectralCertificates.CompilerCertificate.Source.actions,
+ SpectralCertificates.CompilerCertificate.Source.dimension,
+ SpectralCertificates.CompilerCertificate.Source.modulus,
+ SpectralCertificates.CompilerCertificate.Source.outputs,
+ SpectralCertificates.CompilerCertificate.Source.precision,
+ SpectralCertificates.CompilerCertificate.Source.prime,
+ SpectralCertificates.ObservationTable.RawTable.codes,
+ SpectralCertificates.ObservationTable.RawTable.outputs,
+ SpectralCertificates.ObservationTable.RawTable.transitions]
+runtime-deps SpectralCertificates.ObservationTable.carrier_complete._proof_1 [SpectralCertificates.CompilerCertificate.Certificate,
+ SpectralCertificates.CompilerCertificate.Source,
+ SpectralCertificates.CompilerCertificate.exponent,
+ SpectralCertificates.ObservationTable.RawTable,
+ SpectralCertificates.CompilerCertificate.Certificate.rank,
+ SpectralCertificates.CompilerCertificate.Source.precision,
+ SpectralCertificates.CompilerCertificate.Source.prime,
+ SpectralCertificates.ObservationTable.RawTable.codes]
+runtime-deps SpectralCertificates.ObservationTable.check.eq_1 [SpectralCertificates.CompilerCertificate.Certificate,
+ SpectralCertificates.CompilerCertificate.Source,
+ SpectralCertificates.ObservationTable.RawTable,
+ SpectralCertificates.ObservationTable.TableOK,
+ SpectralCertificates.ObservationTable.check,
+ SpectralCertificates.ObservationTable.instDecidableTableOK]
+runtime-deps SpectralCertificates.ObservationTable.runState.eq_1 [SpectralCertificates.ObservationTable.runState]
+runtime-deps SpectralCertificates.ObservationTable.runState.eq_2 [SpectralCertificates.ObservationTable.runState]
+runtime-deps SpectralCertificates.ObservationTable.RawTable.mk.inj [SpectralCertificates.ObservationTable.RawTable,
+ SpectralCertificates.ObservationTable.RawTable.mk,
+ SpectralCertificates.ObservationTable.RawTable.noConfusion]
+runtime-deps SpectralCertificates.ObservationTable.RawTable.mk.injEq [SpectralCertificates.ObservationTable.RawTable,
+ SpectralCertificates.ObservationTable.RawTable.mk,
+ SpectralCertificates.ObservationTable.RawTable.noConfusion]
+runtime-deps SpectralCertificates.ObservationTable.RawTable.mk.sizeOf_spec [SpectralCertificates.ObservationTable.RawTable,
+ SpectralCertificates.ObservationTable.RawTable._sizeOf_inst,
+ SpectralCertificates.ObservationTable.RawTable.mk]

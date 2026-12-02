@@ -1,0 +1,114 @@
+test_batch_grammar_and_later_mutation (__main__.SessionTests.test_batch_grammar_and_later_mutation) ... ok
+test_byte_snapshot_and_report_isolation (__main__.SessionTests.test_byte_snapshot_and_report_isolation) ... ok
+test_ground_replay_binds_original_compact_input_and_snapshots (__main__.SessionTests.test_ground_replay_binds_original_compact_input_and_snapshots) ... ok
+test_one_model_replay_for_many_batches (__main__.SessionTests.test_one_model_replay_for_many_batches) ... ok
+test_source_edit_refused_before_replay_or_construction (__main__.SessionTests.test_source_edit_refused_before_replay_or_construction) ... ok
+test_supplied_certificate_rejected_before_it_controls_runtime (__main__.SessionTests.test_supplied_certificate_rejected_before_it_controls_runtime) ... ok
+test_wrong_replay_binding_is_not_admitted (__main__.SessionTests.test_wrong_replay_binding_is_not_admitted) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.034s
+
+OK
+{
+  "status": "PASS",
+  "session_control_flow_tests": 7,
+  "unit_test_proof_boundary": "External proof process mocked in unit tests",
+  "kernel": {
+    "models": [
+      {
+        "name": "two_mode",
+        "model": {
+          "source_sha256": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
+          "certificate_sha256": "bc1823f07146c00b67136a8ec33e31ac617056348c7222ae611de1e9d0a0dcdb",
+          "source_model_verification": "lean_kernel",
+          "table_verification": "lean_kernel",
+          "table_sha256": "ab919fc8571b7698ad10cc83791ac4815e033840d99da09a19c66dea51f8d9d2",
+          "runtime": {
+            "backend": "table",
+            "attained_states": 16,
+            "active_modes": 2,
+            "active_mode_indices": [
+              0,
+              1
+            ],
+            "rank": 2,
+            "transition_entries": 32,
+            "table_entries": 80,
+            "table_cells_checked": 48,
+            "max_states": 65536,
+            "max_entries": 1000000
+          },
+          "execution_scope": "Python execution of the checked model; optional separate ground-query replay",
+          "acquisition_ms": 2.717543000471778,
+          "runtime_construction_ms": 0.7573100010631606,
+          "kernel_replay_ms": 23771.493231997738,
+          "open_total_ms": 23775.246117998904,
+          "certificate_supplied": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "outputs": [
+          [
+            5
+          ],
+          [
+            1
+          ]
+        ],
+        "ground_replay_ms": 9947.164739998698
+      },
+      {
+        "name": "shared_probe",
+        "model": {
+          "source_sha256": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
+          "certificate_sha256": "2f5ba99751f7856a41e5761c0232a6396d02e1e9f7d98409d123236d4b2177c4",
+          "source_model_verification": "lean_kernel",
+          "table_verification": "lean_kernel",
+          "table_sha256": "2c8b6d0b371b534554cee807846a53cab87049a282e2d8729bcbe846bc700223",
+          "runtime": {
+            "backend": "table",
+            "attained_states": 32,
+            "active_modes": 2,
+            "active_mode_indices": [
+              0,
+              1
+            ],
+            "rank": 2,
+            "transition_entries": 32,
+            "table_entries": 128,
+            "table_cells_checked": 64,
+            "max_states": 65536,
+            "max_entries": 1000000
+          },
+          "execution_scope": "Python execution of the checked model; optional separate ground-query replay",
+          "acquisition_ms": 18.050143000436947,
+          "runtime_construction_ms": 1.2283879987080581,
+          "kernel_replay_ms": 18325.191525000264,
+          "open_total_ms": 18345.249964997492,
+          "certificate_supplied": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "outputs": [
+          [
+            7
+          ]
+        ],
+        "ground_replay_ms": 10260.872186998313
+      }
+    ],
+    "corruptions_refused": [
+      "transition",
+      "output",
+      "duplicate_code",
+      "out_of_range"
+    ]
+  }
+}
