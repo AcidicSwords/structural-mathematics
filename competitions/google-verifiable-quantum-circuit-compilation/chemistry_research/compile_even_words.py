@@ -51,7 +51,7 @@ def factor_table(matrix):
     return (high, low), products
 
 
-def append_banked_correction(original, delta):
+def append_banked_correction(original, delta, targets=None):
     import kickmix as km
 
     if not delta.any():
@@ -59,7 +59,10 @@ def append_banked_correction(original, delta):
     banks = (len(delta) + 15) // 16
     registers = original.register_data
     select = [q.id for q in registers["selection"]]
-    targets = [registers[f"word_{j}"][0].id for j in range(delta.shape[1])]
+    if targets is None:
+        targets = [registers[f"word_{j}"][0].id for j in range(delta.shape[1])]
+    if len(targets) != delta.shape[1]:
+        raise ValueError("Each Boolean correction column requires one word-bit target.")
     occupied = {q.id for register in registers.values() for q in register}
     free = iter(sorted(set(range(128)) - occupied))
     operations, ancillas = [], []

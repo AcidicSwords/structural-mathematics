@@ -139,10 +139,51 @@ def block_plan(length, helpers):
 
 
 @cache
+def hermite_plan(length, helpers):
+    """Price a low Taylor jet followed by ordinary interpolation points."""
+    if length == 1:
+        return 0, 0
+    choices = [(hermite_plan(a, helpers)[0] + hermite_plan(length-a, helpers)[0] + length - 1, a)
+               for a in range(1, length)]
+    for order in range(max(1, length-2-helpers), length-1):
+        nodes = 2 * length - 3 - order
+        if nodes < 4096:
+            choices.append((nodes + hermite_plan(order+1, helpers)[0], -order))
+    return min(choices, key=lambda item: (item[0], abs(length//2 - item[1])))
+
+
+@cache
+def hermite_cards(terms, order):
+    """Interpolation at zero with multiplicity order and at distinct nonzero nodes."""
+    nodes = list(range(1, 2*terms-order))
+    cards = []
+    for j, z in enumerate(nodes):
+        scale = FIELD.inv(FIELD.power(z, order))
+        tail = [FIELD.mul(c, scale) for c in lagrange(nodes, j)[:terms-order]]
+        cards.append([0]*order + tail)
+    jets = []
+    for r in range(order):
+        jet = [int(i == r) for i in range(terms)]
+        for z, card in zip(nodes, cards, strict=True):
+            weight = FIELD.power(z, r)
+            jet = [a ^ FIELD.mul(weight, b) for a, b in zip(jet, card, strict=True)]
+        jets.append(jet)
+    return nodes, cards, jets
+
+
+@cache
 def phase_products(bit):
     """The binary quadratic form for one coefficient of a field product."""
     return [(i, j) for i in range(BITS) for j in range(BITS)
             if pmul(1 << i, 1 << j, COMP_POLY) & (1 << bit)]
+
+
+@cache
+def scaled_phase_products(weight, bit):
+    if weight == 1:
+        return phase_products(bit)
+    return [(i, j) for i in range(BITS) for j in range(BITS)
+            if FIELD.mul(weight, FIELD.mul(1 << i, 1 << j)) & (1 << bit)]
 
 
 def append_field_product(gates, unit, low, high, input_words, output_start):
@@ -189,7 +230,46 @@ def cached_product(gates, start, length, scratch):
     append_field_product(gates, first, first, card, old, start + BITS)
 
 
-def compile_unit(length, helpers=0):
+def hermite_product(gates, start, length, scratch, order, apply_jet):
+    terms = length - 1
+    nodes, cards, jets = hermite_cards(terms, order)
+    old = [start + BITS*j for j in range(order+1)]
+    for j in range(order+1, terms):
+        copy = scratch + BITS*(j-order-1)
+        old.append(copy)
+        gates.extend(f"CX q{start+BITS*j+b} q{copy+b}" for b in range(BITS))
+    for z, card in zip(nodes, cards, strict=True):
+        powers = [FIELD.power(z, k) for k in range(terms)]
+        append_field_product(gates, powers, powers, card, old, start + BITS)
+
+    # Recover every measured bit from its current output, the full product,
+    # and the low jet that is still missing at this point.
+    for j in reversed(range(order+1, terms)):
+        weights = [jet[j-1] for jet in jets] + [0]*(j-order-1) + [1]
+        for bit in range(BITS):
+            gates.extend((f"HMR q{old[j]+bit} b0", f"Z q{start+BITS*j+bit} if b0"))
+            for degree, weight in enumerate(weights):
+                if weight:
+                    for k in range(degree+1):
+                        gates.extend(f"CZ q{BITS*k+a} q{old[degree-k]+b} if b0"
+                                     for a, b in scaled_phase_products(weight, bit))
+
+    # Lift changes in the first 'order' output words to the remaining words.
+    # This shear fixes all inputs used by the low-jet transform.
+    lift = []
+    for r, jet in enumerate(jets):
+        for k in range(order, terms):
+            for bit in range(BITS):
+                source = start + BITS*(r+1) + bit
+                for out in set_bits(FIELD.mul(jet[k], 1 << bit)):
+                    lift.append(f"CX q{source} q{start+BITS*(k+1)+out}")
+    gates.extend(lift)
+    apply_jet(start, order+1)
+    gates.extend(reversed(lift))
+    return len(nodes)
+
+
+def compile_unit(length, helpers=0, hermite=False):
     if not 1 <= length <= 4096:
         raise ValueError("The field must contain each local interpolation grid")
     # The constant coefficient of the unit is one. Its nonconstant words start at q0.
@@ -204,7 +284,14 @@ def compile_unit(length, helpers=0):
         nonlocal with_products
         if count < 2:
             return
-        _, left = block_plan(count, helpers)
+        if hermite:
+            _, left = hermite_plan(count, helpers)
+            if left < 0:
+                used = hermite_product(gates, start, count, first_scratch, -left, transform)
+                with_products += used
+                return
+        else:
+            _, left = block_plan(count, helpers)
         if left == -1:
             with_products += 2 * count - 3
             cached_product(gates, start, count, first_scratch)
@@ -233,10 +320,12 @@ def main():
     parser.add_argument("--inverse", action="store_true")
     parser.add_argument("--clean-words", type=int, default=0,
                         help="Allow clean words for measured forward interpolation blocks")
+    parser.add_argument("--hermite", action="store_true",
+                        help="Allow higher-order zero jets in measured forward interpolation")
     args = parser.parse_args()
-    if args.inverse and args.clean_words:
+    if args.inverse and (args.clean_words or args.hermite):
         parser.error("Use the clean-free inverse to reverse a measured forward product")
-    registers, gates, count = compile_unit(args.length, args.clean_words)
+    registers, gates, count = compile_unit(args.length, args.clean_words, args.hermite)
     with args.kmx.open("x", encoding="ascii", newline="\n") as stream:
         for line in registers:
             print(line, file=stream)

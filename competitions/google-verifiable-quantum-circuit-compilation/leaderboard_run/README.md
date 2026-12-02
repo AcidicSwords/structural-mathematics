@@ -1,6 +1,6 @@
 # Quantum compilation leaderboard run
 
-The 2 December 2026 09:18 UTC public snapshot has 4,059 teams. Entangled Team leads at **35.08412**. Goodpjw2008's public **33.40544** is rank 125. The account used for this work had zero entries at that snapshot. Kaggle publishes a combined leaderboard score, so its leader's three component costs are unknown. [Leaderboard](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard) · [Snapshot and circuit receipts](evidence/frontier.json)
+The 2 December 2026 13:21 UTC Kaggle archive lists 4,071 teams. Entangled Team leads at **35.16799**, up from 35.08412 in the 09:18 snapshot. Goodpjw2008's public **33.40544** is rank 141. The leaderboard publishes only the combined score. [Leaderboard](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/leaderboard) · [13:21 snapshot and updated targets](evidence/frontier_1321.json) · [09:18 snapshot and component receipts](evidence/frontier.json)
 
 ## Portfolio and price targets
 
@@ -8,11 +8,11 @@ The public parent is Kaggle version 50 of Goodpjw2008's notebook. Its circuit-ge
 
 | Component | Organizer sample | Public parent | Single-component cost needed to tie |
 | --- | ---: | ---: | ---: |
-| Inverse square root | 2,076,774 | 60,145.78 | 51,919.11 |
-| DQI | 24,439,467,022,283 | 305,021,413,222 | 263,300,913,242 |
-| Chemistry | 3,355,599,588 | 249,035,835.82 | 214,972,982.74 |
+| Inverse square root | 2,076,774 | 60,145.78 | 51,548.54 |
+| DQI | 24,439,467,022,283 | 305,021,413,222 | 261,421,611,217 |
+| Chemistry | 3,355,599,588 | 249,035,835.82 | 213,438,619.81 |
 
-The parent scored **33.40550** on this component-level replay, with zero sampled DQI failures. Let $C_i$ be its component costs and $C_i'$ those of a candidate. At those reference costs the threshold is $\prod_i C_i'/C_i\le(33.40549668/35.08412)^3=0.86322108$. Equal reductions need **4.7847% per leg**. At 900 DQI qubits and the same zero-failure penalty, the mean Toffoli target is **272,873** against 316,110. At fixed chemistry normalization and width, one would need to remove **897 ANGLE Toffolis per forward pass**. These are design thresholds conditional on the other legs and measured error rate. [Full component measurements](evidence/frontier.json)
+The parent scored **33.40550** on this component-level replay, with zero sampled DQI failures. Let $C_i$ be its component costs and $C_i'$ those of a candidate. At those reference costs the threshold is $\prod_i C_i'/C_i\le(33.40549668/35.16799)^3=0.85705986$. Equal reductions need **5.0116% per leg**. At 900 DQI qubits and the same zero-failure penalty, the mean Toffoli target is **270,925** against 316,110. At fixed chemistry normalization and width, one would need to remove **937 ANGLE Toffolis per forward pass**. These are design thresholds conditional on the other legs and measured error rate. [Full component measurements](evidence/frontier.json)
 
 An independent end-to-end run used the organizer's metric notebook, its Linux Kickmix binary, and the same predeclared full-length salt for the organizer sample and both ZIPs. The public parent scored **33.272527** and the published branch components plus the identical public DQI scored **33.272522**. DQI cost was 308,693,003,708 on this draw. The organizer also accepted all four individual source/candidate comparisons. Both chemistry instances have 13,108 charged Toffolis, 405 qubits, and $\lambda_{\rm eff}=46.91053542$. The cleaned inverse and its parent both have 36 qubits, an exact expected 1,433.75 Toffolis, 4.5 T gates and 33 other rotations. The 117,341-CNOT reduction is a simulator improvement. [Public ZIP replay](evidence/public_portfolio.json) · [Combined ZIP replay](evidence/combined_portfolio.json) · [Published component comparisons](evidence/published_components.json) · [Kaggle metric](https://www.kaggle.com/code/metric/google-quantum-ai-metric)
 
@@ -33,6 +33,10 @@ Rebuild the chemistry directory with `chemistry_research/materialize.py` and the
 | FeMoCo chemistry | One- and two-body Hamiltonians, positive SOS gap and the complete block-encoding cost | Fit lower-rank copy ensembles against the actual integral tensor and construct address-aware Givens encodings. Price every preparation, the forward and reverse ANGLE circuits, the precision and the qubits together. |
 
 The repository's observation principle applies at a specific interface. An inverse arithmetic bit can be discarded when every remaining phase observation and cleanup obligation is preserved. An orbital-vector sign can be changed because the chemistry calculation consumes $u u^\mathsf{T}$. DQI's linear mask is an observation on an error register with dual coordinates. The existing Lean declarations supply the abstraction. The quantum interface and artifact checks have separate proof obligations. [Formal core and dependencies](../../../docs/CONTRACTS.md) · [Quantum bridge](../contextual_compilation/math_bridge/CORE_AUDIT.md) · [Organizer paper](https://arxiv.org/abs/2610.23832)
+
+The editable 889-qubit decoder exposes a 136,950-gate conversion, scan and return. A rebuild identifies the actual numerator and locator at this boundary. On the 900-qubit circuit, one fixed transcript gives 1,536 physically reachable states of affine dimension 900 at its widest cut. The two native arithmetic windows have 13 irreducible degree-24 binary factors per update. These results direct the search toward changing the arithmetic or its schedule. [Editable decoder and native width witness](../dqi_research/EDITABLE_DECODER.md) · [Native arithmetic windows](../dqi_research/NATIVE_PENCILS.md)
+
+The reduced-precision FeMoCo family and a separate compact seven-bit table both pass the organizer's full physics and circuit checks. The compact table makes one entire two-body angle bit separable into a bank function XOR a column function. Its current full circuit costs **295,652,707.53**, above the retained chemistry entry. [Geometry, costs and reproduction](../chemistry_research/SIX_BIT.md) · [Compact native receipt](../chemistry_research/parity_plane_official.json)
 
 ### A lower bound for every passing chemistry factorization
 
@@ -95,6 +99,8 @@ The native forward files also have an algebraic certificate for every binary inp
 python leaderboard_run/certify_unit_series.py "$RUN/unit-forward.kmx" --length 17
 ```
 
+Interpolating more than one coefficient at zero reduces the 17-word forward cost further to **1,806 CCX** and the 34-word cost to **4,998 CCX**, both with 60 temporary qubits. An order-$h$ zero jet makes every simple-point cardinal polynomial divisible by $T^h$. The first $h+1$ data words therefore retain their original values during those evaluations. A fixed linear change on the high output words lifts a recursively evaluated low jet back into the complete result. Measured copies are repaired before the recursive call, which reuses the same workspace. At length 34 this reduces the charged count by 15.60% from the helper-free computation and increases the native instruction count to 2,929,430. The complete zero-sign polynomial check and organizer simulator both passed. Use `--hermite --clean-words 5` on the forward generator. [Full field certificates and native gate counts](evidence/unit_series_hermite.json)
+
 ## What normalization does to the inverse phase
 
 On the $2^{20}$ odd inputs $x=2u+1$ with $0\le u<2^{20}$, **1,048,319** different nonconstant Walsh characters are necessary after allowing arbitrary eighth-turn corrections. A circuit whose finer rotations all read affine input parities needs at least that many such rotations on this cube. The public circuit obtains its 33 fine rotations from nonlinear arithmetic. On the contiguous interval $2^{20}\le x<2^{21}$, the same necessary-character test detects **385**. Fixing six more high bits and taking the first resulting interval reduces that count to **30**. This explains the large change in the arithmetic task when the exponent and segment become explicit. These counts bound affine-phase representations. [Organizer-bound certificate](evidence/phase_spectrum.json) · [Exact integer computation](phase_spectrum.py)
@@ -108,6 +114,19 @@ whenever $\sum_u s(u)g(u)\in\tfrac18\mathbb Z$. The extra unit per input covers 
 
 ```sh
 python leaderboard_run/phase_spectrum.py --data "$DATA"
+```
+
+### Two-bit mantissa rounding on the actual inverse circuit
+
+Set $n=4^k x$ with $2^{20}\le n<2^{22}$. The two low bits of $n$ can be nonzero only at $k=0$. A 38-qubit circuit saves those bits, rounds $n$ down to a multiple of four and executes the public arithmetic at the rounded input. Nine of the original CCX gates then reduce to affine updates. A 78-interval dyadic table supplies a local slope $K$ and subtracts $(n\bmod4)K2^{-40}$ turns. Each recorded slope is the midpoint of the common integer correction interval over the inputs in that prefix. The saved bits and table are reversibly cleared.
+
+The exact verifier accepted all 3,133,452 inputs and every assignment to 1,853 padded measurement outcomes. A separate run of the organizer verifier accepted 200,540,928 trajectories on the same binary. The circuit uses 51 fine rotations and averages 1,708.7505 Toffolis at 38 qubits. Its component cost is **79,131.08** against **60,145.78** for the 36-qubit parent. The lookup and its 18 extra rotations outweigh the nine eliminated gates. [Bound builder](rounded_inverse.py) · [Dyadic slopes and original gate bindings](evidence/rounded_inverse_recipe.json) · [Full-domain and host receipts](evidence/rounded_inverse_verification.json)
+
+A different arithmetic target uses $d=8\lfloor\sqrt n/8\rfloor+4$ and the rational function $R=(n+3d^2)/(d(3n+d^2))$. With $s=\sqrt n/d$, the relative error is exactly $(s-1)^3/(3s^2+1)$. Its derivative is $3(s-1)^2(s+1)^2/(3s^2+1)^2$, so checking the two endpoints of each root bin covers the entire bin. The stride-eight target uses at most **24.8541%** of the relative tolerance over the normalized domain. At stride sixteen the first bin already exceeds it. The resource cost of realizing this rational phase remains open. [Endpoint measurements](evidence/rounded_inverse_verification.json)
+
+```sh
+python leaderboard_run/rounded_inverse.py structure_transport/outputs/invsqrt_dead_guard_cleanup.kmb "$RUN/rounded-inverse.kmb"
+python contextual_compilation/certify_invsqrt.py "$RUN/rounded-inverse.kmb" --output "$RUN/round-exact.json"
 ```
 
 ## Reproduce

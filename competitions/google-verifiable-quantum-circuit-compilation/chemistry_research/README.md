@@ -2,6 +2,8 @@
 
 The organizer’s chemistry verifier accepted the released weights on the published 15 optimized angle loaders. The chemistry cost fell from 249,035,835.81753036 to **249,035,835.68716118**. Both use 405 qubits and 13,108 Toffolis. This 0.13037 reduction is smaller than one displayed portfolio-score digit. The [full local verification receipt](official_local.json) contains the errors, resource counts and circuit-set digest.
 
+The six-bit study produced a second fully verified FeMoCo representation, an exact transfer from seven-bit projectors, and a compiler that removes 81.8% of the six-bit reference loader's priced gates at fixed batch size. Its absolute chemistry cost is 11.38 billion. The study also records compact quantization-aware fits and numerical lower bounds on simpler dictionaries. [Six-bit constructions, experiments and reproduction commands](SIX_BIT.md)
+
 ## Rebuild the checked component
 
 From this directory, create a new component directory with the standard-library command below. The builder reads the [published loader archive](../structure_transport/outputs/chemistry_candidate.zip), replaces two named arrays with the pinned [weight update](weight_update.npz) and checks the final SHA-256. The other arrays and all 15 loaders come from the published source. The [upstream attribution and license notices](../structure_transport/NOTICE.md) apply to the inputs.
