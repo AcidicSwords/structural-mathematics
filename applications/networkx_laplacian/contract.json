@@ -1,0 +1,90 @@
+{
+  "breakers": [
+    "Signed absolute-value update differs from literal signed graph deletion",
+    "Parallel weights must be aggregated before squaring",
+    "Subset output must retain whole-graph energy",
+    "Two separated edges of weights 1 and 1e100: old raw weak score 0, exact/local score 4",
+    "Complex/nonfinite/overflow/subnormal inputs use original arithmetic",
+    "Vertex-deletion switches and normalized observations do not inherit degree-two cutoffs"
+  ],
+  "carrier": "An arbitrary finite index type iota with decidable equality and a real matrix M : Matrix iota iota Real.",
+  "file_bindings": {
+    ".github/workflows/networkx-laplacian.yml": "13e2a174eeb96468053a6202b72cc80a89f26651d96232d7401a49a2b9c87043",
+    "applications/networkx_laplacian/NOTICE_NETWORKX.txt": "6025f323ea29dc2f0ee0abd9523bf910186f55b0e148e6ebf646c55566278e2e",
+    "applications/networkx_laplacian/README.md": "ef40baa0ac7855deabaa69efb06a867a0f42e96d75f223cfa0b7d46b0d1024e4",
+    "applications/networkx_laplacian/benchmark.py": "9a6bbf33b2d79b52b9686be506a9e079299f7132fcae5b96634c05ffa9d503fc",
+    "applications/networkx_laplacian/evidence/acquisition.json": "f01ac8a5b2c2f412a186bc40a043166e4b02237af3e803c0dc7729624dfc592b",
+    "applications/networkx_laplacian/evidence/benchmark.json": "aa5ffc07a9c4a441e68fe1981099efeb2cd63d6facd1003c49a6cb690ca53bb2",
+    "applications/networkx_laplacian/networkx-laplacian.patch": "c2bbd8b6b26cf70ac5d4caf5e8c6218432ea04db6555fd267e14b3ba0e54dec1",
+    "applications/networkx_laplacian/prepare.py": "dc164b32afae87ecf9728755544ba3de7bba26d601bf9d9ae341c6ce9b10bfa0",
+    "applications/networkx_laplacian/provenance.json": "d234cf2db72b6334c2bde89f1c7fac2b7e48a96e322f42644cb6de9078573183",
+    "applications/networkx_laplacian/requirements.txt": "cf3f29eb9567abc995518bf79d36750904b306ac812ed8b1a8876755a238187d",
+    "applications/networkx_laplacian/tests/test_exact_oracle.py": "ce1db98c347fdbb5ebd27df1273b4d04483aac9ae65c727281eb7267dfe506cb",
+    "formal/AuditLaplacianEnergy.lean": "59043ae6e5da77489c7642de083b3ebd301922584a6492db4758e2fd30d9e66d",
+    "formal/SpectralCertificates/Applications/LaplacianEnergy.lean": "7b5f69a40765d7d3f5df33bcb27d0b0dbda20f06ec7a61050a59a95178902ec0",
+    "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
+    "formal/lakefile.lean": "03f334bbf4eff8067e9a2a12eeaab75e40e76634a91c82350ca2c1750a937152",
+    "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "tools/check_networkx_laplacian.py": "997aada7e39811e9053247fb98b9afcbbb5eeb331cf524a4fac0fdce6c0f8d27",
+    "tools/verify_release.py": "40c8105c5d5aa2a447ebd277892c6728d52f2e6d7eb6712929b87124e89adcba"
+  },
+  "formal": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit": "formal/AuditLaplacianEnergy.lean",
+    "declaration": "SpectralCertificates.Applications.LaplacianEnergy.energy_drop",
+    "dependency_edges": [
+      "Pinned Mathlib finite sums",
+      "Real square-of-absolute-value identity"
+    ],
+    "project_declarations_replayed": 7,
+    "source": "formal/SpectralCertificates/Applications/LaplacianEnergy.lean",
+    "status": "Compiled and independently kernel-replayed; rerun the source-bound gate for current evidence"
+  },
+  "hypotheses": [
+    "Finite index type",
+    "Real scalar entries",
+    "The deletion map is exactly the one defined in the formal source"
+  ],
+  "id": "APP.LAPLACIAN.01",
+  "implementation": {
+    "complexity_scope": "After existing sparse Laplacian construction, O(n+nnz(L)) arithmetic/storage for the energy stage; removes cubic all-node dense-deletion stage. Not a formally verified runtime bound.",
+    "fallback": "Original directed, complex, nonfinite, near-overflow and subnormal-square paths.",
+    "original_source": "networkx/algorithms/centrality/laplacian.py",
+    "patch": "applications/networkx_laplacian/networkx-laplacian.patch",
+    "source_binding": "applications/networkx_laplacian/provenance.json",
+    "sparse_route": "Undirected real Laplacian with finite non-extreme arithmetic; original source supplies sparse matrix, summed multiedges, self-loop cancellation, node ordering and original guards."
+  },
+  "independent_oracle": "Fraction adjacency from original graph edge records, literal dense deletion and recomputed energy; no optimized formula or sparse constructor.",
+  "not_required": [
+    "Symmetry",
+    "Nonnegative entries",
+    "A graph interpretation",
+    "An assumed energy decomposition",
+    "A low-rank input"
+  ],
+  "novelty": "Established local centrality method; this contribution is an actual current-library optimization, its compatibility checks, independent real-data benchmark, and source-specific universal formal identity.",
+  "performance_evidence": "applications/networkx_laplacian/evidence/benchmark.json",
+  "positive_examples": [
+    "Complete original-weight karate-club network",
+    "Complete original-weight Les Miserables network",
+    "Complete original-weight NetScience, including 128 isolates"
+  ],
+  "proof_scope_limits": [
+    "Lean proves an exact real-matrix identity, not compiled Python correctness or floating error bounds.",
+    "Floating reordering can differ from legacy; dataset discrepancies measured explicitly.",
+    "Integer-overflow regressions preserve fixed-width legacy behavior, not arbitrary-precision correctness.",
+    "Directed original convention retained.",
+    "No blanket degree-two claim for vertex switches or normalized centrality.",
+    "No full UQLM speedup or fastest-known-algorithm claim."
+  ],
+  "protected_conclusion": "E(M)-deletedEnergy(M,i) = sum_j M[i,j]^2 + 2 sum_(j != i) M[j,j]*abs(M[j,i]).",
+  "question": "For a selected index i, calculate the source algorithm energy loss after removing row/column i and setting every surviving diagonal to M[j,j]-abs(M[j,i]).",
+  "schema": 1,
+  "title": "Exact local cancellation for the actual NetworkX deletion-energy observation",
+  "verification_command": "python tools/check_networkx_laplacian.py --lean",
+  "verification_result": "verification/networkx-laplacian/result.json"
+}

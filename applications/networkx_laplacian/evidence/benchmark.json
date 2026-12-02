@@ -1,0 +1,429 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "harness_sha256": "9a6bbf33b2d79b52b9686be506a9e079299f7132fcae5b96634c05ffa9d503fc",
+  "networkx": {
+    "repository": "https://github.com/networkx/networkx.git",
+    "commit": "5320de00bb3516920819ad8285e97df8d76c0a3d",
+    "path": "networkx/algorithms/centrality/laplacian.py",
+    "original_sha256": "09384b026843ced721c0c5f56c4bc73220efc5e82962ccba5fc25a6f7bc70de8",
+    "patched_sha256": "b8155d382407d64730d59c9ed251aef7f954933dd6819f86077a7a1ff105ae2d",
+    "companion_files": [
+      {
+        "path": "networkx/algorithms/centrality/tests/test_laplacian_centrality.py",
+        "original_sha256": "f4d77d09f8829f6f74f0181167e71088c423a4e143bb805fb68775762756c821",
+        "patched_sha256": "fb4ff8934b0e89da6d65be4eff440befb52bee5ee0763999fcb52039a6cbdf70"
+      }
+    ],
+    "patch_sha256": "c2bbd8b6b26cf70ac5d4caf5e8c6218432ea04db6555fd267e14b3ba0e54dec1",
+    "license": "BSD-3-Clause; preserved in NOTICE_NETWORKX.txt",
+    "performance_request": "https://github.com/networkx/networkx/pull/7793#issuecomment-2591776977",
+    "performance_request_status": "The eigensolver replacement was merged; the author explicitly left local deletion-energy cancellation for later. The pinned current source still has the dense per-node loop.",
+    "open_pr_search": "No open PR found for search laplacian centrality in networkx/networkx when preparing this work.",
+    "submission": "Local dependency patch for this repository. No upstream issue, comment or pull request was submitted."
+  },
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "networkx_version": "3.7.1rc0.dev0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "",
+    "cpu_count": 9,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "protocol": {
+    "repeats": 5,
+    "scope": "complete all-node normalized API call; fresh original graph per sample; graph loading also measured",
+    "baseline": "pinned upstream body unchanged; only dispatch registry name renamed to coexist with patched API",
+    "backend": "networkx explicitly selected for both API routes; no automatic alternate backend",
+    "ordering": "all routes each repetition; reverse order on odd repetitions",
+    "data": "complete independently recorded datasets with original weights, including isolates",
+    "correctness_rtol": 5e-13,
+    "correctness_atol": 2e-15,
+    "cold_scope": "fresh Python subprocess; cached local dataset; includes interpreter, dependency loading, graph loading, API, and output serialization",
+    "memory_scope": "fresh subprocess; peak tracemalloc allocation during complete API call; graph and imports already loaded",
+    "novelty": "known local quadratic-energy cancellation; application and compatibility work, not a new centrality algorithm"
+  },
+  "datasets": [
+    {
+      "name": "karate",
+      "nodes": 34,
+      "edges": 78,
+      "isolates": 0,
+      "weights_preserved": true,
+      "original_output_sha256": "f8fa8428b771905810fd30af8170acc4f1e3c6689f3512a4e8226a300557ce4e",
+      "routes": {
+        "original": {
+          "correctness": {
+            "scores_checked": 34,
+            "bitwise_equal_float64": 34,
+            "max_absolute_difference": 0.0,
+            "max_relative_difference_nonzero": 0.0
+          },
+          "output_sha256": "f8fa8428b771905810fd30af8170acc4f1e3c6689f3512a4e8226a300557ce4e",
+          "api_seconds": [
+            0.0011452070029918104,
+            0.00119334900227841,
+            0.0012667279952438548,
+            0.0010555999979260378,
+            0.0011993259977316484
+          ],
+          "graph_load_seconds": [
+            0.00026349099789513275,
+            0.00027933099772781134,
+            0.00032610000198474154,
+            0.0002481889969203621,
+            0.00027745300030801445
+          ],
+          "load_plus_api_seconds": [
+            0.0014086980008869432,
+            0.0014726800000062212,
+            0.0015928279972285964,
+            0.0013037889948463999,
+            0.0014767789980396628
+          ],
+          "median_api_seconds": 0.00119334900227841,
+          "median_graph_load_seconds": 0.00027745300030801445,
+          "median_load_plus_api_seconds": 0.0014726800000062212
+        },
+        "patched": {
+          "correctness": {
+            "scores_checked": 34,
+            "bitwise_equal_float64": 34,
+            "max_absolute_difference": 0.0,
+            "max_relative_difference_nonzero": 0.0
+          },
+          "output_sha256": "f8fa8428b771905810fd30af8170acc4f1e3c6689f3512a4e8226a300557ce4e",
+          "api_seconds": [
+            0.0007799550003255717,
+            0.0007095429973560385,
+            0.0006981980041018687,
+            0.0007908409970696084,
+            0.0006687470013275743
+          ],
+          "graph_load_seconds": [
+            0.0003977189990109764,
+            0.0003374389998498373,
+            0.0002779749993351288,
+            0.0004071479997946881,
+            0.00025039199681486934
+          ],
+          "load_plus_api_seconds": [
+            0.0011776739993365481,
+            0.0010469819972058758,
+            0.0009761730034369975,
+            0.0011979889968642965,
+            0.0009191389981424436
+          ],
+          "median_api_seconds": 0.0007095429973560385,
+          "median_graph_load_seconds": 0.0003374389998498373,
+          "median_load_plus_api_seconds": 0.0010469819972058758
+        },
+        "classical_local_reference": {
+          "correctness": {
+            "scores_checked": 34,
+            "bitwise_equal_float64": 34,
+            "max_absolute_difference": 0.0,
+            "max_relative_difference_nonzero": 0.0
+          },
+          "output_sha256": "f8fa8428b771905810fd30af8170acc4f1e3c6689f3512a4e8226a300557ce4e",
+          "api_seconds": [
+            0.0002154140020138584,
+            0.00018989000091096386,
+            0.00017568600014783442,
+            0.0001753430042299442,
+            0.0001647000026423484
+          ],
+          "graph_load_seconds": [
+            0.0004679429985117167,
+            0.0003395969979465008,
+            0.00035719500010600314,
+            0.0004123559992876835,
+            0.00024149999808287248
+          ],
+          "load_plus_api_seconds": [
+            0.0006833570005255751,
+            0.0005294869988574646,
+            0.0005328810002538376,
+            0.0005876990035176277,
+            0.0004062000007252209
+          ],
+          "median_api_seconds": 0.00017568600014783442,
+          "median_graph_load_seconds": 0.00035719500010600314,
+          "median_load_plus_api_seconds": 0.0005328810002538376
+        }
+      },
+      "api_speedup": 1.6818557955263767,
+      "load_plus_api_speedup": 1.4065953415974901
+    },
+    {
+      "name": "les_miserables",
+      "nodes": 77,
+      "edges": 254,
+      "isolates": 0,
+      "weights_preserved": true,
+      "original_output_sha256": "52782473e16adc96f8620f0bb45b95423eaa5579789ba65d727c5b28a396767f",
+      "routes": {
+        "original": {
+          "correctness": {
+            "scores_checked": 77,
+            "bitwise_equal_float64": 77,
+            "max_absolute_difference": 0.0,
+            "max_relative_difference_nonzero": 0.0
+          },
+          "output_sha256": "52782473e16adc96f8620f0bb45b95423eaa5579789ba65d727c5b28a396767f",
+          "api_seconds": [
+            0.0032182470022235066,
+            0.0033197930024471134,
+            0.003880363001371734,
+            0.003302573000837583,
+            0.003468062001047656
+          ],
+          "graph_load_seconds": [
+            0.00023008199787000194,
+            0.00018426799942972139,
+            0.00019071900169365108,
+            0.00022281800193013623,
+            0.0001888230035547167
+          ],
+          "load_plus_api_seconds": [
+            0.0034483290000935085,
+            0.0035040610018768348,
+            0.004071082003065385,
+            0.0035253910027677193,
+            0.0036568850046023726
+          ],
+          "median_api_seconds": 0.0033197930024471134,
+          "median_graph_load_seconds": 0.00019071900169365108,
+          "median_load_plus_api_seconds": 0.0035253910027677193
+        },
+        "patched": {
+          "correctness": {
+            "scores_checked": 77,
+            "bitwise_equal_float64": 77,
+            "max_absolute_difference": 0.0,
+            "max_relative_difference_nonzero": 0.0
+          },
+          "output_sha256": "52782473e16adc96f8620f0bb45b95423eaa5579789ba65d727c5b28a396767f",
+          "api_seconds": [
+            0.0008667029978823848,
+            0.0009173350044875406,
+            0.0009308660009992309,
+            0.001029161998303607,
+            0.0011012500035576522
+          ],
+          "graph_load_seconds": [
+            0.0002086509994114749,
+            0.00017356399621348828,
+            0.00029958999948576093,
+            0.00018120400636689737,
+            0.0002744639932643622
+          ],
+          "load_plus_api_seconds": [
+            0.0010753539972938597,
+            0.0010908990007010289,
+            0.0012304560004849918,
+            0.0012103660046705045,
+            0.0013757139968220145
+          ],
+          "median_api_seconds": 0.0009308660009992309,
+          "median_graph_load_seconds": 0.0002086509994114749,
+          "median_load_plus_api_seconds": 0.0012103660046705045
+        },
+        "classical_local_reference": {
+          "correctness": {
+            "scores_checked": 77,
+            "bitwise_equal_float64": 77,
+            "max_absolute_difference": 0.0,
+            "max_relative_difference_nonzero": 0.0
+          },
+          "output_sha256": "52782473e16adc96f8620f0bb45b95423eaa5579789ba65d727c5b28a396767f",
+          "api_seconds": [
+            0.000468917001853697,
+            0.000572334996832069,
+            0.0004289959979359992,
+            0.0006177329996717162,
+            0.00044114999764133245
+          ],
+          "graph_load_seconds": [
+            0.00018437400285620242,
+            0.00018289100262336433,
+            0.0002213769985246472,
+            0.00028130700229667127,
+            0.0002508020043023862
+          ],
+          "load_plus_api_seconds": [
+            0.0006532910047098994,
+            0.0007552259994554333,
+            0.0006503729964606464,
+            0.0008990400019683875,
+            0.0006919520019437186
+          ],
+          "median_api_seconds": 0.000468917001853697,
+          "median_graph_load_seconds": 0.0002213769985246472,
+          "median_load_plus_api_seconds": 0.0006919520019437186
+        }
+      },
+      "api_speedup": 3.5663489684696907,
+      "load_plus_api_speedup": 2.9126652509770623
+    },
+    {
+      "name": "netscience",
+      "nodes": 1589,
+      "edges": 2742,
+      "isolates": 128,
+      "weights_preserved": true,
+      "original_output_sha256": "d19bad9ef422cfdd683add02821ab37b826aca814fba4db6ce833a2226f986cc",
+      "routes": {
+        "original": {
+          "correctness": {
+            "scores_checked": 1589,
+            "bitwise_equal_float64": 1589,
+            "max_absolute_difference": 0.0,
+            "max_relative_difference_nonzero": 0.0
+          },
+          "output_sha256": "d19bad9ef422cfdd683add02821ab37b826aca814fba4db6ce833a2226f986cc",
+          "api_seconds": [
+            11.13610137700016,
+            12.066197808002471,
+            11.128342297000927,
+            11.777868978999322,
+            11.915185712001403
+          ],
+          "graph_load_seconds": [
+            0.007769524003379047,
+            0.009802736996789463,
+            0.008182509998732712,
+            0.029978702994412743,
+            0.008596234998549335
+          ],
+          "load_plus_api_seconds": [
+            11.143870901003538,
+            12.07600054499926,
+            11.13652480699966,
+            11.807847681993735,
+            11.923781946999952
+          ],
+          "median_api_seconds": 11.777868978999322,
+          "median_graph_load_seconds": 0.008596234998549335,
+          "median_load_plus_api_seconds": 11.807847681993735
+        },
+        "patched": {
+          "correctness": {
+            "scores_checked": 1589,
+            "bitwise_equal_float64": 817,
+            "max_absolute_difference": 2.40692882291782e-16,
+            "max_relative_difference_nonzero": 4.036687806155972e-13
+          },
+          "output_sha256": "5d9f032d152eb415553cb369d28a0b94079992e718277e8be65be4269e5f78d6",
+          "api_seconds": [
+            0.007292018999578431,
+            0.0060664039992843755,
+            0.006168403000629041,
+            0.006453328998759389,
+            0.005884899997909088
+          ],
+          "graph_load_seconds": [
+            0.021847994001291227,
+            0.007147620999603532,
+            0.009633334004320204,
+            0.006915287005540449,
+            0.007766157999867573
+          ],
+          "load_plus_api_seconds": [
+            0.029140013000869658,
+            0.013214024998887908,
+            0.015801737004949246,
+            0.013368616004299838,
+            0.013651057997776661
+          ],
+          "median_api_seconds": 0.006168403000629041,
+          "median_graph_load_seconds": 0.007766157999867573,
+          "median_load_plus_api_seconds": 0.013651057997776661
+        },
+        "classical_local_reference": {
+          "correctness": {
+            "scores_checked": 1589,
+            "bitwise_equal_float64": 823,
+            "max_absolute_difference": 2.40692882291782e-16,
+            "max_relative_difference_nonzero": 4.036687806155972e-13
+          },
+          "output_sha256": "5bba77efda551489f1f92f2fd0951285a1fc3f75e03e02b8a2fe622b261f0731",
+          "api_seconds": [
+            0.007797366000886541,
+            0.008661188003316056,
+            0.008643230998131912,
+            0.007322299999941606,
+            0.007210138996015303
+          ],
+          "graph_load_seconds": [
+            0.008027649004361592,
+            0.007465636997949332,
+            0.006614424004510511,
+            0.0064641449935152195,
+            0.007119365000107791
+          ],
+          "load_plus_api_seconds": [
+            0.015825015005248133,
+            0.016126825001265388,
+            0.015257655002642423,
+            0.013786444993456826,
+            0.014329503996123094
+          ],
+          "median_api_seconds": 0.007797366000886541,
+          "median_graph_load_seconds": 0.007119365000107791,
+          "median_load_plus_api_seconds": 0.015257655002642423
+        }
+      },
+      "api_speedup": 1909.3870776274246,
+      "load_plus_api_speedup": 864.9767427489409
+    }
+  ],
+  "netscience_process_measurements": {
+    "original": {
+      "cold": {
+        "dependency_import_and_baseline_load_seconds": 0.24588817400217522,
+        "graph_load_seconds": 0.21747329200297827,
+        "api_seconds": 10.991824386997905,
+        "worker_seconds": 11.455185853003059,
+        "output_sha256": "d19bad9ef422cfdd683add02821ab37b826aca814fba4db6ce833a2226f986cc",
+        "subprocess_wall_seconds": 11.603098466999654
+      },
+      "memory": {
+        "dependency_import_and_baseline_load_seconds": 0.1594721479996224,
+        "graph_load_seconds": 0.160578388000431,
+        "api_seconds": 23.878713019003044,
+        "worker_seconds": 24.198763555003097,
+        "output_sha256": "d19bad9ef422cfdd683add02821ab37b826aca814fba4db6ce833a2226f986cc",
+        "peak_traced_api_allocation_bytes": 81096538,
+        "timing_scope": "memory-instrumented; not used for speedup",
+        "subprocess_wall_seconds": 24.358121322002262
+      }
+    },
+    "patched": {
+      "cold": {
+        "dependency_import_and_baseline_load_seconds": 0.1535579269984737,
+        "graph_load_seconds": 0.1478233090019785,
+        "api_seconds": 0.006931267998879775,
+        "worker_seconds": 0.30831250399933197,
+        "output_sha256": "5d9f032d152eb415553cb369d28a0b94079992e718277e8be65be4269e5f78d6",
+        "subprocess_wall_seconds": 0.45179761199688073
+      },
+      "memory": {
+        "dependency_import_and_baseline_load_seconds": 0.2412314589964808,
+        "graph_load_seconds": 0.1888555039986386,
+        "api_seconds": 0.029187454005295876,
+        "worker_seconds": 0.45927441700041527,
+        "output_sha256": "5d9f032d152eb415553cb369d28a0b94079992e718277e8be65be4269e5f78d6",
+        "peak_traced_api_allocation_bytes": 1047073,
+        "timing_scope": "memory-instrumented; not used for speedup",
+        "subprocess_wall_seconds": 0.635319442000764
+      }
+    }
+  }
+}

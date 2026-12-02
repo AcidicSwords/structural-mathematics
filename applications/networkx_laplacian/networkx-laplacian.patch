@@ -1,0 +1,195 @@
+diff --git a/networkx/algorithms/centrality/laplacian.py b/networkx/algorithms/centrality/laplacian.py
+index 2847028..c13c85c 100644
+--- a/networkx/algorithms/centrality/laplacian.py
++++ b/networkx/algorithms/centrality/laplacian.py
+@@ -80,6 +80,12 @@ def laplacian_centrality(
+     The algorithm is implemented based on [1]_ with an extension to directed graphs
+     using the ``directed_laplacian_matrix`` function.
+ 
++    For undirected graphs with real weights, the energy difference is computed
++    from the nonzero entries of the Laplacian without forming a dense matrix
++    for each node removal. This takes $O(n + m)$ time and space, where $n$ is
++    the number of nodes and $m$ is the number of edges. Complex weights and
++    arithmetic near floating-point range limits retain the dense calculation.
++
+     Raises
+     ------
+     NetworkXPointlessConcept
+@@ -120,7 +126,49 @@ def laplacian_centrality(
+     if G.is_directed():
+         lap_matrix = nx.directed_laplacian_matrix(G, nodes, weight, walk_type, alpha)
+     else:
+-        lap_matrix = nx.laplacian_matrix(G, nodes, weight).toarray()
++        lap_matrix = nx.laplacian_matrix(G, nodes, weight)
++        if lap_matrix.dtype.kind != "c":
++            # Removing node i only changes its row, column, and its neighbors'
++            # diagonal entries. Cancel all unchanged squared entries first:
++            # delta_i = d_i**2 + sum_{j != i}(L_ij**2 + 2*d_j*abs(L_ji)).
++            # Use the existing Laplacian to retain its treatment of self-loops
++            # and summed parallel edge weights.
++            with np.errstate(over="ignore", invalid="ignore"):
++                full_energy = lap_matrix.multiply(lap_matrix).sum()
++                diagonal = lap_matrix.diagonal()
++                off_diagonal = lap_matrix.copy()
++                off_diagonal.setdiag(0)
++                squared = off_diagonal.multiply(off_diagonal)
++                centralities = (
++                    diagonal**2
++                    + np.asarray(squared.sum(axis=1)).ravel()
++                    + 2 * (abs(off_diagonal).T @ diagonal)
++                )
++            # A deleted matrix can have up to twice the original energy when
++            # weights are signed. Retain the original arithmetic near overflow,
++            # as well as for complex weights or nonfinite values.
++            energy_limit = (
++                np.finfo(lap_matrix.dtype).max / 2
++                if lap_matrix.dtype.kind == "f"
++                else np.inf
++            )
++            underflow_risk = lap_matrix.dtype.kind == "f" and np.any(
++                (lap_matrix.data != 0)
++                & (abs(lap_matrix.data) < np.sqrt(np.finfo(lap_matrix.dtype).tiny))
++            )
++            if (
++                np.isfinite(full_energy)
++                and full_energy <= energy_limit
++                and np.all(np.isfinite(centralities))
++                and not underflow_risk
++            ):
++                centralities = centralities[: len(nodelist)]
++                if normalized:
++                    centralities = centralities / full_energy
++                return {
++                    node: float(centralities[i]) for i, node in enumerate(nodelist)
++                }
++        lap_matrix = lap_matrix.toarray()
+ 
+     full_energy = np.sum(lap_matrix**2)
+ 
+diff --git a/networkx/algorithms/centrality/tests/test_laplacian_centrality.py b/networkx/algorithms/centrality/tests/test_laplacian_centrality.py
+index c2a2915..bbd42ac 100644
+--- a/networkx/algorithms/centrality/tests/test_laplacian_centrality.py
++++ b/networkx/algorithms/centrality/tests/test_laplacian_centrality.py
+@@ -218,3 +218,122 @@ def test_laplacian_centrality_DG():
+     dnn = nx.laplacian_centrality(DG, normalized=False)
+     for n, dc in dnn.items():
+         assert exact[n] * full_energy == pytest.approx(dc, abs=1e-4)
++
++
++def _dense_energy_difference(G, normalized, nodelist=None, weight="weight"):
++    """Reference the original matrix deletion, not the sparse local formula."""
++    requested = list(G) if nodelist is None else nodelist
++    nodes = requested + [node for node in G if node not in requested]
++    matrix = nx.laplacian_matrix(G, nodes, weight).toarray()
++    energy = np.sum(matrix**2)
++    result = {}
++    for i, node in enumerate(requested):
++        remaining = [j for j in range(len(nodes)) if j != i]
++        deleted = matrix[remaining, :][:, remaining]
++        adjusted_diagonal = matrix.diagonal() - abs(matrix[:, i])
++        np.fill_diagonal(deleted, adjusted_diagonal[remaining])
++        new_energy = np.sum(deleted**2) if remaining else 0.0
++        value = energy - new_energy
++        if normalized:
++            value = value / energy
++        result[node] = float(value)
++    return result
++
++
++@pytest.mark.parametrize("graph_type", [nx.Graph, nx.MultiGraph])
++@pytest.mark.parametrize("weight", ["weight", "cost", None])
++@pytest.mark.parametrize("normalized", [False, True])
++@pytest.mark.parametrize("nodelist", [None, [3, 1], [4], []])
++def test_laplacian_centrality_sparse_matches_deletion(
++    graph_type, weight, normalized, nodelist
++):
++    G = graph_type()
++    G.add_nodes_from(range(5))
++    G.add_edges_from(
++        [
++            (0, 1, {"weight": 4, "cost": 2.5}),
++            (0, 1, {"weight": -6, "cost": -3.5}),
++            (0, 2, {"weight": 3, "cost": 1.25}),
++            (1, 2, {}),
++            (2, 3, {"weight": -1, "cost": -0.5}),
++            (0, 0, {"weight": 13, "cost": 0.75}),
++            (3, 3, {"weight": -7, "cost": -0.25}),
++        ]
++    )
++    expected = _dense_energy_difference(G, normalized, nodelist, weight)
++    actual = nx.laplacian_centrality(G, normalized, nodelist, weight)
++    assert list(actual) == list(expected)
++    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-12)
++
++
++@pytest.mark.parametrize("nodelist", [[0, 0], ["missing"], [0, "missing"]])
++def test_laplacian_centrality_invalid_nodelist(nodelist):
++    with pytest.raises(nx.NetworkXError, match="duplicate nodes or nodes not in G"):
++        nx.laplacian_centrality(nx.path_graph(3), nodelist=nodelist)
++
++
++def test_laplacian_centrality_zero_total_signed_weight():
++    G = nx.Graph()
++    G.add_weighted_edges_from([(0, 1, 2), (1, 2, -2)])
++    # Retain the original early return, including its nodelist behavior.
++    assert nx.laplacian_centrality(G, False, [1]) == {0: 0, 1: 0, 2: 0}
++    with pytest.raises(ZeroDivisionError):
++        nx.laplacian_centrality(G, True, [1])
++
++
++def test_laplacian_centrality_only_selfloops():
++    G = nx.Graph()
++    G.add_weighted_edges_from([(0, 0, 2), (1, 1, 3)])
++    assert nx.laplacian_centrality(G, normalized=False) == {0: 0.0, 1: 0.0}
++    with np.errstate(invalid="ignore"):
++        actual = nx.laplacian_centrality(G)
++    assert all(np.isnan(value) for value in actual.values())
++
++
++def test_laplacian_centrality_undirected_avoids_dense_matrix(monkeypatch):
++    def fail(*args, **kwargs):
++        pytest.fail("the ordinary undirected calculation must remain sparse")
++
++    monkeypatch.setattr(sp.sparse.csr_array, "toarray", fail)
++    assert nx.laplacian_centrality(nx.path_graph(3)) == {
++        0: 0.6,
++        1: 1.0,
++        2: 0.6,
++    }
++
++
++@pytest.mark.parametrize("normalized", [False, True])
++@pytest.mark.parametrize("weight", [np.nan, np.inf, 1e200, 1 + 2j])
++def test_laplacian_centrality_exceptional_weights(normalized, weight):
++    G = nx.Graph()
++    G.add_weighted_edges_from([(0, 1, weight), (1, 2, 1)])
++    with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
++        if np.iscomplexobj(weight):
++            with pytest.warns(np.exceptions.ComplexWarning):
++                expected = _dense_energy_difference(G, normalized)
++            with pytest.warns(np.exceptions.ComplexWarning):
++                actual = nx.laplacian_centrality(G, normalized)
++        else:
++            expected = _dense_energy_difference(G, normalized)
++            actual = nx.laplacian_centrality(G, normalized)
++    assert actual == pytest.approx(expected, nan_ok=True)
++
++
++def test_laplacian_centrality_signed_energy_near_overflow():
++    G = nx.complete_graph(3)
++    # Full energy is finite, but deleting a node makes the original energy
++    # calculation overflow. Preserve that behavior through the dense fallback.
++    weight = -np.sqrt(np.finfo(float).max / 19)
++    nx.set_edge_attributes(G, weight, "weight")
++    with np.errstate(over="ignore", invalid="ignore"):
++        expected = _dense_energy_difference(G, False)
++        actual = nx.laplacian_centrality(G, normalized=False)
++    assert actual == expected == {0: -np.inf, 1: -np.inf, 2: -np.inf}
++
++
++def test_laplacian_centrality_energy_near_underflow():
++    G = nx.complete_graph(3)
++    nx.set_edge_attributes(G, 1e-162, "weight")
++    expected = _dense_energy_difference(G, True)
++    actual = nx.laplacian_centrality(G)
++    assert actual == expected

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "networkx": {
+    "repository": "https://github.com/networkx/networkx.git",
+    "commit": "5320de00bb3516920819ad8285e97df8d76c0a3d",
+    "path": "networkx/algorithms/centrality/laplacian.py",
+    "original_sha256": "09384b026843ced721c0c5f56c4bc73220efc5e82962ccba5fc25a6f7bc70de8",
+    "patched_sha256": "b8155d382407d64730d59c9ed251aef7f954933dd6819f86077a7a1ff105ae2d",
+    "companion_files": [
+      {
+        "path": "networkx/algorithms/centrality/tests/test_laplacian_centrality.py",
+        "original_sha256": "f4d77d09f8829f6f74f0181167e71088c423a4e143bb805fb68775762756c821",
+        "patched_sha256": "fb4ff8934b0e89da6d65be4eff440befb52bee5ee0763999fcb52039a6cbdf70"
+      }
+    ],
+    "patch_sha256": "c2bbd8b6b26cf70ac5d4caf5e8c6218432ea04db6555fd267e14b3ba0e54dec1",
+    "license": "BSD-3-Clause; preserved in NOTICE_NETWORKX.txt",
+    "performance_request": "https://github.com/networkx/networkx/pull/7793#issuecomment-2591776977",
+    "performance_request_status": "The eigensolver replacement was merged; the author explicitly left local deletion-energy cancellation for later. The pinned current source still has the dense per-node loop.",
+    "open_pr_search": "No open PR found for search laplacian centrality in networkx/networkx when preparing this work.",
+    "submission": "Local dependency patch for this repository. No upstream issue, comment or pull request was submitted."
+  },
+  "netscience": {
+    "description": "Complete weighted collaboration network of network scientists, including the original isolated vertices.",
+    "author": "M. E. J. Newman",
+    "year": 2006,
+    "dataset_page": "https://networkrepository.com/netscience.php",
+    "download_url": "https://nrvis.com/download/data/misc/netscience.zip",
+    "archive_member": "netscience.mtx",
+    "archive_sha256": "565a861a89b5bde181f37bee7209d1d1bda2ccfa6f8654223a6c0752790d293e",
+    "matrix_sha256": "b6b9549733cf81f3f7213897baaad05aa2b869da418b4516ce9faf524dcd7374",
+    "nodes": 1589,
+    "edges": 2742,
+    "format": "Matrix Market coordinate real symmetric",
+    "transformations": "Standard Matrix Market loading and NetworkX Graph construction only; original weights and full 1589-node matrix shape retained.",
+    "citation": "Ryan A. Rossi and Nesreen K. Ahmed, The Network Data Repository with Interactive Graph Analytics and Visualization, AAAI, 2015.",
+    "redistribution": "Dataset bytes are fetched from their public source by prepare.py, not republished in this repository."
+  },
+  "recorded_networks": {
+    "source_path": "networkx/generators/social.py",
+    "source_sha256": "6ebcc049ca40c5619113113d27b16e889dbd419c419bc6d7a518027342281cfd",
+    "functions": [
+      "karate_club_graph",
+      "les_miserables_graph"
+    ],
+    "transformations": "None; published built-in graph edge weights retained."
+  },
+  "known_method": [
+    {
+      "title": "Laplacian centrality: A new centrality measure for weighted networks",
+      "authors": "Qi, Fuller, Wu, Wu, Zhang",
+      "year": 2012,
+      "doi": "10.1016/j.ins.2011.12.027",
+      "url": "https://www.math.wvu.edu/~cqzhang/Publication-files/my-paper/INS-2012-Laplacian-W.pdf"
+    },
+    {
+      "title": "Laplacian Centrality in NetworkX (Python)",
+      "author": "Andrew Wheeler",
+      "year": 2015,
+      "url": "https://andrewpwheeler.com/2015/07/29/laplacian-centrality-in-networkx-python/"
+    },
+    {
+      "title": "graph-tool laplacian_centrality documentation",
+      "url": "https://graph-tool.skewed.de/static/docs/stable/autosummary/graph_tool.centrality.laplacian_centrality.html",
+      "scope": "Official weighted local formula and O(V+E) algorithm; directed convention differs from NetworkX. Not installed or benchmarked here."
+    }
+  ],
+  "actual_downstream_consumer": {
+    "repository": "cvs-health/uqlm",
+    "commit": "f54f0c26fd6f5ec88039670c28e4692bae0b8c1d",
+    "path": "uqlm/longform/graph/graph_scorer.py",
+    "url": "https://github.com/cvs-health/uqlm/blob/f54f0c26fd6f5ec88039670c28e4692bae0b8c1d/uqlm/longform/graph/graph_scorer.py",
+    "use": "Calls nx.laplacian_centrality on weighted claim-response graphs.",
+    "claim_limit": "Confirms actual API use; no claim about full UQLM runtime or model inference speed."
+  }
+}

@@ -1,0 +1,9 @@
+SpectralCertificates.Applications.LaplacianEnergy.energy_drop.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (M : Matrix ι ι ℝ) (i : ι) :
+  SpectralCertificates.Applications.LaplacianEnergy.energy M -
+      SpectralCertificates.Applications.LaplacianEnergy.deletedEnergy M i =
+    SpectralCertificates.Applications.LaplacianEnergy.rowEnergy M i + 2 * ∑ j ∈ Finset.univ.erase i, M j j * |M j i|
+'SpectralCertificates.Applications.LaplacianEnergy.energy_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Laplacian energy kernel replay passed for 7 project declarations over the pinned Mathlib.
