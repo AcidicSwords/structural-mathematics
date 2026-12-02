@@ -42,6 +42,8 @@ def prepare(workspace: Path) -> dict:
     cloned = not source.exists()
     if cloned:
         subprocess.run(["git", "init", "--quiet", str(source)], check=True)
+        # The recorded source digests refer to Git's bytes on every platform.
+        git(source, "config", "--local", "core.autocrlf", "false")
         subprocess.run(
             ["git", "-C", str(source), "fetch", "--depth=1", upstream["repository"], upstream["commit"]],
             check=True,

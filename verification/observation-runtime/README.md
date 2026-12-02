@@ -2,12 +2,12 @@
 
 The full runtime gate passed with the pinned Lean 4.19.0 toolchain and locked Mathlib dependencies. It checked the preserved release and historical proof index, audited all seven new theorem types and allowed axioms, replayed 664 imported project declarations in a fresh kernel environment, and ran the exact runtime and session suites.
 
-`summary.json` records phase costs, actual reviewed source hashes, elaborated theorem types, source/table digests, model-opening costs, ground-query checks, and the four corrupted-table refusals. `sessions.json` contains the public-session results. The other logs are the corresponding unedited gate transcripts. The integrated-gate note in the extension ledger was completed after this successful run; its executable source bindings and theorem contracts were unchanged.
+The [gate report](summary.json) binds the reviewed ledger and source files to their actual SHA-256 digests. It includes the elaborated theorem types, allowed axioms and phase timings. The [session results](sessions.json) record the source and table digests, ground-query checks and four corrupted-table refusals. The [workflow](../../.github/workflows/observation-runtime.yml) publishes the full gate transcripts for each checked commit.
 
-Reproduce from the repository root:
+## Reproduce the check
 
 ```sh
 python tools/check_observation_runtime.py --require-ledger --log-dir check-logs/observation-runtime
 ```
 
-Environment installation and downloading the pinned build cache preceded the measured per-model opening. Timing observations are host-specific. The independent retained-execution benchmark is in `evidence/observation_runtime_benchmark.json`; it does not include kernel opening.
+The initial model-opening measurements used installed dependencies and a populated build cache. The retained-query benchmark measures repeated execution after opening the model. [Original opening measurements](https://github.com/AcidicSwords/structural-mathematics/blob/5b5e9182a2b6f11f77b03e402647d00e5201ec77/verification/observation-runtime/summary.json) · [Retained-query benchmark](../../evidence/observation_runtime_benchmark.json)

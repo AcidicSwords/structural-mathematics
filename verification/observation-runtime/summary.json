@@ -1,23 +1,24 @@
 {
   "status": "PASS",
-  "recorded_utc": "2026-12-02T05:13:49.279343+00:00",
+  "recorded_utc": "2026-12-02T07:31:25.307386+00:00",
   "kernel_requested": true,
   "extension_ledger_checked": true,
   "historical_index": "checked and unchanged",
   "runtime_sources_sha256": {
+    "tests/verify_observation_session.py": "77ef080681b6e7d09a5fe207fbe1346a67818088e09c7b1938c1297312e86d46",
+    "tools/check_observation_runtime.py": "a33f3e3b31bf28ca27b2a5591ef7f649a482f66d761fdea007b0ec126e0873a1",
     "formal/ReplayObservationTableSuffix.lean": "493344261b5687a8794b262ae6287793e9e306cd02a9c99047b988b88f96d25a",
-    "tools/replay_observation_table.py": "00c22a7595d1f27c53e19fcde925a041094d427f96a054e192ca1a38d7a2201f",
-    "tests/verify_observation_runtime.py": "8a1c24645bdf8d76bace554192de9f862ba29dfb855c14af35cb66adbc1832e5",
-    "tests/benchmark_observation_runtime.py": "1406cc2b7e96e554189f2f4ea7a646d56b4cebb36116bae75066f21d9a7ebc5b",
     "formal/AuditObservationRuntime.lean": "1b4bbc8c95572d7538fb01d9d2a8a7ea6bd9d280c91dcfe92fd466c18d70debe",
-    "formal/SpectralCertificates/Runtime/ObservationTable.lean": "d897915c872eb58da394d735bf76b85dee2a8ac13d4af48cda55aefb05441cba",
-    "src/observation_runtime.py": "1d4b01802aca988ceb866a76378d6166d3a6c92f5d29b6a9ddb1e9b3ac72e6a2",
+    "examples/compiler/two_mode_batch.json": "9f42fb1bd8431121abb9ac49eafbcd81e0e2442f14f71da87b03084068a71dbb",
+    "tests/benchmark_observation_runtime.py": "1406cc2b7e96e554189f2f4ea7a646d56b4cebb36116bae75066f21d9a7ebc5b",
+    "tests/verify_observation_runtime.py": "8a1c24645bdf8d76bace554192de9f862ba29dfb855c14af35cb66adbc1832e5",
+    "tools/replay_observation_table.py": "00c22a7595d1f27c53e19fcde925a041094d427f96a054e192ca1a38d7a2201f",
     "tools/run_observation_batch.py": "787215bf231590d7ececc9e24e7393337e5a9220e68ac058dc33da09fcf04a44",
     "src/verified_observation_runtime.py": "8b429d9e693e35ccb7f1a42fec9044a6240f3017402008169074fb2be4468255",
-    "tools/check_observation_runtime.py": "0067a49f410df830263e417e285a4c3a047b2425a8b53b10c24b848a58d8b1c8",
-    "tests/verify_observation_session.py": "77ef080681b6e7d09a5fe207fbe1346a67818088e09c7b1938c1297312e86d46",
-    ".github/workflows/observation-runtime.yml": "434cdb2480ac4e7d4fe136c0ae0317c71397e68fe18063bbe06659c486bc4a6d",
-    "examples/compiler/two_mode_batch.json": "9f42fb1bd8431121abb9ac49eafbcd81e0e2442f14f71da87b03084068a71dbb",
+    "formal/SpectralCertificates/Runtime/ObservationTable.lean": "d897915c872eb58da394d735bf76b85dee2a8ac13d4af48cda55aefb05441cba",
+    "src/observation_runtime.py": "1d4b01802aca988ceb866a76378d6166d3a6c92f5d29b6a9ddb1e9b3ac72e6a2",
+    ".github/actions/install-elan/action.yml": "386236b88e0e20ed2dd056a7608cc8de561cfc0bc93030484449b9de9f3970bc",
+    ".github/workflows/observation-runtime.yml": "8d32f5740c2eca895b2dffa481702eb5a30eb858482c9b0482e35a24b080941d",
     "examples/compiler/shared_probe.json": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
     "examples/compiler/two_mode.json": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
     "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
@@ -31,7 +32,7 @@
     "tools/compile_observation.py": "5a42e2c1679352af888a365cd05b2115af67df994f9f29ff8530d35ec8a0b456",
     "tools/replay_compiler.py": "9ca35d378cf594164d6ac5c565fcfd5308da5f871e703bdd99f5c859488c7de8",
     "tools/run_verified_compiler.py": "19dc31bc28d97fa1353b51b55184a191e4edbfb5d18370af7cc53c0f139bb861",
-    "docs/observation_runtime_ledger.json": "32a28eb958b525228b9af14740a454f78d5e1557c70a404fc30e220a5420dd50",
+    "docs/observation_runtime_ledger.json": "0997b761279e05150f1f994b26215e225ee1764c8fef2d02853b661194dbc42b",
     "docs/workbench_ledger.json": "d017dd54c261992bfbf6f8a8c91ba247c82c0b8caad1e98d1534d87839cd25f5",
     "MANIFEST.sha256": "8d6d0289ac805abb14b98a13c27de876a1b98df274ce7de0bfa5a4c2ef6ae7d2"
   },
@@ -308,10 +309,10 @@
               "max_entries": 1000000
             },
             "execution_scope": "Python execution of the checked model; optional separate ground-query replay",
-            "acquisition_ms": 2.717543000471778,
-            "runtime_construction_ms": 0.7573100010631606,
-            "kernel_replay_ms": 23771.493231997738,
-            "open_total_ms": 23775.246117998904,
+            "acquisition_ms": 1.8399000000499655,
+            "runtime_construction_ms": 0.5002000000331464,
+            "kernel_replay_ms": 16926.654900000132,
+            "open_total_ms": 16930.142700000033,
             "certificate_supplied": false,
             "axioms": [
               "Classical.choice",
@@ -327,7 +328,7 @@
               1
             ]
           ],
-          "ground_replay_ms": 9947.164739998698
+          "ground_replay_ms": 13039.147999999841
         },
         {
           "name": "shared_probe",
@@ -353,10 +354,10 @@
               "max_entries": 1000000
             },
             "execution_scope": "Python execution of the checked model; optional separate ground-query replay",
-            "acquisition_ms": 18.050143000436947,
-            "runtime_construction_ms": 1.2283879987080581,
-            "kernel_replay_ms": 18325.191525000264,
-            "open_total_ms": 18345.249964997492,
+            "acquisition_ms": 2.8765999998086045,
+            "runtime_construction_ms": 0.4536999999800173,
+            "kernel_replay_ms": 16703.66679999984,
+            "open_total_ms": 16708.301800000074,
             "certificate_supplied": false,
             "axioms": [
               "Classical.choice",
@@ -369,7 +370,7 @@
               7
             ]
           ],
-          "ground_replay_ms": 10260.872186998313
+          "ground_replay_ms": 12934.662500000059
         }
       ],
       "corruptions_refused": [
@@ -382,107 +383,107 @@
   },
   "phases": {
     "release": {
-      "seconds": 0.092517,
+      "seconds": 0.127741,
       "exit_code": 0
     },
     "historical-proof-index": {
-      "seconds": 2.328461,
+      "seconds": 1.58264,
       "exit_code": 0
     },
     "lean-version": {
-      "seconds": 0.066109,
+      "seconds": 0.050999,
       "exit_code": 0
     },
     "lake-version": {
-      "seconds": 0.058459,
+      "seconds": 0.056135,
       "exit_code": 0
     },
     "revision-mathlib": {
-      "seconds": 0.005398,
+      "seconds": 0.020741,
       "exit_code": 0
     },
     "tracked-edits-mathlib": {
-      "seconds": 0.167488,
+      "seconds": 0.036029,
       "exit_code": 0
     },
     "revision-plausible": {
-      "seconds": 0.004513,
+      "seconds": 0.018905,
       "exit_code": 0
     },
     "tracked-edits-plausible": {
-      "seconds": 0.010851,
+      "seconds": 0.023967,
       "exit_code": 0
     },
     "revision-LeanSearchClient": {
-      "seconds": 0.004632,
+      "seconds": 0.018709,
       "exit_code": 0
     },
     "tracked-edits-LeanSearchClient": {
-      "seconds": 0.008371,
+      "seconds": 0.021488,
       "exit_code": 0
     },
     "revision-importGraph": {
-      "seconds": 0.005626,
+      "seconds": 0.019071,
       "exit_code": 0
     },
     "tracked-edits-importGraph": {
-      "seconds": 0.012245,
+      "seconds": 0.022862,
       "exit_code": 0
     },
     "revision-proofwidgets": {
-      "seconds": 0.00571,
+      "seconds": 0.019063,
       "exit_code": 0
     },
     "tracked-edits-proofwidgets": {
-      "seconds": 0.024748,
+      "seconds": 0.02332,
       "exit_code": 0
     },
     "revision-aesop": {
-      "seconds": 0.005006,
+      "seconds": 0.019576,
       "exit_code": 0
     },
     "tracked-edits-aesop": {
-      "seconds": 0.052481,
+      "seconds": 0.023014,
       "exit_code": 0
     },
     "revision-Qq": {
-      "seconds": 0.004248,
+      "seconds": 0.018566,
       "exit_code": 0
     },
     "tracked-edits-Qq": {
-      "seconds": 0.014596,
+      "seconds": 0.021728,
       "exit_code": 0
     },
     "revision-batteries": {
-      "seconds": 0.004786,
+      "seconds": 0.018696,
       "exit_code": 0
     },
     "tracked-edits-batteries": {
-      "seconds": 0.067639,
+      "seconds": 0.024892,
       "exit_code": 0
     },
     "revision-Cli": {
-      "seconds": 0.00397,
+      "seconds": 0.019046,
       "exit_code": 0
     },
     "tracked-edits-Cli": {
-      "seconds": 0.013211,
+      "seconds": 0.020946,
       "exit_code": 0
     },
     "observation-table-build": {
-      "seconds": 4.438839,
+      "seconds": 15.286372,
       "exit_code": 0
     },
     "observation-table-audit": {
-      "seconds": 92.741963,
+      "seconds": 52.991878,
       "exit_code": 0
     },
     "runtime-tests": {
-      "seconds": 1.683471,
+      "seconds": 1.420544,
       "exit_code": 0
     },
     "session-kernel-tests": {
-      "seconds": 147.945602,
+      "seconds": 182.923693,
       "exit_code": 0
     }
   },

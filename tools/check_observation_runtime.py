@@ -34,6 +34,7 @@ REQUIRED_FILES = {
     "tools/run_observation_batch.py", "tests/verify_observation_runtime.py",
     "tests/verify_observation_session.py", "tests/benchmark_observation_runtime.py",
     "examples/compiler/two_mode_batch.json", ".github/workflows/observation-runtime.yml",
+    ".github/actions/install-elan/action.yml",
 }
 AXIOMS = re.compile(
     r"^'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])$", re.M)
