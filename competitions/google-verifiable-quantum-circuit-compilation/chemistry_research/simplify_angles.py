@@ -21,7 +21,12 @@ def simplify(words, edges, orbitals, threshold, mode):
         eligible = np.abs(before) < threshold
         eligible[:orbitals] = False
         original = words[:, i]
-        replacement = np.zeros_like(original) if mode == "zero" else (original + 1) // 2 * 2 % 128
+        if mode == "zero":
+            replacement = np.zeros_like(original)
+        elif mode == "even-down":
+            replacement = original & ~1
+        else:
+            replacement = (original + 1) // 2 * 2 % 128
         result[eligible, i] = replacement[eligible]
         touched_live += np.count_nonzero(eligible & (np.abs(before) > 1e-9) & (replacement != original))
         angle = original * (np.pi / 64)
@@ -131,7 +136,7 @@ if __name__ == "__main__":
     parser.add_argument("--data", required=True, type=Path)
     parser.add_argument("submission", type=Path)
     parser.add_argument("--threshold", default=.003, type=float)
-    parser.add_argument("--mode", choices=("even", "zero"), default="even")
+    parser.add_argument("--mode", choices=("even", "even-down", "zero"), default="even")
     parser.add_argument("--sweeps", type=int, default=100)
     parser.add_argument("--output", type=Path, help="New NPZ for a physically accepted table")
     args = parser.parse_args()

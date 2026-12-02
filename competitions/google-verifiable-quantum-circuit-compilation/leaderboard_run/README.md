@@ -61,6 +61,55 @@ Its cosine and sine transport the specified signs on the left and right continua
 
 On the actual seven-bit chemistry family, $b(w)=w_6\oplus w_5$ exposed **35 independent-within-loader charged address products** in the words on both sides of seven loader transitions. All **91,425** readouts matched their prescriptions. **43,093** words changed; **579** vectors changed overall sign. The maximum signed-vector discrepancy was $7.8\times10^{-16}$ in floating-point decoding, and the organizer's effective normalization was identical. A newly generated family of 15 organizer-style unary QROM circuits passed all **78,016** verifier shots. It costs **18,255 ANGLE Toffolis per pass**, against **3,304** for the public compiler. This is an end-to-end control for the representation. The next compiler must exploit the planted products in both directions while bringing down that cost. [Source-bound products and Hamiltonian checks](evidence/projective_control_build.json) · [Official chemistry control](evidence/projective_control_host.json)
 
+## Qubit cost of a reciprocal-series block
+
+A 17-word quantum register can be multiplied in place by a series $1+u_1 T+\cdots+u_{16}T^{16}$ modulo $T^{17}$ over the organizer's field. Both operands can be in superposition. The emitted Kickmix uses **2,268 CCX**, 396,404 CNOT and exactly the **396 operand qubits**, with no measurements. The inverse has the same counts. On 40,077 inputs per direction the organizer simulator agreed with independent carryless arithmetic and restored the input and phase on reversal. This prices one part of the candidate decoder's quotient Frobenius. The public continued-fraction source already uses this recursive interpolation method in its Hankel kernel. This implementation is an independent, full-field check and an integration reference. [Native receipt](evidence/unit_series.json) · [Generator](unit_series.py) · [Upstream triangular kernel](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/7b6b08bfeeb708cfb3e30a913ddb6d8186a5fd44/src/dqi/pro_q2_897/exp/convert/kernels.py)
+
+To see the connection, write a monic locator as $B(X)=E(X^2)+X O(X^2)$, with $\deg B=35$ and $O$ monic of degree 17. For $z(X)=\sum z_iX^i$, put $S(T)=\sum z_i^2T^i$ and $D(T)=E(T)^2+T O(T)^2$. If $Q=\operatorname{quot}(S O,D)$ and $G=\operatorname{quot}(QE,O)$, then
+$$
+z(X)^2\bmod B(X)=f_e(X^2)+X f_o(X^2),\qquad
+f_o=QE\bmod O,\qquad f_e=S+T OQ+E G.
+$$
+Indeed $S O+QD$ has degree at most 34. Substituting $Q E=O G+f_o$ gives $S O+Q D=O f_e+E f_o$. Since $\deg f_o<17$, the monic leading term of $O$ forces $\deg f_e\le17$. Multiplying $f_e(X^2)+X f_o(X^2)$ out also gives $z(X)^2+B(X)(G(X^2)+XQ(X^2))$. These are polynomial identities, including when $B$ has repeated roots. Invertibility of the full Frobenius requires a squarefree locator. Reading high coefficients in reverse order, the 17 high words of $S$ map to $Q$ by two unit-series multipliers, one run backwards. The remaining maps still have their own resource cost. [Decoder and measured scope](../dqi_research/RESIDUE_OBSERVER.md)
+
+For a split of a length-$n$ bank into $a+b=n$, transform the high block first. Add the middle $b$ coefficients contributed by the original low block, then transform the low block. This cross update transposes ordinary interpolation of a product of lengths $a$ and $b$. It uses $n-1$ field products. Recursing on near-equal halves gives 54 field products at length 17. Each uses seven evaluations over the eight-element subfield and six binary products per evaluation. All linear forms are exposed by CNOTs on existing operands. Generating the two circuits and replaying them uses the following commands in the organizer environment.
+
+```sh
+python leaderboard_run/unit_series.py --length 17 --kmx "$RUN/unit-forward.kmx"
+python leaderboard_run/unit_series.py --length 17 --inverse --kmx "$RUN/unit-inverse.kmx"
+python leaderboard_run/check_unit_series.py "$RUN/unit-forward.kmx" "$RUN/unit-inverse.kmx"
+```
+
+The measured version uses five temporary words where the containing circuit has space. An $m$-word leaf interpolates the product of the nonconstant unit tail and the $m-1$ low data words in $2m-3$ field products. It copies only the original interior words with indices 2 through $m-2$. Every Lagrange term except the zero-node term has zero constant coefficient, so the first data update can wait until the end. When a copied word is erased by an X-basis measurement, its value is recoverable from its current output and bilinear products of the coefficients and still-live lower words, including the pending zero-node contribution. Erasing copies in descending index order therefore repairs every possible sign with conditionally applied Z and CZ gates. Dynamic programming chooses where to use this interpolation and where to split a larger block.
+
+| Truncation length | Forward without helpers | Forward with 60 temporary qubits | Savings | Native trajectories in each direction |
+| ---: | ---: | ---: | ---: | ---: |
+| 17 words | 2,268 CCX | 2,058 CCX | 210 (9.26%) | 40,077 |
+| 34 words | 5,922 CCX | 5,334 CCX | 588 (9.93%) | 162,885 |
+
+Both measured forward blocks passed all tested values, input phases and workspace checks. Each was reversed with the helper-free inverse. The 34-word block is the size of the public short-Hankel operation. A matching boundary and enough clean wires in the current 900-qubit circuit are needed for a complete submission to earn these savings. Use `--clean-words 5` when generating the forward file; set `--length 34` on both generators and the checker for the second row. [17-word replay](evidence/unit_series_17_measured.json) · [34-word replay](evidence/unit_series_34_measured.json)
+
+The native forward files also have an algebraic certificate for every binary input and every measurement record. It propagates the independent unit bits, data bits and their bilinear monomials through the emitted instructions, compares each output to carryless convolution, and verifies an identically zero sign residual after every measurement. The 34-word proof covers 804 independent input bits and 228 measurement outcomes. Removing one conditional Z or one CCX from a five-word control circuit makes the certificate fail. [Checker](certify_unit_series.py) · [17-word certificate](evidence/unit_series_17_exact.json) · [34-word certificate](evidence/unit_series_34_exact.json)
+
+```sh
+python leaderboard_run/certify_unit_series.py "$RUN/unit-forward.kmx" --length 17
+```
+
+## What normalization does to the inverse phase
+
+On the $2^{20}$ odd inputs $x=2u+1$ with $0\le u<2^{20}$, **1,048,319** different nonconstant Walsh characters are necessary after allowing arbitrary eighth-turn corrections. A circuit whose finer rotations all read affine input parities needs at least that many such rotations on this cube. The public circuit obtains its 33 fine rotations from nonlinear arithmetic. On the contiguous interval $2^{20}\le x<2^{21}$, the same necessary-character test detects **385**. Fixing six more high bits and taking the first resulting interval reduces that count to **30**. This explains the large change in the arithmetic task when the exponent and segment become explicit. These counts bound affine-phase representations. [Organizer-bound certificate](evidence/phase_spectrum.json) · [Exact integer computation](phase_spectrum.py)
+
+Let $s(u)\in\{-1,1\}$ be a Walsh character and let $f(u)$ be the official target in turns. If a model $g$ passes the pointwise tolerance $\tau$, then
+$$
+ \operatorname{dist}\!\left(\sum_u s(u)f(u),\tfrac18\mathbb Z\right)
+ \le \sum_u\tau(u)+2^{-64}2^{20}
+$$
+whenever $\sum_u s(u)g(u)\in\tfrac18\mathbb Z$. The extra unit per input covers phase readout rounding. A fine rotation controlled by an affine parity contributes zero to every nonconstant Walsh sum except its own mask. Translation by a vector that flips the test character and preserves the control pairs canceling terms. Every pointwise eighth-turn term contributes an eighth-turn multiple to every signed sum, regardless of which nonlinear Boolean feature it reads. The calculation takes the full signed transform of the host's integer targets modulo $2^{64}$. It measures the exact distance to multiples of $2^{61}$ in those units. With only full-turn winding allowed, every one of the 1,048,575 nonconstant masks on the odd cube crosses the bound. The two general implications about signed sums compiled in Lean. [Kernel-checked lemmas](PhaseSpectrum.lean) · [Axioms](evidence/phase_spectrum_lean.txt)
+
+```sh
+python leaderboard_run/phase_spectrum.py --data "$DATA"
+```
+
 ## Reproduce
 
 Run from the event directory in a Linux environment compatible with the downloaded organizer binary, with Python, pandas, NumPy and SciPy. Set `DATA` to the downloaded host directory, `PUBLIC` to the extracted public portfolio and `RUN` to an existing working directory. Keep the organizer files and large generated submissions in the ignored data/run directories.

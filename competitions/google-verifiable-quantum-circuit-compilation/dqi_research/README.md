@@ -13,6 +13,8 @@ A seventh anchor makes the public DQI circuit cheaper to execute. On the same 10
 
 The reduction is 63,680 CCX and 6,368 CCZ in total. At a portfolio score of 33.40544, this ratio alone would add about 0.0000241. This is a paired local estimate. The organizer normally derives independent test seeds from each file hash. The comparison used a common seed of 137362, chosen before measuring the candidate. A smaller 4,096-shot run with that seed also improved. See [verification.json](verification.json).
 
+[The residue-phase experiment](RESIDUE_OBSERVER.md) removes the converter and scan algebraically on an editable synthesis chart. Its GF(8) native circuit passes the entire input domain; the costed full-field implementation needs more workspace than the competition candidate.
+
 ## Which observations survive a change of gauge?
 
 DQI promises a weight-at-most-35 error vector over a Reed–Solomon code. The input gives 70 syndrome words and a classical mask with 4,095 field elements. The circuit's output is the phase of the mask paired with the decoded error. Adding any syndrome row to the mask changes that pairing by a known linear function of the syndrome, which the native circuit applies as a compensating phase. This freedom lets different gauges represent the same physical transformation. A change that merely preserves the decoded error string would miss the observable the organizer actually tests.
@@ -57,4 +59,4 @@ $$
 
 Summing the tail gives an expectation below **10.374 skipped sites**. This limits even exhaustive two-word selection to **114.105 mean CCX + CCZ below a circuit that skips no sites**. The existing circuit already captures most of those savings. A substantial reduction in the DQI score needs a different operation family, such as a lower-cost product or a reusable intermediate across the reversible decoder's field-arithmetic stages. `bound_gauge.py` checks every private block and computes the bound using exact rational arithmetic.
 
-The two-gauge selector draws on work by Syed Asad Ali, Tony Li, goodpjw2008, Evgen Dvorkin, ozertuu and Konrad B. H. [Public light-mu selector](https://www.kaggle.com/code/konradbhopenottaken/qcc-light-mu-selector-dqi) · [Competition](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation)
+The two-gauge selector draws on work by Syed Asad Ali, Tony Li, goodpjw2008, Evgen Dvorkin, ozertuu and The Loose Goose (konradbhopenottaken). [Public light-mu selector](https://www.kaggle.com/datasets/konradbhopenottaken/qcc-light-mu-selector-dqi) · [Competition](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation)
