@@ -1,8 +1,8 @@
 # Kaggle workspaces
 
-| Competition | First result to establish |
+| Competition | Mathematical focus |
 | --- | --- |
-| [Google Quantum AI – Verifiable Quantum Circuit Compilation](google-verifiable-quantum-circuit-compilation/README.md) | Prove that the promised DQI error is determined by its syndromes, then check the phase and restored registers of a serialized circuit block. |
+| [Google Quantum AI – Verifiable Quantum Circuit Compilation](google-verifiable-quantum-circuit-compilation/README.md) | Connect the promised DQI decoding law to the phase and restored registers of a serialized circuit. The [branch handoff](../autonomy/STATE.md#branches-and-worktrees) points to current experiments. |
 | [Santa 2026 – The Elf Calculator](santa-2026/README.md) | Give the organizer's register machine exact replay semantics, then use a lower bound and a shorter legal program to certify an improvement. |
 
 Each event guide identifies the host's evaluation, examples, deadlines and open proof. General results go into the Lean workbench when their hypotheses and uses have been reviewed. Use the event directory for the implementation that consumes them. [Project roadmap](../GOAL.md) · [Current handoff](../autonomy/STATE.md)

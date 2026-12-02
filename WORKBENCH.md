@@ -49,7 +49,7 @@ The deletion identity expresses the change in Laplacian energy as a sum of local
 
 ## What verification covers
 
-One GitHub Actions workflow runs four jobs on pull requests and on pushes to `main`. They check the core workbench, historical references, the observation runtime and the NetworkX application. Each job keeps its own evidence because it checks a different claim. The Kaggle guides give the separate commands and local data needed for the organizers' scorers. [Project workflow](.github/workflows/check.yml) · [Kaggle setup](competitions/README.md)
+One GitHub Actions workflow runs four jobs on pull requests and on pushes to `main` that affect the workbench. Guide-only and competition-workspace changes skip these proof jobs. A release tag or manual dispatch requests all four. They check the core workbench, historical references, the observation runtime and the NetworkX application. Each job keeps its own evidence because it checks a different claim. The Kaggle guides give the separate commands and local data needed for the organizers' scorers. [Project workflow](.github/workflows/check.yml) · [Kaggle setup](competitions/README.md)
 
 | Question | Check or evidence |
 | --- | --- |
