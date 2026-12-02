@@ -1,0 +1,63 @@
+{
+  "status": "PASS_INTEGRATED_INVERSE_REPLAY",
+  "scope": "Fresh root execution of integrated scripts with unchanged source, native runtime and complete checker. All semantic fields reproduce; only measured wall times and the newly included self-import binding are normalized. No new host price or official score.",
+  "comparisons": [
+    {
+      "producer_receipt": "inverse_cubic_receipt.json",
+      "producer_sha256": "895a895ddddf9123fbe0e4f553aa4931d3579186e8d916abdb4a08b730786b5f",
+      "root_replay_sha256": "126309cfa4f1070d60687cfc73345aa7685d8bdf47fd89835b169648f13d0049",
+      "all_semantic_fields_equal": true,
+      "ignored_only_timing_fields": [
+        "/exact_expected_cost/trace/seconds",
+        "/global_certificate/phase_certificate/execution_seconds",
+        "/global_certificate/phase_certificate/seconds",
+        "/global_certificate/record_certificate/seconds",
+        "/global_certificate/seconds",
+        "/seconds"
+      ],
+      "additional_root_self_binding_verified": null,
+      "status": "PASS_EXACT_CUBIC_EXTENSION_AND_GLOBAL_COMPOSITION"
+    },
+    {
+      "producer_receipt": "inverse_carry_recurrence_v2.json",
+      "producer_sha256": "606968a62bfb1b27dfed3d712a4f55ea94f830597db42950eda842594ac5b8f3",
+      "root_replay_sha256": "ee6a3ace340a87a220c2ab2a3a3e28b16526a0a5e7ce00129c7eacad1b859a9a",
+      "all_semantic_fields_equal": true,
+      "ignored_only_timing_fields": [],
+      "additional_root_self_binding_verified": "247830be06790512cf4d149f30fce1cb2f35ba38cb3770061ef325a2412f36c6",
+      "status": "PASS_EXACT_FACTORED_DEGREE_SIX_CARRY_OBSERVER"
+    },
+    {
+      "producer_receipt": "inverse_peak_guards.json",
+      "producer_sha256": "726772a23515e057d6e2038199f08eb3daef01cb1dada1d7a8a4d0eda7c262d0",
+      "root_replay_sha256": "cd47cc51c37044ef6ecdaeeb0f6ed65021be8823de787139ef25fce11485b81a",
+      "all_semantic_fields_equal": true,
+      "ignored_only_timing_fields": [
+        "/trace/seconds"
+      ],
+      "additional_root_self_binding_verified": "250bcd9e1db65c45424b34b254cfcfa3b6548aa4ac61de4e048a74bc69bc5f6b",
+      "status": "PASS_EXACT_CORRELATED_GUARD_COST"
+    }
+  ],
+  "core_gate_reuse": "The prior release/preflight execution passed166 preserved payloads and reference gates; no core proof, fixture or pin changed.",
+  "persistent_carry": {
+    "status": "PASS_INTEGRATED_PERSISTENT_CARRY_REPLAY",
+    "producer_receipt_sha256": "4ee0328b5584b7f3e72c72c1a68d1cff510f5b13a990fbe97e46d86c9687343c",
+    "root_replay_sha256": "d43d4360a9f2191e64b130c2bf53d9b9db646de63f42eb0b791e39026487c520",
+    "candidate_sha256": "36386498d2529358f4740db01ffef7b9fdf7d18d8f7c8818968f0fd2cabb1d49",
+    "comparison_matches_predecessor_sha256": "b9759f176ccb41affb00c4928b970374544659475fb036c47d6b514ccbd26d2b",
+    "all_semantic_fields_equal": true,
+    "ignored_only_timing_fields": [
+      "/candidate/exact_expected_cost/trace/seconds",
+      "/comparison/exact_expected_cost/trace/seconds",
+      "/global_certificate/phase_certificate/execution_seconds",
+      "/global_certificate/phase_certificate/seconds",
+      "/global_certificate/record_certificate/seconds",
+      "/global_certificate/seconds"
+    ],
+    "producer_location_rebound_with_identical_verified_digest": "59b3aaf01dfbcc6cd809eac6c2b1ea8cab7152e8394fd1732a265f6f6a6c8968",
+    "new_self_import_binding_verified": true,
+    "packer_recompiled_from_pinned_source_has_identical_binary_sha256": "bf032af056d584d33725764be254224809f18351d0c14eee4be48834b9c3355c",
+    "complete_checker_status": "PASS_FULL_DOMAIN_ALL_OUTCOMES"
+  }
+}

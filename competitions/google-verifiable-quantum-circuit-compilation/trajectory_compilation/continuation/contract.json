@@ -1,0 +1,99 @@
+{
+  "name": "Correlated representations and persistent quantum trajectory compilation",
+  "checkpoint_date": "2026-12-02",
+  "predecessor_commit": "b60941b",
+  "publication_status": "Research continuation; no changed retained submission, no new official score",
+  "formalization": "No new Lean declaration or kernel replay. Exact finite checks and written identities have separate scopes.",
+  "results": [
+    {
+      "id": "QTC.cubic",
+      "statement": "The specified reached quotient at source cut6138 has minimum polynomial degree3 for the required update; the emitted cubic replacement preserves the complete source contract.",
+      "carrier": "All3133452 legal inverse inputs, with symbolic padded measurement records; fixed quotient coordinates for the degree assertion.",
+      "evidence": [
+        "inverse_cubic_receipt.json",
+        "integration_replay.json"
+      ],
+      "breaker": "Finite170-input dual annihilates every degree<=2 quotient monomial and not the target.",
+      "physical_result": "36qubits; one fewer peak entry;2extra expected Toffolis."
+    },
+    {
+      "id": "QTC.carry_word",
+      "statement": "The four displayed source observers of degree3,4,5,6 factor through C_next=a(1+s)+(1+a+s)C and the three-element carry operator semigroup.",
+      "carrier": "The source-bound reached charts; displayed ambient degree is an upper bound on minimum contextual degree.",
+      "evidence": [
+        "inverse_carry_recurrence_v2.json",
+        "inverse_cubic_receipt.json"
+      ],
+      "breaker": "No cubic extension exists at the next three specified quotients; this does not prove minimum degrees5or6."
+    },
+    {
+      "id": "QTC.persistent_carry",
+      "statement": "One reversible frame implements the actual four-stage carry interval with9CCX instead of5 and35live slots locally, preserving every value, record and branch phase.",
+      "carrier": "2048 independent local data assignments x16 record assignments, with actual-source clean-entry premises; full composed legal-input verification.",
+      "evidence": [
+        "persistent_carry.json",
+        "persistent_carry_review_v2.json"
+      ],
+      "breaker": "Wrong phase record leaves values and classical outputs unchanged but is rejected.",
+      "physical_result": "After prior24 regions: peak entries285to281,36qubits,1433.25to1437.25 expected Toffoli-like gates; no complete price gain."
+    },
+    {
+      "id": "QTC.rational_transfer",
+      "statement": "The ordered native eight-layer transfer is D(T)^-1 N(T), with degreeD8, numerator degree bounds[[8,7],[9,8]],detN=D^2, in the certified common frame.",
+      "carrier": "R=F[T]/p_F, F=GF4096,degp_F26; eight independent24-bit coefficient interfaces and two312-bit data banks.",
+      "evidence": [
+        "rational_transfer_v2.json",
+        "rational_review_final.json",
+        "rational_review_rejections.json"
+      ],
+      "breaker": "Actual first-pair order reversal differs by nonzero q1^-1; dropping the T-fiber loses conjugate information.",
+      "scope": "Final native CNOT frame still required by a physical emitter; formal boundary identity, not emitted circuit."
+    },
+    {
+      "id": "QTC.field_rank27",
+      "statement": "Each isolated full-interface map((a,b),v)->(a+bT)v/q_i has F-bilinear rank27.",
+      "carrier": "IndependentF^2 xR,cyclicdim_F R26,noF-linear factor in p_F,|F|>=27.",
+      "evidence": [
+        "RATIONAL_TRANSFER.md",
+        "rational_review_final.json"
+      ],
+      "dependencies": "Prior NATIVE_PENCILS rank26 obstruction; exact27-point interpolation construction and52bilinear basis checks.",
+      "scope": "Not a binaryCCX lower bound; not additive across jointly compiled layers; not a reached-locus lower bound."
+    },
+    {
+      "id": "QTC.half_factor",
+      "statement": "Forb(0)=1 inF[t]/t4096,c=b63 givesa/b=a*c*c64, retaining the samec in both slots.",
+      "carrier": "Actual reciprocal degree35 locator and degree<=34 numerator, including degenerate cases satisfyingb(0)=1.",
+      "evidence": [
+        "MATH_TRANSFER.md",
+        "mask_half_split.json"
+      ],
+      "scope": "Written universal characteristic-two identity;77824 coefficient regressions and8native signs are implementation checks, not universal proof by sampling."
+    },
+    {
+      "id": "QTC.mask_partitions",
+      "statement": "All462 unordered balanced6/6partitions of the actual mask exponent-index bits have field rank64.",
+      "carrier": "One pinned rawmask tensor over organizerGF4096; exponent-index bit permutations only.",
+      "evidence": [
+        "mask_half_split.json",
+        "mask_partitions_independent.json"
+      ],
+      "breaker": "Independent checker rejects corrupted inverse and detects repeated-row rank63.",
+      "scope": "No general circuit lower bound or obstruction to nonlinear source pullbacks, other gauges, or cross-cut shared work."
+    },
+    {
+      "id": "QTC.receiver_pullback",
+      "statement": "The native phase is Tr(sum a_k W_k(c)) with locator-only receiver words of Boolean degree at most11 and c modt64=b^-1 modt64. The final coherent pairing has a Clifford-only implementation if both input families are lawfully available.",
+      "carrier": "Same correlated c=b63, fixed actual mask, and two disjoint35-word coherent registers for the terminal construction.",
+      "evidence": [
+        "RECEIVER_PULLBACK.md",
+        "receiver_pullback.json"
+      ],
+      "physical_readout": "805CZ and0CNOT directly, or420CZ plus2030CNOT with restored basis;0CCX/CCZ/T/helpers/measurements.",
+      "scope": "No receiver-construction circuit or permission to erase the original locator; no complete price gain. Existing Cartier adjoint/phase principle is credited."
+    }
+  ],
+  "resource_obligation": "Price the complete accepted circuit, including coefficient acquisition, endpoint maps, coherent record phases, retained quantum workspace, return path and synthesis accuracy.",
+  "first_open_implication": "Construct a cheaper physical realization of a shared trajectory or pulled-back phase receiver on the actual source without materializing an unaffordable coefficient feature bank.",
+  "retained_baseline_scope": "Local portfolio33.62268064917154; retained DQI organizer-distribution replay coexists with documented sparse-input counterexamples; no universal decoder correctness claim."
+}

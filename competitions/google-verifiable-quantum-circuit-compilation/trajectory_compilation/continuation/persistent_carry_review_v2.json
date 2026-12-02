@@ -1,0 +1,91 @@
+{
+  "status": "PASS_INDEPENDENT_PERSISTENT_CARRY_REVIEW",
+  "source_sha256": "19ac00a3612d1d20489b842bd9b4796d2a7f8e174d67fe924612db7b58aca7e1",
+  "runtime_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "producer_receipt_sha256": "4ee0328b5584b7f3e72c72c1a68d1cff510f5b13a990fbe97e46d86c9687343c",
+  "reviewer_sha256": "c5c99b55c72782375f63f1d81c81e3b5b5b807ac0c7f675a147975c314119fac",
+  "source_interval": [
+    6128,
+    6172
+  ],
+  "immutable_bytes_checked_at_completion": [
+    "source",
+    "runtime",
+    "receipt",
+    "reviewer"
+  ],
+  "imported_project_python_bindings": {
+    "competitions/google-verifiable-quantum-circuit-compilation/contextual_compilation/certify_invsqrt.py": "b54f5c2dc6526f71a28111592d97dfb64eda0cec31e83abb678a929be619af6f",
+    "competitions/google-verifiable-quantum-circuit-compilation/contextual_compilation/invsqrt/check_exact_phase.py": "8df2846fe7c2e8a44e3744d14cc622d792497e47c9c48a8653aa993b1d68cbaf",
+    "competitions/google-verifiable-quantum-circuit-compilation/contextual_compilation/invsqrt/macro_certificates.py": "bed915023d50e2f251bbd99c51e1cd6ccee39465b8bcba11f9d6a1c1df6fa8ea",
+    "competitions/google-verifiable-quantum-circuit-compilation/contextual_compilation/math_bridge/check_all_branches.py": "4131658c2b35fca309769012ebd9ea11e7deb9bfbdb70f75287b61d6e856350d",
+    "competitions/google-verifiable-quantum-circuit-compilation/contextual_compilation/math_bridge/check_record_polynomials.py": "5a1a9e19ba55cbd50726d7226696f720f6bbf18288202e3da5d3d218507b9567",
+    "competitions/google-verifiable-quantum-circuit-compilation/structure_transport/math/record_trace.py": "ee5058fb631278ad7b65a916286e15520960a72ae9625e81a6500c80376c7042",
+    "competitions/google-verifiable-quantum-circuit-compilation/structure_transport/phase/discover_balanced_repairs.py": "a637cc65989bdce51839f45a463bf8eee2b0e078c39613d3a143c36552ee02da",
+    "competitions/google-verifiable-quantum-circuit-compilation/structure_transport/phase/exact_record_gate_cost.py": "0d621ef38d99c9026a87f9e26dc8f5ca2e1156ed4ce28948ebd004a3dc768b7a",
+    "competitions/google-verifiable-quantum-circuit-compilation/structure_transport/phase/phase_runtime.py": "79ae28881551b25fbff1d18a7b6ba4b283dda1ffac1ec6ed7286e039fdc23da9",
+    "competitions/google-verifiable-quantum-circuit-compilation/trajectory_compilation/inverse/contextual_layer.py": "8f08aa80b95144f718f47a18635329afbcf341036ff37eb1e1a36cb803ed59b7",
+    "competitions/google-verifiable-quantum-circuit-compilation/trajectory_compilation/inverse/contract_and_layers.py": "0aa378768b8c13e1daedeab616bc27bd695f818c464205bfa7b433bf5cd6d590",
+    "competitions/google-verifiable-quantum-circuit-compilation/trajectory_compilation/inverse/trajectory_span.py": "8dd244db5717689bcc7618ec571864b91ea27f1660128a4b03861ff39f6a7a2e"
+  },
+  "negative_control": {
+    "status": "REJECTED_WRONG_PHASE_RECORD",
+    "replacement_instruction_index": 7,
+    "original_gate": "Z q8 if b260",
+    "corrupted_gate": "Z q8 if b261",
+    "data_input_code": 3,
+    "data_wire_order": [
+      8,
+      9,
+      29,
+      23,
+      25,
+      10,
+      31,
+      11,
+      0,
+      34,
+      1
+    ],
+    "correct_phase_coefficients": 1,
+    "corrupted_phase_coefficients": 2,
+    "record_assignment_order": [
+      260,
+      261,
+      262,
+      263
+    ],
+    "record_assignment_code": 1,
+    "quantum_and_classical_outputs_still_equal": true,
+    "phase_disagrees": true
+  },
+  "complete_source_entry_clean_wires": [
+    24,
+    35
+  ],
+  "entry_chart_record_free": true,
+  "independent_data_inputs": 2048,
+  "symbolic_record_variables": 4,
+  "record_assignments_covered": 16,
+  "all_value_outputs_equal": true,
+  "all_phase_coefficient_vectors_equal": true,
+  "all_final_classical_records_equal": true,
+  "each_post_erasure_map_injective_on_2048_inputs": true,
+  "source_and_replacement_live_active_slot_peaks": [
+    13,
+    12
+  ],
+  "untouched_spectators": 23,
+  "source_peak_creations_covered": [
+    6138,
+    6147,
+    6156,
+    6165
+  ],
+  "replacement_never_accesses_q35": true,
+  "local_total_width_upper_bound": 35,
+  "source_ccx": 5,
+  "replacement_ccx": 9,
+  "whole_certificate_inspected": "PASS_FULL_DOMAIN_ALL_OUTCOMES",
+  "scope": "Independent scalar-data execution with four symbolic phase coefficients, complete input chart check of clean-entry premises, and structural liveness. Local width result only; other global peaks remain."
+}

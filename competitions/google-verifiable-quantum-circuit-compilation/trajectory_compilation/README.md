@@ -1,5 +1,13 @@
 # Compile the trajectory through known encodings
 
+**Later continuation:** the [correlated-representation investigation](continuation/README.md)
+preserves this checkpoint and extends it with a verified cubic carry repair,
+an actual degree-six carry recurrence, the eight-layer DQI rational transfer,
+and an independently checked six-plus-six receiver. It reports the new exact
+results and the remaining whole-circuit cost gap separately. The historical
+24-region result and first quadratic obstruction below describe the recovered
+checkpoint, before that continuation.
+
 This checkpoint turns the proposed use of history and residual information
 into source-bound compiler constructions on the actual competition circuits.
 **It has not improved the complete competition cost or matched the dated

@@ -1,0 +1,42 @@
+{
+  "checker_sha256": "c1161f2eca7094b255f100aeef1c1ca1957bd8e0620cfe513f7879ff01c20fb4",
+  "producer_certificate_sha256": "bc458f0eaaaf3a69509ee4d31ab1d1485d067a41ed188e74421b8fd849df79f9",
+  "independent_review_sha256": "77dc84519a926ecc53a4e462972a4f1fc3dd1c1e75169ece346919ea0aab399d",
+  "cases": [
+    {
+      "case": "wrong_quadratic_root",
+      "rejected": true,
+      "exception": "AssertionError",
+      "mutant_sha256": "51c2954fbf6df78a0e8dcebbc477c5c34249677c68e6902cbfe2ec01e121e183"
+    },
+    {
+      "case": "nonunit_denominator",
+      "rejected": true,
+      "exception": "AssertionError",
+      "mutant_sha256": "03e92b7451c0bc29a192a2a0ba2766ea59f6ddc6e4de9993e559266d6f84daee"
+    },
+    {
+      "case": "wrong_ordered_transfer_coefficient",
+      "rejected": true,
+      "exception": "AssertionError",
+      "mutant_sha256": "dbaadfced988c484a5f40f126dfcaf04f9c2883b3ff26033b7cd00ce4047cc02"
+    },
+    {
+      "case": "wrong_native_order_breaker",
+      "rejected": true,
+      "exception": "AssertionError",
+      "mutant_sha256": "51ad9584359ccc07dbf902c6a5a295a0f01c2b825907520e1040387b7d62d93c"
+    },
+    {
+      "case": "different_source_bytes",
+      "rejected": true,
+      "exception": "ValueError: The native common-algebra source certificate is not the pinned source"
+    },
+    {
+      "case": "existing_review_receipt",
+      "rejected": true,
+      "existing_receipt_preserved": true,
+      "exception": "FileExistsError: Refusing to overwrite an existing review receipt"
+    }
+  ]
+}

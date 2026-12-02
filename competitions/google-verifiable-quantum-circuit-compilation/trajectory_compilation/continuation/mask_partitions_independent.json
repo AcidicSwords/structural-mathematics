@@ -1,0 +1,45 @@
+{
+  "status": "PASS_INDEPENDENT_RAW_MASK_PARTITION_REPLAY",
+  "scope": "Fixed native coefficient tensor, GF(4096)-linear separated cuts only",
+  "field": {
+    "modulus": "0x1053",
+    "degree": 12,
+    "proper_subfield_gcds": {
+      "4": 1,
+      "6": 1
+    },
+    "twelfth_frobenius_fixes_x": true
+  },
+  "mask_sha256": "bf6f36fa11be580942853f490aa59645679d6da255e1640237cb0da9bb1ef3d8",
+  "certificate_sha256": "97ca7856df37ce24d7d22d712400ef62ae47206126a7fcf9db866819b3432154",
+  "checker_sha256": "c9b344fa73f3a40ec3eb48d4427440496ccd98d384029eaae7885836f0506227",
+  "arithmetic": "Independent carryless-shift multiplication and division-free rank elimination",
+  "balanced_partitions": 462,
+  "rank_histogram": {
+    "64": 462
+  },
+  "contiguous_cut_ranks": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    32,
+    16,
+    8,
+    4,
+    2
+  ],
+  "two_sided_64_by_64_inverse": true,
+  "negative_controls": {
+    "corrupted_inverse_rejected": true,
+    "repeated_row_rank": 63
+  },
+  "does_not_bound": [
+    "nonlinear source-dependent encodings",
+    "general quantum circuit size",
+    "all gauges",
+    "other source-dependent extensions"
+  ]
+}
