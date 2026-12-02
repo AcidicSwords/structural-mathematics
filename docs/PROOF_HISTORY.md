@@ -86,3 +86,9 @@ With rational numerator exponents and rational $\delta$, the complete feasible r
 ## Reconstruction and the spectral chart
 
 The reconstruction chapter now has checked principal statements for RR.01–RR.09. The spectral results SC.02–SC.05 identify the real admission region from finite coefficient inequalities, recover the critical value, prove when ordinary or exterior traces suffice, and construct one integer chart valid at every prime. Count-graded traces 6 and 10 illustrate the distinction between a gcd and its valuation. No word attains their integer gcd 2, although an actual word attains its valuation at each prime. The HNF implementation and its bit cost have separate proof obligations. [Reconstruction and acquisition boundaries](DEFINITIONS.md#reconstruction-and-acquisition-boundaries) · [Count-graded chart and witnesses](DEFINITIONS.md#one-integer-chart-for-every-prime) · [Verified checkpoints](../autonomy/STATE.md)
+
+## Proofs used in external applications
+
+The observation table now has a source-bound theorem for every finite action word, including arbitrary starting states. Its verified runtime uses the attained codes and tests corrupted certificates. The NetworkX application proves the exact change in quadratic energy on deleting a selected vertex with its specified diagonal adjustment. The rational deletion oracle tests the patch against the upstream behavior. These application records describe both the Lean results and the inputs used to measure cost. [Observation runtime](OBSERVATION_RUNTIME.md) · [NetworkX identity, patch and comparisons](../applications/networkx_laplacian/README.md)
+
+The next competition proofs concern DQI syndrome uniqueness and arithmetic-program replay with register overwrites. Their event guides distinguish proposed mathematics, local verifier results and official evaluations. [Competition workspaces](../competitions/README.md)

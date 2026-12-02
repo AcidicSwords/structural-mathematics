@@ -135,7 +135,7 @@ The reference tests compare every one of the 4,096 and 64 original states in the
 
 ## Measurements
 
-The reproducible measurement is [the runtime benchmark](../tests/benchmark_observation_runtime.py). Its retained arithmetic record is [observation_runtime_benchmark.json](../evidence/observation_runtime_benchmark.json); model opening and actual kernel replays are recorded separately in the [runtime verification transcript](../verification/observation-runtime/summary.json). Preparation, proof and retained-query costs must be added for a fresh workload.
+The reproducible measurement is [the runtime benchmark](../tests/benchmark_observation_runtime.py). Its retained arithmetic record is [observation_runtime_benchmark.json](../evidence/observation_runtime_benchmark.json); the [transcript for the measured revision](https://github.com/AcidicSwords/structural-mathematics/blob/5b5e9182a2b6f11f77b03e402647d00e5201ec77/verification/observation-runtime/summary.json) records the corresponding model opening and kernel replays. The [current verification](../verification/observation-runtime/summary.json) records subsequent runs. Preparation, proof and retained-query costs must be added for a fresh workload.
 
 The recorded run uses **256 queries per case**, new words up to 1,024 actions, and five timing repetitions. Each case executes about 193,000–201,000 actions per repetition. These are retained-query medians in milliseconds:
 

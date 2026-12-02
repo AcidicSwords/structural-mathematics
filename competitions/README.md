@@ -1,0 +1,38 @@
+# Kaggle workspaces
+
+| Competition | First result to establish |
+| --- | --- |
+| [Google Quantum AI – Verifiable Quantum Circuit Compilation](google-verifiable-quantum-circuit-compilation/README.md) | Prove that the promised DQI error is determined by its syndromes, then check the phase and restored registers of a serialized circuit block. |
+| [Santa 2026 – The Elf Calculator](santa-2026/README.md) | Give the organizer's register machine exact replay semantics, then use a lower bound and a shorter legal program to certify an improvement. |
+
+Each event guide identifies the host's evaluation, examples, deadlines and open proof. General results go into the Lean workbench when their hypotheses and uses have been reviewed. Use the event directory for the implementation that consumes them. [Project roadmap](../GOAL.md) · [Current handoff](../autonomy/STATE.md)
+
+## Local setup
+
+From the repository root, create a Python 3.12 environment for the official CLI and the Santa scorer. On Windows PowerShell:
+
+```powershell
+py -3.12 -m venv competitions/.venv
+.\competitions\.venv\Scripts\python.exe -m pip install -r competitions/requirements.txt
+.\competitions\.venv\Scripts\Activate.ps1
+```
+
+On Linux or macOS:
+
+```sh
+python3.12 -m venv competitions/.venv
+. competitions/.venv/bin/activate
+python -m pip install -r competitions/requirements.txt
+```
+
+Authenticate once per Kaggle account with `kaggle auth login`, or store an account API token in your user profile at `~/.kaggle/access_token`. An account can access both competitions after joining each on Kaggle. If PowerShell activation is disabled, invoke `.\competitions\.venv\Scripts\kaggle.exe` directly. [Official CLI authentication](https://github.com/Kaggle/kaggle-cli/blob/main/skills/references/auth.md)
+
+```sh
+kaggle --version
+kaggle competitions list --group entered --search "Elf Calculator"
+kaggle competitions list --group entered --search "Verifiable Quantum Circuit Compilation"
+kaggle competitions download santa-2026 --path competitions/santa-2026/data --unzip
+kaggle competitions download google-verifiable-quantum-circuit-compilation --path competitions/google-verifiable-quantum-circuit-compilation/data --unzip
+```
+
+For the host inventory, use `kaggle competitions files COMPETITION --page-size 100` with the slug from the corresponding download command. Each workspace ignores `data/` for host files, `runs/` for local verifications and `submissions/` for candidate archives or CSVs. Keep credentials in the user profile. Commit original proofs, implementations and evidence that can be published under the event rules. A local sample replay, a team candidate and an official submission have different evidence.

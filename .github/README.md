@@ -1,27 +1,21 @@
 # Structural Mathematics
 
-How much of a matrix system do we need to observe to know what it can do after every finite sequence of actions? This project formalizes questions like this in Lean 4. It brings together results on matrix products, arithmetic observations, reconstruction and implicit polynomial systems. The mathematical index pairs each written claim with its hypotheses, checked Lean declarations and open questions. Its totals come from the proof audit. [Read the mathematical index](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/CONTRACTS.md)
+This project studies which observations determine a system's behavior and which computations can be simplified without changing those observations. Lean records the precise hypotheses and proofs. The executable applications bind those results to actual inputs and compare their behavior and cost with independent references.
 
-## Two results you can follow
+## Work on the project
 
-- **Future observations modulo eight.** In the four-coordinate example, two states agree on the protected output after every action word exactly when their $x$ and $4y$ coordinates agree modulo eight. This gives 16 observable classes among 4,096 states. Lean checks the matrices and witnesses read from the example. [Source, theorem and replay](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/RESEARCH_CORPUS.md)
-- **One spectral chart for every prime.** For a finite family of square rational matrices, a finite chart of integer trace gcds characterizes the admissible real weights at each prime. For each nonzero gcd and each prime, an actual word with the prescribed letter counts has an integer trace with the same valuation as that gcd. In one example the traces are exactly 6 and 10, so a word attains the required valuation even though no word has trace 2. [Definitions and formula](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/DEFINITIONS.md#one-integer-chart-for-every-prime) · [Lean proof](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/formal/SpectralCertificates/PrimeChart.lean)
-
-## Work with the repository
-
-| To | Start here |
+| Area | What you can do |
 | --- | --- |
-| Build the pinned workbench or reproduce the checks | [Setup and verification](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/WORKBENCH.md) |
-| Run an observation or rectangular operator example | [Verified compiler](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/COMPILER.md) |
-| Inspect a definition, an exact theorem type or a corrected claim | [Definitions](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/DEFINITIONS.md) · [Proof ledger](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/workbench_ledger.json) · [Proof history](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/PROOF_HISTORY.md) |
-| Follow the path through the source families | [Formalization roadmap](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/GOAL.md) |
-| Continue a proof or hand it to another agent | [Shared handoff and open proofs](https://github.com/AcidicSwords/structural-mathematics/blob/research/proof-continuation/autonomy/STATE.md) |
+| Mathematical corpus | Follow a manuscript claim to its exact source, Lean statements, counterexamples and remaining obligations. [Mathematical index](../docs/CONTRACTS.md) · [Definitions](../docs/DEFINITIONS.md) |
+| Observation compiler and runtime | Reduce a prime-integral matrix system to its attainable observations, check its certificate and execute repeated queries. In the four-coordinate example, equality of $x$ and $4y$ modulo eight characterizes all future outputs, giving 16 classes among 4,096 states. [Compiler](../docs/COMPILER.md) · [Checked runtime](../docs/OBSERVATION_RUNTIME.md) |
+| NetworkX contribution | Reproduce the exact cancellation proof for Laplacian centrality, the patch against upstream NetworkX, its independent oracle and measured performance. [Application and benchmark](../applications/networkx_laplacian/README.md) |
+| Kaggle competitions | Work on Google Quantum AI circuit compilation or Santa's arithmetic programs, starting from the host's verifier and scoring rule. [Competition setup](../competitions/README.md) · [Google Quantum AI](../competitions/google-verifiable-quantum-circuit-compilation/README.md) · [Santa 2026](../competitions/santa-2026/README.md) |
 
-The default branch, `main`, preserves an earlier workbench checkpoint. For the verified mathematical sources, clone the research branch. From an existing clone, use `git fetch origin` and `git switch research/operator-observation`.
+Clone the default branch for the complete project. The roadmap explains how source proofs, external contributions and competition work fit together. The handoff names the first open implications. [Roadmap](../GOAL.md) · [Current handoff](../autonomy/STATE.md) · [Build and verify](../WORKBENCH.md)
 
 ```sh
-git clone --branch research/operator-observation https://github.com/AcidicSwords/structural-mathematics.git
+git clone https://github.com/AcidicSwords/structural-mathematics.git
 cd structural-mathematics
 ```
 
-The root README, the README under `formal/`, and the individual research editions describe the original distribution as it was delivered. Its 166 manifest-covered files are preserved for comparison. [Original handoff](https://github.com/AcidicSwords/structural-mathematics/tree/handoff-2026-11-30)
+The original release's 166 manifest-covered files, including the root README, remain available in their original form. The maintained workbench and its application records document later results. [Original handoff](https://github.com/AcidicSwords/structural-mathematics/tree/handoff-2026-11-30) · [Proof history and corrections](../docs/PROOF_HISTORY.md)

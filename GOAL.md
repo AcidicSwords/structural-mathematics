@@ -2,9 +2,22 @@
 
 The goal is to establish exactly which claims in the preserved manuscripts and their registered successors follow from which hypotheses. For a true claim, connect the original definitions to the Lean theorem and its consequences. For a false claim, exhibit the failing input and identify the strongest repaired statement the proof supports. The mathematical index records the current scope of every source record. [Mathematical index](docs/CONTRACTS.md) · [Definitions](docs/DEFINITIONS.md) · [Proof history and corrections](docs/PROOF_HISTORY.md)
 
+## Contribution and competition priorities
+
+Select a result by the observation it must preserve and the external decision it enables. Start with the exact input domain and verifier, prove the implication needed by the implementation, then test it on the same input against a reference. Report the cost model, the strongest measured comparison and any claim still open. An external acceptance or leaderboard score requires its own record.
+
+| Work | Next mathematical or contribution milestone | Evidence that closes it |
+| --- | --- | --- |
+| NetworkX Laplacian centrality | Carry the exact deletion identity into upstream review. Any wider optimization must preserve the upstream signed diagonal adjustment, node ordering, normalization and exceptional paths. | The pinned patch, oracle agreement and real-network comparisons support the current implementation. Record an upstream review or merge separately. [Application](applications/networkx_laplacian/README.md) |
+| Observation runtime | Use the all-word simulation to improve repeated execution on the attained carrier. For a faster table checker, prove complete unique coverage from the new check and reject malformed tables. | Recheck actual source, certificate and table bytes. Compare preparation and repeated-query costs separately, including a full-state table when feasible. [Checked runtime](docs/OBSERVATION_RUNTIME.md) |
+| Google Quantum AI | Bind the DQI syndrome map to the host field and prove uniqueness on its promised error support. Then prove a candidate gate sequence preserves the required phase, returns the syndrome and clears its scratch wires. | Replay all three tracks of the host archive, record verifier settings and costs, and identify any official score by its submission. [Quantum plan and scoring](competitions/google-verifiable-quantum-circuit-compilation/README.md) |
+| Santa 2026 | Give the 48-register machine a replay semantics that retains all targets already observed. Use it to justify lower bounds and shorter block replacements whose suffix still executes. | Check invalid operands, bounds, overwritten targets and trailing instructions against the host scorer. Compare total instruction counts across the same complete puzzle set. [Santa plan and scoring](competitions/santa-2026/README.md) |
+
+The original corpus keeps its own reviewed theorem types and source scopes. The runtime and graph application each carry a named proof contract and executable evidence. Competition milestones start as proposed mathematics and acquire a checked status when their own proof and replay exist. [Evidence and check commands](WORKBENCH.md#what-verification-covers) · [Competition workspace](competitions/README.md)
+
 ## Where to resume
 
-Use `research/operator-observation` for verified proofs. The shared handoff records the last verified commit, active topics and the first outstanding implication. Both immediate records use SC.01 and can proceed independently on separate branches from the same verified base. [Shared proof handoff](https://github.com/AcidicSwords/structural-mathematics/blob/research/proof-continuation/autonomy/STATE.md) · [Verified checkpoints](autonomy/STATE.md)
+Start from `main` and check the current handoff for work already in progress. These two manuscript records share SC.01 and can proceed independently of one another and of the competition work. [Current handoff and verified checkpoints](autonomy/STATE.md)
 
 | Record | Starting mathematics | Next result |
 | --- | --- | --- |
@@ -28,7 +41,7 @@ The following are routes through the registered mathematics. A contributor can t
 1. **Read the record.** Run `python -X utf8 tools/proof_index.py --show ID`. Identify the precise carrier, quantifiers, zero cases, shared witnesses and conclusion. Compare the source to the existing Lean types and the record's remaining-scope text.
 2. **Prove the missing implication.** Build the relevant module while developing the proof. For a failure, retain an exact counterexample, state which implication it refutes, and trace the effect on downstream claims. For an algorithmic claim, distinguish existence, construction, replay soundness and the stated cost model.
 3. **Verify and integrate.** Review the elaborated theorem, its axioms and its connection to the source data. Run the full workbench checks at the integration checkpoint. Update the existing statement review, affected scopes and generated index. [Workbench procedure](WORKBENCH.md#extend-the-workbench) · [Statement reviews](docs/proof_reviews.json) · [Remaining scopes](docs/contract_scope.json)
-4. **Hand off the next implication.** Push the topic branch and record the base and resulting commit or pull request, theorem with hypotheses, checks run and first open implication. Recheck each affected dependent record and update this roadmap when a listed starting point or prerequisite changes. Keep independent work on separate topic branches. [Shared handoff](https://github.com/AcidicSwords/structural-mathematics/blob/research/proof-continuation/autonomy/STATE.md)
+4. **Hand off the next implication.** Push the topic branch and record the base and resulting commit or pull request, theorem with hypotheses, checks run and first open implication. Recheck each affected dependent record and update this roadmap when a listed starting point or prerequisite changes. Keep independent work on separate topic branches. [Shared handoff](autonomy/STATE.md)
 
 For a corpus-wide completion review, visit every entry, including those marked **Principal statement checked**. Account for each construction, converse, implementation claim and complexity bound in its remaining-scope text. Record a correction or an explicitly open research question wherever the source requires one. Theorem counts and a completed compiler queue measure different things from whole-record coverage. [Coverage and exact theorem types](docs/workbench_ledger.json)
 

@@ -1,13 +1,13 @@
 # Structural Mathematics · Lean workbench
 
-Use this guide to build a proof, check a published result, or register a new theorem. The [mathematical index](docs/CONTRACTS.md) gives the current coverage for each source record. For a new proof, the roadmap gives the prerequisites and the shared handoff identifies the first open implication. [Formalization roadmap](GOAL.md) · [Shared handoff](https://github.com/AcidicSwords/structural-mathematics/blob/research/proof-continuation/autonomy/STATE.md)
+Use this guide to build a proof, check a published result, or register a new theorem. The [mathematical index](docs/CONTRACTS.md) gives the current coverage for each source record. For a new proof, the roadmap gives the prerequisites and the shared handoff identifies the first open implication. [Formalization roadmap](GOAL.md) · [Shared handoff](autonomy/STATE.md)
 
 ## Set up a checkout
 
-Install Git, Python 3.12 and elan (the Lean toolchain manager). Clone the verified research branch. If you already have the repository, fetch `origin` and switch to `research/operator-observation` in a clean worktree. [Pinned Lean toolchain](formal/lean-toolchain) · [Mathlib and dependency revisions](formal/lake-manifest.json) · [Python requirements](requirements.txt)
+Install Git, Python 3.12 and elan (the Lean toolchain manager). Clone the default `main` branch. In an existing clean checkout of `main`, use `git pull --ff-only` before starting a topic branch. [Pinned Lean toolchain](formal/lean-toolchain) · [Mathlib and dependency revisions](formal/lake-manifest.json) · [Python requirements](requirements.txt)
 
 ```sh
-git clone --branch research/operator-observation https://github.com/AcidicSwords/structural-mathematics.git
+git clone https://github.com/AcidicSwords/structural-mathematics.git
 cd structural-mathematics
 ```
 
@@ -28,7 +28,7 @@ python -m pip install -r requirements.txt
 python -X utf8 tools/check_workbench.py --regressions --log-dir check-logs
 ```
 
-The checker selects Lean 4.19.0 from `formal/lean-toolchain` and retrieves the cached Mathlib build at the locked revision when needed. The Python reference uses SymPy 1.14.0. In the commands below, `python` means the project environment's interpreter. [Checker](tools/check_workbench.py) · [GitHub workflow and downloadable transcripts](https://github.com/AcidicSwords/structural-mathematics/actions/workflows/check.yml?query=branch%3Aresearch%2Foperator-observation)
+The checker selects Lean 4.19.0 from `formal/lean-toolchain` and retrieves the cached Mathlib build at the locked revision when needed. The Python reference uses SymPy 1.14.0. In the commands below, `python` means the project environment's interpreter. [Checker](tools/check_workbench.py) · [GitHub workflow and downloadable transcripts](https://github.com/AcidicSwords/structural-mathematics/actions/workflows/check.yml?query=branch%3Amain)
 
 ## Follow one proof
 
@@ -45,9 +45,11 @@ For matrix letters over the rationals, SC.05 proves that one chart of integer co
 
 ## Application: NetworkX Laplacian centrality
 
-The [NetworkX application](applications/networkx_laplacian/README.md) applies an exact quadratic-energy identity to an existing library performance problem. It includes a patch against pinned upstream source, complete recorded-network benchmarks, an independent rational deletion oracle, and a universal Lean theorem with its own fresh-kernel audit. The application is scoped by [APP.LAPLACIAN.01 and content bindings](applications/networkx_laplacian/contract.json); it does not change the historical theorem ledger. Run `python tools/check_networkx_laplacian.py --lean` after preparing the pinned dependency as described in its guide. [Application verification](verification/networkx-laplacian/result.json)
+The deletion identity expresses the change in Laplacian energy as a sum of local terms for every finite real square matrix. The NetworkX patch applies this simplification with fallbacks for the library's exceptional numerical paths. Its gate runs the pinned upstream tests, an independent rational oracle and fresh-kernel replay. Follow the application guide to install the editable upstream checkout in a separate environment. Then run `python tools/check_networkx_laplacian.py --lean --output build/networkx-laplacian/result.json`. [Application and setup](applications/networkx_laplacian/README.md) · [Statement and source bindings](applications/networkx_laplacian/contract.json) · [Verification](verification/networkx-laplacian/result.json)
 
 ## What verification covers
+
+One GitHub Actions workflow runs four jobs on pull requests and on pushes to `main`. They check the core workbench, historical references, the observation runtime and the NetworkX application. Each job keeps its own evidence because it checks a different claim. The Kaggle guides give the separate commands and local data needed for the organizers' scorers. [Project workflow](.github/workflows/check.yml) · [Kaggle setup](competitions/README.md)
 
 | Question | Check or evidence |
 | --- | --- |
@@ -60,14 +62,14 @@ The proof audit permits `propext`, `Classical.choice` and `Quot.sound`. The inde
 
 ## Execute repeated observation queries
 
-The optional [retained observation runtime](docs/OBSERVATION_RUNTIME.md) compiles the attained Smith quotient into a finite transition table, or uses compact arithmetic when the table exceeds its allocation limits. Its table checker reads the actual source, certificate and table and proves all chronological words. Open a checked model once to evaluate several batches. The original runner remains available for an independently replayed ground answer.
+The retained observation runtime compiles the attained Smith quotient into a finite transition table, or uses compact arithmetic when the table exceeds its allocation limits. Its table checker reads the actual source, certificate and table and proves all chronological words. Open a checked model once to evaluate several batches. The original runner remains available for an independently replayed ground answer.
 
 ```sh
 python tools/run_observation_batch.py --source examples/compiler/two_mode.json --queries examples/compiler/two_mode_batch.json
 python tools/check_observation_runtime.py --require-ledger --log-dir check-logs/observation-runtime
 ```
 
-This execution extension has its own [statement and source ledger](docs/observation_runtime_ledger.json), [fresh kernel audit](formal/AuditObservationRuntime.lean), and CI gate. The gate also checks the existing workbench's retained ledger and preserved release. [Measured costs and scope](docs/OBSERVATION_RUNTIME.md#measurements)
+This execution extension has its own [statement and source ledger](docs/observation_runtime_ledger.json), [fresh kernel audit](formal/AuditObservationRuntime.lean), and job in the project workflow. The job also checks the existing workbench's retained ledger and preserved release. [Measured costs and scope](docs/OBSERVATION_RUNTIME.md#measurements)
 
 ## Extend the workbench
 

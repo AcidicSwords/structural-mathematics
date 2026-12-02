@@ -1,7 +1,5 @@
 # Research handoff
 
-For the next proof, start with the shared handoff. It gives the verified commit, the manuscript lines for each open obligation, the Lean prerequisites, and how to divide work between agents. [Shared handoff](https://github.com/AcidicSwords/structural-mathematics/blob/research/proof-continuation/autonomy/STATE.md) · [Verified proof history](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/autonomy/STATE.md)
+The current handoff on `main` gives active contributions, competition work, open manuscript proofs and the procedure for returning results. [Shared handoff](autonomy/STATE.md) · [Formalization roadmap](GOAL.md)
 
-Use `research/operator-observation` for the proof sources. Read a record with `python -X utf8 tools/proof_index.py --show ID` from that checkout. The mathematical index names the principal results and any remaining qualifications. [Mathematical index](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/CONTRACTS.md) · [Build and verification](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/WORKBENCH.md)
-
-This filename was the entry point for the original Astra compiler campaign. Its launch instructions and baseline are available at the original commit. [Original compiler handoff](https://github.com/AcidicSwords/structural-mathematics/blob/40b196ca7e1fddf12b9b2406ef10e874c71c9b49/ASTRA_HANDOFF.md) · [Completed compiler release](https://github.com/AcidicSwords/structural-mathematics/blob/research/operator-observation/docs/COMPILER_RELEASE.md)
+The original Astra compiler brief is preserved at its published commit. [Original brief](https://github.com/AcidicSwords/structural-mathematics/blob/40b196ca7e1fddf12b9b2406ef10e874c71c9b49/ASTRA_HANDOFF.md)
