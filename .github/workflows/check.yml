@@ -4,7 +4,20 @@ on:
   push:
     branches: [main]
     tags: ["**"]
+    # These paths are outside the proof ledgers, application contracts and release manifest.
+    paths-ignore: &guide_or_competition_paths
+      - ".github/README.md"
+      - "AGENTS.override.md"
+      - "ASTRA_HANDOFF.md"
+      - "AUTONOMY.md"
+      - "GOAL.md"
+      - "WORKBENCH.md"
+      - "autonomy/STATE.md"
+      - "docs/OBSERVATION_RUNTIME.md"
+      - "docs/PROOF_HISTORY.md"
+      - "competitions/**"
   pull_request:
+    paths-ignore: *guide_or_competition_paths
   workflow_dispatch:
 
 permissions:
