@@ -1,0 +1,95 @@
+{
+  "status": "PASS_NATIVE_SCORER_SENSITIVITY",
+  "started_at_utc": "2026-12-02T23:37:54.842044+00:00",
+  "finished_at_utc": "2026-12-02T23:37:58.088911+00:00",
+  "script_sha256": "39228aabb77d6296c119353f68115369fdea8314e7829154801f2a11369ad6e2",
+  "source_bindings": {
+    "host_verifier": {
+      "path": "/workspace/scratch/281fe25db30b/downloads/official-data/verifiers/invsqrt/verify_submission_invsqrt.py",
+      "sha256": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a"
+    },
+    "native_runtime": {
+      "path": "/workspace/scratch/281fe25db30b/downloads/official-data/kickmix/kickmix.so",
+      "sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e"
+    },
+    "baseline_circuit": {
+      "path": "/workspace/scratch/281fe25db30b/downloads/flouro/extracted/invsqrt.kmb",
+      "sha256": "19ac00a3612d1d20489b842bd9b4796d2a7f8e174d67fe924612db7b58aca7e1"
+    }
+  },
+  "retained_receipt_sha256": "bc3da06bdd5d6970bfa2bddd5944d0b4bedcdaf6af771cd4fccad8f060e806ca",
+  "input_count": 4096,
+  "shots_per_x": 64,
+  "seed_policy": "Explicit common seed equal to the baseline hash-plus-salt seed; controls do not use their changed hashes for RNG.",
+  "scope": "Reduced-input diagnostic through the unchanged native organizer verifier. Not a full competition replay, new optimization, or new portfolio score.",
+  "results": {
+    "baseline": {
+      "elapsed_seconds": 1.0241171710003982,
+      "raw_organizer_result": {
+        "status": "PASS",
+        "score": 60127.93305056932,
+        "toffoli_equivalent": 1670.2203625158145,
+        "toffoli_count": 1433.256851196289,
+        "max_toffoli_count": 1762,
+        "t_count": 4.490867614746094,
+        "rotation_count": 33.0,
+        "rotation_eps": 3.0347127157720326e-13,
+        "num_qubits": 36,
+        "reaction_depth": 1640,
+        "num_ops": 35426,
+        "verified_shots": 262144,
+        "worst_error_over_tolerance": 0.9988234118645649,
+        "worst_x": 484,
+        "circuit_sha256": "19ac00a3612d1d20489b842bd9b4796d2a7f8e174d67fe924612db7b58aca7e1"
+      }
+    },
+    "identity_two_ccx": {
+      "elapsed_seconds": 1.161577988998033,
+      "raw_organizer_result": {
+        "status": "PASS",
+        "score": 60199.93305056932,
+        "toffoli_equivalent": 1672.2203625158145,
+        "toffoli_count": 1435.256851196289,
+        "max_toffoli_count": 1764,
+        "t_count": 4.490867614746094,
+        "rotation_count": 33.0,
+        "rotation_eps": 3.0347127157720326e-13,
+        "num_qubits": 36,
+        "reaction_depth": 1640,
+        "num_ops": 35428,
+        "verified_shots": 262144,
+        "worst_error_over_tolerance": 0.9988234118645649,
+        "worst_x": 484,
+        "circuit_sha256": "de3805ee178bbf4f8ef3527646d5f5ae4f622d88cdf02f8362ea77f137ad782d"
+      }
+    },
+    "identity_two_cx": {
+      "elapsed_seconds": 1.0565403869986767,
+      "raw_organizer_result": {
+        "status": "PASS",
+        "score": 60127.93305056932,
+        "toffoli_equivalent": 1670.2203625158145,
+        "toffoli_count": 1433.256851196289,
+        "max_toffoli_count": 1762,
+        "t_count": 4.490867614746094,
+        "rotation_count": 33.0,
+        "rotation_eps": 3.0347127157720326e-13,
+        "num_qubits": 36,
+        "reaction_depth": 1640,
+        "num_ops": 35428,
+        "verified_shots": 262144,
+        "worst_error_over_tolerance": 0.9988234118645649,
+        "worst_x": 484,
+        "circuit_sha256": "18bc32c04732d9da231d651aa35ce77ac4378d41c8112712322d0042528ad942"
+      }
+    }
+  },
+  "checks": {
+    "phase_and_restoration_pass_all_cases": true,
+    "same_qubit_count": 36,
+    "two_ccx_mean_toffoli_delta": 2.0,
+    "two_ccx_component_cost_delta": 72.0,
+    "two_cx_component_cost_delta": 0.0,
+    "interpretation": "The cost evaluator responds to charged gates. CNOT-only changes can preserve its cost because CNOTs are outside this cost proxy."
+  }
+}

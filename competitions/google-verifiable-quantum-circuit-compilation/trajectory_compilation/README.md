@@ -1,5 +1,11 @@
 # Compile the trajectory through known encodings
 
+**Next topic:** the [boundary-representation continuation](../gemini_boundary_audit/README.md)
+on `research/quantum-boundary-representations` proves smaller-root quadratic
+phase maps, certifies the half-degree Forney inverse, and constructs the
+35-word finite-field spectral frame. Its whole-circuit cost remains separate
+from those new algebraic and scalar results.
+
 **Later continuation:** the [correlated-representation investigation](continuation/README.md)
 preserves this checkpoint and extends it with a verified cubic carry repair,
 an actual degree-six carry recurrence, the eight-layer DQI rational transfer,
