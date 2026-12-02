@@ -21,6 +21,15 @@ branch `research/quantum-boundary-representations`. Earlier source audits are
 retained in `../gemini_translation/`, `../dqi_research/` and
 `../trajectory_compilation/`; their results are not newly claimed here.
 
+**Correction after the scoring audit:** the initial overview of this work
+overstated the novelty of eight-bit-root quadratic feasibility. The earlier
+[`inverse_research` centered-root construction](../inverse_research/README.md#in-place-normalized-root-and-signed-remainder)
+already certifies that general possibility. The new floor-root coefficients,
+uniform bound and complete integer phase maps are different constructions.
+The [scoring audit](../scoring_audit/README.md#correction-to-the-novelty-framing)
+also traces the earlier complete circuit and its measured cost. This does not
+rescue Gemini's general ten-bit threshold, but it changes what is new here.
+
 Primary sources actually inspected include the
 [organizer paper](https://arxiv.org/html/2610.23832v2), and the following files
 at public commit `884620713e9a074503f90b4435500b4d941f7817`:

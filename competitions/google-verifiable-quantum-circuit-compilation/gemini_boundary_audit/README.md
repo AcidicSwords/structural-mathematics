@@ -6,17 +6,24 @@ audits the two Gemini attachments against the current source. It is based on
 `ff83cf0a3be56ad19e4509af54c11e220070e7b2` and lives on
 `research/quantum-boundary-representations`.
 
-The strongest new result is constructive: the reported ten-bit minimum for a
-quadratic inverse-square-root correction is false. An eight-bit root is
-sufficient for the scalar approximation, and three explicit integer maps
-pass the exact required phase inequalities on every legal input. The work also
+The reported ten-bit minimum for a quadratic inverse-square-root correction
+is false. The repository's earlier centered-root work already established
+eight-bit quadratic feasibility. This continuation supplies an alternative
+floor-root approximation with three global coefficients, a uniform proof,
+and three explicit integer maps that pass the exact required phase inequalities
+on every legal input; it is not the first eight-bit feasibility result here.
+See the [prior-work correction](../scoring_audit/README.md#correction-to-the-novelty-framing).
+The work also
 constructs the 35-point finite-field Fourier frame suggested by the repeated
 dimensions, and independently certifies the half-degree Forney identity.
 
-**The retained complete portfolio remains at local score
-33.62268064917154.** No new complete inverse or DQI submission has been
-emitted by this continuation. The scalar phase maps, fixed CNOT circuit,
-algebraic identities and actual whole-circuit costs have distinct contracts.
+**The new constructions are unpriced as complete circuits.** No new complete
+inverse or DQI submission has been emitted by this continuation. The number
+33.62268064917154 is the historical local score of the unchanged v6 portfolio;
+it is not a score measured on these new constructions. The scalar phase maps,
+fixed CNOT circuit, algebraic identities and actual whole-circuit costs have
+distinct contracts. The [scoring audit](../scoring_audit/README.md) traces the
+old number and exercises the native verifier with controlled cost changes.
 
 ## Results and the factor each removes
 

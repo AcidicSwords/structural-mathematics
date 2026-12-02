@@ -9,6 +9,16 @@ rational coefficients suffices for an **8-bit** floor-root divisor in ideal
 arithmetic. This note proves that stronger statement and identifies the
 remaining implementation obligation.
 
+**Prior work in this repository:** the earlier
+[centered-root construction](../../inverse_research/README.md#in-place-normalized-root-and-signed-remainder)
+already establishes eight-bit-root quadratic feasibility, with coefficients
+depending on the root bin. The result below is an alternative floor-root
+construction with three global coefficients and a uniform rational bound.
+It does not establish eight-bit quadratic feasibility for the first time.
+The initial overview overstated that novelty; the
+[scoring audit](../../scoring_audit/README.md#correction-to-the-novelty-framing)
+records the correction and the earlier complete circuit's measured loss.
+
 The construction is classical Chebyshev approximation applied to this
 representation. No new general approximation theorem or compiled circuit
 improvement is claimed. [The host contract](https://arxiv.org/html/2610.23832v2#S3.SS1)
