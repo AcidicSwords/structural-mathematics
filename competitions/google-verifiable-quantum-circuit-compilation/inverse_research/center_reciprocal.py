@@ -8,7 +8,7 @@ from pathlib import Path
 from centered_root import Arithmetic, compile_operations, native
 
 
-def divider_step(arithmetic, word):
+def divider_step(arithmetic, word, carry_adjustment=None, low_toggles=()):
     """Double a remainder modulo 2q+1, emitting the updated little-endian signed word layout."""
     gate = arithmetic.gate
     sign = word[-1]
@@ -24,14 +24,19 @@ def divider_step(arithmetic, word):
     gate("X", sign)
     gate("CX", low, sign)
     gate("CX", sign, low)
-    gate("X", sign)
-    arithmetic.add(upper + [low], high, sign)
-    gate("X", sign)
+    if carry_adjustment is None:
+        gate("X", sign)
+        arithmetic.add(upper + [low], high, sign)
+        gate("X", sign)
+    else:
+        carry_adjustment(upper + [low], high, sign)
     gate("X", low)
     for wire in upper:
         gate("CX", low, wire)
     gate("X", low)
     gate("CX", sign, low)
+    for condition in low_toggles:
+        gate("CX", condition, sign)
     return [sign] + high
 
 

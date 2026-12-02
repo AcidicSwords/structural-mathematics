@@ -27,16 +27,21 @@ class Arithmetic:
         operands = "".join(f" q{q}" for q in qubits)
         self.instructions.append(f"{name}{operands} if b{record}")
 
-    def add(self, addend, target, carry_in):
+    def add(self, addend, target, carry_in, measured_indices=None):
         # The top location has no carry-out. Extra clean qubits hold measured temporary ANDs.
         # The other stages store and restore the majority in an addend bit.
         gate = self.gate
         carries = [carry_in]
-        copies = min(len(addend), len(self.carry_workspace))
+        if measured_indices is None:
+            measured_indices = range(min(len(addend), len(self.carry_workspace)))
+        indices = sorted(measured_indices)
+        if len(indices) > len(self.carry_workspace) or len(set(indices)) != len(indices) or any(i < 0 or i >= len(addend) for i in indices):
+            raise ValueError("Invalid measured-carry positions for the supplied addend and workspace")
+        measured = dict(zip(indices, self.carry_workspace))
         for i, a in enumerate(addend):
             b, c = target[i], carries[-1]
-            if i < copies:
-                t = self.carry_workspace[i]
+            if i in measured:
+                t = measured[i]
                 gate("CX", c, a)
                 gate("CX", c, b)
                 gate("CCX", a, b, t)
@@ -52,7 +57,7 @@ class Arithmetic:
         gate("CX", carries[-1], target[-1])
         for i in reversed(range(len(addend))):
             a, b, c, t = addend[i], target[i], carries[i], carries[i + 1]
-            if i < copies:
+            if i in measured:
                 gate("CX", c, t)
                 record = self.erase(t)
                 gate("CX", c, a)
