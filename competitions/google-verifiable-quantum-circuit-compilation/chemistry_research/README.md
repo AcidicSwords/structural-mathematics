@@ -1,5 +1,9 @@
 # FeMoCo factorization and resource experiments
 
+The current verified component costs **244,313,545.68936** on the organizer’s chemistry metric. It refits Aaron Flouro’s 33.62172 bundle and removes 121,489 CNOTs. Its score improvement over that source is 4,557.09464 at 405 qubits and 12,872 Toffolis. A clean Linux build reproduced all 16 files byte for byte. [Attribution, fitting method, measured limits and rebuild instructions](AARON_BUNDLE.md)
+
+The newer V4 fixed-H1 fit costs **249,034,677.98899922**, 0.18175 below its public source. The organizer also accepted a physically identical reordering of 608 rows at the original price and a 306-row nonlinear reordering for two additional forward Toffolis. The address study gives exact GF(2) restrictions on reusing the 15 native loaders. [V4 results, code and measured limits](ADDRESS_RELABEL.md)
+
 The organizer’s chemistry verifier accepted the released weights on the published 15 optimized angle loaders. The chemistry cost fell from 249,035,835.81753036 to **249,035,835.68716118**. Both use 405 qubits and 13,108 Toffolis. This 0.13037 reduction is smaller than one displayed portfolio-score digit. The [full local verification receipt](official_local.json) contains the errors, resource counts and circuit-set digest.
 
 The later public version 4 passed at **249,034,678.1707479** with the same priced circuit counts. Its 426 word edits and new square coefficients are the newer comparison point. The reproducible candidates below pin their stated source releases. [Version 4 dataset](https://www.kaggle.com/datasets/konradbhopenottaken/qcc-light-mu-selector-dqi/versions/4) · [Comparison and rank studies](v4_experiments.json)
