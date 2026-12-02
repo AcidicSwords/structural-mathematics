@@ -1,0 +1,71 @@
+{
+  "status": "PASS_EXACT_CYCLIC_REMAINDER_MODEL",
+  "checker_sha256": "4d4399f04cb482ab2fb23767d7e59d267b49d81980e40f4bd79f6cb20ee71a29",
+  "raw_input_count": 3133452,
+  "root_bins_checked": 128,
+  "new_phase_and_retained_phase_identical_on_every_input": true,
+  "phase_vector_uint64_le_sha256": "d1494b19f35eafc338ab58ce637ffb585815664737d03699757aed9c663bcae3",
+  "reference_phase_vector_uint64_le_sha256": "d1494b19f35eafc338ab58ce637ffb585815664737d03699757aed9c663bcae3",
+  "exact_squared_phase_acceptance_all_inputs": true,
+  "maximum_observed_remainder": 261099,
+  "maximum_observed_absolute_linear_correction": 523201,
+  "remainder_coordinate_bits": 18,
+  "signed_quotient_bits": 20,
+  "retained_root_variable_bits": 7,
+  "retained_exponent_bits": 4,
+  "mathematical_boundary_encoding_bits": 29,
+  "all_root_bin_maps_injective": true,
+  "finite_inverse_series_checked_for_every_root_bin": true,
+  "saturated_raw_inputs": [
+    1,
+    4,
+    16,
+    64,
+    256,
+    1024,
+    4096,
+    16384,
+    65536,
+    262144,
+    1048576
+  ],
+  "missing_remainder_breaker_on_actual_input": {
+    "x": 1,
+    "root": 128,
+    "correct_linear": 521232,
+    "linear_if_remainder_discarded": -98048,
+    "correct_phase_numerator": 68719476608,
+    "wrong_phase_numerator": 68402135936
+  },
+  "integer_dividend_modulus_breaker": {
+    "dividend_pair": [
+      0,
+      4
+    ],
+    "divisor": 3,
+    "quotient_modulus": 4,
+    "quotient_residues": [
+      0,
+      1
+    ]
+  },
+  "source_bindings": {
+    "inverse_research/verify_integer_dividend.py": "c001b2415fab7d4a8a5c304b13c2bc47ab3521e459cc9607c35b3e54ebae9a08",
+    "inverse_research/integer_dividend_verification.json": "7bd9fc1f28694010ddf51f6cd63ca21c42d51c4eb835a6c9e52194e2b7a61f04",
+    "contextual_compilation/invsqrt/check_exact_phase.py": "8df2846fe7c2e8a44e3744d14cc622d792497e47c9c48a8653aa993b1d68cbaf",
+    "inverse_research/center_reciprocal.py": "c4d6ee50453d57518627ee7aef59f353f0b2f0014def14fe6fc01306b7e15754",
+    "inverse_research/centered_root.py": "edc501c7eee9d2ee1bbc8f92dc1d81f189c6151e0d117f52548c7461985489cc",
+    "inverse_research/corrected_center.py": "40b47c84c6f5cfd41182f26e5855b022ac953e17cc7138e50973764e1e1784ba",
+    "inverse_research/destructive_division.py": "80b53e38bc7f338b5cfcb50dd2c298a93b113fc916a1518ca11dbd523b8ac5c0",
+    "inverse_research/inplace_integer_dividend.py": "ee3ffcbd885e8f86241bfb70a4ec3e3004d333d2720b03f9b012b57b0c485187",
+    "inverse_research/integer_dividend.py": "662535cf433dfd35a5f0884b65a7c30e8ab5b5547228fa50ca860bbf16649b41",
+    "inverse_research/reduce_integer_dividend.py": "90c906ab8a513095df7addc2fa3f9248f5fd5e2a86f1a752df71a6e591c4df4e",
+    "inverse_research/ring_integer_dividend.py": "aa30ad4bcc1502974eab4b1c55a436aaab26d4286293cc9ae98025e809129b7b",
+    "inverse_research/scaled_center_reciprocal.py": "1d8edd05d5925f7001d4c55ee262774f3cdddecd40a6ff89cd94d934f51b6960"
+  },
+  "inherited_native_circuit_sha256": "e7ff34ae0176a932ddc396b6cf9935a974786afd455c126160797252f6689f8d",
+  "new_native_circuit_generated": false,
+  "new_host_verification_run": false,
+  "quantum_resource_improvement_verified": false,
+  "scope": "Exact alternative scalar representation of the earlier correction, with the existing full phase continuation. The 29-coordinate boundary is an encoding size, not a compiled qubit count. No claim of a cheaper quantum implementation, new official score, or newly verified measurement cleanup."
+}

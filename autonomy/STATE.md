@@ -8,7 +8,7 @@ Start a topic from an up-to-date `main`. It contains the mathematical workbench,
 | --- | --- | --- |
 | Observation runtime | Every attained code occurs exactly once in a checked table. Its transitions preserve the protected output after every finite action word. | If scaling the table checker, prove that a replacement for the pairwise distinctness check rejects both repeated and missing codes. The separate dense example still has no completed kernel replay. [Runtime and evidence](../docs/OBSERVATION_RUNTIME.md) |
 | NetworkX contribution | The energy change of the specified deletion is an exact local expression for every finite real square matrix. The implementation includes a patch against pinned upstream source and tested floating-point fallbacks. | Compare the patch with current upstream semantics and its existing tests before proposing it to NetworkX. The in-project integration and an upstream acceptance are separate milestones. [Application](../applications/networkx_laplacian/README.md) |
-| Google Quantum AI | The event specifies three verified circuit benchmarks. | Prove that the DQI syndrome determines the promised error and phase, then bind the result to one serialized circuit block. [Quantum workspace](../competitions/google-verifiable-quantum-circuit-compilation/README.md) |
+| Google Quantum AI | Retained v6 has local organizer score 33.62268064917154. New observer work compiles two Cartier operations into a phase with at most 2,856 CCZ and no helper qubits, and gives a complete degree-12 reference for the actual fixed native scan mask. | Factor the locator-dependent receiver into a cheaper complete circuit, implement the runtime-mask interface, then splice and price it. The retained DQI still has sparse-input counterexamples. [Current results and exact boundaries](../competitions/google-verifiable-quantum-circuit-compilation/observer_compilation/README.md) |
 | Santa 2026 | The organizer's scorer replayed the official sample in 1,490,379 steps over 1,000 puzzles, including overwrites and targets credited when first seen. | Prove sound replay with register overwrites and cumulative target coverage. Derive the lower bound from distinct targets still unseen and test a suffix-preserving program edit. [Santa workspace](../competitions/santa-2026/README.md) |
 
 The integrated checkout passed the full core regression gate (906 named theorems), replay of all five historical editions, the table runtime gate and the NetworkX gate (75 upstream tests and 101 independent oracle cases). The two application audits have distinct scopes and the runtime imports core proofs. The competition guides record the starting baselines and open experiments. [Integrated verification](https://github.com/AcidicSwords/structural-mathematics/commit/a732dc1dd2a2fb7962f3025327b7b27c50beecd5) · [Core statement ledger](../docs/workbench_ledger.json) · [Runtime check](../verification/observation-runtime/summary.json) · [NetworkX check](../verification/networkx-laplacian/result.json)
@@ -20,6 +20,35 @@ The integrated checkout passed the full core regression gate (906 named theorems
 **SC.07** starts with SC.01 and SC.02. In a minimal reachable and observable realization of positive rank, choose bases of actual short prefixes and suffixes. Transfer a scalar bound to all matrix entries and prove short-word attainment at an admitted rational weight. Treat the zero series separately. [Manuscript, lines 108–117](../research/spectral_certificates/math/THEORY.md?plain=1#L108-L117) · [Minimal realization](../formal/SpectralCertificates/HankelRealization.lean) · [Matrix intercept](../formal/SpectralCertificates/CriticalRate.lean)
 
 ## Returning work
+
+**2026-12-02 · Updated portfolio audit and exact observer compilation.** The
+new [observer checkpoint](../competitions/google-verifiable-quantum-circuit-compilation/observer_compilation/README.md)
+audits the eleven commits through `a53d195`, superseding the earlier v1 score
+below with the retained v6 local result **33.62268064917154**. The public
+Flouro release supplied most of that score increase; repository changes and
+their separate measured savings are attributed explicitly. All three fresh
+full-budget component replays reproduce the retained costs, with the recorded
+floating rounding difference in chemistry. The DQI builder reproduces the
+exact seven-anchor bytes. A source-bound streaming port fixes a known native
+reaction-depth allocation failure: the full 147,255,924-operation metadata
+scan finishes in 30.83 seconds at 6.875 MiB, with depth 40,915. Only that final
+diagnostic is substituted; native simulation, host predicates and price are
+unchanged. The checkpoint records all 400 DQI batches and preserves the
+sampling scope and known sparse-input failures.
+
+The new DQI compiler pulls a specified coefficient phase through two Cartier
+maps and emits at most **2,856 CCZ, zero helpers and zero measurements**.
+Exact affine certificates and 14,348 native trajectories check the logical
+and physical wrappers. The complete actual fixed scan receiver also has a
+division-free degree-12 representation; both a short nonzero derivative and
+an independently checked syndrome-gauge obstruction are retained. These are
+new written derivations and executable checks, not new Lean declarations or
+a cheaper complete submission. Chemistry's full affine Gray gauge and native
+feature-space obstruction, inverse phase separation modulo free eighth
+turns and exact quotient representation, and the DQI scratch-wire census
+constrain the next implementation. All original payloads and the core
+preflight pass. The mathematical core is unchanged and was not freshly
+kernel-built in this environment.
 
 **2026-12-02 · First quantum portfolio with lower charged costs.** A seventh DQI gauge anchor saved 70,048 Toffoli-like gates over 102,400 paired shots, and a fixed-geometry FeMoCo refit lowered chemistry cost by 0.13037. The combined ZIP scored 33.40546 on a full local organizer replay. The team is preserving the Kaggle slot for the 35.08412 frontier. A new Lean proof and verified host-data binding place the best possible chemistry normalization at the present gate and qubit counts within 0.266% of the public parameters. Work continues on the circuit costs. [Run, builders and receipts](../competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run/README.md)
 
