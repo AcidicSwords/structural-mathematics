@@ -1,6 +1,8 @@
 # Google Quantum AI – Verifiable Quantum Circuit Compilation
 
-**Project status, 2 December 2026.** Entangled Team led the 09:18 UTC public leaderboard at **35.08412**. The team's first portfolio with cheaper DQI and chemistry components scored **33.40546** on the full local organizer metric. The Kaggle slot is reserved for a leader-level candidate. The [active run and reproduction instructions](leaderboard_run/README.md) give the numerical targets, current evidence and experiments. [Project roadmap](../../GOAL.md) · [Competition](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation)
+**Project status, 2 December 2026.** Entangled Team led at **35.16799** on the 15:23 UTC leaderboard check. The best assembled portfolio scores **33.405509** on the local organizer metric. Its Kaggle slot is reserved for a leader-level candidate. [Active run, component costs and reproduction commands](leaderboard_run/README.md) · [Competition](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation)
+
+The branch also includes two independently verified DQI constructions. A change of polynomial representative saves 252 unconditional Toffolis in a monic post-deflation circuit. The published inverse-phase adapter changes a norm-zero intermediate and saves 76 static Toffolis in the complete source-available 897-qubit decoder. The host inventory contains the sample circuits and all three official verifiers. [Root-coordinate proof and measurements](leaderboard_run/DQI_QUOTIENT.md) · [Inverse-phase adapter and covariance formalization](latent_structure/README.md) · [Project roadmap](../../GOAL.md)
 
 Entry and team mergers close **13 January 2027 at 23:59 UTC**. Final submissions close **20 January 2027 at 23:59 UTC**.
 A team may submit five times per day and select up to two final submissions. Download the host files to this workspace's ignored `data/` directory. [Timeline](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/overview/timeline) · [Rules](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/rules)
@@ -41,6 +43,37 @@ the sign $(-1)^{c\cdot\mathrm{bin}(e)}$ in the host’s bit order. [Host paper, 
 
 ## Contextual compilation research
 
+The newest [latent-structure package](latent_structure/README.md) delivers
+**34→32 and 64→62 Toffoli-like inverse-phase components**, with unchanged
+quantum widths and exact complete-input, all-record verification. An internal
+inverse changes at norm zero; its actual receiver annihilates that discrepancy,
+and the modified measurement cleanup preserves the full phase contract. The
+complete older 897Q source build saves **76 static Toffolis**, while adding
+9,318 instructions. This is a small whole-decoder improvement and has not been
+applied to the current 900Q submission or officially scored.
+
+The same package proves a global fixed-covariance chemistry normalization
+floor, with at most **0.00714%** remaining two-body reduction in that domain;
+one source group attains the floor exactly. It supplies exact restrictions on
+the existing loader caches and inverse local rewrites, nine general application
+theorems freshly checked in Lean, and an independent component audit. The
+[shared handoff](latent_structure/HANDOFF.md) records source pins, ready
+interfaces, and the first unresolved current-decoder integration step.
+
+The [Gemini proposal translation](gemini_translation/README.md) checks the
+supplied theoretical ideas against those same current artifacts. It verifies
+the field-tower and double-trace identities on all 16,777,216 field pairs,
+corrects the inverse bias and relative-minimax formulas, and adds exact
+source-specific obstructions: all 33 current inverse rotation sites resist
+deletion or Clifford/T replacement within their fixed observation language;
+all 34 individual nonlinear-gate deletions fail in the retained DQI component's
+tested free-phase language; and all 9,315 single column-pair chemistry rotations
+have at most 2^-40 normalization gain. Its coefficient-covariance checker and
+seven-bit loader-context audit support the next representation changes.
+These are restricted certificates and implementation tools, not a new
+accepted submission or leaderboard improvement. The
+[new handoff](gemini_translation/HANDOFF.md) identifies the exact open scope.
+
 The latest [current-circuit work](structure_transport/README.md) starts from the
 two supplied high-scoring notebook exports and their actual public assets. Its
 chemistry compiler removes **117,341 CNOTs (22.7777%)** from the 15 current
@@ -68,5 +101,6 @@ no new quantum leaderboard score is claimed. Matching the current leader
 remains the competitive target. Use the already downloaded host data and
 verifiers to establish the current team/leader component costs before the next
 joint arithmetic-truncation and phase-resynthesis experiment. The proposed
-application theorem is not yet registered as Lean-verified, and the existing
-syndrome-uniqueness formalization remains a separate task.
+syndrome-uniqueness theorem remains a separate unfinished formalization; the
+new isolated application lemmas establish the receiver and covariance results
+described above.

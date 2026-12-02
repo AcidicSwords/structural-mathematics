@@ -1,0 +1,81 @@
+{
+  "upstream_commit": "884620713e9a074503f90b4435500b4d941f7817",
+  "formula": {
+    "omitted_gate_index": 0,
+    "omitted_gate_affine_controls": [
+      63688,
+      65242
+    ],
+    "zero_indicator_expression": {
+      "affine_prefix_mask": 1555,
+      "gate_mask": 65536
+    },
+    "tower_output_error_vector": 11,
+    "polynomial_output_error_vector": 53,
+    "TO6_columns": [
+      1,
+      17,
+      37,
+      54,
+      49,
+      30
+    ],
+    "FROM6_columns": [
+      1,
+      14,
+      23,
+      58,
+      3,
+      18
+    ],
+    "identity": "out_modified(D) = inv0(D) XOR polynomial_output_error_vector * [D=0]",
+    "observer_identity": "x * [Norm_GF4096_GF64(x)=0] = 0, including x=0",
+    "cleanup": "measurement outputs are repaid against modified output expressions"
+  },
+  "circuits": {
+    "phase32": {
+      "sha256": "dfaa58785e166505d516e6f76b8fdad3767d57cfbfecb95015bbc1f5bac45821",
+      "qubits": 33,
+      "bits": 25,
+      "toffoli_like": 32,
+      "instructions": 1797
+    },
+    "phase32_zero": {
+      "sha256": "d1797e4f2a15b7f35aaea1ea2eead04fc068601914cd3a2fa1c3a5c139781426",
+      "qubits": 33,
+      "bits": 26,
+      "toffoli_like": 32,
+      "instructions": 2001
+    },
+    "phase62_quantum": {
+      "sha256": "c2df368710b251cbe841e4884ae6c7afa7649473782dd88a7f77a9b9aa1fe96d",
+      "qubits": 45,
+      "bits": 13,
+      "toffoli_like": 62,
+      "instructions": 1772
+    }
+  },
+  "source_files_sha256": {
+    "exp/arithmetic/field.py": "c1b8b2ff583ffd5997856605c35d37f7116aa5811e52a3ce04a1ae7215d381c3",
+    "exp/noscratch/kernels.py": "fa64bb5d5c359c507ac9a488c3f73363d5390bd43a4697daa67df57c322d7370",
+    "exp/inverse_search/baseline.py": "7aecb36f951122861fe0443eee92f1d65a10484fc86f2e535f3db44f5dd553da",
+    "exp/inverse_search/inverse20.py": "e36162777e51361a7ceb47ae6b86a34ce492b23c2fde8083113b03985b98060d",
+    "exp/inverse_search/inverse20_iso.py": "1b4ffd1d35b12ca4f327c8885063fb76eef459eeabed1fddae371e2e4bb4f635",
+    "exp/arithmetic/division.py": "28567073545c805e32636668cc0bb33f0dbc441a1de0dee2825774b3a33d2832",
+    "exp/arithmetic/lowwidth.py": "c536fa2b42393b83aae2bef80eeda22d83a6c799ef555178e94e09f1f5abc22a",
+    "exp/inverse_width/kernel.py": "accdd344715e6972ebe22e1679ca872d455a75466f1b1236b83bb636f6466409",
+    "exp/inverse_width_subspaces/kernel19.py": "2cb588e60d5fe22ea59d625164e0a0d285cbcd352a80f5bf86f53f76050c9f4b",
+    "exp/noscratch/phase39.py": "a47a3ad3ce8787f868b93b40156e3496eead5200b187244b5db13ec0f0c79f1a",
+    "exp/noscratch/schedules.py": "6871354632e828b1b3efed382d84c39bac42e278f5ac700728efc3f1745cfa8d",
+    "exp/mul99/kernels.py": "8f93d0a23f465cf72045e02f702b0b40d629b72d1618952a8fc79c22e23ee6ec",
+    "exp/safe_scalar/phase.py": "30fdcd43d2234c6476344c1608449684199c8f3e8fb403f96aca80ae2379b048",
+    "exp/safe_scalar/kernel.py": "72fbedc923066741e50cf4372de75ade749844c3554005b2f72ea5594190e84a",
+    "exp/inverse19_joint/kernel.py": "035152593a105b8178522a6edbf7cda3b709d8a86f51ae2148e71b01a1274913",
+    "exp/inverse12_escape/zero1.py": "c9274f825d452082d88a98ded25a269aab247626a17032287c26ca1d8a71c724",
+    "exp/inverse12_escape/joint.py": "4bcc5614693d646bd910b9ed4748b278d2ec8dc1584bf8a45d3e465dd757cdc1",
+    "exp/jet24/kernel.py": "f490e6205c678135dc2273d1f02e5ce9540087995f52c37e174b51dce0b4a5f6",
+    "exp/jet24/pro_jet.py": "168975c442003084f644852b5bc012c44f7ea681d224ca736bf438fffffd377b"
+  },
+  "adapter_source_sha256": "e287fab8934cba462b1051e4fabecf08b091f60c6f0098bb4fbff4f16e1d255b",
+  "parent_adapter_sha256": "b3bceab3c78847d1e4d0dc91dd8f6df869af679a45df00d2b99410569b3ed620"
+}

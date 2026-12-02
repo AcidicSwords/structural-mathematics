@@ -1,0 +1,34 @@
+{
+  "status": "SOURCE_BUILT_NOT_OFFICIALLY_VERIFIED",
+  "mode": "baseline",
+  "upstream_commit": "884620713e9a074503f90b4435500b4d941f7817",
+  "output_sha256": "b3354f60e459dcebe67910363e96498f8bb0aa7f699bc016ef962015c3732fd6",
+  "qubits": 897,
+  "bits": 103164,
+  "toffoli_like_static": 454477,
+  "instructions": 55778145,
+  "phase_calls": {
+    "classical": 38,
+    "with_zero_phase": 36
+  },
+  "call_sites": {
+    "exp/fold_cached_norm/phase34.py::phase_inverse34:5 <- exp/safe_scalar/kernel.py::erase:33 <- exp/safe_scalar/converter.py::q_inverse:52": 16,
+    "exp/fold_cached_norm/phase34.py::phase_inverse34:5 <- exp/safe_scalar/kernel.py::erase:33 <- exp/inverse19_joint/kernel.py::inverse_apply_safe:65 <- exp/safe_scalar/converter.py::inverse_apply:56": 17,
+    "exp/fold_cached_norm/phase34.py::phase_inverse34:5 <- final_decoder/conversion.py::look_root_cached:163 <- final_decoder/conversion.py::_bez_monic:180 <- exp/convert_short_hankel/kernel.py::bez:74": 1,
+    "exp/fold_cached_norm/phase34.py::phase_inverse34:5 <- exp/safe_scalar/kernel.py::erase:33 <- final_decoder/decode.py::tail_finish:133 <- final_decoder/decode.py::tail_inplace:156": 1,
+    "exp/fold_cached_norm/phase34.py::phase_inverse34:5 <- exp/safe_scalar/kernel.py::erase:33 <- final_decoder/decode.py::tail_inplace:163 <- final_decoder/decode.py::undo:198": 1,
+    "exp/fold_cached_norm/phase34.py::phase_inverse34:5 <- final_decoder/decode.py::controlled_inverse:101 <- final_decoder/decode.py::extraction:243 <- final_decoder/decode.py::decode:271": 1,
+    "exp/fold_cached_norm/phase34.py::phase_inverse34:5 <- final_decoder/decode.py::extraction:255 <- final_decoder/decode.py::decode:271": 1
+  },
+  "replacement_static_saving_if_all_calls_injected": 76,
+  "elapsed_seconds": 86.19036783499905,
+  "upstream_files_unchanged": true,
+  "source_binding_sha256": "c3712ee8bcfe1e8887931c41ea3154c67443731168fd525a09bb3dd505f63427",
+  "driver_sha256": "d8807d94b9afe11e5be66dbd57b8e7b1ed9437e945359a05dd149756cf04a8ef",
+  "adapters_sha256": {
+    "phase32.py": "e287fab8934cba462b1051e4fabecf08b091f60c6f0098bb4fbff4f16e1d255b",
+    "phase33.py": "b3bceab3c78847d1e4d0dc91dd8f6df869af679a45df00d2b99410569b3ed620"
+  },
+  "runtime_kickmix_sha256": "d965e0ad42e7e3a147d4b28d6971a517f772dd79795cfc364be2fe9ffe3a7b80",
+  "claim_boundary": "Static source build only; no measured mean-T, official acceptance or current900Q score claim."
+}

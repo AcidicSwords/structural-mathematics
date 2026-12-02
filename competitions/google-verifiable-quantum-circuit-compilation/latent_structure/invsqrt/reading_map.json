@@ -1,0 +1,421 @@
+{
+  "scope": "CO/precision/runtime/Hankel and IG theory partition, not a claim to have read every repo file",
+  "fresh_lean_build": false,
+  "core_edits": false,
+  "proof_index_queries": [
+    "CO.03",
+    "IG.03",
+    "IG.10"
+  ],
+  "entries": [
+    {
+      "path": "math/OBSERVATION.md",
+      "sha256": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+      "read_scope": "Full CO.01-CO.05 source and FI bridge",
+      "declarations": [],
+      "hypotheses": [
+        "Declared transitions, observation and admissible source states"
+      ],
+      "quantum_translation": "Behavior is all protected future contexts; current observation alone is insufficient.",
+      "kind": "source"
+    },
+    {
+      "path": "formal/SpectralCertificates/ContextualObservation.lean",
+      "sha256": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
+      "read_scope": "Full file",
+      "declarations": [
+        "stable_relation_sound",
+        "canonicalFactor_surjective",
+        "canonicalFactor_unique",
+        "canonical_card_le",
+        "finite_realization_iff",
+        "plateau_exact",
+        "no_uniform_stream_horizon"
+      ],
+      "hypotheses": [
+        "Transition-stable observation-preserving relation; finite-image hypotheses only where stated; plateau equality is universal"
+      ],
+      "quantum_translation": "Exact post-state and phase equality gives continuation equality; no compiler acquisition or gate-cost theorem.",
+      "kind": "source"
+    },
+    {
+      "path": "formal/SpectralCertificates/ObservableSpan.lean",
+      "sha256": "b6e11078998f22b16710e807b5d03977596401db0c2113e0d2f434c1b1107120",
+      "read_scope": "Full file",
+      "declarations": [
+        "uniform_ideal_transfer",
+        "agreesModulo_zero",
+        "interpreted_run",
+        "uniform_horizon",
+        "uniform_future_horizon"
+      ],
+      "hypotheses": [
+        "Commutative ring and module; equal detector spans; horizon additionally finite free generated module and transition intertwining over a local ring"
+      ],
+      "quantum_translation": "Linear pullback on Boolean functions is lawful; physical wire count does not bound invariant function-space rank.",
+      "kind": "source"
+    },
+    {
+      "path": "formal/SpectralCertificates/DetectorLattice.lean",
+      "sha256": "b34c6b7233037f5f543949edea891a8894da06a49606fd217fff57541c89a2c2",
+      "read_scope": "Full file",
+      "declarations": [
+        "lattice_eq_span_columns",
+        "invariant",
+        "generated",
+        "interpret",
+        "actual_future_horizon",
+        "zero_rank_outputs"
+      ],
+      "hypotheses": [
+        "Original matrix actions; actual detector column lattice; domain/PID/local assumptions in horizon specialization"
+      ],
+      "quantum_translation": "Do not replace actual nonlinear Boolean transitions by a guessed linear matrix.",
+      "kind": "source"
+    },
+    {
+      "path": "formal/SpectralCertificates/PrecisionQuotient.lean",
+      "sha256": "e5b80ed914d26311333eb8a1110e84d79dc575637b39080bc3b93d9687e61cb5",
+      "read_scope": "Full file",
+      "declarations": [
+        "coordinates_iff_future",
+        "quotient_eq_iff_future",
+        "encode_step",
+        "output_encode",
+        "minimal",
+        "zero_precision",
+        "empty_detector_basis"
+      ],
+      "hypotheses": [
+        "Attained image and its intersection with ambient precision ideal; supplied actual detector basis"
+      ],
+      "quantum_translation": "Reachable image is part of the theorem. Quotient state count is not reversible implementation cost.",
+      "kind": "source"
+    },
+    {
+      "path": "formal/SpectralCertificates/PrecisionCardinality.lean",
+      "sha256": "c5fcb8e15725e47df3669f5e0702f3c869820c1975cb3c2f58e65a124d334234",
+      "read_scope": "Full file",
+      "declarations": [
+        "checked_chart",
+        "chart_exists",
+        "carrier_count_exists",
+        "checked_carrier_count"
+      ],
+      "hypotheses": [
+        "DVR, uniformizer, finite residue where counts are used; chart identities certify both image directions and actual preimages"
+      ],
+      "quantum_translation": "Smith counts measure exactly distinguishable classes at precision, not gate savings.",
+      "kind": "source"
+    },
+    {
+      "path": "formal/SpectralCertificates/PrecisionCompletion.lean",
+      "sha256": "de1711d469d229000056111580479119b9c9902f0afb9e9934fd6ec569d7ea60",
+      "read_scope": "Selected proof sections: beginning through padic reconstruction; finite-index horizon; contextual reconstruction; uniform-margin equivalence; behavioral distance/shortest word. Other declarations indexed, not every proof read.",
+      "declarations": [
+        "reconstruct_chart",
+        "reconstruct_image",
+        "bond_step",
+        "finite_index_horizon",
+        "finite_behavior_iff_horizon",
+        "contextual_reconstruction",
+        "finite_behavior_iff_margin",
+        "behavioral_ultrametric",
+        "first_distinguishing_word"
+      ],
+      "hypotheses": [
+        "Complete DVR/image conditions for reconstruction; finite attained behaviors for N-r0 horizon; compactness/continuity for topological results"
+      ],
+      "quantum_translation": "Finite horizons require actual closure or finite attained range, not a numerical plateau.",
+      "kind": "source"
+    },
+    {
+      "path": "formal/SpectralCertificates/ObservationBarrier.lean",
+      "sha256": "a9a599dea7554e23576f18235b7feaf75c52f08c85dad075c2084d69e2e86905",
+      "read_scope": "Full file",
+      "declarations": [
+        "boundedObservation_prim",
+        "boundedObservation_persistent",
+        "boundedObservation_eventually_constant",
+        "not_computable_all_false"
+      ],
+      "hypotheses": [
+        "Mathlib bounded evaluator and effective computability, not an assumed runtime count"
+      ],
+      "quantum_translation": "Existence of eventual finite behavior does not give a general effective stopping-bound extractor.",
+      "kind": "source"
+    },
+    {
+      "path": "formal/SpectralCertificates/HankelRealization.lean",
+      "sha256": "443944fcc9f62be0927ad304ce94d51851bdf8dd83daf04c99403932057f4315",
+      "read_scope": "Full file",
+      "declarations": [
+        "canonical_exact",
+        "universal_quotient",
+        "minimal_dimension",
+        "integer_matrix_rank",
+        "global_horizon",
+        "integer_word_bounds",
+        "integer_basis_obstruction",
+        "modular_hankel_count",
+        "modular_word_orbit_boundary"
+      ],
+      "hypotheses": [
+        "Actual reachable row module and suffix pairing; field for dimension minimality; finite free word-generated module over a nontrivial commutative ring for global horizon; additive rather than mere word orbit for modular count"
+      ],
+      "quantum_translation": "Nonlocal Boolean coefficient rings are not excluded by global_horizon; freeness/invariance/closure still need proof. Minimal linear state dimension is not minimum quantum gates.",
+      "kind": "source"
+    },
+    {
+      "path": "formal/SpectralCertificates/Runtime/ObservationTable.lean",
+      "sha256": "d897915c872eb58da394d735bf76b85dee2a8ac13d4af48cda55aefb05441cba",
+      "read_scope": "Full file",
+      "declarations": [
+        "run_image",
+        "carrier_complete",
+        "table_sound",
+        "check_sound"
+      ],
+      "hypotheses": [
+        "Already accepted source certificate; complete attained carrier; every transition and output checked"
+      ],
+      "quantum_translation": "Lookup compression must pay complete table and quantum lookup cost; source/hash binding alone is not semantic proof.",
+      "kind": "source"
+    },
+    {
+      "path": "src/observation_runtime.py",
+      "sha256": "1d4b01802aca988ceb866a76378d6166d3a6c92f5d29b6a9ddb1e9b3ac72e6a2",
+      "read_scope": "Full file",
+      "declarations": [
+        "ReducedArithmetic",
+        "SmithArithmetic",
+        "TabulatedArithmetic",
+        "build_runtime"
+      ],
+      "hypotheses": [
+        "Constructors require an independently checked certificate; table allocation caps; exact modular rational arithmetic"
+      ],
+      "quantum_translation": "Observed runtime implements the declared matrix/Smith carrier; it is not a ready nonlinear quantum compiler.",
+      "kind": "implementation"
+    },
+    {
+      "path": "tests/verify_observation.py",
+      "sha256": "ad44f05610648961b98fbe8ff1939e7b85b8adbc396affa9db326111a4e070cb",
+      "read_scope": "Full file",
+      "declarations": [],
+      "hypotheses": [
+        "Specified four-coordinate linear system, finite residue enumerations and stream breakers"
+      ],
+      "quantum_translation": "Mathematical demonstration and regression fixture, not competition evidence.",
+      "kind": "demonstration"
+    },
+    {
+      "path": "tests/verify_observation_runtime.py",
+      "sha256": "8a1c24645bdf8d76bace554192de9f862ba29dfb855c14af35cb66adbc1832e5",
+      "read_scope": "Full file",
+      "declarations": [],
+      "hypotheses": [
+        "Independent ambient matrix oracle; exact source fixtures; all finite states plus sampled long words and rejected input cases"
+      ],
+      "quantum_translation": "Existing synthetic dense rank-two fixtures test lawful quotient execution but are not real quantum workloads.",
+      "kind": "demonstration"
+    },
+    {
+      "path": "verification/observation-runtime/summary.json",
+      "sha256": "0759f7c849583c11e59dae3a932bc626413f3537de56ac5d4f363a249d630f1b",
+      "read_scope": "Selected recorded verification fields; no rerun in this child task",
+      "declarations": [],
+      "hypotheses": [
+        "Historical recorded source-bound run"
+      ],
+      "quantum_translation": "Separate recorded kernel/runtime evidence from fresh circuit experiment.",
+      "kind": "recorded_evidence"
+    },
+    {
+      "path": "research/implicit_asymptotic_geometry/math/01_theory.md",
+      "sha256": "07acd9fc65cc8b749c72b23acba5fd6e7fd79a64dbb2b75a6bc1eb4f3c547bb9",
+      "read_scope": "Full IG.01-IG.10 written source",
+      "declarations": [],
+      "hypotheses": [
+        "Positive DAGs for IG.01-07 and IG.10; restricted same-sign edits for IG.08 algorithm; signed barrier IG.09"
+      ],
+      "quantum_translation": "Use exact positive structure only after an actual-domain bridge; signed quantum cancellation is a different carrier.",
+      "kind": "source"
+    },
+    {
+      "path": "formal/SpectralCertificates/OccurrenceFlow.lean",
+      "sha256": "ebd4be5d7db431329a98b99ff0ac95e795967098e746df951bf94c7582afbc91",
+      "read_scope": "Selected constructors, entropy proof, and relevant declaration/catalog review; not full 1,400-line file",
+      "declarations": [
+        "Gate",
+        "Circuit",
+        "entropy_variational"
+      ],
+      "hypotheses": [
+        "Nonzero nonnegative-rational monomial coefficients; ordered repeated child slots; positive real input for logarithmic evaluation"
+      ],
+      "quantum_translation": "Entropy restores finite coefficient mass lost by tropical order; it is not an inverse-probability law.",
+      "kind": "source"
+    },
+    {
+      "path": "formal/SpectralCertificates/PositiveRate.lean",
+      "sha256": "b1b00bff28ae5714690a1eb02ce26eef37a1dbdc87687dcf7020e1ab8f355730",
+      "read_scope": "Selected proofs around vanishes_iff_positive, optimal_certificate, infeasible_diverges, rational_flow_optimum and numerator_optimum",
+      "declarations": [
+        "vanishes_iff_positive",
+        "optimal_certificate",
+        "infeasible_diverges",
+        "rational_flow_optimum",
+        "numerator_optimum"
+      ],
+      "hypotheses": [
+        "Positive circuit denominator; admitted exponents; matching primal/dual witnesses; nonzero positive numerator and feasible support"
+      ],
+      "quantum_translation": "Potential route for positive error envelopes, not signed phase equality or Boolean arithmetic cancellation.",
+      "kind": "source"
+    },
+    {
+      "path": "formal/SpectralCertificates/FiniteScale.lean",
+      "sha256": "c12ebdf0ea9f1d039468bd21e0cea8e206d2809c5066905af16883b12e4d8035",
+      "read_scope": "Selected coupling theorem proofs and all three explicit coupling counterexamples",
+      "declarations": [
+        "circuit_bound_iff_coupling",
+        "geometric_coupling_iff",
+        "least_coupling_constant",
+        "identical_circuit_needs_dependent_flow",
+        "one_matching_pair_does_not_bound",
+        "endpoint_entropy_does_not_interpolate"
+      ],
+      "hypotheses": [
+        "Positive circuits in positive dimension; nonnegative rate; for every numerator flow its own denominator witness with entropy condition"
+      ],
+      "quantum_translation": "Preserve dependent quantifiers. Endpoint/support checks alone cannot justify finite-scale phase or error constants.",
+      "kind": "source"
+    },
+    {
+      "path": "formal/SpectralCertificates/SignedCircuit.lean",
+      "sha256": "6c5ee6a600b6631013cee7213ab1cefb5c5219b7c12edf1116fcc09fe2201fcf",
+      "read_scope": "Selected signed DAG and positive-pair construction, guarded order reduction, identityTest_correct; remaining declarations indexed",
+      "declarations": [
+        "Gate",
+        "Circuit",
+        "Bundle",
+        "compile",
+        "reduction_order_test",
+        "identityTest_correct"
+      ],
+      "hypotheses": [
+        "Signed rational circuits; positive shared outputs; promised nonzero difference for order oracle; bounded Kronecker representation"
+      ],
+      "quantum_translation": "A universal cheap signed-valuation optimizer is not supplied; exact order would decide polynomial identity.",
+      "kind": "source"
+    },
+    {
+      "path": "research/implicit_asymptotic_geometry/src/cancellation.py",
+      "sha256": "64d955803de10ac3e7358052a73882ae8ab266aaa6660e81c76cefa447a2e75d",
+      "read_scope": "Full file",
+      "declarations": [
+        "lift",
+        "signed_pair",
+        "kronecker_bound",
+        "rational_pair",
+        "amplitude_witness",
+        "signed_uniform_vanish"
+      ],
+      "hypotheses": [
+        "Actual shared source nodes; positive leaf increments for lift; explicit sparse signed polynomial for signed_uniform_vanish"
+      ],
+      "quantum_translation": "The telescoping residual is lawful for the specified edit class, not arbitrary cancellations.",
+      "kind": "implementation"
+    },
+    {
+      "path": "research/implicit_asymptotic_geometry/src/entropy.py",
+      "sha256": "cea7d0d7eafd04b15f9141cae556af4f86c35d13868306913bea551c411e6eb1",
+      "read_scope": "Full file",
+      "declarations": [
+        "log2_interval",
+        "circuit_log_interval",
+        "entropy_interval",
+        "constant_certificate"
+      ],
+      "hypotheses": [
+        "Exact rational interval enclosures, validated feasible flows, finite declared precision"
+      ],
+      "quantum_translation": "Useful for checking an actual positive error-envelope certificate; numerical producer remains untrusted.",
+      "kind": "implementation"
+    },
+    {
+      "path": "research/implicit_asymptotic_geometry/tests/verify.py",
+      "sha256": "d886c8e7331802557cb6b2a8fe5d8d0a82c49d544ac14754eb2a38c1aaf48753",
+      "read_scope": "Full file",
+      "declarations": [],
+      "hypotheses": [
+        "Independent explicit expansion/LP on small fixtures, exact rational checks, source-bound SMT obligations, compressed large fixtures"
+      ],
+      "quantum_translation": "Huge implicit supports are real for these declared positive fixtures; no transfer to quantum speed without a bridge.",
+      "kind": "demonstration"
+    },
+    {
+      "path": "docs/CONTRACTS.md",
+      "sha256": "d9b05dd5c419450bc7c8aa6be16e3e8d08c1330eefdd462d5114f550780b16db",
+      "read_scope": "CO and IG sections plus theorem links",
+      "declarations": [],
+      "hypotheses": [
+        "Current mapped proof status, distinct from immutable historical source prose"
+      ],
+      "quantum_translation": "CO.04 and IG.10 historical formalization disclaimers are stale; IG.05-IG.08 remain source-only in this catalog.",
+      "kind": "catalog"
+    },
+    {
+      "path": "competitions/google-verifiable-quantum-circuit-compilation/structure_transport/math/record_trace.py",
+      "sha256": "ee5058fb631278ad7b65a916286e15520960a72ae9625e81a6500c80376c7042",
+      "read_scope": "Full file",
+      "declarations": [
+        "CutState",
+        "load_checker",
+        "trace_program"
+      ],
+      "hypotheses": [
+        "Pinned frozen checker/helper hashes; all-record polynomials on explicit input lanes; caps refuse"
+      ],
+      "quantum_translation": "Negative finite witnesses are sufficient; positive rewrites still require the untouched full-domain/phase certificate.",
+      "kind": "implementation"
+    },
+    {
+      "path": "competitions/google-verifiable-quantum-circuit-compilation/structure_transport/phase/phase_runtime.py",
+      "sha256": "79ae28881551b25fbff1d18a7b6ba4b283dda1ffac1ec6ed7286e039fdc23da9",
+      "read_scope": "Full file",
+      "declarations": [
+        "load_checker",
+        "trace_program"
+      ],
+      "hypotheses": [
+        "Sibling verification layout or explicit environment override"
+      ],
+      "quantum_translation": "Reuse frozen verifier without modifying prior package.",
+      "kind": "implementation"
+    }
+  ],
+  "prior_art": [
+    {
+      "title": "Partial Equivalence Checking of Quantum Circuits",
+      "authors": "Tian-Fu Chen, Jie-Hong R. Jiang, Min-Hsiu Hsieh",
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2208.07564",
+      "review": "Primary abstract opened; root separately reviewed paper"
+    },
+    {
+      "title": "Exact synthesis of elementary quantum gate circuits for reversible functions with don't cares",
+      "authors": "Daniel Grosse, Robert Wille, Gerhard W. Dueck, Rolf Drechsler",
+      "year": 2008,
+      "url": "https://doi.org/10.1109/ISMVL.2008.42",
+      "review": "University publication record and primary abstract retrieved"
+    },
+    {
+      "title": "Quantum State Preparation Circuit Optimization Exploiting Don't Cares",
+      "year": 2024,
+      "url": "https://doi.org/10.1145/3676536.3676646",
+      "review": "Publisher primary abstract retrieved"
+    }
+  ]
+}
