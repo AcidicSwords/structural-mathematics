@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "APP.QUANTUM.RECORD.01",
+  "registration_status": "Proposed additive application contract; not registered in the central mathematical ledger.",
+  "title": "Exact coherent cleanup and record-independence for an actual adaptive Kickmix fragment",
+  "carrier": "Finite input functions over F_2 and Z/8, multilinear Boolean record variables, and quantum Kraus operators on the admitted basis span.",
+  "protected_conclusion": "On the specified domain the parsed circuit implements a diagonal unitary U_theta with clean scratch; every padded measurement record has Kraus operator 2^(-m/2) U_theta.",
+  "hypotheses": [
+    "Scratch and classical storage are initialized to zero, with the x register in the declared quantum-wire order.",
+    "Canonical Kickmix input uses only the implemented typed instruction fragment and precise stored-guard semantics.",
+    "Every syntactic HMR occurrence receives a fresh variable even when its destination storage is reused.",
+    "The interpreter accepts exact final data restoration, scratch cleanup, clean scheduled resets, and vanishing nonconstant record-phase coefficients.",
+    "Record-dependent phases are quarter-half-turn multiples; finer rotations have record-independent activation.",
+    "Input artifacts and checker dependencies remain unchanged during verification."
+  ],
+  "domain": {
+    "minimum_x": 1,
+    "maximum_x": 3133452,
+    "count": 3133452,
+    "x_qubits_least_to_most_significant": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "ordered_input_sequence_encoding": "Consecutive integers encoded as unsigned 32-bit little-endian words, no header.",
+    "ordered_input_sequence_sha256": "6c03cd58024ef5f746c4bdcecabf594daba34cbe2111e6f4ff730b37ef4fa7af"
+  },
+  "proof_status": {
+    "mathematics": "Written proof in RECORD_POLYNOMIAL_THEOREM.md; independent semantic and arithmetic tests executed.",
+    "formal": "Not formalized, compiled, or kernel-replayed in Lean.",
+    "trust_base": [
+      "Kickmix binary parser/canonical serializer",
+      "Python exact integer arithmetic",
+      "checker implementation",
+      "instruction semantics interpretation"
+    ],
+    "independent_audit": "../dqi/record_polynomial_audit.json",
+    "independent_audit_sha256": "338b7f5f14cb9e57a3966c0c7757d0be12f4401f214b212d4e64e1b38205499a"
+  },
+  "phase_accuracy": "Separate same-artifact and same-domain obligation; this contract does not certify the deterministic target phase.",
+  "official_evaluator_run": false,
+  "complexity_scope": "Bit-packed full-domain arithmetic with sparse record polynomials; exponential worst cases in both input width and record support remain.",
+  "novelty": "Independent implementation and actual-source application; no first-all-outcome or new-quantum-speedup claim.",
+  "breakers": [
+    "Missing measurement phase correction",
+    "Dirty reset",
+    "Output or scratch depending on records",
+    "Stale overwritten classical bit",
+    "Input register containing classical wires",
+    "Unsupported record-dependent fine angle",
+    "Changed circuit/parser/checker sources"
+  ],
+  "integration_destination": "competitions/google-verifiable-quantum-circuit-compilation/contextual_compilation/math_bridge/",
+  "formalization_handoff": "CORE_AUDIT.md",
+  "file_bindings": {
+    "CORE_AUDIT.md": "f392fa5aea7789f3bac338e5798d619fe647bede5bac954e8636b3325710756b",
+    "RECORD_POLYNOMIAL_THEOREM.md": "6a37855dc94d12deb06a2b36fa753025f589a806da728740ffc12b85a49e7ed3",
+    "THEORY.md": "66ad267cbc4d335a8466d4e8f563795e5fe9ae43836a23b5c06a17673ca2ad58",
+    "check_all_branches.py": "4131658c2b35fca309769012ebd9ea11e7deb9bfbdb70f75287b61d6e856350d",
+    "check_contextual_prefix.py": "3c70ff75c3978c16e62e9389a35210c6c8f1e6b3b27a1c5d1503faf82a04cad0",
+    "check_record_polynomials.py": "5a1a9e19ba55cbd50726d7226696f720f6bbf18288202e3da5d3d218507b9567",
+    "export_live_probes.py": "4ae373fc34170c86b434b391859e41e3c9d75cf194b51eacb1ebbbcfe945b04b",
+    "frontier_polynomial_all_branches.json": "cb01f225b4bf83108998be4bf545cd91be52178ce67fa8aee555de5bf4d74ae3",
+    "negative_controls.json": "8ae1cbed691d23651f57263525d36b266acafdb39ffebe93dda7f072f67b680f",
+    "precision28_all_branches.json": "4b26a7051399286632f016ec92999c39d9a4308611b069e1b01119dd9a772a32",
+    "precision28_polynomial_all_branches.json": "c75f4e2456c9d9dde03eab30711535944d169e0f0c3e7782baa51cc49a6c6709",
+    "quadratic_all_branches.json": "acec69f0d785b2e4d22d5c423db6e78bcfb93d3651f28b87d50d4d73a5f0d44c",
+    "quadratic_polynomial_all_branches.json": "71ccc6cea3d4ff1c760171322f203b69859a5c1f9c8623c13b7895e5c6df88c6",
+    "run_negative_controls.py": "3fb78fc06215834ece27d66bcd0a9231f0edf6b5966c4d62df39ff9f2971522b",
+    "test_all_branches.log": "2817931e073a9570385ff05c3e56f0a7419023cf6148b20229613257a37f1f2f",
+    "test_all_branches.py": "38365453e8a207e37fdf238533d08c1b1dba5c739b3ed285de83e8f82a679951"
+  },
+  "external_audit_bindings": {
+    "dqi/audit_record_polynomials.py": "6174575bbd84f9ec4c0b0ae920a801a7d24b7aecf9bbdaed6dc39df37ffce646",
+    "dqi/audit_branch_checker.py": "17d880a05c15cb82668416c0b21c9b6836a6df3b8192924eef196566fcdaac7d",
+    "dqi/record_polynomial_audit.json": "338b7f5f14cb9e57a3966c0c7757d0be12f4401f214b212d4e64e1b38205499a",
+    "dqi/branch_checker_audit.json": "87a232bb50c2ccc6f649506fa4e896ec3fdf2b4cffc13ebcca81356d7840b006"
+  },
+  "regeneration_note": "Relocation or source edits require updated bindings and rerunning the appropriate checks. A hash is provenance, not a verified parser theorem.",
+  "auxiliary_export_bindings": {
+    "macro_domains_extended/manifest.json": "207a3c093752c8deee1d4dd79c7132a5bdd7be08d13861b4174bcb1580c8b226",
+    "macro_domains_extended/reproduction.json": "23fdcb730941b9721401b308edf42bc554cf7889d623a0569776309ab3dcf24a",
+    "macro_domains_extended_08375/manifest.json": "f4a26fa9375c900196aa067562210a18ff31bba4e6a7079516f8a98a1a7dcd8e",
+    "macro_domains_extended_08375/reproduction.json": "13368dd88cdfe7f60e0c55d74bb2fdeda41452c33c79e22d142400454506af74"
+  },
+  "auxiliary_export_reproduction": "python math_bridge/export_live_probes.py --cut-index 7942; repeat with --cut-index 8374. Raw bitplanes are optional regenerated optimization data."
+}

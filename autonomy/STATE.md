@@ -36,6 +36,38 @@ The integrated checkout passed the full core regression gate (906 named theorems
 
 ## Returning work
 
+**2026-12-02 · First quantum portfolio with lower charged costs.** A seventh DQI gauge anchor saved 70,048 Toffoli-like gates over 102,400 paired shots, and a fixed-geometry FeMoCo refit lowered chemistry cost by 0.13037. The combined ZIP scored 33.40546 on a full local organizer replay. The team is preserving the Kaggle slot for the 35.08412 frontier. A new Lean proof and verified host-data binding place the best possible chemistry normalization at the present gate and qubit counts within 0.266% of the public parameters. Work continues on the circuit costs. [Run, builders and receipts](../competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run/README.md)
+
+**2026-12-02 · Current quantum circuits and compiler optimization.** The
+[new component handoff](../competitions/google-verifiable-quantum-circuit-compilation/structure_transport/HANDOFF.md)
+pins the two user-supplied notebooks and downloads their actual current public
+assets. An exact Clifford compiler removes 117,341 CNOTs (22.7777%) from the
+15 chemistry loaders; the independent actual-workload replay checks 4,680,960
+shot-passes and observes 1.2133x local simulator execution speed. The current
+36-qubit inverse passes all specified inputs and all symbolic measurement
+records. Removing 707 instructions with provably false guards preserves the
+same expected priced resources. No new leaderboard score or Lean theorem is
+claimed. The temporal Z4 phase module and scoped failures are retained for a
+changed nonlinear representation. On the host-data worktree, all four official
+source/candidate component replays passed. The leading public score was
+35.08412 across 4,059 teams in the 09:18 UTC snapshot. The reproducible
+[leaderboard run](../competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run/README.md)
+binds the public parent, same-salt metric, cost targets and current experiments.
+
+**2026-12-02 · Quantum compilation handoff.** The
+[competition research directory](../competitions/google-verifiable-quantum-circuit-compilation/contextual_compilation/HANDOFF.md)
+now contains exact ideal-gate verification of a pinned public 44-qubit circuit
+over all 3,133,452 legal inputs and every padded measurement record. The
+independently audited sparse-record and exact dyadic-phase passes compose on
+identical source bytes. A sequential paired run reduced complete local
+verification time from 27.31 to 7.48 seconds. Written quantum/Kraus and DQI
+field-mask bridges, real-source corruption tests, and exact failed rewrite
+witnesses are retained. These are Python-checked application results, not new
+Lean declarations or a top-matching submission. The current leader and team
+component costs must be pinned with the existing authenticated competition
+workspace; the next compiler experiment changes arithmetic and phase fitting
+together. Host data and central formal ledgers are unchanged.
+
 Check the open topic branches and pull requests before starting. Use one branch or worktree per independent result. On integration record the commit, theorem and hypotheses, executed checks, consequences for dependent claims, and the first unresolved implication here. Put detailed logs in the relevant verification record. [Open pull requests](https://github.com/AcidicSwords/structural-mathematics/pulls) · [Proof procedure](../WORKBENCH.md#extend-the-workbench)
 
 ## Completed compiler campaign

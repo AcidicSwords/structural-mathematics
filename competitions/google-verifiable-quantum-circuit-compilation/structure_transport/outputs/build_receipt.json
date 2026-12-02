@@ -1,0 +1,687 @@
+{
+  "status": "PASS_EXACT_CIRCUIT_REWRITES",
+  "official_verifier": false,
+  "official_score_claimed": false,
+  "priced_resources_changed": false,
+  "score_caveat": "No systematic priced-cost improvement is claimed. Changed hashes or measurement scheduling can change finite sampled scores.",
+  "source_archive_sha256": "9085ee437ae0300eab2d20cf0c120394ef16cc0dbea516a542a3ae15ceab5b62",
+  "candidate_archive_sha256": "2c1b425e50fd672636fffee95615fcd2d1394588e7502d35eb2029a6ba45cedb",
+  "unchanged_npz_sha256": "33cf4f887c305dd999c2c878fe0492ee89110f7a9b6b41f6ffd602600c971aec",
+  "source_bindings": {
+    "build_chemistry.py": "d2a877fadbde958e631d52095733d2675202e7d7138b964ce2a74a2f8a24f6a1",
+    "chemistry/cancel_commuting_xor.py": "7f5f8049608e96a6f84ef9a61d186d2a2a752c8e53d90f2ab2299b55b84b4433",
+    "chemistry/resynthesize_affine_blocks.py": "cc955c6b0c968b4c1b9a40980e9f942ef9cbf0ec15958e2630384fee6fcc3a97"
+  },
+  "parser": {
+    "version": "0.1",
+    "module_sha256": "d965e0ad42e7e3a147d4b28d6971a517f772dd79795cfc364be2fe9ffe3a7b80"
+  },
+  "before_total": {
+    "APPEND_TO_REGISTER": 690,
+    "REGISTER": 90,
+    "CX": 515158,
+    "CCX": 3304,
+    "HMR": 1543,
+    "Z": 20138,
+    "CZ": 32292,
+    "X": 1323
+  },
+  "after_total": {
+    "APPEND_TO_REGISTER": 690,
+    "REGISTER": 90,
+    "CX": 397817,
+    "CCX": 3304,
+    "HMR": 1543,
+    "Z": 20138,
+    "CZ": 32292,
+    "X": 1052
+  },
+  "CNOT_reduction": 117341,
+  "CNOT_reduction_fraction": 0.22777672092833656,
+  "total_operation_reduction": 117612,
+  "Toffoli_per_pass": 3304,
+  "seconds": 61.26394440999866,
+  "scope": "Universal operator/instrument identities; all non-affine instructions retained. Cost consequences still require the organizer verifier. The candidate contains only chemistry, not a complete three-task submission.",
+  "loaders": [
+    {
+      "batch": 0,
+      "source_sha256": "f2004c1f1d12f4a0028252aa3febd713856d246ff21134ca91a92348c4bf2994",
+      "source_canonical_sha256": "c4d96f2df2bc70ec1c928204dfd458eb8e4993cd6fbae3445cc68bc7b8643579",
+      "candidate_sha256": "6a5541d1486bb5a153bc975d9404ea5da1b646895fd77958a257dd559657367b",
+      "candidate_canonical_sha256": "aed8f917b53574f05c6b6df8dfe819787570e3d36e4a85b9880e57f3b125be56",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 41757,
+        "CCX": 245,
+        "HMR": 147,
+        "Z": 1449,
+        "CZ": 8293,
+        "X": 16
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 36232,
+        "CCX": 245,
+        "HMR": 147,
+        "Z": 1449,
+        "CZ": 8293,
+        "X": 16
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 4006,
+          "pairs": 2003,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 198,
+          "pairs": 99,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 282,
+      "affine_blocks_improved": 84,
+      "seconds": 4.862522805000481
+    },
+    {
+      "batch": 1,
+      "source_sha256": "58a6872daeae102b530d617fbbebfcec01ab9de7ec75247eb9e301e707c940c3",
+      "source_canonical_sha256": "e3f220ec3dcb98057f063f84e41fc34a9f64557a1b56b4ee6b9478d741a8323e",
+      "candidate_sha256": "2faebed70ba0296e9602429a4ef5ea66819dccc4b59f4ab7e4781b16cacf1b88",
+      "candidate_canonical_sha256": "5349ba31f49b69579618c946e72a852c1cab0b96905820b05d2a81184f0b739e",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 42541,
+        "CCX": 240,
+        "X": 210,
+        "HMR": 144,
+        "CZ": 5746,
+        "Z": 4702
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 34016,
+        "CCX": 240,
+        "X": 144,
+        "HMR": 144,
+        "CZ": 5746,
+        "Z": 4702
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 6624,
+          "pairs": 3312,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 124,
+          "pairs": 62,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 385,
+      "affine_blocks_improved": 125,
+      "seconds": 5.1181039410002995
+    },
+    {
+      "batch": 2,
+      "source_sha256": "29904affa1722a771ef2e8aa79c1942549c4457dbf8856d94c7103a518f66619",
+      "source_canonical_sha256": "211e6b946adb8c53f9bb76b9630234f8c312a1d978b2dc2fef0c8c6adf989ff6",
+      "candidate_sha256": "7dc56e8291de91c7774ff4fccce94ea913db832740d6c01e804383affe650914",
+      "candidate_canonical_sha256": "dd52c43befd7ed179c182aa8f951da86286d1ec36127942d47ce540aad1fca83",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 30156,
+        "CCX": 213,
+        "X": 31,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 22984,
+        "CCX": 213,
+        "X": 31,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 7078,
+          "pairs": 3539,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 70,
+          "pairs": 35,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 284,
+      "affine_blocks_improved": 14,
+      "seconds": 3.8914031840031384
+    },
+    {
+      "batch": 3,
+      "source_sha256": "3b9bc818dbeeb4b6bed16430e8169c4f9ac6211bb8861365320cd8ce40ec5c97",
+      "source_canonical_sha256": "12f31ec66bfe5bebe13b409b420c06a2d2f593700dc894ffdedaaae981c1d050",
+      "candidate_sha256": "3329f7cf35aee27b2c1d041865c0c874126d56523eb0f90dc13fefc2a1d8d849",
+      "candidate_canonical_sha256": "9befa3f18ea4cde747bf61da9e310f514ef9b8073119b575202f31828eea4490",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 31010,
+        "CCX": 212,
+        "X": 28,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 22434,
+        "CCX": 212,
+        "X": 30,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 8430,
+          "pairs": 4215,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 104,
+          "pairs": 52,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 285,
+      "affine_blocks_improved": 20,
+      "seconds": 4.460919630997523
+    },
+    {
+      "batch": 4,
+      "source_sha256": "7b1603c75b5a59794a7bb93cd125a7b57b0c3e6a425924e7d7a32bbec31d9d66",
+      "source_canonical_sha256": "190ed4c86cba9db212f18a2fe704037ed26f3a02d5063cb15464420b674c3860",
+      "candidate_sha256": "0bb07931c7562f731f5fe0f0f6982c4bfa9b47c69943eb0aaf0e42c0dc657750",
+      "candidate_canonical_sha256": "123c57933f5bf8f64b16f6c9f1e80e6f75941a0a67214be272e47b20a1ee754c",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 31103,
+        "CCX": 212,
+        "X": 26,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 23029,
+        "CCX": 212,
+        "X": 24,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 7958,
+          "pairs": 3979,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 96,
+          "pairs": 48,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 285,
+      "affine_blocks_improved": 8,
+      "seconds": 3.699107902000833
+    },
+    {
+      "batch": 5,
+      "source_sha256": "2f5bb73672dca9c6bd9b9a2704150125a7699d11f614fbb73476f3dbc36b13b9",
+      "source_canonical_sha256": "7cc9e428498f3fea03e483806608d30b032e2cd132c282bce74aa79025be8fc1",
+      "candidate_sha256": "2f60c445068d6aa9f8666f413af5f8e4cfb71f114ae200e5c1d46bd8b89431f0",
+      "candidate_canonical_sha256": "e8bb748a7260fb04d2016f8ad4afe57c5b994403a9aecc970911a71ae50f32ca",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 42281,
+        "CCX": 240,
+        "X": 172,
+        "HMR": 144,
+        "CZ": 5855,
+        "Z": 4650
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 34384,
+        "CCX": 240,
+        "X": 139,
+        "HMR": 144,
+        "CZ": 5855,
+        "Z": 4650
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 6638,
+          "pairs": 3319,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 114,
+          "pairs": 57,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 385,
+      "affine_blocks_improved": 117,
+      "seconds": 5.290790125000058
+    },
+    {
+      "batch": 6,
+      "source_sha256": "f6b73d41c2e9b5138d53534861d26dbb83d9f3cb6d1781f112f7bc419b0f5109",
+      "source_canonical_sha256": "596e1e73110bfbd33439c91736c68103ffabe0bc337f4cda31974fc27794f736",
+      "candidate_sha256": "46acbeaf84259b9d1fcaee3e9e349b90858916304dd1964ce40461ed25ed593f",
+      "candidate_canonical_sha256": "fd0d89323ceb8b614bbeb7d35731c179e831c5e3601e8677274c7f36dc2e2199",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 30357,
+        "CCX": 213,
+        "X": 31,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 22837,
+        "CCX": 213,
+        "X": 31,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 7158,
+          "pairs": 3579,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 294,
+          "pairs": 147,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 282,
+      "affine_blocks_improved": 13,
+      "seconds": 3.3372354469975107
+    },
+    {
+      "batch": 7,
+      "source_sha256": "fccbd626570dbce081d62032b98d0b3bef2a860e803fa4ce9e7530f1c3cacd71",
+      "source_canonical_sha256": "572d65be5ffa85e4da7b753a2f2d7f2e3e94487ac13b53641b872440187a63f0",
+      "candidate_sha256": "f5992e61c9f29efd5f0274a5270d9b2950ebf366678205bce8d2f8f0618f76c7",
+      "candidate_canonical_sha256": "5154136701c95df1851736c635abd4459ef1c7701ee099ba3b4023b11c8cf298",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 42511,
+        "CCX": 240,
+        "X": 202,
+        "HMR": 144,
+        "CZ": 5741,
+        "Z": 4652
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 33747,
+        "CCX": 240,
+        "X": 134,
+        "HMR": 144,
+        "CZ": 5741,
+        "Z": 4652
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 6672,
+          "pairs": 3336,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 184,
+          "pairs": 92,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 385,
+      "affine_blocks_improved": 113,
+      "seconds": 4.952881735996925
+    },
+    {
+      "batch": 8,
+      "source_sha256": "d9b184e454b7e80dde499de5f526a6505819cc819bc1cc2fdc3c6f2813287595",
+      "source_canonical_sha256": "9c3857a055f8efe8b33ad779e25d8919b07614d70c58aa70280e9597edffcf41",
+      "candidate_sha256": "ed195be5450a8cbeee8febad4af7a88d40cadcff1701c4f2aae7f53cd064ad63",
+      "candidate_canonical_sha256": "ce6624475b2f3c941a7a2ba31fa7212ba914ba633a0a92a2a63db0edc4229be7",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 29612,
+        "CCX": 205,
+        "X": 277,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 22296,
+        "CCX": 205,
+        "X": 217,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 7254,
+          "pairs": 3627,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 110,
+          "pairs": 55,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 278,
+      "affine_blocks_improved": 8,
+      "seconds": 3.608888818002015
+    },
+    {
+      "batch": 9,
+      "source_sha256": "c19dcdeb1284cb00fa7b3f38efd8ff87d1f1f4ecbc03f688c98740221d8ff7fe",
+      "source_canonical_sha256": "5b64143769bd953d1c7d6f53a9858c5374a4cd4289ab8c584a233ed5ece0d117",
+      "candidate_sha256": "26a48b1f0ec7039d672cf20a6f4b296da41bd195a5ef32fca20913b7e42d1882",
+      "candidate_canonical_sha256": "d69a135d57f536c4dc5eb9096aa1a15bd4ec7e3da2147beb0dc90d56f4a702f8",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 31084,
+        "CCX": 212,
+        "X": 44,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 23114,
+        "CCX": 212,
+        "X": 36,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 7794,
+          "pairs": 3897,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 148,
+          "pairs": 74,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 283,
+      "affine_blocks_improved": 22,
+      "seconds": 3.271280991000822
+    },
+    {
+      "batch": 10,
+      "source_sha256": "e779ca18acaf2c7e00853d2957f3d8284d6f89ecf4a38b8f0e0740a1d1a5d56a",
+      "source_canonical_sha256": "cb0f8642ae98942608990374d1218f541d07bc1ab401109b0a479c831a5438ee",
+      "candidate_sha256": "2711fa47e4607cbbfc7e90fd7b25b39cde5d3fa398e9d03354d7119f92b4a03e",
+      "candidate_canonical_sha256": "8e86fd0a8f0d61fa0a814ddf0541b85dcfc9684820d37a9ad57d8d88591f5922",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 31187,
+        "CCX": 212,
+        "X": 28,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 22724,
+        "CCX": 212,
+        "X": 28,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 8162,
+          "pairs": 4081,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 204,
+          "pairs": 102,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 285,
+      "affine_blocks_improved": 14,
+      "seconds": 3.446813413997006
+    },
+    {
+      "batch": 11,
+      "source_sha256": "a3e64e5547c79c48e11b26757a2361cff4a05c23a491bcbd6a5aa8bc2582f2ae",
+      "source_canonical_sha256": "96cc3abbcc886fb72601f3ff32bd1c727c168b8fa686c2506e21692d66d19e8a",
+      "candidate_sha256": "374503407ee4187c2b28f53f4d66450e6852c48ec7d2739809a641cb1f7c70b4",
+      "candidate_canonical_sha256": "ff79a5e005a28413921df0d43651c03cca3e6245369ad69a6e2cc4b87c6d3080",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 42510,
+        "CCX": 240,
+        "X": 175,
+        "HMR": 144,
+        "CZ": 5837,
+        "Z": 4685
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 33892,
+        "CCX": 240,
+        "X": 139,
+        "HMR": 144,
+        "CZ": 5837,
+        "Z": 4685
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 6836,
+          "pairs": 3418,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 238,
+          "pairs": 119,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 385,
+      "affine_blocks_improved": 113,
+      "seconds": 5.067914708997705
+    },
+    {
+      "batch": 12,
+      "source_sha256": "edf8ba4028da728179528ddac5c84823d223f7304069fdad6c07a8eef9138061",
+      "source_canonical_sha256": "b69e1d2b9cb33223e0ea26fffa86cc9b0cb249f87bc8a1d9fed08f064a14b3b2",
+      "candidate_sha256": "de8dd1eb95e2a52190769ce0ce535fe4b8d59f7522b5e5aa523f0f4d79797874",
+      "candidate_canonical_sha256": "fd7d57b8b12f03379446f511003074da36abce80f9706d43cf6f387fbc523f3c",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 30376,
+        "CCX": 209,
+        "X": 30,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 22566,
+        "CCX": 209,
+        "X": 30,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 7602,
+          "pairs": 3801,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 186,
+          "pairs": 93,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 282,
+      "affine_blocks_improved": 12,
+      "seconds": 3.2112545359996147
+    },
+    {
+      "batch": 13,
+      "source_sha256": "7d66ccb79fae746629c432ba4de9bd54161ac68019f26717c2223cde97525aa9",
+      "source_canonical_sha256": "d66f02eca5e311aa0fa0d112f5e90873c9f926d07f95ad0cbd50aaa725da93f3",
+      "candidate_sha256": "3bb17217976dd5d031d2a60d3c2a82225920a9ad156a7b13e151376952d8b726",
+      "candidate_canonical_sha256": "9bf99a69080d7e83573783fdf78b27862f3043a06c66685fbfe392dcc92de392",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 29911,
+        "CCX": 206,
+        "X": 27,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 22204,
+        "CCX": 206,
+        "X": 25,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 7512,
+          "pairs": 3756,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 108,
+          "pairs": 54,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 279,
+      "affine_blocks_improved": 11,
+      "seconds": 3.390298251004424
+    },
+    {
+      "batch": 14,
+      "source_sha256": "a3310559e88ed16e7a88fc7241b35342276b9603731d7ed2694034f58729b301",
+      "source_canonical_sha256": "951e15125cd5a4a0434c88260d91ebaa958e782644a1c53d2dd9216a89331a0e",
+      "candidate_sha256": "ea7c84502f7b9f7d950bb7ab17916237eebc316c95178cd9f50e522672646b6d",
+      "candidate_canonical_sha256": "82eea7f377867e31659bf60f0970cfb4c9b5bec132000d61ee683fa6396ae922",
+      "before": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 28762,
+        "CCX": 205,
+        "X": 26,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "after": {
+        "APPEND_TO_REGISTER": 46,
+        "REGISTER": 6,
+        "CX": 21358,
+        "CCX": 205,
+        "X": 28,
+        "HMR": 82,
+        "CZ": 82
+      },
+      "cancellation_proofs": [
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 7210,
+          "pairs": 3605,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        },
+        {
+          "status": "PASS_UNIVERSAL_CANCELLATION_TRANSCRIPT",
+          "cancelled_gates": 160,
+          "pairs": 80,
+          "scope": "Operator/instrument equality for all inputs, including entangled inputs; supported gate semantics"
+        }
+      ],
+      "affine_blocks_checked": 278,
+      "affine_blocks_improved": 7,
+      "seconds": 3.282636472999002
+    }
+  ]
+}

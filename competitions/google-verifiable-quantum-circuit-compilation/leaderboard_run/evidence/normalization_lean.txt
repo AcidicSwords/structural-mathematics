@@ -1,0 +1,7 @@
+QuantumCompetition.DFTHC.effective_normalization_floor {n b m : ℕ} (base floor : ℝ) (e : Fin n → ℝ)
+  (w : Fin m → Fin b → ℝ) (offset : Fin m → ℝ) (hbase : 0 < base) (hfloor : 0 ≤ floor)
+  (accepted : floor < QuantumCompetition.DFTHC.gap base e offset) :
+  √(floor * base) <
+    √(QuantumCompetition.DFTHC.gap base e offset *
+        (2 * QuantumCompetition.DFTHC.normalization e w offset - QuantumCompetition.DFTHC.gap base e offset))
+'QuantumCompetition.DFTHC.effective_normalization_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

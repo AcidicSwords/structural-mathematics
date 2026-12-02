@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "scope": "Isolated competition application. Core contract IDs and ledgers are unchanged. Python source binding and circuit checks are separate from these universal lemmas.",
+  "source_sha256": "96ed47da15e97602c5fb830233399633b5a575021ae4e4aefadbe42a957d00ef",
+  "declarations_replayed": 13,
+  "theorem_count": 9,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "records": [
+    {
+      "id": "VQCC.LS.01",
+      "declaration": "LatentCompilation.cost_expansion",
+      "statement": "For any finite real matrix A, sum_c (sum_i |A_ic|)^2 = sum_i,j,c |A_ic A_jc|.",
+      "hypotheses": [
+        "Finite row and column types; real entries."
+      ],
+      "dependencies": [],
+      "protected_conclusion": "Exact expansion of the objective, with all cross terms retained.",
+      "source": "LatentCompilation.lean",
+      "proof_range": {
+        "start": 29,
+        "end": 42
+      },
+      "status": "COMPILED_AXIOM_AUDITED_FRESH_KERNEL_REPLAYED",
+      "positive_application": "All nine actual source blocks are checked with exact dyadic arithmetic.",
+      "breaker_or_scope_boundary": "Omitting off-diagonal terms fails for a single column with two nonzero entries.",
+      "implementation_routes": [
+        "gauge/covariance_floor.py"
+      ],
+      "evidence": [
+        "formal_evidence/axioms_and_kernel.log",
+        "formal_evidence/result.json"
+      ],
+      "novelty": "Elementary mathematical bridge; no new general theorem claimed."
+    },
+    {
+      "id": "VQCC.LS.02",
+      "declaration": "LatentCompilation.covariance_floor",
+      "statement": "For any finite real matrix A, sum_i,j |(AA^T)_ij| <= sum_c (sum_i |A_ic|)^2.",
+      "hypotheses": [
+        "Finite row and column types; real entries; gram and costFour as defined."
+      ],
+      "dependencies": [
+        "LatentCompilation.cost_expansion"
+      ],
+      "protected_conclusion": "Exact global lower bound depending only on covariance.",
+      "source": "LatentCompilation.lean",
+      "proof_range": {
+        "start": 45,
+        "end": 52
+      },
+      "status": "COMPILED_AXIOM_AUDITED_FRESH_KERNEL_REPLAYED",
+      "positive_application": "All nine actual coefficient blocks satisfy the exact bound.",
+      "breaker_or_scope_boundary": "An arbitrary matrix claimed as the covariance does not satisfy the theorem; the actual AA^T binding is required.",
+      "implementation_routes": [
+        "gauge/covariance_floor.py"
+      ],
+      "evidence": [
+        "formal_evidence/axioms_and_kernel.log",
+        "formal_evidence/result.json"
+      ],
+      "novelty": "Elementary mathematical bridge; no new general theorem claimed."
+    },
+    {
+      "id": "VQCC.LS.03",
+      "declaration": "LatentCompilation.global_optimum_of_attainment",
+      "statement": "If gram(B)=gram(A) and costFour(A)=floorFour(gram(A)), then costFour(A)<=costFour(B), allowing different finite column types.",
+      "hypotheses": [
+        "The same finite row type; arbitrary finite column types C and D; real entries; exact covariance equality; exact attainment."
+      ],
+      "dependencies": [
+        "LatentCompilation.covariance_floor"
+      ],
+      "protected_conclusion": "Global optimality within the exact fixed-covariance domain, including arbitrary finite column counts.",
+      "source": "LatentCompilation.lean",
+      "proof_range": {
+        "start": 56,
+        "end": 60
+      },
+      "status": "COMPILED_AXIOM_AUDITED_FRESH_KERNEL_REPLAYED",
+      "positive_application": "Actual source group 2 attains the bound exactly.",
+      "breaker_or_scope_boundary": "Without covariance equality B=0 beats a nonzero A; without attainment the bound does not establish A is optimal.",
+      "implementation_routes": [
+        "gauge/covariance_floor.py"
+      ],
+      "evidence": [
+        "formal_evidence/axioms_and_kernel.log",
+        "formal_evidence/result.json"
+      ],
+      "novelty": "Elementary mathematical bridge; no new general theorem claimed."
+    },
+    {
+      "id": "VQCC.LS.04",
+      "declaration": "LatentCompilation.improvement_le_gap",
+      "statement": "If gram(B)=gram(A), then costFour(A)-costFour(B)<=costFour(A)-floorFour(gram(A)).",
+      "hypotheses": [
+        "Finite real matrices with a common row type and exactly equal covariance."
+      ],
+      "dependencies": [
+        "LatentCompilation.covariance_floor"
+      ],
+      "protected_conclusion": "A global upper bound on any improvement in the declared domain.",
+      "source": "LatentCompilation.lean",
+      "proof_range": {
+        "start": 63,
+        "end": 68
+      },
+      "status": "COMPILED_AXIOM_AUDITED_FRESH_KERNEL_REPLAYED",
+      "positive_application": "The exact actual-source gap bounds two-body normalization improvement by 0.007139943757617424 percent.",
+      "breaker_or_scope_boundary": "Refits changing covariance or the objective are outside the statement.",
+      "implementation_routes": [
+        "gauge/covariance_floor.py"
+      ],
+      "evidence": [
+        "formal_evidence/axioms_and_kernel.log",
+        "formal_evidence/result.json"
+      ],
+      "novelty": "Elementary mathematical bridge; no new general theorem claimed."
+    },
+    {
+      "id": "VQCC.LS.05",
+      "declaration": "LatentCompilation.attains_of_no_cancellation",
+      "statement": "If every row pair obeys |sum_c A_ic A_jc|=sum_c |A_ic A_jc|, then costFour(A)=floorFour(gram(A)).",
+      "hypotheses": [
+        "Finite real matrix; the stated equality for every ordered row pair."
+      ],
+      "dependencies": [
+        "LatentCompilation.cost_expansion"
+      ],
+      "protected_conclusion": "A finite no-cancellation certificate for attainment.",
+      "source": "LatentCompilation.lean",
+      "proof_range": {
+        "start": 72,
+        "end": 77
+      },
+      "status": "COMPILED_AXIOM_AUDITED_FRESH_KERNEL_REPLAYED",
+      "positive_application": "Actual group 2 has zero cancellation mass.",
+      "breaker_or_scope_boundary": "The rows (1,1) and (1,-1) have cancellation; their costFour is 8 but floorFour is 4.",
+      "implementation_routes": [
+        "gauge/covariance_floor.py"
+      ],
+      "evidence": [
+        "formal_evidence/axioms_and_kernel.log",
+        "formal_evidence/result.json"
+      ],
+      "novelty": "Elementary mathematical bridge; no new general theorem claimed."
+    },
+    {
+      "id": "VQCC.LS.06",
+      "declaration": "LatentCompilation.vanishing_antitone",
+      "statement": "If S is a subset of T, every K-valued function vanishing on T vanishes on S.",
+      "hypotheses": [
+        "Arbitrary state type X; semiring K; exact set inclusion S subset T."
+      ],
+      "dependencies": [],
+      "protected_conclusion": "Order-reversing relation between possible states and vanishing constraints.",
+      "source": "LatentCompilation.lean",
+      "proof_range": {
+        "start": 90,
+        "end": 93
+      },
+      "status": "COMPILED_AXIOM_AUDITED_FRESH_KERNEL_REPLAYED",
+      "positive_application": "Reachable Boolean state sets license extra exact equations.",
+      "breaker_or_scope_boundary": "This inclusion supplies no probability measure or universal reciprocal-probability law.",
+      "implementation_routes": [
+        "invsqrt/check_record_branch_witnesses.py"
+      ],
+      "evidence": [
+        "formal_evidence/axioms_and_kernel.log",
+        "formal_evidence/result.json"
+      ],
+      "novelty": "Elementary mathematical bridge; no new general theorem claimed."
+    },
+    {
+      "id": "VQCC.LS.07",
+      "declaration": "LatentCompilation.equality_on_reachable_span",
+      "statement": "Two K-linear maps agreeing on every vector in S agree on Submodule.span K S.",
+      "hypotheses": [
+        "Semiring K; K-modules V,W; both maps linear; exact equality on every generator, including phase when these are state amplitudes."
+      ],
+      "dependencies": [],
+      "protected_conclusion": "Coherent extension of exact basis-state map equality.",
+      "source": "LatentCompilation.lean",
+      "proof_range": {
+        "start": 97,
+        "end": 105
+      },
+      "status": "COMPILED_AXIOM_AUDITED_FRESH_KERNEL_REPLAYED",
+      "positive_application": "The component audit checks phases, restored inputs and clean workspace before applying linear extension.",
+      "breaker_or_scope_boundary": "Identity and Z agree on classical basis output labels but differ on coherent superpositions; equality of labels or probabilities is insufficient.",
+      "implementation_routes": [
+        "independent/check_phase_adapter.py",
+        "dqi/phase32.py"
+      ],
+      "evidence": [
+        "formal_evidence/axioms_and_kernel.log",
+        "formal_evidence/result.json"
+      ],
+      "novelty": "Elementary mathematical bridge; no new general theorem claimed."
+    },
+    {
+      "id": "VQCC.LS.08",
+      "declaration": "LatentCompilation.receiver_ignores_exceptional_fiber",
+      "statement": "For n:X->Y, f,g:Y->V and input-dependent linear receiver A_x:V->W, if f=g off E and A_x=0 whenever n(x) is in E, then A_x(f(n(x)))=A_x(g(n(x))) for every x.",
+      "hypotheses": [
+        "K-modules; linear receiver for every x; exact agreement off the exceptional set; receiver is the zero map on every exceptional input."
+      ],
+      "dependencies": [],
+      "protected_conclusion": "A changed intermediate function is safe behind the actual exceptional-fiber annihilator.",
+      "source": "LatentCompilation.lean",
+      "proof_range": {
+        "start": 110,
+        "end": 119
+      },
+      "status": "COMPILED_AXIOM_AUDITED_FRESH_KERNEL_REPLAYED",
+      "positive_application": "The actual GF64 inverse differs by the element encoded as 53 only at norm zero; the GF4096 multiplication receiver is zero there.",
+      "breaker_or_scope_boundary": "If the receiver is identity at an exceptional input, changing f there changes the output. Measurement cleanup is a separate required consumer.",
+      "implementation_routes": [
+        "independent/check_phase_adapter.py",
+        "dqi/phase32.py"
+      ],
+      "evidence": [
+        "formal_evidence/axioms_and_kernel.log",
+        "formal_evidence/result.json"
+      ],
+      "novelty": "Elementary mathematical bridge; no new general theorem claimed."
+    },
+    {
+      "id": "VQCC.LS.09",
+      "declaration": "LatentCompilation.zero_fiber_scaling",
+      "statement": "If scalar functions f,g agree at every nonzero scalar and n(x)=0 implies x=0, then f(n(x))*x=g(n(x))*x, using module scalar multiplication.",
+      "hypotheses": [
+        "Semiring K and K-module V; exact off-zero agreement; n has trivial zero fiber."
+      ],
+      "dependencies": [],
+      "protected_conclusion": "The norm-zero scalar completion freedom.",
+      "source": "LatentCompilation.lean",
+      "proof_range": {
+        "start": 123,
+        "end": 131
+      },
+      "status": "COMPILED_AXIOM_AUDITED_FRESH_KERNEL_REPLAYED",
+      "positive_application": "All 4096 actual field inputs have norm-zero preimage exactly {0}.",
+      "breaker_or_scope_boundary": "If n maps a nonzero vector to zero, different scalar values at zero can produce different outputs.",
+      "implementation_routes": [
+        "independent/check_phase_adapter.py",
+        "dqi/phase32.py"
+      ],
+      "evidence": [
+        "formal_evidence/axioms_and_kernel.log",
+        "formal_evidence/result.json"
+      ],
+      "novelty": "Elementary mathematical bridge; no new general theorem claimed."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "status": "PASS_INDEPENDENT_OPERATOR_KRAUS_AUDIT",
+  "optimizer_sha256": "7f5f8049608e96a6f84ef9a61d186d2a2a752c8e53d90f2ab2299b55b84b4433",
+  "audit_sha256": "d7d9df7bebf81af97613423742871289675ebcd36a489911e0d30425e0caa91a",
+  "accepted_commutation_descriptors": 1093,
+  "operator_or_kraus_checks": 1469,
+  "adaptive_fixture_kraus_branches": 80,
+  "fixtures": [
+    {
+      "case": "adjacent_x",
+      "cancelled_gates": 2
+    },
+    {
+      "case": "same_target_xors",
+      "cancelled_gates": 2
+    },
+    {
+      "case": "diagonal_on_control",
+      "cancelled_gates": 2
+    },
+    {
+      "case": "diagonal_target_barrier",
+      "cancelled_gates": 0
+    },
+    {
+      "case": "noncommuting_chain_barrier",
+      "cancelled_gates": 0
+    },
+    {
+      "case": "disjoint_hmr_with_record_phase",
+      "cancelled_gates": 2
+    },
+    {
+      "case": "overlapping_hmr_barrier",
+      "cancelled_gates": 0
+    },
+    {
+      "case": "disjoint_reset",
+      "cancelled_gates": 2
+    },
+    {
+      "case": "conditional_measurement_barrier",
+      "cancelled_gates": 0
+    },
+    {
+      "case": "outer_condition_snapshot",
+      "cancelled_gates": 2
+    },
+    {
+      "case": "global_classical_phase",
+      "cancelled_gates": 2
+    },
+    {
+      "case": "nested_transcript",
+      "cancelled_gates": 4
+    },
+    {
+      "case": "classical_mutation_barrier",
+      "cancelled_gates": 0
+    },
+    {
+      "case": "metadata_crossing",
+      "cancelled_gates": 2
+    }
+  ],
+  "tampered_transcripts_refused": 7,
+  "matrix_tolerance": 1e-12,
+  "scope": "All accepted small-support rewrite patterns plus adaptive/reset/measurement fixtures, compared as operators and individual padded Kraus branches. Exact disjoint-support and target-preservation laws justify all dimensions. Does not independently rerun the full chemistry verifier or establish a Toffoli-score gain.",
+  "interface_boundary": "Production main canonicalizes inputs with Kickmix; standalone describe/verify assumes valid canonical instructions unless separately validated.",
+  "transcript_boundary": "left/right indices and candidate bytes are verified independently; the descriptive gate/crossed metadata is not needed or trusted."
+}

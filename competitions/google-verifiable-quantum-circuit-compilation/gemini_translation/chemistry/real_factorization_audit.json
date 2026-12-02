@@ -1,0 +1,161 @@
+{
+  "status": "PASS_ACTUAL_FACTOR_ARTIFACT_AUDIT",
+  "source_npz_sha256": "33cf4f887c305dd999c2c878fe0492ee89110f7a9b6b41f6ffd602600c971aec",
+  "script_sha256": "578b57935e5e475c859ae4b33a21cb1addf6474191d7613c84c804bc75b695d1",
+  "covariance_certificate_sha256": "aa488f4b0f7623f9e54bbd327336a522ef7b6e9bd722027865deae6c49085540",
+  "numpy_version": "2.5.5",
+  "schema": {
+    "R": 9,
+    "B": 127,
+    "C": 46,
+    "N": 76,
+    "distinct_vector_addresses": 1219,
+    "two_body_square_count": 414,
+    "angle_bits": 7,
+    "U_shape": [
+      9,
+      127,
+      76
+    ],
+    "W_shape": [
+      9,
+      127,
+      46
+    ]
+  },
+  "decoded_vectors": {
+    "max_unit_norm_error": 6.661338147750939e-16,
+    "stored_vs_decoded_max_difference": 0.004278243820592277,
+    "stored_U_is_not_verifier_U": true
+  },
+  "gram": {
+    "shape": [
+      414,
+      414
+    ],
+    "independent_contraction_max_difference": 4.996003610813204e-16,
+    "smallest_eigenvalue_diagnostic": 0.00011900973735716961,
+    "largest_eigenvalue_diagnostic": 0.7088920101566148,
+    "eigenvalues_are_not_exact_rank_certificate": true,
+    "wall_seconds_diagnostic": 0.5226860589973512,
+    "all_current_square_factors_used": true,
+    "materialized_square_vectors_bytes": 19130112,
+    "gram_bytes": 1371168,
+    "hypothetical_explicit_symmetric_design_bytes": 14182649712
+  },
+  "caratheodory": {
+    "Sym_N_dimension": 2926,
+    "Sym_Sym_N_dimension": 4282201,
+    "conical_support_upper_bound": 414,
+    "guaranteed_deleted_squares": 0,
+    "address_warning": "Deleting a square copy changes RC, not the N+RB angle-address count by itself."
+  },
+  "covariance_audit": {
+    "source_status": "EXACT_COVARIANCE_EQUAL",
+    "signed_permutation_status": "EXACT_COVARIANCE_EQUAL",
+    "non_gauge_edit_detected": "EXACT_DYADIC_PERTURBATION_BOUND",
+    "non_gauge_two_body_bound": {
+      "numerator": "12501713321685037205606722091187937604854871",
+      "denominator": "2854495385411919762116571938898990272765493248",
+      "float_diagnostic": 0.004379657919776588
+    },
+    "independent_fraction_entry_checks": 16384,
+    "type_shape_refusals": [
+      {
+        "case": "float32",
+        "reason": "Exact coefficient inputs must be real IEEE binary64 arrays"
+      },
+      {
+        "case": "longdouble",
+        "reason": "Exact coefficient inputs must be real IEEE binary64 arrays"
+      },
+      {
+        "case": "complex128",
+        "reason": "Exact coefficient inputs must be real IEEE binary64 arrays"
+      },
+      {
+        "case": "int64",
+        "reason": "Exact coefficient inputs must be real IEEE binary64 arrays"
+      },
+      {
+        "case": "wrong_rank",
+        "reason": "W must be rank three and H2_I must be rank two"
+      },
+      {
+        "case": "protected_dtype",
+        "reason": "Protected field changed: tree_edges"
+      }
+    ],
+    "protected_angle_edit_refusal": "Protected field changed: angle_words"
+  },
+  "breakers": {
+    "rayleigh": {
+      "W": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "projected_W": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "tensor_trace_deficit": 2,
+      "negative_witness": [
+        2,
+        -1,
+        -1,
+        0
+      ],
+      "negative_quadratic_form": -4,
+      "positive_witness": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "positive_quadratic_form": 1,
+      "conclusion": "A positive trace deficit does not imply positive-semidefinite tensor deficit."
+    },
+    "nnls": {
+      "A": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "target": [
+        1,
+        1
+      ],
+      "weights": [
+        1,
+        1
+      ],
+      "mu": 1,
+      "unique_optimum": [
+        "1/3",
+        "1/3"
+      ],
+      "conclusion": "The positive weight-squared penalty need not delete any nonzero coefficient."
+    }
+  },
+  "official_verifier_ran": false,
+  "scored_candidate_emitted": false,
+  "raw_integrals_available": false,
+  "scope": "Independent schema, exact coefficient covariance, and actual tensor contraction audit; no NNLS improvement or leaderboard claim."
+}

@@ -1,0 +1,36 @@
+{
+  "status": "PASS_RELOCATED_REGENERATION_AND_FULL_CERTIFICATE",
+  "command": "python prune_false_guards.py ../reference_inputs/invsqrt.kmb --output-prefix evidence/relocated_cleanup",
+  "working_directory_relative_to_package": "phase",
+  "default_runtime_resolution_without_environment_overrides": true,
+  "frozen_verifier_relative_to_package": "../contextual_compilation",
+  "trace_module_relative_to_package": "math/record_trace.py",
+  "source_circuit_sha256": "4c903fac94428b7f3c6754b6867766ea5c3452c20a5a649815bc8b0494ea4e09",
+  "accepted_circuit_sha256": "a0e515a0c407ee16a6138b18d79d415cf47b1cad6fcf3e6a7b8816a94184bed7",
+  "regenerated_bytes_equal_accepted": true,
+  "full_certificate_receipt": "phase/evidence/relocated_cleanup.json",
+  "full_certificate_receipt_sha256": "ca54e3e9aace7aea3afeb38cfcafd23298c7cfeb1e5ec3034af0c40004cd4f19",
+  "input_count": 3133452,
+  "record_space": "2^1560 padded raw outcome assignments",
+  "composite_certificate_seconds": 11.485916511999676,
+  "including_exact_gate_cost_seconds": 13.718005643997458,
+  "expected_gate_counts_before_equal_after": true,
+  "official_verifier": false,
+  "dependencies": {
+    "phase/phase_runtime.py": "79ae28881551b25fbff1d18a7b6ba4b283dda1ffac1ec6ed7286e039fdc23da9",
+    "phase/prune_false_guards.py": "b3e44e4e882a5959b7091f5eca99011de55e4c1a8f6c77acce256b242150fb31",
+    "phase/exact_record_gate_cost.py": "0d621ef38d99c9026a87f9e26dc8f5ca2e1156ed4ce28948ebd004a3dc768b7a",
+    "math/record_trace.py": "ee5058fb631278ad7b65a916286e15520960a72ae9625e81a6500c80376c7042",
+    "../contextual_compilation/certify_invsqrt.py": "b54f5c2dc6526f71a28111592d97dfb64eda0cec31e83abb678a929be619af6f",
+    "../contextual_compilation/math_bridge/check_record_polynomials.py": "5a1a9e19ba55cbd50726d7226696f720f6bbf18288202e3da5d3d218507b9567",
+    "../contextual_compilation/math_bridge/check_all_branches.py": "4131658c2b35fca309769012ebd9ea11e7deb9bfbdb70f75287b61d6e856350d",
+    "../contextual_compilation/invsqrt/check_exact_phase.py": "8df2846fe7c2e8a44e3744d14cc622d792497e47c9c48a8653aa993b1d68cbaf",
+    "../contextual_compilation/invsqrt/macro_certificates.py": "bed915023d50e2f251bbd99c51e1cd6ccee39465b8bcba11f9d6a1c1df6fa8ea"
+  },
+  "retained_circuit": "outputs/invsqrt_dead_guard_cleanup.kmb",
+  "omitted_duplicate_exports": [
+    "phase/evidence/relocated_cleanup.kmb",
+    "phase/evidence/relocated_cleanup.kmx"
+  ],
+  "scope": "Reproduction and source bindings of the accepted inactive-instruction cleanup. No quantum-resource or official-score improvement."
+}

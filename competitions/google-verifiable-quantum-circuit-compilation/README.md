@@ -1,6 +1,8 @@
 # Google Quantum AI – Verifiable Quantum Circuit Compilation
 
-This page describes the event and its original proof plan on `main`. Draft PR #5 carries the v6 portfolio and exact decoder counterexamples. Draft PR #6 adds an observer-phase compiler on top of that portfolio. Check the branch handoffs before choosing the next circuit. [Observer compiler, PR #6](https://github.com/AcidicSwords/structural-mathematics/pull/6) · [Portfolio handoff](https://github.com/AcidicSwords/structural-mathematics/blob/research/quantum-contextual-compilation/competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run/HANDOFF.md) · [Draft PR #5](https://github.com/AcidicSwords/structural-mathematics/pull/5) · [Competition](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation)
+**Project handoff, 2 December 2026.** The rebuilt v6 ZIP scores **33.6226806492 locally**. Entangled Team led Kaggle at **35.16799** at 18:18 UTC. The submission slot is reserved. The handoff contains the exact rebuild, component prices, sparse-input counterexamples and a measured boundary in the 900-qubit decoder for the next compiler experiment. [Start with the handoff](leaderboard_run/HANDOFF.md) · [Organizer receipts and ZIP hashes](leaderboard_run/evidence/priced_portfolio_v6.json) · [Competition](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation)
+
+The branch also includes two independently verified DQI constructions. A change of polynomial representative saves 252 unconditional Toffolis in a monic post-deflation circuit. The published inverse-phase adapter changes a norm-zero intermediate and saves 76 static Toffolis in the complete source-available 897-qubit decoder. The host inventory contains the sample circuits and all three official verifiers. [Root-coordinate proof and measurements](leaderboard_run/DQI_QUOTIENT.md) · [Inverse-phase adapter and covariance formalization](latent_structure/README.md) · [Project roadmap](../../GOAL.md)
 
 Entry and team mergers close **13 January 2027 at 23:59 UTC**. Final submissions close **20 January 2027 at 23:59 UTC**.
 A team may submit five times per day and select up to two final submissions. Download the host files to this workspace's ignored `data/` directory. [Timeline](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/overview/timeline) · [Rules](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/rules)
@@ -38,3 +40,67 @@ the sign $(-1)^{c\cdot\mathrm{bin}(e)}$ in the host’s bit order. [Host paper, 
    Test a changed phase bit and a dirty scratch wire. [Kickmix circuit semantics](https://github.com/quantumlib/Qualtran/blob/main/docs/kickmix/kickmix_format.md)
 3. **Measure the change.** Replay the official sample, then replace only its DQI circuit. Compare costs under identical local settings.
    Record the circuit digest, verifier version, local salt, shots, failure bound, qubits and Toffolis. Link a leaderboard result when Kaggle evaluates the archive.
+
+## Contextual compilation research
+
+The newest [latent-structure package](latent_structure/README.md) delivers
+**34→32 and 64→62 Toffoli-like inverse-phase components**, with unchanged
+quantum widths and exact complete-input, all-record verification. An internal
+inverse changes at norm zero; its actual receiver annihilates that discrepancy,
+and the modified measurement cleanup preserves the full phase contract. The
+complete older 897Q source build saves **76 static Toffolis**, while adding
+9,318 instructions. This is a small whole-decoder improvement and has not been
+applied to the current 900Q submission or officially scored.
+
+The same package proves a global fixed-covariance chemistry normalization
+floor, with at most **0.00714%** remaining two-body reduction in that domain;
+one source group attains the floor exactly. It supplies exact restrictions on
+the existing loader caches and inverse local rewrites, nine general application
+theorems freshly checked in Lean, and an independent component audit. The
+[shared handoff](latent_structure/HANDOFF.md) records source pins, ready
+interfaces, and the first unresolved current-decoder integration step.
+
+The [Gemini proposal translation](gemini_translation/README.md) checks the
+supplied theoretical ideas against those same current artifacts. It verifies
+the field-tower and double-trace identities on all 16,777,216 field pairs,
+corrects the inverse bias and relative-minimax formulas, and adds exact
+source-specific obstructions: all 33 current inverse rotation sites resist
+deletion or Clifford/T replacement within their fixed observation language;
+all 34 individual nonlinear-gate deletions fail in the retained DQI component's
+tested free-phase language; and all 9,315 single column-pair chemistry rotations
+have at most 2^-40 normalization gain. Its coefficient-covariance checker and
+seven-bit loader-context audit support the next representation changes.
+These are restricted certificates and implementation tools, not a new
+accepted submission or leaderboard improvement. The
+[new handoff](gemini_translation/HANDOFF.md) identifies the exact open scope.
+
+The latest [current-circuit work](structure_transport/README.md) starts from the
+two supplied high-scoring notebook exports and their actual public assets. Its
+chemistry compiler removes **117,341 CNOTs (22.7777%)** from the 15 current
+loaders, with universal rewrite checks and an independently measured **1.2133x**
+local simulator execution speedup. An exact cleanup of the current 36-qubit
+inverse removes 707 unreachable instructions. Both changes preserve the
+score-relevant resources; no higher leaderboard score is claimed. The
+[shared-agent handoff](structure_transport/HANDOFF.md) includes ready component
+artifacts, source hashes, source-bound failed phase searches, a temporal Z4
+phase module, and a command for the agent with host data to run the official
+source/candidate comparisons.
+
+The [research handoff](contextual_compilation/HANDOFF.md) supplies executable
+translations of the repo's observation and context principles, a source-bound
+44-qubit public inverse-square-root reference, exact all-measurement-record
+verification, an independently audited exact phase pass, DQI field/mask
+certificates, and retained impossibility witnesses for tested rewrite families.
+The [research overview](contextual_compilation/README.md) gives reproduction
+commands and the precise scope of every result.
+
+On the same actual circuit and full input domain, the complete new verification
+pipeline took 7.48 seconds versus 27.31 seconds for the previous complete
+pipeline in a sequential paired run (3.65x). This is a local verification gain;
+no new quantum leaderboard score is claimed. Matching the current leader
+remains the competitive target. Use the already downloaded host data and
+verifiers to establish the current team/leader component costs before the next
+joint arithmetic-truncation and phase-resynthesis experiment. The proposed
+syndrome-uniqueness theorem remains a separate unfinished formalization; the
+new isolated application lemmas establish the receiver and covariance results
+described above.

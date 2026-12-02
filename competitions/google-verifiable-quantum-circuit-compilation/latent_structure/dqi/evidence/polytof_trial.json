@@ -1,0 +1,27 @@
+{
+  "primary_paper": "https://arxiv.org/html/2602.15285v2",
+  "tool_repository": "https://github.com/ZIB-IOL/polytof",
+  "tool_commit": "0dcac107d15adc34dc646242d222f21ae7d32699",
+  "initial_ccz": 30,
+  "best_retained_ccz": 30,
+  "first_completed_trial": {
+    "seed": 859846281993493220,
+    "command": "bin/topp1 9002 --continue --sge -b16 --fgs --plus -f100000 -s40 -p10000 -r1000 -t2 -m100 --save --verify --log",
+    "exit_code": 0,
+    "attempts": 102,
+    "total_flips": 10000000,
+    "sge_initial": 30,
+    "sge_final": 30
+  },
+  "second_trial": {
+    "wall_limit_seconds": 90,
+    "exit_code": 124,
+    "new_lower_rank_artifact": false
+  },
+  "original_log_sha256": "d7302d61bbc7410d27892e6821dd146c691d066c9f1b9ec56235e121b6129afa",
+  "source_files_sha256": {
+    "src/cpd.cpp": "6c0ee8271c9f685067e2c0337567a02239144a9acd1bb29aa399bbeb2dc6deef",
+    "src/cpd/topp/tensor.h": "0016951a10e074834e54d7ef14ad7ae0948c6956771dd10eac0e6cea23485a14"
+  },
+  "scope": "Heuristic search only. No rank lower bound."
+}

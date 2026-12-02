@@ -1,0 +1,31 @@
+LatentCompilation.covariance_floor.{u_1, u_2} {I : Type u_1} {C : Type u_2} [Fintype I] [Fintype C] (a : I → C → ℝ) :
+  LatentCompilation.floorFour (LatentCompilation.gram a) ≤ LatentCompilation.costFour a
+LatentCompilation.global_optimum_of_attainment.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {D : Type u_3} [Fintype I]
+  [Fintype C] [Fintype D] (a : I → C → ℝ) (b : I → D → ℝ) (same : LatentCompilation.gram b = LatentCompilation.gram a)
+  (attains : LatentCompilation.costFour a = LatentCompilation.floorFour (LatentCompilation.gram a)) :
+  LatentCompilation.costFour a ≤ LatentCompilation.costFour b
+LatentCompilation.improvement_le_gap.{u_1, u_2, u_3} {I : Type u_1} {C : Type u_2} {D : Type u_3} [Fintype I]
+  [Fintype C] [Fintype D] (a : I → C → ℝ) (b : I → D → ℝ) (same : LatentCompilation.gram b = LatentCompilation.gram a) :
+  LatentCompilation.costFour a - LatentCompilation.costFour b ≤
+    LatentCompilation.costFour a - LatentCompilation.floorFour (LatentCompilation.gram a)
+LatentCompilation.equality_on_reachable_span.{u_2, u_3, u_4} {K : Type u_2} {V : Type u_3} {W : Type u_4} [Semiring K]
+  [AddCommMonoid V] [Module K V] [AddCommMonoid W] [Module K W] (f g : V →ₗ[K] W) (s : Set V)
+  (same : ∀ x ∈ s, f x = g x) (x : V) : x ∈ Submodule.span K s → f x = g x
+'LatentCompilation.cost_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatentCompilation.covariance_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatentCompilation.global_optimum_of_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatentCompilation.improvement_le_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatentCompilation.attains_of_no_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatentCompilation.vanishing_antitone' does not depend on any axioms
+'LatentCompilation.equality_on_reachable_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatentCompilation.receiver_ignores_exceptional_fiber.{u_1, u_2, u_3, u_4, u_5} {X : Type u_1} {K : Type u_2}
+  {V : Type u_3} {W : Type u_4} [Semiring K] [AddCommMonoid V] [Module K V] [AddCommMonoid W] [Module K W]
+  {Y : Type u_5} (n : X → Y) (exceptional : Set Y) (f g : Y → V) (receiver : X → V →ₗ[K] W)
+  (same : ∀ y ∉ exceptional, f y = g y) (zero : ∀ (x : X), n x ∈ exceptional → receiver x = 0) (x : X) :
+  (receiver x) (f (n x)) = (receiver x) (g (n x))
+LatentCompilation.zero_fiber_scaling.{u_2, u_3} {K : Type u_2} {V : Type u_3} [Semiring K] [AddCommMonoid V]
+  [Module K V] (n : V → K) (f g : K → K) (same : ∀ (k : K), k ≠ 0 → f k = g k) (zero : ∀ (x : V), n x = 0 → x = 0)
+  (x : V) : f (n x) • x = g (n x) • x
+'LatentCompilation.receiver_ignores_exceptional_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatentCompilation.zero_fiber_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS_FRESH_KERNEL_REPLAY: 13 latent-compilation declarations over pinned Mathlib

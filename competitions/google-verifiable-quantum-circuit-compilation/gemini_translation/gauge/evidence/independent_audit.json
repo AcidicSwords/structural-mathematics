@@ -1,0 +1,33 @@
+{
+  "status": "PASS_INDEPENDENT_GAUGE_REVIEW",
+  "audit_sha256": "d3f87161e4b2c6f3f4ecfbae5ce3531fc9c812cd9cbf507fc7ad37f44276bcfe",
+  "source_sha256": {
+    "certify_pair_gauge.py": "2764166092be2b6fc984101c41bfe03bf6b10e1693c18d0123c8a0b8b61c5f08",
+    "optimize_copy_gauge.py": "ec853abf83cbeb1bb8a33443a3bfd50327158f2f81d8e3ca6b07068e01dc09ee"
+  },
+  "retained_certificate_sha256": "341ec6ba52ec449a31e08b36f0152b7a5652200c2d141864ab2a7240a95777ef",
+  "retained_coefficient_source_sha256": "33cf4f887c305dd999c2c878fe0492ee89110f7a9b6b41f6ffd602600c971aec",
+  "explicit_exact_accept_reject_cases": 18,
+  "exact_small_pair_allowance_cases": 1875,
+  "exact_small_cases_accepted": 1547,
+  "exact_small_cases_refused": 328,
+  "rational_angles_per_case": 182,
+  "independent_dense_angle_cases": 128,
+  "grid_angles": 8193,
+  "maximum_grid_cost_minus_optimizer_cost": 0.04907725830628351,
+  "representative_refusals": [
+    "Pair x=(1,1), y=(1,-1) has gain4 at pi/4: allowance0 and allowance3 refuse; allowance4 passes.",
+    "Quadratic t^2-2t on [0,2] has nonnegative endpoints but negative interior: refuse.",
+    "Quadratic1-t^2 passes on [0,1] but refuses on [0,infinity)."
+  ],
+  "mathematical_review": [
+    "Signed column swap makes the objective pi/2-periodic; t>=0 covers a full period including infinity.",
+    "Exact sign intervals include zero entries and all coincident sign events.",
+    "Finite endpoints and any interior convex vertex exhaust quadratic minima; the half-infinite case includes asymptotic sign checks.",
+    "The dyadic allowance bounds the pair objective; division by4 gives the stated Lambda bound."
+  ],
+  "conclusion": "No implementation or scope error found. This review supports the single-pair dyadic certificate only, not a global optimum or a leaderboard result.",
+  "scope": "The retained exact continuum certificate is not re-executed here. Finite audit cases and floating grids independently check its implementation; grids are not used as a continuum proof.",
+  "numpy_version": "2.5.5",
+  "elapsed_seconds": 1.788440967000497
+}
