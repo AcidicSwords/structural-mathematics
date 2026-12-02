@@ -1,0 +1,27 @@
+{
+  "status": "INTERRUPTED_NO_HOST_VERDICT",
+  "started_at_utc": "2026-12-02T19:22:17.027067+00:00",
+  "exit_code": 137,
+  "signal_consistent_with_exit_code": "SIGKILL",
+  "max_workers": 4,
+  "requested_shots": 102400,
+  "completed_shot_count_available": false,
+  "raw_host_result_available": false,
+  "candidate_sha256": "aa5449df512d0577e1fe4e082655ed2ad73c33b60f5565c2424f0d13b557d89d",
+  "salt": "structural-mathematics-local-replay-2026-12-02",
+  "observed_memory_total_kib_after_interruption": 10206444,
+  "observed_swap_total_kib": 0,
+  "cause": "External process termination. Exit 137 and the available memory are consistent with memory pressure; a kernel OOM event was not independently available.",
+  "subsequent_attempts": [
+    {
+      "started_at_utc": "2026-12-02T19:27:54.635969+00:00",
+      "exit_code": 137,
+      "max_workers": 1,
+      "requested_shots": 102400,
+      "completed_shot_count_available": false,
+      "raw_host_result_available": false,
+      "cause": "External process termination after approximately eight minutes. No verdict or per-batch checkpoints were returned. The failure location remains unconfirmed."
+    }
+  ],
+  "recovery": "Preserve the successful pinned build and rerun only its required full 102400-shot host verification with one worker. No reduced shot count or changed sampling law."
+}

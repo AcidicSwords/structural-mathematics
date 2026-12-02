@@ -1,0 +1,287 @@
+{
+  "schema": "inverse-phase-statistic-separation/v2",
+  "certificate_kind": "exact_rational_separation_and_classical_statistic_bound",
+  "inheritance": {
+    "already_established": [
+      "full_phase_22_bit_classical_statistic_bound",
+      "adjacent_squared_margin",
+      "first_overlap_boundary"
+    ],
+    "extension_checked_here": [
+      "arbitrary_input_dependent_eighth_turn_corrections",
+      "explicit_additive_rounding_envelopes",
+      "rational_overlap_witnesses"
+    ],
+    "new_circuit_gain_claimed": false
+  },
+  "source_bindings": [
+    {
+      "role": "inherited_separation_theory",
+      "path_relative_to_competition": "contextual_compilation/phase_contract/THEORY.md",
+      "sha256": "25e95567e8b401e857cb556ead117d15da611a6ed5601ddb9c22692aa74ab1c7"
+    },
+    {
+      "role": "inherited_separation_checker",
+      "path_relative_to_competition": "contextual_compilation/phase_contract/verify_phase_separation.py",
+      "sha256": "dffc6c1eb989618828fac5794b4ff6ccc82f4d0d878d4530201c6bab99545a5a"
+    },
+    {
+      "role": "inherited_separation_receipt",
+      "path_relative_to_competition": "contextual_compilation/phase_contract/phase_separation.json",
+      "sha256": "e98a8a1dd6cdca835cf8b5e54c42e033a4ebdfa10ee6ce4f475dab8c7f3b3ab2"
+    },
+    {
+      "role": "exact_phase_checker",
+      "path_relative_to_competition": "contextual_compilation/invsqrt/check_exact_phase.py",
+      "sha256": "8df2846fe7c2e8a44e3744d14cc622d792497e47c9c48a8653aa993b1d68cbaf"
+    },
+    {
+      "role": "integer_phase_audit",
+      "path_relative_to_competition": "leaderboard_run/phase_spectrum.py",
+      "sha256": "542c6c61cb3b2aae34ac387ea6fe15b2bac01bace3ddb709e328be2fded0bb62"
+    },
+    {
+      "role": "integer_phase_receipt",
+      "path_relative_to_competition": "leaderboard_run/evidence/phase_spectrum.json",
+      "sha256": "6e2e828479669ceefe05bef393fb2fef64eba04ce2e3e8838a082640d4a04317"
+    },
+    {
+      "role": "portfolio_receipt",
+      "path_relative_to_competition": "leaderboard_run/evidence/priced_portfolio_v6.json",
+      "sha256": "bc3da06bdd5d6970bfa2bddd5944d0b4bedcdaf6af771cd4fccad8f060e806ca"
+    },
+    {
+      "role": "host_rounding_checker",
+      "path_relative_to_competition": "observer_compilation/inverse/bind_host_rounding.py",
+      "sha256": "55194935bc5932f4d6a4b489f7c549f4bbc48f300fd5dd450d611e4de6baee64"
+    },
+    {
+      "role": "host_rounding_receipt",
+      "path_relative_to_competition": "observer_compilation/inverse/host_rounding_audit.json",
+      "sha256": "0fc93a867147dbb43e2190e0210cc1a9f300afe3ef4fc7317921755d97361bfa"
+    }
+  ],
+  "contract": {
+    "minimum_x": 1,
+    "maximum_x": 3133452,
+    "relative_scale": 16777216,
+    "epsilon": {
+      "numerator": 1,
+      "denominator": 16777216
+    },
+    "full_phase_period_turns": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "free_correction_period_turns": {
+      "numerator": 1,
+      "denominator": 8
+    },
+    "tail_first_x": 65,
+    "full_domain_cardinality": 3133452,
+    "tail_cardinality": 3133388,
+    "minimum_classical_statistic_bits": 22
+  },
+  "rounding_provenance": {
+    "retained_host_verifier_sha256": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a",
+    "host_integer_units_per_turn": 18446744073709551616,
+    "direct_host_source_checked": true,
+    "exact_real_contract_source": "contextual_compilation/invsqrt/check_exact_phase.py",
+    "direct_host_rounding_receipt": "observer_compilation/inverse/host_rounding_audit.json",
+    "host_phase_envelope_radius_turns": {
+      "numerator": 1,
+      "denominator": 18446744073709551616
+    },
+    "host_minimum_pre_readout_interval_gap_units": 420581690,
+    "bridge": "The actual pinned host rounds target and tracked phase to nearest uint64 units, each within half a unit, and floors its tolerance. Host phase acceptance therefore implies the ideal interval enlarged by one unit. This is a necessary implication, not equivalence to all host register, restoration, or synthesis-margin checks.",
+    "host_acceptance_equivalence_claimed": false
+  },
+  "proof_constants": {
+    "ceil_sqrt_maximum": 1771,
+    "sqrt65_strict_lower_bound": {
+      "numerator": 257,
+      "denominator": 32
+    },
+    "sqrt2_strict_lower_bound": {
+      "numerator": 7,
+      "denominator": 5
+    },
+    "last_adjacent_x": 3133451,
+    "minimum_squared_margin": {
+      "numerator": 71192606146561,
+      "denominator": 281474976710656
+    },
+    "rationalized_denominator_upper_bound": 11098686984,
+    "uniform_ideal_gap_lower_bound_turns": {
+      "numerator": 71192606146561,
+      "denominator": 3124002660340260881301504
+    },
+    "gap_in_uint64_turn_units": {
+      "numerator": 583209829552627712,
+      "denominator": 1387335873
+    },
+    "strict_separation_threshold_x": {
+      "numerator": 281474943156225,
+      "denominator": 67108864
+    },
+    "first_overlapping_adjacent_x": 4194304
+  },
+  "interval_models": [
+    {
+      "name": "exact_real_contract",
+      "radius_turns": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "bridge_status": "unconditional_for_retained_exact_contract",
+      "adjacent_gap_lower_bound_turns": {
+        "numerator": 71192606146561,
+        "denominator": 3124002660340260881301504
+      },
+      "tail_phase_lower_bound_turns": {
+        "numerator": 2396745,
+        "denominator": 4244635648
+      },
+      "tail_phase_upper_bound_turns": {
+        "numerator": 65281,
+        "denominator": 524288
+      },
+      "full_period_x1_lower_separation": {
+        "numerator": 599123,
+        "denominator": 1061158912
+      },
+      "full_period_x1_upper_separation": {
+        "numerator": 8388605,
+        "denominator": 29360128
+      }
+    },
+    {
+      "name": "host_two_half_unit_roundings",
+      "radius_turns": {
+        "numerator": 1,
+        "denominator": 18446744073709551616
+      },
+      "bridge_status": "direct_source_bound_host_necessary_envelope",
+      "adjacent_gap_lower_bound_turns": {
+        "numerator": 291604913388977983,
+        "denominator": 12795914896753708569810960384
+      },
+      "tail_phase_lower_bound_turns": {
+        "numerator": 2635248996313988867,
+        "denominator": 4667026250648516558848
+      },
+      "tail_phase_upper_bound_turns": {
+        "numerator": 2296870994331041793,
+        "denominator": 18446744073709551616
+      },
+      "full_period_x1_lower_separation": {
+        "numerator": 1317485409936080643,
+        "denominator": 2333513125324258279424
+      },
+      "full_period_x1_upper_separation": {
+        "numerator": 18446737476639784953,
+        "denominator": 64563604257983430656
+      }
+    },
+    {
+      "name": "two_uint64_quantizations",
+      "radius_turns": {
+        "numerator": 1,
+        "denominator": 9223372036854775808
+      },
+      "bridge_status": "conservative_superset_of_bound_host_envelope",
+      "adjacent_gap_lower_bound_turns": {
+        "numerator": 145802456000821055,
+        "denominator": 6397957448376854284905480192
+      },
+      "tail_phase_lower_bound_turns": {
+        "numerator": 1317624498156994307,
+        "denominator": 2333513125324258279424
+      },
+      "tail_phase_upper_bound_turns": {
+        "numerator": 1148435497165520897,
+        "denominator": 9223372036854775808
+      },
+      "full_period_x1_lower_separation": {
+        "numerator": 658742704968040195,
+        "denominator": 1166756562662129139712
+      },
+      "full_period_x1_upper_separation": {
+        "numerator": 9223368738319892473,
+        "denominator": 32281802128991715328
+      }
+    },
+    {
+      "name": "additional_2^-40_turn_envelope",
+      "radius_turns": {
+        "numerator": 1,
+        "denominator": 1099511627776
+      },
+      "bridge_status": "conservative_superset_of_bound_host_envelope",
+      "adjacent_gap_lower_bound_turns": {
+        "numerator": 65510078410753,
+        "denominator": 3124002660340260881301504
+      },
+      "tail_phase_lower_bound_turns": {
+        "numerator": 157073080067,
+        "denominator": 278176441827328
+      },
+      "tail_phase_upper_bound_turns": {
+        "numerator": 136904179713,
+        "denominator": 1099511627776
+      },
+      "full_period_x1_lower_separation": {
+        "numerator": 78528249603,
+        "denominator": 139088220913664
+      },
+      "full_period_x1_upper_separation": {
+        "numerator": 1099511234553,
+        "denominator": 3848290697216
+      }
+    }
+  ],
+  "hypothesis_breakers": [
+    {
+      "name": "double_relative_tolerance",
+      "changed_hypothesis": "epsilon",
+      "x_pair": [
+        3133451,
+        3133452
+      ],
+      "relative_scale": 8388608,
+      "squared_margin": {
+        "numerator": -34772441104383,
+        "denominator": 70368744177664
+      },
+      "common_accepted_phase_turns": {
+        "numerator": 44757734446704310907565473,
+        "denominator": 79228162514264337593543950336
+      }
+    },
+    {
+      "name": "extend_domain_past_separation_boundary",
+      "changed_hypothesis": "maximum_x",
+      "x_pair": [
+        4194304,
+        4194305
+      ],
+      "relative_scale": 16777216,
+      "squared_margin": {
+        "numerator": -33554431,
+        "denominator": 281474976710656
+      },
+      "common_accepted_phase_turns": {
+        "numerator": 4722366201394702057465,
+        "denominator": 9671406556917033397649408
+      }
+    }
+  ],
+  "excluded_conclusions": [
+    "quantum_qubit_lower_bound",
+    "Toffoli_or_gate_lower_bound",
+    "optimal_circuit_claim",
+    "host_verifier_acceptance_equivalence",
+    "new_competition_score",
+    "Lean_formalized_theorem"
+  ]
+}
