@@ -54,6 +54,17 @@ For matrix letters over the rationals, SC.05 proves that one chart of integer co
 
 The proof audit permits `propext`, `Classical.choice` and `Quot.sound`. The index labels the scope of each result. A principal statement establishes the listed mathematical claim under its hypotheses. A partial result can establish a lemma, a subtheorem or a finite instance. A source-only record still has a written statement to formalize. [Index and coverage](docs/CONTRACTS.md) · [Corrections and counterexamples](docs/PROOF_HISTORY.md)
 
+## Execute repeated observation queries
+
+The optional [retained observation runtime](docs/OBSERVATION_RUNTIME.md) compiles the attained Smith quotient into a finite transition table, or uses compact arithmetic when the table exceeds its allocation limits. Its table checker reads the actual source, certificate and table and proves all chronological words. Open a checked model once to evaluate several batches. The original runner remains available for an independently replayed ground answer.
+
+```sh
+python tools/run_observation_batch.py --source examples/compiler/two_mode.json --queries examples/compiler/two_mode_batch.json
+python tools/check_observation_runtime.py --require-ledger --log-dir check-logs/observation-runtime
+```
+
+This execution extension has its own [statement and source ledger](docs/observation_runtime_ledger.json), [fresh kernel audit](formal/AuditObservationRuntime.lean), and CI gate. The gate also checks the existing workbench's retained ledger and preserved release. [Measured costs and scope](docs/OBSERVATION_RUNTIME.md#measurements)
+
 ## Extend the workbench
 
 1. Start from the exact source record and its open scope. During proof development run `lake build SpectralCertificates.<Module>` from `formal/`. The active library entry point is `SpectralCertificates.Workbench`. The original default target builds the four modules in the supplied release. [Active imports](formal/SpectralCertificates/Workbench.lean) · [Original imports](formal/SpectralCertificates.lean)

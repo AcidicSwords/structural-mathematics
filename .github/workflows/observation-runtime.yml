@@ -1,0 +1,66 @@
+name: Check observation runtime extension
+
+on:
+  push:
+    paths:
+      - '.github/workflows/observation-runtime.yml'
+      - 'formal/**'
+      - 'src/*observation*'
+      - 'tools/*observation*'
+      - 'tools/*compiler*'
+      - 'tests/*observation*'
+      - 'examples/compiler/**'
+      - 'docs/observation_runtime_ledger.json'
+      - 'requirements.txt'
+  pull_request:
+    paths:
+      - '.github/workflows/observation-runtime.yml'
+      - 'formal/**'
+      - 'src/*observation*'
+      - 'tools/*observation*'
+      - 'tools/*compiler*'
+      - 'tests/*observation*'
+      - 'examples/compiler/**'
+      - 'docs/observation_runtime_ledger.json'
+      - 'requirements.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  observation-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the Python reference requirements
+        run: python -m pip install -r requirements.txt
+      - name: Install the pinned elan release
+        shell: bash
+        run: |
+          set -euo pipefail
+          install_dir="$(mktemp -d)"
+          cd "$install_dir"
+          curl --fail --location --retry 3 --output elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check runtime source binding, all-word proof and corrupted-table refusals
+        run: python tools/check_observation_runtime.py --require-ledger --log-dir check-logs/observation-runtime
+      - name: Preserve runtime extension transcripts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: observation-runtime-checks
+          path: check-logs/observation-runtime/
+          if-no-files-found: ignore
