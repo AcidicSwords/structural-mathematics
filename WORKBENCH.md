@@ -43,6 +43,10 @@ cd ..
 
 For matrix letters over the rationals, SC.05 proves that one chart of integer contents decides every real weight query at every prime. The modular descent yields a word of the prescribed count whose rational coefficient has the predicted valuation. The mathematical proof of the chart and the bit cost of the reference HNF routine have separate entries in the review. [Chart and descent](formal/SpectralCertificates/PrimeChart.lean) · [Integral layers and counterexample](formal/SpectralCertificates/GradedLayers.lean) · [Statement review](docs/proof_reviews.json)
 
+## Application: NetworkX Laplacian centrality
+
+The [NetworkX application](applications/networkx_laplacian/README.md) applies an exact quadratic-energy identity to an existing library performance problem. It includes a patch against pinned upstream source, complete recorded-network benchmarks, an independent rational deletion oracle, and a universal Lean theorem with its own fresh-kernel audit. The application is scoped by [APP.LAPLACIAN.01 and content bindings](applications/networkx_laplacian/contract.json); it does not change the historical theorem ledger. Run `python tools/check_networkx_laplacian.py --lean` after preparing the pinned dependency as described in its guide. [Application verification](verification/networkx-laplacian/result.json)
+
 ## What verification covers
 
 | Question | Check or evidence |
