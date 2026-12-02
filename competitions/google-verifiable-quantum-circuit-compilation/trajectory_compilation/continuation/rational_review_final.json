@@ -1,0 +1,59 @@
+{
+  "scope": "Independent exact algebra and full symbolic transfer; no physical replacement circuit",
+  "producer_certificate_sha256": "bc458f0eaaaf3a69509ee4d31ab1d1485d067a41ed188e74421b8fd849df79f9",
+  "source_certificate_sha256": "b720926e6bec665b5804a71d966e867b259893ad350baaaa68718a666a6fb3a1",
+  "review_script_sha256": "c1161f2eca7094b255f100aeef1c1ca1957bd8e0620cfe513f7879ff01c20fb4",
+  "checks": {
+    "field_irreducibility_trial_divisors": 126,
+    "field_embedding_basis_products": 144,
+    "ambient_polynomial_basis_rank": 312,
+    "Q_roots_exhausted_field_elements": 4096,
+    "quadratic_factors": 13,
+    "quadratic_nonroot_checks": 53248,
+    "full_factor_product_equals_degree26_modulus": true,
+    "T_4096_equals_inverse": true,
+    "fixed_subalgebra_binary_dimension": 156,
+    "full_dimension_with_T_fiber": 312,
+    "native_coordinate_identities": 192,
+    "all_denominators_units": true,
+    "nontrivial_denominators_pairwise_coprime": true,
+    "corrected_actual_native_order_breaker_checked": true,
+    "all_symbolic_numerator_entries_match_path_enumeration": true,
+    "monomial_counts": [
+      [
+        985,
+        408
+      ],
+      [
+        408,
+        169
+      ]
+    ],
+    "T_degree_bounds": [
+      [
+        8,
+        7
+      ],
+      [
+        9,
+        8
+      ]
+    ],
+    "numerator_coefficient_slots": 36,
+    "nonconstant_coefficient_function_rank_over_F": 32,
+    "operator_boolean_degree8_witness": true,
+    "bank_boolean_degree9_witness_follows_by_independent_input_bit": true,
+    "interpolation_degree_basis_checks": 27,
+    "bilinear_tensor_basis_checks": 52,
+    "involution_fiber_loss_breaker": true
+  },
+  "mathematical_findings": {
+    "rank27_lower_bound": "rank>=26 from slice(1,0)=I. If rank26, square input/output factors invertible; any coefficient linear form has a nonzero kernel, contradicting invertibility of all nonzero slices.",
+    "rank27_upper_bound": "The actual module is cyclic R=F[T]/p_F of degree26;27 distinct F-points interpolate a degree26 product. No-eigenvalue alone is not the representation hypothesis for this construction.",
+    "depth_scope": "ceil(log2(9))=4 is a lower bound in fan-in-two Boolean multiplication with linear operations; no general quantum/T-depth inference.",
+    "order_breaker_scope": "The corrected native first-pair outputs are(1+q1^-1,1) and(1,1), separated because q1 is a unit; the earlier numeric q0=q1=1 example was only illustrative.",
+    "physical_frame": "Native final CNOT frame remains required. transfer_probe derives it but does not serialize it; rational transfer alone is not a physical source replacement.",
+    "verification_scope": "New exact audit trusts JSON source binding and the preceding native common-frame extraction; it does not reprocess the complete source window or run a full organizer score."
+  },
+  "inputs_and_reviewer_unchanged_at_completion": true
+}

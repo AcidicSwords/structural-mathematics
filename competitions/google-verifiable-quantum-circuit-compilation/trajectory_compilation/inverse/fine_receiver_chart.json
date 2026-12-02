@@ -1,0 +1,149 @@
+{
+  "status": "EXACT_FULL_DOMAIN_ALL_RECORDS_RECEIVER_AVAILABILITY",
+  "circuit_sha256": "19ac00a3612d1d20489b842bd9b4796d2a7f8e174d67fe924612db7b58aca7e1",
+  "canonical_text_sha256": "6c1a6fb9c660ee1cb969f6b457e6f84ab89f5029f1d4eb5a82e224c86f6d5aea",
+  "runtime_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "checker_sha256": "5a1a9e19ba55cbd50726d7226696f720f6bbf18288202e3da5d3d218507b9567",
+  "checker_helper_sha256": "4131658c2b35fca309769012ebd9ea11e7deb9bfbdb70f75287b61d6e856350d",
+  "trace_wrapper_sha256": "8dd244db5717689bcc7618ec571864b91ea27f1660128a4b03861ff39f6a7a2e",
+  "script_sha256": "2a7f81812eda3bd6f5b6d26f1560c8a558789d4465356062507424f5796e4566",
+  "input_interval": [
+    1,
+    3133452
+  ],
+  "input_count": 3133452,
+  "anchor_canonical_cut_zero_based": 10983,
+  "anchor_instruction": "Z_POW q25 1.9999999999737247830000000000000000000016442886969758440139589009328542867585910161143218644053121124670724384486675262451171875",
+  "features": [
+    {
+      "feature_index": 16,
+      "canonical_cut_zero_based": 10983,
+      "operand": "q25",
+      "actual_instruction": "Z_POW q25 1.9999999999737247830000000000000000000016442886969758440139589009328542867585910161143218644053121124670724384486675262451171875",
+      "truth_table_sha256": "14f0b50a1fbeff12727c55fdc41e4b2dd765de021225cfc9e96626f5e31b4807"
+    },
+    {
+      "feature_index": 27,
+      "canonical_cut_zero_based": 11528,
+      "operand": "q31",
+      "actual_instruction": "Z_POW q31 1.9999999999436791690000000000000000000025154446771099216470572685701160010207550439607741832315213059700909070670604705810546875",
+      "truth_table_sha256": "26be8f51951d600e44d9ee544d1e6e3c72789a7eea3b0d5065e4db0934a0d8f5"
+    },
+    {
+      "feature_index": 10,
+      "canonical_cut_zero_based": 10859,
+      "operand": "q25",
+      "actual_instruction": "Z_POW q25 1.999999999883392159999999999999999999998432003731840289114233176681495891657619888462198154410742745312745682895183563232421875",
+      "truth_table_sha256": "bd246090837b65e8392b40dbcc1cc318e2c739e41c8980b171096861325d022e"
+    },
+    {
+      "feature_index": 0,
+      "canonical_cut_zero_based": 10600,
+      "operand": "q31",
+      "actual_instruction": "Z_POW q31 1.999999999761584076000000000000000000002886676429924593824263302554105360888330212578399558420727544216788373887538909912109375",
+      "truth_table_sha256": "50b3e273a1800d2468d12e5a7fd31354940b337b39b5852bc1f53476100da31f"
+    }
+  ],
+  "formulas": {
+    "A": "q25",
+    "B": "1 xor q31",
+    "U": "q0",
+    "V": "q1",
+    "C": "q32",
+    "T": "C and (U xor V)",
+    "g16": "A",
+    "g27": "B",
+    "g10": "A xor U xor T",
+    "g0": "B xor V xor T"
+  },
+  "all_features_record_free": true,
+  "clean_scratch_at_anchor": [
+    18,
+    19
+  ],
+  "receiver_feature_wires": {
+    "16": 25,
+    "27": 31,
+    "10": 0,
+    "0": 1
+  },
+  "frame": [
+    "CX q0 q1",
+    "CCX q32 q1 q19",
+    "CX q0 q1",
+    "CX q19 q0",
+    "CX q19 q1",
+    "X q31",
+    "CX q25 q0",
+    "CX q31 q1"
+  ],
+  "unframe": [
+    "CX q31 q1",
+    "CX q25 q0",
+    "X q31",
+    "CX q19 q1",
+    "CX q19 q0",
+    "HMR q19 bNEW",
+    "CZ q32 q0 if bNEW",
+    "CZ q32 q1 if bNEW"
+  ],
+  "receiver_paid_gates": {
+    "CCX": 1,
+    "HMR": 1
+  },
+  "receiver_spare_clean_wire": 18,
+  "frame_exact_check": {
+    "cases": 64,
+    "independent_input_bits": 5,
+    "HMR_outcomes": 2,
+    "all_features_exposed": true,
+    "all_data_restored": true,
+    "scratch_restored": true,
+    "residual_sign": 0
+  },
+  "complete_original_record_trace": {
+    "status": "PASS_EXACT_RECORD_POLYNOMIALS",
+    "minimum_x": 1,
+    "maximum_x": 3133452,
+    "input_count": 3133452,
+    "domain_exhaustive": true,
+    "measurement_outcomes_exhaustive": true,
+    "symbolic_fresh_hmr_variables": 1606,
+    "record_space": "2^1606 padded raw outcome assignments",
+    "conditional_measurements": true,
+    "clean_resets": 0,
+    "input_restored": true,
+    "scratch_clean": true,
+    "measurement_dependent_phase_coefficients": 0,
+    "phase_ring": "Z/8 in quarter-half-turn units; deterministic fine-angle phase separate",
+    "phase_accuracy_checked": false,
+    "official_verifier": false,
+    "peak_quantum_terms_per_wire": 204,
+    "peak_classical_terms_per_bit": 204,
+    "peak_phase_monomials": 432,
+    "largest_intermediate_record_degree": 5,
+    "quantum_polynomial_pair_products": 8916,
+    "operation_counts": {
+      "APPEND_TO_REGISTER": 22,
+      "BIT_INVERT": 1255,
+      "CCX": 1700,
+      "CCZ": 8,
+      "CSWAP": 54,
+      "CX": 19812,
+      "CZ": 1592,
+      "HMR": 1606,
+      "NEG": 25,
+      "POP_CONDITION": 1343,
+      "PUSH_CONDITION": 1343,
+      "REGISTER": 1,
+      "SWAP": 87,
+      "X": 5697,
+      "Z": 858,
+      "Z_POW": 46
+    },
+    "seconds": 6.542533611000181,
+    "scope": "Exact full-domain Boolean data and Z/8 phase-polynomial execution, including conditional data and measurements. Every final record-dependent coefficient vanishes. Fine-angle deterministic phase accuracy remains a separate same-artifact obligation."
+  },
+  "elapsed_seconds": 6.589911621000283,
+  "scope": "Receiver availability for these four actual fine-phase bit functions. The optional inserted diagonal receiver must restore its own scratch and preserve these four feature bits. No phase approximation, emitted candidate, resource improvement, native host acceptance, or leaderboard gain is asserted."
+}

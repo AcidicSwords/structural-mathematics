@@ -1,0 +1,336 @@
+{
+  "scope": "Exact receiver pullback and conditional Clifford terminal readout; no receiver-construction circuit or gain",
+  "self_sha256": "092dab52d0f5e13372b6f7ca657775aab66bf7905ebcfb5f760db2c9bab52cdb",
+  "sources": {
+    "native_mask_coefficients.npz": "bf6f36fa11be580942853f490aa59645679d6da255e1640237cb0da9bb1ef3d8",
+    "native_numerator_binding.npz": "51ef7b6b90ac1189c8aecf9fa2e54fff1e1d0592e8feacdd53d1f9c89faa80e2",
+    "organizer_early.bin": "7b5985078112399e5253a942456b5e7b2ec941b85eda0e5e954f088a5c4105c7"
+  },
+  "organizer_field_modulus": "0x1053",
+  "field_primitive_cycle_nonzero_elements_checked": 4095,
+  "identities": {
+    "shared_half": "c=b^63",
+    "receiver": "W_k(c)=sum_(j=0)^63 c_j^64 sum_(l>=0,k+l+64j<=4094) M_(k+l+64j)c_l",
+    "observation": "phi=Tr sum_(k=0)^34 a_k W_k(c)",
+    "equivalent_adjoint": "W_k=sum_(m=0)^(4094-k) M_(k+m)[t^m](1/b)",
+    "low_inverse": "c modt^64=b^-1 modt^64",
+    "receiver_degree_upper_bound_in_locator_bits": 11,
+    "shared_source_obligation": "Both c occurrences are determined by the same quantum locator b"
+  },
+  "checked_cases": [
+    {
+      "case": "native-0",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 1,
+      "native_checked": true
+    },
+    {
+      "case": "native-1",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 1,
+      "native_checked": true
+    },
+    {
+      "case": "native-2",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 0,
+      "native_checked": true
+    },
+    {
+      "case": "native-3",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 1,
+      "native_checked": true
+    },
+    {
+      "case": "native-64",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 0,
+      "native_checked": true
+    },
+    {
+      "case": "native-127",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 0,
+      "native_checked": true
+    },
+    {
+      "case": "native-511",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 1,
+      "native_checked": true
+    },
+    {
+      "case": "native-1535",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 1,
+      "native_checked": true
+    },
+    {
+      "case": "arbitrary-monic-0",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 0,
+      "native_checked": false
+    },
+    {
+      "case": "arbitrary-monic-1",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 1,
+      "native_checked": false
+    },
+    {
+      "case": "arbitrary-monic-2",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 1,
+      "native_checked": false
+    },
+    {
+      "case": "arbitrary-monic-3",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 1,
+      "native_checked": false
+    },
+    {
+      "case": "arbitrary-monic-4",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 0,
+      "native_checked": false
+    },
+    {
+      "case": "arbitrary-monic-5",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 0,
+      "native_checked": false
+    },
+    {
+      "case": "arbitrary-monic-6",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 0,
+      "native_checked": false
+    },
+    {
+      "case": "arbitrary-monic-7",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 0,
+      "native_checked": false
+    },
+    {
+      "case": "degenerate-0",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 0,
+      "native_checked": false
+    },
+    {
+      "case": "degenerate-1",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 1,
+      "native_checked": false
+    },
+    {
+      "case": "degenerate-2",
+      "receiver_word_equalities": 35,
+      "low_inverse_coefficients": 64,
+      "field_valued_scalar_agrees": true,
+      "phase": 0,
+      "native_checked": false
+    }
+  ],
+  "total_receiver_word_comparisons": 665,
+  "total_low_inverse_coefficient_comparisons": 1216,
+  "terminal_phase": {
+    "trace_gram_rows_hex": [
+      "0x800",
+      "0x400",
+      "0x200",
+      "0x100",
+      "0x80",
+      "0x40",
+      "0x820",
+      "0x410",
+      "0xa08",
+      "0x504",
+      "0x282",
+      "0x941"
+    ],
+    "trace_pairing_rank": 12,
+    "CNOT_basis_transform": [
+      [
+        11,
+        5
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        11,
+        0
+      ]
+    ],
+    "basis_frame_values_checked": 4096,
+    "phase_bilinear_basis_pairs_checked": 144,
+    "words": 35,
+    "CZ_count": 420,
+    "CNOT_count_including_return": 2030,
+    "CCX_count": 0,
+    "CCZ_count": 0,
+    "T_count": 0,
+    "additional_helpers": 0,
+    "measurements": 0,
+    "input_values_restored": true,
+    "precondition": "All35 a and35 W words already coexist in disjoint coherent registers with a lawful encoding and history",
+    "missing_cost": "Computing/retaining W, its representation and reversibility, peak width, cleanup and full decoder composition"
+  },
+  "prior_code": {
+    "file": "observer_compilation/dqi/cartier.py",
+    "sha256": "89914ba1e68be388927374c50deb5d87881a265e49438701acaa1e07700f383e",
+    "existing_principle": [
+      "parity_phase",
+      "adjoint_linear_forms",
+      "squared_form_phase"
+    ],
+    "distinction": "Existing quadratic terminal phases already have this Clifford readout principle; this note expresses the actual full-mask receiver in the shared six-factor coordinates"
+  },
+  "raw_mask_rank_scope": "The raw64x64 mask rank is not a paid-phase-gate lower bound.",
+  "inputs_unchanged_at_completion": true
+}
