@@ -41,6 +41,20 @@ the sign $(-1)^{c\cdot\mathrm{bin}(e)}$ in the host’s bit order. [Host paper, 
 
 ## Contextual compilation research
 
+The [Gemini proposal translation](gemini_translation/README.md) checks the
+supplied theoretical ideas against those same current artifacts. It verifies
+the field-tower and double-trace identities on all 16,777,216 field pairs,
+corrects the inverse bias and relative-minimax formulas, and adds exact
+source-specific obstructions: all 33 current inverse rotation sites resist
+deletion or Clifford/T replacement within their fixed observation language;
+all 34 individual nonlinear-gate deletions fail in the retained DQI component's
+tested free-phase language; and all 9,315 single column-pair chemistry rotations
+have at most 2^-40 normalization gain. Its coefficient-covariance checker and
+seven-bit loader-context audit support the next representation changes.
+These are restricted certificates and implementation tools, not a new
+accepted submission or leaderboard improvement. The
+[new handoff](gemini_translation/HANDOFF.md) identifies the exact open scope.
+
 The latest [current-circuit work](structure_transport/README.md) starts from the
 two supplied high-scoring notebook exports and their actual public assets. Its
 chemistry compiler removes **117,341 CNOTs (22.7777%)** from the 15 current

@@ -1,0 +1,99 @@
+{
+  "status": "PASS_EXACT_MATHEMATICAL_AUDIT",
+  "script_sha256": "4b349ae663d201048beadba1575ef2d773fd7c373e1979bc1805d96c08c05881",
+  "collision_obstruction": {
+    "status": "PASS_EXACT_COLLISION_OBSTRUCTION",
+    "actual_domain": [
+      1,
+      3133452
+    ],
+    "incompatible_pairs": 518150,
+    "first_pair": [
+      2097152,
+      2097153
+    ],
+    "last_pair": [
+      3133450,
+      3133451
+    ],
+    "minimum_positive_integer_separation": 71192673255425,
+    "condition": "The entire retained representation identifies each pair; truncating just one operand does not establish this hypothesis.",
+    "correction": "For x=2^21 and x+1, the optimal common relative error is (sqrt(x+1)-sqrt(x))/(sqrt(x+1)+sqrt(x)), approximately2^-23, not2^-22. Its being greater than2^-24 follows by the displayed integer interval separation."
+  },
+  "bias_correction": {
+    "status": "PASS_CORRECTED_IDENTITY",
+    "correct_coefficients": "c0_tilde=c0-c2*mu^2; c1_tilde=c1+2*c2*mu; c2_tilde=c2",
+    "correct_error": "q_tilde-q=-c2*(2*z*eta+eta^2), where s=z+mu+eta",
+    "supplied_sign_error": "The supplied positive intercept contributes an additional2*c2*mu^2.",
+    "checks": [
+      {
+        "depth": 6,
+        "quadratic_precision": 16,
+        "local_grid_points": 32768,
+        "corrected_error_numerator_max": 2032577,
+        "supplied_error_numerator_max": 2032577,
+        "extra_bias_numerator": 1922,
+        "error_numerator_denominator": 17592186044416
+      },
+      {
+        "depth": 6,
+        "quadratic_precision": 17,
+        "local_grid_points": 32768,
+        "corrected_error_numerator_max": 983265,
+        "supplied_error_numerator_max": 983265,
+        "extra_bias_numerator": 450,
+        "error_numerator_denominator": 17592186044416
+      },
+      {
+        "depth": 7,
+        "quadratic_precision": 16,
+        "local_grid_points": 16384,
+        "corrected_error_numerator_max": 1016769,
+        "supplied_error_numerator_max": 1016769,
+        "extra_bias_numerator": 1922,
+        "error_numerator_denominator": 17592186044416
+      },
+      {
+        "depth": 7,
+        "quadratic_precision": 17,
+        "local_grid_points": 16384,
+        "corrected_error_numerator_max": 491745,
+        "supplied_error_numerator_max": 491745,
+        "extra_bias_numerator": 450,
+        "error_numerator_denominator": 17592186044416
+      }
+    ]
+  },
+  "relative_minimax": {
+    "status": "PASS_EXACT_RELATIVE_MINIMAX_COUNTEREXAMPLE",
+    "rows": [
+      {
+        "x": 2097153,
+        "k": 10,
+        "fixed_integer_term": 47453121
+      },
+      {
+        "x": 2099075,
+        "k": 10,
+        "fixed_integer_term": 47431391
+      }
+    ],
+    "output_bits": 26,
+    "unweighted_midpoint_rounded": 0,
+    "relative_minimax_integer_intercept": 1,
+    "relative_error_diagnostics": {
+      "0": 1.0571889779056331e-08,
+      "1": 1.056998276627692e-08
+    },
+    "strict_error_gap_lower_bound": "205651851306113050344636503417641284838148065168741232043/107839786668602559178668060348078522694548577690162289924414440996864",
+    "competition_tolerance_feasible_interval": {
+      "feasible": true,
+      "lower": -2,
+      "upper": 3,
+      "lower_witness_x": 2097153,
+      "upper_witness_x": 2097153
+    },
+    "scope": "Counterexample to the asserted optimization formula using legal inputs within one proposed cell; these selected integer terms are a mathematical witness, not a new circuit or measured performance claim."
+  },
+  "resource_claims": "No coefficients, complete circuit, gate schedule, or output receipts accompanied the claimed660-Toffoli/41\u201344-qubit architecture. They are not verified by this audit. Current pinned source uses36qubits."
+}
