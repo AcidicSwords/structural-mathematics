@@ -25,6 +25,23 @@ def rational_transfer(a,b,F):
     return B.T*G*B
 
 
+def dense_modular_cofactor(a,b,mods,p):
+    """Independent mod-p Laplacian cofactor with NO Fourier/wave formulas."""
+    n=a*b
+    weights={e:1 for e in grid_edges(a,b)}
+    for u,v,w in mods:
+        e=tuple(sorted((u,v)))
+        weights[e]=weights.get(e,0)+w
+    L=[[0]*(n-1) for _ in range(n-1)]
+    for (u,v),w in weights.items():
+        for i,delta in ((u,w),(v,w)):
+            if i<n-1:L[i][i]=(L[i][i]+delta)%p
+        if u<n-1 and v<n-1:
+            L[u][v]=(L[u][v]-w)%p
+            L[v][u]=(L[v][u]-w)%p
+    return det_mod(L,p)
+
+
 def verify_reflection(a,b,p):
     from math import lcm
     q=lcm(4*a,4*b)
@@ -161,6 +178,11 @@ def main():
         from math import prod
         assert prod(ans['primes'])>ans['bound']
         assert ans['CRT_modulus']==prod(ans['primes'])
+        # Independently verify the large source with a direct dense modular
+        # cofactor; this oracle never uses the reflected spectral matrix.
+        prime0=ans['primes'][0]
+        assert dense_modular_cofactor(a,b,mods,prime0)==ans['modified']%prime0
+        assert dense_modular_cofactor(a,b,[],prime0)==ans['base']%prime0
         for p,(b0,b1) in zip(ans['primes'],ans['residues']):
             assert ans['base']%p==b0 and ans['modified']%p==b1
             # A separately recalculated finite-field wave is the replay oracle.
