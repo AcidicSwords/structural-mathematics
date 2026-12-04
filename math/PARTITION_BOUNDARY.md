@@ -200,6 +200,26 @@ Its current connected coefficient is `1`; the all-connected response profile is 
 
 This shows why a representation must carry its **operation grammar** in its type: adding a new operation can turn a previously inconsequential difference into observable information. The vector (15) is an arbitrary *signed modular boundary response*. It is not claimed to arise from a single positive-weight graph; minimality or breakers on such a restricted promise require a separate realization argument.
 
+## 7B. Same observer, different attainability promise (PB.11)
+
+The minimal code (8) is optimal for **arbitrary** vectors of signed boundary weights. It can be strictly too large when the input is promised to be one definite connectivity partition, as distinct from an additive mixture of multiple partitions.
+
+**Theorem PB.11.** Over `𝔽₂`, if the admitted source set is the basis family `{δ_π : π∈Π_T}`, with exactly one nonzero entry, then every distinct pair `δ_π,δ_σ` is distinguished by some deterministic terminal wiring context. Consequently there are precisely `B_t` attained all-future behavioral states, with smallest fixed-width binary encoding of `ceil(log₂ B_t)` bits. This may be exponentially smaller than the `2^(t-1)`-bit unrestricted additive interface.
+
+**Proof.** Under the cut factorization PB.07, the complete response of `δ_π` determines which anchored cuts are compatible with `π` (the `π`-row of `B`, using its full-column-rank factorization and injectivity on each row through `Bᵀ`). For any terminals `u,v`, one has `u` and `v` in the same block of `π` iff **every** compatible anchored cut puts them on the same side. If they belong to distinct blocks, colour those two blocks differently while choosing the anchor's colour as required; this defines a compatible cut separating them. Hence the cut signature reconstructs the entire equivalence relation. Since all distinct partitions are separated, the minimal number of codes is exactly `B_t`; a binary fixed-width label needs `ceil(log₂ B_t)` bits. ∎
+
+For seven terminals this is **10 bits** under the single-partition promise, compared with **64 bits** for unrestricted additive mixtures modulo two and **877 bits** for a raw unrestricted response vector. This is not a contradiction: the observer and grammar are unchanged, while the admissible input relation has changed. The corresponding unconditional minimum must never be substituted into a promised-domain theorem without this restriction.
+
+## 7C. A second breaker: Boolean zeta is multiplicative but not invertible (PB.12)
+
+The semilattice theorem PB.03 only requires distributivity and is true over the Boolean semiring `(OR,AND)`. However, that observation alone does not warrant claiming the zeta image is a complete representation of all future *Boolean* consequences.
+
+**Theorem PB.12 (two-state counterexample).** For `t=2`, in the disconnected/connected basis, let the Boolean-valued responses be `f=(true,false)` and `g=(true,true)`. Their Boolean zeta profiles are both `(true,true)`, but their present all-connected outputs differ (`false` versus `true`). Thus Boolean zeta is multiplicative under join yet is not sufficient for a receiver that asks whether the terminals can already be connected.
+
+**Proof.** In the two-element chain `⊥≺⊤`, Boolean zeta is `(f(⊥), f(⊥) OR f(⊤))`. Substitute the two vectors. The connected-state projection is the second raw coefficient, which differs. ∎
+
+This is the exact role of negation/subtraction in reconstruction. An algebra can preserve composition while losing the capacity to decode an observer. The ring and the observer are separate obligations; “all finite Boolean functions have NAND circuits” does not supply an inverse semiring transform.
+
 ## 8. Source compiler, verification and computational cost
 
 `src/partition_boundary.py` builds partitions, joins, zeta and inverse, the integer connectivity matrix, the cut factorization, and the exact minimal modular code. For a source graph in which all vertices are terminal, its **zeta response is acquired directly from the edge list**:
@@ -210,7 +230,7 @@ This costs `O(B_t |E|)` ring operations without enumerating edge subsets. Modulo
 
 This is **not** a general algorithm that turns arbitrary graph counting into polynomial time. Its `B_t` dependence is large when the boundary is large, and private vertices require an elimination ordering with a controlled separator width. The exact quotient of PB.05 presumes the entire response module is available; acquisition from a succinct input and the cost of constructing an appropriate small terminal interface are additional problems.
 
-`tests/verify_partition_boundary.py` independently checks: join semilattice laws; zeta/direct convolution agreement; an independent SymPy Smith normal form; an independent binary rank calculation; a parity-invisible but nonzero boundary response; graph gluing across disjoint private interiors at `q=0,1,2,3`; mixed-modulus decoder correctness; 1,098 exhaustively enumerated simple graphs (plus 500 random multigraphs) for PB.08; and the exponential-multiplicity problem against its separate component recurrence. It also checks 200 graph-generated forgetting cases, plus the explicit quotient-breaking three-to-two-terminal example PB.10, and exhaustively verifies the complete four-terminal binary quotient on all 32,768 states.
+`tests/verify_partition_boundary.py` independently checks: join semilattice laws; zeta/direct convolution agreement; an independent SymPy Smith normal form; an independent binary rank calculation; a parity-invisible but nonzero boundary response; graph gluing across disjoint private interiors at `q=0,1,2,3`; mixed-modulus decoder correctness; 1,098 exhaustively enumerated simple graphs (plus 500 random multigraphs) for PB.08; and the exponential-multiplicity problem against its separate component recurrence. It also checks 200 graph-generated forgetting cases, plus the explicit quotient-breaking three-to-two-terminal example PB.10, verifies distinct promised single-partition states through seven terminals (PB.11), and exhaustively verifies the complete four-terminal binary quotient on all 32,768 states.
 
 ## 9. Connections to the other corpus and to different notions of computation
 
@@ -225,6 +245,6 @@ This is **not** a general algorithm that turns arbitrary graph counting into pol
 
 ## 10. Remaining proof obligations and novelty standard
 
-The paper's mathematical PB.01–09 statements are supplied with complete written proofs and extensive independent exact tests. `research/graded_wave/PartitionBoundary.lean` supplies only its explicitly checked abstract join-character lemmas at this stage; it does not yet formalize the full partition-lattice Möbius formula, Smith normal form, graph gluing/forgetting, or uniform spanning-subgraph parity theorem. Those remain important Lean tasks. Do not integrate the new results into the historical `docs/CONTRACTS.md` as if the entire record had been kernel checked.
+The paper's mathematical PB.01–12 statements are supplied with complete written proofs and extensive independent exact tests. `research/graded_wave/PartitionBoundary.lean` supplies only its explicitly checked abstract join-character lemmas at this stage; it does not yet formalize the full partition-lattice Möbius formula, Smith normal form, graph gluing/forgetting, or uniform spanning-subgraph parity theorem. Those remain important Lean tasks. Do not integrate the new results into the historical `docs/CONTRACTS.md` as if the entire record had been kernel checked.
 
 **Existing literature:** partition-lattice Möbius factorial formula (Rota/Stanley); join/meet matrix incidence factorizations; Bodlaender–Cygan–Kratsch–Nederlof (2013, 2015) connectivity matrix rank/cut factorization and rank-based algorithms; random-cluster/Tutte boundary partition algebras; classical graph bipartiteness and parity identities. No individual factor here is claimed as newly invented. A legitimate future research claim would need an independently novel algorithm for *acquiring* a smaller boundary and its operator-closed quotient from a succinct source, with a proved cost advantage over these existing methods and an explicit context that would invalidate the reduction.

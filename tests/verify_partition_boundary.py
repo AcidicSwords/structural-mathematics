@@ -179,6 +179,32 @@ def test_all():
                 forget_graph_cases+=1
     evidence['exact_forget_graph_cases']=forget_graph_cases
 
+    # Under the different promise "input is exactly one terminal partition",
+    # every partition has a distinct complete Boolean future response. The
+    # optimal code is therefore ceil(log2 Bell(t)), NOT the additive span rank.
+    promised_partition={}
+    for t in range(2,8):
+        B=p.cut_matrix(t)
+        assert len(set(tuple(row) for row in B))==len(p.partitions(t))
+        promised_partition[str(t)]={
+            'attained_partitions':len(B),
+            'minimal_binary_bits':(len(B)-1).bit_length(),
+            'unrestricted_binary_linear_code_bits':1<<(t-1)}
+    evidence['deterministic_partition_promise']=promised_partition
+
+    # A zeta transform over a Boolean (OR/AND) semiring is not invertible.
+    # The same transformed data can fail the original all-connected receiver.
+    f_bool=(True,False)  # t=2: disconnected is possible, connected impossible
+    g_bool=(True,True)   # both are possible
+    ps2=p.partitions(2)
+    zeta_bool=lambda vec:tuple(any(vec[i] for i,x in enumerate(ps2)
+                                     if p.refines(x,sigma)) for sigma in ps2)
+    assert zeta_bool(f_bool)==zeta_bool(g_bool)==(True,True)
+    assert f_bool[-1] is False and g_bool[-1] is True
+    evidence['boolean_semiring_breaker']={
+       'f':f_bool,'g':g_bool,'same_boolean_zeta':zeta_bool(f_bool),
+       'all_connected_outputs_differ':True}
+
     # Exact modular codomain cardinalities: not just rank over a field.
     codomain={}
     for t in range(2,8):
