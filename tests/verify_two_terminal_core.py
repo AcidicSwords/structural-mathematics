@@ -5,14 +5,14 @@ Independent small oracles enumerate every edge subset. For the 46-vertex
 non-SP example, also compute an independent integer Kirchhoff determinant.
 """
 from __future__ import annotations
-import json,random,sys
+import json,random,sys,itertools
 from pathlib import Path
 import sympy as sp
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
 from two_terminal import (
-    edge,graph_series,graph_parallel,poly_leaf,poly_series,poly_parallel,
+    Graph,edge,graph_series,graph_parallel,poly_leaf,poly_series,poly_parallel,
     brute_partition,k4,diamond_graph,diamond_poly,diamond_tree,
     compile_graph_interface
 )
@@ -45,6 +45,27 @@ def verify():
             else:assert (r.c,r.d)==(oracle.c.evaluate(q,1),oracle.d.evaluate(q,1))
             assert meta["residual_edges"]==1
         result["random_source_graphs"]+=1
+    # Fully arbitrary small multigraphs, including non-SP residual cores,
+    # parallel labeled edges, isolated vertices, and disconnected terminals.
+    pairs_rng=random.Random(155)
+    result["random_arbitrary_graphs"]=0
+    for _ in range(100):
+        n=pairs_rng.randint(3,7)
+        pairs=list(itertools.combinations(range(n),2))
+        edge_count=pairs_rng.randint(0,12)
+        chosen=[]
+        for __ in range(edge_count):
+            u,v=pairs_rng.choice(pairs)
+            chosen.append((u,v,pairs_rng.randint(1,3),pairs_rng.randint(1,3)))
+        physical=Graph(n,tuple(chosen),0,1)
+        independent=brute_partition(physical)
+        reduced,meta=compile_graph_interface(physical)
+        assert reduced==independent
+        for q in (0,1,2,3):
+            specialized,_=compile_graph_interface(physical,q)
+            assert specialized.c==independent.c.evaluate(q,1)
+            assert specialized.d==independent.d.evaluate(q,1)
+        result["random_arbitrary_graphs"]+=1
     K=k4()
     r,meta=compile_graph_interface(K)
     assert r==brute_partition(K) and meta["residual_edges"]==6
