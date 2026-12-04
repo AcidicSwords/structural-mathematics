@@ -1,5 +1,7 @@
 # Inverse-square-root compilation experiments
 
+For the full inverse domain, a constructive 29-rotation readout and a complementary-pattern lower bound of 23 separate phase representation from its reversible selection cost. [Rotation bounds and independent checks](ROTATION_COVER.md)
+
 The four-digit inverse root interface has exact Boolean multiplicative complexity seven. A separating set of 18 legal rows rules out six ANDs. At nine digits the forward stage requires at least 21. [Root-stage proofs and programs](ROOT_CLOSURE.md)
 
 The 36-qubit Elias T.-H. Shieh circuit with SHA-256 prefix `4c903fac` has 147 disjoint phase-repair regions that can each be replaced by a directly controlled cubic phase. The organizer’s verifier passes the resulting circuit on 200,540,928 shots. Its reaction depth falls from 1,641 to 1,541. Both versions use exactly 1,433.75 expected native Toffoli-like gates, 4.5 expected T gates and 33 fine rotations. These resource counts give the same expected leaderboard contribution. [Organizer verifier results and exact checks](verification.json)
@@ -170,6 +172,16 @@ python inverse_research/integer_dividend.py /tmp/integer-dividend.kmb
 python inverse_research/reduce_integer_dividend.py /tmp/reduced-dividend.kmb
 python inverse_research/verify_integer_dividend.py
 ```
+
+### Thirty fine rotations from the raw input
+
+The folded-grid circuit computes all of its control bits from the 22-bit input $x$. Its fine angles are the 30 binary multiples of $d=2{,}181{,}570{,}689$ in units of $2^{-64}$ turns. In those units a T phase has period $P=2^{61}$, with $\lfloor P/d\rfloor=K=2^{30}-2^{24}$ and $P\bmod d$ within 0.00013 of half a step in units of $d$. Wrapping a selected index through $P$ gives the finest part of the grid a second, interleaved set of phase values. [Angular bounds and other constructions](ROTATION_COVER.md) · [Readout on supplied addresses](folded_angles.py)
+
+For a circuit-sized selector, compute $G=\lfloor4\cdot2^{64}/(d\sqrt{x})\rfloor$ as the integer square root of $\lfloor C/x\rfloor$, with $C=\lfloor16\cdot2^{128}/d^2\rfloor$. Put $q=\lfloor8/\sqrt{x}\rfloor$, $f=[x\ge2^{19}]$, $V=G-(4K+2)q+2-f$, and $h=f\,[\operatorname{bit}_1(V)=1]$. The fine index is $\lfloor V/4\rfloor+(K+1)h\bmod 2^{30}$ and the coarse index is $q-h\bmod8$. The tests for $q\ge j$ are simply $x\le\lfloor64/j^2\rfloor$. Those predicates and $h$ determine one 32-bit addend. Adding it to the low root bits exposes the 30-bit index directly.
+
+Both non-restoring arithmetic stages use signed remainders. In division, if $R<0$ represents the nonnegative remainder $R+x$, the next trial remainder after input bit $b$ is $2R+b+x$; otherwise it is $2R+b-x$. Its sign gives the quotient bit. In the root stage, let $p$ be the current root prefix. A negative $R$ represents $R+2p+1$. Bringing down digit $b$ in base four gives the trial $4R+b+4p+3$ in the negative case and $4R+b-4p-1$ otherwise. Its sign gives the next root bit. The root step overwrites the quotient wires and returns them when reversed. Each temporary binary carry $a+(a+b)(a+c)$ is erased by HMR after the sum $s=a+b+c$ is written. Applying its sign as $a+(a+c)(s+c)$ removes the measurement phase on either outcome.
+
+The complete KMB uses **192 physical qubits, 4,436 charged gates, one T and 30 fine rotations**. Every one of the 3,133,452 raw inputs was replayed on the reloaded binary. Every phase matched the independently computed integer selector and the organizer's tolerance, and every wire was restored. The smallest remaining synthesis margin was 76,232,093 units of $2^{-64}$ turns. The 36-qubit incumbent has the lower competition cost. To reproduce, run `python folded_selector.py "$RUN/selector.json" --emit "$RUN/selector.kmb" --native-all` in the organizer environment. [Native compiler](folded_selector.py) · [Full-input receipt](folded_selector.json)
 
 ### Overwriting the root residual with quotient digits
 
