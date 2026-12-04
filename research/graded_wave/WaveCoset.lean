@@ -63,7 +63,7 @@ theorem observe_shift (χ : Q → G → R) (hχ : ShiftLaw χ)
   calc
     observe χ (shift h v) q
         = ∑ x : G, χ q (x - h) * v x := by
-            simpa only [observe, shift, e, add_sub_cancel_right] using perm
+            simpa [observe, shift, e] using perm
     _ = χ q (-h) * observe χ v q := by
           unfold observe
           rw [Finset.mul_sum]
