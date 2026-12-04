@@ -73,3 +73,4 @@ import SpectralCertificates.FiveRowProbes
 import SpectralCertificates.FrameTransfer
 import SpectralCertificates.FiveRowRank
 import SpectralCertificates.QuinticResponse
+import SpectralCertificates.WaveCoset
