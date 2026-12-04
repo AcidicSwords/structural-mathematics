@@ -142,6 +142,46 @@ If `rank K=s`, every coefficient of degree `>s` is zero. The polynomial may cont
 
 For the four edges of a square, `rank K=3`, so the full fourth-order interaction vanishes. For the four edges of an interior star, `rank K=4`, but deletion reaches a *different* zero: an eigenvalue one. The integers three and four here describe different dimensions of a *relation*, not numerological coincidences.
 
+### Presence and absence are exact inverse descriptions
+
+For any candidate set F of original edges and each subset S⊆F, let
+U(S)=Pr(S⊆T)=det(K_S) and D(S)=Pr(S∩T=∅)=det(I−K_S) for a uniform
+spanning tree T. Then the complete Boolean truth tables obey
+
+```
+D(S) = ∑_{H⊆S} (-1)^|H| U(H),
+U(S) = ∑_{H⊆S} (-1)^|H| D(H).             (RSB.11b)
+```
+
+**Proof.** Expand det(I−K_S) by principal minors for the first
+identity. It is the Boolean zeta transform of
+a(H)=(-1)^|H|U(H); the inverse is Möbius inversion.
+The existing checked `ContextualDegree.mobius_zeta` proves the abstract
+inversion. The experimental `ReflectionSchur.deletion_to_inclusion`
+specializes it under the explicitly supplied graph-response premise.
+The second formula follows by multiplying the degree-S inverse by
+(-1)^|S|. No independent-edge assumption is involved.
+
+The zero pattern is informative: rank(K)=s forces U(S)=0 for every
+|S|>s, so *all* absence probabilities can be reconstructed from
+degree-at-most-s inclusion interactions. In the 4-cycle example
+rank(K)=3 and the fourth-order mixed weight derivative is zero;
+the four-edge star has full rank but a zero full-deletion response.
+These zeros express different principles.
+
+Reversing orientations of selected edges conjugates K to J K J,
+where J is diagonal with entries ±1. Every diagonal weight matrix
+W commutes with J, so
+det(I+W J K J)=det(J(I+W K)J)=det(I+W K).
+Thus the determinant-only receiver is blind to orientation gauge:
+literal response matrices need not be equal to be identical under
+every permitted edge-weight experiment.
+
+The reference tests verify both Boolean transforms on all 16 subsets
+of each four-edge example and the top mixed finite difference. This
+links the graph application to the repository's contextual-degree
+calculus rather than adding a disconnected notation.
+
 ## 4. Enlarging a grid to a periodic wave geometry
 
 Let `P_a` be a length-`a` path and `C_{2a}` the periodic second-difference operator on `2a` positions. Reflect a function across the half-integer endpoints using

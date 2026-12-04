@@ -99,6 +99,26 @@ def main():
                'det_I_minus_K':str((sp.eye(4)-Kcycle).det()),'trees_after_removal':2048},
       'star_cut':{'edges':[list(e) for e in Fstar],'K_rank':Kstar.rank(),'det_K':str(Kstar.det()),
               'det_I_minus_K':str((sp.eye(4)-Kstar).det()),'trees_after_removal':0}}
+    # Full presence/absence Boolean truth table and highest-order interaction.
+    for F,K in [(Fcycle,Kcycle),(Fstar,Kstar)]:
+        r=len(F)
+        inclusion={};exclusion={}
+        for mask in range(1<<r):
+            idx=[i for i in range(r) if (mask>>i)&1]
+            sub=K.extract(idx,idx) if idx else sp.zeros(0)
+            inclusion[mask]=sub.det()
+            exclusion[mask]=(sp.eye(len(idx))-sub).det()
+            chosen=[F[i] for i in idx]
+            assert exclusion[mask]*brute_cofactor_count(4,4)==brute_cofactor_count(4,4,chosen)
+        for mask in range(1<<r):
+            subs=[t for t in range(1<<r) if (t & mask)==t]
+            assert exclusion[mask]==sum(((-1)**t.bit_count())*inclusion[t] for t in subs)
+            assert inclusion[mask]==sum(((-1)**t.bit_count())*exclusion[t] for t in subs)
+        full_mixed=sum(((-1)**(r-t.bit_count()))*
+            weighted_cofactor_count(4,4,[(*F[i],1) for i in range(r) if (t>>i)&1])
+            for t in range(1<<r))
+        assert full_mixed==brute_cofactor_count(4,4)*K.det()
+        evidence['disconnections']['cycle' if F==Fcycle else 'star_cut']['top_mixed_count']=str(full_mixed)
     old=brute_cofactor_count(4,4)
     corners=[(0,15),(3,12)]
     interacting=[(0,15),(0,3)]

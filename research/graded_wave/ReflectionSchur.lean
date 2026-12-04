@@ -1,4 +1,5 @@
 import Mathlib
+import SpectralCertificates.ContextualDegree
 
 /-!
 # Reflection--Schur bridge, the algebraic core
@@ -68,5 +69,25 @@ theorem fixed_exists_iff (L G : V → V) (B : W → V) (C : V → W)
     exact ⟨C x, large_to_small L G B C hGL x hx⟩
   · rintro ⟨z, hz⟩
     exact ⟨G (B z), small_to_large L G B C hLG z hz⟩
+
+
+/-! Boolean Möbius inversion translates complete deletion/absence profiles
+into inclusion coefficients; the graph-specific principal-minor identities
+are source premises, not supplied by this theorem. -/
+section BooleanTranslation
+
+variable {R : Type*} [CommRing R]
+
+open ContextualDegree
+
+theorem deletion_to_inclusion (D U : Finset ℕ → R)
+    (h : ∀ S, D S = zeta (fun T => (-1 : R) ^ T.card * U T) S)
+    (S : Finset ℕ) :
+    mobius D S = (-1 : R) ^ S.card * U S := by
+  have eq_fun : D = zeta (fun T => (-1 : R) ^ T.card * U T) := funext h
+  rw [eq_fun]
+  exact mobius_zeta (G := R) (fun T : Finset ℕ => (-1 : R) ^ T.card * U T) S
+
+end BooleanTranslation
 
 end SpectralCertificates.ReflectionSchur
