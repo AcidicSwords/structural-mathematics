@@ -304,3 +304,94 @@ def marked_diamond_tree(depth,mod=None):
 def k4_attachment_obstruction(target:int):
     return {"target":target,"possible_under_necessary_divisibility":target%8==0,
             "divisor":8,"equation":"tau(K4 parallel H)=16 F_H+8 tau_H"}
+
+
+def compile_graph_interface(g:Graph,q=None,max_core_edges:int=22):
+    """Acquire a two-port grammar by reducing actual graph connections.
+
+    Series and parallel reductions preserve full two-terminal responses. The
+    final skeleton carries one independently represented two-port block per
+    residual edge. Enumerating core connectivity choices is complete because
+    source blocks have disjoint interiors. This is exponential in the *core*
+    edge count, not claimed polynomial for arbitrary source graphs.
+
+    If q=None, return a full integer polynomial response in q and z; if q is
+    an integer, return its specialized integer boundary response.
+    """
+    polynomial=q is None
+    Q=Poly.monomial(q=1) if polynomial else q
+    one=Poly.one() if polynomial else 1
+    zero=Poly.zero() if polynomial else 0
+    def leaf(w,c):
+        return poly_leaf(w,c) if polynomial else Pair(w,1)
+    live=set(range(g.n))
+    edges=[(u,v,leaf(w,c)) for u,v,w,c in g.edges]
+    stats={"original_edges":len(edges),"parallel_reductions":0,
+           "series_reductions":0}
+    while True:
+        grouped={}
+        for u,v,p in edges:
+            key=tuple(sorted((u,v)))
+            if key in grouped:
+                grouped[key]=grouped[key].parallel(p)
+                stats["parallel_reductions"]+=1
+            else:
+                grouped[key]=p
+        if len(grouped)<len(edges):
+            edges=[(u,v,p) for (u,v),p in grouped.items()]
+            continue
+        incidence={i:[] for i in live}
+        for i,(u,v,p) in enumerate(edges):
+            incidence[u].append(i)
+            incidence[v].append(i)
+        found=None
+        for mid in sorted(live):
+            if mid not in (g.s,g.t) and len(incidence[mid])==2:
+                i,j=incidence[mid]
+                u=edges[i][0] if edges[i][1]==mid else edges[i][1]
+                v=edges[j][0] if edges[j][1]==mid else edges[j][1]
+                if u!=v:
+                    found=(mid,i,j,u,v)
+                    break
+        if found is None:
+            break
+        mid,i,j,u,v=found
+        p=edges[i][2].series(edges[j][2],Q)
+        edges=[e for k,e in enumerate(edges) if k not in (i,j)]
+        edges.append((u,v,p))
+        live.remove(mid)
+        stats["series_reductions"]+=1
+    r=len(edges)
+    if r>max_core_edges:
+        raise ValueError("Irreducible core exceeds explicit enumeration budget")
+    vertices=sorted(live)
+    index={v:i for i,v in enumerate(vertices)}
+    C,D=zero,zero
+    for mask in range(1<<r):
+        parent=list(range(len(vertices)))
+        def root(x):
+            while parent[x]!=x:
+                x=parent[x]
+            return x
+        weight=one
+        for j,(u,v,p) in enumerate(edges):
+            if mask>>j&1:
+                weight=weight*p.c
+                a,b=root(index[u]),root(index[v])
+                if a!=b:
+                    parent[a]=b
+            else:
+                weight=weight*p.d
+        components=len({root(i) for i in range(len(vertices))})
+        connected=root(index[g.s])==root(index[g.t])
+        free=components-(1 if connected else 2)
+        assert free>=0
+        for _ in range(free):
+            weight=weight*Q
+        if connected:
+            C=C+weight
+        else:
+            D=D+weight
+    stats.update(residual_edges=r,residual_vertices=len(live),
+                 residual_patterns=1<<r)
+    return Pair(C,D),stats
