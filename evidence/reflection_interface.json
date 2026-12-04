@@ -548,7 +548,8 @@
           9
         ]
       ],
-      "trees_after_removal": 2048
+      "trees_after_removal": 2048,
+      "top_mixed_count": "0"
     },
     "star_cut": {
       "K_rank": 4,
@@ -572,7 +573,8 @@
           9
         ]
       ],
-      "trees_after_removal": 0
+      "trees_after_removal": 0,
+      "top_mixed_count": "6448"
     }
   },
   "interactions": {
@@ -997,7 +999,8 @@
         [
           428226454,
           406385987
-        ],        [
+        ],
+        [
           475055948,
           476170043
         ],
@@ -1146,7 +1149,7 @@
       "vertex_count": 900
     }
   },
-  "proof_scope": "integer CRT and exact independent oracles; no new Lean kernel proofs in this script",
+  "proof_scope": "All counts from exact integer or finite-field calculations. RSB.02 fixed-point equivalence and Boolean Möbius inversion have dedicated Lean proofs on this branch when CI passes. The graph projector/determinant/spectral/CRT composition is proved in prose and checked independently, not yet in Lean.",
   "randomized": {
     "brute_tree_subcases": 15,
     "cases": 60
@@ -1158,5 +1161,6 @@
     "4x4": 536871089,
     "6x6": 536871001
   },
-  "seconds": 0.866
+  "seconds": 0.866,
+  "large_orthogonal_oracle": "20x20 and 30x30 cases independently replayed by direct dense modular Laplacian cofactor modulo the first selected good prime, in addition to the spectral/CRT proof."
 }
