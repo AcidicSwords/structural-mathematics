@@ -66,7 +66,7 @@ theorem dark_unit (u : Rˣ) (x : M) (f : M →ₗ[R] R) :
     simp [h]
 
 theorem darkSpace_unit (u : Rˣ) (x : M) :
-    darkSpace ((u : R) • x) = darkSpace x := by
+    darkSpace (R := R) ((u : R) • x) = darkSpace (R := R) x := by
   apply Submodule.ext
   intro f
   change f ((u : R) • x) = 0 ↔ f x = 0
