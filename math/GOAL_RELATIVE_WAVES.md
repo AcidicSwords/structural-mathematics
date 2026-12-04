@@ -710,3 +710,82 @@ Therefore \(C_7\) is the **coarsest exact all-future value representation** and 
 The endomorphism table is now the full relevant **operator grammar** of the example. It is obtained by translation from the source rather than guessed or specified beforehand. The direct exhaustive test checks (DD14)–(DD17) on all 128 typed code states and both physical operator actions. The generic source-driven closure theorem is separately Lean-formalized; this particular finite operator table is currently checked by exact executable enumeration and by the written row identities, not a new Lean declaration.
 
 This example supplies a constructive view of what a consequential degree means: the physical state has \(2^{20}\) coordinates; the full modular wave coset has eight coefficients; and the *actual permitted operator language* exposes only one period-16 digit, one period-4 digit and one period-2 digit. The erased distinctions are not assumed absent. Their inability to influence any legal future is proved by the closure identities.
+
+---
+
+## 16. Attainable promise, learned projective grammar, and exact schedule consequences
+
+**Status.** This chapter extends DD.01–08. Exact arithmetic reference: src/promise_discriminator.py and tests/verify_promise_discriminator.py; experimental finite Lean proof: research/graded_wave/PromiseDiscriminator.lean. This is a source-relative composition of classical finite-ring observability, Myhill–Nerode minimization, unit-orbit geometry, projective group actions and q-binomial parity, not a claim that those constituent theorems are new. The newly connected general hypotheses remain to be formally admitted to the main Lean ledger.
+
+### PD.01 — Minimum behavior under an attainable initial-state promise
+
+Let V=(Z/mZ)^n, let Σ be the supplied WHOLE linear operators, and let c be the numerical receiver. Let D=span{c A_w:w∈Σ*}, K=ann(D), and C:V→Q=V/K be the already certified all-future additive quotient (DD.01–04). For admitted initial states I⊆V, put S={A_w x:x∈I,w∈Σ*}. Then **the coarsest numerical all-future deterministic state on S is exactly C(S)**.
+
+Proof: DD.01 says equality of C-codes is equivalent to equality under every permitted continuation, on all V and hence S. The code is action-compatible, and S is closed under the actual actions. Distinct C-codes have different lawful futures, so no deterministic state representation can merge them. Conversely C(S) itself realizes all those futures. Breadth-first closure from C(I) produces every state with a tagged initial source and physical action word and cannot invent one; it terminates because Q is finite.
+
+This is a minimum **cardinality**, not an asserted minimum encoding or acquisition time. The reachable subset generally is not an additive submodule. Its reduction cannot be silently extended to arbitrary amplitudes.
+
+### PD.02 — Exact reachable state and an automatically discovered phase grammar
+
+For the actual 20-switch, modulo-16, two-letter source of DD.06, the complete additive quotient Q has 128 elements, isomorphic to Z/16 ⊕ Z/4 ⊕ Z/2. Let r_y=C(e_y), y∈F₂³, be the eight coordinate impulse codes in the certified signed marginal. A unit-amplitude physical impulse attains either +r_y or -r_y; both signs occur because q is independent of the phase subgroup.
+
+The 16 starting codes have precisely **64 reachable numerical successors**. They are the 64 distinct unit multiples
+    u r_y, u∈(Z/16)×={1,3,5,7,9,11,13,15}, y∈F₂³.
+The verifier retains an actual initial impulse and chronological word of length ≤2 for each reached state, checks 128 successor edges, and tests each result against the complete quotient. The current numerical receiver of u r_y equals u; the detector profiles distinguish the y labels, so all 64 are different lawful futures. The least reusable state on this initial promise thus has **64 elements, or 6 fixed-width bits**, instead of 128 for arbitrary amplitudes.
+
+The source discovery does NOT assume a phase-state transition table. It applies each whole original letter to the eight generating impulses, and searches for an exact unit multiple of one target generator. It checks that these eight generators span the whole Q using integral HNF, and returns a source/action breaker if the proposed monomial structure fails. The acquired actions are:
+    A(u,y)=(u αA(y), y XOR 3),
+    B(u,y)=(u αB(y), y XOR 1),
+where αA=(3,3,11,11,7,7,15,15) and αB=(7,15,7,15,3,11,3,11), indexed by y=0,…,7. Every factor is a unit modulo16.
+
+Since coordinate impulses generate Q, these eight exact table identities prove the corresponding action law on all Q, not merely on the initial impulse promise.
+
+### PD.03 — The operator algebra itself has only sixteen elements
+
+The table gives on the quotient:
+    A^4=B^4=I, AB=9BA, B^2=9A^2, and 9^2=1 (mod16).
+The factor 9I is central and nontrivial. These equalities are **not** claimed for the raw physical matrices: they hold after quotienting by the certified future-observation kernel.
+
+**Theorem.** The operator group generated by A and B on Q consists of exactly 16 elements. Every chronological word has a normal form 9^ε A^i B^j, where ε,j∈{0,1} and i∈{0,1,2,3}.
+
+Proof: Reorder A and B using AB=9BA, recording one factor9 for each exchange. Use B²=9A² and A⁴=9²=1 to obtain the normal form, so at most 16 elements exist. For exactness, the induced XOR displacement is 3(i mod2) XOR j, giving four possible and distinguishable displacements. At any fixed displacement, the four central factors 1,9,A²,9A² have multiplier patterns (1,1),(9,9),(1,9),(9,1) on y<4 and y≥4. They are all distinct. Hence there are exactly 4×4=16 operators.
+
+**Consequential gauge.** A and B are not equal under exchange as numerical operators; their commutator contributes the observable factor9. But a zero/nonzero linear receiver cannot distinguish x from 9x: multiplication by a unit preserves every zero linear equation. In the resulting projective quotient the induced dynamics are the commuting XOR translations y↦y XOR3 and y↦y XOR1. The apparent noncommutative dynamics have become a four-element commutative action group, with the omitted phase retained as an explicit numerical reconstruction factor.
+
+### PD.04 — Absence depends on the actual test grammar
+
+Fix the same 64 reachable states, changing only the admitted receiver:
+
+* Full numerical output after any legal word distinguishes all 64 states (6-bit minimum).
+* Zero/nonzero of **one** numerical word output distinguishes **none** of them: only one behavioral state. Every source whole letter reduces modulo2 to a permutation, all Walsh characters become +1 modulo2, and each initial impulse has odd mass. All legal future numerical outputs are therefore odd; none can be zero.
+* Zero/nonzero of **any Z/16-linear superposition of legal word outputs** distinguishes exactly eight unit-orbit classes (3-bit minimum). In this stronger measurement language the three tagged word measurements c, cA, cB generate every legal numerical future detector. Their normalized profiles on y=0..7 are respectively (1,αA(y),αB(y)). Unit multiplication leaves every zero equation unchanged; the explicit separating question tree below proves no two different y may be merged.
+
+The third receiver is not equivalent to the second: the right to linearly combine responses is an additional **measurement operation**, not permission to choose the individual signed-wave terms as physical actions.
+
+### PD.05 — Minimal questions are not identical to minimal information
+
+All lawful zero-superposition questions have coefficients (λ0,λA,λB)∈(Z/16)^3 and ask whether λ0 f0+λA fA+λB fB=0. The 4096 coefficient triples yield exactly 16 different zero-set signatures on the eight y classes, as independently enumerated.
+
+**Theorem.** Three adaptive yes/no zero questions are sufficient and necessary to determine y. No three fixed (nonadaptive) questions suffice, but four fixed questions do.
+
+Constructive adaptive strategy: First ask whether 2f0+2fB=0. It splits y=0..3 from y=4..7. In the first branch ask f0+fB=0, separating {1,3} from {0,2}. In the second branch ask f0+fA=0, separating {6,7} from {4,5}. In either branch, ask 3fA+fB=0 to separate the remaining two labels. This is an exact three-level decision tree, meeting the information bound log₂8=3.
+
+For the nonadaptive lower bound, three binary questions distinguishing all eight states would each need precisely four zero results. The exhaustive 4096-triple classification yields only six such balanced signatures, with masks 0x0f/0xf0, 0x66/0x99 and 0x69/0x96. They are three complementary pairs, and their three independent-looking indicators satisfy 0x66=0x0f XOR 0x69; thus all fixed choices depend on at most two binary partitions and cannot distinguish eight states. The four fixed questions f0+5fA, f0+9fA, 5f0+fA and 2f0+fA+5fB have zero sets {0,1}, {4,5}, {2,3} and {1,2,5,6}, respectively, which distinguish all eight. The verification program checks the complete finite coefficient grammar and both optimums.
+
+### PD.06 — A complete problem solved without exploring its schedules
+
+Consider every possible chronology containing exactly 36 A operations and 36 B operations. There are N=binom(72,36)=442512540276836779204 such schedules. Let inv(w) count B-before-A inversions. On the numerical quotient, exchanging adjacent B,A multiplies the result by 9. Hence
+    T_w=9^inv(w) A^36 B^36 = 9^inv(w) I.
+For an initial unit impulse with receiver value 1, all schedules produce either 1 or 9 modulo16.
+
+**Theorem.** Exactly 221256270142955957252 schedules produce 1, and 221256270133880821952 schedules produce 9. Their difference is binom(36,18)=9075135300.
+
+Proof: Pair positions (1,2),(3,4),…,(71,72). For a word containing a mixed adjacent pair, interchange the first such pair. This is a sign-reversing involution on (-1)^inv(w), preserving the A/B counts. Only words of 36 identical adjacent pairs survive. They have 18 AA and 18 BB pairs, so there are binom(36,18) fixed points and each has even inversion parity (each inverted pair contributes four inversions). Hence E-O=binom(36,18) and E+O=binom(72,36); solving gives the stated integers. Smaller count instances and short operator words are verified by full enumeration.
+
+The cancellation count is a classical q-binomial-at-minus-one identity. The new source-specific result is that the actual discovered quotient-operator commutator makes this identity determine the required numerical outputs of the original wave problem.
+
+### PD.07 — Scope and proof obligations
+
+The strongest claims above depend on unrestricted additive inputs for the first HNF quotient, followed by the **explicit impulse initial promise** for the 64-state reachable submachine. Extending the physical action alphabet, allowing nonlinear tests, or changing the modulus can invalidate the compression. The generic HNF/SNF producer, unit-orbit converse on arbitrary finite modules, 16-element source-to-operator isomorphism, and adaptive test optimality have exact paper proofs and executable finite certificates, but are not all yet kernel-formalized. The experimental Lean source checks the unit gauge and finite commutation tables. The discovered 64→8→1 hierarchy is *not* a universal theorem for arbitrary puzzle inputs or arbitrary receivers.
+
+The general open direction is to acquire such quotient grammars directly from succinct source operations without first enumerating either the full physical state or a large intermediate operator algebra. This example demonstrates exactly what needs to be certified: a provenance-preserving observation span, an attained promise, an operator-compatible quotient, a lawful test menu, and constructive counterexamples whenever a proposed translation would merge consequentially different states.
