@@ -26,11 +26,12 @@ theorem accepted_join_iff (p r q : P) :
 section Boolean
 
 /-- A Boolean threshold is a monoid character of the join semilattice. -/
-def accepts (p q : P) [DecidableLE P] : Bool := decide (Accepted p q)
+def accepts (p q : P) [DecidableLE P] : Bool := decide (p ≤ q)
 
 theorem accepts_join (p r q : P) [DecidableLE P] :
     accepts (p ⊔ r) q = (accepts p q && accepts r q) := by
-  simp [accepts, Accepted, sup_le_iff]
+  by_cases hp : p ≤ q <;> by_cases hr : r ≤ q <;>
+    simp [accepts, sup_le_iff, hp, hr]
 
 end Boolean
 
