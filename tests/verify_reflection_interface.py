@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Independent exact tests of reflection-Schur gluing against combinatorial and integer oracles."""
+from __future__ import annotations
+import json,random,sys,time
+from fractions import Fraction
+from pathlib import Path
+import sympy as sp
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
+from reflection_interface import (
+    grid_edges,source_edges,brute_cofactor_count,weighted_cofactor_count,
+    weighted_exact_counts,exact_counts,grid_prime_certificate,
+    direct_bruteforce_count,components,rank_mod,det_mod,
+    primes_with_roots,root_of_order,path_modes)
+
+
+def rational_transfer(a,b,F):
+    N=a*b;L=sp.zeros(N)
+    for x,y in grid_edges(a,b):
+        L[x,x]+=1;L[y,y]+=1;L[x,y]-=1;L[y,x]-=1
+    G=L[:N-1,:N-1].inv()
+    B=sp.zeros(N-1,len(F))
+    for j,(u,v) in enumerate(F):
+        if u!=N-1:B[u,j]=1
+        if v!=N-1:B[v,j]=-1
+    return B.T*G*B
+
+
+def verify_reflection(a,b,p):
+    from math import lcm
+    q=lcm(4*a,4*b)
+    if (p-1)%q:return False
+    z=root_of_order(p,q)
+    # Orthogonality with normalizers; exact restriction of 2a-cyclic even waves.
+    for n in (a,b):
+        zr=pow(z,q//(4*n),p)
+        phi,lam,norm=path_modes(n,p,zr)
+        for i in range(n):
+            for j in range(n):
+                s=sum(phi[i][x]*phi[j][x] for x in range(n))%p
+                assert s==(norm[i] if i==j else 0)
+            for x in range(n):
+                left=phi[i][x-1] if x>0 else phi[i][0]
+                right=phi[i][x+1] if x<n-1 else phi[i][n-1]
+                assert (2*phi[i][x]-left-right-lam[i]*phi[i][x])%p==0
+    return True
+
+
+def main():
+    start=time.perf_counter();rng=random.Random(100352)
+    evidence={'proof_scope':'integer CRT and exact independent oracles; no new Lean kernel proofs in this script',
+              'combinatorial':[], 'randomized':{'cases':0,'brute_tree_subcases':0},
+              'interactions':{},'disconnections':{},'large':{},'reflection':{}}
+    for a,b in [(1,5),(2,2),(2,3),(3,3),(3,4),(4,4),(5,5),(6,6)]:
+        E=grid_edges(a,b)
+        sets=[[],E[:1],E[:2],E[-2:]]
+        if a==b==4:
+            sets += [[(5,6),(6,10),(9,10),(5,9)],[(1,5),(4,5),(5,6),(5,9)]]
+        for s in sets:
+            s=list(dict.fromkeys(s))
+            mod=[(u,v,-1) for u,v in s]
+            got=exact_counts(a,b,s);wr=weighted_exact_counts(a,b,mod)
+            ref=brute_cofactor_count(a,b,s)
+            assert got['tau_modified']==wr['modified']==ref
+            assert got['tau_base']==wr['base']==brute_cofactor_count(a,b)
+            assert (ref==0)==(components(a,b,s)>1)
+            evidence['combinatorial'].append({'grid':[a,b],'removed':[list(e) for e in s],
+                                              'tau':ref,'primes':len(got['primes'])})
+        if a*b<=12:
+            # Distinct combinatorial oracle: enumerate edge subsets, not determinants.
+            E=grid_edges(a,b)
+            for s in [[],E[:1],E[:2]]:
+                assert direct_bruteforce_count(a,b,s)==brute_cofactor_count(a,b,s)
+                evidence['randomized']['brute_tree_subcases']+=1
+    for _ in range(60):
+        a=rng.choice([2,3,4]);b=rng.choice([2,3,4]);n=a*b
+        E=grid_edges(a,b);s=rng.sample(E,min(len(E),rng.randrange(0,5)))
+        # Choose arbitrary chord additions and edge deletions, condition on nonnegative final weights.
+        mods=[(*e,-1) for e in s]
+        for _ in range(rng.randrange(0,3)):
+            x,y=rng.sample(range(n),2);mods.append((x,y,rng.randrange(1,4)))
+        got=weighted_exact_counts(a,b,mods)
+        independent=weighted_cofactor_count(a,b,mods)
+        assert got['modified']==independent
+        evidence['randomized']['cases']+=1
+    Fcycle=[(5,6),(6,10),(9,10),(5,9)]
+    Fstar=[(1,5),(4,5),(5,6),(5,9)]
+    Kcycle=rational_transfer(4,4,Fcycle);Kstar=rational_transfer(4,4,Fstar)
+    assert Kcycle.rank()==3 and Kcycle.det()==0
+    assert (sp.eye(4)-Kcycle).det()==sp.Rational(1,49)
+    assert (sp.eye(4)-Kstar).det()==0 and Kstar.rank()==4
+    assert (sp.eye(4)-Kstar).nullspace()!=[]
+    assert brute_cofactor_count(4,4,Fcycle)==2048
+    assert brute_cofactor_count(4,4,Fstar)==0
+    # Geometric cut/cycle duality as ranks over Q.
+    assert (Kcycle.nullspace()!=[]) and not (sp.eye(4)-Kcycle).nullspace()
+    assert not Kstar.nullspace() and (sp.eye(4)-Kstar).nullspace()
+    evidence['disconnections']={
+      'cycle':{'edges':[list(e) for e in Fcycle],'K_rank':Kcycle.rank(),'det_K':str(Kcycle.det()),
+               'det_I_minus_K':str((sp.eye(4)-Kcycle).det()),'trees_after_removal':2048},
+      'star_cut':{'edges':[list(e) for e in Fstar],'K_rank':Kstar.rank(),'det_K':str(Kstar.det()),
+              'det_I_minus_K':str((sp.eye(4)-Kstar).det()),'trees_after_removal':0}}
+    old=brute_cofactor_count(4,4)
+    corners=[(0,15),(3,12)]
+    interacting=[(0,15),(0,3)]
+    Korth=rational_transfer(4,4,corners)
+    Kint=rational_transfer(4,4,interacting)
+    assert Korth[0,1]==0 and Korth[0,0]==Korth[1,1]==sp.Rational(13,7)
+    assert Kint[0,1]==sp.Rational(13,14)
+    def plus(F):return weighted_cofactor_count(4,4,[(*f,1) for f in F])
+    assert plus(corners)==819200
+    assert plus(interacting)==663552
+    assert plus(interacting)==sp.Rational(plus(interacting[:1])*plus(interacting[1:]),old)-old*Kint[0,1]**2
+    evidence['interactions']={
+        'base_grid_trees':old,
+        'orthogonal_shortcuts':{'edges':corners,'transfer_K':[[str(x) for x in row] for row in Korth.tolist()],
+             'trees_with_both':plus(corners),'trees_independent_prediction':str(sp.Rational(plus(corners[:1])*plus(corners[1:]),old))},
+        'interfering_shortcuts':{'edges':interacting,'transfer_K':[[str(x) for x in row] for row in Kint.tolist()],
+             'trees_with_both':plus(interacting),'independent_prediction':str(sp.Rational(plus(interacting[:1])*plus(interacting[1:]),old)),
+             'cross_correction':str(old*Kint[0,1]**2)}
+       }
+    # On prime fields, verify character orthogonality and the path endpoint reflection law.
+    for a,b in [(1,7),(3,4),(4,4),(6,6),(10,11)]:
+        p=next(primes_with_roots(__import__('math').lcm(4*a,4*b)))
+        assert verify_reflection(a,b,p)
+        evidence['reflection'][f'{a}x{b}']=p
+    # Compare modular K from reflected waves to exact rational Green on a small source.
+    for a,b,F in [(3,3,grid_edges(3,3)[:3]),(4,4,Fcycle),(4,4,Fstar)]:
+        p=next(primes_with_roots(__import__('math').lcm(4*a,4*b)))
+        cert=grid_prime_certificate(a,b,F,p)
+        K=rational_transfer(a,b,F)
+        for i in range(len(F)):
+            for j in range(len(F)):
+                x=K[i,j];assert cert.transfer[i][j]==int(x.p)*pow(int(x.q),-1,p)%p
+    # Actual non-enumerative large computation; we can prove exactness by the
+    # modular spectral formula and the Hadamard+CRT uniqueness bound.
+    for a,b,mods in [(20,20,[(0,399,1),(19,380,1),(0,1,-1),(11,31,-1)]),
+                     (30,30,[(0,899,1),(29,870,1),(0,1,-1),(17,47,-1)])]:
+        t=time.perf_counter();ans=weighted_exact_counts(a,b,mods)
+        assert ans['modified']>0 and ans['base']>0
+        assert ans['modified']<ans['bound'] and ans['base']<ans['bound']
+        from math import prod
+        assert prod(ans['primes'])>ans['bound']
+        assert ans['CRT_modulus']==prod(ans['primes'])
+        for p,(b0,b1) in zip(ans['primes'],ans['residues']):
+            assert ans['base']%p==b0 and ans['modified']%p==b1
+            # A separately recalculated finite-field wave is the replay oracle.
+            base_res,mod_res,_=__import__('reflection_interface').weighted_prime_certificate(a,b,mods,p)
+            assert (base_res,mod_res)==(b0,b1)
+        evidence['large'][f'{a}x{b}']={'vertex_count':a*b,'base_trees':str(ans['base']),
+          'modified_trees':str(ans['modified']),'prime_count':len(ans['primes']),
+          'primes':ans['primes'],'residues':ans['residues'],'modifications':ans['modifications'],
+          'bound_digits':len(str(ans['bound'])),'seconds':round(time.perf_counter()-t,4)}
+    evidence['seconds']=round(time.perf_counter()-start,3)
+    target=ROOT/'evidence'/'reflection_interface.json'
+    target.write_text(json.dumps(evidence,indent=2,sort_keys=True),encoding='utf8')
+    print('PASS',len(evidence['combinatorial']),'grid cases,',evidence['randomized']['cases'],'random modifications,',
+          evidence['randomized']['brute_tree_subcases'],'brute-force tree counts',
+          len(evidence['large']),'large exact CRT cases; seconds',evidence['seconds'])
+    for key,val in evidence['large'].items():print(key,'vertices',val['vertex_count'],'digits',len(val['modified_trees']),'primes',val['prime_count'])
+
+if __name__=='__main__':main()
