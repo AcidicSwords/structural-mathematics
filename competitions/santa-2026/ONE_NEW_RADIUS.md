@@ -29,3 +29,15 @@ The scored run enumerated **23,401,033** possible first new integers counted sep
 ```sh
 python competitions/santa-2026/certificates/one_new_value.py "$PUZZLES" "$PORTFOLIO" "$RUN/one-new.json" --workers 4 --leader 122629
 ```
+
+## A floor even when every value may change
+
+Track the first $k$ distinct auxiliary values of a successful program, counting an integer only when it is neither an initial value nor a target. Start with $P_0=S$. Before each new auxiliary, close the current pool under every achievable target. Then grant every one-operation result from the enlarged pool at once to form $P_j$. Induction on actual first appearances places all first $k$ auxiliaries in $P_k$. Grant the entire pool and the other target labels as operands when testing each target's first write. If some target still has no recipe from these operands, every true solution uses more than $k$ auxiliaries.
+
+The earlier target-packing inequality now counts only auxiliaries beyond the granted pool. For a forced target, its first write either uses one external integer with a known operand, uses a repeated external integer, or uses two distinct external integers. Inverting all operations enumerates the targets covered by one external integer. Each unordered pair of external integers can cover one additional target, plus the jointly producible excess enumerated by the pair test. Optimistically maximizing these capacities for $h$ external integers bounds the number of targets they can cover. If the bound falls short, that many external integers cannot suffice. Since the actual first $k$ auxiliaries have already been paid and all belong to the pool, adding $k$ gives a lower bound on the total auxiliary count. [Shared packing inequality](certificates/santa_packing.py) · [Prefix bound and independent small test](certificates/prefix_packing.py)
+
+Running this with up to three pool expansions lifted the unrestricted whole-competition floor from **33,680 to 35,225** and raised 896 individual bounds. An expansion that exceeds the work limit contributes no new constraint. All 7,168 comparisons with reachable-set enumeration on the tiny domain obeyed the bound. Substituting these unconditional row floors for $t_i$ in the mixed calculation gives **122,806** for eleven unrestricted rows and **122,590** for twelve. [All unconditional row floors](certificates/prefix_packing.json)
+
+```sh
+python competitions/santa-2026/certificates/prefix_packing.py "$PUZZLES" "$RUN/prefix.json" --workers 3
+```

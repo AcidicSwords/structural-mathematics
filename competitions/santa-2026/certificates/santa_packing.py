@@ -70,6 +70,26 @@ def packing(starts, targets, limit):
     for a in known:
         for b in known:
             forced -= outputs(a, b, limit) - {a, b}
+    # C_j pools every predecessor branch. Arbitrarily many target writes may
+    # occur before the next helper.
+    early = []
+    available = set(starts)
+    for _ in range(2):
+        while True:
+            generated = set().union(
+                *(outputs(a, b, limit) for a in available for b in available if a <= b)
+            )
+            hits = (targets - available) & generated
+            if not hits:
+                break
+            available |= hits
+        available |= generated
+        early.append(available - known)
+    return len(targets - starts) + auxiliary_floor(known, forced, limit, early)
+
+
+def auxiliary_floor(known, forced, limit, early=()):
+    """Lower-bound helpers beyond the granted values for the forced target writes."""
     ordered = sorted(forced)
     bonuses = {}
     for i, t in enumerate(ordered):
@@ -84,21 +104,6 @@ def packing(starts, targets, limit):
     single = sorted(supports.values(), reverse=True)
     extra = sorted((w - 1 for w in bonuses.values() if w > 1), reverse=True)
     vertices = supports.keys() | neighbors.keys()
-    # C_j relaxes the possible first j helpers by pooling every predecessor
-    # branch. Arbitrarily many target outputs may be produced between helpers.
-    early = []
-    available = set(starts)
-    for _ in range(2):
-        while True:
-            generated = set().union(
-                *(outputs(a, b, limit) for a in available for b in available if a <= b)
-            )
-            hits = (targets - available) & generated
-            if not hits:
-                break
-            available |= hits
-        available |= generated
-        early.append(available - known)
     helpers = 0
     while True:
         pairs = helpers * (helpers - 1) // 2
@@ -127,7 +132,7 @@ def packing(starts, targets, limit):
                     ),
                 )
             if pairs + twice // 2 >= len(forced):
-                return len(targets - starts) + helpers
+                return helpers
         helpers += 1
 
 
