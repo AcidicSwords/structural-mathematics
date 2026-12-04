@@ -1,5 +1,7 @@
 # Inverse-square-root compilation experiments
 
+The four-digit inverse root interface has exact Boolean multiplicative complexity seven. A separating set of 18 legal rows rules out six ANDs. At nine digits the forward stage requires at least 21. [Root-stage proofs and programs](ROOT_CLOSURE.md)
+
 The 36-qubit Elias T.-H. Shieh circuit with SHA-256 prefix `4c903fac` has 147 disjoint phase-repair regions that can each be replaced by a directly controlled cubic phase. The organizer’s verifier passes the resulting circuit on 200,540,928 shots. Its reaction depth falls from 1,641 to 1,541. Both versions use exactly 1,433.75 expected native Toffoli-like gates, 4.5 expected T gates and 33 fine rotations. These resource counts give the same expected leaderboard contribution. [Organizer verifier results and exact checks](verification.json)
 
 ## The published return-carry fold
