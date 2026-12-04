@@ -10,7 +10,8 @@ from reflection_interface import (
     grid_edges,source_edges,brute_cofactor_count,weighted_cofactor_count,
     weighted_exact_counts,exact_counts,grid_prime_certificate,
     direct_bruteforce_count,components,rank_mod,det_mod,
-    primes_with_roots,root_of_order,path_modes)
+    primes_with_roots,root_of_order,path_modes,
+    learn_terminal_signature,predict_from_terminal_signature)
 
 
 def rational_transfer(a,b,F):
@@ -155,6 +156,93 @@ def main():
              'trees_with_both':plus(interacting),'independent_prediction':str(sp.Rational(plus(interacting[:1])*plus(interacting[1:]),old)),
              'cross_correction':str(old*Kint[0,1]**2)}
        }
+    # A source-level, terminal-only rank certificate: six possible changes
+    # among the four corners have degree at most three, before looking inside
+    # the grid. Low-order Boolean samples recover every higher interaction.
+    terminals=[0,3,12,15]
+    candidate=list(__import__('itertools').combinations(terminals,2))
+    assert len(candidate)==6
+    portK=rational_transfer(4,4,candidate)
+    assert portK.rank()==3
+    N=1<<len(candidate); samples={}; coefficients={}
+    for mask in range(N):
+        subset=[candidate[i] for i in range(6) if (mask>>i)&1]
+        idx=[i for i in range(6) if (mask>>i)&1]
+        minor=portK.extract(idx,idx) if idx else sp.zeros(0)
+        if mask.bit_count()<=3:
+            samples[mask]=sp.Rational(weighted_cofactor_count(4,4,[(*e,1) for e in subset]),old)
+            coefficients[mask]=sum((-1)**(mask.bit_count()-sub.bit_count())*samples[sub]
+                                   for sub in range(N) if (sub&mask)==sub)
+            assert coefficients[mask]==minor.det()
+        else:
+            assert minor.det()==0
+    assert len(samples)==42
+    for mask in range(N):
+        selected=[(*candidate[i],1) for i in range(6) if (mask>>i)&1]
+        predicted=old*sum(val for sub,val in coefficients.items() if (sub&mask)==sub)
+        assert predicted==weighted_cofactor_count(4,4,selected)
+    for _ in range(25):
+        weights=[rng.randrange(5) for i in range(6)]
+        predicted=old*sum(val*__import__('math').prod(weights[i] for i in range(6)
+                            if (sub>>i)&1) for sub,val in coefficients.items())
+        assert predicted==weighted_cofactor_count(4,4,[(*e,w) for e,w in zip(candidate,weights)])
+    evidence['low_degree_acquisition']={
+        'terminals':terminals,'candidate_edges':[list(e) for e in candidate],
+        'interface_rank':3,'maximum_interaction_degree':3,
+        'observations_required':42,'binary_edit_combinations':64,
+        'all_binary_combinations_verified':64,'random_weighted_cases_verified':25,
+        'top_degree_coefficients':{str(mask):str(val) for mask,val in coefficients.items()
+                                   if mask.bit_count()==3}}
+
+    # Stronger: six singleton additions and the baseline fully determine the
+    # pairwise resistance metric, and polarize to EVERY cross-edge interaction.
+    calls={}
+    def single_addition(u,v):
+        pair=tuple(sorted((u,v)))
+        assert pair not in calls
+        out=weighted_cofactor_count(4,4,[(pair[0],pair[1],1)])
+        calls[pair]=out
+        return out
+    signature=learn_terminal_signature(terminals,old,single_addition)
+    assert signature['query_count']==7 and len(calls)==6
+    assert len(signature['gram'])==3
+    R=signature['resistances']
+    for i,(u,v) in enumerate(candidate):
+        assert R[u,v]==portK[i,i]
+    for i,(a,b) in enumerate(candidate):
+        for j,(c,d) in enumerate(candidate):
+            assert (R[a,d]+R[b,c]-R[a,c]-R[b,d])/2==portK[i,j]
+    for mask in range(64):
+        edits=[(*candidate[i],1) for i in range(6) if (mask>>i)&1]
+        assert predict_from_terminal_signature(signature,edits)==weighted_cofactor_count(4,4,edits)
+    for _ in range(25):
+        edits=[(*e,rng.randrange(5)) for e in candidate]
+        assert predict_from_terminal_signature(signature,edits)==weighted_cofactor_count(4,4,edits)
+    evidence['terminal_signature']={
+        'terminals':terminals,'pairwise_single_edge_measurements':6,
+        'total_source_measurements':7,'symmetric_gram_dimension':3,
+        'all_binary_edit_combinations_verified':64,'random_weighted_edits_verified':25,
+        'resistances':{f'{u},{v}':str(R[u,v]) for u,v in candidate},
+        'gram':[[str(x) for x in row] for row in signature['gram']]}
+
+    # A fixed original reference chart remains valid through a disconnected
+    # graph and a subsequent reconnecting edit, without dividing by τ=0.
+    star_terminals=[1,4,5,6,9]
+    star_signature=learn_terminal_signature(star_terminals,old,
+        lambda u,v:weighted_cofactor_count(4,4,[(u,v,1)]))
+    operations=[(*e,-1) for e in Fstar]+[(*Fstar[-1],1)]
+    accumulated=[];prefix_counts=[]
+    for edit in operations:
+        accumulated.append(edit)
+        got=predict_from_terminal_signature(star_signature,accumulated)
+        assert got==weighted_cofactor_count(4,4,accumulated)
+        prefix_counts.append(got)
+    assert prefix_counts==[43456,16080,5100,0,5100]
+    evidence['singular_prefix_reconstruction']={
+        'terminal_count':5,'interface_matrix_dimension':4,
+        'operations':[list(e) for e in operations],
+        'prefix_tree_counts':prefix_counts,'disconnects_then_reconnects':True,
+        'source_measurements':star_signature['query_count']}
     # On prime fields, verify character orthogonality and the path endpoint reflection law.
     for a,b in [(1,7),(3,4),(4,4),(6,6),(10,11)]:
         p=next(primes_with_roots(__import__('math').lcm(4*a,4*b)))
