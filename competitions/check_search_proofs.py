@@ -11,6 +11,8 @@ SOURCES = [
     HERE
     / "google-verifiable-quantum-circuit-compilation/dqi_research/GaugeProfile.lean",
     HERE
+    / "google-verifiable-quantum-circuit-compilation/dqi_research/ParityReadout.lean",
+    HERE
     / "google-verifiable-quantum-circuit-compilation/chemistry_research/NormalizationFloor.lean",
     HERE
     / "google-verifiable-quantum-circuit-compilation/inverse_research/RootClosure.lean",
@@ -24,6 +26,7 @@ run_cmd
     if (`SantaCompetition.HelperExchange).isPrefixOf name ||
         (`SantaCompetition.CutInterfaces).isPrefixOf name ||
         (`QuantumCompetition.GaugeProfile).isPrefixOf name ||
+        (`QuantumCompetition.ParityReadout).isPrefixOf name ||
         (`QuantumCompetition.NormalizationFloor).isPrefixOf name ||
         (`QuantumCompetition.RootClosure).isPrefixOf name then
       unless info.isUnsafe || info.isPartial do
@@ -37,6 +40,9 @@ run_cmd
       project.contains `QuantumCompetition.GaugeProfile.quadratic_roots &&
       project.contains `QuantumCompetition.GaugeProfile.splice_optimum &&
       project.contains `QuantumCompetition.GaugeProfile.earliest_pair_count &&
+      project.contains `QuantumCompetition.ParityReadout.aggregate &&
+      project.contains `QuantumCompetition.ParityReadout.odd_amplitude &&
+      project.contains `QuantumCompetition.ParityReadout.large_fiber &&
       project.contains `QuantumCompetition.NormalizationFloor.column_bound &&
       project.contains `QuantumCompetition.NormalizationFloor.factor_floor &&
       project.contains `QuantumCompetition.NormalizationFloor.strict_radicand_floor &&
