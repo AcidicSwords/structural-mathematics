@@ -30,11 +30,12 @@ Flouro's loader structure and Goodpjw2008's published chemistry weights.
 |---|---:|---:|---:|
 | Earlier full-merit source | 1 / 15 | 3,225 | 244,296,642.64 |
 | Rebuilt from the delta tables using banked lookups | 15 / 15 | 4,752 | 302,258,260.62 |
-| Rebuilt using changes of affine coordinates | 15 / 15 | **3,694** | **261,643,055.73** |
+| Rebuilt using changes of affine coordinates | 15 / 15 | 3,694 | 261,643,055.73 |
+| Affine coordinates with direct quadratic phase corrections | 15 / 15 | **3,651** | **260,011,662.50** |
 
-All three components passed the organizer's full shot check on the same
+All four components passed the organizer's full shot check on the same
 local salt. The final component uses 405 qubits, with at most 128 in any
-loader. Its mean whole-component gate cost is 13,785.9832. The static
+loader. Its mean whole-component gate cost is 13,700.0250. The static
 single-pass count includes phase corrections that execute only on the
 corresponding measurement outcome. A fresh Linux build reproduced all
 16 final component members exactly.
@@ -63,6 +64,8 @@ monomial to that destination and reverse the CNOTs. The common increment
 has been broadcast. An exceptional product of three raw address bits uses
 a restored dirty bit for the update or one conditional CCZ for a phase.
 
+A single parity used only by a measurement-conditioned Z phase admits a cheaper implementation. If the available frame omits a bit `aᵢaⱼ` from that parity, apply a CZ on the original address coordinates under the same measurement condition. Multiplication of the two phase signs restores the required phase. Each missing term can be applied independently, eliminating the corresponding encoding constraint. The option `--fold-z-phases` makes this substitution and removes 43 static Toffolis per traversal. Both affine constructions were clean-built separately, with all 16 members identical to their original builds.
+
 Within the fixed gate order and these individual column changes, choose
 the longest feasible consecutive interval for each of the five binary
 systems. Feasibility passes to every subinterval, so extending the first
@@ -80,7 +83,7 @@ path. The independent banked construction uses the builder's `--banked`
 option.
 
 ```sh
-python build_total_xor.py "$FULL_MERIT_ZIP" "$RUN/dfthcsos"
+python build_total_xor.py "$FULL_MERIT_ZIP" "$RUN/dfthcsos" --fold-z-phases
 python check_total_xor.py "$FULL_MERIT_ZIP" "$RUN/dfthcsos"
 python "$DATA/verifiers/dfthcsos/verify.py" "$RUN/dfthcsos" --salt structural-mathematics-local-replay-2026-12-02
 ```

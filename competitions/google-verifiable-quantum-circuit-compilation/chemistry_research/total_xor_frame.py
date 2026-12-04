@@ -84,7 +84,7 @@ def extend_frame(equations, forms):
     return updated
 
 
-def minimum_changes(events, rows):
+def minimum_changes(events, rows, fold_z_phases=False):
     """Greedily cover each cache bit's ordered equations by maximal feasible intervals.
 
     A subinterval of a feasible interval is feasible. Extending the first interval
@@ -92,7 +92,9 @@ def minimum_changes(events, rows):
     """
     special = [extend_frame({}, event[3]) is None for event in events]
     grouped = [
-        [(row & ELIGIBLE, cache_part(row)) for row, _ in event[3]] if not skip else []
+        [(row & ELIGIBLE, cache_part(row)) for row, _ in event[3]]
+        if not skip and not (fold_z_phases and event[0] == "Z")
+        else []
         for event, skip in zip(events, special)
     ]
     schedule = {}
@@ -168,7 +170,7 @@ def minimum_changes(events, rows):
     return schedule, special
 
 
-def compile_frame(raw):
+def compile_frame(raw, fold_z_phases=False):
     header, prefix, events, rows, offsets = frame(raw)
     lines = header + prefix
     twisting = [0] * 5
@@ -235,6 +237,15 @@ def compile_frame(raw):
 
     def run(event):
         op, bit, v, forms = event
+        if op == "Z" and fold_z_phases:
+            row, off = forms[0]
+            residual = cache_part(row)
+            for j, encoded in enumerate(twisting):
+                residual ^= ((row & encoded).bit_count() % 2) << j
+            phase_or_write((row & ~HIDDEN, off), bit, None)
+            for j in support(residual):
+                emit("CZ", PAIRS[j], bit)
+            return
         for row, _ in forms:
             if cache_part(row) != sum(
                 ((m & row).bit_count() % 2) << j for j, m in enumerate(twisting)
@@ -297,7 +308,7 @@ def compile_frame(raw):
         else:
             raise ValueError("Unexpected cubic operation")
 
-    schedule, special = minimum_changes(events, rows)
+    schedule, special = minimum_changes(events, rows, fold_z_phases)
     for t, event in enumerate(events):
         for j, mask in schedule.get(t, []):
             broadcast(mask, lambda dest, _: emit("CCX", [*PAIRS[j], dest]))

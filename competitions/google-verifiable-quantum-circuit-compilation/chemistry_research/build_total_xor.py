@@ -14,7 +14,7 @@ from total_xor_frame import compile_frame
 from check_total_xor import prove
 
 
-def build(archive, destination, banked=False):
+def build(archive, destination, banked=False, fold_z_phases=False):
     import kickmix
 
     destination.mkdir(parents=True, exist_ok=False)
@@ -37,7 +37,9 @@ def build(archive, destination, banked=False):
             previous = current
             if not banked:
                 code = (
-                    buf.getvalue().decode() if k == 0 else compile_frame(buf.getvalue())
+                    buf.getvalue().decode()
+                    if k == 0
+                    else compile_frame(buf.getvalue(), fold_z_phases=fold_z_phases)
                 )
                 if not prove(code.encode(), addresses, columns):
                     raise ValueError(f"Full XOR identity failed for batch {k}")
@@ -93,9 +95,14 @@ if __name__ == "__main__":
     p.add_argument("portfolio", type=Path)
     p.add_argument("component_directory", type=Path)
     p.add_argument(
+        "--fold-z-phases",
+        action="store_true",
+        help="Apply missing low-address quadratic phases directly as conditional CZs",
+    )
+    p.add_argument(
         "--banked",
         action="store_true",
         help="Use the independent banked table compiler for comparison",
     )
     args = p.parse_args()
-    build(args.portfolio, args.component_directory, args.banked)
+    build(args.portfolio, args.component_directory, args.banked, args.fold_z_phases)
