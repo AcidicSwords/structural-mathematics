@@ -1,0 +1,123 @@
+{
+  "impossibility": {
+    "forward_closed_facts": [
+      "seed"
+    ],
+    "status": "unreachable_in_palette",
+    "target": "goal"
+  },
+  "new_information": {
+    "added_source_fact": "a",
+    "expanded": 2,
+    "new_cut_bound": 4,
+    "new_minimum": 4,
+    "old_minimum": 5,
+    "plan": [
+      "direct_b",
+      "finish"
+    ]
+  },
+  "random_exhaustive": {
+    "bellman_checks": 732,
+    "cases": 140,
+    "cut_certificates": 88,
+    "examples": [
+      {
+        "cut_bound": 2,
+        "facts": 6,
+        "plan_cost": 2,
+        "slice": 1,
+        "trial": 0
+      },
+      {
+        "cut_bound": 0,
+        "facts": 5,
+        "plan_cost": 0,
+        "slice": 5,
+        "trial": 1
+      },
+      {
+        "cut_bound": 3,
+        "facts": 3,
+        "plan_cost": 3,
+        "slice": 1,
+        "trial": 7
+      },
+      {
+        "cut_bound": 5,
+        "facts": 6,
+        "plan_cost": 5,
+        "slice": 1,
+        "trial": 8
+      },
+      {
+        "cut_bound": 4,
+        "facts": 5,
+        "plan_cost": 4,
+        "slice": 2,
+        "trial": 9
+      }
+    ],
+    "seed": 20261204,
+    "solvable": 77,
+    "unreachable": 63
+  },
+  "shared": {
+    "backward_fact_count": 5,
+    "cut_actions": [
+      [
+        "direct_b",
+        "shared"
+      ],
+      [
+        "direct_a",
+        "shared"
+      ]
+    ],
+    "cut_weights": [
+      4,
+      1
+    ],
+    "forward_fact_count": 23,
+    "min_cost": 5,
+    "plan_rule_ids": [
+      "shared",
+      "reuse_a",
+      "reuse_b",
+      "finish"
+    ],
+    "proof_verified": true,
+    "relevant_fact_count": 5,
+    "slotted_search_expanded": 7,
+    "unreduced_search_expansion_cap": 2000,
+    "unreduced_search_status": "unresolved",
+    "whole_fact_count": 23
+  },
+  "tightness_breaker": {
+    "conclusion": "locally tight step is not a globally optimal prefix without a tight goal continuation",
+    "lower_bound_after_direct_b": 1,
+    "price_direct_b": 4,
+    "start_lower_bound": 5,
+    "true_remaining_minimum_after_direct_b": 4
+  },
+  "triangle": {
+    "exact_minimum_cut_hitting_price": 2,
+    "fractional_cover_counterexample": "three half-unit cuts give only 1.5",
+    "greedy_packed_cut_bound": 1,
+    "min_plan_cost": 2,
+    "separate_min_cuts": [
+      [
+        "buy_ab",
+        "buy_ac"
+      ],
+      [
+        "buy_ab",
+        "buy_bc"
+      ],
+      [
+        "buy_ac",
+        "buy_bc"
+      ]
+    ]
+  }
+}

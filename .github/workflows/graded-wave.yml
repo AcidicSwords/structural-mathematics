@@ -11,6 +11,9 @@ on:
       - "src/wave_coset.py"
       - "tests/verify_wave_coset.py"
       - "src/discriminator_compiler.py"
+      - "src/goal_consequence.py"
+      - "tests/verify_goal_consequence.py"
+      - "math/GOAL_CONSEQUENCE.md"
       - "src/reflection_interface.py"
       - "src/two_terminal.py"
       - "tests/verify_two_terminal.py"
@@ -39,6 +42,8 @@ jobs:
           python-version: "3.12"
       - name: Install exact modular arithmetic dependencies
         run: python -m pip install -r requirements.txt
+      - name: Verify source-discovered goal slicing and cut-to-potential certificates
+        run: python tests/verify_goal_consequence.py > goal-verification.log
       - name: Verify source-discovered discriminator grammar and breakers
         run: python tests/verify_discriminator_compiler.py > discriminator-verification.log
       - name: Verify learned promise, projective zero-test grammar and operator group
@@ -67,6 +72,7 @@ jobs:
           lake build SpectralCertificates.ContextualDegree
           lake env lean ../research/graded_wave/WaveKernel.lean
           lake env lean ../research/graded_wave/DiscriminatorClosure.lean
+          lake env lean ../research/graded_wave/GoalConsequence.lean
           lake env lean ../research/graded_wave/PromiseDiscriminator.lean
           lake env lean ../research/graded_wave/ReflectionSchur.lean
           lake env lean ../research/graded_wave/TwoTerminal.lean
@@ -79,6 +85,7 @@ jobs:
           name: goal-relative-wave-check
           path: |
             wave-verification.log
+            goal-verification.log
             promise-verification.log
             null-observer-verification.log
             reflection-interface-verification.log
