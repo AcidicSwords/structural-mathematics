@@ -16,6 +16,37 @@ from graded_wave_calculus import (
 )
 
 
+def test_exhaustive_two_bit_quotient():
+    """Enumerate every physical state and every single Weyl monomial over Z/4.
+
+    There are 4^4=256 physical states but exactly 2^4=16 distinct
+    complete Walsh-response profiles, all captured by four graded bits.
+    """
+    from itertools import product
+    g=Grade(2,2)
+    code_to_profile={}
+    profile_to_code={}
+    checks=0
+    for digits in product(range(4), repeat=4):
+        v=list(digits)
+        code=g.from_dense(v)
+        ctuple=tuple(code[s] for s in g.basis)
+        profile=tuple(physical_char(v,a,4) for a in range(g.n))
+        assert tuple(g.character(code,a) for a in range(g.n))==profile
+        assert code_to_profile.setdefault(ctuple,profile)==profile
+        assert profile_to_code.setdefault(profile,ctuple)==ctuple
+        for a in range(g.n):
+            for h in range(g.n):
+                transformed=g.operator(code,[(1,a,h)])
+                reference=physical_operator(v,[(1,a,h)],4)
+                assert tuple(g.character(transformed,q) for q in range(g.n))==tuple(
+                    physical_char(reference,q,4) for q in range(g.n))
+                checks+=1
+    assert len(code_to_profile)==len(profile_to_code)==16
+    return {'exhaustive_two_bit_quotient':{'states':256,'profiles':16,
+             'exact_generator_transition_checks':checks,'modulus':4}}
+
+
 def test_entire_profile_small():
     rng = random.Random(0xC0FFEE)
     cases = 0
@@ -159,7 +190,7 @@ def large_virtual_result():
 
 def run():
     results={}
-    for test in (test_entire_profile_small,test_strict_minimality_small,test_marked_degree_cut,test_dense_observer_substitution,large_virtual_result):
+    for test in (test_exhaustive_two_bit_quotient,test_entire_profile_small,test_strict_minimality_small,test_marked_degree_cut,test_dense_observer_substitution,large_virtual_result):
         print('TEST',test.__name__,flush=True)
         results.update(test())
     print(json.dumps(results,sort_keys=True,indent=2))

@@ -1,6 +1,6 @@
 # Graded matrix waves: exact modular consequences of an exponential Boolean state
 
-**Research continuation · 2026-12-04.** Companion to `THEORY.md`, based on the current `research/conditional-boundary` branch of `AcidicSwords/structural-mathematics` (SHA `7b2e975fa25d0860136c276e49f33ca8b0d6d398`). This is a proved-on-paper / independently executed synthesis. The NEW statements below are **not** Lean-kernel checked. The Boolean-zeta/Walsh factorization and Smith factors are known, not original. The proposed research contribution is an explicit *conditional, operator-closed, precision-graded observer compiler* integrating these ingredients with source-bound contextual quotients, noncommuting signed-wave dynamics, and 2-adic interaction budgets.
+**Research continuation · 2026-12-04.** Extends the contextual and modular observation manuscripts; based on the current `research/conditional-boundary` branch of `AcidicSwords/structural-mathematics` (SHA `7b2e975fa25d0860136c276e49f33ca8b0d6d398`). This is a proved-on-paper / independently executed synthesis. The NEW statements below are **not** Lean-kernel checked. The Boolean-zeta/Walsh factorization and Smith factors are known, not original. The proposed research contribution is an explicit *conditional, operator-closed, precision-graded observer compiler* integrating these ingredients with source-bound contextual quotients, noncommuting signed-wave dynamics, and 2-adic interaction budgets.
 
 ## A. Types, observers, and exact factorization
 
@@ -141,6 +141,7 @@ Run `python tests/verify_graded_wave.py` (Python 3.10+, no external dependencies
 
 On the recorded deterministic suite:
 
+- exhaustive two-bit/mod-four universe: all 256 physical vectors, exactly 16 Walsh profiles, and 4,096 signed-Weyl transition checks;
 - 315 random complete-profile cases, 1,423 signed operator stages and every Walsh character checked at dimensions 2 to 128, moduli 2,4,8,16,32;
 - 29 distinct top-bit precision witnesses;
 - 216 independent noncommuting marked expansion checks comparing all 128 binary paths to the 64 retained under b=4;
