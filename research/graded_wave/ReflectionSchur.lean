@@ -1,0 +1,72 @@
+import Mathlib
+
+/-!
+# Reflection--Schur bridge, the algebraic core
+
+A large fixed-point equation is equivalent to a small one when its base
+operator is invertible. The equivalence is over arbitrary types and maps;
+linearity, positivity, and the determinant formula are separate hypotheses
+of the graph application. This captures an exact no-crossing reconstruction.
+-/
+
+namespace SpectralCertificates.ReflectionSchur
+
+universe u v
+
+variable {V : Type u} {W : Type v}
+
+/-- The original equation on the larger carrier. -/
+def LargeFixed (L : V → V) (B : W → V) (C : V → W) : Type u :=
+  {x : V // L x = B (C x)}
+
+/-- Its interface response on the smaller carrier. -/
+def SmallFixed (G : V → V) (B : W → V) (C : V → W) : Type v :=
+  {z : W // z = C (G (B z))}
+
+/-- Every original solution determines the unique compatible interface solution. -/
+theorem large_to_small (L G : V → V) (B : W → V) (C : V → W)
+    (hGL : ∀ x, G (L x) = x) (x : V) (hx : L x = B (C x)) :
+    C x = C (G (B (C x))) := by
+  have h : x = G (B (C x)) := by
+    calc
+      x = G (L x) := (hGL x).symm
+      _ = G (B (C x)) := congrArg G hx
+  exact congrArg C h
+
+/-- Every interface solution reconstructs a full solution. -/
+theorem small_to_large (L G : V → V) (B : W → V) (C : V → W)
+    (hLG : ∀ x, L (G x) = x) (z : W) (hz : z = C (G (B z))) :
+    L (G (B z)) = B (C (G (B z))) := by
+  calc
+    L (G (B z)) = B z := hLG (B z)
+    _ = B (C (G (B z))) := congrArg B hz
+
+/-- The exact two-way reconstruction. -/
+def fixedEquiv (L G : V → V) (B : W → V) (C : V → W)
+    (hLG : ∀ x, L (G x) = x) (hGL : ∀ x, G (L x) = x) :
+    LargeFixed L B C ≃ SmallFixed G B C where
+  toFun x :=
+    ⟨C x.val, large_to_small L G B C hGL x.val x.property⟩
+  invFun z :=
+    ⟨G (B z.val), small_to_large L G B C hLG z.val z.property⟩
+  left_inv x := by
+    apply Subtype.ext
+    change G (B (C x.val)) = x.val
+    calc
+      G (B (C x.val)) = G (L x.val) := congrArg G x.property.symm
+      _ = x.val := hGL x.val
+  right_inv z := by
+    apply Subtype.ext
+    exact z.property.symm
+
+/-- Neither side hides additional solutions nor invents inaccessible ones. -/
+theorem fixed_exists_iff (L G : V → V) (B : W → V) (C : V → W)
+    (hLG : ∀ x, L (G x) = x) (hGL : ∀ x, G (L x) = x) :
+    (∃ x : V, L x = B (C x)) ↔ (∃ z : W, z = C (G (B z))) := by
+  constructor
+  · rintro ⟨x, hx⟩
+    exact ⟨C x, large_to_small L G B C hGL x hx⟩
+  · rintro ⟨z, hz⟩
+    exact ⟨G (B z), small_to_large L G B C hLG z hz⟩
+
+end SpectralCertificates.ReflectionSchur
