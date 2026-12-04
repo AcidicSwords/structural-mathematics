@@ -243,6 +243,29 @@ def main():
         'operations':[list(e) for e in operations],
         'prefix_tree_counts':prefix_counts,'disconnects_then_reconnects':True,
         'source_measurements':star_signature['query_count']}
+    # Independent non-isomorphism fixture: one extra pendant vertex and edge.
+    # Every spanning tree contains the pendant edge; all terminal responses
+    # must match despite the literal graph having a different vertex count.
+    def leaf_augmented_count(changes):
+        n=17; L=sp.zeros(n)
+        edges={tuple(sorted(e)):1 for e in grid_edges(4,4)}
+        edges[(5,16)]=1
+        for u,v,w in changes:
+            e=tuple(sorted((u,v)))
+            edges[e]=edges.get(e,0)+w
+        for (u,v),cnd in edges.items():
+            L[u,u]+=cnd;L[v,v]+=cnd
+            L[u,v]-=cnd;L[v,u]-=cnd
+        return L[:n-1,:n-1].det(method='domain-ge')
+    for mask in range(64):
+        edits=[(*candidate[i],1) for i in range(6) if (mask>>i)&1]
+        assert leaf_augmented_count(edits)==weighted_cofactor_count(4,4,edits)
+    evidence['physical_enlargement_invariance']={
+        'original_vertex_count':16,'augmented_vertex_count':17,
+        'added_pendant_edge':[5,16],
+        'all_terminal_edit_combinations_verified':64,
+        'same_baseline_tree_count':old}
+
     # On prime fields, verify character orthogonality and the path endpoint reflection law.
     for a,b in [(1,7),(3,4),(4,4),(6,6),(10,11)]:
         p=next(primes_with_roots(__import__('math').lcm(4*a,4*b)))
