@@ -90,4 +90,27 @@ theorem deletion_to_inclusion (D U : Finset ℕ → R)
 
 end BooleanTranslation
 
+
+/-! Terminal distance polarization over *any commutative ring*.
+The identity reconstructs twice the cross interaction, not the cross
+interaction itself. In even characteristic, inverse-of-two is not available. -/
+section TerminalPolarization
+
+variable {K : Type*} [CommRing K] {ι : Type*}
+
+/-- The squared-distance expression associated to a pairing chart. -/
+def resistanceOfPairing (G : ι → ι → K) (u v : ι) : K :=
+  G u u + G v v - 2 * G u v
+
+/-- Four pairwise distance measurements determine twice the cross coupling.
+    This statement never silently divides by two in characteristic two. -/
+theorem terminal_polarization (G : ι → ι → K) (a b c d : ι) :
+    (2 : K) * (G a c - G a d - G b c + G b d) =
+       resistanceOfPairing G a d + resistanceOfPairing G b c -
+       resistanceOfPairing G a c - resistanceOfPairing G b d := by
+  unfold resistanceOfPairing
+  ring
+
+end TerminalPolarization
+
 end SpectralCertificates.ReflectionSchur
