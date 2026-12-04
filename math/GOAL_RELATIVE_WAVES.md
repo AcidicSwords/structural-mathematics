@@ -304,3 +304,173 @@ This provides one concrete *problem-solving calculus* rather than a universal cl
 * **Lean proof:** `research/graded_wave/WaveCoset.lean` proves additive-character transport and all-future coset behavior; `WaveMoment.lean` proves integer signed-subset interference and the nilpotent grade cutoff; `WaveKernel.lean` imports the existing contextual-degree Möbius theorem to characterize the exact weighted-response kernel. These are **partial formalizations**: the sharp mixed-modulus cardinality and complete graded update algorithm still require full Lean admission. Only successful new CI outcomes count as checked statements.
 * **Independent code:** `src/wave_coset.py`, `tests/verify_wave_coset.py`, and `evidence/wave_coset.json` reproduce the data, without a third-party runtime dependency. Finite numerical execution complements but does not replace universal proofs.
 * **Hard limits:** no arbitrary dense multiplication speedup, no automatic compression for unknown grammar, no blanket constructive solution to NP-complete problems, no inference that modular cancellation proves existential impossibility, and no claim that this improves a physical quantum circuit's validated gate count.
+
+---
+
+## 11. Null-observation completion: reconstructing a wave from everything it annihilates
+
+**New continuation (4 December 2026).** This section strengthens the receiver contract, rather than extending the preceding Walsh factorization by analogy. The baseline `WaveCoset` receiver reads an element of `R=Z/mZ`. Here the only physical response is the Boolean question *is the requested reading exactly zero modulo m?* We prove what the entire family of such negated observations can reconstruct, how the family moves backward through operators, how many behavioral states survive, and how to acquire a finite certificate by actual queries. The classical ingredients are annihilator duality, finite chain rings, projective points and Burnside's lemma. The combination with the preceding **attained** graded wave quotient and an executable interference puzzle is a research construction, not a verified priority claim.
+
+### 11.1 Type and operator contracts
+
+Let `R` be a commutative ring, `M` an `R`-module, and `M* = Hom_R(M,R)`. A state `x∈M` has a **negative signature**
+
+`N(x) := { f∈M* : f(x)=0 } ⊆ M*`.
+
+It is an `R`-submodule. For any `R`-linear `T:M→M`, pullback is `T*f=f∘T`, and
+
+`N(Tx) = (T*)^(-1) N(x)`.                                      (N1)
+
+*Proof*: `f(Tx)=0` iff `(f∘T)(x)=0`. This includes noninvertible `T`. In particular, `N(x)=N(y)` implies `N(Tx)=N(Ty)` for **all** linear `T`; induction covers every linear operator word. For `u∈R×`, `N(ux)=N(x)` since the inverse unit takes a zero result to zero. This is a genuine relational representation by *all absent linear consequences*. It is not the same as a list of zero coordinates, which can fail to be stable under addition of probes.
+
+For the goal-relative wave receiver, use the attained coset profile `Φ(v)∈I⊆R^(2^r)` from Theorem 2.1. The admissible experiment chooses any `c∈R^(2^r)` and returns only
+
+`dark(c,v) = [ Σ_t c_t Φ(v)_t = 0 in R ]`.                 (N2)
+
+Every such `c` is physically expressed by the single allowed finite phase superposition `Σ_t c_t Z_(p_t)` followed by the original scalar receiver `λ_q`. This premise is essential: if experiments are restricted to individual phases instead of their linear combinations, the result below changes. A receiver of real intensity or measurement probability also has a different contract; no quantum hardware interpretation is asserted.
+
+### 11.2 Full negative signatures over `Z/mZ`
+
+**Theorem N.1 (unit-orbit reconstruction by absence).** For arbitrary `m≥2`, `d≥1`, and `y,z∈(Z/mZ)^d`, the following are equivalent:
+
+1. `∀c∈(Z/mZ)^d`, `c·y=0 ⇔ c·z=0`;
+2. the kernels of their evaluation functionals on test vectors agree;
+3. `z=u y` for some *unit* `u∈(Z/mZ)×`.
+
+Thus the complete pattern of **zeros alone** reconstructs the vector precisely up to a common invertible scalar. It does not reconstruct its absolute amplitudes.
+
+*Proof.* (3)⇒(1) follows by multiplication with `u` and then with `u^(-1)`. For the converse first let `m=p^b`. If `y=0`, coordinate probes force `z=0`. Otherwise set `t=min_i v_p(y_i)<b`, choose a pivot `j` with `v_p(y_j)=t`, and write `y_i=p^t a_i` with `a_j` a unit. Put `β_i=a_i a_j^(-1)` in `Z/p^b`. For every `i≠j`, the test `e_i−β_i e_j` annihilates `y`, hence must annihilate `z`; thus `z_i=β_i z_j`. Consequently `z=(z_j a_j^(-1))a`. Applying the equivalence to the tests `c e_j` for every scalar `c` shows `ann(y_j)=ann(z_j)`. Over the chain ring, `ann(y_j)=(p^(b-t))`, and equality forces `v_p(z_j)=t`. Thus `z_j a_j^(-1)=p^t u` for some unit `u`, giving `z=u y`. For composite `m`, apply the argument to each prime-power factor using the Chinese remainder theorem, then combine the local units to one unit modulo `m`. □
+
+The theorem is *not* true over an arbitrary ring with the same conclusion: on `Z` itself, for `d=1`, both `y=2` and `z=3` have precisely the zero scalar probes `c=0`, although they are not integer-unit multiples. The finite principal-ideal-ring premise is consequential.
+
+**Theorem N.2 (finite generator certificate for every absent response).** In the prime-power proof with pivot `j` and valuation `t`, the entire kernel of zero tests is generated over `R` by
+
+`e_i−β_i e_j` for each `i≠j`, and `p^(b-t)e_j` if `t>0`.      (N3)
+
+For `y=0`, its kernel is the entire probe module, generated by the standard coordinate probes. There are at most `d` generators in either case.
+
+*Proof.* The displayed generators annihilate `y`. Conversely, for an annihilating test `c`, write
+
+`c = Σ_(i≠j) c_i(e_i−β_i e_j) + h e_j`, where `h=c_j+Σ_(i≠j)c_iβ_i`.
+
+Then `0=c·y=h y_j=p^t a_j h`, so `h` is a multiple of `p^(b-t)` modulo `p^b`. This is exactly the final generator. □
+
+A zero-only oracle can **acquire** such a certificate rather than being handed the amplitudes. Query `p^s e_i` for `s=0,...,b−1` to recover each coordinate valuation, choose a minimum-valuation pivot, and test `e_i−a e_j` over candidate `a mod p^(b-t)` to recover each `β_i` to the only precision it can influence. A deterministic exhaustive implementation makes at most `d b+(d−1)p^(b-t)` such yes/no queries, plus local work, over `Z/p^b`. When a valuation is determined, it may be possible to use fewer queries; no claim of a uniform bit-optimal learner is made. The acquisition cost is charged per *physical oracle query* and may dominate the logical computation in some applications.
+
+### 11.3 The minimal zero-behavior state of the signed-wave system
+
+Recall the *attained* mixed-modulus wave code of Theorem 4.1:
+
+`Q_(m,r) = ⊕_(S⊆[r]) Z/d_S Z`, `d_S=m/gcd(m,2^|S|)`.
+
+Write `U_m=(Z/mZ)×`, acting on each component of `Q` by scalar multiplication. The physical-to-coset map and the weighted-moment decoder are both `R`-linear and their relevant kernels coincide. Theorem N.1 therefore transfers to the full wave system.
+
+**Theorem N.3 (coarsest all-future darkness quotient).** Suppose (i) arbitrary physical amplitudes are admitted; (ii) all phase tests of form (N2) are permitted; (iii) state evolution is a finite word or linear combination in the signed shift/phase grammar of Theorem 2.1; and (iv) the **only** protected output is whether a requested phase-superposition response is zero in `Z/mZ`. Then
+
+`v ≈_dark w  ⇔  ∃u∈U_m : C_(m,r)(w)=u·C_(m,r)(v)`.       (N4)
+
+The coarsest exact all-future state is `Q_(m,r)/U_m`, the set of unit orbits. Every class is attained. Every lawful operator descends to it, including noncommuting signed-wave sums. Any deterministic all-future zero-response realization has at least as many states as this quotient.
+
+*Proof.* (N2) exposes every linear probe of the complete coset profile. Apply Theorem N.1 to that profile, and use Theorem 4.1's exact equivalence of equal profiles and equal graded codes. Since Theorem 4.1 also supplies a *linear* intertwining `C(Tv)=T_hat C(v)`, scalar association remains preserved: `T_hat(u c)=u T_hat(c)`. Conversely distinct unit orbits have different zero-test kernels by Theorem N.1, and one such test distinguishes them already at the empty future. Attainment comes from the original signed-marginal surjectivity and the mixed-modulus code's surjectivity. □
+
+**Theorem N.4 (sharp cardinality by finite arithmetic).** With `φ(m)=|U_m|`, the number of zero-behavior classes is exactly
+
+`N_dark(m,r) = (1/φ(m)) Σ_(u∈U_m) ∏_(S⊆[r]) gcd(d_S,u−1)`. (N5)
+
+*Proof.* A code coordinate `z mod d_S` is fixed by `u` exactly if `(u−1)z≡0 (mod d_S)`. The number of such values is `gcd(u−1,d_S)`. Independent code coordinates multiply the fixed-point counts; Burnside's orbit-counting lemma averages those counts over the unit group. □
+
+For `m=16`, these are fully determined integer values:
+
+| Phase rank r | Complete value-response classes | Darkness-response classes | Minimum fixed-width bits |
+|:--:|--:|--:|--:|
+| 0 | 16 | 5 | 3 |
+| 1 | 128 | 30 | 5 |
+| 2 | 4,096 | 840 | 10 |
+| 3 | 1,048,576 | 204,928 | 18 |
+
+At `k=20,r=3,m=16`, the original physical state has `4·2^20=4,194,304` bits, the exact complete-value response has **20** bits, and the entire all-future **zero-only** response needs only **18** bits in an optimally indexed fixed-width code. The formula is a cardinality bound; it does not assert an equally efficient uniform encoder/decoder without the acquisition and storage costs.
+
+### 11.4 A dark-port puzzle: zero positively identifies a relation
+
+Take one phase direction, modulus 16, two signed-marginal coordinates and two physical states:
+
+`A=[4,14]`, `B=[2,0]`.
+
+Their Walsh profiles are `Φ(A)=(2,6)` and `Φ(B)=(2,2)`. Both individual character readings are nonzero for both states; merely checking which characters are zero would not distinguish them.
+
+But the lawful phase-superposition probe `f=Z_1−3I`, with test coefficients `(-3,1)=(13,1) mod 16`, gives
+
+`λ_0(fA)=6−3·2=0`, whereas `λ_0(fB)=2−3·2=−4≡12 (mod 16)`.
+
+An **absence** is the positive certificate of one relational constraint, not evidence that there were no contributions. The zero kernel for `Φ(A)=(2,6)` has pivot valuation one and is generated by `(-3,1)` and `(8,0)`: every scalar combination of these two tests is guaranteed dark, and every other test is not in the kernel.
+
+Now take `C=3A mod 16=[12,10]`, with `Φ(C)=(6,2)`. Since 3 is a unit modulo 16, **every** possible dark/bright phase-superposition test gives exactly the same answer for `A` and `C`; no further admitted operator can distinguish them through this receiver. A measurement of actual amplitudes would distinguish them, hence is outside the protected contract.
+
+The same phenomenon occurs in the existing 72-round, 20-switch signed-wave puzzle. With all 3^72 nominal paths composed exactly, the two initial impulse locations `x=0` and `x=1` give terminal coset profiles
+
+`Φ_0=(5,5,1,1,13,13,1,1)` and `Φ_1=(13,11,1,7,13,11,9,15)` modulo 16.
+
+Every listed coordinate is nonzero. Nevertheless the single lawful test `λ_(q⊕p_1)−λ_q` returns **0** for the first source and **14** for the second. The test is acquired and evaluated using the reduced 20-bit representation; an independent physical-oracle implementation of the base puzzle and the explicit small 16-state variant are included in `tests/verify_wave_coset.py` and `tests/verify_null_observer.py`. Full enumeration of 3^72 paths was not performed; the original checker enumerates the 487,489 paths not precluded by modular degree, and the new checker compares the complete reduced response profiles.
+
+This is not a general SAT solver or a quantum performance result. The puzzle was designed to make a *specified interference relation* decisive. It demonstrates that the correct question can be decided through a short annihilation certificate while literal physical histories remain exponentially numerous.
+
+### 11.5 The necessary scope: when absence is not enough
+
+An observed zero has different logical meanings in different mathematical carriers:
+
+- `Σ_i a_i=0` in an additive group permits signed cancellation; no individual `a_i` must vanish.
+- `Σ_i a_i=0` with `a_i≥0` in the real numbers forces every `a_i=0` (the zero-slack and Gram-budget principle of CB.02).
+- `a=0 mod p^b` means a valuation bound `v_p(a)≥b`, not equality of the integer `a` with zero.
+- In the finite-ring null receiver, equality of all zeros identifies only a **unit orbit**, not the exact amplitudes. A different output decoder can separate two vectors in the same orbit.
+- If the allowed tests are only individual character probes, not their full linear span, the kernel-generator reconstruction and orbit theorem do not follow. The test-language closure must be justified.
+- If a new operator is nonlinear (or depends on the hidden amplitudes), the linear pullback and unit-orbit congruence can fail. It must be separately admitted.
+
+### 11.6 Mathematical connections and novelty boundary
+
+The construction joins classical **annihilator/Galois duality** (an object described by all relations that vanish on it), **finite chain-ring projective geometry** (unit scaling classes), **incidence and Smith normal forms** (modular Walsh precision), **Myhill–Nerode/contextual realization** (equality under every permitted continuation), and **predicate-transformer/backward reasoning** (equation N1). Corresponding repository checked sources are `ContextualObservation.lean`, `ObservableSpan.lean`, `ContextualDegree.lean`, `InteractionCollapse.lean`, `PrecisionCompletion.lean`, `ValuedSeparation.lean`, `ResearchCalculus.lean`, and `ConditionalBoundary.lean`. Their scopes should not be silently expanded to this new result.
+
+External precedents: finite chain-ring algebra (https://link.springer.com/article/10.1007/s00200-024-00652-8), formal concept Galois closures (https://www.degruyterbrill.com/de/document/doi/10.1515/dema-1994-3-419/html), incidence-matrix Smith theory (https://people.clas.ufl.edu/sin/files/snf.pdf), predictive representations of state (https://proceedings.neurips.cc/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html), and Blackwell's decision-theoretic sufficiency order (https://www.sciencedirect.com/science/article/pii/S016517652400630X). These are different formalisms; the connections are interpretive or mediated by the concrete quotient, not claims that the theories are interchangeable.
+
+**Status:** Theorems N.1–N.4 have complete written proofs above and deterministic exhaustive / randomized evidence in `tests/verify_null_observer.py`. The corresponding experimental Lean module establishes the general pullback and unit-invariance rules; the general finite-chain-ring unit-orbit converse, Burnside count and adaptive acquisition theorem remain Lean obligations until checked there. Novelty of the assembled calculus against all prior work is not established. The precise computational gain is relative to the signed-wave grammar, the allowed phase-superposition receiver, and the cost of acquiring its queries.
+
+### 11.7 Backward goal compilation: all feasible initial positions without traversing the state space
+
+There is a further exact gain that applies even when the final goal is *only one* dark/bright question. Let the actual ordered stage operators be `A_1,...,A_T` acting on the wave coset profile; `A_j` is a specified `R`-linear combination of signed shifts/phases. Given the final test row `c_T`, define its backward transport by
+
+`c_(j-1) = c_j A_j`, with stage order `j=T,...,1`.                 (N6)
+
+This is the row-vector version of equation (N1): it is not an inverse matrix. A single wave monomial `w Z_a X_h` with `a=p_l` contributes
+
+`(c_(j-1))_s += w (c_j)_(s xor l) χ_(q xor p_s)(h)`.             (N7)
+
+The sparse generator update (N7) costs `O(2^r)` modular operations; a stage with at most `s` monomials costs `O(s 2^r)`. Backward transport of `T` stages requires `O(T s 2^r)` after the source monomial descriptions and phase indices are acquired.
+
+**Theorem N.5 (exact full starting-impulse classification).** Suppose the admitted starting physical state is one impulse `δ_x` at an *arbitrary* `x∈(F₂)^k`, the phase basis is independent of rank `r`, and the final question is whether `c_T·Φ(A_T...A_1 δ_x)=0 mod m`. After compiling `c_0` by (N6), put
+
+`g(y)=Σ_(s∈F₂^r) (c_0)_s (-1)^(s·y) mod m`.
+
+Then every initial position satisfies
+
+`c_T·Φ(A_T...A_1 δ_x) = χ_q(x) g(π(x)) mod m`,               (N8)
+
+and therefore the **complete set** of winning/dark positions is
+
+`D = ⋃_(y:g(y)=0) (x_y + ker π)`
+
+for any chosen `x_y` solving `π(x_y)=y`. These affine subspaces are disjoint. Every one has `2^(k-r)` elements, giving the exact count
+
+`|D| = 2^(k-r) · #{ y∈F₂^r : g(y)=0 }`.                       (N9)
+
+*Proof.* By repeated linear adjointness, `c_T·Φ(A_T...A_1 δ_x)=c_0·Φ(δ_x)`. Each initial character is `χ_(q xor p_s)(x)=χ_q(x)(-1)^(s·π(x))`. Factor out the unit `χ_q(x)=±1`, giving (N8) and equivalence of the zero test with `g(π(x))=0`. The map `π:(F₂)^k→(F₂)^r` is surjective because the phase basis is independent. Its kernel has dimension `k-r`; each fiber is one affine coset of that kernel. Count the disjoint fibers. □
+
+This theorem is a *goal-specific* solution synthesis, stronger than just maintaining a minimal reusable state. It returns exact **all-solution and all-exclusion** descriptions in terms of affine subspaces, without enumerating the `2^k` starting locations or any of the `s^T` nominal operator paths. With fast Walsh evaluation of `g`, the algebraic cost is `O(T s 2^r + r 2^r + poly(k,r))` plus acquisition and output-description costs. If all winning locations are explicitly printed, the output cost is necessarily proportional to their number. If no `g(y)` is zero, equation (N8) is an exact impossibility certificate.
+
+**Executed 20-switch puzzle.** Reusing exactly the original 72-stage signed-switch program and choosing final test `Φ_1−Φ_0`, backward transport returns
+
+`c_0=(13,7,0,8,10,14,0,12) mod 16`,
+
+`g=(0,14,8,6,8,14,0,6) mod 16` indexed by `y=0,...,7`.
+
+Exactly two projected classes, `y=0` and `y=6`, are dark. Thus the full solution set is the disjoint union of **two affine 17-dimensional binary spaces**, comprising **262,144** of the **1,048,576** possible starting switch configurations. Explicit particular solutions are `x_0=0` and `x_6=6`; a shared 17-vector basis for `ker π` is computed and checked by `projection_kernel_basis`. Physical locations with the remaining six projected patterns are all excluded. No physical-state materialization is required to produce the answer or its compact solution-family certificate. The executable test also checks 48 randomized small instances against all 1,440 physical initial locations across those instances and tests sampled locations in both returned affine families.
+
+**Caution about status.** N.5 has a complete written proof and exact executable evidence. The corresponding new general Lean proof and direct integration into the previously checked context and precision theorems remain outstanding, distinct from the existing kernel-checked helper lemmas. The method is related to adjoint-state/backpropagation and standard Fourier character duality; the system-specific synthesis and certificates are the investigated composition, not an assertion that reverse-mode reasoning is new.

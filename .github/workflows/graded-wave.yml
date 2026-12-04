@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
       - name: Verify full-state, modular, and independent path experiments
         run: python tests/verify_wave_coset.py > wave-verification.log
+      - name: Verify zero-only projective reconstruction and dark-source classes
+        run: python tests/verify_null_observer.py > null-observer-verification.log
       - name: Install pinned elan
         uses: ./.github/actions/install-elan
       - name: Fetch pinned Mathlib cache and kernel-check the wave theory
@@ -37,10 +39,13 @@ jobs:
           lake env lean ../research/graded_wave/WaveMoment.lean
           lake build SpectralCertificates.ContextualDegree
           lake env lean ../research/graded_wave/WaveKernel.lean
+          lake env lean ../research/graded_wave/NullObservation.lean
       - name: Preserve experimental wave-check log
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: goal-relative-wave-check
-          path: wave-verification.log
+          path: |
+            wave-verification.log
+            null-observer-verification.log
           if-no-files-found: ignore
