@@ -1,5 +1,41 @@
 # FeMoCo factorization and resource experiments
 
+## How many of the incumbent orbitals can be discarded?
+
+At least **1,046 of the 1,143 two-body orbital projectors** are required when the representation can retain any subset of these projectors, permute them, form arbitrarily many square factors, and freely mix coefficients across all groups. This also grants arbitrary signed symmetric pair-space coefficients. The verified error floor after removing any 127 projectors is **21.889 mHa**, above the 20 mHa limit. After any 195 removals the floor is **25.795 mHa**. These bounds exclude both an $8\times127$ reuse of the same rays and the 948-ray budget for a ten-bit address after accounting for the 76 one-body rows. At nine groups the incumbent’s inner-preparation cost would first drop a full sixteen-entry block at 111 rays per group. That proposal retains at most 999 rays. The lower bound leaves room to fit new orbital directions. [Certificate and rounding bounds](atom_capacity.json) · [Independent checker](atom_capacity.py) · [Positive witness weights](atom_capacity_weights.npz)
+
+**Proof.** Pack each symmetric orbital projector as a vector, with off-diagonal entries scaled by $\sqrt2$ to preserve the Frobenius norm. Let $T$ be the fixed shifted FeMoCo tensor, $S$ the span of the packed projectors and $H=\Pi_S T\Pi_S$. For any proposed matrix $K$ on surviving rays,
+
+$$
+\|T-K\|_F^2=\|T-H\|_F^2+\|H-K\|_F^2.
+$$
+
+Choose a unit dual vector $f_i$ orthogonal to every ray except $i$, and the unit response $v_i=Hf_i/\|Hf_i\|$. Put $B_i=(f_iv_i^{\mathsf T}+v_if_i^{\mathsf T})/2$. Removing ray $i$ forces $\langle K,B_i\rangle=0$. For positive scale factors $s_i$, the Gram matrix of the scaled observations has entries
+
+$$
+G_{ij}=\frac{s_i s_j}{2}\big[(f_i^\mathsf T f_j)(v_i^\mathsf T v_j)
+                        +(f_i^\mathsf T v_j)(v_i^\mathsf T f_j)\big].
+$$
+
+If a set $D$ of rays is removed, then $\sum_{i\in D}s_i^2\langle H,B_i\rangle^2\le\lambda_{\max}(G)\|H-K\|_F^2$. Summing the smallest $|D|$ responses gives a common lower bound over all choices of $D$. Bessel’s inequality supplies the collective constraint that the individual ray tests miss. The checker reconstructs the finite arrays from the pinned factorization, bounds leakage of each numerical witness on every surviving span, encloses the orthogonal-projection error, and checks an upper spectral bound by a shifted Cholesky factor with a forward-error allowance. The leakage bound assumes error at most 100 mHa. Any larger error already exceeds the displayed floors. [Fixed reference and normalization](normalization_floor.json)
+
+The same geometry also limits a proposed simplification of the one-body table. Making every one-body orbital a coordinate vector forces the reconstructed matrix to be diagonal. The compensating one-body shift from all square factors lies in the span of the two-body projectors, even with the identity offsets free. Projecting the off-diagonal target onto the complement of that entire span leaves over **136 mHa**. Thus a coordinate-only one-body table violates the 20 mHa gate on this dictionary.
+
+**Can a new dictionary recover an exact symmetry sector?** Consider a simultaneous choice of signs on the 76 input orbitals. The pair coordinate indexed by orbitals $a,b$ acquires their product sign. For a two-body tensor invariant under this action, entries connecting unlike pair signs must vanish. Assign an edge to each unordered pair $a,b$ and give it the squared mass of reference entries containing exactly these two labels an odd number of times. Those entries have pair indices $(ab,kk)$ for every $k$ and $(ak,bk)$ for $k$ distinct from $a,b$, plus their transposes. Each entry has a unique edge. Every sign cut therefore forces squared error at least the sum of the weights of its crossing edges. The checker rounds edge weights down to integer capacities and independently verifies feasible flows from orbital zero to each of the other 75 orbitals. Each flow has value at least 113,683 in units of $10^{-7}$. Every nontrivial cut separates the root from at least one destination. Its physical error is at least **106.622 mHa**, even with unrestricted new projectors and coefficients. This rules out splitting the original orbital indices by any nonconstant diagonal sign symmetry. Rotating the underlying coordinate basis changes the family of symmetries under test. [Flow certificate](atom_capacity.json)
+
+The exact best sign sector isolates orbital zero (zero-based). Projecting the target onto the invariant tensors deletes the two rectangular blocks of entries connecting unlike pair signs and retains the other entries. Its error is **108.4476753 mHa**. To certify the minimizer over all $2^{75}-1$ nontrivial cuts, let $L$ be the integer-capacity graph Laplacian and $n=76$. Exact fraction-free elimination verifies all 76 leading principal minors of $n(L-83000 I)+83001\mathbf1\mathbf1^{\mathsf T}$ are positive. Thus the physical graph Laplacian has eigenvalue greater than 0.0083 on the complement of the constants. A centered indicator of a size-$k$ cut has squared norm $k(n-k)/n$. For $2\le k\le74$ this gives an error above **127.134 mHa**. Checking the 76 singleton projections puts every other singleton above **145.870 mHa**. The optimal projection attains the stated value among arbitrary symmetric tensors with that symmetry. Every invariant physical factorization inherits its lower bound. The numerical singleton bounds and the graph use the verifier's reconstructed binary64 reference. [Sharp symmetry certificate](atom_capacity.json)
+
+**A positive trial with fewer square factors.** At nine groups and 127 rays per group, reducing the copies per group from 45 to 44 saves 81 preparation gates at the same qubit allocation. At equal normalization that allows an increase below 40.5 mean ANGLE gates per traversal. An integer geometry search lowered the 44-copy two-body error from **20.545804 to 20.311133 mHa** by changing 7,202 of the seven-bit words. The result still exceeds the 20 mHa constraint. The 81 gates are a conditional resource saving. [Physical and resource replay](copy_budget.json) · [Independent checker](copy_budget.py) · [Integer word changes and factor weights](copy_budget_trial.npz)
+
+To change rays while preserving their old observable components, write $P$ for one full-row-rank group dictionary, $P^+=P^{\mathsf T}(PP^{\mathsf T})^{-1}$ and $P'$ for the trial dictionary. If $A=P'P^+$ is invertible, set $W'=A^{-\mathsf T}W$. Then $W'^{\mathsf T}P'\Pi_{\mathrm{row}(P)}=W^{\mathsf T}P$ exactly, since $P'\Pi_{\mathrm{row}(P)}=AP$. This removes the within-span part of a proposed move from its physical price. The search screened both adjacent seven-bit values of every two-body word, 171,450 trial changes per round. It paired compatible updates using inner products of their Gram changes and refitted the 44-dimensional positive eigenspace of each group. The receipt uses an independent reconstruction of the final Hamiltonian in the organizer’s Linux environment.
+
+Run both checkers against the output of the full-XOR projective build below.
+
+```sh
+OPENBLAS_NUM_THREADS=2 python atom_capacity.py --data /host run/dfthcsos/submission.npz
+OPENBLAS_NUM_THREADS=2 python copy_budget.py --data /host run/dfthcsos/submission.npz
+```
+
 ## The paper's XOR oracle on every target register
 
 Equation (72) specifies the action on $|a,z\rangle$ for arbitrary target
