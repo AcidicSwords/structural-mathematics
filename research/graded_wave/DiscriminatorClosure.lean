@@ -104,10 +104,13 @@ def zeroTests (x : V) : Submodule R (Detector R V) where
   zero_mem' := by simp
   add_mem' := by
     intro a b ha hb
+    change a x = 0 at ha
+    change b x = 0 at hb
     change (a + b) x = 0
     simp [ha, hb]
   smul_mem' := by
     intro c a ha
+    change a x = 0 at ha
     change (c • a) x = 0
     simp [ha]
 
