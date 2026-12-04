@@ -88,6 +88,41 @@ python check_total_xor.py "$FULL_MERIT_ZIP" "$RUN/dfthcsos"
 python "$DATA/verifiers/dfthcsos/verify.py" "$RUN/dfthcsos" --salt structural-mathematics-local-replay-2026-12-02
 ```
 
+## A sharp deletion bound over the full physical sign freedom
+
+For an active angle with original word `w`, write `D = w XOR (−w mod 128)`. If the incoming and two outgoing signs relative to the original row are `s,l,t`, then the physically equivalent word is
+
+```text
+w XOR ((l XOR t) · D) XOR ((s XOR l) · 64).
+```
+
+This follows from the sine and cosine formula below. Each bit of the new word is affine in the signs. Inactive subtrees admit arbitrary words. Hence the full fibre of a fixed-tree physical projector is an affine binary code, even when low bits change. The same remains true of its streamed difference tables, by linearity of XOR.
+
+Fix an address-only implementation of the 15 native nonlinear histories. Call a paid product *terminal* if its formal contribution reaches an output but reaches no later nonlinear control, measurement or phase. Keep the nonterminal address functions. Delete any subset of terminal functions and allow every retained native product to contribute to any output bit with an arbitrary binary coefficient. Each output bit may also receive an arbitrary function of the high address bits plus an arbitrary function of the four low bits. In this class exactly **two** of the **1,682** terminal products can be removed simultaneously while retaining the physical projectors. The statement allows all windows to change together.
+
+For a six-bit mask `u`, the parity `u · w` is fixed on every active angle satisfying `u · D = 0`. At sites meeting this condition on both consecutive windows, the same parity of the streamed XOR is fixed under every projective choice. Put these sites on the bipartite graph of the high and low address values. The XOR around each cycle cancels every allowed high-plus-low correction. Its remaining value is a homogeneous binary equation on the deletion indicators. Over all masks, lanes and windows the equations have rank **1,680**. The two remaining coordinate directions are native boot products 243 and 244, indexed from zero. For arbitrary output remapping, form a second cycle matrix whose columns contain every native product truth function. On a rigid parity the change in its coefficient vector belongs to the kernel. If coordinate j vanishes throughout that kernel and the source parity has coefficient one there, the new representation must still use product j. Such separating parities force 1,680 distinct terminal functions. The surviving pair agrees in both calculations. [Independent cycle-rank calculation](projective_loader.py) · [Ranks for all windows](projective_loader.json)
+
+The matching construction removes the two boot writes for `a₀a₃` and `a₁a₃`. For each function choose an internal sign at every tree node. Equate the two outgoing signs so that only a half-turn can change. Fix the initial five half-turns to the removed write. If a later window lacks a frame change for that function, require its five half-turn decisions to equal the previous five. Binary elimination finds both schedules. At each remaining transition the existing address-product broadcast can also toggle any of the five protected output bits by the same function. This costs zero additional Toffolis because the broadcast has a single nonlinear gate. The emitted circuit changes 6,080 words, proves the full XOR interface on all 15 windows and passes 78,016 organizer shots at **259,935,107.76**. A clean build reproduced all 16 files. Changing the nonlinear address functions themselves opens a larger search space. [Constructor, schedules and organizer cost](projective_loader.json)
+
+```sh
+python projective_loader.py "$FULL_MERIT_ZIP"
+python projective_loader.py "$FULL_MERIT_ZIP" --build "$RUN/dfthcsos"
+python "$DATA/verifiers/dfthcsos/verify.py" "$RUN/dfthcsos" --salt structural-mathematics-local-replay-2026-12-02
+```
+
+### A shallower implementation with 126 loader qubits
+
+Split the eleven address bits into a high bank `h` and four low bits `l`. For a scalar output plane `F`, the mixed table is `M(h,l)=F(h,l)+F(h,0)+F(0,l)+F(0,0)` in GF(2). Its kernel on output parities gives all combinations representable as the sum of a high-only and a low-only lookup. Gaussian elimination produces these combinations simultaneously. Across the native source tables, 140 independent window parities are separable. This reduces the 126-wire banked compiler from 4,752 to 4,280 static Toffolis.
+
+The physical affine code permits further rank reductions. For a chosen output parity and an even-weight vector `u` on the sixteen low indices, impose that `Σₗ uₗ F(h,l)` be constant across complete banks. This is exactly a right-kernel condition on the mixed table restricted to those banks. Under the sign formula it is linear in the physical choices. To test a new condition, fix the current shared low-coordinate parameters. In one bank the target sixteen-bit row ranges through an affine set `vₕ+Sₕ`. If `u` annihilates `Sₕ`, this bank requires the common bit to equal `u·vₕ`. Every other bank can realize either bit. Thus a candidate succeeds exactly when the forced values agree on that fixed boundary. Intersecting the constraints and backtracking computes all word choices. Greedy binary basis selection on priced one- and two-output parities selects the circuit's output basis.
+
+The saved witness trades some of the separable observations for **361** mixed-table kernel constraints. The exact tree optimizer finds zero mismatched bits against the fitted table. Its circuit uses **4,231** Toffolis per pass and **126** loader qubits, with an organizer reaction depth of **165**. The full 78,016-shot chemistry cost is **282,482,227.24**, compared with **284,342,161.28** for the 4,280-gate banked baseline on identical physical factors. The 128-wire projective implementation above has a lower competition cost and reaction depth 1,867. Each fitted XOR was checked symbolically for every input target. [Witness checker and builder](banked_gauge.py) · [Compressed physical and rank certificate](banked_gauge.npz) · [Organizer receipts](projective_loader.json)
+
+```sh
+python build_total_xor.py "$FULL_MERIT_ZIP" "$BASE/dfthcsos" --banked-separable
+python banked_gauge.py "$FULL_MERIT_ZIP" "$FIT/dfthcsos"
+```
+
 ## A normalization floor for every admissible factorization
 
 The organizer fixes the symmetry shift and the system constant

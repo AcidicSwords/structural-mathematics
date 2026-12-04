@@ -9,12 +9,12 @@ import zipfile
 import numpy as np
 
 from compile_even_words import append_banked_correction
-from native_product_rank import native_ops, simulate
+from native_product_rank import native_ops, pack, simulate
 from total_xor_frame import compile_frame
 from check_total_xor import prove
 
 
-def build(archive, destination, banked=False, fold_z_phases=False):
+def build(archive, destination, banked=False, fold_z_phases=False, separable=False):
     import kickmix
 
     destination.mkdir(parents=True, exist_ok=False)
@@ -35,7 +35,7 @@ def build(archive, destination, banked=False, fold_z_phases=False):
             current, _, _ = simulate(ops, addresses, previous, 11, 128)
             columns = [a ^ b for a, b in zip(previous, current)]
             previous = current
-            if not banked:
+            if not (banked or separable):
                 code = (
                     buf.getvalue().decode()
                     if k == 0
@@ -53,13 +53,30 @@ def build(archive, destination, banked=False, fold_z_phases=False):
             # and the inverse CNOTs restore the original 35 public word coordinates.
             basis = []
             moves = []
+            signatures = columns.copy()
+            if separable:
+                for j, x in enumerate(columns):
+                    bits = np.unpackbits(
+                        np.frombuffer(
+                            x.to_bytes((len(addresses) + 7) // 8, "little"), np.uint8
+                        ),
+                        bitorder="little",
+                    )[: len(addresses)]
+                    mixed = (
+                        bits
+                        ^ bits[addresses // 16 * 16]
+                        ^ bits[addresses % 16]
+                        ^ bits[0]
+                    )
+                    signatures[j] = pack(mixed)
             for dst in range(35):
                 for pivot, src in basis:
-                    if columns[dst] >> pivot & 1:
+                    if signatures[dst] >> pivot & 1:
+                        signatures[dst] ^= signatures[src]
                         columns[dst] ^= columns[src]
                         moves.append(f"CX q{11 + src} q{11 + dst}")
-                if columns[dst]:
-                    basis.append((columns[dst].bit_length() - 1, dst))
+                if signatures[dst]:
+                    basis.append((signatures[dst].bit_length() - 1, dst))
             matrix = np.stack(
                 [
                     np.unpackbits(
@@ -104,5 +121,16 @@ if __name__ == "__main__":
         action="store_true",
         help="Use the independent banked table compiler for comparison",
     )
+    p.add_argument(
+        "--banked-separable",
+        action="store_true",
+        help="Find every output parity that separates into a bank and column function",
+    )
     args = p.parse_args()
-    build(args.portfolio, args.component_directory, args.banked, args.fold_z_phases)
+    build(
+        args.portfolio,
+        args.component_directory,
+        args.banked,
+        args.fold_z_phases,
+        args.banked_separable,
+    )

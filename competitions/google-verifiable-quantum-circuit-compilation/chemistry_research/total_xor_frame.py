@@ -170,10 +170,13 @@ def minimum_changes(events, rows, fold_z_phases=False):
     return schedule, special
 
 
-def compile_frame(raw, fold_z_phases=False):
+def compile_frame(raw, fold_z_phases=False, output_gauge=None):
     header, prefix, events, rows, offsets = frame(raw)
     lines = header + prefix
     twisting = [0] * 5
+    pending = dict(output_gauge or {})
+    if any(j not in range(5) or mask & ~HIDDEN for j, mask in pending.items()):
+        raise ValueError("A physical gauge may write only the five preserved word bits")
 
     def emit(op, wires, b=None):
         suffix = "" if b is None else (" b" if op == "HMR" else " if b") + str(b)
@@ -311,12 +314,15 @@ def compile_frame(raw, fold_z_phases=False):
     schedule, special = minimum_changes(events, rows, fold_z_phases)
     for t, event in enumerate(events):
         for j, mask in schedule.get(t, []):
-            broadcast(mask, lambda dest, _: emit("CCX", [*PAIRS[j], dest]))
+            direction = mask ^ pending.pop(j, 0)
+            broadcast(direction, lambda dest, _: emit("CCX", [*PAIRS[j], dest]))
             twisting[j] ^= mask
         if special[t]:
             direct_cubic(event)
         else:
             run(event)
+    if any(pending.values()):
+        raise ValueError("A requested physical update had no matching broadcast")
     # Apply the final free-coordinate frame by reversing row reduction.
     mat = [(1 << j) if j in CACHE else r & ~HIDDEN for j, r in enumerate(rows)]
     reduction = []
