@@ -174,6 +174,32 @@ An independent exact integer oracle classifies each chosen subgraph by the size 
 
 It agrees with (13) on all tested inputs; the oracle does not use the partition zeta/Möbius transform.
 
+## 7A. A breaker: forgetting a terminal can expose what all old contexts missed (PB.10)
+
+The modular all-connected quotient in PB.05 is a *congruence for gluing with other fixed-`T` responses*. It is **not** automatically a congruence for the typed forgetting operator PB.02. There is a tiny exact counterexample at `t=3` and modulus 2.
+
+Order the five three-terminal partitions as
+
+`⊥ = 0|1|2`, `01|2`, `02|1`, `12|0`, `⊤ = 012`.
+
+Take the signed modular response
+
+`f = (1,1,1,1,0) ∈ (𝔽₂)^5`.                                                             (15)
+
+The whole response is not zero, but `Zᵀ f` equals the unit vector supported at the discrete partition `⊥`. Since `μ(⊥,⊤)=2=0 mod 2`, the factorization PB.04 shows that **every** three-terminal all-connected wiring experiment returns zero: `Mf=0`. Hence `f` and the zero response are contextually indistinguishable for the original grammar.
+
+Forget terminal `2` at private-component weight `q=1`. The exact PB.02 map sends `f` to the two-terminal response
+
+`F₂(f)=(1,1)` (disconnected, connected coefficients).
+
+Its current connected coefficient is `1`; the all-connected response profile is `(1,0)` over `𝔽₂`, so it is now distinguishable from zero.
+
+**Theorem PB.10.** The kernel of the three-terminal all-connected response matrix over `𝔽₂` is not stable under the one-terminal forgetting map to the two-terminal all-connected response representation.
+
+**Proof.** The above explicit five-component vector is in the old kernel but its forgotten image has connected coefficient one. Every value can be verified by the exact join/forget formulas. ∎
+
+This shows why a representation must carry its **operation grammar** in its type: adding a new operation can turn a previously inconsequential difference into observable information. The vector (15) is an arbitrary *signed modular boundary response*. It is not claimed to arise from a single positive-weight graph; minimality or breakers on such a restricted promise require a separate realization argument.
+
 ## 8. Source compiler, verification and computational cost
 
 `src/partition_boundary.py` builds partitions, joins, zeta and inverse, the integer connectivity matrix, the cut factorization, and the exact minimal modular code. For a source graph in which all vertices are terminal, its **zeta response is acquired directly from the edge list**:
@@ -184,7 +210,7 @@ This costs `O(B_t |E|)` ring operations without enumerating edge subsets. Modulo
 
 This is **not** a general algorithm that turns arbitrary graph counting into polynomial time. Its `B_t` dependence is large when the boundary is large, and private vertices require an elimination ordering with a controlled separator width. The exact quotient of PB.05 presumes the entire response module is available; acquisition from a succinct input and the cost of constructing an appropriate small terminal interface are additional problems.
 
-`tests/verify_partition_boundary.py` independently checks: join semilattice laws; zeta/direct convolution agreement; an independent SymPy Smith normal form; an independent binary rank calculation; a parity-invisible but nonzero boundary response; graph gluing across disjoint private interiors at `q=0,1,2,3`; mixed-modulus decoder correctness; 1,098 exhaustively enumerated simple graphs (plus 500 random multigraphs) for PB.08; and the exponential-multiplicity problem against its separate component recurrence.
+`tests/verify_partition_boundary.py` independently checks: join semilattice laws; zeta/direct convolution agreement; an independent SymPy Smith normal form; an independent binary rank calculation; a parity-invisible but nonzero boundary response; graph gluing across disjoint private interiors at `q=0,1,2,3`; mixed-modulus decoder correctness; 1,098 exhaustively enumerated simple graphs (plus 500 random multigraphs) for PB.08; and the exponential-multiplicity problem against its separate component recurrence. It also checks 200 graph-generated forgetting cases, plus the explicit quotient-breaking three-to-two-terminal example PB.10, and exhaustively verifies the complete four-terminal binary quotient on all 32,768 states.
 
 ## 9. Connections to the other corpus and to different notions of computation
 

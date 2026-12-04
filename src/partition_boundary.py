@@ -302,3 +302,19 @@ def fast_parity_certificate(n, edges):
         assert (len(odd_cycle)-1)%2==1
         return 0,{'type':'odd_cycle','vertices':odd_cycle}
     return 1,{'type':'proper_2_colouring','colours':colour}
+
+
+def forget_terminal(f,t,u,q,mod=None):
+    """Re-type one public terminal as private, with exact closed-component factor q.
+    The remaining terminal labels preserve their original order.
+    """
+    if t<=1 or not 0<=u<t: raise ValueError('requires at least two terminals')
+    pts,idx,z,joins=geometry(t)
+    pts2,idx2,_,_=geometry(t-1)
+    out=[0]*len(pts2)
+    for i,pi in enumerate(pts):
+        if f[i]==0:continue
+        reduced=canonical([pi[j] for j in range(t) if j!=u])
+        factor=q if sum(pi[j]==pi[u] for j in range(t))==1 else 1
+        out[idx2[reduced]]+=f[i]*factor
+    return [v%mod for v in out] if mod else out

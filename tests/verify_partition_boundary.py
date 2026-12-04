@@ -121,6 +121,25 @@ def test_all():
         ncheck+=d*d
     evidence['cut_ranks']={str(t):{'Bell':len(p.partitions(t)),'rank_mod2':1<<(t-1)} for t in range(2,7)}
 
+    # Exhaustive semantic quotient, independent of factorization-based cardinality.
+    exhaustive_profiles={}
+    for t,m in ((3,4),(4,2)):
+        from itertools import product
+        seen=set(); allcodes=set(); profile_to_code={}
+        for f in product(range(m),repeat=len(p.partitions(t))):
+            pf=tuple(p.observable_profile(f,t,m))
+            cf=p.typed_code(f,t,m)
+            seen.add(pf); allcodes.add(cf)
+            assert pf not in profile_to_code or profile_to_code[pf]==cf
+            profile_to_code[pf]=cf
+        expected=p.code_size(t,m)
+        assert len(seen)==len(allcodes)==expected
+        exhaustive_profiles[f'{t}:{m}']={
+            'ambient_vectors':m**len(p.partitions(t)),
+            'attained_behavior_classes':len(seen),
+            'vectors_per_class':(m**len(p.partitions(t)))//len(seen)}
+    evidence['exhaustive_behavioral_quotients']=exhaustive_profiles
+
     # Negative-information breaker: a nonzero state all connected observations miss.
     t=4
     g=[0]*len(p.partitions(t));g[0]=1 # bottom-mode in Z^T f
@@ -131,6 +150,34 @@ def test_all():
     evidence['hidden_parity_boundary']={'t':4,'nonzero_coefficients':sum(bool(x) for x in hidden),
             'hidden_vector_bits':hidden,'all_context_responses_mod2':[0]*len(hidden),
             'visible_mod16_example':p.observable_profile(hidden,t,16)[0]}
+
+    # A proposed quotient may fail after a NEW terminal-forgetting operator.
+    # This is a semantic breaker, not a program error.
+    ps=p.partitions(3)
+    mode=[0]*len(ps);mode[0]=1
+    f=p.unzeta(mode,3,2)
+    assert f==[1,1,1,1,0]
+    assert not any(p.observable_profile(f,3,2))
+    after=p.forget_terminal(f,3,2,1,2)
+    assert after==[1,1] and p.observable_profile(after,2,2)==[1,0]
+    evidence['forget_breaker']={
+        'old_partition_response_mod2':f,
+        'every_old_all_connected_wiring_observation':[0]*len(ps),
+        'new_response_after_forgetting_last_terminal':after,
+        'new_all_context_observations':p.observable_profile(after,2,2)}
+    # The forgetting map itself is exact on graph-generated responses.
+    forget_graph_cases=0
+    for t in (3,4):
+        for q in (0,1,2,3):
+            for case in range(25):
+                n=t+2
+                terms=[(rng.randrange(n),rng.randrange(n),rng.randint(-2,3)) for _ in range(5)]
+                old=p.graph_response(t,n,terms,q)
+                reduced=p.forget_terminal(old,t,t-1,q)
+                direct=p.graph_response(t-1,n,terms,q)
+                assert reduced==direct
+                forget_graph_cases+=1
+    evidence['exact_forget_graph_cases']=forget_graph_cases
 
     # Exact modular codomain cardinalities: not just rank over a field.
     codomain={}

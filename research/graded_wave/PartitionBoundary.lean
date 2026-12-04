@@ -52,3 +52,78 @@ theorem indicator_join (p r q : P) [DecidableLE P] :
 end Ring
 
 end SpectralCertificates.PartitionBoundary
+
+namespace SpectralCertificates.PartitionBoundary
+
+section ZetaConvolution
+
+variable {P R : Type*} [SemilatticeSup P] [Fintype P] [DecidableEq P]
+    [DecidableLE P] [CommSemiring R]
+
+/-- The upper-set zeta transform of a weighted partition response. -/
+def upperZeta (f : P → R) (q : P) : R :=
+  ∑ p : P, if p ≤ q then f p else 0
+
+/-- Exact gluing of two independently weighted partition responses. -/
+def joinConvolution (f g : P → R) (z : P) : R :=
+  ∑ p : P, ∑ r : P, if p ⊔ r = z then f p * g r else 0
+
+/-- The summation over a known join value selects exactly its target. -/
+private theorem sum_join_delta (p r q : P) (v : R) :
+    (∑ z : P, if p ⊔ r = z ∧ z ≤ q then v else 0) =
+      if p ⊔ r ≤ q then v else 0 := by
+  classical
+  by_cases h : p ⊔ r ≤ q
+  · have heq (z : P) : (p ⊔ r = z ∧ z ≤ q) ↔ (p ⊔ r = z) := by
+      constructor
+      · exact And.left
+      · intro hp
+        exact ⟨hp, hp ▸ h⟩
+    simp only [if_pos h]
+    simp_rw [heq]
+    simp
+  · have hne (z : P) : ¬(p ⊔ r = z ∧ z ≤ q) := by
+      rintro ⟨hp,hz⟩
+      exact h (hp ▸ hz)
+    simp [h, hne]
+
+/-- Enlarging the representation to all upper-set questions makes join gluing
+coordinatewise multiplication, over every commutative semiring. -/
+theorem upperZeta_joinConvolution (f g : P → R) (q : P) :
+    upperZeta (joinConvolution f g) q = upperZeta f q * upperZeta g q := by
+  classical
+  unfold upperZeta joinConvolution
+  calc
+    (∑ z : P, if z ≤ q then (∑ p : P, ∑ r : P,
+        if p ⊔ r = z then f p * g r else 0) else 0)
+       = ∑ z : P, ∑ p : P, ∑ r : P,
+           if p ⊔ r = z ∧ z ≤ q then f p * g r else 0 := by
+             apply Finset.sum_congr rfl
+             intro z hz
+             by_cases h : z ≤ q <;> simp [h, and_comm]
+    _ = ∑ p : P, ∑ r : P, ∑ z : P,
+           if p ⊔ r = z ∧ z ≤ q then f p * g r else 0 := by
+             rw [Finset.sum_comm]
+             apply Finset.sum_congr rfl
+             intro p hp
+             rw [Finset.sum_comm]
+    _ = ∑ p : P, ∑ r : P,
+           if p ⊔ r ≤ q then f p * g r else 0 := by
+             apply Finset.sum_congr rfl
+             intro p hp
+             apply Finset.sum_congr rfl
+             intro r hr
+             exact sum_join_delta p r q (f p * g r)
+    _ = (∑ p : P, if p ≤ q then f p else 0) *
+          (∑ r : P, if r ≤ q then g r else 0) := by
+             rw [Finset.sum_mul_sum]
+             apply Finset.sum_congr rfl
+             intro p hp
+             apply Finset.sum_congr rfl
+             intro r hr
+             by_cases h1 : p ≤ q <;> by_cases h2 : r ≤ q <;>
+               simp [sup_le_iff, h1, h2]
+
+end ZetaConvolution
+
+end SpectralCertificates.PartitionBoundary
