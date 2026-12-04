@@ -1,0 +1,289 @@
+{
+  "all_masks_gf4": {
+    "field_order": 4,
+    "weight_limit": 1,
+    "syndromes": 10,
+    "classical_masks": 64,
+    "exhaustive_trajectories": 640,
+    "mask_and_syndrome_preserved": true,
+    "coefficient_triples": [
+      [
+        3,
+        3,
+        2
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        2,
+        3,
+        1
+      ]
+    ],
+    "phase_family_dimension": 6,
+    "operations": {
+      "Z": 16,
+      "CZ": 18
+    },
+    "runs": {
+      "quadratic": {
+        "status": "PASS",
+        "score": 0.0,
+        "verified_shots": 1920,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "toffoli_count": 0.0,
+        "num_qubits": 4,
+        "static_toffoli_like": 0,
+        "circuit_sha256": "8a441f64fa645d4f7b16c731112b1dd4ab535f83447b8f7953db6255eb050190"
+      },
+      "organizer_reference": {
+        "status": "PASS",
+        "score": 479049680.51042855,
+        "verified_shots": 1920,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "toffoli_count": 9577.5,
+        "num_qubits": 75,
+        "static_toffoli_like": 9582,
+        "circuit_sha256": "d1b90e8231a54d47233cb529880bef339dc34c9dbe93a37987edad81fd974739"
+      }
+    }
+  },
+  "fixed_mask_gf4096": {
+    "field_order": 4096,
+    "weight_limit": 1,
+    "fixed_quadratic_trace_coefficient": 1,
+    "sites": 4095,
+    "nonzero_amplitudes": 4095,
+    "exhaustive_trajectories": 16769026,
+    "phase_errors": 0,
+    "value_errors": 0,
+    "qubits": 24,
+    "static_toffoli_like": 0,
+    "circuit_sha256": "2e7bc6a9490d9b312ffedd0aad8bebf614eac46599c880dffea59363bf7fe113",
+    "operations": {
+      "CZ": 23
+    },
+    "two_error_counterexample": {
+      "positions": [
+        0,
+        4
+      ],
+      "amplitudes": [
+        1,
+        8
+      ],
+      "polynomial": 1,
+      "required": 0
+    }
+  },
+  "degree_seven_three_words_schoolbook": {
+    "mode": 71,
+    "field_order": 4096,
+    "syndrome_indices": [
+      1,
+      70,
+      41
+    ],
+    "exponents": [
+      58,
+      5,
+      1
+    ],
+    "mask_nonzero_sites": 4095,
+    "nonzero_amplitudes_per_site": 4095,
+    "native_distinct_promised_inputs": 16769026,
+    "phase_errors": 0,
+    "value_errors": 0,
+    "dirty_workspace": 0,
+    "input_wires": 36,
+    "workspace_wires": 60,
+    "qubits": 96,
+    "static_toffoli_like": 642,
+    "observed_hash": "82e57483b35ba868c9d4970c65ee0fa49f172db695e0f029fd8e67510bf806fc",
+    "operations": {
+      "Z": 46,
+      "HMR": 60,
+      "CX": 3840,
+      "CZ": 2545,
+      "CCX": 642
+    },
+    "exponent_check": [
+      64,
+      449,
+      449
+    ],
+    "native_weight_two": {
+      "positions": [
+        0,
+        1
+      ],
+      "amplitudes": [
+        1,
+        4
+      ],
+      "observed": 0,
+      "required": 1,
+      "shots": 64
+    },
+    "ambient_seventh_derivative": {
+      "wire_directions": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        24
+      ],
+      "native_cube_points": 128,
+      "xor_of_phase_bits": 1
+    },
+    "product_algorithm": "schoolbook"
+  },
+  "degree_seven_three_words_karatsuba": {
+    "mode": 71,
+    "field_order": 4096,
+    "syndrome_indices": [
+      1,
+      70,
+      41
+    ],
+    "exponents": [
+      58,
+      5,
+      1
+    ],
+    "mask_nonzero_sites": 4095,
+    "product_algorithm": "karatsuba",
+    "nonzero_amplitudes_per_site": 4095,
+    "native_distinct_promised_inputs": 16769026,
+    "phase_errors": 0,
+    "value_errors": 0,
+    "dirty_workspace": 0,
+    "input_wires": 36,
+    "workspace_wires": 60,
+    "qubits": 96,
+    "static_toffoli_like": 269,
+    "observed_hash": "faf703f72d2486bbd4f1944cb6cfe5a3c6c1509495f7c908d867effbb986305f",
+    "operations": {
+      "Z": 10,
+      "HMR": 60,
+      "CX": 20833,
+      "CZ": 1588,
+      "CCX": 269
+    },
+    "exponent_check": [
+      64,
+      449,
+      449
+    ],
+    "ambient_seventh_derivative": {
+      "wire_directions": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        24
+      ],
+      "native_cube_points": 128,
+      "xor_of_phase_bits": 1
+    },
+    "native_weight_two": {
+      "positions": [
+        0,
+        1
+      ],
+      "amplitudes": [
+        1,
+        4
+      ],
+      "observed": 0,
+      "required": 1,
+      "shots": 64
+    }
+  },
+  "degree_seven_adjacent_karatsuba": {
+    "mode": 71,
+    "field_order": 4096,
+    "syndrome_indices": [
+      7,
+      8
+    ],
+    "exponents": [
+      63,
+      1
+    ],
+    "mask_nonzero_sites": 4095,
+    "product_algorithm": "karatsuba",
+    "nonzero_amplitudes_per_site": 4095,
+    "native_distinct_promised_inputs": 16769026,
+    "phase_errors": 0,
+    "value_errors": 0,
+    "dirty_workspace": 0,
+    "input_wires": 24,
+    "workspace_wires": 36,
+    "qubits": 60,
+    "static_toffoli_like": 160,
+    "observed_hash": "ea7e8703c4efcb09cc457b963908880ec503e9eaffe0bc9318dcda1ab2cff571",
+    "operations": {
+      "Z": 20,
+      "HMR": 36,
+      "CX": 13966,
+      "CZ": 948,
+      "CCX": 160
+    },
+    "exponent_check": [
+      64,
+      449,
+      449
+    ],
+    "ambient_seventh_derivative": {
+      "wire_directions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        13
+      ],
+      "native_cube_points": 128,
+      "xor_of_phase_bits": 1
+    },
+    "native_weight_two": {
+      "positions": [
+        0,
+        1
+      ],
+      "amplitudes": [
+        1,
+        1
+      ],
+      "observed": 1,
+      "required": 0,
+      "shots": 64
+    }
+  }
+}

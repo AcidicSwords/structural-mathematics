@@ -17,7 +17,7 @@ Choose $y\in\{0,1\}^{70}$, use the first 70 coefficients $w_j y_j$, and give the
 \]
 with the organizer's little-endian binary inner product. Fix $y_{65},y_{66},y_{67}=1$ and $y_{68},y_{69}=0$, using zero-based indices. The remaining 65 bits range independently, and the threshold becomes their strict majority. This derives the scalar observation directly from the syndrome and the quotient relation.
 
-The corresponding field-valued construction allows arbitrary scaled coefficients at all 71 sites. Normalize the last coefficient to zero by adding a multiple of $w$, and divide each coordinate by its $w_j$. Every other representative shifts all 71 resulting field words by the same element. A representative of weight at most 35 exists precisely when one word occurs at least 36 times. The repeated word and its correcting shift are unique. The emitted circuit implements the binary affine family above.
+The binary affine family has a larger field-valued extension. Its separate native circuit below accepts arbitrary amplitudes at these 71 sites.
 
 ## Why 62 charged operations are necessary
 
@@ -36,6 +36,22 @@ Compress triples $a,b,c$ into a sum bit $a+b+c$ and a carry $a+(a+b)(a+c)$, with
 The same construction gives the exact optimum $2^k-2$ for the phase of strict majority on $2^k+1$ independent bits ($k\ge1$), given clean workspace and the same gate prices. Its degree is $2^k$ and the carry stages total $2^{k-1}+\cdots+2$. This general statement distinguishes the cost of applying the phase from the cost of returning a classical majority bit.
 
 ## What the result transfers to general DQI
+
+### One majority suffices for every amplitude on 71 known sites
+
+Let $m_j$ be the runtime twelve-bit mask at selected site $j$, and let $W_j$ be the binary linear map for multiplication by $w_j$ in the organizer's polynomial basis. Given the 70 syndrome words, the first 70 columns of $H\operatorname{diag}(w)$ form an invertible field matrix. Its inverse provides a unique normalized representative $\xi$ with $\xi_{70}=0$. Every possible error on these sites has entries $W_j(\xi_j+\lambda)$ for a common field symbol $\lambda$. An error of weight at most 35 exists exactly when one symbol occurs at least 36 times among the 71 coordinates of $\xi$. That symbol equals $\lambda$. This characterizes the promise from either side.
+
+Compute $u_j=W_j^{\mathsf T}m_j$ and $h=\sum_j u_j$ in the classical mask register. The desired binary exponent is
+\[
+   \sum_{j<70}\langle u_j,\xi_j\rangle+
+   \operatorname{Maj}_{71}\big(\langle h,\xi_0\rangle,\ldots,
+                                  \langle h,\xi_{70}\rangle\big).
+\]
+Indeed, the affine term removes the normalized representative, leaving $\langle h,\lambda\rangle$. Every one of the at least 36 occurrences of $\lambda$ gives that same projected bit. Thus one binary majority suffices, including when the twelve componentwise observations differ elsewhere. The last projected bit is zero, so the test is a 36-of-70 threshold. For $h=0$ the affine term is the whole answer. For $h\ne0$ choose any $b$ with $\langle h,b\rangle=1$. Restricting to $\xi_j=b y_j$ embeds the full 70-bit threshold family at this fixed mask. This embedding and the projection above both use free linear gates and affine phases. With clean ancillary qubits available, the minimum worst-branch charged count on the full field promise therefore **equals** the minimum for the binary 36-of-70 phase. The bias bound below and the circuit put this common integer between 64 and 66. Under independent uniform masks, conditioning on the first 70 masks leaves $h$ uniform because $W_{70}$ is invertible. The circuit's exact mean is then $66\cdot4095/4096$.
+
+The compiler puts all 840 syndrome qubits into the normalized field coordinates using 149,352 CNOTs in each direction. For $h\ne0$ it chooses a set bit of $h$ classically and changes the basis of every field word reversibly to expose its projected bit. Each ternary addition stores the parity in an original wire and the carry in a clean wire. After applying the three final CZ phases it reverses the parities, erases the 66 carries with corrected HMR, and restores both coordinate frames. The emitted circuit uses **906 physical qubits and zero or 66 charged gates**. The promise contains $\sum_{i=0}^{35}\binom{71}{i}4095^i$ distinct syndromes, a 488-bit count.
+
+The reloaded KMB ran on 288 directed inputs, eight for each weight from zero to 35, with two independent HMR seeds. All 576 executions restored every qubit and returned the correct phase. On 49 of the 216 nonzero-$h$ cases the majority correction flipped the result. A single error at site 0 and a mask reading only that site supplied an explicit out-of-support failure, with exact qubit restoration. To reproduce, run `python field_majority.py "$RUN/field.json" --emit "$RUN/field.kmb"` in the organizer environment below. [Circuit generator](field_majority.py) · [Fresh native receipt](field_majority.json) · [Strict-majority observation theorem](FieldMajority.lean)
 
 Fix the same 70 base columns, and take each of the 4,025 remaining columns in turn. Normalize its extra coordinate to one in its unique 71-site relation. These kernel words are field-independent, by their private extra coordinates, and form a basis by rank-nullity. Their twelve binary basis multiples span the binary kernel. Hence every mask outside the binary row space of $H$ separates at least one scaled relation. Applying the 65-variable restriction there proves a **62-operation lower bound on every exact general decoder** at that mask. Every mask in the binary row space gives a linear function of the syndrome alone and admits a zero-charge phase. The numerical checker verifies all $4{,}025\cdot70=281{,}750$ syndrome coordinates of the unscaled relations.
 
