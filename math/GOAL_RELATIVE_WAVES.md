@@ -629,3 +629,84 @@ The implementation checks direct sparse physical-state propagation for 60 indepe
 **Limits and next obligations.** (a) The exact HNF computation currently scales with `2^r`, even though it does not scale with `2^k`; large phase rank needs a symbolic sparse/digit-level backend. (b) The minimum is for arbitrary additive physical inputs and the specified all-word receiver. The smaller initial-impulse promise may admit further compression. (c) Candidate cost includes acquisition, exact HNF/SNF arithmetic, query execution and output decoding, not just the 7-bit cardinal. (d) The arbitrary future **zero-only** grammar must explicitly allow linear combinations of word readings before the zero test. (e) The new Lean module formalizes the closure theorem; the constructive HNF/SNF decoder and DD.09 numerical cardinality need further Lean admission. (f) Generalizing this beyond finite linear modules requires a new mathematical relation grammar with separately checked operations, not an assertion that every exponential or NP-hard problem must compress.
 
 **Literature positioning.** The detector-orbit closure is classical system observability and weighted-automata/Hankel realization, including systems over finite rings; finite-ring row representations are studied by Kuijper, Pinto and Polderman (2007), *The predictable degree property and row reducedness for systems over a finite ring*. The physical wave conjugation is the classical finite Weyl algebra; the modular image is a finite-module Smith/Hermite question. This chapter's proposed method connects these specific ingredients with the earlier conditional-boundary proof obligations, signed-wave minimal quotient, actual whole-letter generator acquisition and reconstructive breakers. Neither the components nor publication-level priority have been established as novel. See the root source dependencies and the independent test transcript before adopting any new theorem claim.
+
+### DD.07. Explicit minimal *operator grammar*: the seven-bit machine
+
+DD.06 has a stronger, entirely algebraic certificate. Its Hermite state can be written as **three typed digits** with periods 16, 4 and 2, and both whole matrices descend to explicit noncommuting operations on those digits.
+
+Use the original marginal-index order \(y=0,\ldots,7\), with the discovered phase basis \(p_4,p_2,p_1\). Put \(c=(1,\ldots,1)\) and define two actual source-derived detector rows
+
+\[
+d:=cA-11c,\qquad e:=cA+cB-18c.
+\]
+
+The descended source matrices give the following exact rows modulo 16:
+
+\[
+\begin{aligned}
+cA&=(3,3,11,11,7,7,15,15),\\
+cB&=(7,15,7,15,3,11,3,11),\\
+d&=(8,8,0,0,12,12,4,4),\\
+e&=(8,0,0,8,8,0,0,8).
+\end{aligned}
+\]
+
+Thus every coefficient of \(d\) is divisible by four and every coefficient of \(e\) is divisible by eight. For an arbitrary marginal \(v\in(\mathbb Z/16)^8\) define
+
+\[
+\boxed{
+C_7(v)=(s,t,z)=
+\left(cv\bmod16,\quad\frac{dv}{4}\bmod4,\quad\frac{ev}{8}\bmod2\right).
+}
+\tag{DD14}
+\]
+
+The divisions in (DD14) are performed on **integral multiples** of 4 or 8 before reduction. They are well-defined on \(v\bmod16\), but are not inverses of 4 or 8 in \(\mathbb Z/16\).
+
+**Theorem DD.07 (explicit seven-bit realization).** For the two actual source operators of DD.06, the exact descended maps on the seven-bit state are
+
+\[
+\boxed{
+\begin{aligned}
+\widehat A(s,t,z)&=(11s+4t\bmod16,\quad2s+3t\bmod4,\quad z),\\
+\widehat B(s,t,z)&=(7s+12t+8z\bmod16,\quad3t\bmod4,\quad s+z\bmod2).
+\end{aligned}}
+\tag{DD15}
+\]
+
+They satisfy \(C_7(Av)=\widehat A(C_7(v))\) and \(C_7(Bv)=\widehat B(C_7(v))\) for **every** marginal \(v\), and therefore for every finite word of actual source operators.
+
+*Proof.* Direct multiplication of the finite source-defined matrices gives the following six row identities, all modulo 16:
+
+\[
+\begin{array}{lll}
+cA=11c+d,&dA=8c+3d,&eA=e,\\
+cB=7c+3d+e,&dB=3d,&eB=8c+e.
+\end{array}
+\]
+
+Substitute these into the three coordinates of (DD14), and use \(dv=4t\bmod16\) and \(ev=8z\bmod16\). This yields precisely (DD15). Chronological composition follows by induction; no commutativity is assumed. ∎
+
+**Theorem DD.08 (attainment and minimality without a black-box HNF).** Every triple \(s\in\mathbb Z/16\), \(t\in\mathbb Z/4\), \(z\in\mathbb Z/2\) has a physical realization. In the eight-coordinate marginal, an explicit lift is
+
+\[
+\boxed{v=s\,e_2+t(e_6-e_2)+z(e_3-e_2)\pmod{16}.}
+\tag{DD16}
+\]
+
+Here \(e_i\) is the standard coordinate impulse in the marginal, not the detector \(e\). The three impulses were chosen because \(C_7(e_2)=(1,0,0)\), \(C_7(e_6-e_2)=(0,1,0)\) and \(C_7(e_3-e_2)=(0,0,1)\). The signed physical-to-marginal map is onto, so every lifted marginal has an actual physical amplitude realization.
+
+Conversely, equality of numerical outputs after just the **empty word, A, and B** determines \(cv\), \(cAv\), \(cBv\). These determine \(dv=cAv-11cv\) and \(ev=cAv+cBv-18cv\), hence determine \(t\bmod4\) and \(z\bmod2\) exactly by the injective maps \(t\mapsto4t\bmod16\) and \(z\mapsto8z\bmod16\). Thus these three legal observations already distinguish all 128 attainable code states. DD.07 shows every longer future factors through the same code.
+
+Therefore \(C_7\) is the **coarsest exact all-future value representation** and requires precisely seven fixed-width bits; it is not merely an upper bound produced by HNF. Furthermore \(\widehat A\) and \(\widehat B\) do not commute: on \((1,0,0)\),
+
+\[
+\widehat A(\widehat B(1,0,0))=(13,2,1)
+\quad\ne\quad
+\widehat B(\widehat A(1,0,0))=(5,2,1).
+\tag{DD17}
+\]
+
+The endomorphism table is now the full relevant **operator grammar** of the example. It is obtained by translation from the source rather than guessed or specified beforehand. The direct exhaustive test checks (DD14)–(DD17) on all 128 typed code states and both physical operator actions. The generic source-driven closure theorem is separately Lean-formalized; this particular finite operator table is currently checked by exact executable enumeration and by the written row identities, not a new Lean declaration.
+
+This example supplies a constructive view of what a consequential degree means: the physical state has \(2^{20}\) coordinates; the full modular wave coset has eight coefficients; and the *actual permitted operator language* exposes only one period-16 digit, one period-4 digit and one period-2 digit. The erased distinctions are not assumed absent. Their inability to influence any legal future is proved by the closure identities.
