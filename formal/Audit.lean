@@ -1852,6 +1852,49 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.PrimeChart.free_nilpotent_direction
 #print axioms SpectralCertificates.PrimeChart.free_nilpotent_direction
 
+#check SpectralCertificates.ConditionalBoundary.pin_apply_left
+#print axioms SpectralCertificates.ConditionalBoundary.pin_apply_left
+#check SpectralCertificates.ConditionalBoundary.class_sum
+#print axioms SpectralCertificates.ConditionalBoundary.class_sum
+#check SpectralCertificates.ConditionalBoundary.glue
+#print axioms SpectralCertificates.ConditionalBoundary.glue
+#check SpectralCertificates.ConditionalBoundary.unique_response_iff
+#print axioms SpectralCertificates.ConditionalBoundary.unique_response_iff
+#check SpectralCertificates.ConditionalBoundary.response_factor
+#print axioms SpectralCertificates.ConditionalBoundary.response_factor
+#check SpectralCertificates.ConditionalBoundary.zero_budget
+#print axioms SpectralCertificates.ConditionalBoundary.zero_budget
+#check SpectralCertificates.ConditionalBoundary.gram_budget
+#print axioms SpectralCertificates.ConditionalBoundary.gram_budget
+#check SpectralCertificates.ConditionalBoundary.zero_signature
+#print axioms SpectralCertificates.ConditionalBoundary.zero_signature
+#check SpectralCertificates.ConditionalBoundary.categorical_terminal
+#print axioms SpectralCertificates.ConditionalBoundary.categorical_terminal
+#check SpectralCertificates.ConditionalBoundary.mixed_bound
+#print axioms SpectralCertificates.ConditionalBoundary.mixed_bound
+#check SpectralCertificates.ConditionalBoundary.centerCell_convex
+#print axioms SpectralCertificates.ConditionalBoundary.centerCell_convex
+#check SpectralCertificates.ConditionalBoundary.small_obstruction
+#print axioms SpectralCertificates.ConditionalBoundary.small_obstruction
+#check SpectralCertificates.ConditionalBoundary.simplex_lower
+#print axioms SpectralCertificates.ConditionalBoundary.simplex_lower
+#check SpectralCertificates.ConditionalBoundary.pin_centers_iff
+#print axioms SpectralCertificates.ConditionalBoundary.pin_centers_iff
+#check SpectralCertificates.ConditionalBoundary.facet_pin
+#print axioms SpectralCertificates.ConditionalBoundary.facet_pin
+#check SpectralCertificates.ConditionalBoundary.uniform_core
+#print axioms SpectralCertificates.ConditionalBoundary.uniform_core
+#check SpectralCertificates.ConditionalBoundary.detector_core
+#print axioms SpectralCertificates.ConditionalBoundary.detector_core
+#check SpectralCertificates.ConditionalBoundary.simultaneous_core
+#print axioms SpectralCertificates.ConditionalBoundary.simultaneous_core
+#check SpectralCertificates.ConditionalBoundary.game_alternative
+#print axioms SpectralCertificates.ConditionalBoundary.game_alternative
+#check SpectralCertificates.ConditionalBoundary.propagate
+#print axioms SpectralCertificates.ConditionalBoundary.propagate
+#check SpectralCertificates.ConditionalBoundary.integer_identity
+#print axioms SpectralCertificates.ConditionalBoundary.integer_identity
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

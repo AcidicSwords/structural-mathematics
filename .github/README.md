@@ -9,6 +9,7 @@ This project studies which observations determine a system's behavior and which 
 | Area | What you can do |
 | --- | --- |
 | Mathematical corpus | Follow a manuscript claim to its exact source, Lean statements, counterexamples and remaining obligations. [Mathematical index](../docs/CONTRACTS.md) · [Definitions](../docs/DEFINITIONS.md) |
+| Conditional boundary responses | Derive an exact weighted interface from a support condition, or find the few sources that determine its best possible error. [Theory, worked example and prior art](../math/CONDITIONAL_BOUNDARY.md) |
 | Observation compiler and runtime | Reduce a prime-integral matrix system to its attainable observations, check its certificate and execute repeated queries. In the four-coordinate example, equality of $x$ and $4y$ modulo eight characterizes all future outputs, giving 16 classes among 4,096 states. [Compiler](../docs/COMPILER.md) · [Checked runtime](../docs/OBSERVATION_RUNTIME.md) |
 | NetworkX contribution | Reproduce the exact cancellation proof for Laplacian centrality, the patch against upstream NetworkX, its independent oracle and measured performance. [Application and benchmark](../applications/networkx_laplacian/README.md) |
 | Kaggle competitions | Work on Google Quantum AI circuit compilation or Santa's arithmetic programs, starting from the host's verifier and scoring rule. [Competition setup](../competitions/README.md) · [Google Quantum AI](../competitions/google-verifiable-quantum-circuit-compilation/README.md) · [Santa 2026](../competitions/santa-2026/README.md) |

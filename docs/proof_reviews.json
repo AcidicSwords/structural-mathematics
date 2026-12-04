@@ -814,6 +814,18 @@
       "examples_and_checks": [
         "formal/SpectralCertificates/PrimeChart.lean"
       ]
+    },
+    "ConditionalBoundary": {
+      "coverage": "Finite semiring transport, zero-energy categorical consequences, uniform Helly source subsets, the finite-game tolerance alternative, and arithmetic recovery.",
+      "implementation": [
+        "src/conditional_boundary.py"
+      ],
+      "examples_and_checks": [
+        "examples/conditional_boundary.json",
+        "tests/verify_conditional_boundary.py",
+        "evidence/conditional_boundary.json"
+      ],
+      "boundaries": "Real convex centers and a specified menu. The global affine-frame parametrization, complexity accounting, rational basis search and dual thinning are proved in the manuscript or checked on exact inputs as individually indicated."
     }
   },
   "theorems": {
@@ -7437,6 +7449,153 @@
         "SC.05"
       ],
       "statement": "With scalar identity and zero letters at any prime, admission holds exactly when the identity letter has nonpositive weight. The zero letter's real weight is unrestricted."
+    },
+    "SpectralCertificates.ConditionalBoundary.pin_apply_left": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.01"
+      ],
+      "statement": "Multiplication by an encoding matrix on the left reads exactly the row named by the source encoding."
+    },
+    "SpectralCertificates.ConditionalBoundary.class_sum": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.01"
+      ],
+      "statement": "Right multiplication by a finite encoding sums precisely the source weights in each target fiber, over any semiring."
+    },
+    "SpectralCertificates.ConditionalBoundary.glue": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.01"
+      ],
+      "statement": "Two rectangular finite semiring matrices satisfying their typed encoding equations compose to satisfy the encoding equation for their product."
+    },
+    "SpectralCertificates.ConditionalBoundary.unique_response_iff": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.01"
+      ],
+      "statement": "For a surjective input encoding, a retained semiring transition matrix exists uniquely iff every merged pair has identical totals in each target class."
+    },
+    "SpectralCertificates.ConditionalBoundary.response_factor": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.01"
+      ],
+      "statement": "A row profile constant on fibers of a surjection factors uniquely and surjectively onto its attained range."
+    },
+    "SpectralCertificates.ConditionalBoundary.zero_budget": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.02"
+      ],
+      "statement": "A finite sum of nonnegative real energies is zero iff all individual energies are zero."
+    },
+    "SpectralCertificates.ConditionalBoundary.gram_budget": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.02"
+      ],
+      "statement": "For real matrices with orthogonal cross product, subtracting the affine Gram matrix from the full Gram gives the residual Gram matrix."
+    },
+    "SpectralCertificates.ConditionalBoundary.zero_signature": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.02"
+      ],
+      "statement": "Vanishing of the residual real Gram quadratic form at a contrast implies that adding the residual leaves every affine row's contrast unchanged."
+    },
+    "SpectralCertificates.ConditionalBoundary.categorical_terminal": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.02"
+      ],
+      "statement": "For finitely many nonnegative real probability rows, total squared norm equal to the number of rows forces each entry to be zero or one."
+    },
+    "SpectralCertificates.ConditionalBoundary.mixed_bound": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "For a finite real payoff matrix, stochastic row and column mixtures with the stated pure-column lower and pure-row upper bounds force the lower bound to be at most the upper bound."
+    },
+    "SpectralCertificates.ConditionalBoundary.centerCell_convex": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "Intersecting an attainable convex real center set with any collection of oriented linear test floors preserves convexity."
+    },
+    "SpectralCertificates.ConditionalBoundary.small_obstruction": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "An infeasible finite collection of center cells has an infeasible source subcollection of size at most one plus the real coordinate dimension."
+    },
+    "SpectralCertificates.ConditionalBoundary.simplex_lower": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "If a mass-one row satisfies every deterministic singleton error inequality, the output cardinality times one minus the error is at most one."
+    },
+    "SpectralCertificates.ConditionalBoundary.pin_centers_iff": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "For arbitrary sets, agreement on nonemptiness after every singleton-center intersection is equivalent to equality of the sets."
+    },
+    "SpectralCertificates.ConditionalBoundary.facet_pin": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "At the point (j,j²−1) the integer evaluation of the k-th tangent inequality succeeds exactly when k differs from j."
+    },
+    "SpectralCertificates.ConditionalBoundary.uniform_core": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "For a finite source family of nested convex cells in finite-dimensional real coordinates, one source subset of size at most dimension plus one preserves intersection nonemptiness simultaneously for every grade of an arbitrary linear order."
+    },
+    "SpectralCertificates.ConditionalBoundary.detector_core": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "For a nonempty convex attainable set in d real coordinates, one subset of at most d+1 of the named inequalities decides existence of a shared center at every real tolerance."
+    },
+    "SpectralCertificates.ConditionalBoundary.simultaneous_core": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "For finitely many ordered contracts on shared source indices, one subset preserves feasibility for every contract and every grade, of size at most the sum over contracts of their individual dimensions plus one each."
+    },
+    "SpectralCertificates.ConditionalBoundary.game_alternative": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "For each finite real payoff table with at least one output and each real tolerance, absence of a common stochastic column mixture meeting all row bounds is equivalent to a stochastic mixture of actual rows beating that tolerance on every pure column."
+    },
+    "SpectralCertificates.ConditionalBoundary.propagate": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "A nonnegative mass-one prefix applied to two tails within uniform error e, followed by a specified scalar mismatch of at most d on the actual tail, gives error at most e+d."
+    },
+    "SpectralCertificates.ConditionalBoundary.integer_identity": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.01"
+      ],
+      "statement": "An integer divisibility witness for the response difference and a strict bound by the modulus in natural absolute value force equality of the two responses."
     }
   }
 }

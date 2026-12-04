@@ -7296,7 +7296,112 @@ SpectralCertificates.PrimeChart.attaining_descent {s d : ℕ} (A : Fin s → Spe
 SpectralCertificates.PrimeChart.free_nilpotent_direction (p : ℕ) [Fact (Nat.Prime p)] (q : Fin 2 → ℝ) :
   SpectralCertificates.CriticalRate.VectorAdmitted (fun i => if i = 0 then 1 else 0) p q ↔ q 0 ≤ 0
 'SpectralCertificates.PrimeChart.free_nilpotent_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kernel replay passed for 4768 project declarations over the pinned Mathlib.
+SpectralCertificates.ConditionalBoundary.pin_apply_left.{u_1, u_3, u_6, u_7} {R : Type u_1} {J : Type u_3}
+  {B : Type u_6} {C : Type u_7} [Semiring R] [Fintype B] [DecidableEq B] (t : J → B) (L : Matrix B C R) (j : J)
+  (c : C) : (SpectralCertificates.ConditionalBoundary.pin R t * L) j c = L (t j) c
+'SpectralCertificates.ConditionalBoundary.pin_apply_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.class_sum.{u_1, u_2, u_3, u_6} {R : Type u_1} {I : Type u_2} {J : Type u_3}
+  {B : Type u_6} [Semiring R] [Fintype J] [DecidableEq B] (M : Matrix I J R) (t : J → B) (i : I) (b : B) :
+  (M * SpectralCertificates.ConditionalBoundary.pin R t) i b = ∑ j, if t j = b then M i j else 0
+'SpectralCertificates.ConditionalBoundary.class_sum' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ConditionalBoundary.glue.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1} {I : Type u_2}
+  {J : Type u_3} {K : Type u_4} {A : Type u_5} {B : Type u_6} {C : Type u_7} [Semiring R] [Fintype J] [Fintype K]
+  [Fintype A] [Fintype B] [Fintype C] [DecidableEq A] [DecidableEq B] [DecidableEq C] (s : I → A) (t : J → B)
+  (u : K → C) (M : Matrix I J R) (N : Matrix J K R) (L : Matrix A B R) (V : Matrix B C R)
+  (hM : M * SpectralCertificates.ConditionalBoundary.pin R t = SpectralCertificates.ConditionalBoundary.pin R s * L)
+  (hN : N * SpectralCertificates.ConditionalBoundary.pin R u = SpectralCertificates.ConditionalBoundary.pin R t * V) :
+  M * N * SpectralCertificates.ConditionalBoundary.pin R u = SpectralCertificates.ConditionalBoundary.pin R s * (L * V)
+'SpectralCertificates.ConditionalBoundary.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.unique_response_iff.{u_1, u_2, u_3, u_5, u_6} {R : Type u_1} {I : Type u_2}
+  {J : Type u_3} {A : Type u_5} {B : Type u_6} [Semiring R] [Fintype J] [Fintype A] [DecidableEq A] [DecidableEq B]
+  (s : I → A) (t : J → B) (M : Matrix I J R) (hs : Function.Surjective s) :
+  (∃! L, M * SpectralCertificates.ConditionalBoundary.pin R t = SpectralCertificates.ConditionalBoundary.pin R s * L) ↔
+    ∀ (i j : I),
+      s i = s j →
+        ∀ (b : B),
+          (M * SpectralCertificates.ConditionalBoundary.pin R t) i b =
+            (M * SpectralCertificates.ConditionalBoundary.pin R t) j b
+'SpectralCertificates.ConditionalBoundary.unique_response_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ConditionalBoundary.response_factor.{u_2, u_5, u_8} {I : Type u_2} {A : Type u_5} {D : Type u_8}
+  (row : I → D) (s : I → A) (hs : Function.Surjective s) (stable : ∀ (i j : I), s i = s j → row i = row j) :
+  ∃! f, (∀ (i : I), ↑(f (s i)) = row i) ∧ Function.Surjective f
+'SpectralCertificates.ConditionalBoundary.response_factor' depends on axioms: [Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.zero_budget.{u_2} {I : Type u_2} [Fintype I] (e : I → ℝ)
+  (he : ∀ (i : I), 0 ≤ e i) : ∑ i, e i = 0 ↔ ∀ (i : I), e i = 0
+'SpectralCertificates.ConditionalBoundary.zero_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.gram_budget.{u_2, u_3} {I : Type u_2} {J : Type u_3} [Fintype I]
+  (a H : Matrix I J ℝ) (G : Matrix J J ℝ) (orth : a.transpose * H = 0) (total : (a + H).transpose * (a + H) = G) :
+  H.transpose * H = G - a.transpose * a
+'SpectralCertificates.ConditionalBoundary.gram_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.zero_signature.{u_2, u_3} {I : Type u_2} {J : Type u_3} [Fintype I] [Fintype J]
+  (a H : Matrix I J ℝ) (v : J → ℝ) (zero : v ⬝ᵥ (H.transpose * H).mulVec v = 0) : (a + H).mulVec v = a.mulVec v
+'SpectralCertificates.ConditionalBoundary.zero_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.categorical_terminal.{u_2, u_3} {I : Type u_2} {J : Type u_3} [Fintype I]
+  [Fintype J] (X : Matrix I J ℝ) (pos : ∀ (i : I) (j : J), 0 ≤ X i j) (rows : ∀ (i : I), ∑ j, X i j = 1)
+  (energy : ∑ i, ∑ j, X i j ^ 2 = ↑(Fintype.card I)) (i : I) (j : J) : X i j = 0 ∨ X i j = 1
+'SpectralCertificates.ConditionalBoundary.categorical_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ConditionalBoundary.mixed_bound.{u_2, u_6} {I : Type u_2} {B : Type u_6} [Fintype I] [Fintype B]
+  (G : I → B → ℝ) (w : I → ℝ) (q : B → ℝ) (hw : ∀ (i : I), 0 ≤ w i) (sw : ∑ i, w i = 1) (hq : ∀ (b : B), 0 ≤ q b)
+  (sq : ∑ b, q b = 1) (lo hi : ℝ) (cols : ∀ (b : B), lo ≤ ∑ i, w i * G i b) (rows : ∀ (i : I), ∑ b, q b * G i b ≤ hi) :
+  lo ≤ hi
+'SpectralCertificates.ConditionalBoundary.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.centerCell_convex.{u_8, u_9} {D : Type u_8} {E : Type u_9} [AddCommGroup E]
+  [Module ℝ E] {P : Set E} (hP : Convex ℝ P) (test : D → E →ₗ[ℝ] ℝ) (floor : D → ℝ) :
+  Convex ℝ (SpectralCertificates.ConditionalBoundary.centerCell P test floor)
+'SpectralCertificates.ConditionalBoundary.centerCell_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.small_obstruction.{u_2, u_8, u_9} {I : Type u_2} {D : Type u_8} {E : Type u_9}
+  [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {P : Set E} (hP : Convex ℝ P) (test : D → E →ₗ[ℝ] ℝ)
+  (floor : I → D → ℝ) (U : Finset I)
+  (bad : ¬(⋂ i ∈ U, SpectralCertificates.ConditionalBoundary.centerCell P test (floor i)).Nonempty) :
+  ∃ V ⊆ U,
+    V.card ≤ Module.finrank ℝ E + 1 ∧
+      ¬(⋂ i ∈ V, SpectralCertificates.ConditionalBoundary.centerCell P test (floor i)).Nonempty
+'SpectralCertificates.ConditionalBoundary.small_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.simplex_lower.{u_6} {B : Type u_6} [Fintype B] (q : B → ℝ)
+  (mass : ∑ b, q b = 1) (err : ℝ) (pinned : ∀ (b : B), 1 - q b ≤ err) : ↑(Fintype.card B) * (1 - err) ≤ 1
+'SpectralCertificates.ConditionalBoundary.simplex_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.pin_centers_iff.{u_9} {E : Type u_9} (S T : Set E) :
+  (∀ (z : E), (S ∩ {z}).Nonempty ↔ (T ∩ {z}).Nonempty) ↔ S = T
+'SpectralCertificates.ConditionalBoundary.pin_centers_iff' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ConditionalBoundary.facet_pin (j k : ℤ) : 2 * k * j - k ^ 2 ≤ j ^ 2 - 1 ↔ k ≠ j
+'SpectralCertificates.ConditionalBoundary.facet_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.uniform_core.{u_2, u_9, u_10} {I : Type u_2} {E : Type u_9} {G : Type u_10}
+  [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] [LinearOrder G] (U : Finset I) (cell : I → G → Set E)
+  (conv : ∀ (i : I) (g : G), Convex ℝ (cell i g)) (grow : ∀ (i : I), Monotone (cell i)) :
+  ∃ V ⊆ U, V.card ≤ Module.finrank ℝ E + 1 ∧ ∀ (g : G), (⋂ i ∈ U, cell i g).Nonempty ↔ (⋂ i ∈ V, cell i g).Nonempty
+'SpectralCertificates.ConditionalBoundary.uniform_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.detector_core.{u_2, u_9} {I : Type u_2} {E : Type u_9} [AddCommGroup E]
+  [Module ℝ E] [FiniteDimensional ℝ E] {P : Set E} (hP : Convex ℝ P) (actual : P.Nonempty) (U : Finset I)
+  (test : I → E →ₗ[ℝ] ℝ) (target : I → ℝ) :
+  ∃ V ⊆ U,
+    V.card ≤ Module.finrank ℝ E + 1 ∧
+      ∀ (e : ℝ), (∃ z ∈ P, ∀ i ∈ U, target i - (test i) z ≤ e) ↔ ∃ z ∈ P, ∀ i ∈ V, target i - (test i) z ≤ e
+'SpectralCertificates.ConditionalBoundary.detector_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.simultaneous_core.{u_2, u_9, u_10, u_11} {I : Type u_2} {H : Type u_9}
+  [Fintype H] {E : H → Type u_10} {G : H → Type u_11} [(h : H) → AddCommGroup (E h)] [(h : H) → Module ℝ (E h)]
+  [∀ (h : H), FiniteDimensional ℝ (E h)] [(h : H) → LinearOrder (G h)] (U : Finset I)
+  (cell : (h : H) → I → G h → Set (E h)) (conv : ∀ (h : H) (i : I) (g : G h), Convex ℝ (cell h i g))
+  (grow : ∀ (h : H) (i : I), Monotone (cell h i)) :
+  ∃ V ⊆ U,
+    V.card ≤ ∑ h, (Module.finrank ℝ (E h) + 1) ∧
+      ∀ (h : H) (g : G h), (⋂ i ∈ U, cell h i g).Nonempty ↔ (⋂ i ∈ V, cell h i g).Nonempty
+'SpectralCertificates.ConditionalBoundary.simultaneous_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.game_alternative.{u_2, u_6} {I : Type u_2} {B : Type u_6} [Fintype I]
+  [Fintype B] [Nonempty B] (G : I → B → ℝ) (e : ℝ) :
+  (¬∃ q ∈ stdSimplex ℝ B, ∀ (i : I), ∑ b, q b * G i b ≤ e) ↔ ∃ w ∈ stdSimplex ℝ I, ∀ (b : B), e < ∑ i, w i * G i b
+'SpectralCertificates.ConditionalBoundary.game_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.propagate.{u_2} {I : Type u_2} [Fintype I] (p x y : I → ℝ) (e d z : ℝ)
+  (pos : ∀ (i : I), 0 ≤ p i) (mass : ∑ i, p i = 1) (tail : ∀ (i : I), |x i - y i| ≤ e)
+  (step : |∑ i, p i * y i - z| ≤ d) : |∑ i, p i * x i - z| ≤ e + d
+'SpectralCertificates.ConditionalBoundary.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.integer_identity (x y m : ℤ) (multiple : m ∣ x - y)
+  (size : (x - y).natAbs < m.natAbs) : x = y
+'SpectralCertificates.ConditionalBoundary.integer_identity' depends on axioms: [propext]
+Kernel replay passed for 4795 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.BoundedOrbitLattice.termO._@.SpectralCertificates.BoundedOrbitLattice._hyg.51 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.1971 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.2861 []
@@ -9097,6 +9202,35 @@ project-deps SpectralCertificates.Compression.spanProduct_span [SpectralCertific
  SpectralCertificates.Compression.spanProduct_eq_map₂]
 project-deps SpectralCertificates.Compression.spanProduct_square [SpectralCertificates.Compression.spanProduct]
 project-deps SpectralCertificates.Compression.wordReturn [SpectralCertificates.Compression.wordReturn.match_1]
+project-deps SpectralCertificates.ConditionalBoundary.categorical_terminal [SpectralCertificates.ConditionalBoundary.zero_budget]
+project-deps SpectralCertificates.ConditionalBoundary.centerCell []
+project-deps SpectralCertificates.ConditionalBoundary.centerCell_convex [SpectralCertificates.ConditionalBoundary.centerCell]
+project-deps SpectralCertificates.ConditionalBoundary.class_sum [SpectralCertificates.ConditionalBoundary.pin]
+project-deps SpectralCertificates.ConditionalBoundary.detector_core [SpectralCertificates.ConditionalBoundary.centerCell,
+ SpectralCertificates.ConditionalBoundary.centerCell_convex,
+ SpectralCertificates.ConditionalBoundary.uniform_core]
+project-deps SpectralCertificates.ConditionalBoundary.facet_pin [SpectralCertificates.ConditionalBoundary.facet_pin._proof_1]
+project-deps SpectralCertificates.ConditionalBoundary.game_alternative [SpectralCertificates.ConditionalBoundary.mixed_bound,
+ SpectralCertificates.ConditionalBoundary.zero_budget,
+ SpectralCertificates.ConditionalBoundary.game_alternative._proof_1]
+project-deps SpectralCertificates.ConditionalBoundary.glue [SpectralCertificates.ConditionalBoundary.pin]
+project-deps SpectralCertificates.ConditionalBoundary.gram_budget []
+project-deps SpectralCertificates.ConditionalBoundary.integer_identity []
+project-deps SpectralCertificates.ConditionalBoundary.mixed_bound []
+project-deps SpectralCertificates.ConditionalBoundary.pin []
+project-deps SpectralCertificates.ConditionalBoundary.pin_apply_left [SpectralCertificates.ConditionalBoundary.pin]
+project-deps SpectralCertificates.ConditionalBoundary.pin_centers_iff [SpectralCertificates.ConditionalBoundary.pin_centers_iff._proof_1]
+project-deps SpectralCertificates.ConditionalBoundary.propagate []
+project-deps SpectralCertificates.ConditionalBoundary.response_factor []
+project-deps SpectralCertificates.ConditionalBoundary.simplex_lower []
+project-deps SpectralCertificates.ConditionalBoundary.simultaneous_core [SpectralCertificates.ConditionalBoundary.uniform_core]
+project-deps SpectralCertificates.ConditionalBoundary.small_obstruction [SpectralCertificates.ConditionalBoundary.centerCell,
+ SpectralCertificates.ConditionalBoundary.centerCell_convex]
+project-deps SpectralCertificates.ConditionalBoundary.uniform_core []
+project-deps SpectralCertificates.ConditionalBoundary.unique_response_iff [SpectralCertificates.ConditionalBoundary.pin,
+ SpectralCertificates.ConditionalBoundary.pin_apply_left]
+project-deps SpectralCertificates.ConditionalBoundary.zero_budget []
+project-deps SpectralCertificates.ConditionalBoundary.zero_signature [SpectralCertificates.ConditionalBoundary.zero_budget]
 project-deps SpectralCertificates.ContextualDegree.Cube [SpectralCertificates.ContextualDegree.Cube.empty,
  SpectralCertificates.ContextualDegree.Cube.letter,
  SpectralCertificates.ContextualDegree.Cube.slot]
@@ -21750,6 +21884,10 @@ project-deps SpectralCertificates.Compression.wordReturn._sunfold [SpectralCerti
 project-deps SpectralCertificates.Compression.wordReturn.eq_1 [SpectralCertificates.Compression.wordReturn]
 project-deps SpectralCertificates.Compression.wordReturn.eq_2 [SpectralCertificates.Compression.wordReturn]
 project-deps SpectralCertificates.Compression.wordReturn.match_1 []
+project-deps SpectralCertificates.ConditionalBoundary.facet_pin._proof_1 []
+project-deps SpectralCertificates.ConditionalBoundary.game_alternative._proof_1 []
+project-deps SpectralCertificates.ConditionalBoundary.pin.eq_1 [SpectralCertificates.ConditionalBoundary.pin]
+project-deps SpectralCertificates.ConditionalBoundary.pin_centers_iff._proof_1 []
 project-deps SpectralCertificates.ContextualDegree.Cube._sizeOf_1 [SpectralCertificates.ContextualDegree.Cube,
  SpectralCertificates.ContextualDegree.Cube.rec]
 project-deps SpectralCertificates.ContextualDegree.Cube._sizeOf_inst [SpectralCertificates.ContextualDegree.Cube,

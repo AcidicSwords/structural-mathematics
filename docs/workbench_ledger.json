@@ -5,7 +5,7 @@
   "release_ledger": "docs/formalization_ledger.json",
   "successor_registry": "docs/successor_registry.json",
   "release_contracts": 85,
-  "successor_contracts": 10,
+  "successor_contracts": 13,
   "successor_bridges": [
     {
       "contract_ids": [
@@ -23,7 +23,7 @@
       "scope": "Checked FI.05 factorized-trace separation; OC normalized directions and residue lifting remain obligations, not conclusions of this bridge."
     }
   ],
-  "indexed_contracts": 95,
+  "indexed_contracts": 98,
   "principal_theorems_verified": {
     "RS.01": [
       "SpectralCertificates.Switching.tagged_rankOne_minimum",
@@ -300,11 +300,22 @@
       "SpectralCertificates.PrimeChart.generic_region",
       "SpectralCertificates.PrimeChart.large_prime_generic_region",
       "SpectralCertificates.PrimeChart.free_nilpotent_direction"
+    ],
+    "CB.01": [
+      "SpectralCertificates.ConditionalBoundary.unique_response_iff",
+      "SpectralCertificates.ConditionalBoundary.glue",
+      "SpectralCertificates.ConditionalBoundary.response_factor"
+    ],
+    "CB.03": [
+      "SpectralCertificates.ConditionalBoundary.uniform_core",
+      "SpectralCertificates.ConditionalBoundary.detector_core",
+      "SpectralCertificates.ConditionalBoundary.simultaneous_core",
+      "SpectralCertificates.ConditionalBoundary.game_alternative"
     ]
   },
   "complete_indexed_contracts_verified": [],
   "scope": "Principal mathematical statements are reviewed within the hypotheses in the elaborated types. Whole source records may include additional construction, implementation, complexity or research claims.",
-  "kernel_replayed_library_declarations": 4768,
+  "kernel_replayed_library_declarations": 4795,
   "build_evidence": [
     "verification/starter-build.log",
     "verification/workbench-build.log"
@@ -314,11 +325,12 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "d0020496b5f6f9a7d6ec1ed108db3410091c624d0e4862dd44ec9f98b62c92ae",
-    "docs/proof_reviews.json": "d4ae81d29e6d06783a5cb2fb71052b7ccda01cb34ca3e6843477cd5fb6177be7",
-    "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
+    "docs/contract_scope.json": "b50b22c701382510ffcaff93735a2af4466fe8aae67146529b260933201fd960",
+    "docs/proof_reviews.json": "b84e1db47facbb607b376c9f61b2a9927994416973432e6f68eae2798bb27e40",
+    "docs/successor_registry.json": "e067b221e983ba64daf0197ca278f202c68370412483c3760dcc31f65d3de366",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
+    "evidence/conditional_boundary.json": "42f631c51c1536f648201efb959e9dcef4354389c522f8642bdb8fe079c18f31",
     "evidence/corpus/mod8.request": "8c9a32a22d8d908233a1fc0fbd4b191f4ec44c563ec076a600ee69476ba2808a",
     "evidence/corpus/mod8.rule": "81fc2c0429bd596610483598e92632dd64c219ed3028e680cea5c51e187ff324",
     "evidence/observation_results.json": "170a108136a204cf8491999777faeb5b1f50b817968495bc80772da9b0999def",
@@ -327,7 +339,8 @@
     "evidence/research_macro_results.json": "fd8e5955114ff8f71f5a5b2186c3d9c3c5cac8de7e67dca878af9578537cd0da",
     "examples/compiler/shared_probe.json": "4bc871afd58fa61d875435ad3632fd22affd5d31191b0db10c7b3697313f0131",
     "examples/compiler/two_mode.json": "6a863fe35e14526ddc933b8180dc26550c83389006188cb0defc106c4ccb5064",
-    "formal/Audit.lean": "54753e997eea4acba6d23a8d28f5e0fdf1e77bd161b874c92cff9dd6dcf6d17a",
+    "examples/conditional_boundary.json": "9c275a94ccd8ef334ca1256303be564e02fdcd8cbb42310de69dcd506d632da8",
+    "formal/Audit.lean": "659364e7a37110a5c94e548c25a71e42d6b8ab8c3d42adc62be9b1ffaa7f1611",
     "formal/ReplayCompiler.lean": "a5dd0bdc3c0f51162d40bcbafa752665dc6bdcdc39cde6f2742bc2ca1c5169c8",
     "formal/ReplayCompression.lean": "1211c528548f186468bcb87b3f96d2ec3505b137f455937b38e727dd0bd04a50",
     "formal/SpectralCertificates.lean": "6e4d10fabdf2093319cf23e25decefb5bc63c9de32eaa07109b74fdbfc0da251",
@@ -339,6 +352,7 @@
     "formal/SpectralCertificates/CompilerCodes.lean": "5f0c229396287f33e72bfe186f9ebba5307c2007f39beef69ea7ba16a14dfb40",
     "formal/SpectralCertificates/CompilerInput.lean": "7c3676f13973622e25ca55425b8da6f27baf41c017c63805a077bc84a2bc6319",
     "formal/SpectralCertificates/Compression.lean": "6c27ef7890480e8efb6d4ab43084fd1bc303d48860e643e6dc499034082edbee",
+    "formal/SpectralCertificates/ConditionalBoundary.lean": "4ee7664d95a190ad00c5e5c2c2bcaab3902090f2b0e0a9e31e9a54f3f4f54a7d",
     "formal/SpectralCertificates/ContextualDegree.lean": "0b754a0aaf6878d76a1edb73d0ef63909bee963f7b7fb6ce9b1207fb0da4416c",
     "formal/SpectralCertificates/ContextualInteraction.lean": "461dd4a7c1788fdd271574f2389a3f8f2eafb0f62a851ec68cc38a060f33fc2d",
     "formal/SpectralCertificates/ContextualObservation.lean": "fec0e86db432fd991dc6ded0e91d68c01c34109abf3b684edcd714340beadabd",
@@ -405,12 +419,14 @@
     "formal/SpectralCertificates/TraceSearch.lean": "50a71b6cdc9c5b92691437957305328087575b26393480dc6fd3dcb1345dd550",
     "formal/SpectralCertificates/ValuationProfile.lean": "d2a3c869ce725695c67aad67c45469488dddc5c092a00db5be477385ea8f14d6",
     "formal/SpectralCertificates/ValuedSeparation.lean": "43bb77b746c38080a5db5c12bfc59c626ed2bbab3dc3a1142c21dc136cf145e6",
-    "formal/SpectralCertificates/Workbench.lean": "6d30c98063353c677874fbd1db917efa4ab8cbd89d21b6d73c880f5efecaed8a",
+    "formal/SpectralCertificates/Workbench.lean": "a8c671ebda4aa79005217d3078eda1274320062aade7cad18a5b8a69e4d77da7",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "math/CONDITIONAL_BOUNDARY.md": "20b22310ee320d266b43c413b2637cf36943aeee313babbb2643c9adc1e1c11f",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
     "math/RESEARCH_CALCULUS.md": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
     "schemas/observation_certificate.schema.json": "b7495160cf6b1dac8e6b623c2b03ee413db369f5af0354fd8063084ad0d6910e",
+    "src/conditional_boundary.py": "94f43961fca5b65b7204640f94f63a9a0165a668b1fc47dcefcadae1552c15f0",
     "src/observation_compiler.py": "fae5935881abc7a5816f4758f59847bb3a02be490f92948a586f555e7e1a6ea1",
     "src/research_calculus.py": "ef8d7dd648ecb0f41f91cfee6085caf678b8ce047bf61c2fd4967f7d407113e8",
     "src/research_macro.py": "a70af134e39b5394ab37bbdefe1e44f2ceb026fb38e99ab0b6af41e48db189fc",
@@ -419,16 +435,17 @@
     "tests/verify_compiler_integration.py": "a80457f355283f4530636fe1cb7bd9448401440051fc3be39ed998364d872e7e",
     "tests/verify_compiler_reference.py": "6158355c386d46cd82ca7454998563b8da3c42314ce7fbeec5ecd79b6eb6c520",
     "tests/verify_compiler_rejections.py": "a8aacd75df0f74a73a39c7d136601b1df41da8fdd1c6b587de78dc7c54ef7bb7",
+    "tests/verify_conditional_boundary.py": "d979710dbb9385d9017fd5f060de7371b3227885acd9072261bba846fba2ffbf",
     "tests/verify_corpus_admission.py": "7234618e36b79671c1ee86c0635a356abd9203d8e3bc19c1a44ae7db69e14413",
     "tests/verify_finite_field_probes.py": "242e8aebfde9c68787a09ecd61ad0b3adb44d44d0630c670c6bdcde2088b08f6",
     "tests/verify_observation.py": "ad44f05610648961b98fbe8ff1939e7b85b8adbc396affa9db326111a4e070cb",
     "tests/verify_research_calculus.py": "744b04f5913c9df2a969eec9979b61565633ae18d74f767424329b82e93ee5e1",
     "tests/verify_research_macros.py": "ffb3305c84a69c50cfe452a513749ef669dd9edef1384870b079581c9f8dfe91",
     "tests/verify_research_plan_certificate.py": "a6bcb203a77e23b1312698da739a45940690289c1ac357fe83d883c8d1c1915e",
-    "tools/check_workbench.py": "4738bba9a1e9354b7f70d6ffc9e6dba49807e2245bbd5fb9db764ca150941573",
+    "tools/check_workbench.py": "d1a588103efe865431aaa02e1410c9f5a10865ce833c6c0831dff412a23914ce",
     "tools/compile_observation.py": "5a42e2c1679352af888a365cd05b2115af67df994f9f29ff8530d35ec8a0b456",
     "tools/compile_research_corpus.py": "6e06bc1675dda5c2e0608bd15c6a5162957853469104ca70f248fa4560c5c7d3",
-    "tools/proof_index.py": "ec1571085dfceeb4b80804cf5a51e154d58aa89989eed0a333f8e5dfb82e7337",
+    "tools/proof_index.py": "8e22c326ca2d4419667d8342b0b699026649120b66f63dec9b151a308785d120",
     "tools/replay_compiler.py": "9ca35d378cf594164d6ac5c565fcfd5308da5f871e703bdd99f5c859488c7de8",
     "tools/replay_research_plan.py": "ea9dc393fb357eb5c7b9c39edd776a173695baae4f1c9e26473dfd01013bbd82",
     "tools/run_verified_compiler.py": "19dc31bc28d97fa1353b51b55184a191e4edbfb5d18370af7cc53c0f139bb861"
@@ -1466,6 +1483,38 @@
         "RC.03",
         "FI.05"
       ]
+    },
+    "CB.01": {
+      "file": "math/CONDITIONAL_BOUNDARY.md",
+      "lines": [
+        14,
+        46
+      ],
+      "sha256": "20b22310ee320d266b43c413b2637cf36943aeee313babbb2643c9adc1e1c11f",
+      "prerequisites": [
+        "CO.01"
+      ]
+    },
+    "CB.02": {
+      "file": "math/CONDITIONAL_BOUNDARY.md",
+      "lines": [
+        47,
+        79
+      ],
+      "sha256": "20b22310ee320d266b43c413b2637cf36943aeee313babbb2643c9adc1e1c11f",
+      "prerequisites": []
+    },
+    "CB.03": {
+      "file": "math/CONDITIONAL_BOUNDARY.md",
+      "lines": [
+        80,
+        155
+      ],
+      "sha256": "20b22310ee320d266b43c413b2637cf36943aeee313babbb2643c9adc1e1c11f",
+      "prerequisites": [
+        "CB.01",
+        "CB.02"
+      ]
     }
   },
   "groups": {
@@ -2283,6 +2332,18 @@
       "examples_and_checks": [
         "formal/SpectralCertificates/PrimeChart.lean"
       ]
+    },
+    "ConditionalBoundary": {
+      "coverage": "Finite semiring transport, zero-energy categorical consequences, uniform Helly source subsets, the finite-game tolerance alternative, and arithmetic recovery.",
+      "implementation": [
+        "src/conditional_boundary.py"
+      ],
+      "examples_and_checks": [
+        "examples/conditional_boundary.json",
+        "tests/verify_conditional_boundary.py",
+        "evidence/conditional_boundary.json"
+      ],
+      "boundaries": "Real convex centers and a specified menu. The global affine-frame parametrization, complexity accounting, rational basis search and dual thinning are proved in the manuscript or checked on exact inputs as individually indicated."
     }
   },
   "declarations": [
@@ -28579,6 +28640,453 @@
         "SpectralCertificates.CriticalRate.charge",
         "SpectralCertificates.LargePrimeTrace.trace_halfspaces"
       ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.pin_apply_left",
+      "contract_ids": [
+        "CB.01"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        22,
+        25
+      ],
+      "statement_review": "Multiplication by an encoding matrix on the left reads exactly the row named by the source encoding.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.pin_apply_left.{u_1, u_3, u_6, u_7} {R : Type u_1} {J : Type u_3}\n  {B : Type u_6} {C : Type u_7} [Semiring R] [Fintype B] [DecidableEq B] (t : J → B) (L : Matrix B C R) (j : J)\n  (c : C) : (SpectralCertificates.ConditionalBoundary.pin R t * L) j c = L (t j) c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ConditionalBoundary.pin"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.class_sum",
+      "contract_ids": [
+        "CB.01"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        27,
+        29
+      ],
+      "statement_review": "Right multiplication by a finite encoding sums precisely the source weights in each target fiber, over any semiring.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.class_sum.{u_1, u_2, u_3, u_6} {R : Type u_1} {I : Type u_2} {J : Type u_3}\n  {B : Type u_6} [Semiring R] [Fintype J] [DecidableEq B] (M : Matrix I J R) (t : J → B) (i : I) (b : B) :\n  (M * SpectralCertificates.ConditionalBoundary.pin R t) i b = ∑ j, if t j = b then M i j else 0",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ConditionalBoundary.pin"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.glue",
+      "contract_ids": [
+        "CB.01"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        33,
+        44
+      ],
+      "statement_review": "Two rectangular finite semiring matrices satisfying their typed encoding equations compose to satisfy the encoding equation for their product.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.glue.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1} {I : Type u_2}\n  {J : Type u_3} {K : Type u_4} {A : Type u_5} {B : Type u_6} {C : Type u_7} [Semiring R] [Fintype J] [Fintype K]\n  [Fintype A] [Fintype B] [Fintype C] [DecidableEq A] [DecidableEq B] [DecidableEq C] (s : I → A) (t : J → B)\n  (u : K → C) (M : Matrix I J R) (N : Matrix J K R) (L : Matrix A B R) (V : Matrix B C R)\n  (hM : M * SpectralCertificates.ConditionalBoundary.pin R t = SpectralCertificates.ConditionalBoundary.pin R s * L)\n  (hN : N * SpectralCertificates.ConditionalBoundary.pin R u = SpectralCertificates.ConditionalBoundary.pin R t * V) :\n  M * N * SpectralCertificates.ConditionalBoundary.pin R u = SpectralCertificates.ConditionalBoundary.pin R s * (L * V)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ConditionalBoundary.pin"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.unique_response_iff",
+      "contract_ids": [
+        "CB.01"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        48,
+        67
+      ],
+      "statement_review": "For a surjective input encoding, a retained semiring transition matrix exists uniquely iff every merged pair has identical totals in each target class.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.unique_response_iff.{u_1, u_2, u_3, u_5, u_6} {R : Type u_1} {I : Type u_2}\n  {J : Type u_3} {A : Type u_5} {B : Type u_6} [Semiring R] [Fintype J] [Fintype A] [DecidableEq A] [DecidableEq B]\n  (s : I → A) (t : J → B) (M : Matrix I J R) (hs : Function.Surjective s) :\n  (∃! L, M * SpectralCertificates.ConditionalBoundary.pin R t = SpectralCertificates.ConditionalBoundary.pin R s * L) ↔\n    ∀ (i j : I),\n      s i = s j →\n        ∀ (b : B),\n          (M * SpectralCertificates.ConditionalBoundary.pin R t) i b =\n            (M * SpectralCertificates.ConditionalBoundary.pin R t) j b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ConditionalBoundary.pin",
+        "SpectralCertificates.ConditionalBoundary.pin_apply_left"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.response_factor",
+      "contract_ids": [
+        "CB.01"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        71,
+        85
+      ],
+      "statement_review": "A row profile constant on fibers of a surjection factors uniquely and surjectively onto its attained range.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.response_factor.{u_2, u_5, u_8} {I : Type u_2} {A : Type u_5} {D : Type u_8}\n  (row : I → D) (s : I → A) (hs : Function.Surjective s) (stable : ∀ (i j : I), s i = s j → row i = row j) :\n  ∃! f, (∀ (i : I), ↑(f (s i)) = row i) ∧ Function.Surjective f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.zero_budget",
+      "contract_ids": [
+        "CB.02"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        94,
+        96
+      ],
+      "statement_review": "A finite sum of nonnegative real energies is zero iff all individual energies are zero.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.zero_budget.{u_2} {I : Type u_2} [Fintype I] (e : I → ℝ)\n  (he : ∀ (i : I), 0 ≤ e i) : ∑ i, e i = 0 ↔ ∀ (i : I), e i = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.gram_budget",
+      "contract_ids": [
+        "CB.02"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        100,
+        108
+      ],
+      "statement_review": "For real matrices with orthogonal cross product, subtracting the affine Gram matrix from the full Gram gives the residual Gram matrix.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.gram_budget.{u_2, u_3} {I : Type u_2} {J : Type u_3} [Fintype I]\n  (a H : Matrix I J ℝ) (G : Matrix J J ℝ) (orth : a.transpose * H = 0) (total : (a + H).transpose * (a + H) = G) :\n  H.transpose * H = G - a.transpose * a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.zero_signature",
+      "contract_ids": [
+        "CB.02"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        112,
+        123
+      ],
+      "statement_review": "Vanishing of the residual real Gram quadratic form at a contrast implies that adding the residual leaves every affine row's contrast unchanged.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.zero_signature.{u_2, u_3} {I : Type u_2} {J : Type u_3} [Fintype I] [Fintype J]\n  (a H : Matrix I J ℝ) (v : J → ℝ) (zero : v ⬝ᵥ (H.transpose * H).mulVec v = 0) : (a + H).mulVec v = a.mulVec v",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ConditionalBoundary.zero_budget"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.categorical_terminal",
+      "contract_ids": [
+        "CB.02"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        127,
+        147
+      ],
+      "statement_review": "For finitely many nonnegative real probability rows, total squared norm equal to the number of rows forces each entry to be zero or one.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.categorical_terminal.{u_2, u_3} {I : Type u_2} {J : Type u_3} [Fintype I]\n  [Fintype J] (X : Matrix I J ℝ) (pos : ∀ (i : I) (j : J), 0 ≤ X i j) (rows : ∀ (i : I), ∑ j, X i j = 1)\n  (energy : ∑ i, ∑ j, X i j ^ 2 = ↑(Fintype.card I)) (i : I) (j : J) : X i j = 0 ∨ X i j = 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ConditionalBoundary.zero_budget"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.mixed_bound",
+      "contract_ids": [
+        "CB.03"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        158,
+        173
+      ],
+      "statement_review": "For a finite real payoff matrix, stochastic row and column mixtures with the stated pure-column lower and pure-row upper bounds force the lower bound to be at most the upper bound.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.mixed_bound.{u_2, u_6} {I : Type u_2} {B : Type u_6} [Fintype I] [Fintype B]\n  (G : I → B → ℝ) (w : I → ℝ) (q : B → ℝ) (hw : ∀ (i : I), 0 ≤ w i) (sw : ∑ i, w i = 1) (hq : ∀ (b : B), 0 ≤ q b)\n  (sq : ∑ b, q b = 1) (lo hi : ℝ) (cols : ∀ (b : B), lo ≤ ∑ i, w i * G i b) (rows : ∀ (i : I), ∑ b, q b * G i b ≤ hi) :\n  lo ≤ hi",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.centerCell_convex",
+      "contract_ids": [
+        "CB.03"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        180,
+        189
+      ],
+      "statement_review": "Intersecting an attainable convex real center set with any collection of oriented linear test floors preserves convexity.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.centerCell_convex.{u_8, u_9} {D : Type u_8} {E : Type u_9} [AddCommGroup E]\n  [Module ℝ E] {P : Set E} (hP : Convex ℝ P) (test : D → E →ₗ[ℝ] ℝ) (floor : D → ℝ) :\n  Convex ℝ (SpectralCertificates.ConditionalBoundary.centerCell P test floor)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ConditionalBoundary.centerCell"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.small_obstruction",
+      "contract_ids": [
+        "CB.03"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        194,
+        202
+      ],
+      "statement_review": "An infeasible finite collection of center cells has an infeasible source subcollection of size at most one plus the real coordinate dimension.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.small_obstruction.{u_2, u_8, u_9} {I : Type u_2} {D : Type u_8} {E : Type u_9}\n  [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {P : Set E} (hP : Convex ℝ P) (test : D → E →ₗ[ℝ] ℝ)\n  (floor : I → D → ℝ) (U : Finset I)\n  (bad : ¬(⋂ i ∈ U, SpectralCertificates.ConditionalBoundary.centerCell P test (floor i)).Nonempty) :\n  ∃ V ⊆ U,\n    V.card ≤ Module.finrank ℝ E + 1 ∧\n      ¬(⋂ i ∈ V, SpectralCertificates.ConditionalBoundary.centerCell P test (floor i)).Nonempty",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ConditionalBoundary.centerCell",
+        "SpectralCertificates.ConditionalBoundary.centerCell_convex"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.simplex_lower",
+      "contract_ids": [
+        "CB.03"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        206,
+        212
+      ],
+      "statement_review": "If a mass-one row satisfies every deterministic singleton error inequality, the output cardinality times one minus the error is at most one.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.simplex_lower.{u_6} {B : Type u_6} [Fintype B] (q : B → ℝ)\n  (mass : ∑ b, q b = 1) (err : ℝ) (pinned : ∀ (b : B), 1 - q b ≤ err) : ↑(Fintype.card B) * (1 - err) ≤ 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.pin_centers_iff",
+      "contract_ids": [
+        "CB.03"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        218,
+        221
+      ],
+      "statement_review": "For arbitrary sets, agreement on nonemptiness after every singleton-center intersection is equivalent to equality of the sets.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.pin_centers_iff.{u_9} {E : Type u_9} (S T : Set E) :\n  (∀ (z : E), (S ∩ {z}).Nonempty ↔ (T ∩ {z}).Nonempty) ↔ S = T",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ConditionalBoundary.pin_centers_iff._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.facet_pin",
+      "contract_ids": [
+        "CB.03"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        225,
+        232
+      ],
+      "statement_review": "At the point (j,j²−1) the integer evaluation of the k-th tangent inequality succeeds exactly when k differs from j.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.facet_pin (j k : ℤ) : 2 * k * j - k ^ 2 ≤ j ^ 2 - 1 ↔ k ≠ j",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ConditionalBoundary.facet_pin._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.uniform_core",
+      "contract_ids": [
+        "CB.03"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        237,
+        262
+      ],
+      "statement_review": "For a finite source family of nested convex cells in finite-dimensional real coordinates, one source subset of size at most dimension plus one preserves intersection nonemptiness simultaneously for every grade of an arbitrary linear order.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.uniform_core.{u_2, u_9, u_10} {I : Type u_2} {E : Type u_9} {G : Type u_10}\n  [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] [LinearOrder G] (U : Finset I) (cell : I → G → Set E)\n  (conv : ∀ (i : I) (g : G), Convex ℝ (cell i g)) (grow : ∀ (i : I), Monotone (cell i)) :\n  ∃ V ⊆ U, V.card ≤ Module.finrank ℝ E + 1 ∧ ∀ (g : G), (⋂ i ∈ U, cell i g).Nonempty ↔ (⋂ i ∈ V, cell i g).Nonempty",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.detector_core",
+      "contract_ids": [
+        "CB.03"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        266,
+        293
+      ],
+      "statement_review": "For a nonempty convex attainable set in d real coordinates, one subset of at most d+1 of the named inequalities decides existence of a shared center at every real tolerance.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.detector_core.{u_2, u_9} {I : Type u_2} {E : Type u_9} [AddCommGroup E]\n  [Module ℝ E] [FiniteDimensional ℝ E] {P : Set E} (hP : Convex ℝ P) (actual : P.Nonempty) (U : Finset I)\n  (test : I → E →ₗ[ℝ] ℝ) (target : I → ℝ) :\n  ∃ V ⊆ U,\n    V.card ≤ Module.finrank ℝ E + 1 ∧\n      ∀ (e : ℝ), (∃ z ∈ P, ∀ i ∈ U, target i - (test i) z ≤ e) ↔ ∃ z ∈ P, ∀ i ∈ V, target i - (test i) z ≤ e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ConditionalBoundary.centerCell",
+        "SpectralCertificates.ConditionalBoundary.centerCell_convex",
+        "SpectralCertificates.ConditionalBoundary.uniform_core"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.simultaneous_core",
+      "contract_ids": [
+        "CB.03"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        297,
+        320
+      ],
+      "statement_review": "For finitely many ordered contracts on shared source indices, one subset preserves feasibility for every contract and every grade, of size at most the sum over contracts of their individual dimensions plus one each.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.simultaneous_core.{u_2, u_9, u_10, u_11} {I : Type u_2} {H : Type u_9}\n  [Fintype H] {E : H → Type u_10} {G : H → Type u_11} [(h : H) → AddCommGroup (E h)] [(h : H) → Module ℝ (E h)]\n  [∀ (h : H), FiniteDimensional ℝ (E h)] [(h : H) → LinearOrder (G h)] (U : Finset I)\n  (cell : (h : H) → I → G h → Set (E h)) (conv : ∀ (h : H) (i : I) (g : G h), Convex ℝ (cell h i g))\n  (grow : ∀ (h : H) (i : I), Monotone (cell h i)) :\n  ∃ V ⊆ U,\n    V.card ≤ ∑ h, (Module.finrank ℝ (E h) + 1) ∧\n      ∀ (h : H) (g : G h), (⋂ i ∈ U, cell h i g).Nonempty ↔ (⋂ i ∈ V, cell h i g).Nonempty",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ConditionalBoundary.uniform_core"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.game_alternative",
+      "contract_ids": [
+        "CB.03"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        325,
+        390
+      ],
+      "statement_review": "For each finite real payoff table with at least one output and each real tolerance, absence of a common stochastic column mixture meeting all row bounds is equivalent to a stochastic mixture of actual rows beating that tolerance on every pure column.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.game_alternative.{u_2, u_6} {I : Type u_2} {B : Type u_6} [Fintype I]\n  [Fintype B] [Nonempty B] (G : I → B → ℝ) (e : ℝ) :\n  (¬∃ q ∈ stdSimplex ℝ B, ∀ (i : I), ∑ b, q b * G i b ≤ e) ↔ ∃ w ∈ stdSimplex ℝ I, ∀ (b : B), e < ∑ i, w i * G i b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": [
+        "SpectralCertificates.ConditionalBoundary.mixed_bound",
+        "SpectralCertificates.ConditionalBoundary.zero_budget",
+        "SpectralCertificates.ConditionalBoundary.game_alternative._proof_1"
+      ]
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.propagate",
+      "contract_ids": [
+        "CB.03"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        394,
+        407
+      ],
+      "statement_review": "A nonnegative mass-one prefix applied to two tails within uniform error e, followed by a specified scalar mismatch of at most d on the actual tail, gives error at most e+d.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.propagate.{u_2} {I : Type u_2} [Fintype I] (p x y : I → ℝ) (e d z : ℝ)\n  (pos : ∀ (i : I), 0 ≤ p i) (mass : ∑ i, p i = 1) (tail : ∀ (i : I), |x i - y i| ≤ e)\n  (step : |∑ i, p i * y i - z| ≤ d) : |∑ i, p i * x i - z| ≤ e + d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "project_dependencies": []
+    },
+    {
+      "declaration": "SpectralCertificates.ConditionalBoundary.integer_identity",
+      "contract_ids": [
+        "CB.01"
+      ],
+      "group": "ConditionalBoundary",
+      "file": "formal/SpectralCertificates/ConditionalBoundary.lean",
+      "lines": [
+        411,
+        413
+      ],
+      "statement_review": "An integer divisibility witness for the response difference and a strict bound by the modulus in natural absolute value force equality of the two responses.",
+      "elaborated_type": "SpectralCertificates.ConditionalBoundary.integer_identity (x y m : ℤ) (multiple : m ∣ x - y)\n  (size : (x - y).natAbs < m.natAbs) : x = y",
+      "axioms": [
+        "propext"
+      ],
+      "project_dependencies": []
     },
     {
       "declaration": "SpectralCertificates.Fixture.fixture_bases",
