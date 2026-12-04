@@ -486,3 +486,207 @@ https://doi.org/10.1080/00029890.2020.1708171.
 This construction is not a universally smaller representation. If the receiver requests every edge potential, the small `r×r` response may be insufficient. If the defect set has size `r≈|V|`, interface savings diminish. A matrix determinant may be hard to evaluate without the grid symmetry. A graph with negative final edge weights lacks the tree probability and positivity interpretation, though its signed determinant identity still makes algebraic sense. If the finite-field modal denominator vanishes, one must choose another prime or use a non-spectral exact method. A zero determinant modulo one prime alone is **not** a proof of disconnection: the integer count could be divisible by that prime. Only the exact real/rational theorem or a fully reconstructed integer zero warrants that conclusion.
 
 The generalizable reasoning pattern is: **enlarge geometrically to make an operation homogeneous, diagonalize or identify its exact invariant sector, restrict to the consequential boundary, and certify reconstruction there.** The amount of information retained is determined by the specified future receiver, not by how many coordinates were introduced in the temporary description.
+
+
+---
+
+## RSB.20–28 — A universal two-terminal response across graph theory, probability, and waves
+
+**Research scope (4 December 2026).** This section extends the reflection–Schur interface, not the immutable historical proof ledger. The Fortuin–Kasteleyn/random-cluster and series–parallel identities below are established mathematics (Sokal 2005; Bencs, Huijben & Regts 2024). The new research task is to make their *source-bound composition* a checked translation between the prior graph/wave/observation machinery, with explicit scope of each receiver. The independent graph-subset and spin oracles are in [verify_two_terminal.py](../tests/verify_two_terminal.py); the constructive solver is in [two_terminal.py](../src/two_terminal.py). The algebraic interface theorems are in [TwoTerminal.lean](../research/graded_wave/TwoTerminal.lean). No graph-source theorem is claimed to be Lean-complete merely because the algebraic identities check.
+
+### RSB.20 — Typed source and two consequential boundary relations
+
+Let \(G=(V,E,s,t)\) be a finite undirected multigraph with **two distinct named terminals**, with every edge a separately labeled element. For \(A\subseteq E\), let \(\kappa(A)\) count all components of the spanning subgraph \((V,A)\), including isolated vertices. Let \(b(A)=1\) if \(s,t\) belong to the same component and \(b(A)=2\) otherwise. Then \(\kappa(A)\ge b(A)\), and both exponents below are nonnegative. In the polynomial semiring \(\mathbb N[q,\{v_e\}_{e\in E}]\) define
+
+\[
+C_G=\sum_{A:\ s\leftrightarrow_A t}q^{\kappa(A)-1}\prod_{e\in A}v_e,\qquad
+D_G=\sum_{A:\ s\not\leftrightarrow_A t}q^{\kappa(A)-2}\prod_{e\in A}v_e.
+\tag{RSB.20}
+\]
+
+The full multivariate Tutte/random-cluster partition function is
+\(Z_G=qC_G+q^2D_G\). The single-edge source with activity \(v\) has \((C,D)=(v,1)\).
+
+Two source blocks may be glued **in series** by identifying exactly the sink of the first and the source of the second, or **in parallel** by identifying their two respective terminal pairs. Other vertices and labeled edges must remain disjoint. No additional crossing constraint is allowed unless it is represented on the public boundary.
+
+**Theorem RSB.20 (exact source composition).** Under these hypotheses:
+
+\[
+\begin{aligned}
+(C,D)_{\rm series}
+ &= (C_1C_2,\ C_1D_2+D_1C_2+qD_1D_2),\\
+(C,D)_{\rm parallel}
+ &= (C_1C_2+C_1D_2+D_1C_2,\ D_1D_2).
+\end{aligned}\tag{RSB.21}
+\]
+
+**Proof.** Each edge subset of the composite is uniquely a pair of subsets in the source edge sets. In parallel, the terminals are disconnected exactly in the \(DD\) case; all other pairs connect them. The number of internal (non-boundary) components is additive. In series, the ends are connected only in the \(CC\) case. For \(CD,DC\), the ends are disconnected with no new internal component. For \(DD\), the common middle-terminal component becomes an **additional internal component**, so the result acquires one extra factor \(q\). Multiplication of source monomials preserves the individual edge tags. This is a coefficientwise combinatorial bijection and therefore survives specialization to every commutative semiring. \(\square\)
+
+The pair is a boundary *type*, not a promise of constant bit cost. Each entry is a polynomial that can contain many monomials. A small geometric intersection can communicate an enormous consequence without implying that its full information has a constant-size numerical encoding.
+
+### RSB.21 — Each gluing operation becomes trivial in different coordinates
+
+Define two maps:
+
+\[
+\Phi_s(C,D)=(C,\ C+qD),\qquad
+\Phi_p(C,D)=(D,\ C+D).
+\tag{RSB.22}
+\]
+
+Expanding (RSB.21) proves
+
+\[
+\Phi_s(G_1\ {\rm series}\ G_2)
+ = \Phi_s(G_1)\odot\Phi_s(G_2),\qquad
+\Phi_p(G_1\ {\rm parallel}\ G_2)
+ = \Phi_p(G_1)\odot\Phi_p(G_2),
+\]
+
+where \(\odot\) denotes componentwise multiplication. This is the mathematical angle: **one operation is best represented by one chart, the perpendicular operation by another**. The original pair can switch between them without losing its integral provenance. But neither chart is automatically invertible: at \(q=0\), the two entries of \(\Phi_s\) collapse onto \(C\), erasing \(D\). A lost degree is consequential unless the receiver is proved unable to distinguish it. Over formal polynomials, retaining the first \(q\)-jet gives \(D(0)=\partial_q(C+qD)|_0-\partial_qC|_0\); one must retain *both* derivative terms.
+
+At \(q=2\), define the fixed terminal spin responses \(U=C+D\) (same spin) and \(V=D\) (opposite spins). Parallel composition is pointwise multiplication:
+\((U,V)_p=(U_1U_2,V_1V_2)\).
+Series composition is binary group convolution:
+
+\[
+(U,V)_s=(U_1U_2+V_1V_2,\ U_1V_2+V_1U_2).
+\tag{RSB.23}
+\]
+
+The unnormalized two-point Walsh chart \((U+V,U-V)=(C+2D,C)\) makes **series** componentwise. Its inverse requires division by two and is not lawful over every modular ring; forward identities require no division. This joins the two-terminal graph interface to the repository's exact modular wave/interference proofs.
+
+### RSB.22 — Five source-justified translations
+
+**Weighted spanning trees and two-forests.** Put \(v_e=z w_e\), evaluate at \(q=0\), and extract \(z^{|V|-1}\) from \(C\) and \(z^{|V|-2}\) from \(D\). The two coefficients are respectively the weighted spanning-tree sum \(\tau_G\) and the weighted two-component forest sum \(F_G\) separating the terminals. The reason is explicit: at \(q^0\) the first has precisely one component and the second precisely two; their lowest possible edge degrees force acyclic forests. This does not hold for arbitrary higher coefficients, where cycles may be present.
+
+The induced gluing algebra is
+
+\[
+(\tau,F)_s=(\tau_1\tau_2,\tau_1F_2+F_1\tau_2),\qquad
+(\tau,F)_p=(\tau_1F_2+F_1\tau_2,F_1F_2).
+\tag{RSB.24}
+\]
+
+The involution \(J(\tau,F)=(F,\tau)\) interchanges these two operations exactly. If the graph is connected and its conductances are positive, \(R_{\rm eff}(s,t)=F_G/\tau_G\) by the matrix-tree theorem and its single-edge update. Thus the same algebra proves familiar resistance rules: resistances add in series, conductances add in parallel.
+
+**Bond percolation.** At \(q=1\) and \(v_e=p_e/(1-p_e)\) for \(0\le p_e<1\),
+
+\[
+\Pr(s\leftrightarrow t)=\frac{C_G(1,\mathbf v)}{C_G(1,\mathbf v)+D_G(1,\mathbf v)}.
+\tag{RSB.25}
+\]
+
+**Zero-field two-state Ising model.** At \(q=2\), with edge factor \(1+v_e\mathbf1_{\sigma_u=\sigma_v}\), summing the interior spins yields the fixed-terminal weights \(U=C+D\) and \(V=D\), hence
+
+\[
+\langle\sigma_s\sigma_t\rangle
+ = \frac{U-V}{U+V}
+ = \frac{C_G(2,\mathbf v)}{C_G(2,\mathbf v)+2D_G(2,\mathbf v)}.
+\tag{RSB.26}
+\]
+
+The positive-real denominator is required for this probability statement. Reducing two partition sums modulo a prime does not produce a real probability.
+
+**Shortest paths with multiplicity.** Set \(q=1\) and \(v_e=z^{\ell_e}\) with all integer lengths \(\ell_e>0\). The smallest nonzero \(z\)-degree in \(C\) is exactly the shortest \(s,t\) path length, because every connected edge subset contains a path. Its coefficient counts shortest paths: every additional edge strictly raises the total grade. If zero-length edges are allowed, that last multiplicity statement can fail.
+
+**Sensitivity and probability by enlargement.** Evaluate the tree/forest operations in the nilpotent coefficient algebra \(\mathbb Z[\epsilon]/(\epsilon^2)\), replacing a chosen edge weight by \(1+\epsilon\). The constant coefficient of \(\tau\) counts all spanning trees; its \(\epsilon\) coefficient counts trees containing the chosen edge. After dividing by positive \(\tau\), their ratio is the uniform spanning-tree inclusion probability. Adding one formal degree to the coefficient ring eliminates the need to enumerate the contributing configurations. This is classical dual-number differentiation, used here as an exact source-preserving translation.
+
+These translations are **not reversible in general**. For example, attaching a unit pendant edge to an interior vertex of \(K_4\) leaves \((\tau,F)=(16,8)\) unchanged, but multiplies the \(q=2,v=1\) response \((C,D)=(60,24)\) by three, yielding \((180,72)\). Tree-context equivalence does not justify an Ising-context substitution.
+
+### RSB.23 — The exact converse: acquiring the necessary boundary distinction
+
+Attach one extra parallel edge with formal activity \(\lambda\) to the unknown block. The receiver's *connected* response is
+
+\[
+r(\lambda)=C+\lambda(C+D).
+\tag{RSB.27}
+\]
+
+Over any commutative **ring**, the two lawful tests \(\lambda=1,2\) reconstruct the entire pair:
+
+\[
+C=2r(1)-r(2),\qquad D=2r(2)-3r(1).
+\tag{RSB.28}
+\]
+
+Therefore two blocks are indistinguishable under all such connected boundary contexts **if and only if** their full \((C,D)\) pairs agree. The forward direction is the composition theorem; the reverse direction is this two-query reconstruction. The use of subtraction is explicit; cancellation cannot be assumed in an arbitrary semiring.
+
+For the spanning-tree receiver, a parallel unit path of length \(L\) has \((\tau,F)=(1,L)\), and gives \(t(L)=L\tau+F\). Testing \(L=1,2\) reconstructs
+
+\[
+\tau=t(2)-t(1),\qquad F=2t(1)-t(2).
+\tag{RSB.29}
+\]
+
+This is a complete finite discriminator grammar for the specified two-terminal contexts, independent of how complex the interior is.
+
+### RSB.24 — An impossible goal and a constructive solution
+
+For \(K_4\) with two marked vertices, direct edge-subset enumeration gives \(\tau=16,F=8\), hence \(R_{\rm eff}=1/2\).
+
+For **any** internally disjoint two-terminal network \(H\), glued in parallel,
+
+\[
+\tau(K_4\parallel H)=16F_H+8\tau_H=8(2F_H+\tau_H).
+\tag{RSB.30}
+\]
+
+Consequently a goal of 121 spanning trees is **impossible under these lawful attachments**; no enumeration of \(H\) is required. The obstruction is necessary, not a characterization of every attainable multiple of eight.
+
+A unit path of length seven has \((\tau,F)=(1,7)\), so
+\(\tau(K_4\parallel P_7)=16\cdot7+8=120\). The independent ten-vertex graph-subset oracle returns 120. Thus the same two-number relation supplies an impossibility certificate on one target and a constructive witness on its neighbor.
+
+### RSB.25 — A trillion-edge source described by twenty recursive operations
+
+Let \(G_0\) be one unit edge and
+\(G_{d+1}={\rm parallel}({\rm series}(G_d,G_d),{\rm series}(G_d,G_d))\).
+The expanded graph has \(4^d\) edges and \((2\cdot4^d+4)/3\) vertices, but the repeated source DAG has only \(O(d)\) nodes.
+
+The two-forest and tree counts coincide at every depth and obey
+
+\[
+\tau_d=F_d=4^{(4^d-1)/3},\quad
+R_{\rm eff}(G_d)=1.
+\tag{RSB.31}
+\]
+
+Its shortest path has length \(2^d\) and there are \(2^{2^d-1}\) shortest paths.
+For independent half-surviving edges and for the \(q=2,v=1\) spin model, respectively,
+
+\[
+p_{d+1}=2p_d^2-p_d^4,\quad p_0=1/2;\qquad
+r_{d+1}=\frac{2r_d^2}{1+r_d^4},\quad r_0=1/3.
+\tag{RSB.32}
+\]
+
+At depth one: four spanning trees, resistance one, two shortest paths,
+percolation \(7/16\), and Ising correlation \(9/41\). At depth two: 1024 trees,
+resistance one, eight shortest paths of length four, percolation
+\(22687/65536\), and Ising correlation \(136161/1416161\). These figures were independently tested with explicit graph-subset, spin-assignment, and path-counting oracles.
+
+By induction \(0<r_d\le \tfrac12(2/3)^{2^d}\); the inequality is not an equality. The **exact rational** recurrence first crosses \(10^{-6}\) between depths four and five. It remains strictly positive, demonstrating that a receiver's finite resolution must not be confused with actual zero.
+
+At depth 20, the virtual graph has **1,099,511,627,776 edges**. In 20 modular ring recurrences, its spanning-tree count modulo \(1,000,000,007\) is **717277496**, independently confirmed by the closed formula. The number of shortest paths modulo that prime is **18110523**. A single tagged-edge derivative computed in the dual-number algebra gives **897829525** modulo the same prime. This agrees with the exact inclusion probability
+\((2\cdot4^d+1)/(3\cdot4^d)\), derived independently from edge transitivity and the fact that each spanning tree has \(|V|-1\) edges.
+
+These are **ring-operation counts on a succinct input DAG**, not constant-bit-cost claims for printing an enormous integer. The full tree-count output has \(\Theta(4^d)\) bits, and an arbitrary expanded graph may not have a small source grammar.
+
+### RSB.26 — Why a small intersection can carry extensive consequences
+
+With \(t\) named terminals, an edge subset induces a set partition of the terminal set. The number of possible partitions is the Bell number \(B_t\): \(B_2=2\), \(B_3=5\), \(B_4=15\). These count *types of relational connectivity*, not independent physical dimensions or fixed bit lengths. A source may realize fewer partitions; a restricted receiver may merge several. Composition of larger interfaces needs exact partition-join bookkeeping for newly internal components.
+
+The two-terminal interface is a useful, fully explicit case. Its value is that the number of **kinds** of boundary consequences is bounded independently of the interior size. The cost of acquiring, representing, and decoding the coefficients remains a separate theorem.
+
+### RSB.27 — Literature and verification boundary
+
+The graph-subset formulas are classical Fortuin–Kasteleyn/Tutte mathematics: A. D. Sokal, *The multivariate Tutte polynomial (alias Potts model)* (2005), and Bencs–Huijben–Regts, *Approximating the chromatic polynomial is as hard as computing it exactly* (2024), §2.2. They are not claimed as new. The project-specific research contribution is the exact typed combination with contextual observations, modular Fourier charts, the prior Schur interface, source-relative acquisition and breakers.
+
+The source program, independent tests, and evidence are at
+[src/two_terminal.py](../src/two_terminal.py),
+[tests/verify_two_terminal.py](../tests/verify_two_terminal.py), and
+[evidence/two_terminal.json](../evidence/two_terminal.json).
+The pinned Lean module checks algebraic associativity, both multiplication charts,
+the \(q=2\) binary convolution, two-probe faithful reconstruction, and tree/forest
+series–parallel duality. **A full Lean proof of the source graph-subset
+correspondence and all probability specializations remains outstanding**.
