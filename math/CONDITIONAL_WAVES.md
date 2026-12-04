@@ -87,6 +87,25 @@ Therefore each generator, each linear combination of generators, and every finit
 
 This is exact over `R=Z/2^b`, including for noncommuting signed-wave stages. No inversion of the Walsh matrix is used.
 
+**Theorem C2 (canonical contextual realization for the stated grammar).**
+Let the future context language contain all finite words of admitted signed-Weyl
+stages, including the empty word, and let the protected outputs at each stage
+be *all* Walsh character evaluations modulo `2^b`. Then
+
+`v ~ w  <=>  C_{k,b}(v)=C_{k,b}(w)`.
+
+**Proof.** If the codes agree, C1 makes every successor code agree, by
+induction on every finite word, and B1 decodes every protected observation.
+Conversely the empty continuation forces equality of the current complete
+Walsh profiles, which by B2 forces code equality. Thus the code is not merely
+a sufficient statistic for one query: it is the coarsest exact all-future
+behavioral quotient for the specified grammar. B3 gives the cardinality
+`2^B(k,b)` and sharp binary bit bound for *every exact reusable realization*
+that retains every attained behavior. The additional operator grammar does not
+need more bits, because its action descends to this quotient. No statement is
+made for arbitrary physical-state receivers or operator grammars outside the
+proved closure.
+
 **Complexity, after acquisition.** The code contains
 
 `N(k,b)=sum_{j<b} binom(k,j)` coordinates. Both the shift and phase formulas require at most `sum_{j<b}2^j binom(k,j)` scalar contributions (up to small constants). A stage with `s` signed monomials therefore costs `O(s sum_{j<b}2^j binom(k,j))` small-residue operations, polynomial in `k` for fixed b. Costs of acquiring an arbitrary full state, describing a large operator as signed monomials, bit arithmetic, requested outputs and witnesses are additional. For `b` growing with `k`, the bound becomes exponential.
