@@ -52,6 +52,22 @@ If `b_C(S₀)=1` and the full goal is reachable, `C` is a **mandatory action cut
 
 Importantly, if an action `a∉C` is enabled at `S`, then `b_C(T_a(S))=b_C(S)` whenever `b_C(S)=1`: if the goal were reachable after an allowed move outside `C`, prepending that move would make it reachable beforehand. Hence a blocked value can drop from 1 to 0 **only through an action belonging to the cut**. This is a local, testable law.
 
+### Theorem G.02A — every no-answer has a source-checkable obstruction
+
+For a fixed admitted rule set `R`, source facts `S₀` and target `g`,
+
+```
+g is not derivable from S₀
+  ⇔  ∃ Z⊆F: S₀⊆Z, g∉Z, and
+      ∀a∈R: P_a⊆Z ⇒ q_a∈Z.
+```
+
+**Proof.** If such a `Z` exists, induction on the length of any legal sequence shows every attained fact remains in `Z`; hence no sequence derives `g`. Conversely, if `g` is underivable, take `Z` to be the least Horn closure of the seeds. It contains the seeds, is closed under every admitted rule, and excludes `g`. The original repository's `ResearchCalculus.closure_closed` and `semantic_soundness` are sufficient to kernel-check both directions in `GoalConsequence.lean`.
+
+This is a useful dual to successful plan replay: **a goal either has an actual rule-sequence witness, or has an invariant certifying impossibility within the finite admitted palette**. The certificate is not a statement about unconstrained mathematical truth; a newly admitted rule can invalidate it. A witness can be normalized to at most `|F\S₀|` nonredundant additions in the persistent-fact model. A negative certificate is at most `|F|` facts plus the rule/closure checks. Both are polynomially verifiable, although minimum-price planning can be hard.
+
+For each action cut `C`, the same invariant is checked using only rules outside `C`. This is why a missing cut is a genuine obstacle, not an unsolved search branch.
+
 ## 4. Theorem G.03 — cut packs become Bellman potentials
 
 Choose certified cuts `C₁,…,C_h` and nonnegative integer weights `λ_i`. Require the **shared-price budget**
@@ -123,6 +139,12 @@ C_b={direct_b,shared},  λ_b=1.
 Their overlap at `shared` is charged `4+1=5`, precisely its declared price. Each is mandatory: omitting its two listed actions prevents `a` or `b`, respectively, and thus prevents the goal. The attaining four-step plan costs 5, proving **unrestricted optimality within this admitted finite palette** without comparing against the `2^23` abstract fact subsets.
 
 The user of this tool can supply a source-authenticated new fact or rule; the compiler recomputes the forward/backward closures, price allocations and legal plan from the new source digest. It must not treat a source label or a language-model proposal as mathematical warrant. The acquisition prices are declared costs, not estimates of how long actual theorem discovery will take.
+
+### Consequence-relative value of incoming information
+
+For attainable targets, define `Opt(S,g)` as the minimum remaining source-declared price of a successful plan from fact set `S`. If `S⊆T`, every plan from `S` remains executable from `T`, so `Opt(T,g)≤Opt(S,g)`. Thus the *decision value* of learning an admitted fact `f` is `Δ_f(S,g)=Opt(S,g)-Opt(S∪{f},g)≥0` (with suitable treatment of infinite/unreachable cases). The value is defined by changed lawful consequences, not how surprising the new assertion sounds. If `f∉B_g`, then `Δ_f=0` exactly, because the backward closure projects both source states to the same goal-relevant state. The converse does not hold: a fact inside `B_g` can also have zero marginal value under some conditions.
+
+In the shared-capability fixture: acquiring the already supported junk fact changes the optimum from `5` to `5`; receiving `a` as a newly established source fact changes it from `5` to `4`; receiving `h` changes it from `5` to `0`. These are independently replayed source changes, not inferred from language-model confidence. Future information can also change the **operator grammar** by admitting a new rule; then the backward closure and all cut certificates must be recomputed against the changed source digest.
 
 ## 7. Relationship to the existing repository and literature
 

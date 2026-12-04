@@ -1,4 +1,5 @@
 import Mathlib
+import SpectralCertificates.ResearchCalculus
 
 /-!
 # Goal-relative consequence planning
@@ -113,7 +114,7 @@ theorem invisible_step (B s : Finset F) (r : Rule F)
 end Backward
 
 section Cuts
-variable {State Act I : Type*} [Fintype I]
+variable {State Act I : Type*} [Fintype I] [DecidableEq Act]
 
 /-- A family of Boolean obstructions: true means the goal cannot be reached
 without at least one action in this cut. -/
@@ -125,7 +126,7 @@ def cutPotential (blocked : I → State → Bool)
 This implication is checked source-wise by Horn closure in the implementation. -/
 theorem cut_component_bound
     (T : Act → State → State)
-    (blocked : I → State → Bool) (cut : I → Set Act) (w : I → ℕ)
+    (blocked : I → State → Bool) (cut : I → Finset Act) (w : I → ℕ)
     (switch : ∀ i s a, blocked i s = true →
       blocked i (T a s) = false → a ∈ cut i)
     (i : I) (s : State) (a : Act) :
@@ -144,7 +145,7 @@ theorem cut_component_bound
 They may overlap, but an action is never charged more than its declared cost. -/
 theorem cut_potential_step
     (T : Act → State → State) (price : Act → ℕ)
-    (blocked : I → State → Bool) (cut : I → Set Act) (w : I → ℕ)
+    (blocked : I → State → Bool) (cut : I → Finset Act) (w : I → ℕ)
     (switch : ∀ i s a, blocked i s = true →
       blocked i (T a s) = false → a ∈ cut i)
     (budget : ∀ a, (∑ i : I, if a ∈ cut i then w i else 0) ≤ price a)
@@ -167,4 +168,38 @@ theorem cut_potential_step
   omega
 
 end Cuts
+section NegativeCertificates
+variable {F : Type*}
+
+/-- Exact refutation rather than an exhausted search budget. An invariant
+closed under the admitted rules and containing the seeds cannot omit a
+reachable target. -/
+theorem closed_obstruction
+    (rules : Set (ResearchCalculus.Rule F)) (seeds Z : Set F) (g : F)
+    (hSeeds : seeds ⊆ Z) (hClosed : ResearchCalculus.Closed rules Z)
+    (hNo : g ∉ Z) : ¬ ResearchCalculus.Derives rules seeds g := by
+  intro derivation
+  have value : g ∈ Z :=
+    ResearchCalculus.semantic_soundness hClosed
+      (fun _ hp => hSeeds hp) derivation
+  exact hNo value
+
+/-- Complete positive/negative duality for the declared Horn grammar.
+A failed capped search is not a refutation; a closed invariant is. -/
+theorem not_derivable_iff_closed_obstruction
+    (rules : Set (ResearchCalculus.Rule F)) (seeds : Set F) (g : F) :
+    (¬ ResearchCalculus.Derives rules seeds g) ↔
+      ∃ Z : Set F, seeds ⊆ Z ∧
+        ResearchCalculus.Closed rules Z ∧ g ∉ Z := by
+  constructor
+  · intro h
+    refine ⟨ResearchCalculus.closure rules seeds, ?_, ?_, ?_⟩
+    · exact ResearchCalculus.subset_closure rules seeds
+    · exact ResearchCalculus.closure_closed rules seeds
+    · exact h
+  · rintro ⟨Z, hs, hc, hn⟩
+    exact closed_obstruction rules seeds Z g hs hc hn
+
+end NegativeCertificates
+
 end SpectralCertificates.GoalConsequence

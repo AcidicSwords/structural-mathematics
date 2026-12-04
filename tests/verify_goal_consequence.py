@@ -21,7 +21,7 @@ import research_calculus as rc
 from goal_consequence import (slice_for_goal, sliced_minimum_plan,
     frontier_cut_packing, greedy_cut_packing, verify_cut_proof,
     minimum_cut_hitting_cost, cut_potential, minimal_paid_cuts,
-    admitted, forward_closure)
+    admitted, forward_closure, closed_obstruction, verify_closed_obstruction)
 
 
 def sha(s): return hashlib.sha256(s.encode()).hexdigest()
@@ -140,6 +140,22 @@ def run():
         'new_cut_bound':new_proof.lower_bound,
         'plan':[a.rule_id for a in new_plan.plan.applications],
         'expanded':new_plan.expanded}
+    free_h=shared_problem(irrelevant=18,seed=('seed','h'))
+    free_plan=sliced_minimum_plan(free_h,'goal')
+    assert free_plan.status=='found' and free_plan.plan.total_cost==0
+    free_junk=shared_problem(irrelevant=18,seed=('seed','junk_0'))
+    junk_plan=sliced_minimum_plan(free_junk,'goal')
+    assert junk_plan.status=='found' and junk_plan.plan.total_cost==5
+    results['information_value']={'original_cost':5,
+        'new_relevant_fact_h_cost':free_plan.plan.total_cost,
+        'new_irrelevant_fact_junk_0_cost':junk_plan.plan.total_cost,
+        'relevant_fact_value':5,'irrelevant_fact_value':0}
+    # An explicit inductive-invariant certificate for each unavoidable action cut.
+    for cut in lower.cuts:
+        z=closed_obstruction(p,'goal',cut.rule_ids)
+        assert z is not None and verify_closed_obstruction(p,z)
+    z=closed_obstruction(p,'goal')
+    assert z is None   # full source permits goal
     # Triangle: pair actions share coverage; sum of cut prices is not automatically tight.
     t=triangle_problem()
     got=sliced_minimum_plan(t,'target')
@@ -197,6 +213,11 @@ def run():
     impossible=problem([('blocked',('ghost',),'goal',3)],all_facts=('ghost',))
     assert not slice_for_goal(impossible,'goal').reachable
     assert sliced_minimum_plan(impossible,'goal').status=='unreachable_in_palette'
+    cert=closed_obstruction(impossible,'goal')
+    assert cert is not None and verify_closed_obstruction(impossible,cert)
+    from goal_consequence import ClosedObstruction
+    tamper=ClosedObstruction(cert.target, cert.omitted_rules, ())
+    assert not verify_closed_obstruction(impossible,tamper)
     results['impossibility']={'forward_closed_facts':sorted(forward_closure(impossible.initial_facts,admitted(impossible))),
                               'target': 'goal','status':'unreachable_in_palette'}
     return results

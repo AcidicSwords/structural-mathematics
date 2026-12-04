@@ -146,6 +146,47 @@ def _blocks_goal(problem: rc.Problem, target: str, removed: Iterable[str],
     return target not in forward_closure(seeds, (r for r in admitted(problem) if r.id not in omitted))
 
 
+
+@dataclass(frozen=True)
+class ClosedObstruction:
+    """A small proof of nonreachability after disabling specified actions."""
+    target: str
+    omitted_rules: tuple[str, ...]
+    closed_facts: tuple[str, ...]
+
+
+def verify_closed_obstruction(problem: rc.Problem, proof: ClosedObstruction) -> bool:
+    """O(|rules| × max premisses): inductive invariant, no search."""
+    all_facts = {f.id for f in problem.facts}
+    known_rules = {r.id for r in admitted(problem)}
+    omitted = set(proof.omitted_rules)
+    closed = set(proof.closed_facts)
+    if (len(closed) != len(proof.closed_facts) or
+        len(omitted) != len(proof.omitted_rules) or
+        not omitted <= known_rules or not closed <= all_facts or
+        not set(problem.initial_facts) <= closed or proof.target in closed or
+        proof.target not in all_facts):
+        return False
+    for r in admitted(problem):
+        if r.id not in omitted and set(r.premises) <= closed and r.conclusion not in closed:
+            return False
+    return True
+
+
+def closed_obstruction(problem: rc.Problem, target: str,
+                       omitted_rules: Iterable[str] = ()) -> ClosedObstruction | None:
+    """Construct one closed set proving impossibility, or return None."""
+    omit = tuple(sorted(set(omitted_rules)))
+    if not set(omit) <= {r.id for r in admitted(problem)}:
+        raise ValueError('obstruction omits an unknown/candidate rule')
+    closed = forward_closure(problem.initial_facts,
+               (r for r in admitted(problem) if r.id not in omit))
+    if target in closed:
+        return None
+    result = ClosedObstruction(target, omit, tuple(sorted(closed)))
+    assert verify_closed_obstruction(problem, result)
+    return result
+
 def minimal_paid_cuts(problem: rc.Problem, target: str, max_paid: int = 13):
     """Exhaustive discovery of inclusion-minimal paid action cuts; deliberately capped."""
     sl = slice_for_goal(problem, target)
