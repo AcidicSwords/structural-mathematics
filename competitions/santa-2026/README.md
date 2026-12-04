@@ -1,5 +1,7 @@
 # Santa 2026 — The Elf Calculator
 
+The current local portfolio uses 125,224 instructions. Seventeen scored puzzles have matching lower and upper bounds, including the 16-step optimum on scored_0892. [Proof and construction](../CONDITIONAL_OPTIMA.md) · [Organizer replay](certificates/certified_portfolio_replay.json)
+
 Minimize the total number of arithmetic instructions across 1,000 puzzles. Each puzzle has its own starting values, target set and value limit. Kaggle replays every program. A single invalid program rejects the submission. All 1,000 puzzles count on the same leaderboard. [Competition](https://www.kaggle.com/competitions/santa-2026) · [Evaluation](https://www.kaggle.com/competitions/santa-2026/overview/evaluation)
 
 Entry and team merger close on **January 21, 2027 at 23:59 UTC**. Final submissions close on **January 28, 2027 at 23:59 UTC**. Keep the organizer's puzzles and sample in this workspace's ignored `data/` directory. [Local setup](../README.md) · [Timeline](https://www.kaggle.com/competitions/santa-2026/overview/timeline) · [Competition rules](https://www.kaggle.com/competitions/santa-2026/rules)

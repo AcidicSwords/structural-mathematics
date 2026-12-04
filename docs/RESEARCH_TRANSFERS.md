@@ -257,6 +257,8 @@ On $(\mathbb N,<)$ every automorphism fixes zero and then fixes each successor b
 
 ## The two competition objectives
 
+The 4 December continuation gives a 16-instruction Santa optimum and reconstructs a Reed–Solomon evaluation code from the physical quantum selector. The latter translation works in both directions. Every measurement mask gives a nearest-codeword problem, and a private input block at each ordinary coordinate lifts a prescribed received word back to a legal mask with both bonus coordinates fixed to zero. This produced an input where each inspected anchor attains only three skips and the physical circuit attains the proved optimum of 4,023. [Construction and measured consequences](../competitions/CONDITIONAL_OPTIMA.md)
+
 See the [scored results, optimality certificates and replay commands](../competitions/STRUCTURAL_SWEEP.md). The Santa history monitor observes whether a target occurred at any step. A valid final register vector alone can forget an attained target. The quantum verifier prices serialized circuits, using task-specific state, phase and register conditions. A lower bound in an affine Boolean loader model becomes relevant to the score only after relating the charged gates and all other allowed strategies to that model.
 
 ## What to prove next

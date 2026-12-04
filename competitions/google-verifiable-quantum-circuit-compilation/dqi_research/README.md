@@ -1,5 +1,7 @@
 # DQI phase selection on the 900-qubit public decoder
 
+The follow-up computes the unrestricted optimum of the two gauge words for any fixed mask and implements a full-merit comparison in the native decoder. [Exact profile and finite-sample bound](../../CONDITIONAL_OPTIMA.md) · [Build and replay](../../COMPETITION_REPLAY.md)
+
 A seventh anchor makes the public DQI circuit cheaper to execute. On the same 102,400 organizer shots, the new circuit skipped 6,368 additional root-scan cells. Both circuits restored the input and the workspace and passed every relative-phase check.
 
 | Organizer measurement | Public parent | Seventh anchor |

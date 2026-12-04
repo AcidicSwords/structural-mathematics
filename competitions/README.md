@@ -1,5 +1,7 @@
 # Kaggle workspaces
 
+Santa puzzle 892 has a certified 16-instruction optimum. The quantum search computes the best of all 16,777,216 gauge choices per fixed mask and measures what a circuit can gain from that choice. [Optimality proofs and current measurements](CONDITIONAL_OPTIMA.md) · [Fresh replay instructions](COMPETITION_REPLAY.md)
+
 | Competition | Mathematical focus |
 | --- | --- |
 | [Google Quantum AI – Verifiable Quantum Circuit Compilation](google-verifiable-quantum-circuit-compilation/README.md) | Connect the promised DQI decoding law to the phase and restored registers of a serialized circuit. The [branch handoff](../autonomy/STATE.md#branches-and-worktrees) points to current experiments. |

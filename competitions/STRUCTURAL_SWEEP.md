@@ -1,5 +1,7 @@
 # Two competition tests of the boundary calculus
 
+The subsequent experiments establish a seventeenth Santa optimum, a stronger corpus lower bound and an exact quantum gauge profile. [Current results and proofs](CONDITIONAL_OPTIMA.md)
+
 Both tasks expose an observation that can be checked independently of the search that produced it. The calculator credits a target at its first appearance. A chemistry loader must XOR a prescribed function of its address into a word register. These two observations support different kinds of optimality certificates.
 
 ## Santa 2026 — The Elf Calculator
