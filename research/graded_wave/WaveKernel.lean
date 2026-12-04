@@ -33,7 +33,7 @@ theorem zero_iff_diagonal (f : Finset ℕ → R) :
     calc
       (-2 : R) ^ s.card * f s =
           mobius (zeta (fun t => (-2 : R) ^ t.card * f t)) s := by
-            exact (mobius_zeta _ s).symm
+            exact (mobius_zeta (G := R) (fun t : Finset ℕ => (-2 : R) ^ t.card * f t) s).symm
       _ = 0 := by
         rw [all_zero]
         simp [mobius]
