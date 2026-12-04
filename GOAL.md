@@ -22,6 +22,8 @@ The downstream geometry, compiler and external applications use particular choic
 
 **Goal-relative proof planning continuation (experimental).** [Goal-directed consequence slicing and cut potentials](math/GOAL_CONSEQUENCE.md) extends RC.04 without changing admitted-rule semantics. Backward and forward fact closures discard irrelevant and unattainable distinctions before planning. Certified action cuts construct a Bellman potential: a source-replayable plan attaining its lower bound is optimal without enumeration of alternatives. Its finite Python producer and separate Lean obligations run in the experimental wave CI; this is not part of the immutable historical theorem ledger. 
 
+**FI.02 direct return acquisition (experimental).** The source-relative [prime-local port compiler](math/FI02_DIRECT_RETURN_ACQUISITION.md) constructs actual-word P/Q/H charts, detects valuation distinctions missed by rational rank, and tests marked-return replay without acquiring the full nominal operator algebra. Its separate [Lean closure certificate](research/graded_wave/PortReturnCompiler.lean) preserves the immutable historical FI.02 source; full producer formalization remains open.
+
 ## Contribution and competition priorities
 
 Select a result by the observation it must preserve and the external decision it enables. Start with the exact input domain and verifier, prove the implication needed by the implementation, then test it on the same input against a reference. Report the cost model, the strongest measured comparison and any claim still open. An external acceptance or leaderboard score requires its own record.
