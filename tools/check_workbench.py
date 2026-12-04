@@ -100,6 +100,10 @@ def main():
     retained_boundary = json.loads((ROOT / "evidence/conditional_boundary.json").read_text(encoding="utf-8"))
     if json.loads(boundary) != retained_boundary:
         raise ValueError("Conditional boundary replay differs from the reviewed evidence")
+    probes = run("integral-probes", [sys.executable, "tests/verify_integral_probes.py"])
+    retained_probes = json.loads((ROOT / "evidence/integral_probes.json").read_text(encoding="utf-8"))
+    if json.loads(probes) != retained_probes:
+        raise ValueError("Prime-field measurements differ from independent elimination")
     research = run("research-calculus", [sys.executable, "tests/verify_research_calculus.py"])
     # The successful unittest runner prints progress before its final JSON summary.
     research_summary = json.loads(research[research.index('{'):])

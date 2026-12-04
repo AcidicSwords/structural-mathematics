@@ -1899,6 +1899,48 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.ConditionalBoundary.integer_identity
 #print axioms SpectralCertificates.ConditionalBoundary.integer_identity
 
+#check SpectralCertificates.IntegralProbes.sufficient_observer_iff
+#print axioms SpectralCertificates.IntegralProbes.sufficient_observer_iff
+#check SpectralCertificates.IntegralProbes.weights_exist
+#print axioms SpectralCertificates.IntegralProbes.weights_exist
+#check SpectralCertificates.IntegralProbes.prime_block_end
+#print axioms SpectralCertificates.IntegralProbes.prime_block_end
+#check SpectralCertificates.IntegralProbes.final_period
+#print axioms SpectralCertificates.IntegralProbes.final_period
+#check SpectralCertificates.IntegralProbes.rank_all_primes
+#print axioms SpectralCertificates.IntegralProbes.rank_all_primes
+#check SpectralCertificates.IntegralProbes.code_entry
+#print axioms SpectralCertificates.IntegralProbes.code_entry
+#check SpectralCertificates.IntegralProbes.sensor_count
+#print axioms SpectralCertificates.IntegralProbes.sensor_count
+#check SpectralCertificates.IntegralProbes.reading_map
+#print axioms SpectralCertificates.IntegralProbes.reading_map
+#check SpectralCertificates.IntegralProbes.reading_sub
+#print axioms SpectralCertificates.IntegralProbes.reading_sub
+#check SpectralCertificates.IntegralProbes.zero_readings_iff
+#print axioms SpectralCertificates.IntegralProbes.zero_readings_iff
+#check SpectralCertificates.IntegralProbes.fixed_measurements
+#print axioms SpectralCertificates.IntegralProbes.fixed_measurements
+#check SpectralCertificates.IntegralProbes.separate_differences
+#print axioms SpectralCertificates.IntegralProbes.separate_differences
+#check SpectralCertificates.IntegralProbes.shift_pencil
+#print axioms SpectralCertificates.IntegralProbes.shift_pencil
+#check SpectralCertificates.IntegralProbes.patch_at_prime
+#print axioms SpectralCertificates.IntegralProbes.patch_at_prime
+#check SpectralCertificates.IntegralProbes.two_points_local
+#print axioms SpectralCertificates.IntegralProbes.two_points_local
+#check SpectralCertificates.IntegralProbes.two_points_obstruction
+#print axioms SpectralCertificates.IntegralProbes.two_points_obstruction
+
+#check SpectralCertificates.PolynomialProbes.seed_separates
+#print axioms SpectralCertificates.PolynomialProbes.seed_separates
+#check SpectralCertificates.PolynomialProbes.encoded_rank
+#print axioms SpectralCertificates.PolynomialProbes.encoded_rank
+#check SpectralCertificates.PolynomialProbes.sensor_count
+#print axioms SpectralCertificates.PolynomialProbes.sensor_count
+#check SpectralCertificates.PolynomialProbes.rectangle_detects
+#print axioms SpectralCertificates.PolynomialProbes.rectangle_detects
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

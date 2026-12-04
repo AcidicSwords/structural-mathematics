@@ -1,8 +1,10 @@
 # Definitions used in the checked proofs
 
-The source editions reuse letters such as `D`, `H` and `C` in different roles. The tables and formulas below fix their meanings locally. The index covers 85 preserved records and the successors CO.01–05, RC.01–05 and CB.01–03. Each ledger entry gives the Lean type with all its binders. [Contract index](CONTRACTS.md) · [Declaration ledger](workbench_ledger.json)
+The source editions reuse letters such as `D`, `H` and `C` in different roles. The tables and formulas below fix their meanings locally. The index covers 85 preserved records and the successors CO.01–05, RC.01–05 and CB.01–05. Each ledger entry gives the Lean type with all its binders. [Contract index](CONTRACTS.md) · [Declaration ledger](workbench_ledger.json)
 
 For CB, a **boundary response** is the table obtained by summing over private variables separately for each assignment to the public boundary. An entrywise nonnegative matrix whose column sums total the number of sites is a labeling exactly when its Gram matrix is the diagonal of those column sums. A **center** is one retained stochastic row shared by a specified source class. Its **observable dimension** is the affine dimension of the attainable test profiles. A fixed subset of at most one more than that dimension decides every ordered tolerance. Adjoining arbitrary point pins can require the full feasible-center set. [Definitions, proofs and exact examples](../math/CONDITIONAL_BOUNDARY.md)
+
+An **all-prime detector** is a single list of integer linear forms. For a promised projective locus $X$, their reductions have no common zero in $X(\mathbb F_p)$ at any rational prime $p$. For a promise $S$ on admissible inputs, the differences actually attained by $S$ decide which observer kernels preserve the required response. A rank-$k$ zero detector separates any two inputs whose difference has rank at most $k$. [Arithmetic measurements and field counterexample](../math/INTEGRAL_PROBES.md)
 
 ## Additive realization and Hankel rank
 

@@ -1,6 +1,6 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 13, for 98 indexed records. The active project has 929 named Lean theorems mapped to 61 records. A fresh Lean environment rechecked 4798 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 15, for 100 indexed records. The active project has 949 named Lean theorems mapped to 63 records. A fresh Lean environment rechecked 4949 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
@@ -630,11 +630,11 @@ Registered prerequisites include OC.01.
 
 ### OC.07 · All-prime compression: geometric lower bound and sharp rank-one law
 
-**Partial.** The inherited nonzero polynomial product is checked. Prove the all-prime geometric lower bound and the rank-one upper construction. The general-k optimality question remains open in this project.
+**Partial.** The inherited nonzero product and the successor all-prime square and four-row upper constructions are checked. The rank-one coordinate construction, characteristic-zero geometric lower bound and specialization have written proofs. CB.05 narrows every remaining size to at most two choices. The exact optimum for unrestricted shapes and ranks remains open here.
 
 [Written statement and proof, lines 84–99](../math/COMPRESSION.md?plain=1#L84-L99)
 Registered prerequisites include OC.02, OC.03.
-Checked proofs include [nonzero_convolution](../formal/SpectralCertificates/Compression.lean#L52).
+Checked proofs include [nonzero_convolution](../formal/SpectralCertificates/Compression.lean#L52) · [fixed_measurements](../formal/SpectralCertificates/IntegralProbes.lean#L355) · [rectangle_detects](../formal/SpectralCertificates/PolynomialProbes.lean#L195).
 
 ## CO
 
@@ -742,3 +742,19 @@ Checked proofs include [categorical_gram_iff](../formal/SpectralCertificates/Con
 [Written statement and proof, lines 97–180](../math/CONDITIONAL_BOUNDARY.md?plain=1#L97-L180)
 Registered prerequisites include CB.01, CB.02.
 Checked proofs include [uniform_core](../formal/SpectralCertificates/ConditionalBoundary.lean#L343) · [detector_core](../formal/SpectralCertificates/ConditionalBoundary.lean#L372) · [simultaneous_core](../formal/SpectralCertificates/ConditionalBoundary.lean#L403) · [game_alternative](../formal/SpectralCertificates/ConditionalBoundary.lean#L431).
+
+### CB.04 · Explicit optimal square and rectangular detectors
+
+**Partial.** The square detector with its number of forms and all-prime quantifier is checked. The four-row detector, its count at every width, the polynomial rank condenser and its validity over every field are checked. The geometric lower bound completing exact optimality and the arbitrary-size polynomial transfer are written proofs. Replay covers the square extension-field counterexample and integer coefficients of the condenser.
+
+[Written statement and proof, lines 19–84](../math/INTEGRAL_PROBES.md?plain=1#L19-L84)
+Registered prerequisites include CO.01, CB.05, OC.02.
+Checked proofs include [sufficient_observer_iff](../formal/SpectralCertificates/IntegralProbes.lean#L13) · [weights_exist](../formal/SpectralCertificates/IntegralProbes.lean#L30) · [prime_block_end](../formal/SpectralCertificates/IntegralProbes.lean#L103) · [final_period](../formal/SpectralCertificates/IntegralProbes.lean#L170) · [rank_all_primes](../formal/SpectralCertificates/IntegralProbes.lean#L244) · [code_entry](../formal/SpectralCertificates/IntegralProbes.lean#L293) · [sensor_count](../formal/SpectralCertificates/IntegralProbes.lean#L313) · [reading_map](../formal/SpectralCertificates/IntegralProbes.lean#L324) · [reading_sub](../formal/SpectralCertificates/IntegralProbes.lean#L330) · [zero_readings_iff](../formal/SpectralCertificates/IntegralProbes.lean#L336) · [fixed_measurements](../formal/SpectralCertificates/IntegralProbes.lean#L355) · [separate_differences](../formal/SpectralCertificates/IntegralProbes.lean#L375) · [seed_separates](../formal/SpectralCertificates/PolynomialProbes.lean#L32) · [encoded_rank](../formal/SpectralCertificates/PolynomialProbes.lean#L91) · [sensor_count](../formal/SpectralCertificates/PolynomialProbes.lean#L161) · [rectangle_detects](../formal/SpectralCertificates/PolynomialProbes.lean#L195).
+
+### CB.05 · A projective pencil with one additional measurement
+
+**Partial.** The shift polynomial, the finite arithmetic patch step, local detection for two sections and the obstruction to any single global form on those sections are checked. Projective dimension, specialization, existence of a good pencil, certificate acquisition and the full general size bound are written proofs.
+
+[Written statement and proof, lines 85–114](../math/INTEGRAL_PROBES.md?plain=1#L85-L114)
+Registered prerequisites include OC.02, OC.07.
+Checked proofs include [shift_pencil](../formal/SpectralCertificates/IntegralProbes.lean#L387) · [patch_at_prime](../formal/SpectralCertificates/IntegralProbes.lean#L398) · [two_points_local](../formal/SpectralCertificates/IntegralProbes.lean#L421) · [two_points_obstruction](../formal/SpectralCertificates/IntegralProbes.lean#L434).
