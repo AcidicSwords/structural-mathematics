@@ -54,9 +54,17 @@ Conversely, partition $[0,L)$ into intervals of the indicated sizes, one per wei
 
 ## Native checks
 
+### A stronger lower bound on the 70-variable family
+
+Fix a separating classical mask and a complete tape of random outcomes. For a Boolean phase $f$ on an affine cube of dimension $n$, set $S=\sum_x(-1)^{f(x)+Q(x)}$, where $Q$ is any quadratic Boolean phase, including any affine correction. Whenever $S\ne0$, every exact DQI circuit with $m$ executed charged operations on that tape satisfies $m\ge n-2v_2(S)$.
+
+To prove this, split the input cube at each charged gate according to one of its control wires. All value wires are affine on each current branch. A CCX or CSWAP becomes an affine value operation after this split, and a CCZ contributes at most a quadratic sign. With fixed outcomes each reset or HMR also preserves affine values and adds at most a linear sign. Every nonempty leaf is consequently an affine subspace of dimension $s\ge n-m$ with a quadratic sign. For a quadratic $q$ on that leaf, square its signed sum and substitute $y=x+h$. Summing first over $x$ kills all $h$ outside the radical of its polar form. On the radical the residual sign is a character, so the sum is zero or has absolute value $2^{s-r/2}$, where $r$ is the even polar rank. Each leaf sum is divisible by $2^{\lceil s/2\rceil}$. Adding the leaves proves the bound for $m<n$; the remaining case is immediate.
+
+On the 70-bit chart, take $Q$ to cancel the affine mask term. Complementing the input pairs weights below and above 35, leaving $S={70\choose35}=112186277816662845432$. Its 2-adic order is three, so the separating branch requires **at least 64** charged gates. The native upper bound is 66. This also supplies a second proof of the eleven-gate lower bound for a product of thirteen independent bits, whose bias is $2^{13}-2$. [Arithmetic and small complete tests](phase_divisibility.py) · [Related value-circuit lower bounds for symmetric functions](https://www.nist.gov/publications/tight-bounds-multiplicative-complexity-symmetric-functions)
+
 The binary was serialized in KMB, reloaded, and run on 264 legal shots, with four masks per Hamming weight of the 65 free bits. Both the phase and register restoration passed. The 132 shots of each mask parity took exactly zero and 62 charged operations respectively. The previously scored general DQI member averaged 316,089.89 charged operations on the same 264 deliberately selected inputs and failed restoration on 120. These shots span physical weights 3 through 35 with a structured support. They have different weights and amplitudes from a typical organizer draw. On a separate control of 256 ordinary organizer-distributed shots, the conditional circuit failed restoration on 133 and the phase on 62 more. It does not qualify for an unrestricted submission.
 
-Use the organizer's Linux Kickmix, NumPy and verifier paths. Select fresh output names. The comparison KMB is the digest-pinned circuit from the previous [full portfolio](../../CONDITIONAL_OPTIMA.md). To verify the larger 70-variable promise, pass --dimension 70. On that family the generator emits 66 charged operations on the separating branch. Its exact minimum is between 62 and 66.
+Use the organizer's Linux Kickmix, NumPy and verifier paths. Select fresh output names. The comparison KMB is the digest-pinned circuit from the previous [full portfolio](../../CONDITIONAL_OPTIMA.md). To verify the larger 70-variable promise, pass --dimension 70. On that family the generator emits 66 charged operations on the separating branch. Its exact minimum is between 64 and 66.
 
 ~~~sh
 export PYTHONPATH="$DATA/kickmix:$DATA/verifiers"
