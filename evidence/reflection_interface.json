@@ -1149,7 +1149,7 @@
       "vertex_count": 900
     }
   },
-  "proof_scope": "All counts from exact integer or finite-field calculations. RSB.02 fixed-point equivalence and Boolean Möbius inversion have dedicated Lean proofs on this branch when CI passes. The graph projector/determinant/spectral/CRT composition is proved in prose and checked independently, not yet in Lean.",
+  "proof_scope": "Exact reference computations and independent integer oracles, plus source-bound abstract Lean fixed-point and Boolean Möbius statements. Graph-specific rank, determinant, projector, Fourier, CRT and terminal acquisition are written proofs plus executable evidence, not yet kernel-checked as general Lean theorems.",
   "randomized": {
     "brute_tree_subcases": 15,
     "cases": 60
@@ -1162,5 +1162,145 @@
     "6x6": 536871001
   },
   "seconds": 0.866,
-  "large_orthogonal_oracle": "20x20 and 30x30 cases independently replayed by direct dense modular Laplacian cofactor modulo the first selected good prime, in addition to the spectral/CRT proof."
+  "large_orthogonal_oracle": "20x20 and 30x30 cases independently replayed by direct dense modular Laplacian cofactor modulo the first selected good prime, in addition to the spectral/CRT proof.",
+  "low_degree_acquisition": {
+    "terminals": [
+      0,
+      3,
+      12,
+      15
+    ],
+    "candidate_edges": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        3,
+        15
+      ],
+      [
+        12,
+        15
+      ]
+    ],
+    "interface_rank": 3,
+    "maximum_interaction_degree": 3,
+    "observations_required": 42,
+    "binary_edit_combinations": 64,
+    "all_binary_combinations_verified": 64,
+    "random_weighted_cases_verified": 25,
+    "top_degree_coefficients": {
+      "7": "1859/784",
+      "11": "0",
+      "13": "1859/784",
+      "14": "1859/784",
+      "19": "1859/784",
+      "21": "0",
+      "22": "1859/784",
+      "25": "1859/784",
+      "26": "1859/784",
+      "28": "1859/784",
+      "35": "1859/784",
+      "37": "1859/784",
+      "38": "0",
+      "41": "1859/784",
+      "42": "1859/784",
+      "44": "1859/784",
+      "49": "1859/784",
+      "50": "1859/784",
+      "52": "1859/784",
+      "56": "0"
+    }
+  },
+  "terminal_signature": {
+    "terminals": [
+      0,
+      3,
+      12,
+      15
+    ],
+    "pairwise_single_edge_measurements": 6,
+    "total_source_measurements": 7,
+    "symmetric_gram_dimension": 3,
+    "all_binary_edit_combinations_verified": 64,
+    "random_weighted_edits_verified": 25,
+    "resistances": {
+      "0,3": "181/112",
+      "0,12": "181/112",
+      "0,15": "13/7",
+      "3,12": "13/7",
+      "3,15": "181/112",
+      "12,15": "181/112"
+    },
+    "gram": [
+      [
+        "181/112",
+        "11/16",
+        "13/14"
+      ],
+      [
+        "11/16",
+        "181/112",
+        "13/14"
+      ],
+      [
+        "13/14",
+        "13/14",
+        "13/7"
+      ]
+    ]
+  },
+  "singular_prefix_reconstruction": {
+    "disconnects_then_reconnects": true,
+    "terminal_count": 5,
+    "interface_matrix_dimension": 4,
+    "source_measurements": 11,
+    "operations": [
+      [
+        1,
+        5,
+        -1
+      ],
+      [
+        4,
+        5,
+        -1
+      ],
+      [
+        5,
+        6,
+        -1
+      ],
+      [
+        5,
+        9,
+        -1
+      ],
+      [
+        5,
+        9,
+        1
+      ]
+    ],
+    "prefix_tree_counts": [
+      43456,
+      16080,
+      5100,
+      0,
+      5100
+    ]
+  }
 }
