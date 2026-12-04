@@ -1941,6 +1941,38 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.PolynomialProbes.rectangle_detects
 #print axioms SpectralCertificates.PolynomialProbes.rectangle_detects
 
+#check SpectralCertificates.FiveRowProbes.triple_plucker
+#print axioms SpectralCertificates.FiveRowProbes.triple_plucker
+#check SpectralCertificates.FiveRowProbes.pair_plucker
+#print axioms SpectralCertificates.FiveRowProbes.pair_plucker
+#check SpectralCertificates.FiveRowProbes.response_separates
+#print axioms SpectralCertificates.FiveRowProbes.response_separates
+#check SpectralCertificates.FiveRowProbes.seed_three
+#print axioms SpectralCertificates.FiveRowProbes.seed_three
+#check SpectralCertificates.FiveRowProbes.seed_two
+#print axioms SpectralCertificates.FiveRowProbes.seed_two
+
+#check SpectralCertificates.FrameTransfer.exists_kernel_frame
+#print axioms SpectralCertificates.FrameTransfer.exists_kernel_frame
+#check SpectralCertificates.FrameTransfer.row_zero_of_frame_annihilation
+#print axioms SpectralCertificates.FrameTransfer.row_zero_of_frame_annihilation
+#check SpectralCertificates.FrameTransfer.encoded_row_zero
+#print axioms SpectralCertificates.FrameTransfer.encoded_row_zero
+#check SpectralCertificates.FrameTransfer.rank_gt_of_encoded_row_ne_zero
+#print axioms SpectralCertificates.FrameTransfer.rank_gt_of_encoded_row_ne_zero
+#check SpectralCertificates.FiveRowRank.cubic_preservesFrames
+#print axioms SpectralCertificates.FiveRowRank.cubic_preservesFrames
+#check SpectralCertificates.FiveRowRank.quadratic_preservesFrames
+#print axioms SpectralCertificates.FiveRowRank.quadratic_preservesFrames
+#check SpectralCertificates.FiveRowRank.quadratic_encoded_rank
+#print axioms SpectralCertificates.FiveRowRank.quadratic_encoded_rank
+#check SpectralCertificates.FiveRowRank.cubic_encoded_rank
+#print axioms SpectralCertificates.FiveRowRank.cubic_encoded_rank
+#check SpectralCertificates.QuinticResponse.response_X_iff_quintic
+#print axioms SpectralCertificates.QuinticResponse.response_X_iff_quintic
+#check SpectralCertificates.QuinticResponse.pair_response_X_iff_quintic
+#print axioms SpectralCertificates.QuinticResponse.pair_response_X_iff_quintic
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

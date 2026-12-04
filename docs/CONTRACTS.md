@@ -1,6 +1,6 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 15, for 100 indexed records. The active project has 949 named Lean theorems mapped to 63 records. A fresh Lean environment rechecked 4949 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 16, for 101 indexed records. The active project has 964 named Lean theorems mapped to 64 records. A fresh Lean environment rechecked 5021 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
@@ -758,3 +758,11 @@ Checked proofs include [sufficient_observer_iff](../formal/SpectralCertificates/
 [Written statement and proof, lines 85–114](../math/INTEGRAL_PROBES.md?plain=1#L85-L114)
 Registered prerequisites include OC.02, OC.07.
 Checked proofs include [shift_pencil](../formal/SpectralCertificates/IntegralProbes.lean#L387) · [patch_at_prime](../formal/SpectralCertificates/IntegralProbes.lean#L398) · [two_points_local](../formal/SpectralCertificates/IntegralProbes.lean#L421) · [two_points_obstruction](../formal/SpectralCertificates/IntegralProbes.lean#L434).
+
+### CB.06 · Optimal five-row measurements by dual polynomial seeds
+
+**Partial.** Lean checks both seed implications, their explicit matrices, the general kernel-frame transfer, the coefficient rank bound for both seeds at every width, and the prescribed polynomial X iff the quintic has a field root, including realizability by actual constant inputs. The integer systematic reading count, operation bound, geometric lower bound, degree-five map and irreducibility/specialization arguments are written proofs; symbolic and finite computations have independent replay.
+
+[Written statement and proof, lines 5–110](../math/FIVE_ROW_PROBES.md?plain=1#L5-L110)
+Registered prerequisites include CB.04, CB.05, OC.02.
+Checked proofs include [triple_plucker](../formal/SpectralCertificates/FiveRowProbes.lean#L43) · [pair_plucker](../formal/SpectralCertificates/FiveRowProbes.lean#L47) · [response_separates](../formal/SpectralCertificates/FiveRowProbes.lean#L70) · [seed_three](../formal/SpectralCertificates/FiveRowProbes.lean#L96) · [seed_two](../formal/SpectralCertificates/FiveRowProbes.lean#L110) · [exists_kernel_frame](../formal/SpectralCertificates/FrameTransfer.lean#L13) · [row_zero_of_frame_annihilation](../formal/SpectralCertificates/FrameTransfer.lean#L37) · [encoded_row_zero](../formal/SpectralCertificates/FrameTransfer.lean#L47) · [rank_gt_of_encoded_row_ne_zero](../formal/SpectralCertificates/FrameTransfer.lean#L57) · [cubic_preservesFrames](../formal/SpectralCertificates/FiveRowRank.lean#L58) · [quadratic_preservesFrames](../formal/SpectralCertificates/FiveRowRank.lean#L68) · [quadratic_encoded_rank](../formal/SpectralCertificates/FiveRowRank.lean#L83) · [cubic_encoded_rank](../formal/SpectralCertificates/FiveRowRank.lean#L90) · [response_X_iff_quintic](../formal/SpectralCertificates/QuinticResponse.lean#L71) · [pair_response_X_iff_quintic](../formal/SpectralCertificates/QuinticResponse.lean#L89).

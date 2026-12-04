@@ -7,6 +7,8 @@
 
 Each event guide identifies the host's evaluation, examples, deadlines and open proof. General results go into the Lean workbench when their hypotheses and uses have been reviewed. Use the event directory for the implementation that consumes them. [Project roadmap](../GOAL.md) · [Current handoff](../autonomy/STATE.md)
 
+The conditional-boundary branch adds two independent shortest-program checks for Santa, a whole-file lower bound, and a fixed-table lower bound for the quantum loader. The comparison reports the actual scorer, the available upper bound and the scope of each optimality statement. [Certificates, scores and reproduction](STRUCTURAL_SWEEP.md)
+
 ## Local setup
 
 From the repository root, create a Python 3.12 environment for the official CLI and the Santa scorer. On Windows PowerShell:

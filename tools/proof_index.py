@@ -138,6 +138,8 @@ def assemble(audit, fixture):
         files.update({"tests/verify_observation.py", "evidence/observation_results.json"})
     files.update({"src/conditional_boundary.py", "tests/verify_conditional_boundary.py",
                   "examples/conditional_boundary.json", "evidence/conditional_boundary.json"})
+    files.update({"src/five_row_probes.py", "tests/verify_five_row_probes.py", "evidence/five_row_probes.json"})
+    files.update({"tests/verify_finite_li.py", "tests/verify_scientific_transfers.py"})
     files.update({"src/integral_probes.py", "tests/verify_integral_probes.py",
                   "evidence/integral_probes.json"})
     if (ROOT / "tests/verify_research_calculus.py").exists():

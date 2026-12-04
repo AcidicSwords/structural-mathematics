@@ -848,6 +848,50 @@
         "evidence/integral_probes.json"
       ],
       "boundaries": "Projective dimension, Nullstellensatz acquisition, generic pencil choice and specialization are proved in the manuscript. The finite tests are specific instances of the stated field promises."
+    },
+    "FiveRowProbes": {
+      "coverage": "Integral polynomial seed pair for the five-coordinate detector over every field.",
+      "implementation": [
+        "src/five_row_probes.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_five_row_probes.py",
+        "evidence/five_row_probes.json"
+      ],
+      "boundaries": "The seed implications are checked here; FiveRowRank supplies the all-width rank transfer. The integer measurement count and geometric optimality are written proofs."
+    },
+    "FrameTransfer": {
+      "coverage": "Kernel frames and arbitrary polynomial weight identities transfer determinant nondegeneracy to rank bounds.",
+      "implementation": [
+        "src/five_row_probes.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_five_row_probes.py",
+        "evidence/five_row_probes.json"
+      ],
+      "boundaries": "The systematic measurement count, its geometric lower bound and the geometric degree of the response map are written proofs. The symbolic and finite replays inspect fixed examples."
+    },
+    "FiveRowRank": {
+      "coverage": "Both explicit seed matrices preserve constant frames and force the coefficient rank bounds for arbitrary widths.",
+      "implementation": [
+        "src/five_row_probes.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_five_row_probes.py",
+        "evidence/five_row_probes.json"
+      ],
+      "boundaries": "The systematic measurement count, its geometric lower bound and the geometric degree of the response map are written proofs. The symbolic and finite replays inspect fixed examples."
+    },
+    "QuinticResponse": {
+      "coverage": "Exact inverse at the prescribed polynomial X in normalized coordinates and for actual constant input vectors.",
+      "implementation": [
+        "src/five_row_probes.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_five_row_probes.py",
+        "evidence/five_row_probes.json"
+      ],
+      "boundaries": "The systematic measurement count, its geometric lower bound and the geometric degree of the response map are written proofs. The symbolic and finite replays inspect fixed examples."
     }
   },
   "theorems": {
@@ -7774,6 +7818,111 @@
         "OC.07"
       ],
       "statement": "Over every field and for every width n+2, vanishing of the specified 2(n+2)+4 readings on a four-column matrix of rank at most two implies the matrix is zero."
+    },
+    "SpectralCertificates.FiveRowProbes.triple_plucker": {
+      "module": "FiveRowProbes",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Over any field the signed complementary maximal minors of three five-vectors satisfy all five stated Plücker equations."
+    },
+    "SpectralCertificates.FiveRowProbes.pair_plucker": {
+      "module": "FiveRowProbes",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Over any field the maximal minors of two five-vectors satisfy all five stated Plücker equations."
+    },
+    "SpectralCertificates.FiveRowProbes.response_separates": {
+      "module": "FiveRowProbes",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "In every field the only ten-vector satisfying all five Plücker equations and having zero polynomial response is zero."
+    },
+    "SpectralCertificates.FiveRowProbes.seed_three": {
+      "module": "FiveRowProbes",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Over any field, a vanishing polynomial determinant of the three quadratic images forces all complementary triple minors of the three constant inputs to vanish."
+    },
+    "SpectralCertificates.FiveRowProbes.seed_two": {
+      "module": "FiveRowProbes",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Over any field, a vanishing polynomial determinant of the two cubic images forces all pair minors of the two constant inputs to vanish."
+    },
+    "SpectralCertificates.FrameTransfer.exists_kernel_frame": {
+      "module": "FrameTransfer",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "For every field matrix of rank at most k with at least s+k columns there exists an independent s-frame annihilated by the matrix."
+    },
+    "SpectralCertificates.FrameTransfer.row_zero_of_frame_annihilation": {
+      "module": "FrameTransfer",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Under the rank and dimension bounds, a polynomial row annihilating every preserved independent constant null frame must be zero."
+    },
+    "SpectralCertificates.FrameTransfer.encoded_row_zero": {
+      "module": "FrameTransfer",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "A shared weighted polynomial row identity with a constant matrix of rank at most k forces the input row to vanish when the seed preserves s-frames and the matrix has at least s+k columns."
+    },
+    "SpectralCertificates.FrameTransfer.rank_gt_of_encoded_row_ne_zero": {
+      "module": "FrameTransfer",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Under frame preservation and the shared row identity, a nonzero polynomial input forces the coefficient matrix to have rank greater than k."
+    },
+    "SpectralCertificates.FiveRowRank.cubic_preservesFrames": {
+      "module": "FiveRowRank",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "The displayed cubic two-by-five polynomial matrix preserves every independent constant two-frame over every field."
+    },
+    "SpectralCertificates.FiveRowRank.quadratic_preservesFrames": {
+      "module": "FiveRowRank",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "The displayed quadratic three-by-five polynomial matrix preserves every independent constant three-frame over every field."
+    },
+    "SpectralCertificates.FiveRowRank.quadratic_encoded_rank": {
+      "module": "FiveRowRank",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "At every width a matrix encoding a nonzero polynomial row under the quadratic seed through the specified shared weight identity has rank greater than two."
+    },
+    "SpectralCertificates.FiveRowRank.cubic_encoded_rank": {
+      "module": "FiveRowRank",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "At every width a matrix encoding a nonzero polynomial row under the cubic seed through the specified shared weight identity has rank greater than three."
+    },
+    "SpectralCertificates.QuinticResponse.response_X_iff_quintic": {
+      "module": "QuinticResponse",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Over any field a ten-vector satisfying all Plücker equations has polynomial response X for some such vector exactly when the given quintic has a root in the field."
+    },
+    "SpectralCertificates.QuinticResponse.pair_response_X_iff_quintic": {
+      "module": "QuinticResponse",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Over any field a pair of constant five-vectors realizes polynomial response X exactly when the given quintic has a root in the field."
     }
   }
 }

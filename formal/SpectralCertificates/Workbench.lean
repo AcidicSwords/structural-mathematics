@@ -69,3 +69,7 @@ import SpectralCertificates.PrimeChart
 import SpectralCertificates.ConditionalBoundary
 import SpectralCertificates.IntegralProbes
 import SpectralCertificates.PolynomialProbes
+import SpectralCertificates.FiveRowProbes
+import SpectralCertificates.FrameTransfer
+import SpectralCertificates.FiveRowRank
+import SpectralCertificates.QuinticResponse
