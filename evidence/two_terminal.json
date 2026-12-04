@@ -1,0 +1,88 @@
+{
+  "source_ref": "research/graded-wave-observer",
+  "producer": [
+    "python tests/verify_two_terminal.py",
+    "python tests/verify_two_terminal_core.py"
+  ],
+  "verification_type": "local exact integer enumeration and independent spin/graph determinant; Lean tests separate",
+  "scope_limitations": [
+    "Graph subset-to-two-port theorem written and exhaustively exercised, not yet fully kernel-formalized",
+    "The automatic reducer is exact but can be exponential in irreducible residual core",
+    "The modular q-partition values are residues, not real probabilities",
+    "Tree/forest contextual equivalence does not imply Ising contextual equivalence"
+  ],
+  "random_source_polynomial_cases": 80,
+  "non_series_parallel_composition_cases": 44,
+  "random_core_acquisition_cases": 80,
+  "non_series_parallel_example": {
+    "base": "K4 plus depth-three diamond via parallel gluing",
+    "physical_vertices": 46,
+    "physical_edges": 70,
+    "core_vertices": 4,
+    "core_edges": 6,
+    "core_patterns": 64,
+    "spanning_trees": 105553116266496,
+    "independent_integer_laplacian_cofactor_verified": true
+  },
+  "K4_goal": {
+    "source_tree_count": 16,
+    "source_separating_two_forest_count": 8,
+    "every_two_terminal_parallel_attachment_tree_count_divisible_by": 8,
+    "forbidden_target": 121,
+    "attained_target": 120,
+    "attaching_path_length": 7
+  },
+  "diamond_depth_one": {
+    "edges": 4,
+    "spanning_trees": 4,
+    "effective_resistance": "1",
+    "percolation_connectivity": "7/16",
+    "ising_spin_correlation": "9/41",
+    "shortest_path_length": 2,
+    "number_shortest_paths": 2
+  },
+  "diamond_depth_two": {
+    "edges": 16,
+    "spanning_trees": 1024,
+    "effective_resistance": "1",
+    "percolation_connectivity": "22687/65536",
+    "ising_spin_correlation": "136161/1416161",
+    "shortest_path_length": 4,
+    "number_shortest_paths": 8,
+    "tagged_edge_tree_inclusion_probability": "11/16"
+  },
+  "succinct_diamond_depth_twenty": {
+    "physical_edges": 1099511627776,
+    "physical_vertices": 733007751852,
+    "modulus": 1000000007,
+    "tree_count_residue": 717277496,
+    "tagged_edge_tree_count_residue": 897829525,
+    "number_shortest_paths_residue": 18110523,
+    "random_cluster_q1": [
+      195817246,
+      624038743
+    ],
+    "random_cluster_q2": [
+      506961465,
+      957878266
+    ]
+  },
+  "cross_contract_breaker": {
+    "K4_tree_port": [
+      16,
+      8
+    ],
+    "K4_plus_pendant_tree_port": [
+      16,
+      8
+    ],
+    "K4_q2_response": [
+      60,
+      24
+    ],
+    "K4_plus_pendant_q2_response": [
+      180,
+      72
+    ]
+  }
+}
