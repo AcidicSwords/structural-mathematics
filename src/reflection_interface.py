@@ -319,3 +319,91 @@ def weighted_exact_counts(a:int,b:int,modifications:list[tuple[int,int,int]],min
             assert 0<=base<=B and 0<=mod<=B
             return {'base':base,'modified':mod,'primes':primes,'residues':residues,'CRT_modulus':M,'bound':B,'skipped':skipped,
                     'modifications':[[u,v,w] for u,v,w in modifications], 'a':a,'b':b}
+
+# Terminal-source acquisition using exact effective-resistance polarization.
+# The graph interior need not be inspected after the signature is acquired.
+from fractions import Fraction
+
+
+def learn_terminal_signature(terminals, baseline, single_addition):
+    """Recover the entire terminal Gram response from single-edge observations.
+
+    single_addition(u,v) must report the exact tree count with one additional
+    unit edge between distinct terminals u,v. The original graph is connected.
+    """
+    terminals=tuple(terminals)
+    if not terminals or len(set(terminals))!=len(terminals):
+        raise ValueError('terminals must be a nonempty set of distinct nodes')
+    if not isinstance(baseline,int) or baseline<=0:
+        raise ValueError('positive baseline integer tree count required')
+    resistance={(v,v):Fraction(0) for v in terminals}
+    for i,u in enumerate(terminals):
+        for v in terminals[i+1:]:
+            count=single_addition(u,v)
+            if not isinstance(count,int) or count<=baseline:
+                raise ValueError('single-edge count must strictly exceed baseline')
+            resistance[u,v]=resistance[v,u]=Fraction(count-baseline,baseline)
+    anchor=terminals[0]
+    rest=terminals[1:]
+    gram=tuple(tuple(
+        (resistance[anchor,u]+resistance[anchor,v]-resistance[u,v])/2
+        for v in rest) for u in rest)
+    return {'terminals':terminals,'baseline':baseline,'resistances':resistance,
+            'gram':gram,'query_count':1+len(terminals)*(len(terminals)-1)//2}
+
+
+def determinant_fraction(rows):
+    """Exact fraction determinant, including its empty-matrix case."""
+    a=[list(map(Fraction,row)) for row in rows]
+    n=len(a)
+    if any(len(row)!=n for row in a):
+        raise ValueError('square matrix required')
+    out=Fraction(1)
+    for j in range(n):
+        pivot=next((i for i in range(j,n) if a[i][j]),None)
+        if pivot is None:
+            return Fraction(0)
+        if pivot!=j:
+            a[j],a[pivot]=a[pivot],a[j]
+            out=-out
+        val=a[j][j]
+        out*=val
+        for i in range(j+1,n):
+            ratio=a[i][j]/val
+            for k in range(j+1,n):
+                a[i][k]-=ratio*a[j][k]
+            a[i][j]=0
+    return out
+
+
+def predict_from_terminal_signature(signature, changes):
+    """Exact tree count under integer terminal-only signed conductance edits.
+
+    changes is a sequence (u,v,w) added to the original graph, including
+    w=-1 for deleting an original unit edge. This fixed-reference chart
+    remains defined through intermediate disconnected graphs.
+    """
+    terminals=signature['terminals']
+    gram=signature['gram']
+    baseline=signature['baseline']
+    others=terminals[1:]
+    positions={u:i for i,u in enumerate(others)}
+    d=len(others)
+    D=[[0]*d for _ in range(d)]
+    for u,v,w in changes:
+        if u not in terminals or v not in terminals or u==v or not isinstance(w,int):
+            raise ValueError('nonloop integer changes on named terminals only')
+        c=[0]*d
+        if u in positions:
+            c[positions[u]]+=1
+        if v in positions:
+            c[positions[v]]-=1
+        for i in range(d):
+            for j in range(d):
+                D[i][j]+=w*c[i]*c[j]
+    compressed=[[Fraction(i==j)+sum(gram[i][k]*D[k][j] for k in range(d))
+                 for j in range(d)] for i in range(d)]
+    count=baseline*determinant_fraction(compressed)
+    if count.denominator!=1:
+        raise ArithmeticError(f'inconsistent terminal data: {count}')
+    return int(count)
