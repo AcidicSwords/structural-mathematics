@@ -283,6 +283,189 @@ The reference verifies:
 
 The large cases do not enumerate trees. Their exactness follows from the formula proofs, modular computations, and CRT bound, while the independent small-size oracles test implementation mistakes. The `evidence/reflection_interface.json` retains the full large integers, primes, and small certified counterexamples.
 
+
+## 6A. Terminal incidence bounds the possible interaction degree
+
+**Theorem RSB.09 (exact source-level degree and acquisition).** Suppose r optional
+weighted changes have both endpoints in a set of t terminal vertices of a
+connected graph. Let F(w) be the tree-count ratio relative to the unedited
+graph. Every edit incidence vector belongs to the (t−1)-dimensional
+zero-sum subspace supported on the terminals. Thus the transfer Gram K
+has rank at most t−1, and
+
+\[
+F(w)=\sum_{\substack{S\subseteq[r]\\|S|\le t-1}}
+       c_S\prod_{i\in S}w_i,\qquad c_S=\det(K_S).
+\tag{RSB.17}
+\]
+
+No higher-order interaction contributes. The coefficients follow from
+at most \(\sum_{j=0}^{\min(r,t-1)}\binom rj\) Boolean interventions:
+
+\[
+c_S=\sum_{T\subseteq S}(-1)^{|S|-|T|}F(\mathbf1_T).
+\tag{RSB.18}
+\]
+
+**Proof.** The incidence span is a subspace of zero-sum terminal vectors
+of dimension t−1. Since \(K=U^\mathsf TL^+U\), its rank is at most t−1.
+The principal-minor expansion of \(\det(I+W K)\) expresses \(c_S\)
+as \(\det K_S\), and every larger minor vanishes. Evaluating at
+indicator weights is the Boolean zeta transform of the coefficients.
+The existing repository theorem ContextualDegree.mobius_zeta
+inverts it. Sharpness follows by choosing t−1 edges forming a tree
+on the t terminals; the corresponding incidence vectors are
+independent and their Gram is positive definite. ∎
+
+For six possible shortcuts among the four corners of the 4×4 grid,
+the source endpoints alone prove degree at most three. Exactly
+42 low-order Boolean evaluations suffice to reconstruct all 64
+Boolean choices and arbitrary weighted choices. This degree
+certificate does not establish that obtaining the 42 query answers
+is cheap on an arbitrary graph.
+
+## 6B. Full terminal reconstruction from pairwise effective resistances
+
+**Theorem RSB.10 (complete edit-response signature, and its converse).**
+Let G be a connected, finite, positively weighted undirected
+multigraph, with nonzero spanning-tree weight \(\tau_0\).
+Fix t distinct terminals \(v_0,\ldots,v_{t-1}\).
+The legal future operations are finite sequences of integer or
+rational conductance updates joining pairs of named terminals.
+Set
+
+\[
+R_{uv}=(e_u-e_v)^\mathsf TL^+(e_u-e_v),\qquad
+M_{ij}=\frac{R_{v_0v_i}+R_{v_0v_j}-R_{v_iv_j}}2
+\quad(1\le i,j<t).
+\tag{RSB.20}
+\]
+
+For any future edit sequence, represent the signed terminal differences
+in the anchored basis \(q_i=e_{v_i}-e_{v_0}\).
+Put their column coordinates into C and their conductance increments
+in diagonal W. Then
+
+\[
+\boxed{\tau(G+\text{edits})
+=\tau_0\det(I_{t-1}+MCWC^\mathsf T).}
+\tag{RSB.21}
+\]
+
+Thus the entire edit-response function is determined by one baseline
+count and \(\binom t2\) pairwise effective resistances.
+Each resistance is obtained from one unit-edge experiment:
+
+\[
+R_{uv}=\frac{\tau(G+\text{unit edge }uv)}{\tau_0}-1.
+\tag{RSB.22}
+\]
+
+**Exact converse.** Two possibly non-isomorphic and differently sized
+source graphs with the same named terminals have equal tree-count
+responses for every legal future terminal edit **if and only if**
+their baseline tree counts and all terminal resistances coincide.
+
+**Proof.** Restrict the Laplacian to the vertex zero-sum subspace H,
+where \(L_H\) is invertible. For anchored incidence Q,
+\(M=Q^\mathsf T L_H^{-1}Q\).
+Polarization of that symmetric bilinear form gives RSB.20.
+An edit adds \(QCWC^\mathsf TQ^\mathsf T\) to L.
+The matrix-tree theorem and Sylvester's determinant identity yield
+
+\[
+\frac{\tau(G+\text{edits})}{\tau_0}
+ =\det(I_H+L_H^{-1}QCWC^\mathsf TQ^\mathsf T)
+ =\det(I_{t-1}+MCWC^\mathsf T).
+\]
+
+The single-edge case is RSB.22. The empty and all singleton
+continuations recover \(\tau_0,R_{uv}\) from the response function;
+their equality conversely preserves every future via RSB.21. ∎
+
+The phrase **seven measurements** in the four-terminal example refers
+to this explicit acquisition protocol, not to a universal bit- or
+oracle-query lower bound.
+
+**Executed four-terminal test.** Six terminal pairs among
+the four 4×4-grid corner vertices correspond to six optional edges.
+From the baseline 100352 and six independent single-edge additions,
+the implementation reconstructs a 3×3 Gram and the complete 6×6
+interaction matrix, including its signed cross terms. The same
+signature exactly predicts all 64 subsets and 25 separately tested
+nonnegative weighted settings. This improves RSB.09's 42 Boolean
+queries to **7 acquisition observations** by using the stronger
+quadratic geometry.
+
+**Physical enlargement is sometimes observationally invisible.**
+Attach a new unit-weight pendant tree at a nonterminal vertex.
+Every spanning tree must contain all the pendant edges; the total
+tree count is unchanged. No terminal injection sends current through
+a pendant subtree, so terminal effective resistances are unchanged.
+The enlarged graph and the original are thus indistinguishable under
+the entire specified tree-count edit grammar, even though their
+physical vertex counts differ.
+
+## 6C. Exact composition across a disconnected state
+
+**Theorem RSB.11 (singular-safe terminal deformation).**
+Fix the original connected graph and its signature \((\tau_0,M)\).
+A finite edit history is represented by the accumulated terminal
+change matrix
+
+\[
+D=\sum_e w_ec_ec_e^\mathsf T
+\in\operatorname{Sym}_{t-1}(\mathbb Z).
+\tag{RSB.23}
+\]
+
+Each lawful edit acts by \(D\mapsto D+wcc^\mathsf T\).
+The exact tree-count output at every prefix is
+\(\tau_0\det(I+MD)\), by RSB.21.
+This representation remains defined even when a prefix graph becomes
+disconnected and the current graph's Green inverse is undefined.
+
+For connected intermediate graphs, a moving Gram chart can use the
+Sherman–Morrison update
+
+\[
+\tau'=\tau(1+w c^\mathsf TMc),\qquad
+M'=M-\frac{wMc\,c^\mathsf TM}{1+w c^\mathsf TMc}.
+\tag{RSB.24}
+\]
+
+At a zero denominator the moving chart fails, but the fixed-reference
+D-chart still represents the same lawful consequence.
+
+**Exact counterexample to permanent-zero reasoning.** On the 4×4 grid,
+delete the four edges incident to interior vertex 5 and then restore
+edge (5,9). The five prefix counts are exactly
+
+\[
+43456,\quad16080,\quad5100,\quad0,\quad5100.
+\]
+
+A temporary zero is not a proof that later editing cannot reconnect
+the graph. The fixed-reference 4×4 response calculates through it
+without taking an inverse of a disconnected Laplacian.
+
+**Arithmetic precision boundary.** Polarization determines twice
+a cross coupling. If an even integer numerator is known modulo
+\(2^{b+1}\), its half is determined modulo \(2^b\);
+its value modulo \(2^b\) alone need not suffice.
+The exact rational chart avoids that loss; the finite-field Fourier
+implementation uses odd primes. This is the same distinction between
+algebraic equality and insufficient modular precision found in the
+repository's PrecisionCompletion and graded-wave records.
+
+The underlying effective-resistance, Kron-reduction, polarization
+and matrix-tree determinant identities are classical. Their
+specific use here is a **source-derived, bidirectionally characterized,
+singular-safe continuation grammar**, not an assertion of foundational
+novelty. Relevant independent sources include Devriendt, 2022,
+https://doi.org/10.1016/j.laa.2022.01.002, and Klee–Stamps, 2020,
+https://doi.org/10.1080/00029890.2020.1708171.
+
 ## 7. Relation to the existing checked corpus and the next obligations
 
 | Corpus component | Actual mathematical bridge | What this continuation does *not* prove |
