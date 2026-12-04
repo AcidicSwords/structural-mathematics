@@ -22,10 +22,15 @@ def darkSpace (x : M) : Submodule R (M →ₗ[R] R) where
   zero_mem' := by simp
   add_mem' := by
     intro f g hf hg
-    simpa only [Set.mem_setOf_eq, LinearMap.add_apply, hf, hg, add_zero]
+    change f x = 0 at hf
+    change g x = 0 at hg
+    change (f + g) x = 0
+    simp [hf, hg]
   smul_mem' := by
     intro a f hf
-    simpa only [Set.mem_setOf_eq, LinearMap.smul_apply, hf, smul_zero]
+    change f x = 0 at hf
+    change (a • f) x = 0
+    simp [hf]
 
 /-- Pulling a question backward through an operator is equivalent to computing
 its future answer; no inverse operator is required. -/
@@ -62,8 +67,10 @@ theorem dark_unit (u : Rˣ) (x : M) (f : M →ₗ[R] R) :
 
 theorem darkSpace_unit (u : Rˣ) (x : M) :
     darkSpace ((u : R) • x) = darkSpace x := by
-  ext f
-  exact dark_unit u x f
+  apply Submodule.ext
+  intro f
+  change f ((u : R) • x) = 0 ↔ f x = 0
+  exact dark_unit (R := R) (M := M) u x f
 
 /-- A Galois connection between collections of states and collections of
 relations that vanish on every state. Negation is encoded as a *relation*:
