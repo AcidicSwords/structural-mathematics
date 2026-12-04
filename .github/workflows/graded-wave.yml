@@ -7,6 +7,8 @@ on:
       - "math/GOAL_RELATIVE_WAVES.md"
       - "src/wave_coset.py"
       - "tests/verify_wave_coset.py"
+      - "src/discriminator_compiler.py"
+      - "tests/verify_discriminator_compiler.py"
       - ".github/workflows/graded-wave.yml"
   workflow_dispatch:
 
@@ -24,6 +26,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      - name: Install exact modular arithmetic dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify source-discovered discriminator grammar and breakers
+        run: python tests/verify_discriminator_compiler.py > discriminator-verification.log
       - name: Verify full-state, modular, and independent path experiments
         run: python tests/verify_wave_coset.py > wave-verification.log
       - name: Verify zero-only projective reconstruction and dark-source classes
