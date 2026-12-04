@@ -54,6 +54,37 @@ theorem two_value_support (op : V → V → V → Prop) (s : Set V) (x y t : V) 
     · exact ⟨x, Or.inl rfl, y, Or.inr (Or.inl rfl), h⟩
     · exact ⟨y, Or.inr (Or.inl rfl), x, Or.inl rfl, h⟩
 
+/-- A recipe whose newly granted operand may occupy either slot or both slots. -/
+def UsesNew (op : V → V → V → Prop) (s : Set V) (x t : V) : Prop :=
+  op x x t ∨ ∃ a ∈ s, op x a t ∨ op a x t
+
+theorem can_insert_iff (op : V → V → V → Prop) (s : Set V) (x t : V) :
+    Can op (insert x s) t ↔ Can op s t ∨ UsesNew op s x t := by
+  simp only [Can, UsesNew, Set.mem_insert_iff]
+  constructor
+  · rintro ⟨a, ha, b, hb, h⟩
+    rcases ha with rfl | ha <;> rcases hb with rfl | hb <;> aesop
+  · rintro (⟨a, ha, b, hb, h⟩ | h | ⟨a, ha, h | h⟩)
+    · exact ⟨a, Or.inr ha, b, Or.inr hb, h⟩
+    · exact ⟨x, Or.inl rfl, x, Or.inl rfl, h⟩
+    · exact ⟨x, Or.inl rfl, a, Or.inr ha, h⟩
+    · exact ⟨a, Or.inr ha, x, Or.inl rfl, h⟩
+
+/-- A target-specific operand set can exclude the target currently being explained.
+Granting x removes precisely the previously forced labels that x can produce. -/
+theorem forced_after_insert (op : V → V → V → Prop) (goals : Set V)
+    (operands : V → Set V) (x : V) :
+    {t | t ∈ goals ∧ ¬ Can op (insert x (operands t)) t} =
+      {t | t ∈ goals ∧ ¬ Can op (operands t) t} \ {t | UsesNew op (operands t) x t} := by
+  ext t
+  change (t ∈ goals ∧ ¬ Can op (insert x (operands t)) t) ↔
+    (t ∈ goals ∧ ¬ Can op (operands t) t) ∧ ¬ UsesNew op (operands t) x t
+  rw [can_insert_iff]
+  tauto
+
+#print axioms can_insert_iff
+#print axioms forced_after_insert
+
 #print axioms run_with_value
 #print axioms take_enabled_first
 #print axioms two_value_support

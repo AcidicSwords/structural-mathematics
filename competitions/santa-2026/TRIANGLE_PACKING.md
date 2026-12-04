@@ -47,3 +47,47 @@ The unrestricted lower bound across the whole corpus rises from **35,225 to 35,3
 python competitions/santa-2026/certificates/triangle_certificate.py "$PUZZLES" \
   "$RUN/pinned-rebuild.csv" "$RUN/fresh-triangle-certificate.json" --workers 3
 ~~~
+
+## Exact decisions for the last three helpers
+
+Write \(S\) for the starts, \(T\) for the targets and \(K\) for the starts together with the paid helpers already written. Close the currently available values under writes of requested targets. Each newly reached target costs one instruction in every completion and can serve as an operand for the remainder. The search branches only on new, distinct non-target integers. Any program of length \(b\) supplies at most \(b-|T\setminus S|\) such integers, even with overwrites or repeated writes. A negative persistent-storage decision therefore bounds every physical program.
+
+For a forced target set \(F\) at this prefix, let \(A(x)\) be the labels that \(x\) can produce with one other member of \(K\cup T\), or with itself. Omit the target being produced from its own possible operands. Granting a new helper \(x\) changes the forced set to \(F\setminus A(x)\). Each newly available recipe has \(x\) as an operand, which proves both inclusions in this update. Lean proves this for an arbitrary ternary operation relation and a separate operand domain for each target. [Forced-set identity](certificates/HelperExchange.lean)
+
+Write \(r_0(y)\) for the rank of the singleton graph of \(y\) on the original target vertices and the root. A non-target prefix operand \(x\) adds at most one root edge to each target \(t\) obtainable from \(x,y\). Thus the current first-hit capacity of \(y\) is at most
+\[
+R_K(y)=\min\bigl(|A(y)|,\; r_0(y)+|\{t:\text{ some added prefix operand and }y\text{ produce }t\}|\bigr).
+\]
+The initial graph uses every target vertex. The actual first-hit edges form a forest even when some of those vertices are already available. Two remaining helpers can account for at most the sum of their capacities plus the number of distinct labels produced by their pair. Every pair producing two or more different target labels belongs to the finite pair table above.
+
+**Three-helper criterion.** Fix three distinct remaining helper values \(x,y,z\). If they first produce at least three distinct forced labels on pairs of different helpers, then one of the following holds.
+
+1. A pair produces at least three target labels.
+2. A pair produces two distinct target labels, and one of its endpoints produces another label with the third helper.
+3. The three pairs form a triangle with three distinct labels.
+
+To prove exhaustiveness, assign each of three such first hits to its actual pair. Their multiplicities partition three as \(3\), \(2+1\), or \(1+1+1\). In the second case the pair table fixes two values. Solving the remaining equation for the third value gives at most six integer candidates per endpoint and target. In the last case the fractional-linear cycle test already described enumerates the triples. The checker disables this three-helper filter whenever case 1 permits a free third value or a triangle composition is the identity. The subsequent arithmetic search stays exact in both cases.
+
+Otherwise let \(R_1,R_2\) be the two largest current rank bounds. A feasible proposed next helper \(x\) obeys \(R_K(x)+R_1+R_2+2\ge |F|\), or belongs to a catalogued triple whose singleton and pair labels cover \(F\) and whose rank sum plus pair-label count reaches \(|F|\). The inequality allows the top ranks to include \(x\), which preserves the upper bound. The remaining two-helper search chooses a forced label outside \(A(x)\) when one exists. Its second helper must be a singleton partner for that label or must produce it together with \(x\). When all forced labels lie in \(A(x)\), the first still-missing target reached after the second helper supplies the analogous finite candidate list. Each candidate must actually be generatable in time. Forward target closure finally decides feasibility.
+
+The search orders available helpers by a fixed total order and assigns a helper set to the branch choosing its earliest currently available member. A skipped earlier member remains excluded below that branch. Taking any successful helper set and greedily following that order proves coverage. An unresolved branch stays unresolved in the aggregate. [Catalog construction and independent finite-state tests](certificates/helper_placements.py) · [C++20 search](certificates/helper_placements.cpp)
+
+**Official puzzle scored_0149 has unrestricted optimum 16.** The starts are 3, 12, 17 and the six targets are 1389, 1572, 1864, 3071, 4671 and 1687392 under limit 3909036. All 16 possible first-helper branches exclude nine auxiliary values or fewer. Ten auxiliaries and six first hits require at least 16 writes. The 16-instruction public program replays in 48 registers. Its value derivation, in execution order, is
+\[
+\begin{gathered}
+14=17-3,\quad 168=12\cdot14,\quad15=3+12,\quad336=168+168,\\
+351=15+336,\quad519=168+351,\quad1557=3\cdot519,\\
+1389=1557-168,\quad1572=15+1557,\quad1543=1557-14,\quad1528=1543-15,\\
+1864=336+1528,\quad3071=1528+1543,\quad4671=3\cdot1557,\\
+5022=351+4671,\qquad1687392=336\cdot5022.
+\end{gathered}
+\]
+The six-target instance has 148 finite three-helper placements. The nine-helper replay visits 1,572,775,049 canonical prefixes. On the seven-helper decision, applying the three-helper placement criterion reduced the visited prefixes from 3,739,243 to 873,843; both searches excluded a solution. The independent state-graph test covers 51,712 decisions at limits 7, 9 and 11, with 49,456 feasible. Replacing the preceding row floor of 13 by 16 raises the unrestricted portfolio floor from 35,312 to **35,315** and gives **18** rows whose physical programs attain the unrestricted bound. The credited 125,221 program portfolio supplies the upper witnesses. [Public materialization and attribution](README.md) · [Nine-helper branch receipt](certificates/helper_placements_0149.json)
+
+From this competition directory, use the hash-matched official puzzle CSV and the public 125,221 CSV. The compiler accepts standard C++20. The final command performs the branch decisions again and compares all counts and input digests.
+
+```sh
+c++ -O3 -std=c++20 certificates/helper_placements.cpp -o helper_placements
+python certificates/helper_placements.py ./helper_placements --tiny
+python certificates/helper_placements.py ./helper_placements --puzzles puzzles.csv --portfolio submission.csv --workers 4 --output fresh-0149.json --expect certificates/helper_placements_0149.json
+```
