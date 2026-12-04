@@ -474,3 +474,158 @@ This theorem is a *goal-specific* solution synthesis, stronger than just maintai
 Exactly two projected classes, `y=0` and `y=6`, are dark. Thus the full solution set is the disjoint union of **two affine 17-dimensional binary spaces**, comprising **262,144** of the **1,048,576** possible starting switch configurations. Explicit particular solutions are `x_0=0` and `x_6=6`; a shared 17-vector basis for `ker π` is computed and checked by `projection_kernel_basis`. Physical locations with the remaining six projected patterns are all excluded. No physical-state materialization is required to produce the answer or its compact solution-family certificate. The executable test also checks 48 randomized small instances against all 1,440 physical initial locations across those instances and tests sampled locations in both returned affine families.
 
 **Caution about status.** N.5 has a complete written proof and exact executable evidence. The corresponding new general Lean proof and direct integration into the previously checked context and precision theorems remain outstanding, distinct from the existing kernel-checked helper lemmas. The method is related to adjoint-state/backpropagation and standard Fourier character duality; the system-specific synthesis and certificates are the investigated composition, not an assertion that reverse-mode reasoning is new.
+
+---
+
+## 14. Source-driven discriminator discovery (DD.01–DD.06)
+
+**Status:** new research continuation. The definitions and proofs here specify the precise full-domain behavioral contract. The executable producer and independent tests are `src/discriminator_compiler.py` and `tests/verify_discriminator_compiler.py`. `research/graded_wave/DiscriminatorClosure.lean` checks the abstract finite-generator closure theorem and the finite zero-test rule against the repository's pinned Mathlib version; the Hermite arithmetic, Smith cardinalities, prime-power zero-orbit statement, and physical wave instance currently have exact reference checks, not complete Lean implementations. This is not part of the immutable historical proof ledger. The constituent observation-module, integer Hermite, Smith, and automaton-minimization tools are classical. Their source-driven composition with the modular wave translation and constructive breaker is the proposed new method, **not an established literature novelty claim**.
+
+### DD.01. The problem is a source, a legal grammar, and a receiver
+
+Fix a modulus `m≥2`, `R=Z/mZ`, a finite **column-state** module `V=R^n`, a finite alphabet `Σ`, whole-letter operators `A_a∈Mat_n(R)`, and an actual scalar receiver row `c∈R^(1×n)`. A physical chronological word `w=a₁…a_t` executes `A_(a_t)…A_(a₁)` and produces
+
+```
+f_w(v) = c A_(a_t) ... A_(a₁) v.
+```
+
+The empty word is permitted. The **complete legal detector module** is
+
+```
+D = span_R {c A_w : w∈Σ*} ⊆ (R^n)*,                 (DD1)
+K = {v∈R^n : d v=0 for every d∈D}.                 (DD2)
+```
+
+The words in (DD1) are exactly actual whole-letter continuations. A matrix letter written as a sum of signed waves **does not** thereby grant the receiver permission to select an individual summand as a separate action.
+
+**Theorem DD.01 (canonical least additive behavioral state).** For arbitrary admitted initial states `v,w∈V`,
+
+```
+f_u(v)=f_u(w) for every legal word u  ⇔  v−w∈K.     (DD3)
+```
+
+Consequently `Q=V/K`, with induced generator actions `[v]↦[A_a v]` and output `[v]↦cv`, is an exact realization. Its attained cardinality is a lower bound for *every deterministic all-future code* on this admitted carrier, whether or not that other code is linear.
+
+*Proof.* (DD3) is the definition of the span annihilator: a linear functional kills `v−w` for every word iff every linear combination of those word functionals kills the difference. If `z∈K`, then for each `d=cA_w∈D`, `d A_a z=cA_w A_a z=0` because the latter is another chronological continuation. Hence `K` is action-invariant and the quotient operators are well-defined. The quotient output is well-defined because `c∈D`. Two distinct classes yield distinct complete behaviors by (DD3); a code that merges them cannot preserve all futures. Conversely, `Q` itself is an attainable code. ∎
+
+The theorem does **not** assert that `Q` is the smallest possible number of *stored machine words*, that it is computationally cheap to discover, or that its size is minimal when the user promises a smaller initial-state set. Nor does a scalar output justify arbitrary nonlinear or post-selection tests.
+
+### DD.02. Acquisition by exact integral row-lattice closure
+
+Use integer representatives of rows modulo `m`. For a finite discovered list `d₁,…,d_t` of **actual tagged word detectors**, define the full-rank integer row lattice
+
+```
+E_t = m Z^n + Z d₁ + … + Z d_t  ⊆ Z^n.            (DD4)
+```
+
+Let `B_t` be its square row Hermite basis, so `E_t={z B_t:z∈Z^n}`. A candidate row `d` is already represented **if and only if**
+
+```
+d B_t⁻¹ ∈ Z^n.                                 (DD5)
+```
+
+Start with the receiver `c` and tag the empty word. For each tagged row `d=cA_w`, try every actual next whole-letter product `d A_a`. Retain the row and the **prepended physical action** `a::w` exactly when (DD5) fails; update the Hermite basis and continue from the new row. Stop when every retained row remains inside the lattice after every actual action.
+
+**Theorem DD.02 (termination and source-bound closure certificate).** This procedure terminates after at most `floor(n log₂m)` strictly increasing lattice steps and returns exactly the module `D` of (DD1). A verifier needs only the initial actual matrices, receiver, tagged physical witness words, their Hermite lattice basis, and the one-step closure tests. It need not trust the search strategy that proposed the tagged words.
+
+*Proof.* The initially admitted row lattice contains `mZ^n`. Each new row gives a strict enlargement of the finite subgroup `E_t/mZ^n`, so its order increases by a factor of at least two. Its order is bounded by `m^n`. This bounds strict enlargements. On termination, the accepted generator rows are actual word detectors and therefore belong to `D`, giving `E_t/mZ^n ⊆ D`. Conversely, the accepted rows and their `mZ^n`-closure form an `R`-submodule containing `c` and stable under every `A_a` by the checked one-step generators and R-linearity. Induction over words includes all `cA_w`, hence `D ⊆ E_t/mZ^n`. The two inclusions give equality. ∎
+
+This is the exact formalization target for `DiscriminatorClosure.lean`: when a finite chart is generated by actual word tags, contains the protected seed, and is stable under each whole-letter pullback, its span is the complete all-word span. The zero-observation variant then follows by testing whether the finite chart lies inside the annihilator of a proposed difference state.
+
+The code intentionally accepts only `n>0` and (for the explicit sparse-wave path) a marginal dimension at most 96. The abstract theorem is not subject to that implementation cap.
+
+### DD.03. Bidirectional reconstruction, exact state cardinality, and breakers
+
+At termination let `B` be the nonsingular integer row Hermite basis from (DD4). Because `mZ^n⊆E`, every entry of `P=m B⁻¹` is integral.
+
+**Theorem DD.03 (integer-kernel chart).** The complete observer kernel, lifted from residues to integer vectors, is
+
+```
+K_Z = {z∈Z^n : B z ∈ mZ^n} = P Z^n.             (DD6)
+```
+
+The integer column Hermite basis of `P Z^n` supplies a canonical representative of every attainable behavioral class. The exact number of such classes is
+
+```
+|Q| = |det P| = m^n / |det B|.                   (DD7)
+```
+
+All physical actions induce endomorphisms on `Z^n/PZ^n`; equivalently `P⁻¹ A_a P` has integer entries for each actual letter.
+
+*Proof.* `Bz=m t` holds precisely when `z=m B⁻¹ t=P t`; the right-hand side lies in `Z^n` because `mI` belongs to the row lattice. Thus (DD6) is an exact equality, not a numerical approximation. The quotient `Z^n/K_Z` has `|det P|` elements. Under reduction modulo `m`, its classes are exactly `R^n/K`. The invariant-kernel argument from DD.01 proves `A_a PZ^n⊆PZ^n`, which is the stated integrality condition. ∎
+
+**Theorem DD.04 (constructive completeness or a physical breaker).** Suppose someone proposes retaining only the rows of another linear code `L`. Put `E_L=mZ^n+row_Z(L)`, let `B_L` be its row Hermite basis, and put `P_L=m B_L⁻¹`. Then the proposed code is sufficient for **all lawful futures** iff `D⊆E_L/mZ^n`. If it is not sufficient, a tagged real continuation `w` and a column `P_L e_i` can be found such that
+
+```
+L P_L e_i = 0 mod m,      (c A_w) P_L e_i ≠ 0 mod m.   (DD8)
+```
+
+*Proof.* If `D⊆E_L/mZ^n`, each required detector is an `R`-linear combination of retained rows and necessarily factors through `L`. Conversely, choose a tagged row `d=cA_w` outside `E_L`. Then `d B_L⁻¹` has a nonintegral coordinate, so `d P_L = m d B_L⁻¹` has at least one coordinate not divisible by `m`. Choose that coordinate `i`. Since `B_L P_L=mI`, every retained row vanishes modulo `m` on `P_L e_i`; the chosen actual future detector does not. Thus `0` and `P_L e_i mod m` are an explicit pair of states the candidate incorrectly identifies. ∎
+
+This is a **constructive no-excuses discriminator**: a failed compression is returned with the omitted information and the legal operation that exposes it. It makes the usual kernel-inclusion criterion executable without pretending that matrix rank over a field is valid over a ring with zero divisors.
+
+### DD.05. The stronger grammar of zero/nonzero linear superposition
+
+Fix the exact additive behavior module `Q` of DD.03. If the outside receiver may test **any linear combination of the allowed future word outputs**, and read only whether that combination is zero, then the coarsest zero-only state is the orbit of `Q` under multiplication by common units of `R`.
+
+The hypothesis concerning linear combinations is indispensable. Equality of the zero flags of the individual word outputs alone can be coarser than this unit-orbit relation.
+
+For `R=Z/mZ`, every finite quotient `Q` is a finite direct sum of cyclic modules `Z/s_iZ` with `s_i|m`, where `s_i` are the nonunit Smith factors of `P`. The standard finite-principal-ideal-ring annihilator duality implies that two elements have identical zero sets against *all* `R`-linear functionals precisely when they differ by one global unit of `R`. Burnside's lemma therefore gives the exact number of zero-only states:
+
+```
+Z(Q) = (1/φ(m)) Σ_(u∈R×) ∏_i gcd(s_i,u−1).     (DD9)
+```
+
+This is an algebraic classification of **which zeroes are consequential**. A zero caused by destructive interference can distinguish two states even if no individual component vanishes. The full general converse and (DD9) have written proofs and executable finite checks, but not yet a new generic Lean proof under this branch. As in the previous null-observer research, a unit-orbit theorem for arbitrary integer vectors without a finite-ring condition would be false.
+
+### DD.06. Actual signed-wave source discovery, physical reconstruction, and a solved puzzle
+
+For `G=(F₂)^k`, let `X_h v(x)=v(x⊕h)` and `Z_a v(x)=(-1)^(a·x)v(x)`. The source inputs are *whole letters* `A_j=Σ_(w,a,h) w Z_a X_h`, not an assumed Fourier mode grammar. The receiver is one Walsh character `χ_q` modulo `m`. The following exact preprocessing is authorized:
+
+1. Combine equal signed Weyl terms, retaining exact modular coefficients; eliminate terms with coefficient zero.
+2. When `2w=0` modulo `m`, replace `wZ_a X_h` by `wX_h` because `w(-1)^(a·x)=w` for every `x`. This is an exact **phase distinction removed by precision**, not an assertion that the term itself vanishes.
+3. Obtain a GF(2) basis of the phase masks that remain. With rank `r`, form the signed marginal `u_y=Σ_(x:π(x)=y) χ_q(x)v_x`; this map is onto `R^(2^r)` on the unrestricted input domain. Every whole source letter descends to an exact `2^r×2^r` integer-modular operator (the earlier WaveCoset theorem).
+4. Run DD.02–04 on these actual descended **whole** letters. No scalar Fourier inversion or full `2^k×2^k` matrix acquisition is needed. If a candidate program removes more information than allowed, lift the returned marginal counterexample to a physical state by choosing one representative per phase fiber and applying the original receiver sign.
+
+**Worked source.** Let `m=16`, `k=20`, `q=2^19+1`, and phase masks `p₁=2`, `p₂=32`, `p₃=1024`, `p₄=32768`. Set `h=6`, `g=48`, `v=1280`, `w=40960`, and take
+
+```
+A = I   + 2 Z_p₁ X_h + 4 Z_p₂ X_g + 8 Z_p₃ X_v,
+B = X_w + 2 Z_p₁ X_g + 4 Z_p₄ X_w + 8 Z_(p₂⊕p₃) X_h.
+```
+
+`AB≠BA` modulo 16. Initially the written source mentions four independent phase directions, with a 32-bit potential full coset. Stage 2 removes the two high-grade phase distinctions at weight 8, so the exact phase subgroup rank is only three and its complete Fourier-coset state needs 20 bits. The *whole-letter* source-driven closure admits just three tagged rows, `c`, `cA`, `cB`, and verifies closure of their span under both `A` and `B`. The exact state cardinality is
+
+```
+|Q|=128=2^7,
+Q ≅ Z/16 ⊕ Z/4 ⊕ Z/2.                           (DD10)
+```
+
+These are **invariant factors of the additive quotient**, not an assertion that every arbitrary receiver or nonlinear continuation can be reconstructed. The stronger zero-test grammar allowing all linear combinations has `Z(Q)=36` distinct classes, by equation (DD9).
+
+The tempting 4-bit code retaining only the present receiver is unsound. The producer returns the actual next letter `A` and a difference between marginal states `e_0−e_7` such that
+
+```
+c(e_0−e_7)=0 mod16,
+(cA)(e_0−e_7)=4 mod16.                          (DD11)
+```
+
+This source-tagged counterexample lifts to a real difference between two sparse physical amplitude states. It is a precise failure of the proposed representation, not a missing random trial.
+
+**Signed-pair puzzle.** Fix a deterministic chronological program of 72 whole letters generated by Python `Random(2).randrange(2)` choosing between `A` and `B` at each stage. Every letter has four signed-path terms. A direct expansion therefore has `4^72` nominal terms for one source impulse, and there are `2^40` ordered pairs of initial impulses. The goal is to count exactly how many ordered pairs **interfere to a zero final scalar**. The discovered chart pulls the final receiver back to the eight phase classes, returning, in the compiler's canonical phase order,
+
+```
+(5, 13, 13, 5, 13, 5, 5, 13) mod16.                  (DD12)
+```
+
+Because `q` is independent of the three phase masks, each of those eight classes has equally many physical locations with receiver sign + and −. The four nonzero possible single-impulse amplitudes are `3,5,11,13`, each attained at exactly `2^18` physical locations. **No single source impulse has a zero consequence.** Yet an ordered pair contributes zero precisely when its two nonzero amplitudes are negatives of one another. Therefore the exact number of cancelling ordered pairs is
+
+```
+4 (2^18)^2 = 2^38 = 274,877,906,944.                (DD13)
+```
+
+The implementation checks direct sparse physical-state propagation for 60 independent large-input samples, and checks the *complete* pair count by enumeration on three small physical instances (64 locations, 4096 ordered pairs each). The independent small-ring closure oracle enumerates all future detector rows and all physical states for 126 finite systems over moduli `2,3,4,6,8`; all agree with the HNF result. The exact 20-switch count follows from the proved phase-fiber cardinalities and the pulled-back row, not from sample statistics.
+
+**Limits and next obligations.** (a) The exact HNF computation currently scales with `2^r`, even though it does not scale with `2^k`; large phase rank needs a symbolic sparse/digit-level backend. (b) The minimum is for arbitrary additive physical inputs and the specified all-word receiver. The smaller initial-impulse promise may admit further compression. (c) Candidate cost includes acquisition, exact HNF/SNF arithmetic, query execution and output decoding, not just the 7-bit cardinal. (d) The arbitrary future **zero-only** grammar must explicitly allow linear combinations of word readings before the zero test. (e) The new Lean module formalizes the closure theorem; the constructive HNF/SNF decoder and DD.09 numerical cardinality need further Lean admission. (f) Generalizing this beyond finite linear modules requires a new mathematical relation grammar with separately checked operations, not an assertion that every exponential or NP-hard problem must compress.
+
+**Literature positioning.** The detector-orbit closure is classical system observability and weighted-automata/Hankel realization, including systems over finite rings; finite-ring row representations are studied by Kuijper, Pinto and Polderman (2007), *The predictable degree property and row reducedness for systems over a finite ring*. The physical wave conjugation is the classical finite Weyl algebra; the modular image is a finite-module Smith/Hermite question. This chapter's proposed method connects these specific ingredients with the earlier conditional-boundary proof obligations, signed-wave minimal quotient, actual whole-letter generator acquisition and reconstructive breakers. Neither the components nor publication-level priority have been established as novel. See the root source dependencies and the independent test transcript before adopting any new theorem claim.
