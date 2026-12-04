@@ -14,6 +14,8 @@ Fix a set $S$ of admissible inputs, a family of allowed future experiments, and 
 
 The downstream geometry, compiler and external applications use particular choices of $S$, experiments and cost. The tables below give their own outstanding implications. A bound on the number of tests gives an algorithmic saving only for operations the corresponding interface actually performs.
 
+**Experimental observation continuation (not yet Lean-checked).** [Graded matrix waves](math/CONDITIONAL_WAVES.md) combines the existing CO contextual quotient, RR/OC operator observation and CB modular boundaries. It proves on paper and tests an exact `Z/(2^b)` quotient of all Walsh responses using only bounded-order presence moments, closed under noncommuting signed shifts. The 2^20-state, 72-stage executable witness and a dense-but-Walsh-invisible operator distinguish mathematical sufficiency from actual matrix equality. The new results are **research candidates** outside the checked theorem index; do not cite them as formally admitted until Lean replay is added.
+
 ## Contribution and competition priorities
 
 Select a result by the observation it must preserve and the external decision it enables. Start with the exact input domain and verifier, prove the implication needed by the implementation, then test it on the same input against a reference. Report the cost model, the strongest measured comparison and any claim still open. An external acceptance or leaderboard score requires its own record.
