@@ -7,7 +7,7 @@ from itertools import combinations, permutations, product
 from math import comb, gcd
 from pathlib import Path
 
-from sympy import Matrix, diag
+from sympy import Matrix, diag, eye, ones, zeros
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -27,7 +27,14 @@ def gram_support(source):
     F, T = Matrix(source["site_features"]), Matrix(source["target_columns"])
     # The stored fixture has full row rank and includes its count row.
     assert F.rank() == F.rows and all(x == 1 for x in F.row(0))
-    a = F.T * (F * F.T).inv() * T
+    W = (F * F.T).inv() * T
+    a = F.T * W
+    # The same normal lift has a certificate for a redundant feature.
+    extended_F = F.col_join(F.row(1))
+    extended_T = T.col_join(T.row(1))
+    extended_W = W.col_join(zeros(1, T.cols))
+    assert extended_F.rank() < extended_F.rows
+    assert extended_F.T * extended_W == a and extended_F * a == extended_T
     S = diag(*T.row(0)) - a.T * a
     directions = S.nullspace()
     signature = [tuple(v[j] for v in directions) for j in range(T.cols)]
@@ -41,8 +48,41 @@ def gram_support(source):
     assert all(S[i, i] == Q(2, 3) for i in range(T.cols))
     crossed = sum(p[0] % 3 == p[3] % 3 for p in lawful)
     assert crossed == 12 and len(lawful) == 36
-    return masks, {"gram_rank": S.rank(), "masks": masks, "permutations_checked": 720,
+    return masks, {"redundant_normal_lift": True, "gram_rank": S.rank(), "masks": masks, "permutations_checked": 720,
                    "uncoupled_count": len(lawful), "crossing_equality_count": crossed}
+
+
+def check_categorical_moments():
+    # A distinct oracle reads each row as a label. Check the full Gram
+    # and the two scalar observations independently on a rational grid.
+    row, col = ones(1, 2), ones(2, 1)
+    tested = realized = 0
+    for entries in product((0, Q(1, 2), 1), repeat=4):
+        if sum(entries) != 2:
+            continue
+        X = Matrix(2, 2, entries)
+        c = row * X
+        G = X.T * X
+        labeled = all(list(X.row(i)) in ([0, 1], [1, 0]) for i in range(2))
+        assert labeled == (G == diag(*c)) == (G.trace() == 2 and (row * G * col)[0] == 2)
+        tested += 1
+        realized += labeled
+
+    signed = 2 * ones(3) / 3 - eye(3)
+    assert ones(1, 3) * signed == ones(1, 3) and signed.T * signed == eye(3)
+    assert signed[0, 0] == -Q(1, 3)
+    missing_site = Matrix([1, 0])
+    assert ones(1, 2) * missing_site == missing_site.T * missing_site == ones(1)
+    assert missing_site.row(1) == zeros(1)
+    # Dropping either scalar reading admits a different false positive.
+    bunched = Matrix([[1, 1], [0, 0]])
+    diffuse = ones(2) / 2
+    gram = bunched.T * bunched
+    assert gram.trace() == 2 and (row * gram * col)[0] == 4
+    gram = diffuse.T * diffuse
+    assert gram.trace() == 1 and (row * gram * col)[0] == 2
+    return {"mass_two_grid_cases": tested, "labeled_grid_cases": realized,
+            "signed_diagonal": str(signed[0, 0]), "missing_site_row_sum": 0}
 
 
 def dirac(i, n):
@@ -154,6 +194,54 @@ def check_ordered_cores():
             "individually_pinned_halfplanes": 8}
 
 
+def check_implicit_sources(length):
+    # For each terminal bit, store the best score of a legal prefix
+    # ending in that bit, and a predecessor attaining that score.
+    assert length >= 2 and length % 2 == 0
+    rows, assignments = [], []
+    evaluations = 0
+    for sign in (-1, 1):
+        scores = [0, sign]
+        parents = []
+        for _ in range(1, length):
+            best, previous = [], []
+            for bit in (0, 1):
+                candidates = []
+                for left in ((0,) if bit else (0, 1)):
+                    candidates.append((scores[left] + sign * bit, left))
+                    evaluations += 1
+                value, parent = max(candidates)
+                best.append(value)
+                previous.append(parent)
+            scores = best
+            parents.append(previous)
+        word = [max((0, 1), key=scores.__getitem__)]
+        for previous in reversed(parents):
+            word.append(previous[word[-1]])
+        word.reverse()
+        assert all(a + b <= 1 for a, b in zip(word, word[1:]))
+        assert scores[word[-1]] == sign * sum(word)
+        rate = Q(sum(word), length)
+        rows.append((1 - rate, rate))
+        assignments.append("".join(map(str, word)))
+
+    # Pair adjacent positions: at most one bit per pair can be set.
+    # Both endpoint witnesses attain these universal bounds.
+    assert rows == [(1, 0), (Q(1, 2), Q(1, 2))]
+    menu = [(1, 0), (0, 1)]
+    receipt = acquire_center(rows, menu)
+    assert check_center(rows, menu, receipt) == Q(1, 4) and receipt.center == (Q(3, 4), Q(1, 4))
+    # Independent exact count of legal words, by placing k separated ones.
+    total = sum(comb(length - k + 1, k) for k in range(length // 2 + 1))
+    prev, curr = 1, 2
+    for _ in range(2, length + 1):
+        prev, curr = curr, prev + curr
+    assert total == curr and evaluations == 6 * (length - 1)
+    return {"sites": length, "admissible_sources": total, "initial_scores": 4,
+            "legal_transition_evaluations": evaluations, "attaining_assignments": assignments,
+            "center_probability_one": str(receipt.center[1]), "radius": str(receipt.radius)}
+
+
 def run_word(edges, terminal, steps, modulus=None):
     values = terminal
     terms = 0
@@ -214,7 +302,8 @@ def check_counting(source, masks):
 def main():
     source = json.loads((ROOT / "examples/conditional_boundary.json").read_text(encoding="utf-8"))
     masks, gram = gram_support(source)
-    print(json.dumps({"support": gram, "centers": check_games(source, masks), "cores": check_ordered_cores(),
+    print(json.dumps({"categorical": check_categorical_moments(), "support": gram, "centers": check_games(source, masks), "cores": check_ordered_cores(),
+                      "implicit_sources": check_implicit_sources(source["nonadjacent_path_sites"]),
                       "counting": check_counting(source, masks)}, indent=2))
 
 

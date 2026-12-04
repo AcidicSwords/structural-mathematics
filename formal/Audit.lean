@@ -1870,6 +1870,10 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #print axioms SpectralCertificates.ConditionalBoundary.zero_signature
 #check SpectralCertificates.ConditionalBoundary.categorical_terminal
 #print axioms SpectralCertificates.ConditionalBoundary.categorical_terminal
+#check SpectralCertificates.ConditionalBoundary.categorical_gram_iff
+#print axioms SpectralCertificates.ConditionalBoundary.categorical_gram_iff
+#check SpectralCertificates.ConditionalBoundary.affine_frame_iff
+#print axioms SpectralCertificates.ConditionalBoundary.affine_frame_iff
 #check SpectralCertificates.ConditionalBoundary.mixed_bound
 #print axioms SpectralCertificates.ConditionalBoundary.mixed_bound
 #check SpectralCertificates.ConditionalBoundary.centerCell_convex

@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 13, for 98 indexed records. The active project has 927 named Lean theorems mapped to 61 records. A fresh Lean environment rechecked 4795 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 13, for 98 indexed records. The active project has 929 named Lean theorems mapped to 61 records. A fresh Lean environment rechecked 4798 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-40 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+41 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -724,21 +724,21 @@ Checked proofs include [derivation_transport](../formal/SpectralCertificates/Res
 
 **Principal statement checked.** Exact weighted descent, attained factorization and composition are checked for the supplied finite matrix interfaces. Semiring factor compilation, graded cost and the general determinant application are derived in the manuscript.
 
-[Written statement and proof, lines 14–46](../math/CONDITIONAL_BOUNDARY.md?plain=1#L14-L46)
+[Written statement and proof, lines 15–47](../math/CONDITIONAL_BOUNDARY.md?plain=1#L15-L47)
 Registered prerequisites include CO.01.
 Checked proofs include [glue](../formal/SpectralCertificates/ConditionalBoundary.lean#L33) · [unique_response_iff](../formal/SpectralCertificates/ConditionalBoundary.lean#L48) · [response_factor](../formal/SpectralCertificates/ConditionalBoundary.lean#L71).
 
 ### CB.02 · From conserved slack to supported states
 
-**Partial.** Zero slack, the real Gram identity, the rowwise zero signature and the terminal Boolean-entry theorem are checked. The affine lift via pseudoinverse, frame existence, covariance identity and discrete support realization are written results. The six-site instance is checked independently.
+**Principal statement checked.** Zero slack, the Gram identity, zero signatures, categorical reconstruction from first and second moments, and the affine-frame equivalence for a supplied normal lift are checked. The manuscript establishes how to find the lift, the rank criterion for unrestricted real frames, the covariance identity and signature bounds. The six-site support, a redundant lift and boundary cases have independent exact replay.
 
-[Written statement and proof, lines 47–79](../math/CONDITIONAL_BOUNDARY.md?plain=1#L47-L79)
-Checked proofs include [zero_budget](../formal/SpectralCertificates/ConditionalBoundary.lean#L94) · [gram_budget](../formal/SpectralCertificates/ConditionalBoundary.lean#L100) · [zero_signature](../formal/SpectralCertificates/ConditionalBoundary.lean#L112) · [categorical_terminal](../formal/SpectralCertificates/ConditionalBoundary.lean#L127).
+[Written statement and proof, lines 48–96](../math/CONDITIONAL_BOUNDARY.md?plain=1#L48-L96)
+Checked proofs include [categorical_gram_iff](../formal/SpectralCertificates/ConditionalBoundary.lean#L157) · [affine_frame_iff](../formal/SpectralCertificates/ConditionalBoundary.lean#L227).
 
 ### CB.03 · A fixed obstruction for every tolerance
 
-**Principal statement checked.** The fixed subset for all grades, the heterogeneous simultaneous bound, the detector specialization, singleton pin obstruction and the strict finite-game primal/dual alternative are checked. The rational optimal basis and thinning algorithm have a written correctness proof and exact finite replay. Oracle acquisition on an implicit discrete block is open.
+**Principal statement checked.** The fixed subset for all grades, the heterogeneous simultaneous bound, the detector specialization, singleton pin obstruction and the strict finite-game primal/dual alternative are checked. The rational basis and thinning algorithm and bounded-width attainment for local scores have written proofs and exact finite examples. Efficient attainment for general normalized marginal scores remains open.
 
-[Written statement and proof, lines 80–155](../math/CONDITIONAL_BOUNDARY.md?plain=1#L80-L155)
+[Written statement and proof, lines 97–180](../math/CONDITIONAL_BOUNDARY.md?plain=1#L97-L180)
 Registered prerequisites include CB.01, CB.02.
-Checked proofs include [uniform_core](../formal/SpectralCertificates/ConditionalBoundary.lean#L237) · [detector_core](../formal/SpectralCertificates/ConditionalBoundary.lean#L266) · [simultaneous_core](../formal/SpectralCertificates/ConditionalBoundary.lean#L297) · [game_alternative](../formal/SpectralCertificates/ConditionalBoundary.lean#L325).
+Checked proofs include [uniform_core](../formal/SpectralCertificates/ConditionalBoundary.lean#L343) · [detector_core](../formal/SpectralCertificates/ConditionalBoundary.lean#L372) · [simultaneous_core](../formal/SpectralCertificates/ConditionalBoundary.lean#L403) · [game_alternative](../formal/SpectralCertificates/ConditionalBoundary.lean#L431).

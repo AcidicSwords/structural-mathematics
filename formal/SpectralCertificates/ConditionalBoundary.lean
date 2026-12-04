@@ -148,6 +148,112 @@ theorem categorical_terminal (X : Matrix I J ℝ) (pos : ∀ i j, 0 ≤ X i j)
 
 end Budgets
 
+section Categorical
+
+variable [Fintype I] [Fintype J] [DecidableEq J]
+
+/-- First moments and the full categorical Gram recover the row sums.
+The compatibility equation for row sums need not be supplied. -/
+theorem categorical_gram_iff (X : Matrix I J ℝ) (c : J → ℝ)
+    (count : ∀ j, ∑ i, X i j = c j) (total : ∑ j, c j = Fintype.card I) :
+    (∃ lab : I → J, X = pin ℝ lab) ↔
+      (∀ i j, 0 ≤ X i j) ∧ X.transpose * X = Matrix.diagonal c := by
+  classical
+  constructor
+  · rintro ⟨lab, rfl⟩
+    constructor
+    · intro i j
+      simp only [pin]
+      split <;> norm_num
+    · ext j k
+      by_cases h : j = k
+      · subst k
+        rw [Matrix.diagonal_apply_eq, Matrix.mul_apply, ← count j]
+        apply Finset.sum_congr rfl
+        intro i _
+        by_cases hij : lab i = j <;> simp [pin, hij]
+      · simp only [Matrix.mul_apply, Matrix.transpose_apply, pin, Matrix.diagonal_apply_ne _ h]
+        apply Finset.sum_eq_zero
+        intro i _
+        by_cases a : lab i = j
+        · simp [a, h]
+        · simp [a]
+  · rintro ⟨pos, gram⟩
+    let ones : J → ℝ := fun _ => 1
+    let y := X.mulVec ones
+    have sy : ∑ i, y i = (Fintype.card I : ℝ) := by
+      simp only [y, Matrix.mulVec, dotProduct, ones, mul_one]
+      rw [Finset.sum_comm]
+      simpa only [count] using total
+    have ey : ∑ i, (y i)^2 = (Fintype.card I : ℝ) := by
+      calc
+        ∑ i, (y i)^2 = dotProduct ones ((X.transpose * X).mulVec ones) := by
+          rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
+          simp only [y, pow_two, dotProduct]
+        _ = _ := by simpa [gram, ones, dotProduct, Matrix.mulVec_diagonal] using total
+    have variance : ∑ i, (y i - 1)^2 = 0 := by
+      have expand (u : ℝ) : (u - 1)^2 = u^2 - 2*u + 1 := by ring
+      simp_rw [expand, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ey, sy]
+      simp
+      ring
+    have each := (zero_budget _ (fun i => sq_nonneg (y i - 1))).mp variance
+    have rows (i : I) : ∑ j, X i j = 1 := by
+      have hi : y i - 1 = 0 := pow_eq_zero (each i)
+      simpa only [y, ones, Matrix.mulVec, dotProduct, mul_one] using sub_eq_zero.mp hi
+    have squares : ∑ i, ∑ j, (X i j)^2 = Fintype.card I := by
+      rw [Finset.sum_comm, ← total]
+      apply Finset.sum_congr rfl
+      intro j _
+      have entry := congrArg (fun Z : Matrix J J ℝ => Z j j) gram
+      simpa [Matrix.mul_apply, pow_two] using entry
+    have binary := categorical_terminal X pos rows squares
+    have exists_one (i : I) : ∃ j, X i j = 1 := by
+      by_contra no
+      have zero (j : J) := (binary i j).resolve_right (fun hj => no ⟨j, hj⟩)
+      simpa [zero] using rows i
+    choose lab present using exists_one
+    refine ⟨lab, ?_⟩
+    ext i j
+    by_cases eq : lab i = j
+    · simpa [pin, ← eq] using present i
+    · have rest := Finset.sum_erase_add (s := Finset.univ) (f := X i) (Finset.mem_univ (lab i))
+      rw [present, rows] at rest
+      have zsum : ∑ k ∈ Finset.univ.erase (lab i), X i k = 0 := by linarith
+      have hz := (Finset.sum_eq_zero_iff_of_nonneg (fun k _ => pos i k)).mp zsum
+      simpa [pin, eq] using hz j (Finset.mem_erase.mpr ⟨Ne.symm eq, Finset.mem_univ _⟩)
+
+/-- A normal affine lift certified by a row-space factor gives an exact
+frame characterization, even with redundant equations. -/
+theorem affine_frame_iff [Fintype K] (F : Matrix K I ℝ) (T : Matrix K J ℝ)
+    (W : Matrix K J ℝ) (a X : Matrix I J ℝ) (c : J → ℝ) (k : K)
+    (normal : a = F.transpose * W) (lift : F * a = T)
+    (ones : ∀ i, F k i = 1) (counts : ∀ j, T k j = c j)
+    (total : ∑ j, c j = Fintype.card I) :
+    (F * X = T ∧ ∃ lab : I → J, X = pin ℝ lab) ↔
+      F * (X - a) = 0 ∧ (∀ i j, 0 ≤ X i j) ∧
+      (X - a).transpose * (X - a) = Matrix.diagonal c - a.transpose * a := by
+  have hidden : F * (X - a) = 0 ↔ F * X = T := by rw [Matrix.mul_sub, lift, sub_eq_zero]
+  have count (hx : F * X = T) (j : J) : ∑ i, X i j = c j := by
+    have h := congrArg (fun Z : Matrix K J ℝ => Z k j) hx
+    simpa [Matrix.mul_apply, ones, counts] using h
+  have energy (hK : F * (X - a) = 0) :
+      (X - a).transpose * (X - a) = X.transpose * X - a.transpose * a := by
+    have cross : a.transpose * (X - a) = 0 := by
+      conv_lhs => lhs; rw [normal]
+      rw [Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.mul_assoc, hK, Matrix.mul_zero]
+    apply gram_budget a (X-a) _ cross
+    have split : a + (X - a) = X := by abel
+    rw [split]
+  constructor
+  · rintro ⟨hx, lab⟩
+    obtain ⟨nonneg, gram⟩ := (categorical_gram_iff X c (count hx) total).mp lab
+    exact ⟨hidden.mpr hx, nonneg, (energy (hidden.mpr hx)).trans (by rw [gram])⟩
+  · rintro ⟨hK, nonneg, budget⟩
+    have gram := sub_left_inj.mp ((energy hK).symm.trans budget)
+    exact ⟨hidden.mp hK, (categorical_gram_iff X c (count (hidden.mp hK)) total).mpr ⟨nonneg, gram⟩⟩
+
+end Categorical
+
 section Robust
 
 variable [Fintype I] [Fintype B]

@@ -31,7 +31,7 @@ the trajectory branch; neither a merge nor a Kaggle submission is part of it.
 
 ## Current work
 
-The `research/conditional-boundary` branch extends the observation theory with semiring gluing, categorical Gram support and a sharp source-subset bound for all ordered tolerances. Ordinarily adding a new constraint requires the feasible-center set. With a fixed primal/dual certificate an appended row needs only its upper tests checked. The next acquisition problem is to return an attaining discrete row directly from a private factor block. [Theory and priority review](../math/CONDITIONAL_BOUNDARY.md) · [Exact replay](../tests/verify_conditional_boundary.py)
+The `research/conditional-boundary` branch extends the observation theory with semiring gluing, categorical Gram support and a sharp source-subset bound for all ordered tolerances. Ordinarily adding a new constraint requires the feasible-center set. With a fixed primal/dual certificate an appended row needs only its upper tests checked. Local detector scores on a supplied tree decomposition return attaining discrete rows by max-sum elimination. Efficient attainment for general normalized marginal scores remains open. [Theory and priority review](../math/CONDITIONAL_BOUNDARY.md) · [Exact replay](../tests/verify_conditional_boundary.py)
 
 | Area | Established | First open step |
 | --- | --- | --- |

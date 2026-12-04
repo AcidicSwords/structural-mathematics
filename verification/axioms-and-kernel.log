@@ -7344,6 +7344,21 @@ SpectralCertificates.ConditionalBoundary.categorical_terminal.{u_2, u_3} {I : Ty
 'SpectralCertificates.ConditionalBoundary.categorical_terminal' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+SpectralCertificates.ConditionalBoundary.categorical_gram_iff.{u_2, u_3} {I : Type u_2} {J : Type u_3} [Fintype I]
+  [Fintype J] [DecidableEq J] (X : Matrix I J ℝ) (c : J → ℝ) (count : ∀ (j : J), ∑ i, X i j = c j)
+  (total : ∑ j, c j = ↑(Fintype.card I)) :
+  (∃ lab, X = SpectralCertificates.ConditionalBoundary.pin ℝ lab) ↔
+    (∀ (i : I) (j : J), 0 ≤ X i j) ∧ X.transpose * X = Matrix.diagonal c
+'SpectralCertificates.ConditionalBoundary.categorical_gram_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ConditionalBoundary.affine_frame_iff.{u_2, u_3, u_4} {I : Type u_2} {J : Type u_3} {K : Type u_4}
+  [Fintype I] [Fintype J] [DecidableEq J] [Fintype K] (F : Matrix K I ℝ) (T W : Matrix K J ℝ) (a X : Matrix I J ℝ)
+  (c : J → ℝ) (k : K) (normal : a = F.transpose * W) (lift : F * a = T) (ones : ∀ (i : I), F k i = 1)
+  (counts : ∀ (j : J), T k j = c j) (total : ∑ j, c j = ↑(Fintype.card I)) :
+  (F * X = T ∧ ∃ lab, X = SpectralCertificates.ConditionalBoundary.pin ℝ lab) ↔
+    F * (X - a) = 0 ∧ (∀ (i : I) (j : J), 0 ≤ X i j) ∧ (X - a).transpose * (X - a) = Matrix.diagonal c - a.transpose * a
+'SpectralCertificates.ConditionalBoundary.affine_frame_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 SpectralCertificates.ConditionalBoundary.mixed_bound.{u_2, u_6} {I : Type u_2} {B : Type u_6} [Fintype I] [Fintype B]
   (G : I → B → ℝ) (w : I → ℝ) (q : B → ℝ) (hw : ∀ (i : I), 0 ≤ w i) (sw : ∑ i, w i = 1) (hq : ∀ (b : B), 0 ≤ q b)
   (sq : ∑ b, q b = 1) (lo hi : ℝ) (cols : ∀ (b : B), lo ≤ ∑ i, w i * G i b) (rows : ∀ (i : I), ∑ b, q b * G i b ≤ hi) :
@@ -7401,7 +7416,7 @@ SpectralCertificates.ConditionalBoundary.propagate.{u_2} {I : Type u_2} [Fintype
 SpectralCertificates.ConditionalBoundary.integer_identity (x y m : ℤ) (multiple : m ∣ x - y)
   (size : (x - y).natAbs < m.natAbs) : x = y
 'SpectralCertificates.ConditionalBoundary.integer_identity' depends on axioms: [propext]
-Kernel replay passed for 4795 project declarations over the pinned Mathlib.
+Kernel replay passed for 4798 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.BoundedOrbitLattice.termO._@.SpectralCertificates.BoundedOrbitLattice._hyg.51 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.1971 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.2861 []
@@ -9202,6 +9217,13 @@ project-deps SpectralCertificates.Compression.spanProduct_span [SpectralCertific
  SpectralCertificates.Compression.spanProduct_eq_map₂]
 project-deps SpectralCertificates.Compression.spanProduct_square [SpectralCertificates.Compression.spanProduct]
 project-deps SpectralCertificates.Compression.wordReturn [SpectralCertificates.Compression.wordReturn.match_1]
+project-deps SpectralCertificates.ConditionalBoundary.affine_frame_iff [SpectralCertificates.ConditionalBoundary.categorical_gram_iff,
+ SpectralCertificates.ConditionalBoundary.gram_budget,
+ SpectralCertificates.ConditionalBoundary.pin]
+project-deps SpectralCertificates.ConditionalBoundary.categorical_gram_iff [SpectralCertificates.ConditionalBoundary.categorical_terminal,
+ SpectralCertificates.ConditionalBoundary.pin,
+ SpectralCertificates.ConditionalBoundary.zero_budget,
+ SpectralCertificates.ConditionalBoundary.categorical_gram_iff._proof_1]
 project-deps SpectralCertificates.ConditionalBoundary.categorical_terminal [SpectralCertificates.ConditionalBoundary.zero_budget]
 project-deps SpectralCertificates.ConditionalBoundary.centerCell []
 project-deps SpectralCertificates.ConditionalBoundary.centerCell_convex [SpectralCertificates.ConditionalBoundary.centerCell]
@@ -21884,6 +21906,7 @@ project-deps SpectralCertificates.Compression.wordReturn._sunfold [SpectralCerti
 project-deps SpectralCertificates.Compression.wordReturn.eq_1 [SpectralCertificates.Compression.wordReturn]
 project-deps SpectralCertificates.Compression.wordReturn.eq_2 [SpectralCertificates.Compression.wordReturn]
 project-deps SpectralCertificates.Compression.wordReturn.match_1 []
+project-deps SpectralCertificates.ConditionalBoundary.categorical_gram_iff._proof_1 []
 project-deps SpectralCertificates.ConditionalBoundary.facet_pin._proof_1 []
 project-deps SpectralCertificates.ConditionalBoundary.game_alternative._proof_1 []
 project-deps SpectralCertificates.ConditionalBoundary.pin.eq_1 [SpectralCertificates.ConditionalBoundary.pin]

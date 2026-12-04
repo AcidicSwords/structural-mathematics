@@ -825,7 +825,7 @@
         "tests/verify_conditional_boundary.py",
         "evidence/conditional_boundary.json"
       ],
-      "boundaries": "Real convex centers and a specified menu. The global affine-frame parametrization, complexity accounting, rational basis search and dual thinning are proved in the manuscript or checked on exact inputs as individually indicated."
+      "boundaries": "The affine iff consumes an explicit normal lift. Construction of the lift, the unrestricted real-frame rank criterion, complexity accounting, rational basis search and dual thinning are proved in the manuscript or checked on exact inputs as individually indicated."
     }
   },
   "theorems": {
@@ -7596,6 +7596,20 @@
         "CB.01"
       ],
       "statement": "An integer divisibility witness for the response difference and a strict bound by the modulus in natural absolute value force equality of the two responses."
+    },
+    "SpectralCertificates.ConditionalBoundary.categorical_gram_iff": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.02"
+      ],
+      "statement": "For finite real columns whose prescribed first moments sum to the number of sites, a matrix is the encoding of a labeling iff it is entrywise nonnegative and its Gram matrix is diagonal with those first moments."
+    },
+    "SpectralCertificates.ConditionalBoundary.affine_frame_iff": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.02"
+      ],
+      "statement": "Given a feasible normal lift certified as a transpose multiple, a count row, and total count equal to the number of sites, a real matrix is a categorical solution of the affine equations iff its residual is in the kernel, its entries are nonnegative and its residual Gram equals the prescribed slack."
     }
   }
 }
