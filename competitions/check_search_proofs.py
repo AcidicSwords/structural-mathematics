@@ -7,8 +7,13 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 SOURCES = [
     HERE / "santa-2026/certificates/HelperExchange.lean",
+    HERE / "santa-2026/certificates/CutInterfaces.lean",
     HERE
     / "google-verifiable-quantum-circuit-compilation/dqi_research/GaugeProfile.lean",
+    HERE
+    / "google-verifiable-quantum-circuit-compilation/chemistry_research/NormalizationFloor.lean",
+    HERE
+    / "google-verifiable-quantum-circuit-compilation/inverse_research/RootClosure.lean",
 ]
 AUDIT = """
 open Lean in
@@ -17,17 +22,25 @@ run_cmd
   let mut project : Std.HashMap Name ConstantInfo := {}
   for (name, info) in (← getEnv).constants.toList do
     if (`SantaCompetition.HelperExchange).isPrefixOf name ||
-        (`QuantumCompetition.GaugeProfile).isPrefixOf name then
+        (`SantaCompetition.CutInterfaces).isPrefixOf name ||
+        (`QuantumCompetition.GaugeProfile).isPrefixOf name ||
+        (`QuantumCompetition.NormalizationFloor).isPrefixOf name ||
+        (`QuantumCompetition.RootClosure).isPrefixOf name then
       unless info.isUnsafe || info.isPartial do
         for ax in (← collectAxioms name) do
           unless allowed.contains ax do throwError "{name} depends on {ax}"
         project := project.insert name info
   unless project.contains `SantaCompetition.HelperExchange.two_value_support &&
+      project.contains `SantaCompetition.CutInterfaces.least_optimum_nested &&
       project.contains `SantaCompetition.HelperExchange.live_write_lower_bound &&
       project.contains `QuantumCompetition.GaugeProfile.exists_large_of_sum &&
       project.contains `QuantumCompetition.GaugeProfile.quadratic_roots &&
       project.contains `QuantumCompetition.GaugeProfile.splice_optimum &&
-      project.contains `QuantumCompetition.GaugeProfile.earliest_pair_count do
+      project.contains `QuantumCompetition.GaugeProfile.earliest_pair_count &&
+      project.contains `QuantumCompetition.NormalizationFloor.column_bound &&
+      project.contains `QuantumCompetition.NormalizationFloor.factor_floor &&
+      project.contains `QuantumCompetition.NormalizationFloor.strict_radicand_floor &&
+      project.contains `QuantumCompetition.RootClosure.reach_iff_all_closed do
     throwError "missing expected declarations"
   let base ← importModules #[{ module := `Mathlib }] {}
   let checked ← Environment.replay project base

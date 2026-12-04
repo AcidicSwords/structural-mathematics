@@ -1,5 +1,173 @@
 # FeMoCo factorization and resource experiments
 
+## The paper's XOR oracle on every target register
+
+Equation (72) specifies the action on $|a,z\rangle$ for arbitrary target
+words $z$. The host exercises two target words per address in each window,
+one from each traversal. On the previous full-merit portfolio, its public
+chemistry loaders passed that test on all 78,016 shots. Fourteen of the 15
+violate Equation (72) outside those contexts. At address 3, the first two
+packed word batches are 29,565,550,140 and 8,080,507,358. Their XOR is
+30,125,375,458. The second loader, applied to zero, actually gives
+31,883,212,896. This was reproduced on the organizer's native simulator
+with 64 shots. [Organizer paper, §III.C, Eq. (72)](https://arxiv.org/abs/2610.23832) · [Results and component hashes](total_xor_replay.json)
+
+The replacement has the **same 15 word tables on the original traversal**
+and implements the XOR for **all $2^{35}$ initial target words on all 1,219
+valid addresses**. This includes the phase for every possible measurement
+transcript and zero workspace at exit. The checker represents each wire as
+a square-free polynomial in the 35 arbitrary bits, with one binary truth
+column over the addresses per coefficient. AND multiplies polynomials in
+the Boolean ring. Each X-basis reset contributes its erased value to the
+phase exponent for its outcome bit. The checker verifies that every such
+coefficient cancels before reuse of the outcome bit or circuit exit.
+Equality on all those basis states with the same zero phase extends to
+their superpositions by linearity. The measured circuit retains Aaron
+Flouro's loader structure and Goodpjw2008's published chemistry weights.
+[Independent symbolic checker and native counterexample](check_total_xor.py) · [Input credits](AARON_BUNDLE.md)
+
+| Compiled chemistry component | Eq. (72) windows passing | Static ANGLE gates per pass | Fresh organizer component cost |
+|---|---:|---:|---:|
+| Earlier full-merit source | 1 / 15 | 3,225 | 244,296,642.64 |
+| Rebuilt from the delta tables using banked lookups | 15 / 15 | 4,752 | 302,258,260.62 |
+| Rebuilt using changes of affine coordinates | 15 / 15 | **3,694** | **261,643,055.73** |
+
+All three components passed the organizer's full shot check on the same
+local salt. The final component uses 405 qubits, with at most 128 in any
+loader. Its mean whole-component gate cost is 13,785.9832. The static
+single-pass count includes phase corrections that execute only on the
+corresponding measurement outcome. A fresh Linux build reproduced all
+16 final component members exactly.
+
+**How to recover the missing controls.** The five parities between bit
+planes 5 and 6 in the five streamed words are the following functions of
+address on the traversed inputs:
+
+$$g=(a_0a_1,a_0a_2,a_1a_2,a_0a_3,a_1a_3).$$
+
+For arbitrary target data those five parity wires must preserve their
+unknown contents. Follow the source CNOT and X operations as an invertible
+affine change of coordinates. The inverse linear map gives the update
+direction for each source nonlinear gate. Every such direction vanishes
+on the five hidden coordinates and the four low address coordinates.
+The compiler checks that property at each gate and checks restoration of
+the protected coordinates in the final affine map.
+
+Encode the available coordinates $u$ physically as $u+Tg$. A desired
+parity $p u + b g$ can be read as $p(u+Tg)$ precisely when $pT=b$;
+the implementation fixes the four low address rows of $T$ to zero. Thus a
+block of controls shares one encoding exactly when its linear equations
+are consistent. Changing one column of $T$ on any number of wires costs
+one CCX. Use CNOTs from a chosen destination to the others, add the
+monomial to that destination and reverse the CNOTs. The common increment
+has been broadcast. An exceptional product of three raw address bits uses
+a restored dirty bit for the update or one conditional CCZ for a phase.
+
+Within the fixed gate order and these individual column changes, choose
+the longest feasible consecutive interval for each of the five binary
+systems. Feasibility passes to every subinterval, so extending the first
+interval to its latest feasible endpoint cannot increase the number needed
+for the remaining suffix. Induction gives the minimum number of intervals.
+The initial encoding is zero and the final change can be absorbed into
+the output coordinate map. This schedule argument charges separate column
+changes and fixes the treatment of the exceptional cubic gates. The
+unrestricted multiplicative complexity of these word tables is open.
+[Compiler](total_xor_frame.py) · [Builder](build_total_xor.py)
+
+With NumPy and the organizer's Linux Kickmix and verifier packages on the
+Python path, run these from this directory. Use a fresh component output
+path. The independent banked construction uses the builder's `--banked`
+option.
+
+```sh
+python build_total_xor.py "$FULL_MERIT_ZIP" "$RUN/dfthcsos"
+python check_total_xor.py "$FULL_MERIT_ZIP" "$RUN/dfthcsos"
+python "$DATA/verifiers/dfthcsos/verify.py" "$RUN/dfthcsos" --salt structural-mathematics-local-replay-2026-12-02
+```
+
+## A normalization floor for every admissible factorization
+
+The organizer fixes the symmetry shift and the system constant
+$c=E_{\rm upper}-E_{\rm core}+\eta\beta_1=-559.1324731485\ldots$.
+Let $g$ be the SOS gap and $e_j$ the signed eigenvalues of the decoded one-body matrix.
+For each square column, write $o_k$ for its native offset and
+$m_k=|o_k+\sum_b w_{bk}|+\sum_b|w_{bk}|$ for its charged mass. The triangle
+inequality gives $m_k\ge |o_k|$. Subtracting the organizer's gap formula
+from twice its LCU normalization gives the exact identity
+
+$$2\Lambda-g=-c+2\sum_j\max(e_j,0)+\tfrac12\sum_k(m_k^2-o_k^2).$$
+
+Both sums are nonnegative. Since $g>3.914898$, every accepted mathematical
+factorization obeys $\lambda_{\rm eff}^2=g(2\Lambda-g)>3.914898(-c)$,
+independently of the orbital geometry, ranks and bit precision. Equality in the
+second-factor bound requires every $e_j\le0$ and all signed summands in the
+triangle inequality $o_k=(o_k+\sum_b w_{bk})-\sum_b w_{bk}$ to align within
+each column. The strict gap and the separate Hamiltonian accuracy tests still apply.
+[Three Lean lemmas](NormalizationFloor.lean) · [Input-bound checker](normalization_floor.py)
+
+The floor is **46.78617959** in the organizer's units. The measured full-merit
+component has normalization **46.86152787**. At 405 qubits and 12,872
+Toffolis, the exact-real cost floor is **243,903,840.00**. Holding the other
+two components at their measured costs requires chemistry cost at most
+211,721,922.50 to match 35.26648 on the local reference. Hence every single-component
+improvement that reaches that target must reduce the product of qubits and mean
+Toffolis below **4,525,309.07**. At 405 qubits and 6,422 fixed preparation and
+Givens gates, this leaves under **2,375.81 ANGLE Toffolis per pass** versus
+the measured 3,225. The checker reconstructs the fixed shift, hashes the
+organizer inputs, tests 3,125 exact signed cases and evaluates the price
+thresholds from the recorded portfolio. The theorem concerns the declared
+real-arithmetic price. The scorer separately checks floating-point and
+high-precision consistency. [Threshold calculation](normalization_floor.json) · [Portfolio replay](../leaderboard_run/evidence/full_merit_replay.json)
+
+## What information must a shorter loader discard?
+
+Fix one of the 15 five-word windows and its **2,438** contexts. Each of the
+1,219 addresses occurs with the input words for both forward and reverse
+traversal. Each wire is a binary truth column on those contexts. Let $A$
+span the constant, 11 address columns and 35 input columns over
+$\mathbb F_2$. Let $E$ additionally span the 35 required output columns.
+Both directions use the same circuit. The native reader recovered its
+forward words and checked reverse words, address equality and clean
+workspace on all contexts. A fresh organizer chemistry run separately checked
+the phase and restoration on 78,016 shots and scored 244,296,642.64.
+
+**The native arithmetic history has minimum price 3,225.** Consider
+fixed-schedule binary computations with affine updates, clean scratch and
+single-product updates. An AND, CCX or controlled swap adds at most one
+dimension to the span of all columns seen during the computation. For a
+controlled swap of $a,b$ with control $s$, both increments equal $s(a+b)$.
+A zero reset adds no dimension. The native circuits have fixed value
+updates even when measurement outcomes control a phase correction.
+Fix any transcript on which the value operations have these properties.
+Starting at $A$, $t$ products permit at most $t$ new dimensions.
+Every native CCX product is a linear reading of the wire immediately
+before and after its target update. Elimination found that all 3,225
+products, summed over distinct windows with their required resets, are
+independent modulo their respective input spans. Consequently every such
+implementation from whose complete history all native products can be
+linearly recovered needs at least 3,225 products per traversal. The native
+one attains equality. Each saved product costs at least one independent
+native history direction in this model.
+
+**The boundary alone forces at least 470 products per traversal.** One
+product can add one dimension, so the immediate rank bound is
+$d=\dim E-\dim A$. If a circuit attained $d$, every intermediate column
+would belong to $E$. Starting with $U=A$, enlarge $U$ by
+$E\cap\operatorname{span}\{u v:u,v\in U\}$ until stable, where products
+are pointwise. Pairwise products of a basis suffice by bilinearity, and
+$u^2=u$. At the fixed point every single admissible product within $E$ is
+already in $U$. Induction therefore traps every envelope-preserving circuit
+inside $U$. A proper fixed point forces at least $d+1$ products. Window
+zero has dimensions $47\to52<82$, and each of the other fourteen stalls at
+$47<77$. Summing gives $36+14(31)=470$, up from the output-rank count of
+455. This is a lower bound for the specified fixed interfaces. Sufficiency
+at 470 and the optimum with different physical word representatives remain
+open. [General closure theorem](../inverse_research/RootClosure.lean) · [Truth columns and exact elimination](native_product_rank.py) · [Per-window results and actual circuit hashes](native_product_rank.json)
+
+Run `python native_product_rank.py PORTFOLIO.zip` with the organizer's
+Linux Kickmix and NumPy. The analyzer checks both directions on canonical
+KMX decoded from each member of the supplied archive.
+
 The current verified component costs **244,313,545.68936** on the organizer’s chemistry metric. It refits Aaron Flouro’s 33.62172 bundle and removes 121,489 CNOTs. Its score improvement over that source is 4,557.09464 at 405 qubits and 12,872 Toffolis. A clean Linux build reproduced all 16 files byte for byte. [Attribution, fitting method, measured limits and rebuild instructions](AARON_BUNDLE.md)
 
 The newer V4 fixed-H1 fit costs **249,034,677.98899922**, 0.18175 below its public source. The organizer also accepted a physically identical reordering of 608 rows at the original price and a 306-row nonlinear reordering for two additional forward Toffolis. The address study gives exact GF(2) restrictions on reusing the 15 native loaders. [V4 results, code and measured limits](ADDRESS_RELABEL.md)
