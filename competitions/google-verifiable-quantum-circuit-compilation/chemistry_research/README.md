@@ -259,3 +259,32 @@ The [matching and reconstruction experiment](pair_dictionaries.py) finds a defin
 ```sh
 OPENBLAS_NUM_THREADS=2 python pair_dictionaries.py --data /host source/dfthcsos/submission.npz --check-rounded --output paired-continuous.npz
 ```
+
+## Optimizing equivalent rotation tables on a fixed tree
+
+An address picks one real orbital vector. The Hamiltonian uses its rank-one projector, so either overall sign gives the same physical contribution. The rotation tree gives a complete description of the different seven-bit word tables that realize this projector. This description yields exact optimization over a physical equivalence class.
+
+Represent the ordered tree of rotations as a binary splitting tree. A node sends an amplitude `r` to `r cos(2πw/128)` and `r sin(2πw/128)`. Fix the signs of the nonzero physical leaf amplitudes up to one common sign. Choose sign bits `s,l,t` for the incoming amplitude and its two outgoing amplitudes relative to the original table. The word representing this choice is
+
+```text
+w' = (−1)^(l XOR t) w + 64 (s XOR l)    mod 128.
+```
+
+The identity follows by taking cosine and sine on both sides. Conversely, the squared norm of the leaves below a tip equals the squared incoming amplitude. Two tables with the same projector therefore have equal tip magnitudes. Their signs give the stated equation at every active split, since cosine and sine together determine the angle modulo a full turn. A zero incoming amplitude makes the entire subtree unobservable. All its words can be chosen freely. A common root sign accommodates equality of projectors. This proves completeness, including axis-aligned splits.
+
+For arbitrary local costs `cᵢ(w')`, store at each active node the two minima conditioned on its incoming sign. Minimize the sum of its local cost and its two child minima over the four choices of outgoing signs. At an inactive subtree take each local minimum independently. At a nonzero leaf fix the sign relative to the chosen oriented vector, and at the root take the smaller cost over both signs. Conditional independence of the child subtrees proves this recurrence by induction. Backtracking constructs an optimizer using linear work per address for fixed word precision. The implementation specializes the local cost to Hamming distance from a supplied reference word.
+
+The original fixed tree has 2,329 inactive rotation entries. With a zero reference, an explicit one-hot address lookup uses one controlled bit write per set bit of the **absolute** word table. Across all 1,219 addresses the optimum over the entire projector fibre is **226,841**, down from 308,694. A separate exact enumeration in the cyclotomic ring `Z[x]/(x^64 + 1)` checks every pair of seven-bit words on both three-leaf tree shapes against two reference tables, giving 65,536 independent optimum checks. The competition prices Toffolis on consecutive XOR tables. This direct controlled-write optimum concerns a different resource.
+
+Two consequences give useful tests before circuit synthesis.
+
+- Every prescribed most-significant bit at every split can be realized simultaneously. Work from leaves to root. Once child signs have been chosen, toggling the incoming sign adds 64 and selects the desired bit. Prescribing all zero changes 57,724 words on the competition instance. The reconstructed projective coordinates agree within `6.67e-16`.
+- Every active split preserves the parity of its word under the formula. Across the instance, 43,488 active entries are odd and all 1,219 rows contain at least one. Consequently exact six-bit preparation on this same tree fails for every row. A different tree or a permitted change of the physical projectors leaves this obstruction's scope.
+
+For a fixed table, let `A` be the space of affine functions of the eleven address bits restricted to valid addresses and `F` the set of all its output bitplanes. A single lookup followed by free affine decoders needs exactly `dim(span(A ∪ F)) − dim(A)` new feature bits. Necessity is the dimension bound, and storing representatives of a quotient basis attains it abstractly. On the source the minimum is **455**, and all 1,219 full traces are distinct. Prescribing all high bits zero reduces the minimum to 450. Streaming nonlinear decoders use a different resource.
+
+```sh
+python projective_tree.py source/dfthcsos/submission.npz
+```
+
+[Exact optimizer and exhaustive checker](projective_tree.py) · [Measured result and source hash](projective_tree.json)
