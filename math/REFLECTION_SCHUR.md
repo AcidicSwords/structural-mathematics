@@ -690,3 +690,48 @@ The pinned Lean module checks algebraic associativity, both multiplication chart
 the \(q=2\) binary convolution, two-probe faithful reconstruction, and tree/forest
 series–parallel duality. **A full Lean proof of the source graph-subset
 correspondence and all probability specializations remains outstanding**.
+
+
+### RSB.28 — Discovering the grammar from an actual non-series–parallel graph
+
+A certificate derived from a supplied series–parallel expression is not enough: the source may arrive as a graph, with no proposed decomposition. The executable producer [compile_graph_interface](../src/two_terminal.py) implements a sound *local acquisition* procedure:
+
+1. Begin with each actual physical edge represented as its full two-port response \((v_e,1)\).
+2. Merge parallel edges by the exact parallel law (RSB.21), retaining the resulting edge response.
+3. At a nonterminal vertex of degree exactly two, with distinct remaining neighbors, remove the vertex and merge its two incident edges using the exact series law.
+4. Repeat until no such reduction exists. The resulting irreducible skeleton \(K\) has edges labeled by entire two-terminal source blocks, not by numerical "effective conductances" obtained through unsafe division.
+
+If source interiors are edge- and internally vertex-disjoint, with intersections precisely at the skeleton endpoints, the following source-to-interface theorem determines the *complete* response of the remaining core.
+
+**Theorem RSB.28 (residual-core partition).** For every edge \(e\) of the skeleton, let \((C_e,D_e)\) be the two-port response of its source block. For \(S\subseteq E(K)\), let \(\kappa_K(S)\) count connected components of the spanning subgraph of \(K\), and \(b_K(S)\in\{1,2\}\) record whether the distinguished skeleton terminals are connected. The global connected/separated output pair is obtained by summing the terms
+
+\[
+q^{\kappa_K(S)-b_K(S)}
+\prod_{e\in S}C_e
+\prod_{e\notin S}D_e,
+\tag{RSB.33}
+\]
+
+assigning each term to \(C\) or \(D\) according to the terminal connectivity of \(S\).
+
+**Proof.** An actual edge subset in the expanded network uniquely selects an actual edge subset within each source block. These local choices induce a skeleton state \(S\): an edge belongs to \(S\) exactly when its source block connects its two boundary vertices. The total number of connected components *not meeting the global boundary* equals the sum of the numbers of components internal to individual blocks, plus \(\kappa_K(S)-b_K(S)\). The former contributions are already weighted in \(C_e,D_e\); the latter supplies the displayed power of \(q\). The edge monomials multiply because every physical edge belongs to exactly one block. Summing over the independent local choices proves the equality coefficientwise. The result is valid over any commutative semiring and does not divide by any boundary response. \(\square\)
+
+The producer evaluates (RSB.33) by enumerating **only the residual skeleton's \(2^r\) connectivity patterns**, with \(r\) its residual edge count. For arbitrary graphs \(r\) may remain large; no polynomial-time guarantee is claimed. The current simple reduction search may also spend quadratic work scanning source edges; the bounds should be stated in terms of the **acquired source representation**, not advertised as a universal graph algorithm.
+
+**A non-series–parallel validation.** Glue \(K_4\), which remains irreducible under series/parallel reduction, to the recursively expanded 64-edge depth-three diamond. The resulting source graph has 46 vertices and 70 physical edges. The compiler removes 42 degree-two vertices and combines parallel edges, ending with the **six-edge \(K_4\) skeleton**. It then evaluates only 64 skeleton patterns rather than the \(2^{70}\) original edge subsets.
+
+Its exact spanning-tree count is
+
+\[
+\tau(K_4\parallel G_3)
+=16F_{G_3}+8\tau_{G_3}
+=24\cdot 2^{42}
+=\boxed{105553116266496}.
+\tag{RSB.34}
+\]
+
+The independent verifier [verify_two_terminal_core.py](../tests/verify_two_terminal_core.py) checks the full symbolic \(q,z\) boundary polynomial against the alternative explicit block composition. It also constructs the **entire 45-by-45 integer Laplacian cofactor** of the 46-vertex graph and checks its determinant against (RSB.34) without using the two-terminal transfer rules. Across 80 additional randomly composed source graphs, it compares acquired full polynomials with a separately implemented all-edge-subsets oracle. This establishes the finite test results, not a new kernel-checked general graph theorem.
+
+**What does not transfer?** A receiver asking to inspect an eliminated *interior vertex* is outside this grammar. A source graph containing an external factor coupling interior vertices in two supposedly separate blocks also violates the disjoint-interface hypothesis. In either case the six-edge skeleton response is not a sufficient replacement; the missing factor or added probe is a concrete discriminator.
+
+**Next proof obligation:** formalize the edge-subset-to-skeleton component-count bijection over a typed finite graph (including multiple edges and isolated vertices) and make the producer emit a replayable sequence of series/parallel moves. The algebraic interfaces are already in [TwoTerminal.lean](../research/graded_wave/TwoTerminal.lean); a complete source certificate requires this additional bridge rather than a redefinition of the target.
