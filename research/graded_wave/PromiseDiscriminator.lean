@@ -12,11 +12,11 @@ namespace SpectralCertificates.PromiseDiscriminator
 section UnitGauge
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 
-def UnitRelated (x y : V) : Prop :=
+def UnitRelated (R : Type*) [CommRing R] {V : Type*} [AddCommGroup V] [Module R V] (x y : V) : Prop :=
   ∃ u : Rˣ, y = (u : R) • x
 
 theorem unitRelated_map (T : V →ₗ[R] V) {x y : V}
-    (h : UnitRelated x y) : UnitRelated (T x) (T y) := by
+    (h : UnitRelated R x y) : UnitRelated R (T x) (T y) := by
   obtain ⟨u, rfl⟩ := h
   exact ⟨u, map_smul T (u : R) x⟩
 
