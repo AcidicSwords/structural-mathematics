@@ -2,6 +2,19 @@ import Mathlib
 
 namespace QuantumCompetition.ParityReadout
 
+/-- An additive observation distinguishing a difference-covering promise is injective everywhere. -/
+theorem difference_cover {V W : Type*} [AddCommGroup V] [AddCommGroup W]
+    (D : Set V) (A : V →+ W) (cover : ∀ z : V, ∃ x ∈ D, ∃ y ∈ D, z = x - y) :
+    Set.InjOn A D ↔ Function.Injective A := by
+  constructor
+  · intro sep x y eq
+    obtain ⟨u, hu, v, hv, e⟩ := cover (x - y)
+    have h : A u - A v = 0 := by
+      rw [← map_sub, ← e, map_sub, eq, sub_self]
+    have uv := sep hu hv (sub_eq_zero.mp h)
+    exact sub_eq_zero.mp (by simpa [uv] using e)
+  · exact fun inj _ _ _ _ eq => inj eq
+
 /-- Parseval and Cauchy give m² ≤ n. From nine points on this bounds
 the mean absolute Walsh sum by (n+3)/4. -/
 theorem large_fiber {n m : ℝ} (hn : 9 ≤ n) (second : m ^ 2 ≤ n) :
