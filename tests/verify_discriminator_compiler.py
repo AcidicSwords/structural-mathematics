@@ -11,6 +11,7 @@ from collections import deque
 from itertools import product
 from math import gcd, prod
 from random import Random
+from sympy import Matrix
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src'))
@@ -219,6 +220,53 @@ def run():
         brute=sum(1 for x in actual for y in actual if (x+y)%m==0)
         assert brute==info['zero_ordered_pairs']
         small_cases.append({'length':len(word),'exact_zero_pairs':brute})
+
+    # Explicit seven-bit behavioral realization, independent of the HNF chart.
+    c0=C.receiver
+    cA=tuple(int(z)%16 for z in (Matrix([list(c0)])*A))
+    cB=tuple(int(z)%16 for z in (Matrix([list(c0)])*B))
+    drow=tuple((cA[i]-11*c0[i])%16 for i in range(C.n))
+    erow=tuple((cA[i]+cB[i]-18*c0[i])%16 for i in range(C.n))
+    assert all(x%4==0 for x in drow) and all(x%8==0 for x in erow)
+
+    def explicit_code(v):
+        return (sum(v)%16,
+                sum((drow[i]//4)*v[i] for i in range(C.n))%4,
+                sum((erow[i]//8)*v[i] for i in range(C.n))%2)
+
+    def explicit_A(code):
+        s,t,z=code
+        return ((11*s+4*t)%16,(2*s+3*t)%4,z)
+
+    def explicit_B(code):
+        s,t,z=code
+        return ((7*s+12*t+8*z)%16,(3*t)%4,(s+z)%2)
+
+    def lift_code(s,t,z):
+        # e2 -> (1,0,0), e6-e2 -> (0,1,0), e3-e2 -> (0,0,1)
+        v=[0]*C.n
+        v[2]=(s-t-z)%16
+        v[6]=t
+        v[3]=z
+        return tuple(v)
+
+    for s0,t0,z0 in product(range(16),range(4),range(2)):
+        desired=(s0,t0,z0)
+        v=lift_code(*desired)
+        assert explicit_code(v)==desired
+        for i,T in enumerate(C.operators):
+            w=[sum(int(T[j,l])*v[l] for l in range(C.n))%16 for j in range(C.n)]
+            assert explicit_code(w)==(explicit_A(desired) if i==0 else explicit_B(desired))
+        assert C.output(v)==s0
+    assert explicit_A(explicit_B((1,0,0))) != explicit_B(explicit_A((1,0,0)))
+    out['explicit_seven_bit_operator']={
+        'all_code_states_verified':128,
+        'direct_state_lift':{'base':2,'t_difference':[6,2],'z_difference':[3,2]},
+        'A_rule':['(11s+4t) mod 16','(2s+3t) mod 4','z mod 2'],
+        'B_rule':['(7s+12t+8z) mod 16','(3t) mod 4','(s+z) mod 2'],
+        'source_detectors':[list(c0),list(drow),list(erow)],
+        'noncommuting_on_minimal_chart':True
+    }
 
     out['wave_discovery']={
         'physical_bits':(1<<k)*4,
