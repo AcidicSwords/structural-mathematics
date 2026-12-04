@@ -1,0 +1,265 @@
+# Reflection–Schur: exact wave interfaces for gluing, absence, and geometry
+
+**Research continuation, 4 December 2026.** Integrates the existing structural-mathematics sources rather than asserting a new foundation. The relevant existing records include GS/MatrixTree (with AU historical corrections), FI.01/05 (exact noncommuting finite-rank return operators), RR.01/CO.01–04 (least contextual observation), CB.01–03 (boundary elimination and nonnegative/Gram constraints), and IG.01–04 (positive occurrence-flow and cancellation distinctions). The mathematical ingredients below—Kirchhoff's matrix-tree theorem, effective resistance, Sylvester's determinant identity, graph cut/cycle decomposition, the transfer-current determinantal process, and the path-graph discrete cosine transform—are **classical**. The contribution tested here is their *exactly certified composition*: geometric enlargement to a periodic cover; small observer-side defect reconstruction; complementary cut/cycle zero certificates; signed interaction formulas; and modular Fourier plus integer CRT for a concrete family of large graph puzzles. Do not claim the constituent identities or the general result to be new to the literature.
+
+## 0. Typed problem: carrier, lawful changes, receiver, and cost
+
+Let `G=(V,E)` be a connected simple unweighted undirected graph on `N=|V|≥2` vertices, with an arbitrary orientation of its `M=|E|` edges. Let `B : ℤ^E → ℤ^V` be its incidence map: the column for `(u,v)` is `e_u−e_v`. Write `L=B Bᵀ` for the Laplacian. Define `H={x∈ℝ^V:1ᵀx=0}`. The restriction `L_H:H→H` is positive definite and invertible, with inverse `G_H` (equivalently the Moore–Penrose inverse `L⁺` extended by zero on constants).
+
+A lawful **interface change** consists of `r` distinct unordered pairs `e_i=(u_i,v_i)`, and integer changes `w_i` to their weights. An existing edge starts with weight one and a new pair with weight zero. Require all final weights nonnegative (the final graph is a nonnegative weighted multigraph); the omission case is `w_i=-1` for existing edges. Let `b_i=e_{u_i}−e_{v_i}`, `U=[b_1 … b_r]:ℝ^r→H`, and `W=diag(w_i)`. The updated Laplacian is `L'=L+U W Uᵀ`. The receiver requires the exact integer weighted spanning-tree count `τ(G')`, or whether it vanishes. For unweighted deletions, it can also ask for number of connected components.
+
+The core relational response is the `r×r` interface matrix
+
+```
+K = Uᵀ L⁺ U = Uᵀ G_H U.                              (RSB.1)
+```
+
+It represents how the fixed interior graph responds to the only edge differences the future modification can impose. The ordinary `N×N` Laplacian inverse, if explicitly constructed, contains more information than this receiver can use.
+
+## 1. Main exact gluing theorem: a bigger graph through a smaller interface
+
+**Theorem RSB.01 (exact determinant response).** Under the data above,
+
+```
+τ(G') = τ(G) det(I_r + W K).                           (RSB.2)
+```
+
+The formula remains true when `G'` is disconnected, in which case both sides vanish. For deleting existing edges `F` (`w_i=-1`) it becomes
+
+```
+τ(G−F)/τ(G) = det(I_r−K_F).                          (RSB.3)
+```
+
+**Proof.** All incidence columns belong to `H`, so on that space `L'_H=L_H+U W Uᵀ`. Since `L_H` is invertible, Sylvester's determinant identity gives
+
+```
+det(L'_H)=det(L_H) det(I_r+W Uᵀ L_H^{-1}U).
+```
+
+The matrix-tree theorem gives `det(L_H)=N τ(G)`. It gives `det(L'_H)=N τ(G')` even if the updated graph is disconnected, because then both sides are zero. Divide by the nonzero `N τ(G)`. No probabilistic independence or approximation is assumed. ∎
+
+**Theorem RSB.02 (full solution reconstruction across a small boundary).** Let `L:V→V` be invertible over any field (or an invertible linear map over any commutative ring), `G=L^{-1}`, `B:W→V`, `C:V→W`. There is an explicit linear bijection
+
+```
+ker(L−B C)  ↔  ker(I_W−C G B),
+    x       ↦   Cx,
+    z       ↦   G B z.                              (RSB.4)
+```
+
+In particular the two kernels have equal dimension over a field. **Proof.** If `(L−BC)x=0`, then `x=GBCx` and `Cx=CGB(Cx)`. Conversely, if `z=CGBz`, then `(L−BC)GBz=B(z−CGBz)=0`. The two maps are mutual inverses on the kernels. The map from `z` is injective on its kernel because `GBz=0` implies `z=CGBz=0`. ∎
+
+The Lean companion `research/graded_wave/ReflectionSchur.lean` formalizes the more general *set-theoretic fixed-point equivalence* under an arbitrary bijection `L`, without assuming linearity. The determinant and graph specializations are distinct mathematical obligations and are not falsely attributed to that declaration.
+
+## 2. Expand the carrier to separate complementary zeros
+
+Now restrict to an interface `F⊆E` consisting only of **existing graph edges**. Let `J_F:ℝ^r→ℝ^M` insert its coordinates into the full edge space. Define
+
+```
+P = Bᵀ L⁺ B ∈ℝ^(M×M),      K_F = J_Fᵀ P J_F.     (RSB.5)
+```
+
+**Theorem RSB.03 (Hodge projector).** `P²=P=Pᵀ`. Its range is the gradient/cut space `im Bᵀ`, and its kernel is the circulation/cycle space `ker B`; `I−P` projects orthogonally onto the cycle space.
+
+**Proof.** By the Moore–Penrose identities, `L⁺ L L⁺=L⁺`. Hence `P²=Bᵀ L⁺ (B Bᵀ) L⁺ B=P`. Symmetry is clear. The range of `P` is contained in `im Bᵀ`; conversely, for a gradient `Bᵀx`, one has `PBᵀx=BᵀL⁺Lx=Bᵀx`, since `L⁺L` projects onto `H` and `Bᵀ1=0`. Orthogonality gives `ker P=(im Bᵀ)^⊥=ker B`. ∎
+
+For `z∈ℝ^r`, since `J_F` is an isometry,
+
+```
+zᵀ K_F z = ||P J_F z||²,
+zᵀ(I_r−K_F)z = ||(I−P)J_F z||².   (RSB.6)
+```
+
+Both matrices are positive semidefinite and satisfy `0 ≤ K_F ≤ I_r`. This fact holds for an actual subset of original edges; it is **not** asserted for newly added chords (their effective resistances can exceed one).
+
+**Theorem RSB.04 (two complementary zero certificates).** For a selected original edge set `F`,
+
+```
+ker K_F ≅ {cycle flows supported on F},
+ker(I_r−K_F) ≅ {gradients supported on F}.
+
+nullity K_F = |F|−N+c(V,F),
+nullity(I_r−K_F) = c(G−F)−1,                       (RSB.7)
+```
+
+where `c(V,F)` is the component count of the spanning subgraph with *only* edges `F`, including all isolated vertices; `c(G−F)` is the component count after deletion.
+
+**Proof.** The first identity in (RSB.6) vanishes exactly when `P J_Fz=0`, which is equivalent to `BJ_Fz=0`, i.e., to a circulation supported on `F`. The second vanishes exactly when `J_F z∈im Bᵀ`, i.e., when some vertex potential is constant along all edges not in `F`. Such a potential is constant on each connected component of `G−F`, and quotienting by global constant potentials removes one dimension. The first nullity follows from the incidence-rank identity `rank B_F=N−c(V,F)`. ∎
+
+**Corollaries, exact and complementary.**
+
+```
+det K_F = 0    ⇔ F contains a cycle,
+det(I−K_F) = 0 ⇔ G−F is disconnected.          (RSB.8)
+```
+
+These zeros mean different things: the first forbids a spanning tree containing *all* of `F`, and the second forbids a spanning tree containing *none* of `F`.
+
+The four logically possible combinations should not be conflated: a selected edge set can contain a cycle, form a disconnecting cut, have both properties, or have neither. Zero is informative only relative to which operator/test produced it.
+
+### A fully exact four-edge contrast
+
+Number the vertices of the `4×4` grid by `4x+y`. Its tree count is `100352 = 2¹¹·7²`.
+
+* Cycle: `F_c={(5,6),(6,10),(9,10),(5,9)}`. The transfer matrix `K_c` has eigenvalues `0,3/4,5/7,5/7`. Hence `det K_c=0`, while `det(I−K_c)=1/49` and there remain `100352/49=2048` spanning trees.
+* Vertex cut: `F_s={(1,5),(4,5),(5,6),(5,9)}`. These edges surround vertex 5. `K_s` is nonsingular but has eigenvalue 1. Hence `det(I−K_s)=0` and there are no spanning trees after removing these edges.
+
+The equal count of four edges does not imply an equal structure. One four-edge relation is a closed circulation; the other is a cut separating a vertex from the rest. The zeros discriminate those exact geometries without listing possible trees.
+
+## 3. Probability, signed overlap, and forced subtraction
+
+**Theorem RSB.05 (complete finite-subset inclusion/exclusion).** Let `T` be a uniform random spanning tree of the original graph. For an original-edge set `F`,
+
+```
+Pr(F⊆T) = det K_F,
+Pr(F∩T=∅) = det(I−K_F).                         (RSB.9)
+```
+
+The second formula is RSB.03 and a uniform count. To prove the first, introduce formal edge multipliers `w_e` and apply RSB.01. The coefficient of `∏_{e∈F} w_e` is the number of spanning trees containing `F`, divided by `τ(G)`. The same coefficient of `det(I+diag(w)K)` is `det K_F`. ∎
+
+For two **different** edge directions `u,v`, including possible *new* shortcuts, put `k_uv=b_uᵀL⁺b_v`. The two-weight update is
+
+```
+τ(w_u,w_v)/τ(G)
+ = (1+w_u k_uu)(1+w_v k_vv)−w_u w_v k_uv².  (RSB.10)
+```
+
+This is the exact interference correction. Its sign and magnitude follow from geometry, not from an assumption of independence. If `k_uv=0`, the two modifications factor exactly. When `w_u,w_v>0`, the correction is nonpositive; when one weight increases and the other decreases, the correction changes sign. For original edges, inclusion covariances are `−k_uv²`, expressing the known negative dependence of uniform-spanning-tree edges.
+
+**A numerical test on the same 4×4 graph:**
+
+* Add shortcuts `(0,15)` and `(3,12)`. The transfer matrix is `diag(13/7,13/7)`; the directions are orthogonal. Their combined number of trees is `819200`, exactly the product of the independent growth factors times `100352`.
+* Add shortcuts `(0,15)` and `(0,3)`. Here the transfer is
+  `[[13/7,13/14],[13/14,181/112]]`. Independent multiplication would suggest `750080` trees; the exact answer is `663552`, smaller by `100352(13/14)²=86528`.
+* Remove the two original edges `(0,1)` and `(0,4)`. Each removal alone leaves `30016` trees, but both together isolate the corner and leave **zero** trees. The exact transfer matrix is `[[157/224,67/224],[67/224,157/224]]`; `det(I−K)=0`. This is an explicit two-condition interaction that no independent per-edge success test preserves.
+
+**Theorem RSB.06 (rank controls highest possible interaction).** For `r` modifications, the complete response polynomial is
+
+```
+τ(w)/τ(G) = ∑_{S⊆[r]} det(K_S) ∏_{i∈S}w_i.     (RSB.11)
+```
+
+If `rank K=s`, every coefficient of degree `>s` is zero. The polynomial may contain exponentially many monomials in `r`, but no order above `s` can influence the result. **Proof.** Expand the determinant of `I+diag(w)K` by choices of identity versus matrix entries. The coefficient on `S` is `det K_S`. All minors larger than the rank vanish. ∎
+
+For the four edges of a square, `rank K=3`, so the full fourth-order interaction vanishes. For the four edges of an interior star, `rank K=4`, but deletion reaches a *different* zero: an eigenvalue one. The integers three and four here describe different dimensions of a *relation*, not numerological coincidences.
+
+## 4. Enlarging a grid to a periodic wave geometry
+
+Let `P_a` be a length-`a` path and `C_{2a}` the periodic second-difference operator on `2a` positions. Reflect a function across the half-integer endpoints using
+
+```
+(E_a f)(x)=f(x)              for 0≤x<a,
+(E_a f)(x)=f(2a−1−x)        for a≤x<2a.
+```
+
+**Theorem RSB.07 (reflection-consequence equivalence).** `L_{C_{2a}}E_a=E_a L_{P_a}`. The image of `E_a` consists exactly of functions even under reflection `x↦2a−1−x`. Thus the path Laplacian is exactly the restriction of the larger translation-invariant periodic Laplacian to the reflection-even functions. For the `a×b` grid, `E_a⊗E_b` embeds the entire `ab`-vertex problem into the reflection-even sector of a `2a×2b` torus.
+
+**Proof.** At an interior path vertex, both Laplacians are `2f_x−f_{x−1}−f_{x+1}`. At `x=0`, periodic extension gives `f_{−1}=f_0`, so the result is `f_0−f_1`, the path boundary Laplacian. The same holds at `x=a−1`. Reflection-evenness is exactly the condition defining the image of `E_a`; restrictions to `0,…,a−1` provide its inverse. Tensoring the operator identity gives the grid statement. ∎
+
+The larger periodic object is easier to understand because its characters diagonalize the operator. The **enlargement has not changed the observable physics**: the original boundary condition is preserved exactly by the even-subspace constraint. It replaces a less symmetric boundary problem with a symmetry sector of a more symmetric problem.
+
+Over `ℝ`, an orthogonal basis is
+
+```
+u_j(x)=√((2−δ_{j0})/a) cos(πj(x+1/2)/a),
+λ_j^(a)=2−2cos(πj/a),  j=0,…,a−1.
+```
+
+The grid's eigenmodes are `u_j(x)v_k(y)` with eigenvalues `λ_j^(a)+λ_k^(b)`. Therefore for any interface directions `b_e` and `b_f`,
+
+```
+K_ef = Σ_{(j,k)≠(0,0)}
+    ⟨b_e,u_j⊗v_k⟩⟨u_j⊗v_k,b_f⟩/(λ_j+λ_k),  (RSB.12)
+```
+
+and the unmodified count is
+
+```
+τ(P_a□P_b)=(1/(ab)) ∏_{(j,k)≠(0,0)}(λ_j+λ_k). (RSB.13)
+```
+
+Equations (RSB.12–13) are classical spectral expressions, and they are **exact algebraic identities**. Floating-point evaluations are not sufficient certificates for large integer answers; the implementation below uses finite fields and integer CRT instead.
+
+## 5. Exact finite-field Fourier plus integer reconstruction
+
+Let `q=lcm(4a,4b)` and choose a prime `p≡1 (mod q)` with `p>ab`, so the necessary roots of unity exist in `F_p`. Let `ζ_a,ζ_b` be primitive `4a`-th and `4b`-th roots. Define unnormalized reflected characters:
+
+```
+ψ_j^(a)(x)=ζ_a^{j(2x+1)}+ζ_a^{-j(2x+1)},
+Λ_j^(a)=2−ζ_a^{2j}−ζ_a^{-2j},
+ν_j^(a)=4a  (j=0),   2a  (j>0).                  (RSB.14)
+```
+
+The `ψ` are pairwise orthogonal; `Σ_x ψ_i(x)ψ_j(x)=δ_ij ν_i`. They solve the path Laplacian eigenvalue equation **including the reflected endpoints**, without dividing by two or taking numerical cosine approximations. Require every nonconstant `Λ_j^(a)+Λ_k^(b)` nonzero in `F_p`; an unsuitable prime is discarded. Since the product of those eigenvalues equals `ab τ(P_a□P_b)` as an integer algebraic identity, any prime that avoids this nonzero integer is suitable once the required roots exist.
+
+For a pair `e=(u,v)` set
+
+```
+D_e(j,k)=ψ_j(u_x)ψ_k(u_y)−ψ_j(v_x)ψ_k(v_y).
+```
+
+Then the exact finite-field response is
+
+```
+K_ef ≡ Σ_(j,k)≠(0,0)
+ D_e(j,k)D_f(j,k) /
+ [(Λ_j+Λ_k)ν_j^(a)ν_k^(b)]     (mod p).       (RSB.15)
+```
+
+Compute the base tree count via (RSB.13), and compute each updated count via `det(I+W K)` in `F_p`.
+
+**Theorem RSB.08 (integer reconstruction certificate).** For a final graph with nonnegative integer edge weights, its reduced Laplacian is positive semidefinite. If `d_v` denotes its weighted vertex degree, Hadamard's inequality yields
+
+```
+0 ≤ τ(G') ≤ ∏_{v≠root} d_v.                  (RSB.16)
+```
+
+The unmodified grid also obeys `τ(G) ≤ 4^(ab−1)`. Thus if the product `M` of pairwise distinct admissible primes exceeds
+
+```
+H = max(4^(ab−1), ∏_{v≠root} d_v),
+```
+
+and both tree counts have been computed correctly modulo all those primes, **their unique residues in `[0,M)` are exactly the original nonnegative integers**. This is a complete CRT certificate: no rational approximation, no rounding, and no unjustified inference from a finite collection of prime checks. ∎
+
+The Python reference uses deterministic Miller–Rabin for primes below `2^64`; the demonstrated sizes stay far below that limit. Acquisition and bit-complexity costs are separate from the count of ring operations. At fixed number `r` of modified edges, a prime evaluation uses `O(ab·r²+a²+b²)` field arithmetic operations for the spectral interface, plus `O(r³)` for its determinant and the cost of finding primitive roots. The code is a reference implementation, not an established optimal bit-complexity algorithm for arbitrary graphs.
+
+## 6. Results of independent exact verification
+
+Run from the repository root:
+
+```
+python -X utf8 tests/verify_reflection_interface.py
+```
+
+The reference verifies:
+
+* 34 exact base/deletion grid cases against independent fraction-free integer Laplacian cofactors;
+* 60 randomly chosen signed-weight modifications, including chord additions and lawful deletions, against integer Laplacian cofactors;
+* 15 independent brute enumerations of spanning-tree edge subsets on small grids;
+* exact reflection identities and character orthogonality over finite fields for five dimensions;
+* exact finite-field transfer entries against separately computed rational Green functions;
+* exact Hodge cut/cycle rank and singularity certificates for the four-edge examples;
+* large `20×20` and `30×30` modified grids, reconstructing **188-digit** and **434-digit** exact spanning-tree counts using **28** and **62** modular primes, respectively, with explicit uniqueness bounds and the applied modifications recorded in JSON.
+
+The large cases do not enumerate trees. Their exactness follows from the formula proofs, modular computations, and CRT bound, while the independent small-size oracles test implementation mistakes. The `evidence/reflection_interface.json` retains the full large integers, primes, and small certified counterexamples.
+
+## 7. Relation to the existing checked corpus and the next obligations
+
+| Corpus component | Actual mathematical bridge | What this continuation does *not* prove |
+|---|---|---|
+| `GS.MatrixTree` plus historical `AU` corrections | Determinant expansion identifies tree-contributing subgraphs, with cycle terms canceled | Not a novel proof of Kirchhoff or validation of historical unreviewed GS claims |
+| `FI.01`, `FI.05`, `OC.03` | Compress the full ambient operator into a small response visible at the receiver; preserve correlated cross-edge responses | Not a general polynomial compiler for arbitrary low-rank module sources |
+| `CO.01–04`, `RR.01` | The interface response is sufficient for the **specified** edge-update and tree-count grammar | Not equality of full graph states, nor a universal smallest encoding for all graph queries |
+| `CB.01–03` | Eliminate internal vertices while preserving boundary consequences; retain support and sign/positivity hypotheses | Not exact recovery of every interior graph labeling from `K_F` |
+| `IG.01–04`, `TensorMoments` | The tree-counting sum is positive on lawful unweighted graphs, while the determinant expansion exhibits cancellation and compact algebraic certificates | Not a general signed arithmetic-circuit identity-testing algorithm |
+| `ReflectionSchur.lean` in this branch | Formal fixed-point reconstruction between large and small carriers, for arbitrary bijective `L` | Does not yet kernel-check the Laplacian pseudoinverse, matrix-tree, projector, Fourier, or CRT theorems |
+
+**Decisive next Lean target:** construct the finite graph incidence map and the projector `P=BᵀL⁺B` over a finite-dimensional real inner product space; prove `ker K_F=ker B_F` and `ker(I−K_F)` corresponds to gradients constant on the remaining connected components. Then add the matrix determinant identity with the explicit `H` restriction, and a finite-field Fourier certificate. These constitute actual missing proofs, not reasons to claim the current verified numerical outputs are Lean theorems.
+
+**External precedence:** Kirchhoff and effective resistance are standard spectral graph theory; Burton–Pemantle transfer-current identifies the determinantal UST kernel; path Laplacians have the DCT-II spectrum; the reflection-even cycle lift is a standard mirror boundary construction; the exact modular CRT evaluation is an implementation of these classical identities. Independent citations and recent research must distinguish the date of the specific source publication from its first historical attribution.
+
+## 8. Boundary against overgeneralization
+
+This construction is not a universally smaller representation. If the receiver requests every edge potential, the small `r×r` response may be insufficient. If the defect set has size `r≈|V|`, interface savings diminish. A matrix determinant may be hard to evaluate without the grid symmetry. A graph with negative final edge weights lacks the tree probability and positivity interpretation, though its signed determinant identity still makes algebraic sense. If the finite-field modal denominator vanishes, one must choose another prime or use a non-spectral exact method. A zero determinant modulo one prime alone is **not** a proof of disconnection: the integer count could be divisible by that prime. Only the exact real/rational theorem or a fully reconstructed integer zero warrants that conclusion.
+
+The generalizable reasoning pattern is: **enlarge geometrically to make an operation homogeneous, diagonalize or identify its exact invariant sector, restrict to the consequential boundary, and certify reconstruction there.** The amount of information retained is determined by the specified future receiver, not by how many coordinates were introduced in the temporary description.
