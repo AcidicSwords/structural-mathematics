@@ -121,7 +121,14 @@ The saved witness trades some of the separable observations for **361** mixed-ta
 ```sh
 python build_total_xor.py "$FULL_MERIT_ZIP" "$BASE/dfthcsos" --banked-separable
 python banked_gauge.py "$FULL_MERIT_ZIP" "$FIT/dfthcsos"
+python banked_gauge.py "$FULL_MERIT_ZIP" --rank-audit
 ```
+
+**Optimality within this implementation.** Give all functions of the bank and all functions of the low address for free. Charge one product of two sums of such functions, written to a single chosen output coordinate. Do not feed a product back as a control or share its write across different output coordinates. The mixed matrix of one product has rank at most two. Conversely, two rank-one terms can be paired in one product by absorbing the resulting pure-bank and pure-low terms into the free functions. Thus a scalar mixed matrix of rank `r` costs exactly `ceil(r/2)`. The last bank has only three valid cells. Its mixed prefix extends inside the span of the complete rows exactly when that prefix lies in the restricted row span; otherwise it increases the rank by one.
+
+An arbitrary invertible output basis can be audited without scanning its entire parity space. Quotient out the separable output parities and write `M(v)` for the mixed matrix represented by coefficient vector `v`. Its fifteen columns correspond to the nonzero low differences. For each of the 32,767 nonzero low vectors `u`, Gaussian elimination lists every nonzero `v` in the kernel of the linear map `v ↦ M(v)u`. If a particular `v` appears `b` times, rank-nullity gives `rank M(v) = 15 − log₂(b+1)`. Every unseen nonzero vector has rank 15. The resulting weighted vector matroid gives the minimum-price basis by increasing-cost independent selection. Lower bounds on complete banks and constructive upper bounds on all valid cells agree in every window.
+
+For the fitted table the optimum is **3,031 output products** over *all* output bases. The prescribed address-monomial preparation costs 1,200 additional gates, giving the measured 4,231. On the unfitted parameter table the same model gives 3,079 output products. Fourteen original windows have full mixed rank on every nonzero output form; the ninth-indexed window has one deficient form. Cascaded nonlinear helpers and shared product writes enlarge the circuit class. The underlying matrix spaces are binary rank-metric codes; the incidence count here keeps the identity of each deficient form to optimize an implementation basis. [Delsarte on bilinear forms and rank distance](https://doi.org/10.1016/0097-3165%2878%2990015-8) · [Byrne, Cotardo and Ravagnani on rank-metric moments](https://arxiv.org/abs/1912.01928)
 
 ## A normalization floor for every admissible factorization
 

@@ -73,6 +73,135 @@ def change_basis(forms):
     return moves
 
 
+def minimum_chart_prices(bits):
+    """Bound independent scalar products over every invertible output chart."""
+    size = len(bits)
+    complete = size // 16
+    cells = bits[: 16 * complete].reshape(complete, 16, 35)
+    mixed = cells ^ cells[:, :1] ^ cells[:1] ^ cells[0, 0]
+    free = []
+    kernel = []
+    pivots = {}
+    for i, plane in enumerate(mixed.transpose(2, 0, 1)):
+        vector = pack(plane.ravel())
+        combination = 1 << i
+        while vector:
+            p = vector.bit_length()
+            if p not in pivots:
+                pivots[p] = (vector, combination)
+                free.append(i)
+                break
+            row, origin = pivots[p]
+            vector ^= row
+            combination ^= origin
+        if not vector:
+            kernel.append(combination)
+
+    def scalar(mask):
+        return np.bitwise_xor.reduce([bits[:, i] for i in range(35) if mask >> i & 1])
+
+    if any(plane_lower_bound(scalar(u)) for u in kernel):
+        raise ValueError(
+            "A complete-bank kernel representative has a partial-bank interaction"
+        )
+
+    # At low-direction d, row h is the output-coefficient vector M(h,:)·d.
+    # Process every d; most of these small matrices have no nullspace.
+    q = len(free)
+    packed = np.sum(
+        mixed[:, :, free].astype(np.uint64) << np.arange(q, dtype=np.uint64),
+        axis=2,
+        dtype=np.uint64,
+    )
+    tests = np.zeros((1 << 15, complete), dtype=np.uint64)
+    for j in range(15):
+        stride = 1 << j
+        tests[stride : 2 * stride] = tests[:stride] ^ packed[:, j + 1]
+
+    counts = {}
+    for start in range(1, 1 << 15, 4096):
+        batch = tests[start : start + 4096]
+        ids = np.arange(len(batch))
+        rows = np.zeros((len(batch), q), dtype=np.uint64)
+        for j in reversed(range(q)):
+            live = (batch & (1 << j)) != 0
+            pivot = batch[ids, live.argmax(axis=1)]
+            pivot[~live.any(axis=1)] = 0
+            rows[:, j] = pivot
+            batch ^= np.where(live, pivot[:, None], 0).astype(np.uint64)
+        for t in np.flatnonzero((rows == 0).any(axis=1)):
+            echelon = rows[t].tolist()
+            members = [0]
+            for j, row in enumerate(echelon):
+                if row:
+                    continue
+                solution = 1 << j
+                for i, equation in enumerate(echelon):
+                    if (equation & solution).bit_count() & 1:
+                        solution |= 1 << i
+                members += [m ^ solution for m in members]
+            for v in members[1:]:
+                counts[v] = counts.get(v, 0) + 1
+
+    # Every unseen nonzero image has rank 15 and hence scalar cost eight.
+    # Singleton rows complete any basis of the cheaper images.
+    candidates = [(0, 0, v) for v in kernel]
+    for v, incidence in counts.items():
+        if incidence & (incidence + 1):
+            raise ValueError("Nonzero kernel-point count must have the form 2^d-1")
+        rank = 15 - ((incidence + 1).bit_length() - 1)
+        form = sum(1 << i for j, i in enumerate(free) if v >> j & 1)
+        candidates.append(((rank + 1) // 2, plane_lower_bound(scalar(form)), form))
+    candidates.extend(
+        (8, 8, 1 << i) for j, i in enumerate(free) if 1 << j not in counts
+    )
+
+    def minimum_basis(index):
+        chosen = {}
+        price = 0
+        for weight, form in sorted((row[index], row[2]) for row in candidates):
+            while form:
+                pivot = form.bit_length()
+                if pivot not in chosen:
+                    chosen[pivot] = form
+                    price += weight
+                    break
+                form ^= chosen[pivot]
+            if len(chosen) == 35:
+                return price
+        raise ValueError("Output candidates fail to span the word coordinates")
+
+    return {
+        "mixed_dimension": q,
+        "deficient_nonzero_forms": len(counts),
+        "complete_bank_lower": minimum_basis(0),
+        "valid_address_upper": minimum_basis(1),
+    }
+
+
+def rank_audit(archive, witness):
+    with zipfile.ZipFile(archive) as bundle:
+        blob = bundle.read("dfthcsos/submission.npz")
+    with np.load(io.BytesIO(blob), allow_pickle=False) as params:
+        parent = params["angle_words"].astype(int)
+    with np.load(witness, allow_pickle=False) as model:
+        if hashlib.sha256(blob).hexdigest() != str(model["parent_parameter_hash"]):
+            raise ValueError("Unrecognized parameter hash")
+        fitted = parent ^ model["word_changes"]
+    reports = {}
+    for name, table in (("source", parent), ("fitted", fitted)):
+        delta = table.reshape(len(table), 15, 5).copy()
+        delta[:, 1:] ^= delta[:, :-1].copy()
+        runs = []
+        for k in range(15):
+            bits = np.stack(
+                [delta[:, k, j] >> b & 1 for j in range(5) for b in range(7)], axis=1
+            ).astype(np.uint8)
+            runs.append(minimum_chart_prices(bits))
+        reports[name] = runs
+    return reports
+
+
 def build(archive, witness, dest):
     import kickmix
 
@@ -162,9 +291,18 @@ def build(archive, witness, dest):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("portfolio", type=Path)
-    parser.add_argument("destination", type=Path)
+    parser.add_argument("destination", type=Path, nargs="?")
+    parser.add_argument(
+        "--rank-audit", action="store_true", help="Audit every independent output chart"
+    )
     parser.add_argument(
         "--witness", type=Path, default=Path(__file__).with_suffix(".npz")
     )
     args = parser.parse_args()
-    print(json.dumps(build(args.portfolio, args.witness, args.destination), indent=2))
+    if args.rank_audit:
+        result = rank_audit(args.portfolio, args.witness)
+    elif args.destination:
+        result = build(args.portfolio, args.witness, args.destination)
+    else:
+        parser.error("Supply a fresh component destination or --rank-audit")
+    print(json.dumps(result, indent=2))
