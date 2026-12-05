@@ -69,7 +69,11 @@ Then `M=M_+`. The analogous right-action conditions with actual seeds `cC_j` giv
 
 *Proof.* Every retained source tag is in the definition of the full word-generated module. Induction on the word length using (RR5) puts every full source word inside the candidate. Thus the inclusions hold both ways. ∎
 
-For a finite module over `R=Z/p^e`, acquisition can be performed without a bound on source word length: each strict addition increases the cardinality of its generated subgroup by at least a factor of `p`, while `|V|=p^{ed}`. Hence each of the two acquisition loops retains at most `ed` source tags. This is a termination bound for the modular compiler, not a claim about unrestricted integral/p-adic acquisition or bit costs of an unspecified black-box matrix representation.
+For a finite module over `R=Z/p^e`, acquisition can be performed without a precomputed horizon: each strict addition increases the cardinality of its generated subgroup by at least a factor of `p`, while `|V|=p^{ed}`. Hence each of the two acquisition loops retains at most `ed` source tags.
+
+**Theorem RR.2b (short actual-source witnesses).** In breadth-first source acquisition, every retained tag has an augmented source word of length at most `ed`. A missing suffix detector therefore admits a source provenance word with at most `ed` augmented letters, followed by its initial port label. *Proof.* Each accepted extension is a strict subgroup enlargement, so there are at most `ed` accepted vectors. A source tag of length `t>0` was built by extending an already accepted tag of length `t−1`; the successive ancestors along that chain are distinct accepted vectors. Thus `t` cannot exceed the number of strict extensions and hence `ed`. Projection preserves the same underlying source word, adding only the named initial port. ∎
+
+This is a finite-precision witness bound, not a claim that all actual return words have bounded length, or a bit-complexity bound for black-box matrix representations.
 
 ## 3. Direct receiver realization and its converse
 

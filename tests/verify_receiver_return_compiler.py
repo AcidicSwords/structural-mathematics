@@ -100,6 +100,13 @@ def random_cases():
         b=Matrix(r,1,lambda i,j:rng.randrange(-2,3))
         cur=ReceiverReturn(AA,B,C,c,b,p,e)
         assert cur.plus.certify() and cur.minus.certify()
+        # A strict subgroup enlargement costs at least one p-adic digit.
+        # There are only d*e digits in the source vector group, hence no
+        # acquired actual augmented source word can be deeper than d*e.
+        assert all(len(g.steps)<=d*e for g in cur.plus.generators)
+        assert all(len(g.steps)<=d*e for g in cur.minus.generators)
+        assert all(len(g.steps)<=d*e for g in cur.suffix.generators)
+        assert all(len(g.steps)<=d*e for g in cur.prefix.generators)
         assert_source_tags(cur)
         # All requested words and code updates, independently via actual matrices.
         for t in range(9):
