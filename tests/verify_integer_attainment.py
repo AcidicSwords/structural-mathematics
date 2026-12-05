@@ -125,3 +125,42 @@ for copies in (1,4,8):
     print("connected fixture",copies,D["n"],len(D["edges"]),R["rank"],R["peak"],R["count"],P["peak"],flush=True)
 assert solve_collision(2,list(product((0,1),repeat=3)),cap=1)["status"]=="UNRESOLVED"
 print("all exact assertions passed",flush=True)
+
+from integer_attainment import HOLE2,HOLE2_FRACTION,HOLE2_SIGNED,HOLE2_COVERS
+assert incidence(3,HOLE2,HOLE2_SIGNED)==(1,)*9
+assert incidence(3,HOLE2,HOLE2_FRACTION)==(1,)*9 and min(HOLE2_FRACTION)==Fraction(1,5)
+assert covers(3,HOLE2)==0
+for k,g in zip((2,3),HOLE2_COVERS):assert incidence(3,HOLE2,g)==(k,)*9
+A=Matrix([[int(t[v//3]==v%3) for t in HOLE2] for v in range(9)])
+assert A[[0,1,2,3,4,6,7],list(range(7))].det()==-1
+checks=positive=0
+rng=Random(222)
+for n in (1,2,3):
+    E=list(product(range(n),repeat=3))
+    inputs=([E[j] for j in range(len(E)) if mask>>j&1] for mask in range(1<<len(E))) if n<=2 else (rng.sample(E,rng.randrange(len(E)+1)) for _ in range(100))
+    for T in inputs:
+        D=single_defect(n,T,conductor_two=True);N=D["n"];S=D["edges"]
+        a=covers(n,T);assert covers(N,S)==a
+        for k,g in zip((2,3),D["dilations"]):assert incidence(N,S,g)==(k,)*(3*N) and min(g)>=0
+        u=D["signed"];assert sum(v<0 for v in u)==1 and min(u)==-1
+        if a:
+            M=set(covers(n,T,one=True))
+            v=tuple(int(j in M) for j in range(len(T)))+(0,)*(3*n)+(1,)*(2*n-1)+tuple(int(j in D["gate_pair"]) for j in range(D["gate_size"]))+(1,1)
+            assert incidence(N,S,v)==(1,)*(3*N)
+            assert sum(x!=y for x,y in zip(v,u))==6*n+4
+        checks+=1;positive+=bool(a)
+print("conductor-two reduction",checks,"SAT",positive,flush=True)
+rng=Random(9864);regular=0;yes=0
+for n in (3,4,5):
+    done=0
+    while done<35:
+        a=[i for i in range(n) for _ in range(3)]
+        b=a[:];c=a[:];rng.shuffle(b);rng.shuffle(c);T=sorted(zip(a,b,c))
+        if len(set(T))<len(T):continue
+        D=single_defect(n,T,conductor_two=True)
+        a=covers(n,T);assert covers(D["n"],D["edges"])==a
+        assert min(D["fraction"])>=Fraction(1,10)
+        assert max(map(len,rows(D["n"],D["edges"])))<=4
+        regular+=1;done+=1;yes+=bool(a)
+print("conductor-two regular",regular,"SAT",yes,"UNSAT",regular-yes,flush=True)
+print("all conductor-two assertions passed",flush=True)
