@@ -32,6 +32,8 @@ on:
       - "src/jet_ports.py"
       - "tests/verify_jet_ports.py"
       - "src/consequence_moments.py"
+      - "src/target_recovery.py"
+      - "tests/verify_target_recovery.py"
       - "tests/verify_consequence_moments.py"
       - "src/gram_observer.py"
       - "tests/verify_gram_observer.py"
@@ -114,6 +116,8 @@ jobs:
         run: |
           python tests/verify_jet_ports.py > jet-ports-verification.log
           python tests/verify_consequence_moments.py > consequence-moments-verification.log
+      - name: Verify transposed target recovery, support surrogates and exact copy overlaps
+        run: python tests/verify_target_recovery.py > target-recovery-verification.log
       - name: Install pinned elan
         uses: ./.github/actions/install-elan
       - name: Fetch pinned Mathlib cache and kernel-check the wave theory
@@ -166,5 +170,6 @@ jobs:
             existential-frontier-verification.log
             jet-ports-verification.log
             consequence-moments-verification.log
+            target-recovery-verification.log
             port-separator-verification.log
           if-no-files-found: ignore
