@@ -28,6 +28,11 @@ on:
       - "math/EXISTENTIAL_FRONTIER.md"
       - "src/existential_frontier.py"
       - "tests/verify_existential_frontier.py"
+      - "math/JET_PORTS.md"
+      - "src/jet_ports.py"
+      - "tests/verify_jet_ports.py"
+      - "src/consequence_moments.py"
+      - "tests/verify_consequence_moments.py"
       - "src/gram_observer.py"
       - "tests/verify_gram_observer.py"
       - "src/port_separator.py"
@@ -105,6 +110,10 @@ jobs:
         run: python tests/verify_port_separator.py > port-separator-verification.log
       - name: Verify existential frontier, exact certificate ranks and affine residuals
         run: python tests/verify_existential_frontier.py > existential-frontier-verification.log
+      - name: Verify moving derivative ports and positive moment consequences
+        run: |
+          python tests/verify_jet_ports.py > jet-ports-verification.log
+          python tests/verify_consequence_moments.py > consequence-moments-verification.log
       - name: Install pinned elan
         uses: ./.github/actions/install-elan
       - name: Fetch pinned Mathlib cache and kernel-check the wave theory
@@ -130,6 +139,7 @@ jobs:
           lake env lean ../research/graded_wave/CompositionalResiduals.lean
           lake env lean ../research/graded_wave/AlgebraicObserver.lean
           lake env lean ../research/graded_wave/ExistentialFrontier.lean
+          lake env lean ../research/graded_wave/JetPorts.lean
           lake env lean ../research/graded_wave/PortSeparator.lean
       - name: Preserve experimental wave-check log
         if: always()
@@ -154,5 +164,7 @@ jobs:
             image-frontier-verification.log
             gram-observer-verification.log
             existential-frontier-verification.log
+            jet-ports-verification.log
+            consequence-moments-verification.log
             port-separator-verification.log
           if-no-files-found: ignore
