@@ -1,0 +1,125 @@
+"""Independent truth-table oracles and rank/quantifier boundary examples."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from itertools import product as cube
+from random import Random
+from existential_frontier import (Train,Basis,action,constant,clause,minimize,product,xor,restrict,exists_one,possibilities,solve)
+rng=Random(64126)
+def truth(n,C,w):return int(all(any(w[abs(x)-1]==int(x>0) for x in c) for c in C))
+def rank_rows(rows):
+    B={}
+    for x in rows:
+        while x:
+            p=x.bit_length()-1
+            if p not in B:B[p]=x;break
+            x^=B[p]
+    return len(B)
+def ranks(F):
+    n=F.n
+    return tuple(rank_rows(sum(F.eval(a+b)<<j for j,b in enumerate(cube((0,1),repeat=n-i))) for a in cube((0,1),repeat=i)) for i in range(n+1))
+checks=0;projections=0;patterns=0;rankchecks=0;decisions=0
+for trial in range(100):
+    n=rng.randrange(0,7);C=[tuple(rng.choice((-1,1))*rng.randrange(1,n+1) for _ in range(rng.randrange(0,4))) if n else () for _ in range(rng.randrange(0,7))]
+    F=constant(n,1);partial=[];states=list(cube((0,1),repeat=n))
+    for c in C:
+        partial.append(c);F=minimize(product(F,clause(n,c)))
+        assert all(F.eval(w)==truth(n,partial,w) for w in states);checks+=len(states)
+        r=ranks(F);assert (not any(r) and F.start==0) or F.widths==r;rankchecks+=len(r)
+    for _ in range(3):
+        pat=tuple(rng.choice((None,0,1)) for _ in range(n));allowed=[w for w in states if all(a is None or a==b for a,b in zip(pat,w))]
+        got=possibilities(F,pat);assert set(got)=={truth(n,C,w) for w in allowed}
+        assert all(w in allowed and truth(n,C,w)==b for b,w in got.items());patterns+=1
+    if n:
+        i=rng.randrange(n);G=exists_one(F,i)
+        assert all(G.eval(w)==max(F.eval(w[:i]+(b,)+w[i+1:]) for b in (0,1)) for w in states);projections+=len(states)
+    for forget in (False,True):
+        out=solve(n,C,forget=forget)
+        yes=any(truth(n,C,w) for w in states)
+        assert out['status']==('SAT' if yes else 'UNSAT')
+        if yes:assert truth(n,C,out['witness'])
+        decisions+=1
+print('small',dict(systems=100,truth_checks=checks,projection_checks=projections,patterns=patterns,rank_checks=rankchecks,decisions=decisions),flush=True)
+# Fixed blocked variable order, equality on each pair: full truth cut rank 2^k,
+# but after the two clauses of a pair its private variables can be forgotten.
+for k in (4,8,16,24):
+    C=[c for i in range(1,k+1) for c in ((-i,k+i),(i,-k-i))]
+    out=solve(2*k,C,forget=True,cap=8);assert out['status']=='SAT' and out['peak']<=4
+    print('equality',k,'full_cut_rank',2**k,'live_peak',out['peak'],flush=True)
+# Cap refusal must not become NO.
+C=[c for i in range(1,5) for c in ((-i,4+i),(i,-4-i))]
+assert solve(8,C,forget=False,cap=4)['status']=='UNRESOLVED'
+# Projection of u^T M v: explicit ordered program of width 2r+2.
+def bilinear(r):
+    w=2*r+2;out=w-1;n=r+r*r+r
+    U=[]
+    for i in range(r):U.append((0,1+i))
+    for i in range(r):
+        for j in range(r):U.append((1+i,1+r+j))
+    for j in range(r):U.append((1+r+j,out))
+    C=[]
+    for i,(a,b) in enumerate(U):
+        core=[]
+        for bit in (0,1):
+            rows=tuple((1<<j)^((1<<b) if bit and j==a else 0) for j in range(w))
+            if i==0:rows=(rows[0],)
+            if i==n-1:rows=tuple((x>>out)&1 for x in rows)
+            core.append(rows)
+        C.append(tuple(core))
+    return Train((1,)+(w,)*(n-1)+(1,),tuple(C))
+for r in (1,2,3):
+    F=bilinear(r);masks=list(cube((0,1),repeat=r));profiles=set();checks=0
+    for M in cube((0,1),repeat=r*r):
+        profile=0
+        for j,v in enumerate(masks):
+            expected=int(any(sum(M[a*r+b]*v[b] for b in range(r))%2 for a in range(r)))
+            got=possibilities(F,(None,)*r+M+v);assert (1 in got)==bool(expected)
+            for b,w in got.items():
+                u=w[:r];actual=sum(u[a]*M[a*r+c]*v[c] for a in range(r) for c in range(r))%2
+                assert F.eval(w)==actual==b
+            profile|=expected<<j;checks+=1
+        profiles.add(profile)
+    assert rank_rows(profiles)==2**r-1
+    assert len(profiles)==(2,5,16)[r-1]
+    print('projection',r,'source_width',F.width,'profiles',len(profiles),'projected_rank',rank_rows(profiles),'comparisons',checks,flush=True)
+# Same-count cancellation is not a zero existential observation.
+assert possibilities(constant(5,1),(None,)*5)=={1:(0,)*5}
+print('passed',flush=True)
+# Compare the small Schur-product row chart with explicitly expanded tensors.
+from existential_frontier import tensor_row_chart,synchronized
+from math import prod
+checks=0
+for _ in range(180):
+    widths=tuple(rng.randrange(1,5) for _ in range(rng.randrange(1,5)))
+    vs=[tuple(rng.randrange(1<<w) for w in widths) for _ in range(rng.randrange(1,8))]
+    full=[sum(int(all((v[a]>>t)&1 for a,t in enumerate(c)))<<j for j,v in enumerate(vs)) for c in cube(*[range(w) for w in widths])]
+    a=tensor_row_chart(vs,widths)
+    assert rank_rows(full)==rank_rows(a)==rank_rows(full+a)==len(a)
+    checks+=1
+print('factored tensor row charts',checks,flush=True)
+checks=0
+for _ in range(80):
+    n=rng.randrange(1,7);C=[tuple(rng.choice((-1,1))*rng.randrange(1,n+1) for _ in range(rng.randrange(0,4))) for _ in range(rng.randrange(1,7))]
+    fs=[minimize(clause(n,c)) for c in C]
+    pat=tuple(rng.choice((0,1,None)) for _ in range(n))
+    yes=any(truth(n,C,w) and all(a is None or a==b for a,b in zip(pat,w)) for w in cube((0,1),repeat=n))
+    out=synchronized(fs,pat)
+    assert out['status']==('SAT' if yes else 'UNSAT')
+    if yes:assert truth(n,C,out['witness']) and all(a is None or a==b for a,b in zip(pat,out['witness']))
+    checks+=1
+print('synchronized decisions',checks,flush=True)
+# 64 repeated width-two observers; product width 2^64 but actual same-word
+# span has only two directions. This is NOT independent occurrence selection.
+f=clause(8,(1,8));out=synchronized([f]*64,cap=4)
+assert out['status']=='SAT' and out['peak']==2 and out['product_peak']==2**64
+print('shared source',out,flush=True)
+# Distinct constraints, shared controlling bit. Individual clause trains are
+# minimized first. A bad source order exposes exponentially many prefixes.
+n=65;fs=[minimize(clause(n,(1,j))) for j in range(2,n+1)]
+out=synchronized(fs,cap=4)
+assert out['status']=='SAT' and out['peak']==2 and out['product_peak']==2**64
+print('64 distinct clauses',out,flush=True)
+fs=[minimize(clause(9,(j,9))) for j in range(1,9)]
+out=synchronized(fs,cap=16)
+assert out['status']=='UNRESOLVED' and out['peak']==17
+print('unfavourable source order',out,flush=True)
