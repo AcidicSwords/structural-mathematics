@@ -269,7 +269,7 @@ def coordinate_pass(starts,targets,limit,graph,group_cap=512,node_cap=400000):
     return candidates,stats
 
 
-def optimize(starts,targets,limit,capacity,incumbent,group_cap=512,node_cap=400000,passes=3,affine_charts=0,multiport_charts=0,slice_states=1000,entry_cap=100000,implicit_iterations=0,implicit_seconds=10,return_cuts=0,return_helpers=3,return_seconds=20,return_merges=0,return_joint=False):
+def optimize(starts,targets,limit,capacity,incumbent,group_cap=512,node_cap=400000,passes=3,affine_charts=0,multiport_charts=0,slice_states=1000,entry_cap=100000,implicit_iterations=0,implicit_seconds=10,return_cuts=0,return_helpers=3,return_seconds=20,return_merges=0,return_joint=False,receiver_exchange_seconds=0):
     original=replay(starts,targets,limit,capacity,incumbent);graph=prune(original,targets)
     best=incumbent;seen={frozenset(graph)};records=[]
     def attempt(g):
@@ -311,6 +311,15 @@ def optimize(starts,targets,limit,capacity,incumbent,group_cap=512,node_cap=4000
                                          cut_cap=return_cuts,helper_cap=return_helpers,
                                          seconds=return_seconds,node_cap=node_cap,merge_cap=return_merges,joint=return_joint)
         for g in candidates:attempt(g)
+    exchange_stats=None
+    if receiver_exchange_seconds:
+        from neutral_exchange import exchanges
+        chart_graph=prune(replay(starts,targets,limit,capacity,best),targets)
+        exchange_stats={};tried=0;before=len(best)
+        for h,v,g,info in exchanges(starts,targets,[*starts,*chart_graph],limit,
+                                    seconds=receiver_exchange_seconds,report=exchange_stats):
+            tried+=1;attempt(g)
+        exchange_stats.update(physical_candidates=tried,saved=before-len(best))
     implicit_stats=None
     if implicit_iterations:
         from implicit_boundary import solve as solve_boundary, check_regions
@@ -322,14 +331,14 @@ def optimize(starts,targets,limit,capacity,incumbent,group_cap=512,node_cap=4000
         if implicit_stats['status']=='OPTIMAL_PERSISTENT':
             attempt(implicit_stats['graph'])
     replay(starts,targets,limit,capacity,best)
-    return best,dict(passes=records,affine=affine_stats,multiport=multiport_stats,implicit=implicit_stats,return_tree=return_stats,old=len(incumbent),new=len(best),saved=len(incumbent)-len(best))
+    return best,dict(passes=records,affine=affine_stats,multiport=multiport_stats,implicit=implicit_stats,return_tree=return_stats,receiver_exchange=exchange_stats,old=len(incumbent),new=len(best),saved=len(incumbent)-len(best))
 
 def run_job(job):
-    row,puzzle,selected,group_cap,node_cap,passes,affine_charts,multiport_charts,slice_states,entry_cap,implicit_iterations,implicit_seconds,return_cuts,return_helpers,return_seconds,return_merges,return_joint=job
+    row,puzzle,selected,group_cap,node_cap,passes,affine_charts,multiport_charts,slice_states,entry_cap,implicit_iterations,implicit_seconds,return_cuts,return_helpers,return_seconds,return_merges,return_joint,receiver_exchange_seconds=job
     s=json.loads(puzzle['starting_values']);t=json.loads(puzzle['targets'])
     L=int(puzzle['value_limit']);C=int(puzzle['registers']);program=json.loads(row['program'])
     if selected:
-        best,stats=optimize(s,t,L,C,program,group_cap,node_cap,passes,affine_charts,multiport_charts,slice_states,entry_cap,implicit_iterations,implicit_seconds,return_cuts,return_helpers,return_seconds,return_merges,return_joint)
+        best,stats=optimize(s,t,L,C,program,group_cap,node_cap,passes,affine_charts,multiport_charts,slice_states,entry_cap,implicit_iterations,implicit_seconds,return_cuts,return_helpers,return_seconds,return_merges,return_joint,receiver_exchange_seconds)
     else:
         best=program;replay(s,t,L,C,best);stats=dict(old=len(program),new=len(program),saved=0,passes=[])
     return {'id':row['id'],'program':json.dumps(best,separators=(',',':'))},dict(id=row['id'],**stats)
@@ -339,10 +348,11 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('puzzles',type=Path);p.add_argument('portfolio',type=Path);p.add_argument('output',type=Path)
     p.add_argument('--group-cap',type=int,default=512);p.add_argument('--node-cap',type=int,default=400000)
-    p.add_argument('--passes',type=int,default=3);p.add_argument('--affine-charts',type=int,default=0);p.add_argument('--multiport-charts',type=int,default=0);p.add_argument('--slice-states',type=int,default=1000);p.add_argument('--entry-cap',type=int,default=100000);p.add_argument('--implicit-iterations',type=int,default=0);p.add_argument('--implicit-seconds',type=float,default=10);p.add_argument('--return-cuts',type=int,default=0);p.add_argument('--return-helpers',type=int,default=3);p.add_argument('--return-seconds',type=float,default=20);p.add_argument('--return-merges',type=int,default=0);p.add_argument('--return-joint',action='store_true');p.add_argument('--workers',type=int,default=1);p.add_argument('--ids',nargs='*')
+    p.add_argument('--passes',type=int,default=3);p.add_argument('--affine-charts',type=int,default=0);p.add_argument('--multiport-charts',type=int,default=0);p.add_argument('--slice-states',type=int,default=1000);p.add_argument('--entry-cap',type=int,default=100000);p.add_argument('--implicit-iterations',type=int,default=0);p.add_argument('--implicit-seconds',type=float,default=10);p.add_argument('--return-cuts',type=int,default=0);p.add_argument('--return-helpers',type=int,default=3);p.add_argument('--return-seconds',type=float,default=20);p.add_argument('--return-merges',type=int,default=0);p.add_argument('--return-joint',action='store_true');p.add_argument('--receiver-exchange-seconds',type=float,default=0);p.add_argument('--workers',type=int,default=1);p.add_argument('--ids',nargs='*')
     a=p.parse_args();receipt=a.output.with_suffix('.json')
     if a.output.suffix.lower()!='.csv' or a.output.exists() or receipt.exists():p.error('choose fresh CSV/JSON paths')
     if min(a.group_cap,a.node_cap,a.passes,a.workers,a.slice_states,a.entry_cap)<1 or min(a.affine_charts,a.multiport_charts,a.implicit_iterations,a.return_cuts,a.return_helpers,a.return_merges)<0 or min(a.implicit_seconds,a.return_seconds)<=0:p.error('budgets and workers must be positive')
+    if a.receiver_exchange_seconds<0:p.error('negative exchange budget')
     if a.return_joint and a.return_merges:p.error('--return-joint is unrestricted; omit --return-merges')
     def rows(path):
         with path.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
@@ -353,7 +363,7 @@ def main():
     expected={k for k in puzzles if k.startswith('scored_')} or set(puzzles)
     if {r['id'] for r in old}!=expected:raise ValueError('portfolio does not cover the input scored rows')
     if a.ids is not None and not set(a.ids)<=expected:raise ValueError('unknown selected ID')
-    jobs=[(r,puzzles[r['id']],a.ids is None or r['id'] in a.ids,a.group_cap,a.node_cap,a.passes,a.affine_charts,a.multiport_charts,a.slice_states,a.entry_cap,a.implicit_iterations,a.implicit_seconds,a.return_cuts,a.return_helpers,a.return_seconds,a.return_merges,a.return_joint) for r in old]
+    jobs=[(r,puzzles[r['id']],a.ids is None or r['id'] in a.ids,a.group_cap,a.node_cap,a.passes,a.affine_charts,a.multiport_charts,a.slice_states,a.entry_cap,a.implicit_iterations,a.implicit_seconds,a.return_cuts,a.return_helpers,a.return_seconds,a.return_merges,a.return_joint,a.receiver_exchange_seconds) for r in old]
     records=[];out=[]
     def collect(iterator):
         for row,record in iterator:

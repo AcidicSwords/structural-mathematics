@@ -450,7 +450,9 @@
         "competitions/santa-2026/COUPLED_CORE.md",
         "competitions/santa-2026/certificates/incidence_acquisition.py",
         "competitions/santa-2026/certificates/causal_families.py",
-        "competitions/santa-2026/certificates/CausalFamilies.lean"
+        "competitions/santa-2026/certificates/CausalFamilies.lean",
+        "competitions/santa-2026/certificates/receiver_cuts.py",
+        "competitions/santa-2026/certificates/neutral_exchange.py"
       ],
       "receiver": "Cumulative target coverage on the actual register machine",
       "limit": "Retained local score and scoped optima; no universal program optimum."
@@ -1540,6 +1542,28 @@
       "kind": "lean",
       "path": "competitions/santa-2026/certificates/CausalFamilies.lean",
       "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "check-santa-receiver-cuts",
+      "route": "santa",
+      "groups": [
+        "santa-python"
+      ],
+      "kind": "python",
+      "path": "competitions/santa-2026/certificates/test_receiver_cuts.py",
+      "cwd": "competitions/santa-2026/certificates",
+      "args": []
+    },
+    {
+      "id": "check-santa-neutral-exchange",
+      "route": "santa",
+      "groups": [
+        "santa-python"
+      ],
+      "kind": "python",
+      "path": "competitions/santa-2026/certificates/test_neutral_exchange.py",
+      "cwd": "competitions/santa-2026/certificates",
       "args": []
     }
   ]

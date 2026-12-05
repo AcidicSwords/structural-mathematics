@@ -165,6 +165,41 @@ theorem separator_glue (F : A → S → Prop) (G : B → S → Prop) (s : S) :
   · rintro ⟨⟨a,hf⟩,⟨b,hg⟩⟩; exact ⟨a,b,hf,hg⟩
 end Forget
 
+/-- Every separating region must admit a genuine first write. -/
+def crosses (legal : V → V → V → Prop) (D R : Set V) : Prop :=
+  ∃ a ∈ R, ∃ b ∈ R, ∃ c ∈ D, c ∉ R ∧ legal a b c
+
+theorem closed_region_contains (legal : V → V → V → Prop) (D B R : Set V)
+    (hB : B ⊆ R) (hc : ¬ crosses legal D R) {v : V}
+    (hv : Derive legal D B v) : v ∈ R := by
+  classical
+  induction hv with
+  | start h => exact hB h
+  | write ha hb hd hl ia ib =>
+    by_contra hn
+    exact hc ⟨_,ia,_,ib,_,hd,hn,hl⟩
+
+/-- No full conditional closure is necessary in the specification:
+all receiver-separating crossing factors characterize rooted attainment. -/
+theorem receiver_cut_iff (legal : V → V → V → Prop) (D B E : Set V) :
+    (∀ v ∈ E, Derive legal D B v) ↔
+      ∀ R : Set V, B ⊆ R → ¬ (E ⊆ R) → crosses legal D R := by
+  classical
+  constructor
+  · intro h R hB hmiss
+    by_contra hn
+    exact hmiss (fun v hv => closed_region_contains legal D B R hB hn (h v hv))
+  · intro h v hv
+    let R : Set V := {x | Derive legal D B x}
+    have hB : B ⊆ R := fun _ hx => Derive.start hx
+    by_contra hn
+    have hm : ¬ (E ⊆ R) := fun he => hn (he hv)
+    obtain ⟨a,ha,b,hb,c,hd,hc,hl⟩ := h R hB hm
+    exact hc (Derive.write ha hb hd hl)
+
+#print axioms closed_region_contains
+#print axioms receiver_cut_iff
+
 #print axioms point_family
 #print axioms family_rooted_iff
 #print axioms delta_step

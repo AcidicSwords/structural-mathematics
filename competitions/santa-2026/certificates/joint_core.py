@@ -161,6 +161,8 @@ class Search:
         self.family_calls=self.family_completed=self.family_fallbacks=self.family_witnesses=0
         self.family_work=self.family_pairs=self.family_nodes=self.family_live_nodes=self.family_worlds=0
         self.family_interface=0
+        self.receiver_calls=self.receiver_completed=self.receiver_fallbacks=0
+        self.receiver_inverse_probes=self.receiver_replays=0
         self.incidence_calls=self.incidence_fallbacks=self.incidence_curves=0
         self.incidence_resultants=self.incidence_internal_resultants=0
         self.incidence_projected_away=self.incidence_pairs=self.incidence_witnesses=0
@@ -264,12 +266,31 @@ class Search:
                 if x is not None:X.add(x)
         return X
     def family(self,F,C):
-        from causal_families import solve
+        from causal_families import solve as forward_solve
+        from receiver_cuts import solve as receiver_solve
         self.family_calls+=1
-        status,models,info=solve(self.B,self.T,F,self.L,C,
-            seconds=min(.25,max(.001,self.deadline-monotonic())),
-            work=min(120000,max(1,(self.work_cap-self.work)//4)),
-            node_cap=16000,tick=self.tick,prefer=self.prefer)
+        def attempt(solve,work,seconds):
+            return solve(self.B,self.T,F,self.L,C,
+                seconds=min(seconds,max(.001,self.deadline-monotonic())),
+                work=min(work,max(1,(self.work_cap-self.work)//4)),
+                node_cap=16000,tick=self.tick,prefer=self.prefer)
+        # For fully acquired small root banks, inverse receiver cut factors
+        # avoid building the full conditional arithmetic supports. The
+        # open-bank forward/causal route remains cheaper on several rows.
+        if all(small_domain(c,self.L) is not None for c in C):
+            self.receiver_calls+=1
+            status,models,info=attempt(receiver_solve,60000,.12)
+            self.receiver_inverse_probes+=info.get('inverse_probes',0)
+            self.receiver_replays+=info.get('replays',0)
+            if status=='UNKNOWN':
+                self.receiver_fallbacks+=1
+                self.family_work+=info.get('work',0)
+                status,models,info=attempt(forward_solve,120000,.25)
+            else:
+                self.receiver_completed+=1
+                info['route']='direct_receiver_cuts'
+        else:
+            status,models,info=attempt(forward_solve,120000,.25)
         self.family_work+=info.get('work',0);self.family_pairs+=info.get('pairs',0)
         self.family_nodes=max(self.family_nodes,info.get('nodes',0))
         self.family_live_nodes=max(self.family_live_nodes,info.get('live_nodes',0))
@@ -398,7 +419,7 @@ class Search:
             if g is not None:return g
         return None
     def stats(self):
-        return {k:getattr(self,k) for k in ('states','work','joins','cycles','entries','fixed_domains','replays','memo_hits','incidence_calls','incidence_fallbacks','incidence_curves','incidence_resultants','incidence_internal_resultants','incidence_projected_away','incidence_pairs','incidence_witnesses','incidence_transposed','incidence_replays','incidence_binary_witnesses','incidence_fixed_clauses','incidence_internal_clauses','family_calls','family_completed','family_fallbacks','family_witnesses','family_work','family_pairs','family_nodes','family_live_nodes','family_worlds','family_interface')}|{'forced':len(self.forced)}
+        return {k:getattr(self,k) for k in ('states','work','joins','cycles','entries','fixed_domains','replays','memo_hits','incidence_calls','incidence_fallbacks','incidence_curves','incidence_resultants','incidence_internal_resultants','incidence_projected_away','incidence_pairs','incidence_witnesses','incidence_transposed','incidence_replays','incidence_binary_witnesses','incidence_fixed_clauses','incidence_internal_clauses','family_calls','family_completed','family_fallbacks','family_witnesses','family_work','family_pairs','family_nodes','family_live_nodes','family_worlds','family_interface','receiver_calls','receiver_completed','receiver_fallbacks','receiver_inverse_probes','receiver_replays')}|{'forced':len(self.forced)}
 
 
 def decide(B,T,L,h,seconds=5,states=100000,work=2000000,prefer=(),internal=True,families=True):
