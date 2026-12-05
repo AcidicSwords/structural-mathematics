@@ -173,3 +173,34 @@ for nv,E in [(4,[(a,b) for a in range(4) for b in range(a+1,4)]),
             assert cnf['status']=='UNSAT'
             assert all(len(a)>=len(b) for a,b in zip(cnf['prefixes'],out['prefixes']));cnf_checks+=n+1
 print('Tseitin',{'edge_orders':24,'prefix_rank_checks':rankchecks,'independent_syndrome_checks':syndrome_checks,'CNF_rank_transfer_checks':cnf_checks},flush=True)
+# Translation to affine consequences and the remaining nonlinear port.
+from existential_frontier import affine_residual,project
+for trial in range(100):
+    n=rng.randrange(0,9);tables=[]
+    for _ in range(rng.randrange(0,8)):
+        ids=tuple(rng.sample(range(n),rng.randrange(0,min(n,4)+1)))
+        S={s for s in range(1<<len(ids)) if rng.randrange(3)}
+        tables.append((ids,S))
+    out=affine_residual(n,tables)
+    yes=any(all(project(x,ids) in S for ids,S in tables) for x in range(1<<n))
+    assert out['status']==('SAT' if yes else 'UNSAT')
+    if yes:
+        x=sum(b<<i for i,b in enumerate(out['witness']));assert all(project(x,ids) in S for ids,S in tables)
+print('affine residual random',100,flush=True)
+# K_3,3 odd parity contradiction, exact local affine recognition (not a named
+# parity assumption in the solver). All local relations are supplied as tables.
+E=[(a,b) for a in range(3) for b in range(3,6)]
+T=[]
+for v in range(6):
+    ids=tuple(i for i,e in enumerate(E) if v in e);q=int(v==0)
+    T.append((ids,{x for x in range(1<<len(ids)) if x.bit_count()%2==q}))
+out=affine_residual(len(E),T,cap=0);assert out['status']=='UNSAT' and out['rounds']==1
+print('Tseitin affine bypass',out,flush=True)
+# 100 variables, 96 exact affine copy conditions, and a nonlinear residual
+# on four joint directions; no enumeration of the 100-dimensional source.
+T=[((j%4,j),{0,3}) for j in range(4,100)]
+T.extend([((4,5,6),set(range(1,8))),((96,97,99),set(range(7)))])
+out=affine_residual(100,T,cap=4)
+assert out['status']=='SAT' and out['affine_rank']==96 and out['residual_rank']==4
+print('affine plus nonlinear', {k:v for k,v in out.items() if k!='witness'},flush=True)
+assert affine_residual(100,T,cap=3)['status']=='UNRESOLVED'
