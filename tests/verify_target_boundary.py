@@ -117,3 +117,35 @@ C,_=project_edge_interior(n,E,B);assert C==[(-2,1)]
 h=lift_edge_interior(n,E,B,(1,1));assert len(h)==n-1
 E.append((n-1,0));C,_=project_edge_interior(n,E,B);assert C==[]
 print('large projection',n,'vertices, one tree clause / no cycle clauses',flush=True)
+# Exact automatic projection on arbitrary mixed-occurrence CNFs, not only
+# supplied graph instances. Compare all residual exterior fibers.
+from target_boundary import condense_cnf,lift_condensed
+checks=lifts=rounds=0
+for trial in range(240):
+    n=rng.randrange(1,8);C=[tuple(rng.choice((-1,1))*rng.randrange(1,n+1) for _ in range(rng.randrange(1,5))) for _ in range(rng.randrange(0,9))]
+    R=condense_cnf(n,C);left=[i for i in range(n) if i+1 not in R['removed']]
+    def ok(w,F):return all(any(w[abs(a)-1]==int(a>0) for a in c) for c in F)
+    possible={tuple(w[i] for i in left) for w in product((0,1),repeat=n) if ok(w,C)}
+    for z in product((0,1),repeat=len(left)):
+        w=[0]*n
+        for i,b in zip(left,z):w[i]=b
+        yes=ok(w,R['clauses']);assert yes==(z in possible);checks+=1
+        if yes:
+            out=lift_condensed(n,R,w);assert ok(out,C) and tuple(out[i] for i in left)==z;lifts+=1
+    rounds=max(rounds,len(R['trace']))
+    assert sum(map(len,R['clauses']))<=sum(map(len,C))
+print('automatic CNF reduction',dict(systems=240,exterior_fibers=checks,witness_lifts=lifts,max_rounds=rounds),flush=True)
+# Polarity basis (all ordinary clauses of one scope), across characteristics.
+checks=0
+for p in (2,3,5,7,11):
+    for k in range(1,5):
+        d=1<<k;A=[[int(i!=j)%p for i in range(d)] for j in range(d)];rank=0
+        for j in range(d):
+            r=next((i for i in range(rank,d) if A[i][j]),None)
+            if r is None:continue
+            A[r],A[rank]=A[rank],A[r];u=pow(A[rank][j],-1,p);A[rank]=[a*u%p for a in A[rank]]
+            for i in range(rank+1,d):
+                u=A[i][j];A[i]=[(a-u*b)%p for a,b in zip(A[i],A[rank])]
+            rank+=1
+        assert rank==d-int((d-1)%p==0);checks+=1
+print('polarity span checks',checks,flush=True)
