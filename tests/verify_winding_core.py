@@ -1,4 +1,4 @@
-"""Independent exact-cover/colour and integer row-lattice oracles for OG.29-33."""
+"""Independent exact-cover/colour and integer row-lattice oracles for OG.29-34."""
 from itertools import combinations,product
 from fractions import Fraction as Q
 from math import gcd
@@ -229,3 +229,36 @@ for _ in range(40):
         rem=(W*U1[:,k1:]).rank();assert rem<remaining;remaining=rem;rank=k1;count+=1
     assert count<=d;checks+=1;steps+=count
 print('hidden valid-core rank drops',checks,'strict enlargements',steps,flush=True)
+from winding_core import fractional_vertex_cut,verify_fractional_cut,digit_cut_solve,verify_source_row
+rng=Random(3499);checks=0
+for h in (2,3,4):
+    for _ in range(40):
+        while True:
+            A=tuple(tuple(rng.randrange(-3,4) for _ in range(h)) for _ in range(h));M=mat(A,h)
+            if abs(M.det())>1:break
+        b=tuple(rng.randrange(-3,4) for _ in range(h));x=tuple(map(Q,M.inv()*Matrix(h,1,b)))
+        if all(v.denominator==1 for v in x):continue
+        R=fractional_vertex_cut(A,b,x);assert verify_fractional_cut(A,b,R)
+        assert all(dot(R['normal'],z)<=R['bound'] for z in product(range(-2,3),repeat=h) if all(dot(a,z)<=c for a,c in zip(A,b)))
+        checks+=1
+print('actual Smith digit cuts',checks,flush=True)
+B=chart(graph(5,((0,1),(0,2),(1,2),(1,3),(2,3),(0,4),(1,4),(2,4),(3,4))),(1,2,0,2,0))
+R=digit_cut_solve(B);assert R['status']=='UNSAT' and R['digits']==1
+h=len(B['target']);base=crt_base(B);K=tuple(tuple(6*int(i==j) for i in range(h)) for j in range(h));A=[];b=[]
+for i,L in enumerate(B['length']):
+    for s in (-1,1):A.append(tuple(s*v[i]//6 for v in K));b.append((L-s*base[i])//6)
+for kind,D in R['log']:
+    if kind=='source':
+        assert verify_source_row(B,base,K,D);A.append(D[0]);b.append(D[1])
+    else:
+        assert verify_fractional_cut(A,b,D);A.append(D['normal']);b.append(D['bound'])
+assert tuple(A)==R['rows'] and tuple(b)==R['rhs'] and verify_lp(A,b,(0,)*h,R['certificate'])
+print('actual gain solved by arithmetic only', {k:R[k] for k in ('status','cycles','digits','lp_calls')},flush=True)
+# Explicit conditional high-dimensional rank-one chart: one missing digit
+# changes the relaxed half endpoint into an actual integer fibre.
+h=24;A=[tuple(2*x for x in unit(0,h))];L=[7];base=[-11]
+for i in range(1,h):
+    A.extend((unit(i,h),tuple(int(j==i)-int(j==0) for j in range(h))));L.extend((9,9));base.extend((3,3))
+B=bouquet(L,tuple(x%3 for x in base));K=tuple(tuple(6*a[j] for a in A) for j in range(h));R=digit_cut_solve(B,tuple(base),K,digit_cap=10)
+assert R['status']=='SAT' and R['digits']>=1
+print('24-dimensional conditional digit route', {k:R[k] for k in ('status','cycles','digits','lp_calls')},flush=True)

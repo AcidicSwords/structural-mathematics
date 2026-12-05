@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Algebraic kernel of OG.29-33. Independent projected normals cannot absorb
+Algebraic kernel of OG.29-34. Independent projected normals cannot absorb
 an explicit missing integer generator. Integral decoders lift tight bases.
 The signed-potential nearest-rounding lemma holds in arbitrary dimension.
 The graph separator, Smith acquisition and fixed-dimension MILP complexity
@@ -86,6 +86,27 @@ theorem signed_nearest_global {V E : Type*} (u v : E → V) (a b c : E → ℤ)
 theorem parity_path_obstruction (p q : ℤ) (h : 0 ≤ p+q) :
     (p/2+q/2 < 0) ↔ (p+q=0 ∧ p%2=1) := by omega
 
+-- A source-bound CG cut: the exact multiplier identities imply the
+-- rounded bound for every integer point. No numerical rank test is used.
+theorem rounded_combination {I J : Type*} [Fintype I] [Fintype J]
+    (A : I → J → ℤ) (b r : I → ℤ) (a x : J → ℤ) (d c : ℤ)
+    (hd : 0 < d) (hr : ∀ i, 0 ≤ r i)
+    (hA : ∀ j, d*a j = ∑ i, r i*A i j)
+    (hB : (∑ i, r i*b i) < d*(c+1))
+    (hx : ∀ i, (∑ j, A i j*x j) ≤ b i) : (∑ j, a j*x j) ≤ c := by
+  have h : d*(∑ j, a j*x j) ≤ ∑ i, r i*b i := by
+    calc
+      d*(∑ j, a j*x j) = ∑ j, (d*a j)*x j := by simp only [Finset.mul_sum, mul_assoc]
+      _ = ∑ j, (∑ i, r i*A i j)*x j := by simp only [hA]
+      _ = ∑ i, r i*(∑ j, A i j*x j) := by
+        simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]
+        rw [Finset.sum_comm]
+      _ ≤ ∑ i, r i*b i := Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (hx i) (hr i))
+  by_contra! hn
+  have hc : c+1 ≤ ∑ j, a j*x j := by omega
+  exact (not_lt_of_ge (le_trans (mul_le_mul_of_nonneg_left hc hd.le) h)) hB
+
+#print axioms rounded_combination
 #print axioms projected_missing_generator
 #print axioms tight_basis_integer
 #print axioms nearest_signed_pair

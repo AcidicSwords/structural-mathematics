@@ -1,4 +1,4 @@
-"""OG.29-33: exact residual integer acquisition for rounded winding bodies.
+"""OG.29-34: exact residual integer acquisition for rounded winding bodies.
 
 The algorithm learns actual simple-cycle rows and adds only saturated spans
 of independent nonprimitive tight rows to its integer core. The reference LP
@@ -467,3 +467,63 @@ def equality_core_lattice(C):
     assert lift_signed_equalities(C,p) is not None
     for v in K:assert lift_signed_equalities(C,tuple(a+b for a,b in zip(p,v))) is not None
     return p,K
+
+
+def fractional_vertex_cut(rows,rhs,x):
+    """Exact missing-digit CG cut from a fractional vertex of integer rows.
+    Pick a nonintegral Smith coordinate; reduce its row coefficients modulo
+    the corresponding invariant factor to get NONNEGATIVE multipliers.
+    """
+    A=tuple(map(tuple,rows));b=tuple(rhs);x=tuple(map(Q,x));n=len(x)
+    if all(v.denominator==1 for v in x):raise ValueError('not fractional')
+    if any(dot(a,x)>c for a,c in zip(A,b)):raise ValueError('not feasible')
+    tight=[i for i,a in enumerate(A) if dot(a,x)==b[i]];I=mat([A[i] for i in tight],n).T.rref()[1]
+    if len(I)!=n:raise ValueError('not vertex')
+    J=tuple(tight[i] for i in I);B=[A[i] for i in J];D,P,U=snf_rows(B,n)
+    y=U.inv()*Matrix(n,1,x);i=next(j for j,v in enumerate(y) if v.q!=1)
+    d=int(D[i,i]);c=tuple(int(P[i,j])*(1 if d>0 else -1) for j in range(n));d=abs(d);assert d>1
+    r=tuple(v%d for v in c);N=tuple(sum(v*A[j][k] for j,v in zip(J,r)) for k in range(n));assert all(a%d==0 for a in N)
+    a=tuple(v//d for v in N);beta=Q(sum(v*b[j] for j,v in zip(J,r)),d);q=beta.__floor__()
+    assert dot(a,x)==beta and beta.denominator!=1 and dot(a,x)>q
+    return dict(normal=a,bound=q,indices=J,divisor=d,remainders=r,point=x)
+
+
+def verify_fractional_cut(A,b,R):
+    J=R['indices'];d=R['divisor'];r=R['remainders'];a=R['normal'];c=R['bound']
+    return (d>0 and len(J)==len(r) and all(0<=j<len(A) for j in J) and all(0<=q<d for q in r) and
+            tuple(d*v for v in a)==tuple(sum(q*A[j][k] for j,q in zip(J,r)) for k in range(len(a))) and
+            c==sum(q*b[j] for j,q in zip(J,r))//d and dot(a,R['point'])>c)
+
+
+def digit_cut_solve(B,base=None,basis=None,cut_cap=200,digit_cap=32):
+    """Separate exact rounded source cycles and then actual Smith CG cuts.
+    NO is a certified real LP contradiction on valid integer cuts; no core
+    values are enumerated. Budget refusal is not NO. No uniform iteration bound.
+    """
+    base=crt_base(B) if base is None else tuple(base);r=len(base)
+    K=tuple(tuple(6*int(i==j) for i in range(r)) for j in range(r)) if basis is None else tuple(map(tuple,basis));h=len(K)
+    if r!=len(B['target']) or any(len(v)!=r or any(type(x) is not int or x%6 for x in v) for v in K) or any(type(x) is not int for x in base) or any((a-b)%6 for a,b in zip(base,crt_base(B))) or mat(K,r).rank()!=h:raise ValueError('CRT chart')
+    A=[];b=[];log=[];cycles=digits=calls=0
+    def report(**kw):return dict(kw,cycles=cycles,digits=digits,lp_calls=calls,rows=tuple(A),rhs=tuple(b),log=tuple(log))
+    if not h:
+        R=difference_lift(B,base);return report(status='SAT' if R['status']=='SAT' else 'UNSAT',period=base,certificate=R)
+    for i,L in enumerate(B['length']):
+        for s in (-1,1):A.append(tuple(s*v[i]//6 for v in K));b.append((L-s*base[i])//6)
+    try:
+        while True:
+            P=certified_lp(A,b,h,(0,)*h);calls+=1;assert verify_lp(A,b,(0,)*h,P)
+            if P['status']=='EMPTY':return report(status='UNSAT',certificate=P)
+            x=vertexize(A,b,P['point'],h);t=tuple(base[i]+sum(v[i]*z for v,z in zip(K,x)) for i in range(r));R=rounded_separator(B,t)
+            if R['status']=='CUT':
+                if cycles>=cut_cap:raise Refusal('source cut cap')
+                for W in simple_walks(R['walk']):
+                    a,c,w=cut_from_walk(B,base,K,W)
+                    if dot(a,x)>c:
+                        rec=(a,c,w,W);assert verify_source_row(B,base,K,rec);A.append(a);b.append(c);log.append(('source',rec));cycles+=1;break
+                else:raise AssertionError('source cut')
+                continue
+            if all(v.denominator==1 for v in x):
+                R=difference_lift(B,tuple(map(int,t)));assert R['status']=='SAT';return report(status='SAT',period=tuple(map(int,t)),signs=R['signs'])
+            if digits>=digit_cap:raise Refusal('Smith digit cut cap')
+            D=fractional_vertex_cut(A,b,x);assert verify_fractional_cut(A,b,D);A.append(D['normal']);b.append(D['bound']);log.append(('digit',D));digits+=1
+    except Refusal as e:return report(status='UNRESOLVED',reason=str(e))
