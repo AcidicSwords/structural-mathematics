@@ -124,3 +124,73 @@ not an update to the leaderboard or a lower bound on unrestricted programs.
 ## Multiport cost-conditioned acquisition
 
 The [deformation acquisition theorems](../../math/DEFORMATION_ACQUISITION.md) replace individual lines by integer lattice strata, derive collision and deletion-crossing conditions from actual arithmetic, and join separate lines at a common attainable helper. Enable `--multiport-charts 1 --slice-states 100 --entry-cap 100000` in the existing optimizer. All accepted changes still require physical register replay. The constructed joint fixture saves one of six writes despite 289 individually exhausted line dictionaries; the retained scored_0470 paired scan checks 77,131 collision candidates and finds no saving. The multiport scan is capped. No new competition score is claimed.
+
+
+## Implicit arithmetic boundaries: acquire the universe from the cost condition
+
+For a finite region R containing the actual starts and missing at least one
+target, its boundary consists of all legal one-write results of pairs in R
+outside R. If R is target-closed (no missing target is a one-write result),
+the boundary consists solely of auxiliary integers. Every successful trace,
+including bounded-register traces with recomputation, must write an auxiliary
+in this boundary: take its first write outside R. Conversely if a chosen
+auxiliary set hits every such boundary, its least rooted closure, allowing
+the target values as outputs, cannot omit a target. Otherwise that closure
+would be a separating target-closed region with an unhit boundary.
+
+Consequently the minimum persistent auxiliary count is exactly the minimum
+transversal of the target-closed separating boundaries. Add the number of
+distinct noninitial targets to obtain the persistent write optimum. If a
+physical trace attains this lower bound it is globally optimal on the machine.
+When the whole witness fits 48 registers, retain every distinct value and
+write in the order acquired. Otherwise scheduling and recomputation are
+separate obligations.
+
+The implicit solver never enumerates the full legal integer interval. Solve
+the master over only acquired finite cuts. Its value is a global lower bound,
+since any full feasible auxiliary set projects to a hitting set on the
+acquired cut union. Replay a minimum transversal by exact target closure.
+Either it attains the lower bound, or the actual failed closure gives a new
+unhit boundary, introducing values if necessary. The finite uncapped
+procedure terminates, but no efficient general complexity bound follows.
+The exact master uses residual bitsets and coverage-column dominance. Two
+values with identical current cut columns are equivalent only for the current
+master; the next arithmetic boundary can separate them. No such quotient
+permanently discards a legal integer. Each cut receipt contains its region,
+so independent checking needs only finite arithmetic, not all integers.
+
+If every old helper is indispensable in an incumbent numerical support H,
+delete helper h and take its failed closure R_h. Its boundary intersects H
+exactly at h. Every alternative support must hit that boundary. A strictly
+smaller support omits more old helpers than the number of novel helpers, so
+one novel helper must hit at least two of these private boundaries. This is a
+necessary condition, not a sufficient repair. It is weak on the tested large
+row: all 67,537 novel frontier values on scored_0470 hit multiple cuts, and
+209 old helper cuts are private. A stronger next boundary must also require
+a return from novel values to a missing old value. In any successful trace
+omitting h, the first subsequent write in D minus R_h (D the incumbent
+dictionary, and h itself excluded) uses at least one novel operand, and its
+operands belong to R_h or the novel support. This gives a finite inverse
+partner condition for a one-novel-operand return, and a pair equation for two
+novel operands. The forward/private-cut test alone does not implement that
+stronger acquisition.
+
+Local tests of the implicit boundary solver: 180 independent exhaustive
+small-domain decisions and exact cut/witness checks; actual scored_0676 (11;
+targets 3,4,6,7; limit 14) optimum 6 from two acquired cuts, and scored_0883
+(10; targets 6,9,11,13; limit 13) optimum 7 from five cuts. These are new
+certificates of previously known optima, not new score gains. On scored_0711
+(11,14; targets 1247,4131,10338,86536,158760,295704; limit 838842), use the
+published 21-write witness as preference only:
+https://github.com/Hansen0223/Santa_2026/tree/main/collaboration/puzzle-0711 .
+The 300-iteration experiment returns UNKNOWN, lower bound 9 total writes,
+and no shorter program. The 595-value fixed-pool recipe-variable experiment
+is not a score measurement either. No complete current host dataset was
+available. The companion Lean statement expresses abstract target-closed
+reachability, not a kernel proof of the Python implementation or its costs.
+
+Run `python tools/project.py run check-santa-implicit-boundaries`.
+The existing portfolio optimizer accepts `--implicit-iterations 300
+--implicit-seconds 20` (off by default), preserves the independent cut
+receipt, and publishes a replacement only after the same physical allocation
+and replay checks. A capped solver gives no optimality assertion.

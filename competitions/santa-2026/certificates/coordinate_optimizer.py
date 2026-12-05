@@ -269,7 +269,7 @@ def coordinate_pass(starts,targets,limit,graph,group_cap=512,node_cap=400000):
     return candidates,stats
 
 
-def optimize(starts,targets,limit,capacity,incumbent,group_cap=512,node_cap=400000,passes=3,affine_charts=0,multiport_charts=0,slice_states=1000,entry_cap=100000):
+def optimize(starts,targets,limit,capacity,incumbent,group_cap=512,node_cap=400000,passes=3,affine_charts=0,multiport_charts=0,slice_states=1000,entry_cap=100000,implicit_iterations=0,implicit_seconds=10):
     original=replay(starts,targets,limit,capacity,incumbent);graph=prune(original,targets)
     best=incumbent;seen={frozenset(graph)};records=[]
     def attempt(g):
@@ -303,15 +303,25 @@ def optimize(starts,targets,limit,capacity,incumbent,group_cap=512,node_cap=4000
         candidate,strata=search(starts,targets,limit,capacity,chart_graph,chart_cap=multiport_charts,state_cap=slice_states)
         if candidate is not None and len(candidate)<len(best):best=candidate
         multiport_stats=dict(joined=joined,strata=strata)
+    implicit_stats=None
+    if implicit_iterations:
+        from implicit_boundary import solve as solve_boundary, check_regions
+        preferred=set(replay(starts,targets,limit,capacity,best))-set(targets)
+        implicit_stats=solve_boundary(starts,targets,limit,preferred,
+                                      max_iterations=implicit_iterations,
+                                      node_cap=node_cap,seconds=implicit_seconds)
+        check_regions(starts,targets,limit,implicit_stats)
+        if implicit_stats['status']=='OPTIMAL_PERSISTENT':
+            attempt(implicit_stats['graph'])
     replay(starts,targets,limit,capacity,best)
-    return best,dict(passes=records,affine=affine_stats,multiport=multiport_stats,old=len(incumbent),new=len(best),saved=len(incumbent)-len(best))
+    return best,dict(passes=records,affine=affine_stats,multiport=multiport_stats,implicit=implicit_stats,old=len(incumbent),new=len(best),saved=len(incumbent)-len(best))
 
 def run_job(job):
-    row,puzzle,selected,group_cap,node_cap,passes,affine_charts,multiport_charts,slice_states,entry_cap=job
+    row,puzzle,selected,group_cap,node_cap,passes,affine_charts,multiport_charts,slice_states,entry_cap,implicit_iterations,implicit_seconds=job
     s=json.loads(puzzle['starting_values']);t=json.loads(puzzle['targets'])
     L=int(puzzle['value_limit']);C=int(puzzle['registers']);program=json.loads(row['program'])
     if selected:
-        best,stats=optimize(s,t,L,C,program,group_cap,node_cap,passes,affine_charts,multiport_charts,slice_states,entry_cap)
+        best,stats=optimize(s,t,L,C,program,group_cap,node_cap,passes,affine_charts,multiport_charts,slice_states,entry_cap,implicit_iterations,implicit_seconds)
     else:
         best=program;replay(s,t,L,C,best);stats=dict(old=len(program),new=len(program),saved=0,passes=[])
     return {'id':row['id'],'program':json.dumps(best,separators=(',',':'))},dict(id=row['id'],**stats)
@@ -321,10 +331,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('puzzles',type=Path);p.add_argument('portfolio',type=Path);p.add_argument('output',type=Path)
     p.add_argument('--group-cap',type=int,default=512);p.add_argument('--node-cap',type=int,default=400000)
-    p.add_argument('--passes',type=int,default=3);p.add_argument('--affine-charts',type=int,default=0);p.add_argument('--multiport-charts',type=int,default=0);p.add_argument('--slice-states',type=int,default=1000);p.add_argument('--entry-cap',type=int,default=100000);p.add_argument('--workers',type=int,default=1);p.add_argument('--ids',nargs='*')
+    p.add_argument('--passes',type=int,default=3);p.add_argument('--affine-charts',type=int,default=0);p.add_argument('--multiport-charts',type=int,default=0);p.add_argument('--slice-states',type=int,default=1000);p.add_argument('--entry-cap',type=int,default=100000);p.add_argument('--implicit-iterations',type=int,default=0);p.add_argument('--implicit-seconds',type=float,default=10);p.add_argument('--workers',type=int,default=1);p.add_argument('--ids',nargs='*')
     a=p.parse_args();receipt=a.output.with_suffix('.json')
     if a.output.suffix.lower()!='.csv' or a.output.exists() or receipt.exists():p.error('choose fresh CSV/JSON paths')
-    if min(a.group_cap,a.node_cap,a.passes,a.workers,a.slice_states,a.entry_cap)<1 or min(a.affine_charts,a.multiport_charts)<0:p.error('budgets and workers must be positive')
+    if min(a.group_cap,a.node_cap,a.passes,a.workers,a.slice_states,a.entry_cap)<1 or min(a.affine_charts,a.multiport_charts,a.implicit_iterations)<0 or a.implicit_seconds<=0:p.error('budgets and workers must be positive')
     def rows(path):
         with path.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
     def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -334,7 +344,7 @@ def main():
     expected={k for k in puzzles if k.startswith('scored_')} or set(puzzles)
     if {r['id'] for r in old}!=expected:raise ValueError('portfolio does not cover the input scored rows')
     if a.ids is not None and not set(a.ids)<=expected:raise ValueError('unknown selected ID')
-    jobs=[(r,puzzles[r['id']],a.ids is None or r['id'] in a.ids,a.group_cap,a.node_cap,a.passes,a.affine_charts,a.multiport_charts,a.slice_states,a.entry_cap) for r in old]
+    jobs=[(r,puzzles[r['id']],a.ids is None or r['id'] in a.ids,a.group_cap,a.node_cap,a.passes,a.affine_charts,a.multiport_charts,a.slice_states,a.entry_cap,a.implicit_iterations,a.implicit_seconds) for r in old]
     records=[];out=[]
     def collect(iterator):
         for row,record in iterator:
