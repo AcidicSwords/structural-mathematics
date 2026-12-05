@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install exact modular arithmetic dependencies
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt networkx==3.6.1
       - name: Verify source-discovered goal slicing and cut-to-potential certificates
         run: python tests/verify_goal_consequence.py > goal-verification.log
       - name: Verify source-discovered discriminator grammar and breakers
@@ -79,6 +79,10 @@ jobs:
         run: python tests/verify_target_recovery.py > target-recovery-verification.log
       - name: Verify pure-input rigidity and exact decision boundary contraction
         run: python tests/verify_target_boundary.py > target-boundary-verification.log
+      - name: Verify joint capacity and syndrome boundaries
+        run: python tests/verify_capacity_boundary.py > capacity-boundary-verification.log
+      - name: Verify singular quartic contraction and positive matching embeddings
+        run: python tests/verify_quartic_boundary.py > quartic-boundary-verification.log
       - name: Install pinned elan
         uses: ./.github/actions/install-elan
       - name: Fetch pinned Mathlib cache and kernel-check the wave theory
@@ -136,5 +140,7 @@ jobs:
             consequence-moments-verification.log
             target-recovery-verification.log
             target-boundary-verification.log
+            capacity-boundary-verification.log
+            quartic-boundary-verification.log
             port-separator-verification.log
           if-no-files-found: ignore
