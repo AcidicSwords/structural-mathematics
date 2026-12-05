@@ -209,7 +209,7 @@ def tensor_row_chart(vectors,widths):
     return B.raw
 
 
-def synchronized(factors,pattern=None,cap=None):
+def synchronized(factors,pattern=None,cap=None,certificate=False):
     """Source-tagged existence test for a product of same-word Boolean trains.
 
     Keeps only independent actual decomposable prefix tensors. Membership is
@@ -226,6 +226,7 @@ def synchronized(factors,pattern=None,cap=None):
     initial=tuple(f.start for f in fs)
     rows=[(initial,())] if all(initial) else []
     peak=len(rows);tests=0;product_peak=max(prod(f.widths[i] for f in fs) for i in range(n+1))
+    prefixes=[tuple(w for _,w in rows)] if certificate else None
     for i,b in enumerate(pattern):
         widths=tuple(f.widths[i+1] for f in fs);nextrows=[]
         for x,w in rows:
@@ -238,8 +239,47 @@ def synchronized(factors,pattern=None,cap=None):
                     if cap is not None and len(nextrows)>cap:
                         return {'status':'UNRESOLVED','peak':max(peak,len(nextrows)),'tests':tests,'product_peak':product_peak}
         rows=nextrows;peak=max(peak,len(rows))
+        if certificate:prefixes.append(tuple(w for _,w in rows))
         if not rows:break
-    if not rows:return {'status':'UNSAT','peak':peak,'tests':tests,'product_peak':product_peak}
-    w=rows[0][1]
-    assert all(f.eval(w) for f in fs)
-    return {'status':'SAT','witness':w,'peak':peak,'tests':tests,'product_peak':product_peak}
+    result={'status':'SAT' if rows else 'UNSAT','peak':peak,'tests':tests,'product_peak':product_peak}
+    if certificate:
+        prefixes.extend([()]*(n+1-len(prefixes)));result['prefixes']=tuple(prefixes)
+    if rows:
+        w=rows[0][1];assert all(f.eval(w) for f in fs);result['witness']=w
+    return result
+
+
+
+def verify_synchronized(factors,pattern,prefixes):
+    """Independent exact certificate check; actual prefix words only.
+
+    Checks provenance and all one-step coverage relations by the Schur chart.
+    A complete empty final span certifies UNSAT; a capped discovery is not a
+    complete certificate. No tensor expansion or guessed completion is used.
+    """
+    fs=tuple(factors);pattern=tuple(pattern);prefixes=tuple(prefixes)
+    if not fs:raise ValueError('nonempty factors required')
+    n=fs[0].n
+    if any(f.n!=n for f in fs) or len(pattern)!=n or any(b not in (0,1,None) for b in pattern) or len(prefixes)!=n+1:
+        raise ValueError('certificate carrier')
+    initial=tuple(f.start for f in fs)
+    expected=((),) if all(initial) else ()
+    if tuple(prefixes[0])!=expected:raise ValueError('initial span')
+    def state(f,w):
+        x=f.start
+        for a,b in enumerate(w):x=action(x,f.cores[a][b])
+        return x
+    old=[initial] if expected else []
+    for i,b in enumerate(pattern):
+        widths=tuple(f.widths[i+1] for f in fs);new=[]
+        for w in prefixes[i+1]:
+            if len(w)!=i+1 or any(x not in (0,1) or (p is not None and x!=p) for x,p in zip(w,pattern)):
+                raise ValueError('illegal prefix')
+            new.append(tuple(state(f,w) for f in fs))
+        if len(tensor_row_chart(new,widths))!=len(new):raise ValueError('dependent prefix list')
+        for x in old:
+            for a in ((0,1) if b is None else (b,)):
+                y=tuple(action(v,f.cores[i][a]) for v,f in zip(x,fs))
+                if len(tensor_row_chart(new+[y],widths))!=len(new):raise ValueError('incomplete next span')
+        old=new
+    return 'SAT' if old else 'UNSAT'
