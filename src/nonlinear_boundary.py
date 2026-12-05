@@ -6,6 +6,8 @@ complete sparse elimination algorithm, not a worst-case polynomial SAT claim.
 """
 from dataclasses import dataclass
 from itertools import product
+from boolean_zdd import Manager, ZPoly
+from receiver_span import TaggedSpan
 
 ZERO = frozenset()
 ONE = frozenset((0,))
@@ -16,6 +18,8 @@ def key(m):
 
 
 def mul(a, b):
+    if isinstance(a, ZPoly):
+        return a.multiply(b)
     out = set()
     for x in a:
         for y in b:
@@ -28,10 +32,14 @@ def mul(a, b):
 
 
 def value(p, bits):
+    if isinstance(p, ZPoly):
+        return p.value(bits)
     return sum((m & bits) == m for m in p) % 2
 
 
 def restrict(p, bit, v):
+    if isinstance(p, ZPoly):
+        return p.restrict(bit, v)
     out = set()
     for m in p:
         if m & bit and not v:
@@ -44,42 +52,61 @@ def restrict(p, bit, v):
     return frozenset(out)
 
 
+def leading(p):
+    return p.leading() if isinstance(p, ZPoly) else max(p, key=key)
+
+
+def terms(p):
+    return p.count() if isinstance(p, ZPoly) else len(p)
+
+
+def same_domain(p, masks):
+    return p.manager.from_terms(masks) if isinstance(p, ZPoly) else frozenset(masks)
+
+
+def derivative(p, bit):
+    if isinstance(p, ZPoly):
+        return restrict(p, bit, 0) ^ restrict(p, bit, 1)
+    return frozenset(m ^ bit for m in p if m & bit)
+
+
+def contradictory(rows):
+    return bool(rows) and not Basis(rows).reduce(same_domain(rows[0], ONE))
+
+
 class Basis:
     def __init__(self, rows=()):
-        self.pivots = {}
+        self.chart = TaggedSpan(leading, order=key)
         for p in rows:
             self.add(p)
 
     def reduce(self, p):
-        for k in sorted(self.pivots, key=key, reverse=True):
-            if k in p:
-                p = p ^ self.pivots[k]
-        return p
+        return self.chart.reduce(p)[0]
 
     def add(self, p):
-        p = self.reduce(p)
-        if p:
-            self.pivots[max(p, key=key)] = p
-        return p
+        return self.chart.add(p)
 
     def rows(self):
-        return tuple(self.pivots[k] for k in sorted(self.pivots, key=key, reverse=True))
+        return self.chart.rows()
 
 
 def intersection(A, B):
     """Actual intersection via the kernel of B -> ambient/span(A)."""
     a = Basis(A)
-    residual = {}
+    residual = TaggedSpan(leading, order=key)
+    origins = []
     common = Basis()
     for p in B:
-        r, witness = a.reduce(p), p
-        for k in sorted(residual, key=key, reverse=True):
-            if k in r:
-                t, q = residual[k]
-                r, witness = r ^ t, witness ^ q
-        if r:
-            residual[max(r, key=key)] = (r, witness)
+        r = a.reduce(p)
+        reduced, tag = residual.reduce(r)
+        if reduced:
+            residual.add(r)
+            origins.append(p)
         else:
+            witness = p
+            for i, q in enumerate(origins):
+                if tag >> i & 1:
+                    witness = witness ^ q
             assert not a.reduce(witness)
             common.add(witness)
     return common.rows()
@@ -97,25 +124,22 @@ def complement(U, V):
 
 def functional_pivot(rows, bit):
     """Acquire x+h from the source span by solving derivative = 1."""
-    pivots = {}
+    if not rows:
+        return None
+    image = TaggedSpan(leading, order=key)
+    origins = []
     for p in rows:
-        r = frozenset(m ^ bit for m in p if m & bit)
-        witness = p
-        for k in sorted(pivots, key=key, reverse=True):
-            if k in r:
-                t, q = pivots[k]
-                r, witness = r ^ t, witness ^ q
-        if r:
-            pivots[max(r, key=key)] = (r, witness)
-    r, w = ONE, ZERO
-    for k in sorted(pivots, key=key, reverse=True):
-        if k in r:
-            t, q = pivots[k]
-            r, w = r ^ t, w ^ q
+        if image.add(derivative(p, bit)):
+            origins.append(p)
+    r, tag = image.reduce(same_domain(rows[0], ONE))
     if r:
         return None
-    assert frozenset(m for m in w if m & bit) == frozenset((bit,))
-    return w ^ frozenset((bit,))
+    w = same_domain(rows[0], ZERO)
+    for i, p in enumerate(origins):
+        if tag >> i & 1:
+            w = w ^ p
+    assert derivative(w, bit) == same_domain(w, ONE)
+    return w ^ same_domain(w, (bit,))
 
 
 def project(rows, bit, use_functional=True):
@@ -127,7 +151,7 @@ def project(rows, bit, use_functional=True):
         for p in rows:
             p0, p1 = restrict(p, bit, 0), restrict(p, bit, 1)
             d = p0 ^ p1
-            work += len(h)*len(d)
+            work += terms(h)*terms(d)
             out.add(p0 ^ mul(h, d))
         return out.rows(), ("functional", 0, 0, 0, work)
     V0 = Basis(restrict(p, bit, 0) for p in rows).rows()
@@ -138,7 +162,7 @@ def project(rows, bit, use_functional=True):
     work = 0
     for a in A:
         for b in B:
-            work += len(a)*len(b)
+            work += terms(a)*terms(b)
             out.add(mul(a, b))
     return out.rows(), ("shared", len(U), len(A), len(B), work)
 
@@ -177,6 +201,18 @@ def compile_source(n, clauses):
     return Basis(raw).rows(), len(raw)
 
 
+def acquired_affine(n, clauses):
+    """The entire affine intersection of the source polynomial row span.
+
+    Pivots are ordered by decreasing degree, so any combination involving
+    a nonlinear pivot retains its largest such pivot. No global oracle.
+    The output equations use the same masks/rhs as affine_boundary.
+    """
+    rows, _ = compile_source(n, clauses)
+    return tuple((sum(m for m in p if m), int(0 in p)) for p in rows
+                 if all(m.bit_count() <= 1 for m in p))
+
+
 def satisfies(clauses, bits):
     return all(any(bool(bits & (1 << (abs(l)-1))) == (l > 0) for l in c)
                for c in clauses)
@@ -191,24 +227,32 @@ class Receipt:
     initial_rows: int
     peak_rows: int
     peak_terms: int
+    backend: str = "sparse"
+    source_order: bool = False
+    allocated_nodes: int = 0
 
 
 def choose(rows, remaining):
     """Prefer an actually acquired sparse functional pivot, then low incidence."""
     candidates = []
-    for i in remaining:
+    for i in sorted(remaining):
         bit = 1 << i
-        incidence = sum(sum(bool(m & bit) for m in p) for p in rows)
+        incidence = sum(terms(derivative(p, bit)) for p in rows)
         h = functional_pivot(rows, bit)
-        candidates.append(((0, len(h)*incidence, i) if h is not None
+        candidates.append(((0, terms(h)*incidence, i) if h is not None
                            else (1, incidence, i), i))
     return min(candidates)[1]
 
 
-def decide(n, clauses, order=None, max_steps=None):
+def decide(n, clauses, order=None, max_steps=None, backend="sparse"):
     """Exact SAT/UNSAT with source-bound replay; budget exhaustion is UNKNOWN."""
     clauses = tuple(tuple(c) for c in clauses)
     rows, _ = compile_source(n, clauses)
+    if backend not in ("sparse", "zdd"):
+        raise ValueError("invalid polynomial backend")
+    manager = Manager(n) if backend == "zdd" else None
+    if manager is not None:
+        rows = tuple(manager.from_terms(p) for p in rows)
     if order is not None:
         order = tuple(order)
         if len(order) != n or set(order) != set(range(n)):
@@ -218,10 +262,13 @@ def decide(n, clauses, order=None, max_steps=None):
     remaining = set(range(n))
     history, steps, chosen = [], [], []
     initial = peak_rows = len(rows)
-    peak_terms = sum(map(len, rows))
+    peak_terms = sum(map(terms, rows))
+    def finish(status, witness):
+        return Receipt(tuple(chosen), status, witness, tuple(steps), initial, peak_rows, peak_terms,
+                       backend, order is None, 0 if manager is None else len(manager.nodes)-2)
     while True:
-        if not Basis(rows).reduce(ONE):
-            return Receipt(tuple(chosen), "UNSAT", None, tuple(steps), initial, peak_rows, peak_terms)
+        if contradictory(rows):
+            return finish("UNSAT", None)
         if not rows:
             bits = 0
             for i, old in reversed(history):
@@ -231,9 +278,9 @@ def decide(n, clauses, order=None, max_steps=None):
                     raise ArithmeticError("invalid projection lift")
             if not satisfies(clauses, bits):
                 raise ArithmeticError("lift violates actual source")
-            return Receipt(tuple(chosen), "SAT", bits, tuple(steps), initial, peak_rows, peak_terms)
+            return finish("SAT", bits)
         if max_steps is not None and len(chosen) == max_steps:
-            return Receipt(tuple(chosen), "UNKNOWN", None, tuple(steps), initial, peak_rows, peak_terms)
+            return finish("UNKNOWN", None)
         if not remaining:
             raise ArithmeticError("nonzero nonconstant residual with no variables")
         i = choose(rows, remaining) if order is None else order[len(chosen)]
@@ -243,7 +290,7 @@ def decide(n, clauses, order=None, max_steps=None):
         rows, info = project(rows, 1 << i)
         steps.append(info)
         peak_rows = max(peak_rows, len(rows))
-        peak_terms = max(peak_terms, sum(map(len, rows)))
+        peak_terms = max(peak_terms, sum(map(terms, rows)))
 
 
 def replay(n, clauses, receipt):
@@ -253,21 +300,33 @@ def replay(n, clauses, receipt):
     if len(receipt.order) != len(set(receipt.order)) or any(
             type(i) is not int or not 0 <= i < n for i in receipt.order):
         return False
+    if receipt.backend not in ("sparse", "zdd"):
+        return False
+    manager = Manager(n) if receipt.backend == "zdd" else None
+    if manager is not None:
+        rows = tuple(manager.from_terms(p) for p in rows)
     initial = peak_rows = len(rows)
-    peak_terms = sum(map(len, rows))
+    peak_terms = sum(map(terms, rows))
     steps = []
+    remaining = set(range(n))
     for i in receipt.order:
-        if not rows or not Basis(rows).reduce(ONE):
+        if not rows or contradictory(rows):
             return False
+        if receipt.source_order and choose(rows, remaining) != i:
+            return False
+        remaining.remove(i)
         rows, info = project(rows, 1 << i)
         steps.append(info)
         peak_rows = max(peak_rows, len(rows))
-        peak_terms = max(peak_terms, sum(map(len, rows)))
+        peak_terms = max(peak_terms, sum(map(terms, rows)))
     if (tuple(steps), initial, peak_rows, peak_terms) != (
             receipt.steps, receipt.initial_rows, receipt.peak_rows, receipt.peak_terms):
         return False
+    conflict = contradictory(rows)
+    if receipt.allocated_nodes != (0 if manager is None else len(manager.nodes)-2):
+        return False
     if receipt.result == "UNSAT":
-        return receipt.witness is None and not Basis(rows).reduce(ONE)
+        return receipt.witness is None and conflict
     if receipt.result == "SAT":
         w = receipt.witness
         return not rows and type(w) is int and 0 <= w < 1 << n and satisfies(clauses, w)

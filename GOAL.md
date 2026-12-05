@@ -14,9 +14,27 @@ Fix a set $S$ of admissible inputs, a family of allowed future experiments, and 
 
 The downstream geometry, compiler and external applications use particular choices of $S$, experiments and cost. The tables below give their own outstanding implications. A bound on the number of tests gives an algorithmic saving only for operations the corresponding interface actually performs.
 
+## Integrated acquisition and verification
+
+The [machine-readable project routes](docs/PROJECT_ROUTES.json) are the current
+ownership and execution map for the complete checkout. Run
+`python tools/project.py show <route>` to follow its carrier, receiver, sources,
+upstream routes and checks. The formal ledger, not this map, decides whether a
+statement is admitted. Core proofs and historical sources remain unchanged.
+
+The shared [tagged receiver-span kernel](src/receiver_span.py) now implements the
+actual-generator elimination used by both nonlinear Boolean projection and the
+quantum chemistry shared mixed-product compiler. The former retains zero
+receivers and exact witness lifts; the latter retains vector output increments
+and reversible dirty-target restoration. Their mathematical relationship is
+the common linear acquisition operation, not equality of their full semantics.
+The compressed polynomial backend and mixed affine/guarded transfer are
+integrated in the same source tree. The quantum receiver, inverse interval and
+chemistry rank-certificate implementations share the project map and checks.
+
 ## Current research map and evidence boundary
 
-**Review baseline: 5 December 2026, [2ea621f](https://github.com/AcidicSwords/structural-mathematics/commit/2ea621f73ea9bbc0fd57a501c92092c92582a829), draft [PR #9](https://github.com/AcidicSwords/structural-mathematics/pull/9).** This is the live research map. The root README, MASTER_INDEX, PROOF_STATUS and original manifests describe the preserved release; do not rewrite hash-bound historical bytes to make them appear current. Use [WORKBENCH](WORKBENCH.md) for checks, [CONTRACTS](docs/CONTRACTS.md) for registered proof scope, [RESEARCH_TRANSFERS](docs/RESEARCH_TRANSFERS.md) for literature and open-problem comparisons, and this page for the active order of work.
+**Earlier review baseline: 5 December 2026, [2ea621f](https://github.com/AcidicSwords/structural-mathematics/commit/2ea621f73ea9bbc0fd57a501c92092c92582a829), draft [PR #9](https://github.com/AcidicSwords/structural-mathematics/pull/9).** This detailed research map retains the dated proof scopes. The route registry above is the live execution and ownership map. The root README, MASTER_INDEX, PROOF_STATUS and original manifests describe the preserved release; do not rewrite hash-bound historical bytes to make them appear current. Use [WORKBENCH](WORKBENCH.md) for checks, [CONTRACTS](docs/CONTRACTS.md) for registered proof scope, [RESEARCH_TRANSFERS](docs/RESEARCH_TRANSFERS.md) for literature and open-problem comparisons, and this page for the active order of work.
 
 The recorded historical ledger has 101 contracts (85 original, 16 successors), 41 with verified principal theorems, 964 individually reviewed declarations and 5,021 kernel-replayed library declarations; zero complete source contracts are marked verified. The repository audit retrieved all 101 registered proof ranges across 14 distinct manuscripts and found no missing range or registered prerequisite ID. That is a scope and navigation check, not a fresh line-by-line proof or archive-byte audit. The experimental development below is **not included in those ledger counts**. CI admission of a named lemma does not imply admission of its encompassing theorem, producer, complexity claim or original historical record.
 

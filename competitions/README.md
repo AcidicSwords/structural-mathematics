@@ -1,5 +1,7 @@
 # Kaggle workspaces
 
+The `competition/quantum` branch integrates the December 4 competition checkpoint and the previously isolated loader work. [Current quantum baseline and exact compiler extension](google-verifiable-quantum-circuit-compilation/README.md). The historical proof archives and source-specific receipts retain their original scope.
+
 Santa puzzle 892 has a certified 16-instruction optimum. The quantum search computes the best of all 16,777,216 gauge choices per fixed mask and measures what a circuit can gain from that choice. [Optimality proofs and current measurements](CONDITIONAL_OPTIMA.md) · [Fresh replay instructions](COMPETITION_REPLAY.md)
 
 | Competition | Mathematical focus |

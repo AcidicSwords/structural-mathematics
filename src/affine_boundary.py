@@ -176,20 +176,53 @@ def enrich(source):
     return compile_cnf(n, clauses)
 
 
-def decide(n, clauses, budget=None):
-    """One exact decision pipeline: affine source acquisition then guard closure.
+def enrich_nonlinear(source):
+    """Transfer source-derived affine cancellations of nonlinear equations.
 
-    Result = (status, proof kind, receipt, witness). An explicit budget is
-    allowed to yield UNKNOWN. No restriction on the unbudgeted solver's time
-    complexity is claimed.
+    The verifier reconstructs the same polynomial basis from original CNF.
+    Each retained row is an actual consequence, not a guessed relation.
+    """
+    from nonlinear_boundary import acquired_affine
+    known = set(source_equations(source)[0])
+    n = source.n
+    clauses = list(source.clauses)
+    for mask, rhs in acquired_affine(source.n, source.clauses):
+        if (mask, rhs) in known:
+            continue
+        n, extension = _encode_equation(n, mask, rhs)
+        clauses.extend(extension)
+    return compile_cnf(n, clauses)
+
+
+def decide(n, clauses, budget=None, nonlinear_steps=None):
+    """Unified affine, optional nonlinear, and guarded acquisition.
+
+    nonlinear_steps=None retains the previous affine/guarded route.
+    nonlinear_steps=0 acquires root polynomial cancellations and transfers
+    their affine intersection; larger values also try exact projection.
+    Both budgets count steps, not bit operations; UNKNOWN is nonconclusive.
+    Result = (status, proof kind, receipt, witness).
     """
     source = compile_cnf(n, clauses)
     status, receipt, witness = solve_affine(source)
     if status != "UNKNOWN":
         return status, "affine", receipt, witness
+    kind = "guarded"
+    if nonlinear_steps is not None:
+        from nonlinear_boundary import decide as nonlinear_decide
+        cert = nonlinear_decide(n, source.clauses, max_steps=nonlinear_steps)
+        if cert.result != "UNKNOWN":
+            witness = None if cert.witness is None else tuple(
+                (cert.witness >> i) & 1 for i in range(n))
+            return cert.result, "nonlinear", cert, witness
+        source = enrich_nonlinear(source)
+        status, receipt, witness = solve_affine(source)
+        if status != "UNKNOWN":
+            return status, "nonlinear-affine", receipt, None if witness is None else witness[:n]
+        kind = "nonlinear-guarded"
     enriched = enrich(source)
     status, receipt, witness = acquire_resolution(enriched.n, enriched.clauses, budget)
-    return status, "guarded", receipt, None if witness is None else witness[:n]
+    return status, kind, receipt, None if witness is None else witness[:n]
 
 
 def verify_decision(n, clauses, result):
@@ -202,10 +235,15 @@ def verify_decision(n, clauses, result):
                     for c in source.clauses))
     if status != "UNSAT" or witness is not None:
         return False
-    if kind == "affine":
+    if kind == "nonlinear":
+        from nonlinear_boundary import replay as nonlinear_replay
+        return receipt.result == "UNSAT" and nonlinear_replay(n, source.clauses, receipt)
+    if kind in ("nonlinear-affine", "nonlinear-guarded"):
+        source = enrich_nonlinear(source)
+    if kind in ("affine", "nonlinear-affine"):
         return (receipt.mask == 0 and receipt.rhs == 1 and
                 verify_affine(source, receipt))
-    if kind == "guarded":
+    if kind in ("guarded", "nonlinear-guarded"):
         enriched = enrich(source)
         return replay(enriched.n, enriched.clauses, receipt)
     return False

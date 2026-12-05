@@ -29,18 +29,30 @@ theorem product_zero_iff (A B : Set (X → R)) (x : X) :
     · rw [ha f hf, zero_mul]
     · rw [hb g hg, mul_zero]
 
+/-- The submodule of functions vanishing at the receiver. -/
+def zeroAt (x : X) : Submodule R (X → R) where
+  carrier := {f | f x = 0}
+  zero_mem' := rfl
+  add_mem' := by
+    intro f g hf hg
+    change f x = 0 at hf
+    change g x = 0 at hg
+    change f x + g x = 0
+    rw [hf, hg, add_zero]
+  smul_mem' := by
+    intro c f hf
+    change f x = 0 at hf
+    change c * f x = 0
+    rw [hf, mul_zero]
+
 /-- Linear span is used only for the zero receiver, not as an attained set. -/
 theorem span_zero_iff (S : Set (X → R)) (x : X) :
     vanishes (↑(Submodule.span R S) : Set (X → R)) x ↔ vanishes S x := by
-  let ev : (X → R) →ₗ[R] R := {
-    toFun := fun f => f x
-    map_add' := fun _ _ => rfl
-    map_smul' := fun _ _ => rfl }
   constructor
   · intro h f hf
     exact h f (Submodule.subset_span hf)
   · intro h f hf
-    have hle : Submodule.span R S ≤ ev.ker := by
+    have hle : Submodule.span R S ≤ zeroAt (R := R) x := by
       apply Submodule.span_le.mpr
       intro g hg
       change g x = 0
@@ -50,16 +62,13 @@ theorem span_zero_iff (S : Set (X → R)) (x : X) :
 theorem sup_zero_iff (U A : Submodule R (X → R)) (x : X) :
     vanishes (↑(U ⊔ A) : Set (X → R)) x ↔
       vanishes (↑U : Set (X → R)) x ∧ vanishes (↑A : Set (X → R)) x := by
-  let ev : (X → R) →ₗ[R] R := {
-    toFun := fun f => f x
-    map_add' := fun _ _ => rfl
-    map_smul' := fun _ _ => rfl }
   constructor
   · intro h
-    exact ⟨fun f hf => h f (le_sup_left hf), fun f hf => h f (le_sup_right hf)⟩
+    exact ⟨fun f hf => h f ((show U ≤ U ⊔ A from le_sup_left) hf),
+      fun f hf => h f ((show A ≤ U ⊔ A from le_sup_right) hf)⟩
   · intro h f hf
-    have hU : U ≤ ev.ker := fun g hg => h.1 g hg
-    have hA : A ≤ ev.ker := fun g hg => h.2 g hg
+    have hU : U ≤ zeroAt (R := R) x := fun g hg => h.1 g hg
+    have hA : A ≤ zeroAt (R := R) x := fun g hg => h.2 g hg
     exact (sup_le hU hA) hf
 
 /-- Common equations are retained before acquiring the nonlinear product. -/
@@ -173,7 +182,15 @@ theorem interpolate (a b t : ZMod 2) :
   fin_cases a <;> fin_cases b <;> fin_cases t <;> decide
 
 theorem bit_eq_of_add_eq_zero (a b : ZMod 2) : a + b = 0 → a = b := by
-  fin_cases a <;> fin_cases b <;> decide
+  intro h
+  have hb : ∀ t : ZMod 2, t + t = 0 := by
+    intro t
+    fin_cases t <;> decide
+  calc
+    a = a + 0 := (add_zero a).symm
+    _ = a + (b + b) := by rw [hb b]
+    _ = (a + b) + b := (add_assoc a b b).symm
+    _ = b := by rw [h, zero_add]
 
 /-- An acquired functional pivot gives a unique lift. The premise is
     membership of the pivot among source consequences, not an oracle. -/
@@ -220,6 +237,19 @@ theorem decideCNF_correct (n : ℕ) (F : CNF) :
     intro f hf
     obtain ⟨c, hc, rfl⟩ := List.mem_map.mp hf
     simp [clauseFailure, h c hc]
+
+/-- Recursive multiplication of two coefficient DAG nodes at a common
+Boolean variable. This is the exact ring law used by the ZDD backend. -/
+theorem idempotent_product {S : Type*} [CommSemiring S]
+    (x a b c d : S) (hx : x*x = x) :
+    (a+x*b)*(c+x*d) = a*c+x*(a*d+b*c+b*d) := by
+  calc
+    (a+x*b)*(c+x*d) = a*c+x*(a*d+b*c)+(x*x)*(b*d) := by ring
+    _ = a*c+x*(a*d+b*c+b*d) := by rw [hx]; ring
+
+theorem shared_failure (u a b : ZMod 2) :
+    (u+(1+u)*a)*(u+(1+u)*b) = u+(1+u)*a*b := by
+  fin_cases u <;> fin_cases a <;> fin_cases b <;> decide
 
 end Executable
 
@@ -301,6 +331,8 @@ end ComplexityTarget
 #print axioms projectN_correct
 #print axioms decideProjection_correct
 #print axioms interpolate
+#print axioms idempotent_product
+#print axioms shared_failure
 #print axioms functional_projection
 #print axioms decideCNF_correct
 #print axioms ComplexityTarget.threeSAT_transfer

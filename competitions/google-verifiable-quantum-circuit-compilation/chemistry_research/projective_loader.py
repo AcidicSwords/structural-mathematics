@@ -101,7 +101,7 @@ def sign_schedules(edges, programs):
     return schedules
 
 
-def build(archive, destination):
+def build(archive, destination, joint_quadratic=False):
     import kickmix
 
     params, programs, source = read_source(archive)
@@ -123,7 +123,7 @@ def build(archive, destination):
             transition = masks[k] ^ (masks[k - 1] if k else 0)
             extra[j] = sum(1 << CACHE[i] for i in range(5) if transition >> i & 1)
         if k:
-            text = compile_frame(raw, fold_z_phases=True, output_gauge=extra)
+            text = compile_frame(raw, fold_z_phases=True, output_gauge=extra, joint_quadratic=joint_quadratic)
         else:
             text = raw.decode()
             for gate in ("CCX q0 q3 q38\n", "CCX q1 q3 q45\n"):
@@ -335,8 +335,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("portfolio", type=Path)
     parser.add_argument("--build", type=Path, help="Fresh component directory")
+    parser.add_argument("--joint-quadratic", action="store_true", help="Minimize simultaneous cache products exactly")
     args = parser.parse_args()
     result = (
-        build(args.portfolio, args.build) if args.build else certify(args.portfolio)
+        build(args.portfolio, args.build, joint_quadratic=args.joint_quadratic) if args.build else certify(args.portfolio)
     )
     print(json.dumps(result, indent=2))

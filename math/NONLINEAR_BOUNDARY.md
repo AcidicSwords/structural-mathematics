@@ -291,3 +291,53 @@ Davis-Putnam variable elimination and Boolean quantification.
 The fixed sparse-generator obstruction does not apply to arbitrary
 extension predicates/circuits. Clay's exact open problem:
 https://www.claymath.org/millennium/p-vs-np/.
+
+## NB.07 — Integrated compressed support and reciprocal receiver acquisition
+
+Use one shared tagged GF(2) acquisition kernel (src/receiver_span.py).
+Its echelon row r carries the XOR tag t of actual independent input rows.
+Each elimination adds r to the candidate and t to its tag, preserving
+candidate = residual XOR selected original rows. A nonzero residual gives
+a new independent actual generator; a zero residual gives a replayable
+dependence. Sparse supports and canonical support DAGs supply the same
+ordered coordinate interface. The chemistry mixed-product compiler uses
+the packed version of the very same kernel; it retains the factor
+decomposition of each actual generator and broadcasts its output direction.
+This is the common algorithmic operation, not a claim that the SAT
+zero receiver and the quantum phase/restoration receiver are identical.
+
+For the ZDD backend a node (x,a,b) denotes a+x*b with later variables in
+both children. Zero suppression removes b=0. Uniqueness follows from
+unique squarefree support and unique low/high split. The product identity
+(a+x*b)(c+x*d)=a*c+x*(a*d+b*c+b*d) uses x*x=x, and restriction returns
+a or a+b at that coordinate. The recursive implementation memoizes these
+operations; leading monomials and counts do not enumerate the support.
+This preserves the earlier exact projection and derivative pivot rules.
+The explicit sparse support and canonical DAG are alternate backends;
+neither a polynomial rank nor a small final live DAG proves a uniform
+bound on total allocated nodes or acquisition time.
+
+Source-local degree-ordered reduction also acquires the entire affine
+intersection of the polynomial row span. Transfer those actual equations
+by definitional XOR encoding into affine_boundary.py's existing
+guarded LP route. The seven-variable duplicated AND example with a
+nonlinear-derived zero followed by disjunctive implication refutes at
+zero projection/guard-learning budget, while the original affine hull,
+root nonlinear span and LP separately remain inconclusive.
+The hybrid route checks each decision by source-bound replay.
+
+The integrated local tests passed 98,304 packed/sparse/DAG membership
+and original-row tag reconstructions, 3,720 projection comparisons,
+1,848 sparse decisions and 720 compressed decision replays. An exact
+32-variable antipodal retained projection has 2^32 total logical
+monomial occurrences, 94 live DAG nodes, and 114,260 total allocated
+nodes in this implementation. This is an exact finite measurement, not
+an asymptotic cost theorem; the total allocation is deliberately retained.
+The original NB.05 blob references document their earlier dated test,
+not the current shared-backend bytes.
+
+Run python tools/project.py run check-receiver-span and
+python tools/project.py run check-nonlinear-boundary. The formal file
+retains the full decision statement and explicit machine-complexity
+target; its new repaired proof status is determined by CI, not by the
+Python tests.

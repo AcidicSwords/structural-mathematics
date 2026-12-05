@@ -14,9 +14,11 @@ from total_xor_frame import compile_frame
 from check_total_xor import prove
 
 
-def build(archive, destination, banked=False, fold_z_phases=False, separable=False):
+def build(archive, destination, banked=False, fold_z_phases=False, separable=False, joint_quadratic=False):
     import kickmix
 
+    if joint_quadratic and (banked or separable):
+        raise ValueError("Joint quadratic lowering applies to the frame compiler only")
     destination.mkdir(parents=True, exist_ok=False)
     with zipfile.ZipFile(archive) as bundle:
         with bundle.open("dfthcsos/submission.npz") as source:
@@ -39,7 +41,7 @@ def build(archive, destination, banked=False, fold_z_phases=False, separable=Fal
                 code = (
                     buf.getvalue().decode()
                     if k == 0
-                    else compile_frame(buf.getvalue(), fold_z_phases=fold_z_phases)
+                    else compile_frame(buf.getvalue(), fold_z_phases=fold_z_phases, joint_quadratic=joint_quadratic)
                 )
                 if not prove(code.encode(), addresses, columns):
                     raise ValueError(f"Full XOR identity failed for batch {k}")
@@ -53,6 +55,7 @@ def build(archive, destination, banked=False, fold_z_phases=False, separable=Fal
             # and the inverse CNOTs restore the original 35 public word coordinates.
             basis = []
             moves = []
+            expected = columns.copy()
             signatures = columns.copy()
             if separable:
                 for j, x in enumerate(columns):
@@ -103,7 +106,10 @@ def build(archive, destination, banked=False, fold_z_phases=False, separable=Fal
                 for line in str(oracle).splitlines()
                 if line.split()[0] not in {"REGISTER", "APPEND_TO_REGISTER"}
             ]
-            result = kickmix.Circuit("\n".join(header + moves + body + moves[::-1]))
+            code = "\n".join(header + moves + body + moves[::-1])
+            if not prove(code.encode(), addresses, expected):
+                raise ValueError(f"Full XOR identity failed for banked batch {k}")
+            result = kickmix.Circuit(code)
             result.to_file(str(destination / f"angle_k_{k}.kmb"), format="kmb")
 
 
@@ -126,6 +132,7 @@ if __name__ == "__main__":
         action="store_true",
         help="Find every output parity that separates into a bank and column function",
     )
+    p.add_argument("--joint-quadratic", action="store_true", help="Minimize simultaneous cache products exactly")
     args = p.parse_args()
     build(
         args.portfolio,
@@ -133,4 +140,5 @@ if __name__ == "__main__":
         args.banked,
         args.fold_z_phases,
         args.banked_separable,
+        args.joint_quadratic,
     )
