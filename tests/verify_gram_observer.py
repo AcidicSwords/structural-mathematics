@@ -235,3 +235,18 @@ for m in (2,4,8,16,32,3,9,6,12):
     H=hermite_normal_form((m*eye(m)).row_join(actual))
     assert m**m//abs(int(H.det()))==prod(m//gcd(m,s) for s in sigmas)
 print('all-modulus word chart',{'smith_factors':sigmas,'complete_modulus_checks':9},flush=True)
+# Force the reduced grid branch, including a raised-precision mask with a
+# constant retained function (rather than only the exhaustive pair fallback).
+from itertools import product
+P=eyeport(4,4)
+f=Detector(P,((1,((0,0),)),));g=Detector(P,((1,((1,1),)),))
+assert comb(8+6,6)<3**8
+assert semantic_breaker([f],f,1,3,1) is None
+w=semantic_breaker([f],g,1,3,1);assert w is not None
+assert f.evaluate(w[0],3)==f.evaluate(w[1],3) and g.evaluate(w[0],3)!=g.evaluate(w[1],3)
+P=eyeport(3,3);constant=Detector(P,((1,()),));g=Detector(P,((1,((0,0),)),))
+assert comb(6+2,2)<4**6
+assert semantic_breaker([constant],constant,1,2,2) is None
+w=semantic_breaker([constant],g,1,2,2);assert w is not None
+assert g.evaluate(w[0],4)!=g.evaluate(w[1],4)
+print('semantic grid path checks',4,flush=True)
