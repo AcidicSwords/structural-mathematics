@@ -145,7 +145,6 @@ def frontier(actions, baseline, colours, prior, p, d, factors=None):
     return M.tags, {'delta':len(M.tags)-len(L.tags),'widths':widths,'counts':counts}
 
 
-
 def reconstruct(active, mask, p, d):
     """Only active birth generators are stored, not all subset modules."""
     return basis((t for J,part in active.items() if J & mask == J for t in part),p,d).tags
