@@ -568,9 +568,49 @@
       ],
       "receiver": "One owning route for each tracked file; one check registry",
       "limit": "Navigation edges are not formal proof dependencies; evidence remains dated and scoped."
+    },
+    {
+      "id": "color-boundary",
+      "title": "OpenGoat ternary colouring and affine consequence acquisition",
+      "depends": [
+        "nonlinear",
+        "target",
+        "graph"
+      ],
+      "paths": [
+        "src/color_boundary.py",
+        "src/color_syndrome.py",
+        "tests/verify_color_boundary.py",
+        "tests/verify_color_syndrome.py",
+        "math/OPEN_GOAT_COLORING.md",
+        "src/color_affine_boundary.py",
+        "tests/verify_color_affine_boundary.py",
+        "math/COLOR_AFFINE_BOUNDARY.md",
+        "research/graded_wave/ColorAffineBoundary.lean"
+      ],
+      "scopes": [],
+      "references": [
+        "math/EXISTENTIAL_FRONTIER.md",
+        "math/INTEGER_ATTAINMENT.md",
+        "math/GUARDED_BOUNDARY_ACQUISITION.md",
+        "math/NONLINEAR_BOUNDARY.md"
+      ],
+      "receiver": "Exact existential colour/gain boundaries, actual witness lifts, target-directed ternary cover projection and modular counting",
+      "limit": "The supplied width and bounded-size projection phases are polynomial under their hypotheses. General residual search is not uniformly polynomial. Public theorem proposals and local Lean scope are not an external acceptance or P versus NP solution."
     }
   ],
   "checks": [
+    {
+      "id": "lean-color-affine-boundary",
+      "route": "color-boundary",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ColorAffineBoundary.lean",
+      "cwd": "formal",
+      "args": []
+    },
     {
       "id": "check-project-routes",
       "route": "project",
@@ -1418,6 +1458,39 @@
       "kind": "python",
       "path": "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/test_rank_tight.py",
       "cwd": "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research",
+      "args": []
+    },
+    {
+      "id": "check-color-boundary",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-color-syndrome",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_syndrome.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-color-affine-boundary",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_affine_boundary.py",
+      "cwd": ".",
       "args": []
     }
   ]
