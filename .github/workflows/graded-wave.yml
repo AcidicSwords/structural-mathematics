@@ -87,6 +87,10 @@ jobs:
         run: python tests/verify_exchange_boundary.py > exchange-boundary-verification.log
       - name: Verify single-hole integer attainment and graded affine collisions
         run: python tests/verify_integer_attainment.py > integer-attainment-verification.log
+      - name: Verify guarded and affine source-bound SAT acquisition
+        run: |
+          python tests/verify_guarded_boundary.py
+          python tests/verify_affine_boundary.py
       - name: Install pinned elan
         uses: ./.github/actions/install-elan
       - name: Fetch pinned Mathlib cache and kernel-check the wave theory
@@ -115,6 +119,7 @@ jobs:
           lake env lean ../research/graded_wave/JetPorts.lean
           lake env lean ../research/graded_wave/TargetBoundary.lean
           lake env lean ../research/graded_wave/PortSeparator.lean
+          lake env lean ../research/graded_wave/GuardedBoundary.lean
       - name: Preserve experimental wave-check log
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
