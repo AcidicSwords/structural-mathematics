@@ -598,7 +598,11 @@
         "tests/verify_color_winding.py",
         "tests/verify_color_cycle_receiver.py",
         "math/COLOR_WINDING.md",
-        "research/graded_wave/ColorWinding.lean"
+        "research/graded_wave/ColorWinding.lean",
+        "src/winding_acquisition.py",
+        "tests/verify_winding_acquisition.py",
+        "research/graded_wave/ColorPeriodAcquisition.lean",
+        "math/COLOR_PERIOD_ACQUISITION.md"
       ],
       "scopes": [],
       "references": [
@@ -607,8 +611,8 @@
         "math/GUARDED_BOUNDARY_ACQUISITION.md",
         "math/NONLINEAR_BOUNDARY.md"
       ],
-      "receiver": "Exact existential colour/gain/sign boundaries, actual witness lifts, packed norms and acquired quadratic/bilinear saturation with modular counting; integer winding lattice, exact integral fibre and minimum-cut repair, signed code symmetry",
-      "limit": "Supplied/admitted width, sign incidence, quadratic and bilinear hypotheses give polynomial exact projections. General support acquisition and residual search need not be small. Public proposals and local Lean scope are not upstream acceptance or P versus NP resolution. Fixed-square-homology decision has a proved fixed-integer-dimension reduction; unrestricted integer-period feasibility remains open. The reference enumerates periods, not Lenstra."
+      "receiver": "Exact existential colour/gain/sign boundaries, actual witness lifts, packed norms and acquired quadratic/bilinear saturation with modular counting; integer winding lattice, exact integral fibre and minimum-cut repair, signed code symmetry; congruence-rounded cycle separation, exact star-period projection, thin lattice and implication completion",
+      "limit": "Supplied/admitted width, sign incidence, quadratic and bilinear hypotheses give polynomial exact projections. General support acquisition and residual search need not be small. Public proposals and local Lean scope are not upstream acceptance or P versus NP resolution. Fixed-square-homology decision has a proved fixed-integer-dimension reduction; unrestricted integer-period feasibility remains open. The reference enumerates periods, not Lenstra. Star period relaxation is exact under the graph condition; fixed projected integer dimension is tractable, no universal bound. Harmonic/LLL and implication admission failures refuse."
     }
   ],
   "checks": [
@@ -1568,6 +1572,28 @@
       ],
       "kind": "lean",
       "path": "research/graded_wave/ColorWinding.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "check-winding-acquisition",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_winding_acquisition.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "lean-period-acquisition",
+      "route": "color-boundary",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ColorPeriodAcquisition.lean",
       "cwd": "formal",
       "args": []
     }
