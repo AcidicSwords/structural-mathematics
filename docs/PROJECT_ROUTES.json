@@ -586,7 +586,13 @@
         "src/color_affine_boundary.py",
         "tests/verify_color_affine_boundary.py",
         "math/COLOR_AFFINE_BOUNDARY.md",
-        "research/graded_wave/ColorAffineBoundary.lean"
+        "research/graded_wave/ColorAffineBoundary.lean",
+        "src/color_sign_boundary.py",
+        "src/color_norm_boundary.py",
+        "tests/verify_color_sign_boundary.py",
+        "tests/verify_color_norm_boundary.py",
+        "research/graded_wave/ColorSignBoundary.lean",
+        "math/COLOR_SIGN_NORM.md"
       ],
       "scopes": [],
       "references": [
@@ -595,8 +601,8 @@
         "math/GUARDED_BOUNDARY_ACQUISITION.md",
         "math/NONLINEAR_BOUNDARY.md"
       ],
-      "receiver": "Exact existential colour/gain boundaries, actual witness lifts, target-directed ternary cover projection and modular counting",
-      "limit": "The supplied width and bounded-size projection phases are polynomial under their hypotheses. General residual search is not uniformly polynomial. Public theorem proposals and local Lean scope are not an external acceptance or P versus NP solution."
+      "receiver": "Exact existential colour/gain/sign boundaries, actual witness lifts, packed norms and acquired quadratic/bilinear saturation with modular counting",
+      "limit": "Supplied/admitted width, sign incidence, quadratic and bilinear hypotheses give polynomial exact projections. General support acquisition and residual search need not be small. Public proposals and local Lean scope are not upstream acceptance or P versus NP resolution."
     }
   ],
   "checks": [
@@ -1491,6 +1497,39 @@
       "kind": "python",
       "path": "tests/verify_color_affine_boundary.py",
       "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-color-sign-boundary",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_sign_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-color-norm-boundary",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_norm_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "lean-color-sign-boundary",
+      "route": "color-boundary",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ColorSignBoundary.lean",
+      "cwd": "formal",
       "args": []
     }
   ]
