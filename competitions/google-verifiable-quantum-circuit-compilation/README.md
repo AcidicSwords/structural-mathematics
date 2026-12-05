@@ -115,6 +115,129 @@ budget. J=5 needs the aggregate mean single-pass ANGLE price below
 2,375.802 at the floor, versus 3,225 currently. No inference from a
 generic table-count estimate to a particular loader's minimum is valid.
 
+
+### Receiver-first alternatives: mixed tables, locator phase and interval selection
+
+These additions pursue the same consequence-preserving criterion at three
+different carriers. They are opt-in alternatives, not a newly scored ZIP.
+
+**Chemistry shared mixed tables.** Given a packed vector table F(h,l),
+subtract its pure bank and column functions. Each output's remaining mixed
+matrix lies in a shared space W. Acquire rank-at-most-two matrices spanning
+W, not necessarily contained in W. A rank-two matrix a*b+c*d is implemented
+as (a+d)(c+b) plus the two pure corrections a*c and b*d in GF(2).
+Each generator can update several dirty output bits: conjugating the
+pivot toggle by CNOT fanout restores the original target coordinates
+and broadcasts the increment. The existing exact four-low-bit
+quadratic broadcast solves a local translation problem; this new
+banked backend recompiles the entire lookup. It compares source
+planes and their pair sums, and retains actual generator
+decompositions, then replays every output combination. It tries the
+separate-plane dictionary as a fallback under the same completion;
+no global optimum or comparison with an independently optimized
+partial-bank completion is implied.
+
+Three disjoint rank-two blocks A,B,C give outputs A+B,A+C. Every
+nonzero scalar combination has rank four, so every independent scalar
+output basis needs four mixed products, but three shared products
+suffice. Local tests on 100 generated tables and this fixture checked
+11,485 value/record contexts; the fixture emits 11 CCX including
+basis preparation with 10 clean workspace qubits. Since the target
+updates are affine in arbitrary original target bits and only the
+address controls feed products, zero and basis-target tests suffice
+for the value map; measurement coefficients are checked independently.
+On a seeded synthetic 1,219-by-35 table, splits 16,32,64 respectively
+used 280,526,342 mixed products and 360,584,413 total static CCX.
+The 32-column split reduced 560 independent products to 526 but
+did not win total cost. These are synthetic tests, not physical data.
+
+[Shared banked compiler](chemistry_research/joint_banked.py) and
+[complete loader builder](chemistry_research/build_joint_loader.py)
+use actual recovered source words, not assumed NPZ words, compare
+splits, check the entire arbitrary-target XOR and measurement phase
+with the existing symbolic verifier, and reparse the emitted KMB.
+Host execution of the builder is still pending. Run:
+
+    python chemistry_research/test_joint_banked.py
+    python chemistry_research/build_joint_loader.py ORIGINAL.zip NEW_DIRECTORY
+
+The second command needs the organizer runtime and actual archive.
+Only after assembling the three-benchmark ZIP and running the generic
+organizer replay may a new competition cost be assigned.
+
+**DQI locator receiver.** Write the actual syndrome as
+S_k = sum_j e_j a_j^(k+1), with distinct nonzero locations a_j and
+nonzero magnitudes e_j, w <= 35. For a classical mask define the
+trace-dual field value m(a); interpolate M(a)=m(a)/a over all 4095
+nonzero field elements. For any monic polynomial B of degree d <= 35
+vanishing at every actual location, let R=M mod B, coefficients r_k.
+Then the requested phase is
+
+    Tr(sum_{k<d} r_k S_k).
+
+Indeed R(a_j)=M(a_j), and interchanging the finite sums gives
+sum_j e_j a_j R(a_j)=sum_j e_j m(a_j). No derivative inversion or
+error-magnitude array is required. The terminal pairing is Clifford
+when R and the original syndrome are simultaneously available.
+Unlike the earlier numerator-residue receiver, this uses the original
+syndrome as an operand; producing R reversibly remains a real cost.
+
+Coverage is exactly certified under the sparse input promise by
+sum_{i=0}^d B_i S_{k+i}=0 for 0 <= k < 70-d. The reverse implication
+uses the first w moments of e_j a_j B(a_j): the square Vandermonde
+matrix is invertible, so all these weighted evaluations vanish.
+Repeated and extraneous padding factors are harmless to this receiver
+if coverage passes. The leading 35-by-35 Hankel matrix has rank w:
+it factors as V diag(e_j a_j) V^T with V full column rank and V^T
+surjective. The leading w-by-w Hankel block is invertible; solving
+its recurrence gives the minimal monic locator. This is exact
+classical acquisition, not a reversible gate-cost estimate.
+
+[Exact field reference](dqi_research/syndrome_receiver.py) implements
+mixed-radix mask interpolation, Hankel acquisition, coverage replay
+and phase pairing. Its independent test checked 10,000 field products,
+the 4,095-point interpolation, 72 locator/phase cases spanning
+weights 0 through 35, 70 padded locators and 70 rejected wrong
+locators. The concrete primitive generator and field-bit/mask
+ordering must be bound to the actual host circuit before use.
+No claim of repairing the current 900-qubit binary has been made.
+
+    python dqi_research/test_syndrome_receiver.py
+
+**Inverse phase relation.** At positive x and denominator D=2^L,
+a permissible lift p/D satisfies
+D^2(E-1)^2 <= p^2 x E^2 <= D^2(E+1)^2, E=2^24.
+Compute the exact interval [lo,hi] of integers by integer square
+roots. A multiple of 2^k exists in the interval iff
+floor(hi/2^k)>floor((lo-1)/2^k). Thus the highest differing bit of
+lo-1 and hi determines the largest shift, capped at L, and
+p=(hi>>k)<<k is an admissible choice on the coarsest dyadic lattice.
+The uniform width 34 suffices because nearest rounding error is at
+most 2^-35 while 1/(2^24 sqrt(x))>2^-35 throughout the domain.
+At x=3123455 the width-33 interval is (4860403,4860402), empty;
+at width 34 it is the singleton 9720805. Full exact enumeration of
+3,133,452 legal x verifies per-input minimal widths: 222,822 at most
+29, 214,576 at 30, 404,582 at 31, 709,469 at 32, 1,026,028 at 33,
+and 555,975 at 34. This is the real relative-error contract, not a
+replay of the organizer's integer rounding convention, and not a
+bound on nonuniform angle sets or on reversible selector cost.
+The earlier 29-angle nonuniform representation remains relevant.
+
+    python inverse_research/interval_lattice.py
+
+[Lean receiver identities](ReceiverCompilation.lean) state the
+mixed product, dirty-target broadcast and syndrome pairing and
+coverage transfer with explicit separating-moment premise.
+They are added to the existing CI gate; no local Lean executable
+was available, so consult the actual build for kernel status.
+
+The [group-rank certificate](loader_frontier/group_rank_certificate.py)
+already integrated on the competition branch is retained rather than
+duplicated. Its exact lower bounds require exclusive receiver rows
+and validated spectral thresholds; a local rank fit is not a lower
+bound. The previous strict counterexample is strengthened by
+a full-row-rank four-dimensional example in the existing test.
+
 ### Mathematical transfer order
 
 | Work | Established relation | Remaining executable obligation |

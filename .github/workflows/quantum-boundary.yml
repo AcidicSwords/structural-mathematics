@@ -21,6 +21,13 @@ jobs:
         run: |
           python test_quadratic_broadcast.py
           python test_quadratic_integration.py
+          python test_joint_banked.py
+      - name: Check exact locator-quotient phase receiver
+        working-directory: competitions/google-verifiable-quantum-circuit-compilation/dqi_research
+        run: python test_syndrome_receiver.py
+      - name: Check full real-phase dyadic acceptance relation
+        working-directory: competitions/google-verifiable-quantum-circuit-compilation/inverse_research
+        run: python interval_lattice.py
       - name: Check exclusive group rank certificates
         working-directory: competitions/google-verifiable-quantum-circuit-compilation/loader_frontier
         run: python test_group_rank_certificate.py
@@ -40,3 +47,4 @@ jobs:
         run: |
           lake exe cache get
           lake env lean ../competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/QuadraticBroadcast.lean
+          lake env lean ../competitions/google-verifiable-quantum-circuit-compilation/ReceiverCompilation.lean
