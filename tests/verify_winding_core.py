@@ -174,8 +174,8 @@ A=((2,),(-2,));b=(1,-1);R=core_relaxation(A,b,1,1);assert R['status']=='EMPTY' a
 A=((2,0),(-2,0),(0,1),(0,-1));b=(1,-1,2,2);R=core_relaxation(A,b,2,2);assert R['status']=='EMPTY' and verify_core_no(A,b,2,2,R)
 R['certificate'].pop((0,));assert not verify_core_no(A,b,2,2,R)
 print('exact interval and split-tree replay, missing leaf rejected',flush=True)
-from winding_core import signed_equality_projection,lift_signed_equalities,equality_core_lattice
-# Conditional exact equality projection, on a complete small integer grid.
+from winding_core import signed_equality_projection,lift_signed_equalities,equality_core_lattice,snf_rows
+# Conditional exact equality projection on a complete small integer grid.
 checks=0;rng=Random(5423)
 for _ in range(100):
     d=rng.randrange(0,3);n=rng.randrange(1,4);h=d+n;T=[a for a in product((-1,0,1),repeat=n) if is_signed_row(a)]
@@ -183,14 +183,49 @@ for _ in range(100):
     C=signed_equality_projection(A,b,d,h);L=equality_core_lattice(C)
     for x in product(range(-2,3),repeat=d):
         got=lift_signed_equalities(C,x)
-        # The independent oracle enumerates free roots and all tail values;
-        # 13 suffices for n<=3, d<=2 and these coefficient bounds.
-        want=any(all(dot(a,x+y)==c for a,c in zip(A,b)) for y in product(range(-13,14),repeat=n))
+        # Independent integer consistency of the original fixed-core
+        # tail matrix, without signed transport or projected congruences.
+        if A:
+            D,P,U=snf_rows([a[d:] for a in A],n)
+            rhs=P*Matrix(len(b),1,[c-dot(a[:d],x) for a,c in zip(A,b)])
+            rank=sum(D[i,i]!=0 for i in range(min(len(A),n)))
+            want=all(int(rhs[i])%int(D[i,i])==0 for i in range(rank)) and all(rhs[i]==0 for i in range(rank,len(b)))
+        else:want=True
         assert (got is not None)==want
-        if got is not None:assert L is not None
+        if L is None:inside=False
+        else:
+            p,K=L;delta=Matrix(d,1,[v-w for v,w in zip(x,p)])
+            try:
+                sol=mat(K,d).T.gauss_jordan_solve(delta)[0];inside=all(v.q==1 for v in sol)
+            except ValueError:inside=False
+        assert inside==want
         checks+=1
 # A large odd ring transmits only a single parity condition x even.
 n=101;A=[(-1,)+tuple(int(j in (i,(i+1)%n)) for j in range(n)) for i in range(n)];C=signed_equality_projection(A,[0]*n,1,n+1);L=equality_core_lattice(C)
 assert L[0]==(0,) and L[1] in (((2,),),((-2,),))
 assert lift_signed_equalities(C,(3,)) is None and lift_signed_equalities(C,(8,))==(4,)*n
 print('symbolic signed equality fibres',checks,'odd ring tails eliminated',n,'core lattice',L,flush=True)
+
+# Independently generated known-good quotient families; verify the actual
+# rank drop toward the hidden core without supplying it to defect contraction.
+checks=steps=0;rng=Random(55193)
+for _ in range(40):
+    h=5;d=rng.choice((1,2));q=h-d
+    A=[unit(i,h) for i in range(h)]
+    for i in range(d):A.append(tuple(2*x for x in unit(i,h)))
+    for i in range(q-1):A.append(tuple(rng.randrange(-2,3) for _ in range(d))+tuple(int(j==i)-int(j==i+1) for j in range(q)))
+    U0=Matrix.eye(h)
+    for i in range(6):
+        a,b=rng.sample(range(h),2);U0[:,a]=U0[:,a]+rng.choice((-1,1))*U0[:,b]
+    W=mat([unit(i,h) for i in range(d)],h)*U0
+    A=tuples(mat(A,h)*U0);C=[];rank=0;count=0;remaining=d
+    while True:
+        U,k=core_chart(C,h);assert k==rank
+        T=tuples(mat(A,h)*U[:,k:]);tail=h-k
+        bad=next((I for I in combinations(range(len(T)),tail) if abs(mat([T[i] for i in I],tail).det())>1),None) if tail else None
+        if bad is None:break
+        J,cert=minimal_defect([T[i] for i in bad],tail);C.extend(A[bad[j]] for j in J)
+        U1,k1=core_chart(C,h);assert k1==k+len(J)
+        rem=(W*U1[:,k1:]).rank();assert rem<remaining;remaining=rem;rank=k1;count+=1
+    assert count<=d;checks+=1;steps+=count
+print('hidden valid-core rank drops',checks,'strict enlargements',steps,flush=True)
