@@ -151,7 +151,6 @@ assert meta['widths']==[1,1] and meta['delta']==1
 assert sum(c['ambient'] for c in meta['counts'].values())==4
 print('proper_frontier',{'dimension':d,'old_dimension':l+2,'result_dimension':len(T),'widths':meta['widths'],'delta':meta['delta'],'frontier_queries':4,'fresh_queries':2*len(T)})
 
-
 # All-order compiler: independent actual closure for every subset.
 from residual_frontier import acquire_interactions, reconstruct
 count=0; checks=0; qsum=0; bound_sum=0; candidate_sum=0
