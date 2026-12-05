@@ -76,6 +76,15 @@ def atomValue {Y : Type} (a : Atom Y) (y : Y) : Bool :=
 def holds {Y : Type} (s : List (Atom Y)) (y : Y) : Bool :=
   s.all (fun a => atomValue a y)
 
+lemma holds_append {Y : Type} (a b : List (Atom Y)) (y : Y) :
+    holds (a ++ b) y = (holds a y && holds b y) := by
+  induction a with
+  | nil => simp [holds]
+  | cons x xs ih =>
+    change (atomValue x y && holds (xs ++ b) y) =
+      ((atomValue x y && holds xs y) && holds b y)
+    rw [ih, Bool.and_assoc]
+
 structure Chart (Y : Type) where
   tests : List (Atom Y)
   value : Y → C
@@ -93,7 +102,13 @@ def compile {Y : Type} : PortTree Y → Chart Y
 
 lemma joinChart_read {Y : Type} (a b : Chart Y) (g : Y → C) (y : Y) :
     (joinChart a b g).read y = shift (two (a.read y) (b.read y)) (g y) := by
-  simpa [joinChart, Chart.read, holds, atomValue, List.all_append, Bool.and_assoc] using
+  change (if holds (a.tests ++ b.tests ++ [(fun y => a.value y-b.value y,true)]) y
+    then some (-a.value y-b.value y+g y) else none) =
+      shift (two (a.read y) (b.read y)) (g y)
+  have hh : holds [(fun y => a.value y-b.value y,true)] y =
+      decide (a.value y-b.value y ≠ 0) := by simp [holds, atomValue]
+  simp only [holds_append, hh, Chart.read, Bool.and_assoc]
+  simpa only [Bool.and_assoc] using
     (symbolic_two (holds a.tests y) (holds b.tests y) (a.value y) (b.value y) (g y)).symm
 
 theorem compiled_message {Y : Type} (t : PortTree Y) (y : Y) :
