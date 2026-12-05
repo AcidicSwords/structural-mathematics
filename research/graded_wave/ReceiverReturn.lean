@@ -125,4 +125,160 @@ theorem all_future_scalar (A : α → V →ₗ[R] V) (B : U →ₗ[R] V)
   apply same
   exact returnWord_closed A B C b M hb ha hc xs (suffix_seed_mem C b M)
 
+
+
+/-! ## Exact generated-source identity (no pre-acquired return algebra) -/
+
+/-- The entire augmented action retains each complete port label `B ∘ C_j`. -/
+def augmented (A : α → V →ₗ[R] V) (B : U →ₗ[R] V)
+    (C : J → V →ₗ[R] U) : α ⊕ J → V →ₗ[R] V
+  | .inl a => A a
+  | .inr j => B.comp (C j)
+
+def augmentedWord (A : α → V →ₗ[R] V) (B : U →ₗ[R] V)
+    (C : J → V →ₗ[R] U) : List (α ⊕ J) → V →ₗ[R] V
+  | [] => LinearMap.id
+  | t :: w => (augmented A B C t).comp (augmentedWord A B C w)
+
+/-- Acquired ambient source module: its seed is `B b`, not a full matrix. -/
+def actualSource (A : α → V →ₗ[R] V) (B : U →ₗ[R] V)
+    (C : J → V →ₗ[R] U) (b : U) : Submodule R V :=
+  Submodule.span R (Set.range fun w : List (α ⊕ J) =>
+    augmentedWord A B C w (B b))
+
+/-- The complete receiver suffix, expressed using only actual words. -/
+def actualSuffix (A : α → V →ₗ[R] V) (B : U →ₗ[R] V)
+    (C : J → V →ₗ[R] U) (b : U) : Submodule R U :=
+  Submodule.span R (Set.range fun w : List (J × List α) =>
+    returnWord A B C w b)
+
+private theorem actual_seed (A : α → V →ₗ[R] V) (B : U →ₗ[R] V)
+    (C : J → V →ₗ[R] U) (b : U) :
+    B b ∈ actualSource A B C b := by
+  exact Submodule.subset_span ⟨[], rfl⟩
+
+private theorem actual_nominal_closed (A : α → V →ₗ[R] V)
+    (B : U →ₗ[R] V) (C : J → V →ₗ[R] U) (b : U)
+    (a : α) {v : V} (hv : v ∈ actualSource A B C b) :
+    A a v ∈ actualSource A B C b := by
+  have h : actualSource A B C b ≤ (actualSource A B C b).comap (A a) := by
+    apply Submodule.span_le.mpr
+    rintro y ⟨w, rfl⟩
+    exact Submodule.subset_span ⟨Sum.inl a :: w, rfl⟩
+  exact h hv
+
+private theorem actual_mark_closed (A : α → V →ₗ[R] V)
+    (B : U →ₗ[R] V) (C : J → V →ₗ[R] U) (b : U)
+    (j : J) {v : V} (hv : v ∈ actualSource A B C b) :
+    B (C j v) ∈ actualSource A B C b := by
+  have h : actualSource A B C b ≤ (actualSource A B C b).comap (B.comp (C j)) := by
+    apply Submodule.span_le.mpr
+    rintro y ⟨w, rfl⟩
+    exact Submodule.subset_span ⟨Sum.inr j :: w, rfl⟩
+  exact h hv
+
+private theorem append_nominal (A : α → V →ₗ[R] V)
+    (pre : List α) (a : α) (v : V) :
+    nominal A pre (A a v) = nominal A (pre ++ [a]) v := by
+  induction pre with
+  | nil => rfl
+  | cons h tail ih =>
+      change A h (nominal A tail (A a v)) =
+        A h (nominal A (tail ++ [a]) v)
+      rw [ih]
+
+/-- The actual suffix module is closed under prepending one lawful return. -/
+private theorem actualSuffix_closed (A : α → V →ₗ[R] V)
+    (B : U →ₗ[R] V) (C : J → V →ₗ[R] U) (b : U)
+    (j : J) (pre : List α) {u : U}
+    (hu : u ∈ actualSuffix A B C b) :
+    returnOp A B C j pre u ∈ actualSuffix A B C b := by
+  have h : actualSuffix A B C b ≤
+      (actualSuffix A B C b).comap (returnOp A B C j pre) := by
+    apply Submodule.span_le.mpr
+    rintro y ⟨w, rfl⟩
+    exact Submodule.subset_span ⟨(j, pre) :: w, rfl⟩
+  exact h hu
+
+/-- A source word with an initial named port is a sequence of *actual whole*
+returns, even if its source word has internal nominal segments and marks. -/
+private theorem source_to_suffix (A : α → V →ₗ[R] V)
+    (B : U →ₗ[R] V) (C : J → V →ₗ[R] U) (b : U)
+    (w : List (α ⊕ J)) :
+    ∀ (j : J) (pre : List α),
+      C j (nominal A pre (augmentedWord A B C w (B b))) ∈
+        actualSuffix A B C b := by
+  induction w with
+  | nil =>
+      intro j pre
+      exact Submodule.subset_span ⟨[(j, pre)], rfl⟩
+  | cons t rest ih =>
+      intro j pre
+      cases t with
+      | inl a =>
+          change C j (nominal A pre
+            (A a (augmentedWord A B C rest (B b)))) ∈ actualSuffix A B C b
+          rw [append_nominal]
+          exact ih j (pre ++ [a])
+      | inr j2 =>
+          change returnOp A B C j pre
+            (C j2 (augmentedWord A B C rest (B b))) ∈ actualSuffix A B C b
+          have hk : C j2 (augmentedWord A B C rest (B b)) ∈
+              actualSuffix A B C b := by
+            simpa [nominal] using ih j2 []
+          exact actualSuffix_closed A B C b j pre hk
+
+/-- Main exactness theorem. The receiver interface is acquired from a
+`d`-vector source orbit, *not* from the complete return matrix algebra. -/
+theorem suffix_exact_from_source (A : α → V →ₗ[R] V)
+    (B : U →ₗ[R] V) (C : J → V →ₗ[R] U) (b : U) :
+    suffixChart C b (actualSource A B C b) = actualSuffix A B C b := by
+  apply le_antisymm
+  · apply Submodule.span_le.mpr
+    intro u hu
+    rcases hu with heq | ⟨j,v,hv,heq⟩
+    · rw [heq]
+      exact Submodule.subset_span ⟨[], rfl⟩
+    · rw [← heq]
+      have h : actualSource A B C b ≤
+          (actualSuffix A B C b).comap (C j) := by
+        apply Submodule.span_le.mpr
+        rintro y ⟨w, rfl⟩
+        simpa [nominal] using source_to_suffix A B C b w j []
+      exact h hv
+  · apply Submodule.span_le.mpr
+    rintro u ⟨w, rfl⟩
+    exact returnWord_closed A B C b (actualSource A B C b)
+      (actual_seed A B C b)
+      (fun a v hv => actual_nominal_closed A B C b a hv)
+      (fun j v hv => actual_mark_closed A B C b j hv)
+      w (suffix_seed_mem C b (actualSource A B C b))
+
+/-- The actual all-word receiver relation is exactly equality on the compiled
+source-generated suffix chart. No finite horizon, independent marks, or
+additional full-algebra construction is assumed. -/
+theorem all_future_iff_source_chart (A : α → V →ₗ[R] V)
+    (B : U →ₗ[R] V) (C : J → V →ₗ[R] U) (b : U)
+    (x y : U →ₗ[R] R) :
+    (∀ w : List (J × List α),
+      x (returnWord A B C w b) = y (returnWord A B C w b)) ↔
+      ∀ u ∈ suffixChart C b (actualSource A B C b), x u = y u := by
+  constructor
+  · intro h u hu
+    rw [suffix_exact_from_source A B C b] at hu
+    have hker : actualSuffix A B C b ≤ LinearMap.ker (x - y) := by
+      apply Submodule.span_le.mpr
+      rintro z ⟨w, rfl⟩
+      change (x - y) (returnWord A B C w b) = 0
+      simp [LinearMap.sub_apply, h w]
+    have hz := hker hu
+    change x u - y u = 0 at hz
+    exact sub_eq_zero.mp hz
+  · intro h w
+    exact all_future_scalar A B C b (actualSource A B C b)
+      (actual_seed A B C b)
+      (fun a v hv => actual_nominal_closed A B C b a hv)
+      (fun j v hv => actual_mark_closed A B C b j hv)
+      x y h w
+
 end SpectralCertificates.ReceiverReturn
