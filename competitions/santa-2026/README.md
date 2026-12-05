@@ -211,3 +211,8 @@ The [rooted arithmetic receiver construction](RETURN_TREES.md) acquires an exact
 ### Automatic internal incidence acquisition
 
 The [JC.05–07 extension](COUPLED_CORE.md#jc05-causal-acquisition-of-internal-incidence-pencils) generates internal first-entry pencils and disjunctive cut constraints from actual starts, target obligations and the paid helper budget. It is integrated into `--return-joint`; large fixed dictionaries use transposed inverse obligations and differential closure. The source-only seven-write test acquires its own quadratic binary entry. The actual scored_0649 boundary exclusion is independently reproduced with 1,588 residual replays rather than 20,625 complete replays; local timing improved approximately 16x. This is a search improvement, not a new leaderboard result. Run `python tools/project.py run check-santa-incidence-acquisition`.
+
+
+### Many-component causal families
+
+[JC.08–10](COUPLED_CORE.md#jc08-simultaneous-causal-families-evaluate-the-closure-not-the-entry-order) eliminates entry chronology by lifting actual least rooted closure to sparse root-assignment supports. It then contracts the actual receiver factors through last-use existential elimination, retaining witness lifts and rejecting pair collisions. The eight-component arithmetic stress has 1,296 valid placements in 1,679,616 candidate worlds; the factored elimination retains only one other root at each bucket even when the complete receiver's middle-cut rank is 1,296. This is an acquired-chart compression result, not a competitive score. The known scored_0883 optimum is independently reproduced through the integrated many-root route. Run `python tools/project.py run check-santa-causal-families`.

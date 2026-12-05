@@ -150,13 +150,17 @@ class Limit(Exception):pass
 
 
 class Search:
-    def __init__(self,B,T,L,h,seconds=5,states=100000,work=2000000,prefer=(),internal=True):
+    def __init__(self,B,T,L,h,seconds=5,states=100000,work=2000000,prefer=(),internal=True,families=True):
         self.B=frozenset(B);self.T=frozenset(T)-self.B;self.K=self.B|self.T
         if not self.B or h<0 or any(type(v) is not int or not 1<=v<=L for v in self.K):raise ValueError('bad problem')
         self.L=L;self.h=h;self.deadline=monotonic()+seconds;self.state_cap=states;self.work_cap=work
         self.prefer=frozenset(prefer);self.states=self.work=self.joins=self.cycles=self.entries=self.fixed_domains=self.replays=self.memo_hits=0
         self.memo=set();self.solution=None
         self.internal=internal;self.incidence_receipt=None
+        self.families=families;self.family_receipt=None
+        self.family_calls=self.family_completed=self.family_fallbacks=self.family_witnesses=0
+        self.family_work=self.family_pairs=self.family_nodes=self.family_live_nodes=self.family_worlds=0
+        self.family_interface=0
         self.incidence_calls=self.incidence_fallbacks=self.incidence_curves=0
         self.incidence_resultants=self.incidence_internal_resultants=0
         self.incidence_projected_away=self.incidence_pairs=self.incidence_witnesses=0
@@ -259,6 +263,28 @@ class Search:
                 self.tick();x=at(fi,v,self.L)
                 if x is not None:X.add(x)
         return X
+    def family(self,F,C):
+        from causal_families import solve
+        self.family_calls+=1
+        status,models,info=solve(self.B,self.T,F,self.L,C,
+            seconds=min(.25,max(.001,self.deadline-monotonic())),
+            work=min(120000,max(1,(self.work_cap-self.work)//4)),
+            node_cap=16000,tick=self.tick,prefer=self.prefer)
+        self.family_work+=info.get('work',0);self.family_pairs+=info.get('pairs',0)
+        self.family_nodes=max(self.family_nodes,info.get('nodes',0))
+        self.family_live_nodes=max(self.family_live_nodes,info.get('live_nodes',0))
+        self.family_worlds=max(self.family_worlds,info.get('potential_worlds',0))
+        self.family_interface=max(self.family_interface,info.get('peak_interface',0))
+        if status!='UNKNOWN':
+            self.family_completed+=1
+            if models:
+                self.family_witnesses+=1
+                x,g=next(iter(models.items()));self.family_receipt=dict(fixed=tuple(sorted(F)),components=C,roots=x,**info)
+                return status,g
+            return status,None
+        self.family_fallbacks+=1
+        return status,None
+
     def walk(self,F,C):
         key=(F,C)
         if key in self.memo:self.memo_hits+=1;return None
@@ -268,6 +294,11 @@ class Search:
         self.replays+=1;R,g,P=closure(self.B,self.T,F,self.L)
         if self.T<=R:return g
         if not C:return None
+        family_tried=False
+        if self.families and len(C)>=3 and len(self.K|F)+sum(map(len,C))<=30 and all(small_domain(c,self.L) is not None for c in C):
+            family_tried=True
+            status,g2=self.family(F,C)
+            if status!='UNKNOWN':return g2
         # The two-component case is closed by automatically acquired
         # internal first-entry incidences. On large label banks or local
         # acquisition caps, fall back to the exact dimension-drop route.
@@ -338,6 +369,12 @@ class Search:
             if best is None or len(O)<len(best):best=O
             if len(best)==1:break
         if best is None:
+            # No more forced-target contraction: acquire the remaining
+            # components jointly. Prefer the symbolic residual quotient
+            # for small charts; preserve the exact original fallback.
+            if self.families and not family_tried and len(C)>=3 and len(self.K|F)+sum(map(len,C))<=30:
+                status,g2=self.family(F,C)
+                if status!='UNKNOWN':return g2
             # All forced target equations hold throughout the chart. Now
             # restrict an integer domain or acquire an actual first entry.
             for i,D in enumerate(C):
@@ -361,13 +398,13 @@ class Search:
             if g is not None:return g
         return None
     def stats(self):
-        return {k:getattr(self,k) for k in ('states','work','joins','cycles','entries','fixed_domains','replays','memo_hits','incidence_calls','incidence_fallbacks','incidence_curves','incidence_resultants','incidence_internal_resultants','incidence_projected_away','incidence_pairs','incidence_witnesses','incidence_transposed','incidence_replays','incidence_binary_witnesses','incidence_fixed_clauses','incidence_internal_clauses')}|{'forced':len(self.forced)}
+        return {k:getattr(self,k) for k in ('states','work','joins','cycles','entries','fixed_domains','replays','memo_hits','incidence_calls','incidence_fallbacks','incidence_curves','incidence_resultants','incidence_internal_resultants','incidence_projected_away','incidence_pairs','incidence_witnesses','incidence_transposed','incidence_replays','incidence_binary_witnesses','incidence_fixed_clauses','incidence_internal_clauses','family_calls','family_completed','family_fallbacks','family_witnesses','family_work','family_pairs','family_nodes','family_live_nodes','family_worlds','family_interface')}|{'forced':len(self.forced)}
 
 
-def decide(B,T,L,h,seconds=5,states=100000,work=2000000,prefer=(),internal=True):
+def decide(B,T,L,h,seconds=5,states=100000,work=2000000,prefer=(),internal=True,families=True):
     """Exact persistent <=h-helper decision if uncapped, no numerical dictionary."""
     s=None
     try:
-        s=Search(B,T,L,h,seconds,states,work,prefer,internal);g=s.solve()
+        s=Search(B,T,L,h,seconds,states,work,prefer,internal,families);g=s.solve()
     except Limit as e:return 'UNKNOWN',None,({} if s is None else s.stats())|{'reason':str(e)}
     return ('YES' if g is not None else 'NO'),g,s.stats()
