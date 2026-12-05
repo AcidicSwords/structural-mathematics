@@ -30,6 +30,35 @@ chemistry cost is 259,935,107.7583536, with complete local portfolio
 32.9353596516. The DQI sparse counterexamples remain; no complete
 universally verified three-benchmark portfolio has been established.
 
+### One candidate assembly and scoring path
+
+For every new candidate, construct its replacement circuit or chemistry family
+with the relevant source-bound builder. Then use
+[portfolio_workflow.py](leaderboard_run/portfolio_workflow.py) to assemble a new
+run without altering its parent:
+
+```sh
+Q=competitions/google-verifiable-quantum-circuit-compilation
+python "$Q/leaderboard_run/portfolio_workflow.py" stage "$PARENT" "$RUN" --chemistry "$NEW_COMPONENT"
+python "$Q/leaderboard_run/portfolio_workflow.py" price "$PARENT" "$RUN" --data "$DATA" --metric "$METRIC" --salt structural-mathematics-matched-replay-2026-12-05 --stream-depth "$DEPTH_STREAM"
+```
+
+The stage command also accepts --inverse and --dqi, independently or jointly.
+Its fresh run directory must have an existing parent directory. Staging binds
+every actual archive member and both ZIP digests, preserves the parent's
+notices and records precisely which members changed. Supply any additional
+upstream notices with the candidate distribution as required; the builder
+does not invent license or attribution terms.
+
+The pricing command uses the existing generic organizer replay on both
+candidate and parent, checks identical full-shot settings, reference costs,
+host hashes and salt, recomputes the geometric means and writes
+comparison.json only after both native runs return. Staging is explicitly
+UNPRICED_ARCHIVE; the new archive does not inherit any old score.
+The test_portfolio_workflow fixture checks member binding, stale receipts,
+invalid budgets, wrong prices and mutation refusal without pretending to
+simulate the organizer. Historical digest-specific rebuilds remain separate.
+
 ### Shared quadratic receiver: actual compiler extension
 
 [quadratic_broadcast.py](chemistry_research/quadratic_broadcast.py)

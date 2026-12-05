@@ -47,8 +47,7 @@ Select a check ID, route ID or check group. A route runs its own listed
 checks, not an implicit recursive proof of all upstream results. Install the
 pinned dependencies and Lean cache as described in [WORKBENCH](../WORKBENCH.md).
 The original release, core ledger, historical, runtime and NetworkX checks
-keep their independent authority. Full organizer circuit scoring needs the
-downloaded data, pinned Kickmix and metric; see [competition replay](../competitions/COMPETITION_REPLAY.md).
+keep their independent authority. Full organizer circuit scoring needs the downloaded data, pinned Kickmix and metric; use the [unified candidate staging and pricing workflow](../competitions/google-verifiable-quantum-circuit-compilation/README.md#one-candidate-assembly-and-scoring-path).
 
 The current quantum front runner is the full-merit archive's retained local
 score 33.6236526887. The universal circuit contract has documented
