@@ -12,7 +12,7 @@ import json,sys
 from sympy import Matrix,eye,zeros,diag,Rational
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
-from receiver_return_compiler import (ReceiverReturn,mod_matrix,reduce_matrix,
+from receiver_return_compiler import (ReceiverReturn,UniformReceiver,mod_matrix,reduce_matrix,
     return_word,nominal_word,column_hnf,inside_lattice,decode_steps)
 
 
@@ -257,11 +257,54 @@ def retarget_and_rational():
     return {'p_unit_denominator':3,'legal_negative_strength':-1,'invalid_cases_rejected':invalid}
 
 
+
+def uniform_precision():
+    """One exact p-local acquisition must work at every subsequent precision."""
+    rng=Random(198451)
+    records=[];cases=0;compared=0
+    for p in [2,3,5]:
+      for d,r in [(2,1),(2,2),(3,2)]:
+        for trial in range(3):
+            A=[Matrix(d,d,lambda i,j:rng.randrange(-2,3)) for _ in range(2)]
+            B=Matrix(d,r,lambda i,j:rng.randrange(-2,3))
+            C=[Matrix(r,d,lambda i,j:rng.randrange(-2,3)) for _ in range(2)]
+            c=Matrix(1,r,lambda i,j:rng.randrange(-2,3))
+            b=Matrix(r,1,lambda i,j:rng.randrange(-2,3))
+            uniform=UniformReceiver(A,B,C,c,b,p)
+            assert uniform.checked and uniform.plus.verify_independent() and uniform.minus.verify_independent()
+            for e in [1,2,3,4]:
+                direct=ReceiverReturn(A,B,C,c,b,p,e)
+                profile=uniform.at_precision(e)
+                assert profile['full_port_state_profiles']==direct.suffix_count(),(p,e,d,r,'port')
+                assert profile['additive_reachable_profiles']==direct.reachable_profile()['size'],(p,e,d,r,'reachable')
+                compared+=1
+            cases+=1
+            if len(records)<6:
+                records.append({'prime':p,'d':d,'r':r,'source_plus_generators':len(uniform.plus.basis),
+                      'source_minus_generators':len(uniform.minus.basis),
+                      'full_port_profiles_by_precision':[uniform.at_precision(e)['full_port_state_profiles'] for e in [1,2,3,4]]})
+    # A first short word produces a rank-3 module whose third coordinate
+    # initially has strength 4, but a later word lifts it to strength 2.
+    E=lambda i,j,val: Matrix(3,3,lambda a,b: val if (a,b)==(i,j) else 0)
+    A=[E(1,0,2),E(2,0,4),E(2,1,1)]
+    B=Matrix([1,0,0]);C=[Matrix([[1,1,1]])];c=Matrix([[1]]);b=Matrix([1])
+    lifting=UniformReceiver(A,B,C,c,b,2)
+    assert lifting.plus.replacements>=1
+    for e in [1,2,3,4,5]:
+        compact=ReceiverReturn(A,B,C,c,b,2,e)
+        assert lifting.at_precision(e)['full_port_state_profiles']==compact.suffix_count()
+        assert lifting.at_precision(e)['additive_reachable_profiles']==compact.reachable_profile()['size']
+    return {'independent_prime_local_charts':cases,'separate_precision_equivalence_checks':compared+5,
+            'tested_primes':[2,3,5],'precision_levels':[1,2,3,4],
+            'actual_word_valutation_replacement':lifting.plus.replacements,
+            'examples':records}
+
 def run():
     result={'small_independent_oracle':random_cases(),
             'p_adic_precision':valuation_and_breaker(),
             'hidden_noncommutative':hidden_noncommuting_case(),
-            'retarget_and_rational':retarget_and_rational()}
+            'retarget_and_rational':retarget_and_rational(),
+            'uniform_precision':uniform_precision()}
     return result
 
 

@@ -293,3 +293,81 @@ class ReceiverReturn:
                 'additive_reachable_profiles':self.reachable_profile(),
                 'initial_code':tuple(int(v) for v in self.initial_code),
                 'code_hnf':self.S.tolist()}
+
+
+# Uniform prime-local acquisition: one actual-word chart, all precision levels.
+# This uses the existing FI.02 exact p-local basis update, but only on
+# receiver-source VECTOR modules; it never acquires the full P=NB or H_j.
+class UniformReceiver:
+    """One source-derived Z_(p) receiver chart reused at every p-adic precision.
+
+    All input entries and all whole operators A_a, B*C_j are p-integral.
+    The retained vectors are *actual words*, not rationally fabricated basis
+    elements. A distinct later word can replace an older vector if the word
+    changes its p-adic valuation without increasing rational dimension.
+    """
+    def __init__(self,A:list[Matrix],B:Matrix,C:list[Matrix],c:Matrix,b:Matrix,p:int):
+        from port_return_compiler import LocalBasis, Tagged
+        if not prime(p) or not A or not C or B.cols<1:raise ValueError('invalid source')
+        d,r=B.shape
+        if any(x.shape!=(d,d) for x in A) or any(x.shape!=(r,d) for x in C) or c.shape!=(1,r) or b.shape!=(r,1):
+            raise ValueError('source dimensions')
+        if any(vp(z,p)<0 for mat in list(A)+list(C)+[B,c,b] for z in mat):
+            raise ValueError('non-integral source coefficient')
+        self.p,self.d,self.r=p,d,r
+        self.A,self.B,self.C,self.c,self.b=tuple(A),B,tuple(C),c,b
+        self.actions=tuple(A)+tuple(B*j for j in C)
+        self.plus=LocalBasis(p,d,1)
+        self.minus=LocalBasis(p,d,1)
+        self.plus.insert(Tagged((),B*b))
+        for j,J in enumerate(C):self.minus.insert(Tagged((),(c*J).T,(j,)))
+        self.plus_changes=self._close(self.plus,self.actions,'col')
+        self.minus_changes=self._close(self.minus,tuple(a.T for a in self.actions),'row')
+        self.suffix=LocalBasis(p,r,1)
+        self.prefix=LocalBasis(p,r,1)
+        self.suffix.insert(Tagged((),b))
+        self.prefix.insert(Tagged((),c.T))
+        for j,J in enumerate(C):
+            for v in self.plus.basis:
+                self.suffix.insert(Tagged(v.word,J*v.matrix,(j,)))
+        for v in self.minus.basis:
+            self.prefix.insert(Tagged(v.word,B.T*v.matrix,v.provenance))
+        self.hankel=Matrix(len(self.prefix.basis),len(self.suffix.basis),
+                lambda i,j:(self.prefix.basis[i].matrix.T*self.suffix.basis[j].matrix)[0])
+        self.suffix_matrix=Matrix.hstack(*(v.matrix for v in self.suffix.basis)) if self.suffix.basis else Matrix.zeros(r,0)
+        self.checked=(self.plus.closure_certificate(self.actions,'left')[0] and
+                      self.minus.closure_certificate(tuple(a.T for a in self.actions),'left')[0])
+        assert self.checked
+
+    @staticmethod
+    def _close(basis,actions,side):
+        from port_return_compiler import Tagged
+        changes=0
+        while True:
+            old=tuple(basis.basis)
+            for item in old:
+                for a,M in enumerate(actions):
+                    word=(a,)+item.word if side=='col' else item.word+(a,)
+                    status=basis.insert(Tagged(word,M*item.matrix,item.provenance))
+                    if status!='redundant':changes+=1
+            if basis.closure_certificate(actions,'left')[0]:break
+            if len(basis.basis)>basis.rows:
+                raise AssertionError('prime-local free submodule exceeded ambient rank')
+        return changes
+
+    def at_precision(self,e:int):
+        from port_return_compiler import prime_local_profile_cardinality
+        if e<1:raise ValueError('positive precision required')
+        full=prime_local_profile_cardinality(self.suffix_matrix.T,self.p,e)
+        reach=prime_local_profile_cardinality(self.hankel,self.p,e)
+        return {'precision':e,'full_port_state_profiles':full['profile_cardinality'],
+                'additive_reachable_profiles':reach['profile_cardinality'],
+                'suffix_smith_valuations':full['smith_valuations'],
+                'hankel_smith_valuations':reach['smith_valuations']}
+
+    def summary(self):
+        return {'source_dimension':self.d,'port_dimension':self.r,
+                'plus_actual_tags':len(self.plus.basis),'minus_actual_tags':len(self.minus.basis),
+                'suffix_actual_tags':len(self.suffix.basis),'prefix_actual_tags':len(self.prefix.basis),
+                'prime_local_basis_changes':(self.plus_changes,self.minus_changes),
+                'right_and_left_generator_closure':self.checked}
