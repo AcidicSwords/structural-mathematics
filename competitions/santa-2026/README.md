@@ -206,3 +206,8 @@ The [rooted arithmetic receiver construction](RETURN_TREES.md) acquires an exact
 ## Coupled interaction quotient
 
 [Joint core acquisition and two-root elimination](COUPLED_CORE.md) uses a canonical fractional-linear component chart, shared cycle root constraints, integer lattice/divisor domains and actual first-entry closure. The new unrestricted helper-budget route is `--return-joint` (omit `--return-merges`). It proves the entire published 25-value scored_0649 boundary optimum 28 independently, recovering the known witness; no new whole-portfolio score is claimed.
+
+
+### Automatic internal incidence acquisition
+
+The [JC.05–07 extension](COUPLED_CORE.md#jc05-causal-acquisition-of-internal-incidence-pencils) generates internal first-entry pencils and disjunctive cut constraints from actual starts, target obligations and the paid helper budget. It is integrated into `--return-joint`; large fixed dictionaries use transposed inverse obligations and differential closure. The source-only seven-write test acquires its own quadratic binary entry. The actual scored_0649 boundary exclusion is independently reproduced with 1,588 residual replays rather than 20,625 complete replays; local timing improved approximately 16x. This is a search improvement, not a new leaderboard result. Run `python tools/project.py run check-santa-incidence-acquisition`.

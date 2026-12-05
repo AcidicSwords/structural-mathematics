@@ -137,6 +137,95 @@ theorem pencil_exact (a b c d y : ℤ) (ha : a≠0) (h : a*y+b=0) :
     have he : a*(c*y+d)=0 := by linear_combination c*h+k
     exact (mul_eq_zero.mp he).resolve_left ha
 
+/-- Cross multiplication of the first write into a not-yet-entered
+invertible fractional-linear component. d is the defined denominator
+of its actual operand-side arithmetic expression. -/
+theorem entry_pencil (a b c e v n d y : ℤ) (hd : d ≠ 0) (hv : v*d=n) :
+    v*(c*y+e)=a*y+b ↔ (n*c-d*a)*y+(n*e-d*b)=0 := by
+  constructor
+  · intro h
+    linear_combination d*h-(c*y+e)*hv
+  · intro h
+    have h0 : d*(v*(c*y+e)-(a*y+b))=0 := by
+      linear_combination h+(c*y+e)*hv
+    exact sub_eq_zero.mp ((mul_eq_zero.mp h0).resolve_left hd)
+
+/-- The pencil cannot have two zero coefficients at a legal entry into
+an invertible chart. Thus no actual solution is lost by solving y. -/
+theorem entry_leading_nonzero (a b c e v y : ℤ) (hd : a*e-b*c ≠ 0)
+    (h : v*(c*y+e)=a*y+b) : v*c-a ≠ 0 := by
+  intro hz
+  have h0 : (v*c-a)*y+(v*e-b)=0 := by linear_combination h
+  have h1 : v*e-b=0 := by simpa [hz] using h0
+  apply hd
+  linear_combination c*h1-e*hz
+
+theorem rational_entry_leading_nonzero (a b c e v n d y : ℤ)
+    (hdet : a*e-b*c ≠ 0) (hd : d ≠ 0) (hv : v*d=n)
+    (h : v*(c*y+e)=a*y+b) : n*c-d*a ≠ 0 := by
+  have h0 := mul_ne_zero hd (entry_leading_nonzero a b c e v y hdet h)
+  rw [← hv]
+  convert h0 using 1 <;> ring
+
+/-- Ascending coefficient order. The homogeneous Horner form computes
+A^(degree q) q(-B/A); an extra factor of A in the proof avoids truncated
+natural subtraction for the empty coefficient list. -/
+def evalCoeffs : List ℤ → ℤ → ℤ
+  | [], _ => 0
+  | c :: cs, y => c+y*evalCoeffs cs y
+
+def homogenized : List ℤ → ℤ → ℤ → ℤ
+  | [], _, _ => 0
+  | c :: cs, a, b => c*a^cs.length+(-b)*homogenized cs a b
+
+theorem homogenized_eval (cs : List ℤ) (a b y : ℤ) (h : a*y+b=0) :
+    a*homogenized cs a b = a^cs.length*evalCoeffs cs y := by
+  have hb : -b=a*y := by linear_combination -h
+  induction cs with
+  | nil => simp [homogenized,evalCoeffs]
+  | cons c cs ih =>
+    simp only [homogenized,evalCoeffs,List.length_cons,pow_succ]
+    calc
+      a*(c*a^cs.length+(-b)*homogenized cs a b) =
+          c*a^cs.length*a+(-b)*(a*homogenized cs a b) := by ring
+      _ = a^cs.length*a*(c+y*evalCoeffs cs y) := by rw [ih,hb]; ring
+
+/-- Exact zero-set projection conditioned on a nondegenerate entry. -/
+theorem project_iff (cs : List ℤ) (a b y : ℤ) (ha : a ≠ 0) (h : a*y+b=0) :
+    homogenized cs a b=0 ↔ evalCoeffs cs y=0 := by
+  have he := homogenized_eval cs a b y h
+  constructor
+  · intro hz
+    rw [hz,mul_zero] at he
+    exact (mul_eq_zero.mp he.symm).resolve_left (pow_ne_zero _ ha)
+  · intro hz
+    rw [hz,mul_zero] at he
+    exact (mul_eq_zero.mp he).resolve_left ha
+
+/-- Every alternative is projected separately, so the formula preserves
+both disjunction within an arithmetic cut and conjunction across cuts. -/
+theorem joint_project_iff (G : Set (Set (List ℤ))) (a b y : ℤ)
+    (ha : a ≠ 0) (h : a*y+b=0) :
+    (∀ C ∈ G, ∃ q ∈ C, homogenized q a b=0) ↔
+      (∀ C ∈ G, ∃ q ∈ C, evalCoeffs q y=0) := by
+  constructor
+  · intro hh C hC
+    obtain ⟨q,hq,hz⟩ := hh C hC
+    exact ⟨q,hq,(project_iff q a b y ha h).mp hz⟩
+  · intro hh C hC
+    obtain ⟨q,hq,hz⟩ := hh C hC
+    exact ⟨q,hq,(project_iff q a b y ha h).mpr hz⟩
+
+/-- The pencil of an actual entry into the existing projective chart. -/
+theorem chart_entry_pencil (f : Mob) (v n d y : ℤ) (hd : d ≠ 0) (hv : v*d=n) :
+    Rel f y v ↔ (n*f.c-d*f.a)*y+(n*f.d-d*f.b)=0 :=
+  entry_pencil f.a f.b f.c f.d v n d y hd hv
+
+#print axioms chart_entry_pencil
+#print axioms rational_entry_leading_nonzero
+#print axioms homogenized_eval
+#print axioms project_iff
+#print axioms joint_project_iff
 #print axioms compose_rel_iff
 #print axioms entry_unique
 #print axioms cycle_iff

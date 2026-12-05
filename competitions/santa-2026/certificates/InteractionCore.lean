@@ -372,6 +372,18 @@ theorem first_exit (legal : Gate V → Prop) (A R : Set V) (xs : List (Gate V))
       exact ⟨q,List.mem_cons_of_mem g hq,hlegal,hen,hqout⟩
     · exact ⟨g,List.mem_cons_self,hl,⟨hA he.1,hA he.2⟩,hg⟩
 
+/-- A first crossing makes at least one actually acquired polynomial
+alternative of the cut vanish. Granting a larger region is safe as a
+necessary condition, not as an executable initial state. -/
+theorem cut_clause (legal : Gate V → Prop) (A E R : Set V) (xs : List (Gate V))
+    (p : Gate V → ℤ) (hA : A ⊆ R) (hv : Valid legal A xs)
+    (hE : E ⊆ finish A xs) (hmissing : ¬ E ⊆ R)
+    (hpoly : ∀ g, legal g → p g = 0) :
+    ∃ g, Enabled R g ∧ g.out ∉ R ∧ p g = 0 := by
+  have hout : ¬ finish A xs ⊆ R := fun h => hmissing (fun x hx => h (hE hx))
+  obtain ⟨g,hg,hl,he,ho⟩ := first_exit legal A R xs hA hv hout
+  exact ⟨g,he,ho,hpoly g hl⟩
+
 /-- Cross multiplication of a common-ancestor fork. These equalities remain
 necessary at every positive integral evaluation of the paths. -/
 theorem fork_product (a b n d u v t : ℤ)
@@ -390,6 +402,7 @@ theorem fork_division (a b n d u v t : ℤ)
     (ha : a*d=n) (hb : b*v=u) (ht : a=t*b) : n*v=t*u*d := by
   rw [← ha, ← hb, ht] <;> ring
 
+#print axioms cut_clause
 #print axioms first_exit
 #print axioms partition_unary
 #print axioms last_interaction_factor

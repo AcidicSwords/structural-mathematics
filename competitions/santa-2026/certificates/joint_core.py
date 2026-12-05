@@ -150,12 +150,18 @@ class Limit(Exception):pass
 
 
 class Search:
-    def __init__(self,B,T,L,h,seconds=5,states=100000,work=2000000,prefer=()):
+    def __init__(self,B,T,L,h,seconds=5,states=100000,work=2000000,prefer=(),internal=True):
         self.B=frozenset(B);self.T=frozenset(T)-self.B;self.K=self.B|self.T
         if not self.B or h<0 or any(type(v) is not int or not 1<=v<=L for v in self.K):raise ValueError('bad problem')
         self.L=L;self.h=h;self.deadline=monotonic()+seconds;self.state_cap=states;self.work_cap=work
         self.prefer=frozenset(prefer);self.states=self.work=self.joins=self.cycles=self.entries=self.fixed_domains=self.replays=self.memo_hits=0
         self.memo=set();self.solution=None
+        self.internal=internal;self.incidence_receipt=None
+        self.incidence_calls=self.incidence_fallbacks=self.incidence_curves=0
+        self.incidence_resultants=self.incidence_internal_resultants=0
+        self.incidence_projected_away=self.incidence_pairs=self.incidence_witnesses=0
+        self.incidence_transposed=self.incidence_replays=self.incidence_binary_witnesses=0
+        self.incidence_fixed_clauses=self.incidence_internal_clauses=0
         self.forced=frozenset(t for t in self.T if not self.has_recipe(t,self.K))
     def tick(self,n=1):
         self.work+=n
@@ -262,6 +268,41 @@ class Search:
         self.replays+=1;R,g,P=closure(self.B,self.T,F,self.L)
         if self.T<=R:return g
         if not C:return None
+        # The two-component case is closed by automatically acquired
+        # internal first-entry incidences. On large label banks or local
+        # acquisition caps, fall back to the exact dimension-drop route.
+        if self.internal and len(C)==2:
+            from incidence_acquisition import causal_solve, transposed_solve
+            symbolic=sum(map(len,C))>=3 and len(self.K|F)+sum(map(len,C))<=18
+            local_cap=60000 if symbolic else 1000000
+            class LocalCap(Exception):pass
+            local=0
+            def local_tick(n=1):
+                nonlocal local
+                local+=n
+                self.tick(n)
+                if local>local_cap:raise LocalCap()
+            self.incidence_calls+=1
+            try:
+                if symbolic:
+                    g2,info=causal_solve(self.B,self.T,F,self.L,*C,tick=local_tick,
+                                         projection_cap=2000,minimal=True,prefer=self.prefer)
+                else:
+                    self.incidence_transposed+=1
+                    g2,info=transposed_solve(self.B,self.T,F,self.L,*C,tick=local_tick,prefer=self.prefer)
+            except LocalCap:self.incidence_fallbacks+=1
+            else:
+                for a,b in (('curves','curves'),('resultants','resultants'),
+                            ('internal_resultants','internal_resultants'),
+                            ('projected_away','projected_away'),('pairs','root_pairs'),
+                            ('replays','replays'),('fixed_clauses','fixed_clauses'),
+                            ('internal_clauses','internal_clauses')):
+                    k='incidence_'+a;setattr(self,k,getattr(self,k)+info.get(b,0))
+                if g2 is not None:
+                    self.incidence_witnesses+=1
+                    self.incidence_binary_witnesses+=int(info['binary_entries']>0)
+                    self.incidence_receipt=dict(fixed=tuple(sorted(F)),components=C,**info)
+                return g2
         # With a single free coordinate all target disjunctions are sets
         # of roots. Intersect them BEFORE decoding the helper values.
         if len(C)==1:
@@ -320,13 +361,13 @@ class Search:
             if g is not None:return g
         return None
     def stats(self):
-        return {k:getattr(self,k) for k in ('states','work','joins','cycles','entries','fixed_domains','replays','memo_hits')}|{'forced':len(self.forced)}
+        return {k:getattr(self,k) for k in ('states','work','joins','cycles','entries','fixed_domains','replays','memo_hits','incidence_calls','incidence_fallbacks','incidence_curves','incidence_resultants','incidence_internal_resultants','incidence_projected_away','incidence_pairs','incidence_witnesses','incidence_transposed','incidence_replays','incidence_binary_witnesses','incidence_fixed_clauses','incidence_internal_clauses')}|{'forced':len(self.forced)}
 
 
-def decide(B,T,L,h,seconds=5,states=100000,work=2000000,prefer=()):
+def decide(B,T,L,h,seconds=5,states=100000,work=2000000,prefer=(),internal=True):
     """Exact persistent <=h-helper decision if uncapped, no numerical dictionary."""
     s=None
     try:
-        s=Search(B,T,L,h,seconds,states,work,prefer);g=s.solve()
+        s=Search(B,T,L,h,seconds,states,work,prefer,internal);g=s.solve()
     except Limit as e:return 'UNKNOWN',None,({} if s is None else s.stats())|{'reason':str(e)}
     return ('YES' if g is not None else 'NO'),g,s.stats()
