@@ -223,3 +223,51 @@ ell2={j:powerlength(len(M),2) for j,M in Ds.items()}
 chi2=sum((-1)**(3-j.bit_count())*ell2[j] for j in range(8))
 assert chi2==1 and Ds[7]==Ds[1]
 print({"three_distinct_lines_euler":chi,"identical_three_extensions_euler":chi2})
+
+# dual port and latent core: compare to direct descending invariant core
+def trans(A):return tuple(zip(*A))
+def dot(x,y,m):return sum(a*b for a,b in zip(x,y))%m
+def ann(M,n,m):
+    G=gens(M,n,m)
+    return {x for x in it.product(range(m),repeat=n) if all(dot(x,v,m)==0 for v in G)}
+dual_stats={"systems":0,"dual_layers":0,"latent_nonzero":0,"distinguishable_differences":0,"profile_checks":0}
+rng4=random.Random(141421)
+for rep in range(96):
+    p,e,n=rng4.choice([(2,1,4),(3,1,3),(2,2,3),(2,3,2)])
+    m=p**e
+    A0=[randmat(n,n,m)] if rep%2==0 else []
+    L,_=closure(span([tuple(rng4.randrange(m) for _ in range(n))],n,m),A0,n,m)
+    ranks=[1,1] if rep%3 else [1,2]
+    Bs=[randmat(n,r,m) for r in ranks]; Cs=[randmat(r,n,m) for r in ranks]
+    edits=[matmul(B,C,m) for B,C in zip(Bs,Cs)]
+    M,_=closure(L,A0+edits,n,m)
+    N=set(L)
+    while True:
+        N1={x for x in N if all(matvec(T,x,m) in N for T in A0+edits)}
+        if N1==N:break
+        N=N1
+    base=ann(L,n,m)
+    Adual=[trans(T) for T in A0]
+    # transpose ports: C_i^T B_i^T
+    dualB=[trans(C) for C in Cs];dualC=[trans(B) for B in Bs]
+    Ps=[span((matvec(C,v,m) for v in gens(base,n,m)),r,m) for C,r in zip(dualC,ranks)]
+    O=base
+    for k in range(sum(ranks)):
+        emitted,_=closure(span((matvec(B,v,m) for B,P,r in zip(dualB,Ps,ranks) for v in gens(P,r,m)),n,m),Adual,n,m)
+        O=addspace(base,emitted,n,m)
+        Ps=[span((matvec(C,v,m) for v in gens(O,n,m)),r,m) for C,r in zip(dualC,ranks)]
+        dual_stats["dual_layers"]+=1
+    exact=closure(base,[trans(T) for T in A0+edits],n,m)[0]
+    assert O==exact
+    assert N==M&ann(O,n,m)
+    G=gens(O,n,m)
+    # complete profile and latent profile via actual emitted rows only
+    prof=lambda x:tuple(dot(x,v,m) for v in G)
+    assert len({prof(x) for x in M})==len(M)//len(N)
+    H=gens(emitted,n,m)
+    assert len({tuple(dot(x,v,m) for v in H) for x in L})==len(L)//len(N)
+    if N!=L:dual_stats["latent_nonzero"]+=1
+    dual_stats["distinguishable_differences"]+=len(M)-len(N)
+    dual_stats["profile_checks"]+=2
+    dual_stats["systems"]+=1
+print(dual_stats)
