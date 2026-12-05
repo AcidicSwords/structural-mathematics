@@ -227,7 +227,7 @@ def solve_collision(n,triples,cap=None,decision=False):
             if not c:return dict(status="UNSAT",count=0,rank=r,peak=peak)
             eq=()
             for i,j in enumerate(I):
-                c,p=arrangement_count(len(I),F,eq+(1<<i,),precision=e,cap=cap);peak=max(peak,p)
+                c,p=arrangement_count(k,F,eq+(1<<i,),precision=e,cap=cap);peak=max(peak,p)
                 b=int(not c);eq+=((1<<i)|(b<<k),);z|=b<<j
     except RuntimeError:return dict(status="UNRESOLVED",rank=r)
     # Lift the surjective quotient by Gaussian elimination and free zeros.
