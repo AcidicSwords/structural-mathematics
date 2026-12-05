@@ -40,12 +40,17 @@ theorem star_integral {V E : Type*} (u v : E → V) (c : E → ℤ) :
   constructor
   · rintro ⟨x,hx⟩
     refine ⟨fun v => Int.floor (x v), fun e => ?_⟩
+    change 3*(Int.floor (x (v e))-Int.floor (x (u e))) ≤ c e
     have h := floor_difference (x (v e)) (x (u e)) (c e/3) (hx e)
     omega
   · rintro ⟨z,hz⟩
     refine ⟨fun v => (z v : ℝ), fun e => ?_⟩
+    change (z (v e) : ℝ) ≤ (z (u e) : ℝ)+((c e/3 : ℤ) : ℝ)
     have h : z (v e) ≤ z (u e)+c e/3 := by have := hz e; omega
-    exact_mod_cast h
+    have h' : ((z (v e) : ℤ) : ℝ) ≤ ((z (u e)+c e/3 : ℤ) : ℝ) :=
+      Int.cast_le.mpr h
+    push_cast at h'
+    exact h'
 
 -- Exact nearest-integer error and simultaneous shared capacity.
 theorem nearest_error (x : ℝ) :
