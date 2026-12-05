@@ -21,8 +21,8 @@ variable [DecidableEq d] [DecidableEq r]
 def word (A : α → Matrix d d R) (w : List α) : Matrix d d R :=
   (w.map A).prod
 
-/-- The actual port matrix contributed by a nominal prefix. -/
-def prefix (A : α → Matrix d d R) (B : Matrix d r R)
+/-- The actual port matrix contributed by a nominal portPrefix. -/
+def portPrefix (A : α → Matrix d d R) (B : Matrix d r R)
     (w : List α) : Matrix d r R := word A w * B
 
 /-- The actual port row contributed by a nominal suffix. -/
@@ -32,17 +32,17 @@ def suffix (A : α → Matrix d d R) (C : Matrix r d R)
 /-- Every source word, including the empty word. -/
 def fullPrefix (A : α → Matrix d d R) (B : Matrix d r R) :
     Submodule R (Matrix d r R) :=
-  Submodule.span R (Set.range (prefix A B))
+  Submodule.span R (Set.range (portPrefix A B))
 
 /-- A concrete collection of source words, without synthetic matrix generators. -/
 def taggedPrefix (A : α → Matrix d d R) (B : Matrix d r R)
     (tags : Set (List α)) : Submodule R (Matrix d r R) :=
-  Submodule.span R ((prefix A B) '' tags)
+  Submodule.span R ((portPrefix A B) '' tags)
 
 private theorem prefix_cons (A : α → Matrix d d R) (B : Matrix d r R)
     (a : α) (w : List α) :
-    prefix A B (a :: w) = A a * prefix A B w := by
-  simp only [prefix, word, List.map_cons, List.prod_cons]
+    portPrefix A B (a :: w) = A a * portPrefix A B w := by
+  simp only [portPrefix, word, List.map_cons, List.prod_cons]
   rw [Matrix.mul_assoc]
 
 private theorem suffix_snoc (A : α → Matrix d d R) (C : Matrix r d R)
@@ -52,18 +52,18 @@ private theorem suffix_snoc (A : α → Matrix d d R) (C : Matrix r d R)
       List.prod_append, List.prod_singleton]
   rw [Matrix.mul_assoc]
 
-/-- Every actual prefix belongs to every invariant module containing the seed. -/
+/-- Every actual portPrefix belongs to every invariant module containing the seed. -/
 theorem prefix_mem_of_closed (A : α → Matrix d d R) (B : Matrix d r R)
     (M : Submodule R (Matrix d r R)) (hB : B ∈ M)
     (hstep : ∀ a X, X ∈ M → A a * X ∈ M)
-    (w : List α) : prefix A B w ∈ M := by
+    (w : List α) : portPrefix A B w ∈ M := by
   induction w with
-  | nil => simpa [prefix, word] using hB
+  | nil => simpa [portPrefix, word] using hB
   | cons a w ih =>
       rw [prefix_cons]
       exact hstep a _ ih
 
-/-- The source-generated prefix is the least invariant module with seed B. -/
+/-- The source-generated portPrefix is the least invariant module with seed B. -/
 theorem fullPrefix_le_of_closed (A : α → Matrix d d R) (B : Matrix d r R)
     (M : Submodule R (Matrix d r R)) (hB : B ∈ M)
     (hstep : ∀ a X, X ∈ M → A a * X ∈ M) :
@@ -79,7 +79,7 @@ theorem tagged_le_full (A : α → Matrix d d R) (B : Matrix d r R)
   rintro X ⟨w, hw, rfl⟩
   exact Submodule.subset_span ⟨w, rfl⟩
 
-/-- Closure + provenance is a complete FI.02 prefix certificate. -/
+/-- Closure + provenance is a complete FI.02 portPrefix certificate. -/
 theorem prefix_complete (A : α → Matrix d d R) (B : Matrix d r R)
     (tags : Set (List α)) (hB : B ∈ taggedPrefix A B tags)
     (hclosed : ∀ a X, X ∈ taggedPrefix A B tags →
@@ -98,12 +98,12 @@ def projectedReturn (C : Matrix r d R) (M : Submodule R (Matrix d r R)) :
 /-- Every actual return is in the projected complete port module. -/
 theorem actual_return_mem (A : α → Matrix d d R) (B : Matrix d r R)
     (C : Matrix r d R) (w : List α) :
-    C * prefix A B w ∈ projectedReturn C (fullPrefix A B) := by
+    C * portPrefix A B w ∈ projectedReturn C (fullPrefix A B) := by
   apply Submodule.subset_span
-  exact ⟨prefix A B w, Submodule.subset_span ⟨w, rfl⟩, rfl⟩
+  exact ⟨portPrefix A B w, Submodule.subset_span ⟨w, rfl⟩, rfl⟩
 
 /-- After source acquisition, ALL future return observations can be answered
-from the retained chart, for each changed C without recomputing the prefix. -/
+from the retained chart, for each changed C without recomputing the portPrefix. -/
 theorem projected_return_complete (A : α → Matrix d d R) (B : Matrix d r R)
     (C : Matrix r d R) (tags : Set (List α))
     (hB : B ∈ taggedPrefix A B tags)
@@ -117,7 +117,7 @@ theorem projected_return_complete (A : α → Matrix d d R) (B : Matrix d r R)
 excluded return proves that a proposed submodule is not sufficient. -/
 theorem missing_return_breaker (A : α → Matrix d d R) (B : Matrix d r R)
     (C : Matrix r d R) (M : Submodule R (Matrix r r R))
-    (w : List α) (hw : C * prefix A B w ∉ M) :
+    (w : List α) (hw : C * portPrefix A B w ∉ M) :
     projectedReturn C (fullPrefix A B) ≠ M := by
   intro h
   apply hw
