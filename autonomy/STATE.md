@@ -4,6 +4,8 @@ Start a topic from an up-to-date `main`. It contains the mathematical workbench,
 
 ## Branches and worktrees
 
+**5 December 2026 — active mathematical continuation.** The [current research map](../GOAL.md#current-research-map-and-evidence-boundary) now covers the registered mathematical spine plus the experimental wave/DD/PD, FI receiver, PB, CR, AG, EX and JP routes. Continue the existing [research/graded-wave-observer](https://github.com/AcidicSwords/structural-mathematics/tree/research/graded-wave-observer) branch / draft [PR #9](https://github.com/AcidicSwords/structural-mathematics/pull/9). At review baseline [2ea621f](https://github.com/AcidicSwords/structural-mathematics/commit/2ea621f73ea9bbc0fd57a501c92092c92582a829) it was 208 commits ahead of main with none behind, and its experimental wave workflow subsequently passed. This is not an admission of all experimental theorems into the historical ledger. CR.19–22 history code remains an unfinished prototype. The [literature review](../docs/RESEARCH_TRANSFERS.md) has been refreshed; use the roadmap for remaining proof targets, not a new duplicated branch or report. The following 3 December branch notes describe the earlier checkpoint.
+
 At the 3 December 2026 review, published `main` at `232ff5d` contains the quantum portfolio, observer, trajectory and boundary contributions from PRs #5–8. Two published topics contain subsequent work outside `main`: the conditional-boundary mathematics and the separate quantum-loader study. [Integration commit](https://github.com/AcidicSwords/structural-mathematics/commit/232ff5d8a8a52066a463f5a96506d974e49406d3) · [Public branches](https://github.com/AcidicSwords/structural-mathematics/branches)
 
 | Branch | Role |
