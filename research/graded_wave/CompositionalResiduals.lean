@@ -1,4 +1,5 @@
 import Mathlib
+import SpectralCertificates.Horizon
 
 /-!
 # Coloured residual interaction, experimental CR.01–02
@@ -85,5 +86,115 @@ theorem invariant_lower_eq (D L C : Submodule R V)
 
 #print axioms first_entry_iff
 #print axioms invariant_lower_eq
+
+/-! ## CR.07–08: relative and scaled invariance certificates -/
+
+/-- Known invariant domain plus new generators: only the latter need testing.
+    The quotient-dimension query count and rank-one adversary remain separate
+    finite-dimensional arguments. -/
+theorem frontier_invariance_iff (K M : Submodule R V)
+    (F : Set V) (T : V →ₗ[R] V)
+    (hKM : K ≤ M) (hSpan : K ⊔ Submodule.span R F = M)
+    (hK : Preserves T K) :
+    Preserves T M ↔ ∀ x ∈ F, T x ∈ M := by
+  constructor
+  · intro h x hx
+    apply h x
+    rw [← hSpan]
+    exact (le_sup_right : Submodule.span R F ≤ K ⊔ Submodule.span R F)
+      (Submodule.subset_span hx)
+  · intro h
+    have hk : K ≤ M.comap T := by
+      intro x hx
+      exact hKM (hK x hx)
+    have hf : Submodule.span R F ≤ M.comap T := by
+      apply Submodule.span_le.mpr
+      intro x hx
+      exact h x hx
+    have hle : K ⊔ Submodule.span R F ≤ M.comap T := sup_le hk hf
+    rw [hSpan] at hle
+    intro x hx
+    exact hle hx
+
+/-- The rank-one update agrees on the known query domain, while its value
+    at x violates the candidate invariant module. Separation and the
+    dimension of a query domain are additional hypotheses in CR.07. -/
+theorem rank_one_pointwise_breaker (H M : Submodule R V)
+    (T : V →ₗ[R] V) (f : V →ₗ[R] R) (u x : V)
+    (hKnown : ∀ z ∈ H, f z = 0) (hT : Preserves T M)
+    (hx : x ∈ M) (hBreak : f x • u ∉ M) :
+    (∀ z ∈ H, T z + f z • u = T z) ∧ T x + f x • u ∉ M := by
+  constructor
+  · intro z hz
+    simp [hKnown z hz]
+  · intro h
+    have hs := M.sub_mem h (hT x hx)
+    have he : T x + f x • u - T x = f x • u := by abel
+    rw [he] at hs
+    exact hBreak hs
+
+/-- Exact arithmetic scaling: if the kernel of multiplication by a lies
+    in M, checking a-scaled images suffices for unscaled invariance.
+    This statement does not assume field arithmetic or a free submodule. -/
+theorem scaled_invariance_iff (M : Submodule R V)
+    (T : V →ₗ[R] V) (a : R)
+    (hKernel : ∀ z : V, a • z = 0 → z ∈ M) :
+    Preserves T M ↔
+      ∀ x ∈ M, ∃ y ∈ M, a • T x = a • y := by
+  constructor
+  · intro h x hx
+    exact ⟨T x, h x hx, rfl⟩
+  · intro h x hx
+    obtain ⟨y, hy, he⟩ := h x hx
+    have hz : a • (T x - y) = 0 := by
+      rw [smul_sub, he, sub_self]
+    have hm := hKernel (T x - y) hz
+    have hadd := M.add_mem hm hy
+    simpa only [sub_add_cancel] using hadd
+
+/-! ## CR.10 / SC.07: finite word lattice gives exact output submodule tests -/
+
+section Scalar
+variable {K W γ : Type*} [CommRing K] [IsLocalRing K]
+variable {U : Type*} [AddCommGroup U] [Module K U]
+variable [Module.Finite K U] [Module.Free K U]
+variable [AddCommGroup W] [Module K W]
+
+/-- On an already acquired finite free local word lattice, any linear
+    output submodule test has the same strict intrinsic-rank horizon.
+    In a valued extension the output submodule may be a fractional
+    valuation lattice. Existence of the bounded normalized lattice and
+    spectral/valuation transfer are not assumed proved by this lemma. -/
+theorem short_output_submodule_iff
+    (T : γ → U →ₗ[K] U) (S : Set U)
+    (f : U →ₗ[K] W) (J : Submodule K W)
+    (hGen : Submodule.span K
+      (SpectralCertificates.Horizon.wordValues T S (fun _ => True)) = ⊤) :
+    (∀ x ∈ S, ∀ w : List γ, w.length < Module.finrank K U →
+      f (SpectralCertificates.run T x w) ∈ J) ↔
+    (∀ x ∈ S, ∀ w : List γ,
+      f (SpectralCertificates.run T x w) ∈ J) := by
+  constructor
+  · intro h x hx w
+    have hle : SpectralCertificates.Horizon.layer T S
+        (Module.finrank K U) ≤ J.comap f := by
+      apply Submodule.span_le.mpr
+      rintro _ ⟨s, hs, u, hu, rfl⟩
+      exact h s hs u hu
+    have htop := SpectralCertificates.Horizon.local_horizon T S hGen
+    have hm : SpectralCertificates.run T x w ∈
+        SpectralCertificates.Horizon.layer T S (Module.finrank K U) := by
+      rw [htop]
+      exact Submodule.mem_top
+    exact hle hm
+  · intro h x hx w _
+    exact h x hx w
+
+end Scalar
+
+#print axioms frontier_invariance_iff
+#print axioms rank_one_pointwise_breaker
+#print axioms scaled_invariance_iff
+#print axioms short_output_submodule_iff
 
 end SpectralCertificates.CompositionalResiduals
