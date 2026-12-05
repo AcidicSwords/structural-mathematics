@@ -93,7 +93,7 @@ def compile {Y : Type} : PortTree Y → Chart Y
 
 lemma joinChart_read {Y : Type} (a b : Chart Y) (g : Y → C) (y : Y) :
     (joinChart a b g).read y = shift (two (a.read y) (b.read y)) (g y) := by
-  simpa [joinChart, Chart.read, holds, atomValue, Bool.and_assoc] using
+  simpa [joinChart, Chart.read, holds, atomValue, List.all_append, Bool.and_assoc] using
     (symbolic_two (holds a.tests y) (holds b.tests y) (a.value y) (b.value y) (g y)).symm
 
 theorem compiled_message {Y : Type} (t : PortTree Y) (y : Y) :
