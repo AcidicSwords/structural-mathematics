@@ -64,3 +64,15 @@ for p in (2,3,5):
     for n in range(30):
         assert mval(X*(W**n)*Y,p)<=-n+K; checks+=1
 print('parallel_lasso_windows',checks)
+# Actual source contexts, not merely arbitrary invertible test matrices.
+checks=0
+for p in (2,3,5):
+    W=Matrix([[0,Rational(1,p)],[Rational(1,p),0]])
+    c=Matrix([[1,0]]); b=Matrix([1,0])
+    X=Matrix.vstack(c,c*W);Y=Matrix.hstack(b,W*b)
+    K=-mval(X.inv(),p)-mval(Y.inv(),p)
+    assert not scalar_envelope(c,[W],b)['stable']
+    for n in range(30):
+        values=[val(c,[W],b,(0,)*(n+i+j)) for i,j in product(range(2),repeat=2)]
+        assert min(vp(z,p) for z in values)<=-n+K;checks+=1
+print('actual_word_lasso_windows',checks)
