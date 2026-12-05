@@ -1,5 +1,7 @@
 # Quantum compilation leaderboard run
 
+On 4 December the full-merit archive reached **33.6236526887** in the local organizer replay. The observed public target was **35.26648**. [Current prices and what must improve](../../CONDITIONAL_OPTIMA.md#how-far-the-verified-quantum-changes-move-the-portfolio) · [Raw replay evidence](evidence/full_merit_replay.json)
+
 **Portfolio v6 scores 33.6226806492 on the local organizer metric.** The 2 December 2026 18:18 UTC Kaggle check puts Entangled Team first at **35.16799**. All 23 archived members and the complete ZIP digest reproduced on Linux. The competition slot is reserved. [Handoff and exact rebuild](HANDOFF.md) · [v6 component costs](evidence/priced_portfolio_v6.json) · [Leaderboard snapshot and target costs](evidence/frontier_v6.json)
 
 ## Earlier portfolios and their price targets

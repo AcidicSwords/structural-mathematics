@@ -96,6 +96,19 @@ def main():
     retained_observation = json.loads((ROOT / "evidence/observation_results.json").read_text(encoding="utf-8"))
     if json.loads(observation) != retained_observation:
         raise ValueError("The retained observation example differs from independent partition refinement")
+    boundary = run("conditional-boundary", [sys.executable, "tests/verify_conditional_boundary.py"])
+    retained_boundary = json.loads((ROOT / "evidence/conditional_boundary.json").read_text(encoding="utf-8"))
+    if json.loads(boundary) != retained_boundary:
+        raise ValueError("Conditional boundary replay differs from the reviewed evidence")
+    probes = run("integral-probes", [sys.executable, "tests/verify_integral_probes.py"])
+    retained_probes = json.loads((ROOT / "evidence/integral_probes.json").read_text(encoding="utf-8"))
+    if json.loads(probes) != retained_probes:
+        raise ValueError("Prime-field measurements differ from independent elimination")
+    five = run("five-row-probes", [sys.executable, "tests/verify_five_row_probes.py"])
+    if json.loads(five) != json.loads((ROOT / "evidence/five_row_probes.json").read_text(encoding="utf-8")):
+        raise ValueError("Five-coordinate measurements differ from the retained symbolic and finite checks")
+    run("finite-li-examples", [sys.executable, "tests/verify_finite_li.py"])
+    run("scientific-examples", [sys.executable, "tests/verify_scientific_transfers.py"])
     research = run("research-calculus", [sys.executable, "tests/verify_research_calculus.py"])
     # The successful unittest runner prints progress before its final JSON summary.
     research_summary = json.loads(research[research.index('{'):])

@@ -1,0 +1,1666 @@
+{
+  "schema": 1,
+  "purpose": "Active route and runnable-check inventory. Route edges describe conceptual/consumer dependencies, not Lean hypotheses. Original manifests and formal ledgers are unchanged.",
+  "routes": [
+    {
+      "id": "archive",
+      "title": "Immutable sources and reconstruction",
+      "depends": [],
+      "paths": [
+        "math/NOTATION.md"
+      ],
+      "scopes": [
+        "archive/",
+        "research/"
+      ],
+      "references": [
+        "docs/MASTER_INDEX.md",
+        "docs/sources.json",
+        "MANIFEST.sha256"
+      ],
+      "receiver": "Original statements, input bytes and historical proof ranges",
+      "limit": "An archived or reconstructed statement is not automatically verified."
+    },
+    {
+      "id": "kernel",
+      "title": "Registered Lean proof authority",
+      "depends": [
+        "archive"
+      ],
+      "paths": [],
+      "scopes": [
+        "formal/"
+      ],
+      "references": [
+        "docs/CONTRACTS.md",
+        "docs/workbench_ledger.json",
+        "docs/workbench_dependencies.tsv",
+        "docs/proof_reviews.json"
+      ],
+      "receiver": "Elaborated declarations, hypotheses, axioms and replay",
+      "limit": "No experimental route automatically changes registered proof status."
+    },
+    {
+      "id": "observation",
+      "title": "Contextual equivalence and observation compiler",
+      "depends": [
+        "kernel"
+      ],
+      "paths": [
+        "math/OBSERVATION.md",
+        "src/observation_compiler.py"
+      ],
+      "scopes": [],
+      "references": [
+        "docs/COMPILER.md",
+        "docs/DEFINITIONS.md"
+      ],
+      "receiver": "All-future response on admitted states",
+      "limit": "Fixed receiver, grammar, source binding and precision."
+    },
+    {
+      "id": "spectral",
+      "title": "Valued words, rates and robust geometry",
+      "depends": [
+        "kernel"
+      ],
+      "paths": [
+        "math/THEORY.md",
+        "src/robust.py",
+        "src/polyhedron.py"
+      ],
+      "scopes": [],
+      "references": [
+        "research/spectral_certificates/math/THEORY.md",
+        "research/relational_reconstruction/math/THEORY.md"
+      ],
+      "receiver": "Attaining scalar and matrix observations, geometric rates",
+      "limit": "Keep source-specific valuation, sign and boundedness hypotheses."
+    },
+    {
+      "id": "ports",
+      "title": "Shared probes and direct return acquisition",
+      "depends": [
+        "observation",
+        "spectral"
+      ],
+      "paths": [
+        "math/INTERFACES.md",
+        "math/COMPRESSION.md",
+        "math/FI02_DIRECT_RETURN_ACQUISITION.md",
+        "math/FI02_RECEIVER_RETURN.md",
+        "src/operator_ports.py",
+        "src/probe_compression.py",
+        "src/port_return_compiler.py",
+        "src/receiver_return_compiler.py",
+        "research/graded_wave/PortReturnCompiler.lean",
+        "research/graded_wave/ReceiverReturn.lean"
+      ],
+      "scopes": [],
+      "references": [
+        "docs/CONTRACTS.md"
+      ],
+      "receiver": "Receiver-sufficient shared return module with actual-word certificates",
+      "limit": "Full operator equality and correlated probes are not interchangeable."
+    },
+    {
+      "id": "conditional",
+      "title": "Conditional boundaries and all-prime measurement",
+      "depends": [
+        "observation",
+        "ports"
+      ],
+      "paths": [
+        "math/CONDITIONAL_BOUNDARY.md",
+        "math/INTEGRAL_PROBES.md",
+        "math/FIVE_ROW_PROBES.md",
+        "src/conditional_boundary.py",
+        "src/integral_probes.py",
+        "src/five_row_probes.py"
+      ],
+      "scopes": [],
+      "references": [
+        "docs/CONTRACTS.md"
+      ],
+      "receiver": "Joint feasible/attained responses and integral probe rank",
+      "limit": "Check attainment separately from relaxation and projective bounds."
+    },
+    {
+      "id": "inference",
+      "title": "Certified inference and paid acquisition",
+      "depends": [
+        "observation",
+        "kernel"
+      ],
+      "paths": [
+        "math/RESEARCH_CALCULUS.md",
+        "math/GOAL_CONSEQUENCE.md",
+        "src/research_calculus.py",
+        "src/research_macro.py",
+        "src/goal_consequence.py",
+        "research/graded_wave/GoalConsequence.lean"
+      ],
+      "scopes": [],
+      "references": [
+        "docs/RESEARCH_CORPUS.md"
+      ],
+      "receiver": "Source-bound admitted rules and goal-relative cost",
+      "limit": "Finite rule search is not unrestricted mathematical discovery."
+    },
+    {
+      "id": "graded",
+      "title": "Graded waves and learned observations",
+      "depends": [
+        "observation",
+        "conditional"
+      ],
+      "paths": [
+        "math/CONDITIONAL_WAVES.md",
+        "math/GOAL_RELATIVE_WAVES.md",
+        "src/graded_wave_calculus.py",
+        "src/discriminator_compiler.py",
+        "src/promise_discriminator.py",
+        "src/null_observer.py",
+        "src/wave_coset.py",
+        "research/graded_wave/DiscriminatorClosure.lean",
+        "research/graded_wave/NullObservation.lean",
+        "research/graded_wave/PromiseDiscriminator.lean",
+        "research/graded_wave/WaveCoset.lean",
+        "research/graded_wave/WaveKernel.lean",
+        "research/graded_wave/WaveMoment.lean"
+      ],
+      "scopes": [],
+      "references": [
+        "formal/SpectralCertificates/ContextualDegree.lean"
+      ],
+      "receiver": "Exact modular and projective observations on specified action language",
+      "limit": "No claim of full physical equality or cheap universal acquisition."
+    },
+    {
+      "id": "graph",
+      "title": "Reflection, Schur and partition interfaces",
+      "depends": [
+        "ports",
+        "conditional"
+      ],
+      "paths": [
+        "math/REFLECTION_SCHUR.md",
+        "math/PARTITION_BOUNDARY.md",
+        "src/reflection_interface.py",
+        "src/two_terminal.py",
+        "src/partition_boundary.py",
+        "research/graded_wave/ReflectionSchur.lean",
+        "research/graded_wave/TwoTerminal.lean",
+        "research/graded_wave/PartitionBoundary.lean"
+      ],
+      "scopes": [],
+      "references": [],
+      "receiver": "Exact boundary gluing and connectivity",
+      "limit": "Terminal forgetting and correlated interfaces require their own proofs."
+    },
+    {
+      "id": "residual",
+      "title": "Compositional residuals and relative acquisition",
+      "depends": [
+        "ports",
+        "graded",
+        "inference"
+      ],
+      "paths": [
+        "math/COMPOSITIONAL_RESIDUALS.md",
+        "src/residual_frontier.py",
+        "src/condition_boundary.py",
+        "src/image_frontier.py",
+        "src/scalar_envelope.py",
+        "research/graded_wave/CompositionalResiduals.lean",
+        "math/DEFORMATION_ACQUISITION.md"
+      ],
+      "scopes": [],
+      "references": [
+        "math/OBSERVATION.md",
+        "competitions/santa-2026/certificates/lattice_fibers.py",
+        "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/rank_tight.py"
+      ],
+      "receiver": "Common invariant interface, frontier and actual separating words",
+      "limit": "Price of a certificate is not price of discovering it."
+    },
+    {
+      "id": "history",
+      "title": "Unfinished history-boundary prototype",
+      "depends": [
+        "residual"
+      ],
+      "paths": [
+        "src/history_boundary.py"
+      ],
+      "scopes": [],
+      "references": [
+        "GOAL.md"
+      ],
+      "receiver": "Proposed phase subgroup and buffered history interface",
+      "limit": "Unfinished: no paired admitted proof or comprehensive tests."
+    },
+    {
+      "id": "algebraic",
+      "title": "Nonlinear polynomial observations",
+      "depends": [
+        "residual",
+        "conditional"
+      ],
+      "paths": [
+        "math/ALGEBRAIC_OBSERVER.md",
+        "src/gram_observer.py",
+        "src/port_separator.py",
+        "research/graded_wave/AlgebraicObserver.lean",
+        "research/graded_wave/PortSeparator.lean"
+      ],
+      "scopes": [],
+      "references": [],
+      "receiver": "Joint polynomial function on actual source promises",
+      "limit": "Semantic closure may be costly; no free independent factor substitution."
+    },
+    {
+      "id": "existential",
+      "title": "Existential decision and live rank",
+      "depends": [
+        "algebraic",
+        "residual"
+      ],
+      "paths": [
+        "math/EXISTENTIAL_FRONTIER.md",
+        "src/existential_frontier.py",
+        "research/graded_wave/ExistentialFrontier.lean"
+      ],
+      "scopes": [],
+      "references": [],
+      "receiver": "Existence, witness lift, factored synchronized spans",
+      "limit": "No universal small live-rank bound."
+    },
+    {
+      "id": "target",
+      "title": "Jets, capacities, matching and integer attainment",
+      "depends": [
+        "existential",
+        "graph",
+        "spectral"
+      ],
+      "paths": [
+        "math/JET_PORTS.md",
+        "math/QUARTIC_BOUNDARY.md",
+        "math/INTEGER_ATTAINMENT.md",
+        "src/capacity_boundary.py",
+        "src/consequence_moments.py",
+        "src/exchange_boundary.py",
+        "src/integer_attainment.py",
+        "src/jet_ports.py",
+        "src/target_boundary.py",
+        "src/target_recovery.py",
+        "src/quartic_boundary.py",
+        "research/graded_wave/JetPorts.lean",
+        "research/graded_wave/TargetBoundary.lean"
+      ],
+      "scopes": [],
+      "references": [],
+      "receiver": "Target support, exact integer witness or checked obstruction",
+      "limit": "Restricted rank/representation lower bounds do not resolve P versus NP."
+    },
+    {
+      "id": "guarded",
+      "title": "Guarded integral and affine SAT acquisition",
+      "depends": [
+        "conditional",
+        "inference",
+        "existential"
+      ],
+      "paths": [
+        "math/GUARDED_BOUNDARY_ACQUISITION.md",
+        "src/guarded_boundary.py",
+        "src/affine_boundary.py",
+        "research/graded_wave/GuardedBoundary.lean"
+      ],
+      "scopes": [],
+      "references": [],
+      "receiver": "Sound learned clauses and affine source projection",
+      "limit": "Complete unbudgeted decision; no polynomial worst-case bound."
+    },
+    {
+      "id": "receiver-span",
+      "title": "Shared tagged GF(2) acquisition kernel",
+      "depends": [
+        "ports",
+        "residual"
+      ],
+      "paths": [
+        "src/receiver_span.py"
+      ],
+      "scopes": [],
+      "references": [
+        "tests/verify_receiver_span.py",
+        "src/nonlinear_boundary.py",
+        "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/joint_banked.py"
+      ],
+      "receiver": "Actual independent generators and replayable XOR decompositions",
+      "limit": "Reference implementation with finite tests; not a kernel proof of Python execution."
+    },
+    {
+      "id": "nonlinear",
+      "title": "Nonlinear Boolean projection and compressed support",
+      "depends": [
+        "guarded",
+        "existential",
+        "receiver-span"
+      ],
+      "paths": [
+        "math/NONLINEAR_BOUNDARY.md",
+        "src/nonlinear_boundary.py",
+        "src/boolean_zdd.py",
+        "research/graded_wave/NonlinearBoundary.lean"
+      ],
+      "scopes": [],
+      "references": [
+        "src/affine_boundary.py"
+      ],
+      "receiver": "Exact existential zero receiver, derivative pivot and affine transfer",
+      "limit": "Unbounded compressed DAG acquisition; no P versus NP proof."
+    },
+    {
+      "id": "runtime",
+      "title": "Verified observation runtime",
+      "depends": [
+        "observation",
+        "ports"
+      ],
+      "paths": [
+        "src/observation_runtime.py",
+        "src/verified_observation_runtime.py"
+      ],
+      "scopes": [],
+      "references": [
+        "docs/OBSERVATION_RUNTIME.md",
+        "tools/check_observation_runtime.py"
+      ],
+      "receiver": "Exact attained table and all-word execution",
+      "limit": "Pinned runtime extension ledger and independent gate remain authoritative."
+    },
+    {
+      "id": "networkx",
+      "title": "NetworkX Laplacian application",
+      "depends": [
+        "observation",
+        "graph"
+      ],
+      "paths": [],
+      "scopes": [
+        "applications/"
+      ],
+      "references": [
+        "applications/networkx_laplacian/README.md",
+        "applications/networkx_laplacian/contract.json"
+      ],
+      "receiver": "Upstream centrality semantics and local deletion response",
+      "limit": "Upstream source binding, exceptional numeric cases and separate performance evidence."
+    },
+    {
+      "id": "competition",
+      "title": "Competition input, scoring and replay",
+      "depends": [
+        "inference"
+      ],
+      "paths": [],
+      "scopes": [
+        "competitions/"
+      ],
+      "references": [
+        "competitions/README.md",
+        "competitions/CONDITIONAL_OPTIMA.md",
+        "competitions/COMPETITION_REPLAY.md"
+      ],
+      "receiver": "Official acceptance and charged cost",
+      "limit": "Do not equate local score, sampled verifier pass, exact contract or official leaderboard acceptance."
+    },
+    {
+      "id": "santa",
+      "title": "Santa arithmetic program acquisition",
+      "depends": [
+        "competition",
+        "graph",
+        "target",
+        "inference"
+      ],
+      "paths": [],
+      "scopes": [
+        "competitions/santa-2026/"
+      ],
+      "references": [
+        "competitions/santa-2026/README.md",
+        "competitions/santa-2026/certificates/certified_portfolio_replay.json",
+        "competitions/santa-2026/certificates/coordinate_optimizer.py",
+        "competitions/santa-2026/certificates/support_bdd.py",
+        "competitions/santa-2026/certificates/affine_fibers.py",
+        "math/DEFORMATION_ACQUISITION.md",
+        "competitions/santa-2026/certificates/lattice_fibers.py"
+      ],
+      "receiver": "Cumulative target coverage on the actual register machine",
+      "limit": "Retained local score and scoped optima; no universal program optimum."
+    },
+    {
+      "id": "quantum",
+      "title": "Quantum competition integration and lineage",
+      "depends": [
+        "competition",
+        "ports",
+        "graded",
+        "algebraic"
+      ],
+      "paths": [],
+      "scopes": [
+        "competitions/google-verifiable-quantum-circuit-compilation/"
+      ],
+      "references": [
+        "competitions/google-verifiable-quantum-circuit-compilation/README.md",
+        "competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run/evidence/full_merit_replay.json",
+        "competitions/google-verifiable-quantum-circuit-compilation/scoring_audit/README.md",
+        "competitions/google-verifiable-quantum-circuit-compilation/ReceiverCompilation.lean",
+        "competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run/portfolio_workflow.py"
+      ],
+      "receiver": "Complete circuit phase, value/restoration, transcript and official cost",
+      "limit": "Highest retained local portfolio has documented sparse and off-context failures; price each new emitted artifact."
+    },
+    {
+      "id": "quantum-inverse",
+      "title": "Inverse square-root phase relation",
+      "depends": [
+        "quantum",
+        "conditional",
+        "algebraic"
+      ],
+      "paths": [],
+      "scopes": [
+        "competitions/google-verifiable-quantum-circuit-compilation/inverse_research/"
+      ],
+      "references": [
+        "competitions/google-verifiable-quantum-circuit-compilation/gemini_boundary_audit/inverse/INTEGER_PHASE.md",
+        "competitions/google-verifiable-quantum-circuit-compilation/inverse_research/interval_lattice.py"
+      ],
+      "receiver": "Admissible phase and restoration on every legal input",
+      "limit": "Interval selection and arithmetic maps alone are not reversible circuit prices."
+    },
+    {
+      "id": "quantum-dqi",
+      "title": "DQI locator and syndrome phase",
+      "depends": [
+        "quantum",
+        "ports",
+        "graded"
+      ],
+      "paths": [],
+      "scopes": [
+        "competitions/google-verifiable-quantum-circuit-compilation/dqi_research/"
+      ],
+      "references": [
+        "competitions/google-verifiable-quantum-circuit-compilation/gemini_boundary_audit/dqi/HALF_DEGREE_FORNEY.md",
+        "competitions/google-verifiable-quantum-circuit-compilation/trajectory_compilation/continuation/RECEIVER_PULLBACK.md"
+      ],
+      "receiver": "Mask phase from shared syndrome and locator on sparse promise",
+      "limit": "Bind actual host order, acquire receiver reversibly, restore and replay all weights."
+    },
+    {
+      "id": "quantum-chemistry",
+      "title": "Chemistry projector and shared nonlinear loaders",
+      "depends": [
+        "quantum",
+        "receiver-span",
+        "conditional",
+        "algebraic"
+      ],
+      "paths": [],
+      "scopes": [
+        "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/",
+        "competitions/google-verifiable-quantum-circuit-compilation/loader_frontier/",
+        "competitions/google-verifiable-quantum-circuit-compilation/loader_certificates/"
+      ],
+      "references": [
+        "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/README.md",
+        "competitions/google-verifiable-quantum-circuit-compilation/loader_frontier/group_rank_certificate.py",
+        "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/joint_banked.py",
+        "math/DEFORMATION_ACQUISITION.md",
+        "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/rank_tight.py"
+      ],
+      "receiver": "Physical projector fiber, unrestricted XOR loaders and clean record phase",
+      "limit": "Local fit is not a lower bound; actual emitted loader and physical host pricing required."
+    },
+    {
+      "id": "project",
+      "title": "Repository controls, test and evidence inventory",
+      "depends": [],
+      "paths": [
+        ".gitattributes",
+        ".gitignore",
+        "AGENTS.md",
+        "AGENTS.override.md",
+        "ASTRA_HANDOFF.md",
+        "AUTONOMY.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "GOAL.md",
+        "MANIFEST.sha256",
+        "README.md",
+        "ROADMAP.md",
+        "WORKBENCH.md",
+        "requirements-historical.txt",
+        "requirements.txt"
+      ],
+      "scopes": [
+        ".github/",
+        "docs/",
+        "autonomy/",
+        "tools/",
+        "tests/",
+        "examples/",
+        "evidence/",
+        "verification/",
+        "schemas/"
+      ],
+      "references": [
+        "GOAL.md",
+        "WORKBENCH.md",
+        "AGENTS.override.md"
+      ],
+      "receiver": "One owning route for each tracked file; one check registry",
+      "limit": "Navigation edges are not formal proof dependencies; evidence remains dated and scoped."
+    },
+    {
+      "id": "color-boundary",
+      "title": "OpenGoat ternary colouring and affine consequence acquisition",
+      "depends": [
+        "nonlinear",
+        "target",
+        "graph"
+      ],
+      "paths": [
+        "src/color_boundary.py",
+        "src/color_syndrome.py",
+        "tests/verify_color_boundary.py",
+        "tests/verify_color_syndrome.py",
+        "math/OPEN_GOAT_COLORING.md",
+        "src/color_affine_boundary.py",
+        "tests/verify_color_affine_boundary.py",
+        "math/COLOR_AFFINE_BOUNDARY.md",
+        "research/graded_wave/ColorAffineBoundary.lean",
+        "src/color_sign_boundary.py",
+        "src/color_norm_boundary.py",
+        "tests/verify_color_sign_boundary.py",
+        "tests/verify_color_norm_boundary.py",
+        "research/graded_wave/ColorSignBoundary.lean",
+        "math/COLOR_SIGN_NORM.md",
+        "src/color_winding.py",
+        "src/color_cycle_receiver.py",
+        "tests/verify_color_winding.py",
+        "tests/verify_color_cycle_receiver.py",
+        "math/COLOR_WINDING.md",
+        "research/graded_wave/ColorWinding.lean",
+        "src/winding_acquisition.py",
+        "tests/verify_winding_acquisition.py",
+        "research/graded_wave/ColorPeriodAcquisition.lean",
+        "math/COLOR_PERIOD_ACQUISITION.md",
+        "src/winding_frame.py",
+        "src/winding_divisor.py",
+        "tests/verify_winding_frame.py",
+        "tests/verify_winding_divisor.py",
+        "research/graded_wave/ColorIntegralFrame.lean",
+        "math/COLOR_INTEGRAL_FRAME.md",
+        "src/winding_core.py",
+        "tests/verify_winding_core.py",
+        "research/graded_wave/ColorCoupledCore.lean",
+        "math/COLOR_COUPLED_CORE.md"
+      ],
+      "scopes": [],
+      "references": [
+        "math/EXISTENTIAL_FRONTIER.md",
+        "math/INTEGER_ATTAINMENT.md",
+        "math/GUARDED_BOUNDARY_ACQUISITION.md",
+        "math/NONLINEAR_BOUNDARY.md"
+      ],
+      "receiver": "Exact existential colour/gain/sign boundaries, actual witness lifts, packed norms and acquired quadratic/bilinear saturation with modular counting; integer winding lattice, exact integral fibre and minimum-cut repair, signed code symmetry; congruence-rounded cycle separation, exact star-period projection, thin lattice and implication completion; acquired unimodular difference frames, lazy normal acquisition and fixed-divisor circulation cuts; source-derived saturated exceptional integer core, signed parity projection and signed equality lattice lift; direct nonnegative Smith-digit cuts of actual fractional vertices",
+      "limit": "Supplied/admitted width, sign incidence, quadratic and bilinear hypotheses give polynomial exact projections. General support acquisition and residual search need not be small. Public proposals and local Lean scope are not upstream acceptance or P versus NP resolution. Fixed-square-homology decision has a proved fixed-integer-dimension reduction; unrestricted integer-period feasibility remains open. The reference enumerates periods, not Lenstra. Star period relaxation is exact under the graph condition; fixed projected integer dimension is tractable, no universal bound. Harmonic/LLL and implication admission failures refuse. The common-frame promise has a polynomial acquisition theorem using exact rational LP; the numerical reference accepts only replayed rational receipts. No uniform bound on coupled residual rank or divisor-group size. OG.30 proves unknown unimodular-core acquisition under bounded core and minimal-defect ranks; general signed-frame recognition and universal polynomial cost remain open. The decision-only CG cut pass has no universal iteration bound; its learned rows are not used to claim the source-normal core-rank theorem."
+    }
+  ],
+  "checks": [
+    {
+      "id": "lean-color-affine-boundary",
+      "route": "color-boundary",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ColorAffineBoundary.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "check-project-routes",
+      "route": "project",
+      "groups": [
+        "inventory"
+      ],
+      "kind": "python",
+      "path": "tests/verify_project_routes.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-original-release",
+      "route": "archive",
+      "groups": [
+        "release"
+      ],
+      "kind": "python",
+      "path": "tools/verify_release.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-core-workbench",
+      "route": "kernel",
+      "groups": [
+        "core"
+      ],
+      "kind": "python",
+      "path": "tools/check_workbench.py",
+      "cwd": ".",
+      "args": [
+        "--regressions"
+      ]
+    },
+    {
+      "id": "check-historical",
+      "route": "archive",
+      "groups": [
+        "historical"
+      ],
+      "kind": "python",
+      "path": "tools/check_historical.py",
+      "cwd": ".",
+      "args": [
+        "--log-dir",
+        "check-logs/historical"
+      ]
+    },
+    {
+      "id": "check-runtime",
+      "route": "runtime",
+      "groups": [
+        "runtime-gate"
+      ],
+      "kind": "python",
+      "path": "tools/check_observation_runtime.py",
+      "cwd": ".",
+      "args": [
+        "--require-ledger",
+        "--log-dir",
+        "check-logs/observation-runtime"
+      ]
+    },
+    {
+      "id": "check-goal-consequence",
+      "route": "inference",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_goal_consequence.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-discriminator-compiler",
+      "route": "graded",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_discriminator_compiler.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-promise-discriminator",
+      "route": "graded",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_promise_discriminator.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-graded-wave",
+      "route": "graded",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python-run",
+      "path": "tests/verify_graded_wave.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-wave-coset",
+      "route": "graded",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_wave_coset.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-null-observer",
+      "route": "graded",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_null_observer.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-reflection-interface",
+      "route": "graph",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_reflection_interface.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-two-terminal",
+      "route": "graph",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_two_terminal.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-two-terminal-core",
+      "route": "graph",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_two_terminal_core.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-partition-boundary",
+      "route": "graph",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_partition_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-port-return-compiler",
+      "route": "ports",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_port_return_compiler.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-receiver-return-compiler",
+      "route": "ports",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_receiver_return_compiler.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-compositional-residuals",
+      "route": "residual",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_compositional_residuals.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-frontier",
+      "route": "residual",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_frontier.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-scalar-envelope",
+      "route": "residual",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_scalar_envelope.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-condition-boundary",
+      "route": "residual",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_condition_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-image-frontier",
+      "route": "residual",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_image_frontier.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-gram-observer",
+      "route": "algebraic",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_gram_observer.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-port-separator",
+      "route": "algebraic",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_port_separator.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-existential-frontier",
+      "route": "existential",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_existential_frontier.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-jet-ports",
+      "route": "target",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_jet_ports.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-consequence-moments",
+      "route": "target",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_consequence_moments.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-target-recovery",
+      "route": "target",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_target_recovery.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-target-boundary",
+      "route": "target",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_target_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-capacity-boundary",
+      "route": "target",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_capacity_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-quartic-boundary",
+      "route": "target",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_quartic_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-exchange-boundary",
+      "route": "target",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_exchange_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-integer-attainment",
+      "route": "target",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_integer_attainment.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-guarded-boundary",
+      "route": "guarded",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_guarded_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-affine-boundary",
+      "route": "guarded",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_affine_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-nonlinear-boundary",
+      "route": "nonlinear",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_nonlinear_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-receiver-span",
+      "route": "receiver-span",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_receiver_span.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "lean-wavecoset",
+      "route": "graded",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/WaveCoset.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-wavemoment",
+      "route": "graded",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/WaveMoment.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "build-contextualdegree",
+      "route": "kernel",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lake-build",
+      "module": "SpectralCertificates.ContextualDegree",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-wavekernel",
+      "route": "graded",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/WaveKernel.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-discriminatorclosure",
+      "route": "graded",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/DiscriminatorClosure.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "build-researchcalculus",
+      "route": "kernel",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lake-build",
+      "module": "SpectralCertificates.ResearchCalculus",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-goalconsequence",
+      "route": "inference",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/GoalConsequence.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-promisediscriminator",
+      "route": "graded",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/PromiseDiscriminator.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-reflectionschur",
+      "route": "graph",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ReflectionSchur.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-twoterminal",
+      "route": "graph",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/TwoTerminal.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-nullobservation",
+      "route": "graded",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/NullObservation.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-partitionboundary",
+      "route": "graph",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/PartitionBoundary.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-portreturncompiler",
+      "route": "ports",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/PortReturnCompiler.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-receiverreturn",
+      "route": "ports",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ReceiverReturn.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "build-horizon",
+      "route": "kernel",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lake-build",
+      "module": "SpectralCertificates.Horizon",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-compositionalresiduals",
+      "route": "residual",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/CompositionalResiduals.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-algebraicobserver",
+      "route": "algebraic",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/AlgebraicObserver.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-existentialfrontier",
+      "route": "existential",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ExistentialFrontier.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-jetports",
+      "route": "target",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/JetPorts.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-targetboundary",
+      "route": "target",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/TargetBoundary.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-portseparator",
+      "route": "algebraic",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/PortSeparator.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-guardedboundary",
+      "route": "guarded",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/GuardedBoundary.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-nonlinearboundary",
+      "route": "nonlinear",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/NonlinearBoundary.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "check-quadratic-broadcast",
+      "route": "quantum-chemistry",
+      "groups": [
+        "quantum-python"
+      ],
+      "kind": "python",
+      "path": "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/test_quadratic_broadcast.py",
+      "cwd": "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research",
+      "args": []
+    },
+    {
+      "id": "check-quadratic-integration",
+      "route": "quantum-chemistry",
+      "groups": [
+        "quantum-python"
+      ],
+      "kind": "python",
+      "path": "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/test_quadratic_integration.py",
+      "cwd": "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research",
+      "args": []
+    },
+    {
+      "id": "check-joint-banked",
+      "route": "quantum-chemistry",
+      "groups": [
+        "quantum-python"
+      ],
+      "kind": "python",
+      "path": "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/test_joint_banked.py",
+      "cwd": "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research",
+      "args": []
+    },
+    {
+      "id": "check-syndrome-receiver",
+      "route": "quantum-dqi",
+      "groups": [
+        "quantum-python"
+      ],
+      "kind": "python",
+      "path": "competitions/google-verifiable-quantum-circuit-compilation/dqi_research/test_syndrome_receiver.py",
+      "cwd": "competitions/google-verifiable-quantum-circuit-compilation/dqi_research",
+      "args": []
+    },
+    {
+      "id": "check-interval-lattice",
+      "route": "quantum-inverse",
+      "groups": [
+        "quantum-python"
+      ],
+      "kind": "python",
+      "path": "competitions/google-verifiable-quantum-circuit-compilation/inverse_research/interval_lattice.py",
+      "cwd": "competitions/google-verifiable-quantum-circuit-compilation/inverse_research",
+      "args": []
+    },
+    {
+      "id": "check-group-rank",
+      "route": "quantum-chemistry",
+      "groups": [
+        "quantum-python"
+      ],
+      "kind": "python",
+      "path": "competitions/google-verifiable-quantum-circuit-compilation/loader_frontier/test_group_rank_certificate.py",
+      "cwd": "competitions/google-verifiable-quantum-circuit-compilation/loader_frontier",
+      "args": []
+    },
+    {
+      "id": "check-current-receipts",
+      "route": "quantum",
+      "groups": [
+        "quantum-python"
+      ],
+      "kind": "python",
+      "path": "competitions/google-verifiable-quantum-circuit-compilation/verify_current_receipts.py",
+      "cwd": "competitions/google-verifiable-quantum-circuit-compilation",
+      "args": []
+    },
+    {
+      "id": "lean-quadratic-broadcast",
+      "route": "quantum-chemistry",
+      "groups": [
+        "quantum-lean"
+      ],
+      "kind": "lean",
+      "path": "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/QuadraticBroadcast.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-receiver-compilation",
+      "route": "quantum",
+      "groups": [
+        "quantum-lean"
+      ],
+      "kind": "lean",
+      "path": "competitions/google-verifiable-quantum-circuit-compilation/ReceiverCompilation.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "lean-competition-search",
+      "route": "competition",
+      "groups": [
+        "competition-lean"
+      ],
+      "kind": "python",
+      "path": "competitions/check_search_proofs.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "lean-santa-triangle",
+      "route": "santa",
+      "groups": [
+        "competition-lean"
+      ],
+      "kind": "lean",
+      "path": "competitions/santa-2026/certificates/ArithmeticTriangle.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "check-portfolio-workflow",
+      "route": "quantum",
+      "groups": [
+        "quantum-python"
+      ],
+      "kind": "python",
+      "path": "competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run/test_portfolio_workflow.py",
+      "cwd": "competitions/google-verifiable-quantum-circuit-compilation/leaderboard_run",
+      "args": []
+    },
+    {
+      "id": "check-santa-coordinate-acquisition",
+      "route": "santa",
+      "groups": [
+        "santa-python"
+      ],
+      "kind": "python",
+      "path": "competitions/santa-2026/certificates/test_support_acquisition.py",
+      "cwd": "competitions/santa-2026/certificates",
+      "args": []
+    },
+    {
+      "id": "check-santa-affine-fibers",
+      "route": "santa",
+      "groups": [
+        "santa-python"
+      ],
+      "kind": "python",
+      "path": "competitions/santa-2026/certificates/test_affine_fibers.py",
+      "cwd": "competitions/santa-2026/certificates",
+      "args": [
+        "--retained-row"
+      ]
+    },
+    {
+      "id": "check-santa-lattice-fibers",
+      "route": "santa",
+      "groups": [
+        "santa-python"
+      ],
+      "kind": "python",
+      "path": "competitions/santa-2026/certificates/test_lattice_fibers.py",
+      "cwd": "competitions/santa-2026/certificates",
+      "args": [
+        "--retained-row"
+      ]
+    },
+    {
+      "id": "check-rank-tight-fibers",
+      "route": "quantum-chemistry",
+      "groups": [
+        "quantum-python"
+      ],
+      "kind": "python",
+      "path": "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/test_rank_tight.py",
+      "cwd": "competitions/google-verifiable-quantum-circuit-compilation/chemistry_research",
+      "args": []
+    },
+    {
+      "id": "check-color-boundary",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-color-syndrome",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_syndrome.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-color-affine-boundary",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_affine_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-color-sign-boundary",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_sign_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-color-norm-boundary",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_norm_boundary.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "lean-color-sign-boundary",
+      "route": "color-boundary",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ColorSignBoundary.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "check-color-winding",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_winding.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-color-cycle-receiver",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_cycle_receiver.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "lean-color-winding",
+      "route": "color-boundary",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ColorWinding.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "check-winding-acquisition",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_winding_acquisition.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "lean-period-acquisition",
+      "route": "color-boundary",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ColorPeriodAcquisition.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "check-winding-frame",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_winding_frame.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-winding-divisor",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_winding_divisor.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "lean-integral-frame",
+      "route": "color-boundary",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ColorIntegralFrame.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "check-winding-core",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_winding_core.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "lean-coupled-core",
+      "route": "color-boundary",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ColorCoupledCore.lean",
+      "cwd": "formal",
+      "args": []
+    }
+  ]
+}

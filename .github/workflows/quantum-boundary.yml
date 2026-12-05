@@ -1,0 +1,65 @@
+name: Quantum boundary certificates
+on:
+  push:
+    branches: [competition/quantum, main]
+  pull_request:
+    paths:
+      - 'competitions/**'
+      - 'src/receiver_span.py'
+      - 'docs/PROJECT_ROUTES.json'
+      - 'tools/project.py'
+      - 'formal/**'
+      - '.github/workflows/quantum-boundary.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Audit unified inventory and run finite competition checks
+        run: |
+          python tools/project.py audit
+          python tools/project.py run inventory
+          python tools/project.py run quantum-python --log-dir quantum-checks
+          python tools/project.py run santa-python --log-dir santa-checks
+      - name: Preserve finite check logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: quantum-reference-checks
+          path: |
+            quantum-checks/
+            santa-checks/
+          if-no-files-found: ignore
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/install-elan
+      - name: Fetch pinned Mathlib and check competition declarations
+        working-directory: formal
+        run: |
+          lake exe cache get
+          cd ..
+          python tools/project.py run quantum-lean --log-dir quantum-lean-checks
+          python tools/project.py run competition-lean --log-dir competition-lean-checks
+      - name: Preserve competition kernel logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: competition-kernel-checks
+          path: |
+            quantum-lean-checks/
+            competition-lean-checks/
+          if-no-files-found: ignore

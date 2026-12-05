@@ -1,10 +1,10 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 906 named Lean theorems mapped to 58 records. A fresh Lean environment rechecked 4768 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 16, for 101 indexed records. The active project has 964 named Lean theorems mapped to 64 records. A fresh Lean environment rechecked 5021 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
-38 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
+41 entries have checked principal mathematical statements under the inputs specified below. “Partial” identifies a local lemma, a subtheorem or a finite instance. “Source only” records a written or historical item with no mapped Lean theorem in this workbench. The immutable release ledger retains its original status. New source records are bound in [the successor registry](successor_registry.json); their prerequisite edges are in [the active dependency table](workbench_dependencies.tsv). [Definitions](DEFINITIONS.md) · [Proof history](PROOF_HISTORY.md)
 
 ## IG
 
@@ -630,11 +630,11 @@ Registered prerequisites include OC.01.
 
 ### OC.07 · All-prime compression: geometric lower bound and sharp rank-one law
 
-**Partial.** The inherited nonzero polynomial product is checked. Prove the all-prime geometric lower bound and the rank-one upper construction. The general-k optimality question remains open in this project.
+**Partial.** The inherited nonzero product and the successor all-prime square and four-row upper constructions are checked. The rank-one coordinate construction, characteristic-zero geometric lower bound and specialization have written proofs. CB.05 narrows every remaining size to at most two choices. The exact optimum for unrestricted shapes and ranks remains open here.
 
 [Written statement and proof, lines 84–99](../math/COMPRESSION.md?plain=1#L84-L99)
 Registered prerequisites include OC.02, OC.03.
-Checked proofs include [nonzero_convolution](../formal/SpectralCertificates/Compression.lean#L52).
+Checked proofs include [nonzero_convolution](../formal/SpectralCertificates/Compression.lean#L52) · [fixed_measurements](../formal/SpectralCertificates/IntegralProbes.lean#L355) · [rectangle_detects](../formal/SpectralCertificates/PolynomialProbes.lean#L195).
 
 ## CO
 
@@ -717,3 +717,52 @@ Checked proofs include [replay_walk](../formal/SpectralCertificates/ResearchPlan
 [Written statement and proof, lines 160–206](../math/RESEARCH_CALCULUS.md?plain=1#L160-L206)
 Registered prerequisites include RC.01, RC.02, RC.03, FI.05.
 Checked proofs include [derivation_transport](../formal/SpectralCertificates/ResearchCalculus.lean#L68) · [independent_witness_breaker](../formal/SpectralCertificates/ResearchBoundary.lean#L250) · [primitive_sound](../formal/SpectralCertificates/CorpusAdmission.lean#L171) · [replay_sound](../formal/SpectralCertificates/CorpusReplay.lean#L112).
+
+## CB
+
+### CB.01 · Conditional consequences and exact boundary response
+
+**Principal statement checked.** Exact weighted descent, attained factorization and composition are checked for the supplied finite matrix interfaces. Semiring factor compilation, graded cost and the general determinant application are derived in the manuscript.
+
+[Written statement and proof, lines 15–47](../math/CONDITIONAL_BOUNDARY.md?plain=1#L15-L47)
+Registered prerequisites include CO.01.
+Checked proofs include [glue](../formal/SpectralCertificates/ConditionalBoundary.lean#L33) · [unique_response_iff](../formal/SpectralCertificates/ConditionalBoundary.lean#L48) · [response_factor](../formal/SpectralCertificates/ConditionalBoundary.lean#L71).
+
+### CB.02 · From conserved slack to supported states
+
+**Principal statement checked.** Zero slack, the Gram identity, zero signatures, categorical reconstruction from first and second moments, and the affine-frame equivalence for a supplied normal lift are checked. The manuscript establishes how to find the lift, the rank criterion for unrestricted real frames, the covariance identity and signature bounds. The six-site support, a redundant lift and boundary cases have independent exact replay.
+
+[Written statement and proof, lines 48–96](../math/CONDITIONAL_BOUNDARY.md?plain=1#L48-L96)
+Checked proofs include [categorical_gram_iff](../formal/SpectralCertificates/ConditionalBoundary.lean#L157) · [affine_frame_iff](../formal/SpectralCertificates/ConditionalBoundary.lean#L227).
+
+### CB.03 · A fixed obstruction for every tolerance
+
+**Principal statement checked.** The fixed subset for all grades, the heterogeneous simultaneous bound, the detector specialization, singleton pin obstruction and the strict finite-game primal/dual alternative are checked. The rational basis and thinning algorithm and bounded-width attainment for local scores have written proofs and exact finite examples. Efficient attainment for general normalized marginal scores remains open.
+
+[Written statement and proof, lines 97–180](../math/CONDITIONAL_BOUNDARY.md?plain=1#L97-L180)
+Registered prerequisites include CB.01, CB.02.
+Checked proofs include [uniform_core](../formal/SpectralCertificates/ConditionalBoundary.lean#L343) · [detector_core](../formal/SpectralCertificates/ConditionalBoundary.lean#L372) · [simultaneous_core](../formal/SpectralCertificates/ConditionalBoundary.lean#L403) · [game_alternative](../formal/SpectralCertificates/ConditionalBoundary.lean#L431).
+
+### CB.04 · Explicit optimal square and rectangular detectors
+
+**Partial.** The square detector with its number of forms and all-prime quantifier is checked. The four-row detector, its count at every width, the polynomial rank condenser and its validity over every field are checked. The geometric lower bound completing exact optimality and the arbitrary-size polynomial transfer are written proofs. Replay covers the square extension-field counterexample and integer coefficients of the condenser.
+
+[Written statement and proof, lines 19–84](../math/INTEGRAL_PROBES.md?plain=1#L19-L84)
+Registered prerequisites include CO.01, CB.05, OC.02.
+Checked proofs include [sufficient_observer_iff](../formal/SpectralCertificates/IntegralProbes.lean#L13) · [weights_exist](../formal/SpectralCertificates/IntegralProbes.lean#L30) · [prime_block_end](../formal/SpectralCertificates/IntegralProbes.lean#L103) · [final_period](../formal/SpectralCertificates/IntegralProbes.lean#L170) · [rank_all_primes](../formal/SpectralCertificates/IntegralProbes.lean#L244) · [code_entry](../formal/SpectralCertificates/IntegralProbes.lean#L293) · [sensor_count](../formal/SpectralCertificates/IntegralProbes.lean#L313) · [reading_map](../formal/SpectralCertificates/IntegralProbes.lean#L324) · [reading_sub](../formal/SpectralCertificates/IntegralProbes.lean#L330) · [zero_readings_iff](../formal/SpectralCertificates/IntegralProbes.lean#L336) · [fixed_measurements](../formal/SpectralCertificates/IntegralProbes.lean#L355) · [separate_differences](../formal/SpectralCertificates/IntegralProbes.lean#L375) · [seed_separates](../formal/SpectralCertificates/PolynomialProbes.lean#L32) · [encoded_rank](../formal/SpectralCertificates/PolynomialProbes.lean#L91) · [sensor_count](../formal/SpectralCertificates/PolynomialProbes.lean#L161) · [rectangle_detects](../formal/SpectralCertificates/PolynomialProbes.lean#L195).
+
+### CB.05 · A projective pencil with one additional measurement
+
+**Partial.** The shift polynomial, the finite arithmetic patch step, local detection for two sections and the obstruction to any single global form on those sections are checked. Projective dimension, specialization, existence of a good pencil, certificate acquisition and the full general size bound are written proofs.
+
+[Written statement and proof, lines 85–114](../math/INTEGRAL_PROBES.md?plain=1#L85-L114)
+Registered prerequisites include OC.02, OC.07.
+Checked proofs include [shift_pencil](../formal/SpectralCertificates/IntegralProbes.lean#L387) · [patch_at_prime](../formal/SpectralCertificates/IntegralProbes.lean#L398) · [two_points_local](../formal/SpectralCertificates/IntegralProbes.lean#L421) · [two_points_obstruction](../formal/SpectralCertificates/IntegralProbes.lean#L434).
+
+### CB.06 · Optimal five-row measurements by dual polynomial seeds
+
+**Partial.** Lean checks both seed implications, their explicit matrices, the general kernel-frame transfer, the coefficient rank bound for both seeds at every width, and the prescribed polynomial X iff the quintic has a field root, including realizability by actual constant inputs. The integer systematic reading count, operation bound, geometric lower bound, degree-five map and irreducibility/specialization arguments are written proofs; symbolic and finite computations have independent replay.
+
+[Written statement and proof, lines 5–110](../math/FIVE_ROW_PROBES.md?plain=1#L5-L110)
+Registered prerequisites include CB.04, CB.05, OC.02.
+Checked proofs include [triple_plucker](../formal/SpectralCertificates/FiveRowProbes.lean#L43) · [pair_plucker](../formal/SpectralCertificates/FiveRowProbes.lean#L47) · [response_separates](../formal/SpectralCertificates/FiveRowProbes.lean#L70) · [seed_three](../formal/SpectralCertificates/FiveRowProbes.lean#L96) · [seed_two](../formal/SpectralCertificates/FiveRowProbes.lean#L110) · [exists_kernel_frame](../formal/SpectralCertificates/FrameTransfer.lean#L13) · [row_zero_of_frame_annihilation](../formal/SpectralCertificates/FrameTransfer.lean#L37) · [encoded_row_zero](../formal/SpectralCertificates/FrameTransfer.lean#L47) · [rank_gt_of_encoded_row_ne_zero](../formal/SpectralCertificates/FrameTransfer.lean#L57) · [cubic_preservesFrames](../formal/SpectralCertificates/FiveRowRank.lean#L58) · [quadratic_preservesFrames](../formal/SpectralCertificates/FiveRowRank.lean#L68) · [quadratic_encoded_rank](../formal/SpectralCertificates/FiveRowRank.lean#L83) · [cubic_encoded_rank](../formal/SpectralCertificates/FiveRowRank.lean#L90) · [response_X_iff_quintic](../formal/SpectralCertificates/QuinticResponse.lean#L71) · [pair_response_X_iff_quintic](../formal/SpectralCertificates/QuinticResponse.lean#L89).

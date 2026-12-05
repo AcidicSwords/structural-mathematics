@@ -2,6 +2,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <stdexcept>
 #include <string>
@@ -17,6 +18,10 @@ constexpr int mode_value = best + bits, scratch = mode_value + bits;
 // These bits survive the native six-anchor selector and are cleared after the comparison.
 constexpr int saved_score = 692000, saved_mu = saved_score + bits, saved_lambda = saved_mu + bits;
 constexpr int saved_scratch = saved_lambda + bits;
+// The emitter verifies these coordinates have no native read or write through the second cut.
+// They are restored to their initial zero state before the parent first uses them.
+constexpr int original_residuals = 610000, actual = original_residuals + residuals * bits;
+constexpr int projected = actual + bits, is_zero = projected + bits;
 constexpr long prefix_end = 1822800, native_selector_end = 82065720, source_lines = 132100188;
 FILE *output;
 
@@ -176,39 +181,104 @@ void combine_selectors() {
     for (int i = saved_score; i < difference + bits; ++i)
         zero(i);
 }
+
+void count_zero_word(int word) {
+    one(is_zero);
+    for (int j = 0; j < bits; ++j)
+        clear_if(is_zero, word + j);
+    push(is_zero);
+    increment(actual);
+    pop();
+}
+
+// Compare the best anchored gauge with the full merit of the actual native incumbent.
+void combine_full(const std::filesystem::path &map_dir) {
+    auto path = map_dir / "gauge-matrices.bin";
+    FILE *file = std::fopen(path.string().c_str(), "rb");
+    std::vector<uint16_t> matrices(residuals * bits);
+    if (!file || std::fread(matrices.data(), sizeof(uint16_t), matrices.size(), file) != matrices.size())
+        throw std::runtime_error("Missing full gauge matrices");
+    std::fclose(file);
+    clear_word(actual);
+    count_zero_word(native_lambda);
+    count_zero_word(native_mu);
+    for (int i = 0; i < residuals; ++i) {
+        matrix_vector(projected, &matrices[bits * i], native_mu);
+        for (int j = 0; j < bits; ++j) {
+            xor_if(projected + j, native_lambda + j);
+            xor_if(projected + j, original_residuals + bits * i + j);
+        }
+        count_zero_word(projected);
+    }
+    increment(saved_score);  // The fixed anchor itself always vanishes.
+    int result = saved_scratch, difference = result + 1;
+    compare(saved_score, actual, result, difference);
+    push(result);
+    copy_word(native_lambda, saved_lambda);
+    copy_word(native_mu, saved_mu);
+    pop();
+    for (int i = saved_score; i < difference + bits; ++i)
+        zero(i);
+    for (int i = original_residuals; i <= is_zero; ++i)
+        zero(i);
+}
 } // namespace
 
 int main(int argc, char **argv) {
-    if (argc != 5)
+    if (argc < 5)
         return 2;
-    int anchor = std::stoi(argv[4]);
-    if (anchor < 0 || anchor >= residuals)
+    bool full = std::string(argv[4]) == "--full";
+    if (full ? argc < 6 : argc != 5)
         return 2;
+    std::vector<int> anchors;
+    for (int j = full ? 5 : 4; j < argc; ++j) {
+        int anchor = std::stoi(argv[j]);
+        if (anchor < 0 || anchor >= residuals)
+            return 2;
+        anchors.push_back(anchor);
+    }
     FILE *source = std::fopen(argv[1], "rb");
     output = std::fopen(argv[2], "wb");
     if (!source || !output)
         return 3;
     std::setvbuf(output, nullptr, _IOFBF, 1 << 20);
-    auto map_path = std::filesystem::path(argv[3]) / ("anchor-" + std::to_string(anchor) + ".bin");
+    auto map_dir = std::filesystem::path(argv[3]);
     char line[2048];
     long number = 0;
     while (std::fgets(line, sizeof(line), source)) {
         ++number;
+        if (full && number <= native_selector_end) {
+            for (const char *p = std::strchr(line, 'b'); p; p = std::strchr(p + 1, 'b')) {
+                if (p[1] == '6') {
+                    long id = std::strtol(p + 1, nullptr, 10);
+                    if (original_residuals <= id && id <= is_zero)
+                        throw std::runtime_error("Native prefix uses protected residual storage");
+                }
+            }
+        }
         std::fputs(line, output);
         if (number == prefix_end) {
             clear_word(saved_score);
             clear_word(saved_lambda);
             clear_word(saved_mu);
-            FILE *maps = std::fopen(map_path.string().c_str(), "rb");
-            if (!maps)
-                return 4;
-            prepare_anchor(anchor, maps);
-            std::fclose(maps);
+            if (full)
+                for (int i = 0; i < residuals; ++i)
+                    copy_word(original_residuals + bits * i, normal + bits * i);
+            for (int anchor : anchors) {
+                auto path = map_dir / ("anchor-" + std::to_string(anchor) + ".bin");
+                FILE *maps = std::fopen(path.string().c_str(), "rb");
+                if (!maps)
+                    return 4;
+                prepare_anchor(anchor, maps);
+                std::fclose(maps);
+            }
             for (int i = words; i < scratch + bits; ++i)
                 zero(i);
         }
-        if (number == native_selector_end)
-            combine_selectors();
+        if (number == native_selector_end) {
+            if (full) combine_full(map_dir);
+            else combine_selectors();
+        }
     }
     const bool io_error = std::ferror(source) || std::ferror(output);
     std::fclose(source);

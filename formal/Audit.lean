@@ -1852,6 +1852,127 @@ the compiled declarations again in a fresh environment importing only Mathlib. -
 #check SpectralCertificates.PrimeChart.free_nilpotent_direction
 #print axioms SpectralCertificates.PrimeChart.free_nilpotent_direction
 
+#check SpectralCertificates.ConditionalBoundary.pin_apply_left
+#print axioms SpectralCertificates.ConditionalBoundary.pin_apply_left
+#check SpectralCertificates.ConditionalBoundary.class_sum
+#print axioms SpectralCertificates.ConditionalBoundary.class_sum
+#check SpectralCertificates.ConditionalBoundary.glue
+#print axioms SpectralCertificates.ConditionalBoundary.glue
+#check SpectralCertificates.ConditionalBoundary.unique_response_iff
+#print axioms SpectralCertificates.ConditionalBoundary.unique_response_iff
+#check SpectralCertificates.ConditionalBoundary.response_factor
+#print axioms SpectralCertificates.ConditionalBoundary.response_factor
+#check SpectralCertificates.ConditionalBoundary.zero_budget
+#print axioms SpectralCertificates.ConditionalBoundary.zero_budget
+#check SpectralCertificates.ConditionalBoundary.gram_budget
+#print axioms SpectralCertificates.ConditionalBoundary.gram_budget
+#check SpectralCertificates.ConditionalBoundary.zero_signature
+#print axioms SpectralCertificates.ConditionalBoundary.zero_signature
+#check SpectralCertificates.ConditionalBoundary.categorical_terminal
+#print axioms SpectralCertificates.ConditionalBoundary.categorical_terminal
+#check SpectralCertificates.ConditionalBoundary.categorical_gram_iff
+#print axioms SpectralCertificates.ConditionalBoundary.categorical_gram_iff
+#check SpectralCertificates.ConditionalBoundary.affine_frame_iff
+#print axioms SpectralCertificates.ConditionalBoundary.affine_frame_iff
+#check SpectralCertificates.ConditionalBoundary.mixed_bound
+#print axioms SpectralCertificates.ConditionalBoundary.mixed_bound
+#check SpectralCertificates.ConditionalBoundary.centerCell_convex
+#print axioms SpectralCertificates.ConditionalBoundary.centerCell_convex
+#check SpectralCertificates.ConditionalBoundary.small_obstruction
+#print axioms SpectralCertificates.ConditionalBoundary.small_obstruction
+#check SpectralCertificates.ConditionalBoundary.simplex_lower
+#print axioms SpectralCertificates.ConditionalBoundary.simplex_lower
+#check SpectralCertificates.ConditionalBoundary.pin_centers_iff
+#print axioms SpectralCertificates.ConditionalBoundary.pin_centers_iff
+#check SpectralCertificates.ConditionalBoundary.facet_pin
+#print axioms SpectralCertificates.ConditionalBoundary.facet_pin
+#check SpectralCertificates.ConditionalBoundary.uniform_core
+#print axioms SpectralCertificates.ConditionalBoundary.uniform_core
+#check SpectralCertificates.ConditionalBoundary.detector_core
+#print axioms SpectralCertificates.ConditionalBoundary.detector_core
+#check SpectralCertificates.ConditionalBoundary.simultaneous_core
+#print axioms SpectralCertificates.ConditionalBoundary.simultaneous_core
+#check SpectralCertificates.ConditionalBoundary.game_alternative
+#print axioms SpectralCertificates.ConditionalBoundary.game_alternative
+#check SpectralCertificates.ConditionalBoundary.propagate
+#print axioms SpectralCertificates.ConditionalBoundary.propagate
+#check SpectralCertificates.ConditionalBoundary.integer_identity
+#print axioms SpectralCertificates.ConditionalBoundary.integer_identity
+
+#check SpectralCertificates.IntegralProbes.sufficient_observer_iff
+#print axioms SpectralCertificates.IntegralProbes.sufficient_observer_iff
+#check SpectralCertificates.IntegralProbes.weights_exist
+#print axioms SpectralCertificates.IntegralProbes.weights_exist
+#check SpectralCertificates.IntegralProbes.prime_block_end
+#print axioms SpectralCertificates.IntegralProbes.prime_block_end
+#check SpectralCertificates.IntegralProbes.final_period
+#print axioms SpectralCertificates.IntegralProbes.final_period
+#check SpectralCertificates.IntegralProbes.rank_all_primes
+#print axioms SpectralCertificates.IntegralProbes.rank_all_primes
+#check SpectralCertificates.IntegralProbes.code_entry
+#print axioms SpectralCertificates.IntegralProbes.code_entry
+#check SpectralCertificates.IntegralProbes.sensor_count
+#print axioms SpectralCertificates.IntegralProbes.sensor_count
+#check SpectralCertificates.IntegralProbes.reading_map
+#print axioms SpectralCertificates.IntegralProbes.reading_map
+#check SpectralCertificates.IntegralProbes.reading_sub
+#print axioms SpectralCertificates.IntegralProbes.reading_sub
+#check SpectralCertificates.IntegralProbes.zero_readings_iff
+#print axioms SpectralCertificates.IntegralProbes.zero_readings_iff
+#check SpectralCertificates.IntegralProbes.fixed_measurements
+#print axioms SpectralCertificates.IntegralProbes.fixed_measurements
+#check SpectralCertificates.IntegralProbes.separate_differences
+#print axioms SpectralCertificates.IntegralProbes.separate_differences
+#check SpectralCertificates.IntegralProbes.shift_pencil
+#print axioms SpectralCertificates.IntegralProbes.shift_pencil
+#check SpectralCertificates.IntegralProbes.patch_at_prime
+#print axioms SpectralCertificates.IntegralProbes.patch_at_prime
+#check SpectralCertificates.IntegralProbes.two_points_local
+#print axioms SpectralCertificates.IntegralProbes.two_points_local
+#check SpectralCertificates.IntegralProbes.two_points_obstruction
+#print axioms SpectralCertificates.IntegralProbes.two_points_obstruction
+
+#check SpectralCertificates.PolynomialProbes.seed_separates
+#print axioms SpectralCertificates.PolynomialProbes.seed_separates
+#check SpectralCertificates.PolynomialProbes.encoded_rank
+#print axioms SpectralCertificates.PolynomialProbes.encoded_rank
+#check SpectralCertificates.PolynomialProbes.sensor_count
+#print axioms SpectralCertificates.PolynomialProbes.sensor_count
+#check SpectralCertificates.PolynomialProbes.rectangle_detects
+#print axioms SpectralCertificates.PolynomialProbes.rectangle_detects
+
+#check SpectralCertificates.FiveRowProbes.triple_plucker
+#print axioms SpectralCertificates.FiveRowProbes.triple_plucker
+#check SpectralCertificates.FiveRowProbes.pair_plucker
+#print axioms SpectralCertificates.FiveRowProbes.pair_plucker
+#check SpectralCertificates.FiveRowProbes.response_separates
+#print axioms SpectralCertificates.FiveRowProbes.response_separates
+#check SpectralCertificates.FiveRowProbes.seed_three
+#print axioms SpectralCertificates.FiveRowProbes.seed_three
+#check SpectralCertificates.FiveRowProbes.seed_two
+#print axioms SpectralCertificates.FiveRowProbes.seed_two
+
+#check SpectralCertificates.FrameTransfer.exists_kernel_frame
+#print axioms SpectralCertificates.FrameTransfer.exists_kernel_frame
+#check SpectralCertificates.FrameTransfer.row_zero_of_frame_annihilation
+#print axioms SpectralCertificates.FrameTransfer.row_zero_of_frame_annihilation
+#check SpectralCertificates.FrameTransfer.encoded_row_zero
+#print axioms SpectralCertificates.FrameTransfer.encoded_row_zero
+#check SpectralCertificates.FrameTransfer.rank_gt_of_encoded_row_ne_zero
+#print axioms SpectralCertificates.FrameTransfer.rank_gt_of_encoded_row_ne_zero
+#check SpectralCertificates.FiveRowRank.cubic_preservesFrames
+#print axioms SpectralCertificates.FiveRowRank.cubic_preservesFrames
+#check SpectralCertificates.FiveRowRank.quadratic_preservesFrames
+#print axioms SpectralCertificates.FiveRowRank.quadratic_preservesFrames
+#check SpectralCertificates.FiveRowRank.quadratic_encoded_rank
+#print axioms SpectralCertificates.FiveRowRank.quadratic_encoded_rank
+#check SpectralCertificates.FiveRowRank.cubic_encoded_rank
+#print axioms SpectralCertificates.FiveRowRank.cubic_encoded_rank
+#check SpectralCertificates.QuinticResponse.response_X_iff_quintic
+#print axioms SpectralCertificates.QuinticResponse.response_X_iff_quintic
+#check SpectralCertificates.QuinticResponse.pair_response_X_iff_quintic
+#print axioms SpectralCertificates.QuinticResponse.pair_response_X_iff_quintic
+
 open Lean in
 run_cmd
   let header := (← getEnv).header

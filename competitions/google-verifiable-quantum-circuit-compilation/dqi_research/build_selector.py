@@ -1,4 +1,4 @@
-"""Build the fixed seventh-anchor DQI candidate using the competition's native SDK."""
+"""Build a digest-bound single-anchor or full-merit DQI selector with the native SDK."""
 
 import argparse
 import hashlib
@@ -18,6 +18,9 @@ RESIDUAL_MAPS = "5206f9d23477f5764df929308fc8d579919b266fb4b91c40e48aade77b4e902
 ANCHOR_MAPS = "9f8ecb6793111d416bc995e1a1213791954b61b5cbc07d9cf319e994fede4736"
 CANDIDATE_TEXT = "4f5499a873ca89704f6c37b2016ef8786f739e3d9bc04a13f61a27b56c0e0e85"
 CANDIDATE = "aa5449df512d0577e1fe4e082655ed2ad73c33b60f5565c2424f0d13b557d89d"
+FULL_TEXT = "2e44e02e91c3f7520280cf3da0ae89895c37ffa3cc4809f48e8814f60ab31788"
+FULL_CANDIDATE = "d008dd7de66837a26ce38b17cc7cd0580b8724d70b0da83cced0eb6b908984cd"
+FULL_ANCHORS = (11, 149, 697)
 HERE = Path(__file__).resolve().parent
 
 
@@ -42,7 +45,7 @@ def inverse(rows):
     return [row >> WIDTH for row in augmented]
 
 
-def write_anchor_maps(source, output):
+def read_gauge_matrices(source):
     matrices = {}
     identity = [1 << j for j in range(WIDTH)]
     identity_indices = set()
@@ -59,22 +62,36 @@ def write_anchor_maps(source, output):
                 identity_indices.add(int(index))
     if set(matrices) != set(range(ROOTS)) or identity_indices != set(matrices):
         raise ValueError("Missing gauge inputs")
-    anchor = matrices[ANCHOR]
+    return matrices
+
+
+def write_anchor_maps(source, output, anchor_index=ANCHOR, *, matrices=None):
+    if matrices is None:
+        matrices = read_gauge_matrices(source)
+    anchor = matrices[anchor_index]
     with output.open("wb") as stream:
         for i in range(ROOTS):
-            if i != ANCHOR:
+            if i != anchor_index:
                 difference = [a ^ b for a, b in zip(matrices[i], anchor, strict=True)]
                 stream.write(struct.pack("<12H", *inverse(difference)))
         stream.write(struct.pack("<12H", *anchor))
         stream.write(struct.pack("<12H", *inverse(anchor)))
-    require_digest(output, ANCHOR_MAPS)
+    if anchor_index == ANCHOR:
+        require_digest(output, ANCHOR_MAPS)
 
 
 def compile_program(name, work):
     binary = work / name
     subprocess.run(
-        [os.environ.get("CXX", "c++"), "-O3", "-std=c++17", str(HERE / f"{name}.cpp"),
-         "-o", str(binary)], check=True
+        [
+            os.environ.get("CXX", "c++"),
+            "-O3",
+            "-std=c++17",
+            str(HERE / f"{name}.cpp"),
+            "-o",
+            str(binary),
+        ],
+        check=True,
     )
     return binary
 
@@ -84,7 +101,14 @@ def main():
     parser.add_argument("parent", type=Path, help="Public 900Q 3fb3bafb dqi.kmb")
     parser.add_argument("maps", type=Path, help="Tony Li's original residual_maps.tsv")
     parser.add_argument("output", type=Path, help="Destination for the verified .kmb")
-    parser.add_argument("--work-dir", type=Path, help="Directory for temporary native text")
+    parser.add_argument(
+        "--work-dir", type=Path, help="Directory for temporary native text"
+    )
+    parser.add_argument(
+        "--full-profile",
+        action="store_true",
+        help="Compare three anchored optima with the full native merit",
+    )
     args = parser.parse_args()
     if args.output.exists() or args.output.is_symlink():
         parser.error("The output path already exists")
@@ -98,21 +122,39 @@ def main():
         work = Path(temporary)
         parent_text = work / "parent.kmx"
         candidate_text = work / "candidate.kmx"
-        write_anchor_maps(args.maps, work / f"anchor-{ANCHOR}.bin")
+        anchors = FULL_ANCHORS if args.full_profile else (ANCHOR,)
+        matrices = read_gauge_matrices(args.maps)
+        for anchor in anchors:
+            write_anchor_maps(
+                args.maps, work / f"anchor-{anchor}.bin", anchor, matrices=matrices
+            )
+        if args.full_profile:
+            with (work / "gauge-matrices.bin").open("wb") as stream:
+                for i in range(ROOTS):
+                    stream.write(struct.pack("<12H", *matrices[i]))
         proof = compile_program("verify_prefix", work)
         emitter = compile_program("extend_selector", work)
         kickmix.Circuit.from_file(args.parent).to_file(parent_text)
         require_digest(parent_text, PARENT_TEXT)
         subprocess.run([proof, parent_text, args.maps], check=True)
-        subprocess.run([emitter, parent_text, candidate_text, work, str(ANCHOR)], check=True)
-        require_digest(candidate_text, CANDIDATE_TEXT)
+        mode = ["--full"] if args.full_profile else []
+        subprocess.run(
+            [emitter, parent_text, candidate_text, work, *mode, *map(str, anchors)],
+            check=True,
+        )
+        require_digest(
+            candidate_text, FULL_TEXT if args.full_profile else CANDIDATE_TEXT
+        )
         # Keep an incomplete candidate private to the build, on the destination filesystem.
-        with tempfile.TemporaryDirectory(dir=args.output.resolve().parent) as output_work:
+        with tempfile.TemporaryDirectory(
+            dir=args.output.resolve().parent
+        ) as output_work:
             result = Path(output_work) / "candidate.kmb"
             kickmix.Circuit.from_file(candidate_text).to_file(result, format="kmb")
-            require_digest(result, CANDIDATE)
+            expected = FULL_CANDIDATE if args.full_profile else CANDIDATE
+            require_digest(result, expected)
             os.link(result, args.output)
-    print(f"{CANDIDATE}  {args.output}")
+    print(f"{expected}  {args.output}")
 
 
 if __name__ == "__main__":

@@ -814,6 +814,84 @@
       "examples_and_checks": [
         "formal/SpectralCertificates/PrimeChart.lean"
       ]
+    },
+    "ConditionalBoundary": {
+      "coverage": "Finite semiring transport, zero-energy categorical consequences, uniform Helly source subsets, the finite-game tolerance alternative, and arithmetic recovery.",
+      "implementation": [
+        "src/conditional_boundary.py"
+      ],
+      "examples_and_checks": [
+        "examples/conditional_boundary.json",
+        "tests/verify_conditional_boundary.py",
+        "evidence/conditional_boundary.json"
+      ],
+      "boundaries": "The affine iff consumes an explicit normal lift. Construction of the lift, the unrestricted real-frame rank criterion, complexity accounting, rational basis search and dual thinning are proved in the manuscript or checked on exact inputs as individually indicated."
+    },
+    "IntegralProbes": {
+      "coverage": "Attained-difference criterion, uniform integer square detectors, arithmetic patching and a sharp projective obstruction.",
+      "implementation": [
+        "src/integral_probes.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_integral_probes.py",
+        "evidence/integral_probes.json"
+      ],
+      "boundaries": "Projective dimension, Nullstellensatz acquisition, generic pencil choice and specialization are proved in the manuscript. The finite tests are specific instances of the stated field promises."
+    },
+    "PolynomialProbes": {
+      "coverage": "A quadratic rank condenser in four variables over every field, coefficient-matrix rank and actual readings at every width.",
+      "implementation": [
+        "src/integral_probes.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_integral_probes.py",
+        "evidence/integral_probes.json"
+      ],
+      "boundaries": "Projective dimension, Nullstellensatz acquisition, generic pencil choice and specialization are proved in the manuscript. The finite tests are specific instances of the stated field promises."
+    },
+    "FiveRowProbes": {
+      "coverage": "Integral polynomial seed pair for the five-coordinate detector over every field.",
+      "implementation": [
+        "src/five_row_probes.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_five_row_probes.py",
+        "evidence/five_row_probes.json"
+      ],
+      "boundaries": "The seed implications are checked here; FiveRowRank supplies the all-width rank transfer. The integer measurement count and geometric optimality are written proofs."
+    },
+    "FrameTransfer": {
+      "coverage": "Kernel frames and arbitrary polynomial weight identities transfer determinant nondegeneracy to rank bounds.",
+      "implementation": [
+        "src/five_row_probes.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_five_row_probes.py",
+        "evidence/five_row_probes.json"
+      ],
+      "boundaries": "The systematic measurement count, its geometric lower bound and the geometric degree of the response map are written proofs. The symbolic and finite replays inspect fixed examples."
+    },
+    "FiveRowRank": {
+      "coverage": "Both explicit seed matrices preserve constant frames and force the coefficient rank bounds for arbitrary widths.",
+      "implementation": [
+        "src/five_row_probes.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_five_row_probes.py",
+        "evidence/five_row_probes.json"
+      ],
+      "boundaries": "The systematic measurement count, its geometric lower bound and the geometric degree of the response map are written proofs. The symbolic and finite replays inspect fixed examples."
+    },
+    "QuinticResponse": {
+      "coverage": "Exact inverse at the prescribed polynomial X in normalized coordinates and for actual constant input vectors.",
+      "implementation": [
+        "src/five_row_probes.py"
+      ],
+      "examples_and_checks": [
+        "tests/verify_five_row_probes.py",
+        "evidence/five_row_probes.json"
+      ],
+      "boundaries": "The systematic measurement count, its geometric lower bound and the geometric degree of the response map are written proofs. The symbolic and finite replays inspect fixed examples."
     }
   },
   "theorems": {
@@ -7437,6 +7515,414 @@
         "SC.05"
       ],
       "statement": "With scalar identity and zero letters at any prime, admission holds exactly when the identity letter has nonpositive weight. The zero letter's real weight is unrestricted."
+    },
+    "SpectralCertificates.ConditionalBoundary.pin_apply_left": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.01"
+      ],
+      "statement": "Multiplication by an encoding matrix on the left reads exactly the row named by the source encoding."
+    },
+    "SpectralCertificates.ConditionalBoundary.class_sum": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.01"
+      ],
+      "statement": "Right multiplication by a finite encoding sums precisely the source weights in each target fiber, over any semiring."
+    },
+    "SpectralCertificates.ConditionalBoundary.glue": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.01"
+      ],
+      "statement": "Two rectangular finite semiring matrices satisfying their typed encoding equations compose to satisfy the encoding equation for their product."
+    },
+    "SpectralCertificates.ConditionalBoundary.unique_response_iff": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.01"
+      ],
+      "statement": "For a surjective input encoding, a retained semiring transition matrix exists uniquely iff every merged pair has identical totals in each target class."
+    },
+    "SpectralCertificates.ConditionalBoundary.response_factor": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.01"
+      ],
+      "statement": "A row profile constant on fibers of a surjection factors uniquely and surjectively onto its attained range."
+    },
+    "SpectralCertificates.ConditionalBoundary.zero_budget": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.02"
+      ],
+      "statement": "A finite sum of nonnegative real energies is zero iff all individual energies are zero."
+    },
+    "SpectralCertificates.ConditionalBoundary.gram_budget": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.02"
+      ],
+      "statement": "For real matrices with orthogonal cross product, subtracting the affine Gram matrix from the full Gram gives the residual Gram matrix."
+    },
+    "SpectralCertificates.ConditionalBoundary.zero_signature": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.02"
+      ],
+      "statement": "Vanishing of the residual real Gram quadratic form at a contrast implies that adding the residual leaves every affine row's contrast unchanged."
+    },
+    "SpectralCertificates.ConditionalBoundary.categorical_terminal": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.02"
+      ],
+      "statement": "For finitely many nonnegative real probability rows, total squared norm equal to the number of rows forces each entry to be zero or one."
+    },
+    "SpectralCertificates.ConditionalBoundary.mixed_bound": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "For a finite real payoff matrix, stochastic row and column mixtures with the stated pure-column lower and pure-row upper bounds force the lower bound to be at most the upper bound."
+    },
+    "SpectralCertificates.ConditionalBoundary.centerCell_convex": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "Intersecting an attainable convex real center set with any collection of oriented linear test floors preserves convexity."
+    },
+    "SpectralCertificates.ConditionalBoundary.small_obstruction": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "An infeasible finite collection of center cells has an infeasible source subcollection of size at most one plus the real coordinate dimension."
+    },
+    "SpectralCertificates.ConditionalBoundary.simplex_lower": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "If a mass-one row satisfies every deterministic singleton error inequality, the output cardinality times one minus the error is at most one."
+    },
+    "SpectralCertificates.ConditionalBoundary.pin_centers_iff": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "For arbitrary sets, agreement on nonemptiness after every singleton-center intersection is equivalent to equality of the sets."
+    },
+    "SpectralCertificates.ConditionalBoundary.facet_pin": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "At the point (j,j²−1) the integer evaluation of the k-th tangent inequality succeeds exactly when k differs from j."
+    },
+    "SpectralCertificates.ConditionalBoundary.uniform_core": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "For a finite source family of nested convex cells in finite-dimensional real coordinates, one source subset of size at most dimension plus one preserves intersection nonemptiness simultaneously for every grade of an arbitrary linear order."
+    },
+    "SpectralCertificates.ConditionalBoundary.detector_core": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "For a nonempty convex attainable set in d real coordinates, one subset of at most d+1 of the named inequalities decides existence of a shared center at every real tolerance."
+    },
+    "SpectralCertificates.ConditionalBoundary.simultaneous_core": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "For finitely many ordered contracts on shared source indices, one subset preserves feasibility for every contract and every grade, of size at most the sum over contracts of their individual dimensions plus one each."
+    },
+    "SpectralCertificates.ConditionalBoundary.game_alternative": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "For each finite real payoff table with at least one output and each real tolerance, absence of a common stochastic column mixture meeting all row bounds is equivalent to a stochastic mixture of actual rows beating that tolerance on every pure column."
+    },
+    "SpectralCertificates.ConditionalBoundary.propagate": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.03"
+      ],
+      "statement": "A nonnegative mass-one prefix applied to two tails within uniform error e, followed by a specified scalar mismatch of at most d on the actual tail, gives error at most e+d."
+    },
+    "SpectralCertificates.ConditionalBoundary.integer_identity": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.01"
+      ],
+      "statement": "An integer divisibility witness for the response difference and a strict bound by the modulus in natural absolute value force equality of the two responses."
+    },
+    "SpectralCertificates.ConditionalBoundary.categorical_gram_iff": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.02"
+      ],
+      "statement": "For finite real columns whose prescribed first moments sum to the number of sites, a matrix is the encoding of a labeling iff it is entrywise nonnegative and its Gram matrix is diagonal with those first moments."
+    },
+    "SpectralCertificates.ConditionalBoundary.affine_frame_iff": {
+      "module": "ConditionalBoundary",
+      "contracts": [
+        "CB.02"
+      ],
+      "statement": "Given a feasible normal lift certified as a transpose multiple, a count row, and total count equal to the number of sites, a real matrix is a categorical solution of the affine equations iff its residual is in the kernel, its entries are nonnegative and its residual Gram equals the prescribed slack."
+    },
+    "SpectralCertificates.IntegralProbes.sufficient_observer_iff": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "On a promised subset of an additive group, equality of a candidate homomorphism implies equality of a required homomorphism exactly when every attained difference in the candidate kernel lies in the required kernel."
+    },
+    "SpectralCertificates.IntegralProbes.weights_exist": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "In every dimension there are natural coefficients satisfying the simultaneous prime-field congruences with lags zero and one reserved."
+    },
+    "SpectralCertificates.IntegralProbes.prime_block_end": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "In a prime field the factorial-weighted endpoint relation of a complete block forces the stated cancellation for every nonzero slope."
+    },
+    "SpectralCertificates.IntegralProbes.final_period": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "A nonzero first coordinate of a kernel column at index i for the zero-superdiagonal, nonzero-slope chart satisfies n ≤ i+p."
+    },
+    "SpectralCertificates.IntegralProbes.rank_all_primes": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "For good integer weights, every nonzero parameter tuple gives rank at least n minus one over every rational prime field, expressed as n ≤ rank+1."
+    },
+    "SpectralCertificates.IntegralProbes.code_entry": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "Each matrix entry of the four-parameter linear operator equals its explicit signed coefficient expression."
+    },
+    "SpectralCertificates.IntegralProbes.sensor_count": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "The number of nonpivot coordinates on a square of side n+2 is exactly (n+2)² minus four."
+    },
+    "SpectralCertificates.IntegralProbes.reading_map": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "Every commutative-ring homomorphism commutes with each coordinate reading of the square construction, including integer reduction."
+    },
+    "SpectralCertificates.IntegralProbes.reading_sub": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "Each signed coordinate reading of a difference of square matrices over a commutative ring is the difference of their readings."
+    },
+    "SpectralCertificates.IntegralProbes.zero_readings_iff": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "For good weights, all off-block readings vanish iff a field matrix is the code matrix reconstructed from its four specified pivot coordinates."
+    },
+    "SpectralCertificates.IntegralProbes.fixed_measurements": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.04",
+        "OC.07"
+      ],
+      "statement": "For every n, one natural coefficient list detects all nonzero rank-at-most-n matrices of side n+2 over every prime field using the stated coordinates."
+    },
+    "SpectralCertificates.IntegralProbes.separate_differences": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "One fixed set of square readings separates equality of two matrices whenever the rank of their difference is at most the stated threshold, simultaneously at all primes."
+    },
+    "SpectralCertificates.IntegralProbes.shift_pencil": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.05"
+      ],
+      "statement": "For a field and a nonzero pair of scalar coefficients, multiplying any nonzero polynomial by the associated linear polynomial gives a nonzero output."
+    },
+    "SpectralCertificates.IntegralProbes.patch_at_prime": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.05"
+      ],
+      "statement": "Given coprime patch coefficients, the specified local divisibility cover, two nonvanishing endpoint hypotheses and nonvanishing of the pencil away from the exceptional divisor, the chosen mixture is nonzero at the fixed prime and protected input."
+    },
+    "SpectralCertificates.IntegralProbes.two_points_local": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.05"
+      ],
+      "statement": "At each rational prime there is a scalar linear form nonzero on both primitive directions (1,0) and (2,5)."
+    },
+    "SpectralCertificates.IntegralProbes.two_points_obstruction": {
+      "module": "IntegralProbes",
+      "contracts": [
+        "CB.05"
+      ],
+      "statement": "For every integer scalar linear form, some rational prime kills its value at (1,0) or (2,5)."
+    },
+    "SpectralCertificates.PolynomialProbes.seed_separates": {
+      "module": "PolynomialProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "Over every field, an identically zero determinant of the two polynomial images of two constant four-vectors forces all their two-by-two minors to vanish."
+    },
+    "SpectralCertificates.PolynomialProbes.encoded_rank": {
+      "module": "PolynomialProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "For any width and any two polynomials over any field, a coefficient matrix encoding their four specified output polynomials has rank at least three when at least one input polynomial is nonzero."
+    },
+    "SpectralCertificates.PolynomialProbes.sensor_count": {
+      "module": "PolynomialProbes",
+      "contracts": [
+        "CB.04"
+      ],
+      "statement": "The number of coefficient readings at width n+2 on the four-column rectangle is exactly 2(n+2)+4."
+    },
+    "SpectralCertificates.PolynomialProbes.rectangle_detects": {
+      "module": "PolynomialProbes",
+      "contracts": [
+        "CB.04",
+        "OC.07"
+      ],
+      "statement": "Over every field and for every width n+2, vanishing of the specified 2(n+2)+4 readings on a four-column matrix of rank at most two implies the matrix is zero."
+    },
+    "SpectralCertificates.FiveRowProbes.triple_plucker": {
+      "module": "FiveRowProbes",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Over any field the signed complementary maximal minors of three five-vectors satisfy all five stated Plücker equations."
+    },
+    "SpectralCertificates.FiveRowProbes.pair_plucker": {
+      "module": "FiveRowProbes",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Over any field the maximal minors of two five-vectors satisfy all five stated Plücker equations."
+    },
+    "SpectralCertificates.FiveRowProbes.response_separates": {
+      "module": "FiveRowProbes",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "In every field the only ten-vector satisfying all five Plücker equations and having zero polynomial response is zero."
+    },
+    "SpectralCertificates.FiveRowProbes.seed_three": {
+      "module": "FiveRowProbes",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Over any field, a vanishing polynomial determinant of the three quadratic images forces all complementary triple minors of the three constant inputs to vanish."
+    },
+    "SpectralCertificates.FiveRowProbes.seed_two": {
+      "module": "FiveRowProbes",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Over any field, a vanishing polynomial determinant of the two cubic images forces all pair minors of the two constant inputs to vanish."
+    },
+    "SpectralCertificates.FrameTransfer.exists_kernel_frame": {
+      "module": "FrameTransfer",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "For every field matrix of rank at most k with at least s+k columns there exists an independent s-frame annihilated by the matrix."
+    },
+    "SpectralCertificates.FrameTransfer.row_zero_of_frame_annihilation": {
+      "module": "FrameTransfer",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Under the rank and dimension bounds, a polynomial row annihilating every preserved independent constant null frame must be zero."
+    },
+    "SpectralCertificates.FrameTransfer.encoded_row_zero": {
+      "module": "FrameTransfer",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "A shared weighted polynomial row identity with a constant matrix of rank at most k forces the input row to vanish when the seed preserves s-frames and the matrix has at least s+k columns."
+    },
+    "SpectralCertificates.FrameTransfer.rank_gt_of_encoded_row_ne_zero": {
+      "module": "FrameTransfer",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Under frame preservation and the shared row identity, a nonzero polynomial input forces the coefficient matrix to have rank greater than k."
+    },
+    "SpectralCertificates.FiveRowRank.cubic_preservesFrames": {
+      "module": "FiveRowRank",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "The displayed cubic two-by-five polynomial matrix preserves every independent constant two-frame over every field."
+    },
+    "SpectralCertificates.FiveRowRank.quadratic_preservesFrames": {
+      "module": "FiveRowRank",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "The displayed quadratic three-by-five polynomial matrix preserves every independent constant three-frame over every field."
+    },
+    "SpectralCertificates.FiveRowRank.quadratic_encoded_rank": {
+      "module": "FiveRowRank",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "At every width a matrix encoding a nonzero polynomial row under the quadratic seed through the specified shared weight identity has rank greater than two."
+    },
+    "SpectralCertificates.FiveRowRank.cubic_encoded_rank": {
+      "module": "FiveRowRank",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "At every width a matrix encoding a nonzero polynomial row under the cubic seed through the specified shared weight identity has rank greater than three."
+    },
+    "SpectralCertificates.QuinticResponse.response_X_iff_quintic": {
+      "module": "QuinticResponse",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Over any field a ten-vector satisfying all Plücker equations has polynomial response X for some such vector exactly when the given quintic has a root in the field."
+    },
+    "SpectralCertificates.QuinticResponse.pair_response_X_iff_quintic": {
+      "module": "QuinticResponse",
+      "contracts": [
+        "CB.06"
+      ],
+      "statement": "Over any field a pair of constant five-vectors realizes polynomial response X exactly when the given quintic has a root in the field."
     }
   }
 }

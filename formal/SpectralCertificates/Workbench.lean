@@ -66,3 +66,10 @@ import SpectralCertificates.TraceSearch
 import SpectralCertificates.ClearedWords
 import SpectralCertificates.GradedLayers
 import SpectralCertificates.PrimeChart
+import SpectralCertificates.ConditionalBoundary
+import SpectralCertificates.IntegralProbes
+import SpectralCertificates.PolynomialProbes
+import SpectralCertificates.FiveRowProbes
+import SpectralCertificates.FrameTransfer
+import SpectralCertificates.FiveRowRank
+import SpectralCertificates.QuinticResponse

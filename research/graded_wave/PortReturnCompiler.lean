@@ -1,0 +1,127 @@
+import Mathlib
+
+/-!
+# FI.02: source-tagged, direct prime-local port closure (abstract certificate)
+
+The executable producer constructs a finite basis of actual words over Z_(p).
+This file checks the *semantic implication*: a retained actual-word chart
+containing the seed and stable under each nominal generator is the entire
+infinite return orbit.  It then proves that projecting the chart through any
+port row C preserves every actual return.  The prime-local pivoting/SNF
+producer has a separately proved written specification and executable tests;
+its algorithmic correctness is not being assumed by these definitions.
+-/
+
+namespace SpectralCertificates.PortReturnCompiler
+
+variable {R d r α : Type*} [CommRing R] [Fintype d] [Fintype r]
+variable [DecidableEq d] [DecidableEq r]
+
+/-- Chronological product of the actual nominal operators. -/
+def word (A : α → Matrix d d R) (w : List α) : Matrix d d R :=
+  (w.map A).prod
+
+/-- The actual port matrix contributed by a nominal portPrefix. -/
+def portPrefix (A : α → Matrix d d R) (B : Matrix d r R)
+    (w : List α) : Matrix d r R := word A w * B
+
+/-- The actual port row contributed by a nominal suffix. -/
+def suffix (A : α → Matrix d d R) (C : Matrix r d R)
+    (w : List α) : Matrix r d R := C * word A w
+
+/-- Every source word, including the empty word. -/
+def fullPrefix (A : α → Matrix d d R) (B : Matrix d r R) :
+    Submodule R (Matrix d r R) :=
+  Submodule.span R (Set.range (portPrefix A B))
+
+/-- A concrete collection of source words, without synthetic matrix generators. -/
+def taggedPrefix (A : α → Matrix d d R) (B : Matrix d r R)
+    (tags : Set (List α)) : Submodule R (Matrix d r R) :=
+  Submodule.span R ((portPrefix A B) '' tags)
+
+private theorem prefix_cons (A : α → Matrix d d R) (B : Matrix d r R)
+    (a : α) (w : List α) :
+    portPrefix A B (a :: w) = A a * portPrefix A B w := by
+  simp only [portPrefix, word, List.map_cons, List.prod_cons]
+  rw [Matrix.mul_assoc]
+
+private theorem suffix_snoc (A : α → Matrix d d R) (C : Matrix r d R)
+    (w : List α) (a : α) :
+    suffix A C (w ++ [a]) = suffix A C w * A a := by
+  simp only [suffix, word, List.map_append, List.map_singleton,
+      List.prod_append, List.prod_singleton]
+  rw [Matrix.mul_assoc]
+
+/-- Every actual portPrefix belongs to every invariant module containing the seed. -/
+theorem prefix_mem_of_closed (A : α → Matrix d d R) (B : Matrix d r R)
+    (M : Submodule R (Matrix d r R)) (hB : B ∈ M)
+    (hstep : ∀ a X, X ∈ M → A a * X ∈ M)
+    (w : List α) : portPrefix A B w ∈ M := by
+  induction w with
+  | nil => simpa [portPrefix, word] using hB
+  | cons a w ih =>
+      rw [prefix_cons]
+      exact hstep a _ ih
+
+/-- The source-generated portPrefix is the least invariant module with seed B. -/
+theorem fullPrefix_le_of_closed (A : α → Matrix d d R) (B : Matrix d r R)
+    (M : Submodule R (Matrix d r R)) (hB : B ∈ M)
+    (hstep : ∀ a X, X ∈ M → A a * X ∈ M) :
+    fullPrefix A B ≤ M := by
+  apply Submodule.span_le.mpr
+  rintro X ⟨w, rfl⟩
+  exact prefix_mem_of_closed A B M hB hstep w
+
+/-- An actual-word chart cannot contain an invented port generator. -/
+theorem tagged_le_full (A : α → Matrix d d R) (B : Matrix d r R)
+    (tags : Set (List α)) : taggedPrefix A B tags ≤ fullPrefix A B := by
+  apply Submodule.span_le.mpr
+  rintro X ⟨w, hw, rfl⟩
+  exact Submodule.subset_span ⟨w, rfl⟩
+
+/-- Closure + provenance is a complete FI.02 portPrefix certificate. -/
+theorem prefix_complete (A : α → Matrix d d R) (B : Matrix d r R)
+    (tags : Set (List α)) (hB : B ∈ taggedPrefix A B tags)
+    (hclosed : ∀ a X, X ∈ taggedPrefix A B tags →
+      A a * X ∈ taggedPrefix A B tags) :
+    taggedPrefix A B tags = fullPrefix A B := by
+  apply le_antisymm
+  · exact tagged_le_full A B tags
+  · exact fullPrefix_le_of_closed A B _ hB hclosed
+
+/-- The two-sided error factorization uses the exact matrix C, not separate
+columns of C chosen independently. -/
+def projectedReturn (C : Matrix r d R) (M : Submodule R (Matrix d r R)) :
+    Submodule R (Matrix r r R) :=
+  (Submodule.span R {X : Matrix r r R | ∃ Y ∈ M, X = C * Y})
+
+/-- Every actual return is in the projected complete port module. -/
+theorem actual_return_mem (A : α → Matrix d d R) (B : Matrix d r R)
+    (C : Matrix r d R) (w : List α) :
+    C * portPrefix A B w ∈ projectedReturn C (fullPrefix A B) := by
+  apply Submodule.subset_span
+  exact ⟨portPrefix A B w, Submodule.subset_span ⟨w, rfl⟩, rfl⟩
+
+/-- After source acquisition, ALL future return observations can be answered
+from the retained chart, for each changed C without recomputing the portPrefix. -/
+theorem projected_return_complete (A : α → Matrix d d R) (B : Matrix d r R)
+    (C : Matrix r d R) (tags : Set (List α))
+    (hB : B ∈ taggedPrefix A B tags)
+    (hclosed : ∀ a X, X ∈ taggedPrefix A B tags →
+      A a * X ∈ taggedPrefix A B tags) :
+    projectedReturn C (taggedPrefix A B tags) =
+      projectedReturn C (fullPrefix A B) := by
+  rw [prefix_complete A B tags hB hclosed]
+
+/-- In a model where an old seed is generated by actual words, an explicit
+excluded return proves that a proposed submodule is not sufficient. -/
+theorem missing_return_breaker (A : α → Matrix d d R) (B : Matrix d r R)
+    (C : Matrix r d R) (M : Submodule R (Matrix r r R))
+    (w : List α) (hw : C * portPrefix A B w ∉ M) :
+    projectedReturn C (fullPrefix A B) ≠ M := by
+  intro h
+  apply hw
+  rw [← h]
+  exact actual_return_mem A B C w
+
+end SpectralCertificates.PortReturnCompiler

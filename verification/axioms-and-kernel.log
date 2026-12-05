@@ -7296,7 +7296,293 @@ SpectralCertificates.PrimeChart.attaining_descent {s d : ℕ} (A : Fin s → Spe
 SpectralCertificates.PrimeChart.free_nilpotent_direction (p : ℕ) [Fact (Nat.Prime p)] (q : Fin 2 → ℝ) :
   SpectralCertificates.CriticalRate.VectorAdmitted (fun i => if i = 0 then 1 else 0) p q ↔ q 0 ≤ 0
 'SpectralCertificates.PrimeChart.free_nilpotent_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kernel replay passed for 4768 project declarations over the pinned Mathlib.
+SpectralCertificates.ConditionalBoundary.pin_apply_left.{u_1, u_3, u_6, u_7} {R : Type u_1} {J : Type u_3}
+  {B : Type u_6} {C : Type u_7} [Semiring R] [Fintype B] [DecidableEq B] (t : J → B) (L : Matrix B C R) (j : J)
+  (c : C) : (SpectralCertificates.ConditionalBoundary.pin R t * L) j c = L (t j) c
+'SpectralCertificates.ConditionalBoundary.pin_apply_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.class_sum.{u_1, u_2, u_3, u_6} {R : Type u_1} {I : Type u_2} {J : Type u_3}
+  {B : Type u_6} [Semiring R] [Fintype J] [DecidableEq B] (M : Matrix I J R) (t : J → B) (i : I) (b : B) :
+  (M * SpectralCertificates.ConditionalBoundary.pin R t) i b = ∑ j, if t j = b then M i j else 0
+'SpectralCertificates.ConditionalBoundary.class_sum' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ConditionalBoundary.glue.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1} {I : Type u_2}
+  {J : Type u_3} {K : Type u_4} {A : Type u_5} {B : Type u_6} {C : Type u_7} [Semiring R] [Fintype J] [Fintype K]
+  [Fintype A] [Fintype B] [Fintype C] [DecidableEq A] [DecidableEq B] [DecidableEq C] (s : I → A) (t : J → B)
+  (u : K → C) (M : Matrix I J R) (N : Matrix J K R) (L : Matrix A B R) (V : Matrix B C R)
+  (hM : M * SpectralCertificates.ConditionalBoundary.pin R t = SpectralCertificates.ConditionalBoundary.pin R s * L)
+  (hN : N * SpectralCertificates.ConditionalBoundary.pin R u = SpectralCertificates.ConditionalBoundary.pin R t * V) :
+  M * N * SpectralCertificates.ConditionalBoundary.pin R u = SpectralCertificates.ConditionalBoundary.pin R s * (L * V)
+'SpectralCertificates.ConditionalBoundary.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.unique_response_iff.{u_1, u_2, u_3, u_5, u_6} {R : Type u_1} {I : Type u_2}
+  {J : Type u_3} {A : Type u_5} {B : Type u_6} [Semiring R] [Fintype J] [Fintype A] [DecidableEq A] [DecidableEq B]
+  (s : I → A) (t : J → B) (M : Matrix I J R) (hs : Function.Surjective s) :
+  (∃! L, M * SpectralCertificates.ConditionalBoundary.pin R t = SpectralCertificates.ConditionalBoundary.pin R s * L) ↔
+    ∀ (i j : I),
+      s i = s j →
+        ∀ (b : B),
+          (M * SpectralCertificates.ConditionalBoundary.pin R t) i b =
+            (M * SpectralCertificates.ConditionalBoundary.pin R t) j b
+'SpectralCertificates.ConditionalBoundary.unique_response_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ConditionalBoundary.response_factor.{u_2, u_5, u_8} {I : Type u_2} {A : Type u_5} {D : Type u_8}
+  (row : I → D) (s : I → A) (hs : Function.Surjective s) (stable : ∀ (i j : I), s i = s j → row i = row j) :
+  ∃! f, (∀ (i : I), ↑(f (s i)) = row i) ∧ Function.Surjective f
+'SpectralCertificates.ConditionalBoundary.response_factor' depends on axioms: [Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.zero_budget.{u_2} {I : Type u_2} [Fintype I] (e : I → ℝ)
+  (he : ∀ (i : I), 0 ≤ e i) : ∑ i, e i = 0 ↔ ∀ (i : I), e i = 0
+'SpectralCertificates.ConditionalBoundary.zero_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.gram_budget.{u_2, u_3} {I : Type u_2} {J : Type u_3} [Fintype I]
+  (a H : Matrix I J ℝ) (G : Matrix J J ℝ) (orth : a.transpose * H = 0) (total : (a + H).transpose * (a + H) = G) :
+  H.transpose * H = G - a.transpose * a
+'SpectralCertificates.ConditionalBoundary.gram_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.zero_signature.{u_2, u_3} {I : Type u_2} {J : Type u_3} [Fintype I] [Fintype J]
+  (a H : Matrix I J ℝ) (v : J → ℝ) (zero : v ⬝ᵥ (H.transpose * H).mulVec v = 0) : (a + H).mulVec v = a.mulVec v
+'SpectralCertificates.ConditionalBoundary.zero_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.categorical_terminal.{u_2, u_3} {I : Type u_2} {J : Type u_3} [Fintype I]
+  [Fintype J] (X : Matrix I J ℝ) (pos : ∀ (i : I) (j : J), 0 ≤ X i j) (rows : ∀ (i : I), ∑ j, X i j = 1)
+  (energy : ∑ i, ∑ j, X i j ^ 2 = ↑(Fintype.card I)) (i : I) (j : J) : X i j = 0 ∨ X i j = 1
+'SpectralCertificates.ConditionalBoundary.categorical_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ConditionalBoundary.categorical_gram_iff.{u_2, u_3} {I : Type u_2} {J : Type u_3} [Fintype I]
+  [Fintype J] [DecidableEq J] (X : Matrix I J ℝ) (c : J → ℝ) (count : ∀ (j : J), ∑ i, X i j = c j)
+  (total : ∑ j, c j = ↑(Fintype.card I)) :
+  (∃ lab, X = SpectralCertificates.ConditionalBoundary.pin ℝ lab) ↔
+    (∀ (i : I) (j : J), 0 ≤ X i j) ∧ X.transpose * X = Matrix.diagonal c
+'SpectralCertificates.ConditionalBoundary.categorical_gram_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.ConditionalBoundary.affine_frame_iff.{u_2, u_3, u_4} {I : Type u_2} {J : Type u_3} {K : Type u_4}
+  [Fintype I] [Fintype J] [DecidableEq J] [Fintype K] (F : Matrix K I ℝ) (T W : Matrix K J ℝ) (a X : Matrix I J ℝ)
+  (c : J → ℝ) (k : K) (normal : a = F.transpose * W) (lift : F * a = T) (ones : ∀ (i : I), F k i = 1)
+  (counts : ∀ (j : J), T k j = c j) (total : ∑ j, c j = ↑(Fintype.card I)) :
+  (F * X = T ∧ ∃ lab, X = SpectralCertificates.ConditionalBoundary.pin ℝ lab) ↔
+    F * (X - a) = 0 ∧ (∀ (i : I) (j : J), 0 ≤ X i j) ∧ (X - a).transpose * (X - a) = Matrix.diagonal c - a.transpose * a
+'SpectralCertificates.ConditionalBoundary.affine_frame_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.mixed_bound.{u_2, u_6} {I : Type u_2} {B : Type u_6} [Fintype I] [Fintype B]
+  (G : I → B → ℝ) (w : I → ℝ) (q : B → ℝ) (hw : ∀ (i : I), 0 ≤ w i) (sw : ∑ i, w i = 1) (hq : ∀ (b : B), 0 ≤ q b)
+  (sq : ∑ b, q b = 1) (lo hi : ℝ) (cols : ∀ (b : B), lo ≤ ∑ i, w i * G i b) (rows : ∀ (i : I), ∑ b, q b * G i b ≤ hi) :
+  lo ≤ hi
+'SpectralCertificates.ConditionalBoundary.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.centerCell_convex.{u_8, u_9} {D : Type u_8} {E : Type u_9} [AddCommGroup E]
+  [Module ℝ E] {P : Set E} (hP : Convex ℝ P) (test : D → E →ₗ[ℝ] ℝ) (floor : D → ℝ) :
+  Convex ℝ (SpectralCertificates.ConditionalBoundary.centerCell P test floor)
+'SpectralCertificates.ConditionalBoundary.centerCell_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.small_obstruction.{u_2, u_8, u_9} {I : Type u_2} {D : Type u_8} {E : Type u_9}
+  [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {P : Set E} (hP : Convex ℝ P) (test : D → E →ₗ[ℝ] ℝ)
+  (floor : I → D → ℝ) (U : Finset I)
+  (bad : ¬(⋂ i ∈ U, SpectralCertificates.ConditionalBoundary.centerCell P test (floor i)).Nonempty) :
+  ∃ V ⊆ U,
+    V.card ≤ Module.finrank ℝ E + 1 ∧
+      ¬(⋂ i ∈ V, SpectralCertificates.ConditionalBoundary.centerCell P test (floor i)).Nonempty
+'SpectralCertificates.ConditionalBoundary.small_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.simplex_lower.{u_6} {B : Type u_6} [Fintype B] (q : B → ℝ)
+  (mass : ∑ b, q b = 1) (err : ℝ) (pinned : ∀ (b : B), 1 - q b ≤ err) : ↑(Fintype.card B) * (1 - err) ≤ 1
+'SpectralCertificates.ConditionalBoundary.simplex_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.pin_centers_iff.{u_9} {E : Type u_9} (S T : Set E) :
+  (∀ (z : E), (S ∩ {z}).Nonempty ↔ (T ∩ {z}).Nonempty) ↔ S = T
+'SpectralCertificates.ConditionalBoundary.pin_centers_iff' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.ConditionalBoundary.facet_pin (j k : ℤ) : 2 * k * j - k ^ 2 ≤ j ^ 2 - 1 ↔ k ≠ j
+'SpectralCertificates.ConditionalBoundary.facet_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.uniform_core.{u_2, u_9, u_10} {I : Type u_2} {E : Type u_9} {G : Type u_10}
+  [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] [LinearOrder G] (U : Finset I) (cell : I → G → Set E)
+  (conv : ∀ (i : I) (g : G), Convex ℝ (cell i g)) (grow : ∀ (i : I), Monotone (cell i)) :
+  ∃ V ⊆ U, V.card ≤ Module.finrank ℝ E + 1 ∧ ∀ (g : G), (⋂ i ∈ U, cell i g).Nonempty ↔ (⋂ i ∈ V, cell i g).Nonempty
+'SpectralCertificates.ConditionalBoundary.uniform_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.detector_core.{u_2, u_9} {I : Type u_2} {E : Type u_9} [AddCommGroup E]
+  [Module ℝ E] [FiniteDimensional ℝ E] {P : Set E} (hP : Convex ℝ P) (actual : P.Nonempty) (U : Finset I)
+  (test : I → E →ₗ[ℝ] ℝ) (target : I → ℝ) :
+  ∃ V ⊆ U,
+    V.card ≤ Module.finrank ℝ E + 1 ∧
+      ∀ (e : ℝ), (∃ z ∈ P, ∀ i ∈ U, target i - (test i) z ≤ e) ↔ ∃ z ∈ P, ∀ i ∈ V, target i - (test i) z ≤ e
+'SpectralCertificates.ConditionalBoundary.detector_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.simultaneous_core.{u_2, u_9, u_10, u_11} {I : Type u_2} {H : Type u_9}
+  [Fintype H] {E : H → Type u_10} {G : H → Type u_11} [(h : H) → AddCommGroup (E h)] [(h : H) → Module ℝ (E h)]
+  [∀ (h : H), FiniteDimensional ℝ (E h)] [(h : H) → LinearOrder (G h)] (U : Finset I)
+  (cell : (h : H) → I → G h → Set (E h)) (conv : ∀ (h : H) (i : I) (g : G h), Convex ℝ (cell h i g))
+  (grow : ∀ (h : H) (i : I), Monotone (cell h i)) :
+  ∃ V ⊆ U,
+    V.card ≤ ∑ h, (Module.finrank ℝ (E h) + 1) ∧
+      ∀ (h : H) (g : G h), (⋂ i ∈ U, cell h i g).Nonempty ↔ (⋂ i ∈ V, cell h i g).Nonempty
+'SpectralCertificates.ConditionalBoundary.simultaneous_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.game_alternative.{u_2, u_6} {I : Type u_2} {B : Type u_6} [Fintype I]
+  [Fintype B] [Nonempty B] (G : I → B → ℝ) (e : ℝ) :
+  (¬∃ q ∈ stdSimplex ℝ B, ∀ (i : I), ∑ b, q b * G i b ≤ e) ↔ ∃ w ∈ stdSimplex ℝ I, ∀ (b : B), e < ∑ i, w i * G i b
+'SpectralCertificates.ConditionalBoundary.game_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.propagate.{u_2} {I : Type u_2} [Fintype I] (p x y : I → ℝ) (e d z : ℝ)
+  (pos : ∀ (i : I), 0 ≤ p i) (mass : ∑ i, p i = 1) (tail : ∀ (i : I), |x i - y i| ≤ e)
+  (step : |∑ i, p i * y i - z| ≤ d) : |∑ i, p i * x i - z| ≤ e + d
+'SpectralCertificates.ConditionalBoundary.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.ConditionalBoundary.integer_identity (x y m : ℤ) (multiple : m ∣ x - y)
+  (size : (x - y).natAbs < m.natAbs) : x = y
+'SpectralCertificates.ConditionalBoundary.integer_identity' depends on axioms: [propext]
+SpectralCertificates.IntegralProbes.sufficient_observer_iff.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {C : Type u_3}
+  [AddGroup A] [AddGroup B] [AddGroup C] (candidate : A →+ B) (required : A →+ C) (S : Set A) :
+  (∀ x ∈ S, ∀ y ∈ S, candidate x = candidate y → required x = required y) ↔
+    ∀ (d : A), (∃ x ∈ S, ∃ y ∈ S, x - y = d) → d ∈ candidate.ker → d ∈ required.ker
+'SpectralCertificates.IntegralProbes.sufficient_observer_iff' depends on axioms: [propext]
+SpectralCertificates.IntegralProbes.weights_exist (n : ℕ) : ∃ c, SpectralCertificates.IntegralProbes.GoodWeights n c
+'SpectralCertificates.IntegralProbes.weights_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.IntegralProbes.prime_block_end (p : ℕ) [Fact (Nat.Prime p)] (t v x y : ZMod p) (hv : v ≠ 0)
+  (h : ↑(p - 1).factorial * v ^ (p - 1) * y = (-t) ^ (p - 1) * x) : t * y + (t + v) * x = v * x
+'SpectralCertificates.IntegralProbes.prime_block_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.IntegralProbes.final_period {n : ℕ} {c : ℕ → ℕ}
+  (hc : SpectralCertificates.IntegralProbes.GoodWeights n c) {p : ℕ} [Fact (Nat.Prime p)] {u v t : ZMod p} (hv : v ≠ 0)
+  {x : Fin n → ZMod p} (hx : (SpectralCertificates.IntegralProbes.op n c 0 u v t) x = 0) {i : ℕ} (hi : i < n)
+  (xi : (SpectralCertificates.IntegralProbes.atIndex n i) x ≠ 0)
+  (before : ∀ j < i, (SpectralCertificates.IntegralProbes.atIndex n j) x = 0) : n ≤ i + p
+'SpectralCertificates.IntegralProbes.final_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.IntegralProbes.rank_all_primes {n : ℕ} {c : ℕ → ℕ}
+  (hc : SpectralCertificates.IntegralProbes.GoodWeights n c) (p : ℕ) [Fact (Nat.Prime p)] (s u v t : ZMod p)
+  (nz : s ≠ 0 ∨ u ≠ 0 ∨ v ≠ 0 ∨ t ≠ 0) : n ≤ (SpectralCertificates.IntegralProbes.code n c s u v t).rank + 1
+'SpectralCertificates.IntegralProbes.rank_all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.IntegralProbes.code_entry.{u_1} {F : Type u_1} [Field F] {n : ℕ} (c : ℕ → ℕ) (s u v t : F)
+  (i j : Fin n) :
+  SpectralCertificates.IntegralProbes.code n c s u v t i j = SpectralCertificates.IntegralProbes.entry c s u v t ↑i ↑j
+'SpectralCertificates.IntegralProbes.code_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.IntegralProbes.sensor_count (n : ℕ) :
+  (SpectralCertificates.IntegralProbes.sensors n).card = (n + 2) ^ 2 - 4
+'SpectralCertificates.IntegralProbes.sensor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.IntegralProbes.reading_map.{u_2, u_3} {R : Type u_2} {S : Type u_3} [CommRing R] [CommRing S]
+  (φ : R →+* S) (n : ℕ) (c : ℕ → ℕ) (X : Matrix (Fin (n + 2)) (Fin (n + 2)) R) (z : Fin (n + 2) × Fin (n + 2)) :
+  φ (SpectralCertificates.IntegralProbes.reading n c X z) = SpectralCertificates.IntegralProbes.reading n c (X.map ⇑φ) z
+'SpectralCertificates.IntegralProbes.reading_map' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.IntegralProbes.reading_sub.{u_2} {R : Type u_2} [CommRing R] (n : ℕ) (c : ℕ → ℕ)
+  (X Y : Matrix (Fin (n + 2)) (Fin (n + 2)) R) (z : Fin (n + 2) × Fin (n + 2)) :
+  SpectralCertificates.IntegralProbes.reading n c (X - Y) z =
+    SpectralCertificates.IntegralProbes.reading n c X z - SpectralCertificates.IntegralProbes.reading n c Y z
+'SpectralCertificates.IntegralProbes.reading_sub' depends on axioms: [propext, Quot.sound]
+SpectralCertificates.IntegralProbes.zero_readings_iff.{u_1} {F : Type u_1} [Field F] {n : ℕ} (c : ℕ → ℕ)
+  (hc : SpectralCertificates.IntegralProbes.GoodWeights (n + 2) c) (X : Matrix (Fin (n + 2)) (Fin (n + 2)) F) :
+  (∀ z ∈ SpectralCertificates.IntegralProbes.sensors n, SpectralCertificates.IntegralProbes.reading n c X z = 0) ↔
+    X = SpectralCertificates.IntegralProbes.code (n + 2) c (X 0 1) (X 0 0) (X 1 1 - X 0 0) (X 1 0)
+'SpectralCertificates.IntegralProbes.zero_readings_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.IntegralProbes.fixed_measurements (n : ℕ) :
+  ∃ c,
+    SpectralCertificates.IntegralProbes.GoodWeights (n + 2) c ∧
+      ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (X : Matrix (Fin (n + 2)) (Fin (n + 2)) (ZMod p)),
+        X.rank ≤ n →
+          (∀ z ∈ SpectralCertificates.IntegralProbes.sensors n,
+              SpectralCertificates.IntegralProbes.reading n c X z = 0) →
+            X = 0
+'SpectralCertificates.IntegralProbes.fixed_measurements' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.IntegralProbes.separate_differences (n : ℕ) :
+  ∃ c,
+    ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (X Y : Matrix (Fin (n + 2)) (Fin (n + 2)) (ZMod p)),
+      (X - Y).rank ≤ n →
+        ((∀ z ∈ SpectralCertificates.IntegralProbes.sensors n,
+            SpectralCertificates.IntegralProbes.reading n c X z = SpectralCertificates.IntegralProbes.reading n c Y z) ↔
+          X = Y)
+'SpectralCertificates.IntegralProbes.separate_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.IntegralProbes.shift_pencil.{u_1} {F : Type u_1} [Field F] (u v : F) (huv : u ≠ 0 ∨ v ≠ 0)
+  (P : Polynomial F) (hP : P ≠ 0) : (Polynomial.C u + Polynomial.C v * Polynomial.X) * P ≠ 0
+'SpectralCertificates.IntegralProbes.shift_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.IntegralProbes.patch_at_prime.{u_2} {p D b B : ℕ} [Fact (Nat.Prime p)] (cop : D.Coprime b)
+  (strip : p ∣ B → ¬p ∣ D → p ∣ b) {ι : Type u_2} (A H : ι → ZMod p) (left : ¬p ∣ D → A ≠ 0) (right : p ∣ D → H ≠ 0)
+  (whole : ¬p ∣ B → ∀ (u v : ZMod p), u ≠ 0 ∨ v ≠ 0 → u • A + v • H ≠ 0) : ↑D • A + ↑b • H ≠ 0
+'SpectralCertificates.IntegralProbes.patch_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.IntegralProbes.two_points_local (p : ℕ) [Fact (Nat.Prime p)] : ∃ a b, a ≠ 0 ∧ 2 * a + 5 * b ≠ 0
+'SpectralCertificates.IntegralProbes.two_points_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.IntegralProbes.two_points_obstruction (a b : ℤ) :
+  ∃ p, Nat.Prime p ∧ (↑a = 0 ∨ ↑(2 * a + 5 * b) = 0)
+'SpectralCertificates.IntegralProbes.two_points_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PolynomialProbes.seed_separates.{u_1} {F : Type u_1} [Field F] (x y : Fin 4 → F)
+  (h :
+    SpectralCertificates.PolynomialProbes.top x * SpectralCertificates.PolynomialProbes.bottom y -
+        SpectralCertificates.PolynomialProbes.bottom x * SpectralCertificates.PolynomialProbes.top y =
+      0)
+  (i j : Fin 4) : SpectralCertificates.PolynomialProbes.wedge x y i j = 0
+'SpectralCertificates.PolynomialProbes.seed_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PolynomialProbes.encoded_rank.{u_1} {F : Type u_1} [Field F] {b : ℕ} {M : Matrix (Fin b) (Fin 4) F}
+  {P Q : Polynomial F} (h : SpectralCertificates.PolynomialProbes.Encodes M P Q) (nz : P ≠ 0 ∨ Q ≠ 0) : 3 ≤ M.rank
+'SpectralCertificates.PolynomialProbes.encoded_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PolynomialProbes.sensor_count (n : ℕ) :
+  Fintype.card (SpectralCertificates.PolynomialProbes.Sensor n) = 2 * (n + 2) + 4
+'SpectralCertificates.PolynomialProbes.sensor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.PolynomialProbes.rectangle_detects.{u_1} {F : Type u_1} [Field F] {n : ℕ}
+  (M : Matrix (Fin (n + 2)) (Fin 4) F) (hr : M.rank ≤ 2)
+  (h : ∀ (s : SpectralCertificates.PolynomialProbes.Sensor n), SpectralCertificates.PolynomialProbes.reading M s = 0) :
+  M = 0
+'SpectralCertificates.PolynomialProbes.rectangle_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiveRowProbes.triple_plucker.{u_1} {F : Type u_1} [Field F] (x y z : Fin 5 → F) :
+  SpectralCertificates.FiveRowProbes.Plucker (SpectralCertificates.FiveRowProbes.triple x y z)
+'SpectralCertificates.FiveRowProbes.triple_plucker' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiveRowProbes.pair_plucker.{u_1} {F : Type u_1} [Field F] (x y : Fin 5 → F) :
+  SpectralCertificates.FiveRowProbes.Plucker (SpectralCertificates.FiveRowProbes.pair x y)
+'SpectralCertificates.FiveRowProbes.pair_plucker' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiveRowProbes.response_separates.{u_1} {F : Type u_1} [Field F] {w : Fin 10 → F}
+  (p : SpectralCertificates.FiveRowProbes.Plucker w) (h : SpectralCertificates.FiveRowProbes.response w = 0) : w = 0
+'SpectralCertificates.FiveRowProbes.response_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiveRowProbes.seed_three.{u_1} {F : Type u_1} [Field F] (x y z : Fin 5 → F)
+  (h :
+    SpectralCertificates.FiveRowProbes.det3 (SpectralCertificates.FiveRowProbes.top x)
+        (SpectralCertificates.FiveRowProbes.top y) (SpectralCertificates.FiveRowProbes.top z)
+        (SpectralCertificates.FiveRowProbes.middle x) (SpectralCertificates.FiveRowProbes.middle y)
+        (SpectralCertificates.FiveRowProbes.middle z) (SpectralCertificates.FiveRowProbes.bottom x)
+        (SpectralCertificates.FiveRowProbes.bottom y) (SpectralCertificates.FiveRowProbes.bottom z) =
+      0) :
+  SpectralCertificates.FiveRowProbes.triple x y z = 0
+'SpectralCertificates.FiveRowProbes.seed_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiveRowProbes.seed_two.{u_1} {F : Type u_1} [Field F] (x y : Fin 5 → F)
+  (h :
+    SpectralCertificates.FiveRowProbes.dualTop x * SpectralCertificates.FiveRowProbes.dualBottom y -
+        SpectralCertificates.FiveRowProbes.dualTop y * SpectralCertificates.FiveRowProbes.dualBottom x =
+      0) :
+  SpectralCertificates.FiveRowProbes.pair x y = 0
+'SpectralCertificates.FiveRowProbes.seed_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FrameTransfer.exists_kernel_frame.{u_1} {F : Type u_1} [Field F] {a b s k : ℕ}
+  (N : Matrix (Fin b) (Fin a) F) (ha : s + k ≤ a) (hr : N.rank ≤ k) : ∃ V, LinearIndependent F V.col ∧ N * V = 0
+'SpectralCertificates.FrameTransfer.exists_kernel_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FrameTransfer.row_zero_of_frame_annihilation.{u_1} {F : Type u_1} [Field F] {a b s k : ℕ}
+  (N : Matrix (Fin b) (Fin a) F) (S : Matrix (Fin s) (Fin a) (Polynomial F)) (U : Fin s → Polynomial F) (ha : s + k ≤ a)
+  (hr : N.rank ≤ k) (hs : SpectralCertificates.FrameTransfer.PreservesFrames S)
+  (hann :
+    ∀ (V : Matrix (Fin a) (Fin s) F),
+      LinearIndependent F V.col → N * V = 0 → Matrix.vecMul U (S * V.map ⇑Polynomial.C) = 0) :
+  U = 0
+'SpectralCertificates.FrameTransfer.row_zero_of_frame_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.FrameTransfer.encoded_row_zero.{u_1} {F : Type u_1} [Field F] {a b s k : ℕ}
+  (N : Matrix (Fin b) (Fin a) F) (S : Matrix (Fin s) (Fin a) (Polynomial F)) (U : Fin s → Polynomial F)
+  (weights : Fin b → Polynomial F) (ha : s + k ≤ a) (hr : N.rank ≤ k)
+  (hs : SpectralCertificates.FrameTransfer.PreservesFrames S)
+  (encode : Matrix.vecMul U S = Matrix.vecMul weights (N.map ⇑Polynomial.C)) : U = 0
+'SpectralCertificates.FrameTransfer.encoded_row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FrameTransfer.rank_gt_of_encoded_row_ne_zero.{u_1} {F : Type u_1} [Field F] {a b s k : ℕ}
+  (N : Matrix (Fin b) (Fin a) F) (S : Matrix (Fin s) (Fin a) (Polynomial F)) (U : Fin s → Polynomial F)
+  (weights : Fin b → Polynomial F) (ha : s + k ≤ a) (hs : SpectralCertificates.FrameTransfer.PreservesFrames S)
+  (encode : Matrix.vecMul U S = Matrix.vecMul weights (N.map ⇑Polynomial.C)) (hu : U ≠ 0) : k < N.rank
+'SpectralCertificates.FrameTransfer.rank_gt_of_encoded_row_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SpectralCertificates.FiveRowRank.cubic_preservesFrames.{u_1} {F : Type u_1} [Field F] :
+  SpectralCertificates.FrameTransfer.PreservesFrames SpectralCertificates.FiveRowRank.cubic
+'SpectralCertificates.FiveRowRank.cubic_preservesFrames' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiveRowRank.quadratic_preservesFrames.{u_1} {F : Type u_1} [Field F] :
+  SpectralCertificates.FrameTransfer.PreservesFrames SpectralCertificates.FiveRowRank.quadratic
+'SpectralCertificates.FiveRowRank.quadratic_preservesFrames' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiveRowRank.quadratic_encoded_rank.{u_1} {F : Type u_1} [Field F] {b : ℕ}
+  (N : Matrix (Fin b) (Fin 5) F) (U : Fin 3 → Polynomial F) (weights : Fin b → Polynomial F) (hu : U ≠ 0)
+  (encode : Matrix.vecMul U SpectralCertificates.FiveRowRank.quadratic = Matrix.vecMul weights (N.map ⇑Polynomial.C)) :
+  2 < N.rank
+'SpectralCertificates.FiveRowRank.quadratic_encoded_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.FiveRowRank.cubic_encoded_rank.{u_1} {F : Type u_1} [Field F] {b : ℕ}
+  (N : Matrix (Fin b) (Fin 5) F) (U : Fin 2 → Polynomial F) (weights : Fin b → Polynomial F) (hu : U ≠ 0)
+  (encode : Matrix.vecMul U SpectralCertificates.FiveRowRank.cubic = Matrix.vecMul weights (N.map ⇑Polynomial.C)) :
+  3 < N.rank
+'SpectralCertificates.FiveRowRank.cubic_encoded_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.QuinticResponse.response_X_iff_quintic.{u_1} {F : Type u_1} [Field F] :
+  (∃ w, SpectralCertificates.FiveRowProbes.Plucker w ∧ SpectralCertificates.FiveRowProbes.response w = Polynomial.X) ↔
+    ∃ z, SpectralCertificates.QuinticResponse.quintic z = 0
+'SpectralCertificates.QuinticResponse.response_X_iff_quintic' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpectralCertificates.QuinticResponse.pair_response_X_iff_quintic.{u_1} {F : Type u_1} [Field F] :
+  (∃ a b, SpectralCertificates.FiveRowProbes.response (SpectralCertificates.FiveRowProbes.pair a b) = Polynomial.X) ↔
+    ∃ z, SpectralCertificates.QuinticResponse.quintic z = 0
+'SpectralCertificates.QuinticResponse.pair_response_X_iff_quintic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel replay passed for 5021 project declarations over the pinned Mathlib.
 project-deps SpectralCertificates.BoundedOrbitLattice.termO._@.SpectralCertificates.BoundedOrbitLattice._hyg.51 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.1971 []
 project-deps SpectralCertificates.CriticalRate.termO._@.SpectralCertificates.CriticalRate._hyg.2861 []
@@ -7936,6 +8222,7 @@ project-deps SpectralCertificates.separates []
 project-deps SpectralCertificates.span_invariant []
 project-deps SpectralCertificates.threshold_conserved []
 project-deps SpectralCertificates.uniform_threshold []
+project-deps Matrix.col.eq_1 []
 project-deps Matrix.traceLinearMap.eq_1 []
 project-deps SpectralCertificates.BlockLattice.Block []
 project-deps SpectralCertificates.BlockLattice.inside [SpectralCertificates.BlockLattice.lattice,
@@ -9097,6 +9384,42 @@ project-deps SpectralCertificates.Compression.spanProduct_span [SpectralCertific
  SpectralCertificates.Compression.spanProduct_eq_map₂]
 project-deps SpectralCertificates.Compression.spanProduct_square [SpectralCertificates.Compression.spanProduct]
 project-deps SpectralCertificates.Compression.wordReturn [SpectralCertificates.Compression.wordReturn.match_1]
+project-deps SpectralCertificates.ConditionalBoundary.affine_frame_iff [SpectralCertificates.ConditionalBoundary.categorical_gram_iff,
+ SpectralCertificates.ConditionalBoundary.gram_budget,
+ SpectralCertificates.ConditionalBoundary.pin]
+project-deps SpectralCertificates.ConditionalBoundary.categorical_gram_iff [SpectralCertificates.ConditionalBoundary.categorical_terminal,
+ SpectralCertificates.ConditionalBoundary.pin,
+ SpectralCertificates.ConditionalBoundary.zero_budget,
+ SpectralCertificates.ConditionalBoundary.categorical_gram_iff._proof_1]
+project-deps SpectralCertificates.ConditionalBoundary.categorical_terminal [SpectralCertificates.ConditionalBoundary.zero_budget]
+project-deps SpectralCertificates.ConditionalBoundary.centerCell []
+project-deps SpectralCertificates.ConditionalBoundary.centerCell_convex [SpectralCertificates.ConditionalBoundary.centerCell]
+project-deps SpectralCertificates.ConditionalBoundary.class_sum [SpectralCertificates.ConditionalBoundary.pin]
+project-deps SpectralCertificates.ConditionalBoundary.detector_core [SpectralCertificates.ConditionalBoundary.centerCell,
+ SpectralCertificates.ConditionalBoundary.centerCell_convex,
+ SpectralCertificates.ConditionalBoundary.uniform_core]
+project-deps SpectralCertificates.ConditionalBoundary.facet_pin [SpectralCertificates.ConditionalBoundary.facet_pin._proof_1]
+project-deps SpectralCertificates.ConditionalBoundary.game_alternative [SpectralCertificates.ConditionalBoundary.mixed_bound,
+ SpectralCertificates.ConditionalBoundary.zero_budget,
+ SpectralCertificates.ConditionalBoundary.game_alternative._proof_1]
+project-deps SpectralCertificates.ConditionalBoundary.glue [SpectralCertificates.ConditionalBoundary.pin]
+project-deps SpectralCertificates.ConditionalBoundary.gram_budget []
+project-deps SpectralCertificates.ConditionalBoundary.integer_identity []
+project-deps SpectralCertificates.ConditionalBoundary.mixed_bound []
+project-deps SpectralCertificates.ConditionalBoundary.pin []
+project-deps SpectralCertificates.ConditionalBoundary.pin_apply_left [SpectralCertificates.ConditionalBoundary.pin]
+project-deps SpectralCertificates.ConditionalBoundary.pin_centers_iff [SpectralCertificates.ConditionalBoundary.pin_centers_iff._proof_1]
+project-deps SpectralCertificates.ConditionalBoundary.propagate []
+project-deps SpectralCertificates.ConditionalBoundary.response_factor []
+project-deps SpectralCertificates.ConditionalBoundary.simplex_lower []
+project-deps SpectralCertificates.ConditionalBoundary.simultaneous_core [SpectralCertificates.ConditionalBoundary.uniform_core]
+project-deps SpectralCertificates.ConditionalBoundary.small_obstruction [SpectralCertificates.ConditionalBoundary.centerCell,
+ SpectralCertificates.ConditionalBoundary.centerCell_convex]
+project-deps SpectralCertificates.ConditionalBoundary.uniform_core []
+project-deps SpectralCertificates.ConditionalBoundary.unique_response_iff [SpectralCertificates.ConditionalBoundary.pin,
+ SpectralCertificates.ConditionalBoundary.pin_apply_left]
+project-deps SpectralCertificates.ConditionalBoundary.zero_budget []
+project-deps SpectralCertificates.ConditionalBoundary.zero_signature [SpectralCertificates.ConditionalBoundary.zero_budget]
 project-deps SpectralCertificates.ContextualDegree.Cube [SpectralCertificates.ContextualDegree.Cube.empty,
  SpectralCertificates.ContextualDegree.Cube.letter,
  SpectralCertificates.ContextualDegree.Cube.slot]
@@ -11119,6 +11442,81 @@ project-deps SpectralCertificates.FiniteResidueProfile.step [SpectralCertificate
  SpectralCertificates.FiniteResidueProfile.step._proof_2]
 project-deps SpectralCertificates.FiniteResidueProfile.step_eq_of_span_eq [SpectralCertificates.FiniteResidueProfile.step,
  _private.SpectralCertificates.FiniteResidueProfile.0.SpectralCertificates.FiniteResidueProfile.step_le_of_span_le]
+project-deps SpectralCertificates.FiveRowProbes.Plucker [SpectralCertificates.FiveRowProbes.Plucker._proof_2]
+project-deps SpectralCertificates.FiveRowProbes.bottom [SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.det3 []
+project-deps SpectralCertificates.FiveRowProbes.dualBottom [SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.dualTop [SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.middle [SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.pair [SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.pair_plucker [SpectralCertificates.FiveRowProbes.Plucker,
+ SpectralCertificates.FiveRowProbes.pair,
+ SpectralCertificates.FiveRowProbes.Plucker._proof_2,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.response [_private.SpectralCertificates.FiveRowProbes.0.SpectralCertificates.FiveRowProbes.poly,
+ SpectralCertificates.FiveRowProbes.Plucker._proof_2,
+ SpectralCertificates.FiveRowProbes.response._proof_3]
+project-deps SpectralCertificates.FiveRowProbes.response_separates [SpectralCertificates.FiveRowProbes.Plucker,
+ SpectralCertificates.FiveRowProbes.response,
+ _private.SpectralCertificates.FiveRowProbes.0.SpectralCertificates.FiveRowProbes.poly_zero,
+ SpectralCertificates.FiveRowProbes.Plucker._proof_2,
+ SpectralCertificates.FiveRowProbes.response._proof_3]
+project-deps SpectralCertificates.FiveRowProbes.seed_three [SpectralCertificates.FiveRowProbes.bottom,
+ SpectralCertificates.FiveRowProbes.det3,
+ SpectralCertificates.FiveRowProbes.middle,
+ SpectralCertificates.FiveRowProbes.response,
+ SpectralCertificates.FiveRowProbes.response_separates,
+ SpectralCertificates.FiveRowProbes.top,
+ SpectralCertificates.FiveRowProbes.triple,
+ SpectralCertificates.FiveRowProbes.triple_plucker,
+ SpectralCertificates.FiveRowProbes.Plucker._proof_2,
+ SpectralCertificates.FiveRowProbes.response._proof_3,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.seed_two [SpectralCertificates.FiveRowProbes.dualBottom,
+ SpectralCertificates.FiveRowProbes.dualTop,
+ SpectralCertificates.FiveRowProbes.pair,
+ SpectralCertificates.FiveRowProbes.pair_plucker,
+ SpectralCertificates.FiveRowProbes.response,
+ SpectralCertificates.FiveRowProbes.response_separates,
+ SpectralCertificates.FiveRowProbes.response._proof_3,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.top [SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.triple [SpectralCertificates.FiveRowProbes.det3,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.triple_plucker [SpectralCertificates.FiveRowProbes.Plucker,
+ SpectralCertificates.FiveRowProbes.triple,
+ SpectralCertificates.FiveRowProbes.Plucker._proof_2,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowRank.cubic []
+project-deps SpectralCertificates.FiveRowRank.cubic_encoded_rank [SpectralCertificates.FiveRowRank.cubic,
+ SpectralCertificates.FiveRowRank.cubic_preservesFrames,
+ SpectralCertificates.FrameTransfer.encoded_row_zero]
+project-deps SpectralCertificates.FiveRowRank.cubic_preservesFrames [SpectralCertificates.FiveRowProbes.dualBottom,
+ SpectralCertificates.FiveRowProbes.dualTop,
+ SpectralCertificates.FiveRowProbes.pair,
+ SpectralCertificates.FiveRowProbes.seed_two,
+ SpectralCertificates.FiveRowRank.cubic,
+ SpectralCertificates.FrameTransfer.PreservesFrames,
+ _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.cubicAction,
+ _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.cubic_entries,
+ _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.left_inverse,
+ _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.two_minors]
+project-deps SpectralCertificates.FiveRowRank.quadratic []
+project-deps SpectralCertificates.FiveRowRank.quadratic_encoded_rank [SpectralCertificates.FiveRowRank.quadratic,
+ SpectralCertificates.FiveRowRank.quadratic_preservesFrames,
+ SpectralCertificates.FrameTransfer.encoded_row_zero]
+project-deps SpectralCertificates.FiveRowRank.quadratic_preservesFrames [SpectralCertificates.FiveRowProbes.bottom,
+ SpectralCertificates.FiveRowProbes.det3,
+ SpectralCertificates.FiveRowProbes.middle,
+ SpectralCertificates.FiveRowProbes.seed_three,
+ SpectralCertificates.FiveRowProbes.top,
+ SpectralCertificates.FiveRowProbes.triple,
+ SpectralCertificates.FiveRowRank.quadratic,
+ SpectralCertificates.FrameTransfer.PreservesFrames,
+ _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.left_inverse,
+ _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.quadraticAction,
+ _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.quadratic_entries,
+ _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.three_minors]
 project-deps SpectralCertificates.FormalMagnitude.contextDifference [SpectralCertificates.FormalMagnitude.letter]
 project-deps SpectralCertificates.FormalMagnitude.inverse_amplification []
 project-deps SpectralCertificates.FormalMagnitude.jordanAction []
@@ -11169,6 +11567,14 @@ project-deps SpectralCertificates.FormalMagnitude.trunc_word [SpectralCertificat
 project-deps SpectralCertificates.FormalMagnitude.uniform_order_unbounded_evaluation [SpectralCertificates.FormalMagnitude.contextDifference,
  _private.SpectralCertificates.FormalMagnitude.0.SpectralCertificates.FormalMagnitude.difference_is_monomial]
 project-deps SpectralCertificates.FormalMagnitude.word_congruence [_private.SpectralCertificates.FormalMagnitude.0.SpectralCertificates.FormalMagnitude.residue_iff]
+project-deps SpectralCertificates.FrameTransfer.PreservesFrames []
+project-deps SpectralCertificates.FrameTransfer.encoded_row_zero [SpectralCertificates.FrameTransfer.PreservesFrames,
+ SpectralCertificates.FrameTransfer.row_zero_of_frame_annihilation]
+project-deps SpectralCertificates.FrameTransfer.exists_kernel_frame [SpectralCertificates.FrameTransfer.exists_kernel_frame._proof_1]
+project-deps SpectralCertificates.FrameTransfer.rank_gt_of_encoded_row_ne_zero [SpectralCertificates.FrameTransfer.PreservesFrames,
+ SpectralCertificates.FrameTransfer.encoded_row_zero]
+project-deps SpectralCertificates.FrameTransfer.row_zero_of_frame_annihilation [SpectralCertificates.FrameTransfer.PreservesFrames,
+ SpectralCertificates.FrameTransfer.exists_kernel_frame]
 project-deps SpectralCertificates.GradedLayers.Descent [SpectralCertificates.GradedLayers.Descent.empty,
  SpectralCertificates.GradedLayers.Descent.last]
 project-deps SpectralCertificates.GradedLayers.Visible []
@@ -11685,6 +12091,102 @@ project-deps SpectralCertificates.Horizon.top_of_plateau [SpectralCertificates.r
  SpectralCertificates.Horizon.step_mem,
  SpectralCertificates.Horizon.wordValues]
 project-deps SpectralCertificates.Horizon.wordValues [SpectralCertificates.run]
+project-deps SpectralCertificates.IntegralProbes.GoodWeights []
+project-deps SpectralCertificates.IntegralProbes.atIndex []
+project-deps SpectralCertificates.IntegralProbes.code [SpectralCertificates.IntegralProbes.op,
+ SpectralCertificates.IntegralProbes.code._proof_2,
+ SpectralCertificates.IntegralProbes.code._proof_3]
+project-deps SpectralCertificates.IntegralProbes.code_entry [SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.code,
+ SpectralCertificates.IntegralProbes.entry,
+ SpectralCertificates.IntegralProbes.lag,
+ SpectralCertificates.IntegralProbes.op,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.index_basis,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.lag_basis,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.row_apply,
+ SpectralCertificates.IntegralProbes.code._proof_2,
+ SpectralCertificates.IntegralProbes.code._proof_3,
+ SpectralCertificates.IntegralProbes.code.eq_1,
+ SpectralCertificates.IntegralProbes.code_entry._proof_4,
+ SpectralCertificates.IntegralProbes.code_entry._proof_5,
+ SpectralCertificates.IntegralProbes.code_entry._proof_6]
+project-deps SpectralCertificates.IntegralProbes.entry []
+project-deps SpectralCertificates.IntegralProbes.final_period [SpectralCertificates.IntegralProbes.GoodWeights,
+ SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.lag,
+ SpectralCertificates.IntegralProbes.op,
+ SpectralCertificates.IntegralProbes.prime_block_end,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.First,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.equation,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.first_diagonal,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.lag_before,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.local_tail,
+ SpectralCertificates.IntegralProbes.final_period._proof_10,
+ SpectralCertificates.IntegralProbes.final_period._proof_11,
+ SpectralCertificates.IntegralProbes.final_period._proof_12,
+ SpectralCertificates.IntegralProbes.final_period._proof_4,
+ SpectralCertificates.IntegralProbes.final_period._proof_5,
+ SpectralCertificates.IntegralProbes.final_period._proof_6,
+ SpectralCertificates.IntegralProbes.final_period._proof_7,
+ SpectralCertificates.IntegralProbes.final_period._proof_8,
+ SpectralCertificates.IntegralProbes.final_period._proof_9]
+project-deps SpectralCertificates.IntegralProbes.fixed_measurements [SpectralCertificates.IntegralProbes.GoodWeights,
+ SpectralCertificates.IntegralProbes.code,
+ SpectralCertificates.IntegralProbes.code_entry,
+ SpectralCertificates.IntegralProbes.entry,
+ SpectralCertificates.IntegralProbes.rank_all_primes,
+ SpectralCertificates.IntegralProbes.reading,
+ SpectralCertificates.IntegralProbes.sensors,
+ SpectralCertificates.IntegralProbes.weights_exist,
+ SpectralCertificates.IntegralProbes.zero_readings_iff,
+ SpectralCertificates.IntegralProbes.fixed_measurements._proof_5]
+project-deps SpectralCertificates.IntegralProbes.lag [SpectralCertificates.IntegralProbes.atIndex]
+project-deps SpectralCertificates.IntegralProbes.op [SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.lag,
+ SpectralCertificates.IntegralProbes.op._proof_1]
+project-deps SpectralCertificates.IntegralProbes.patch_at_prime []
+project-deps SpectralCertificates.IntegralProbes.prime_block_end [SpectralCertificates.IntegralProbes.prime_block_end._proof_4]
+project-deps SpectralCertificates.IntegralProbes.rank_all_primes [SpectralCertificates.IntegralProbes.GoodWeights,
+ SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.code,
+ SpectralCertificates.IntegralProbes.op,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.First,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.first_exists,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unique_first,
+ SpectralCertificates.IntegralProbes.rank_all_primes._proof_4]
+project-deps SpectralCertificates.IntegralProbes.reading [SpectralCertificates.IntegralProbes.entry,
+ SpectralCertificates.IntegralProbes.sensors._proof_4]
+project-deps SpectralCertificates.IntegralProbes.reading_map [SpectralCertificates.IntegralProbes.reading,
+ SpectralCertificates.IntegralProbes.sensors._proof_4]
+project-deps SpectralCertificates.IntegralProbes.reading_sub [SpectralCertificates.IntegralProbes.reading,
+ SpectralCertificates.IntegralProbes.sensors._proof_4]
+project-deps SpectralCertificates.IntegralProbes.sensor_count [SpectralCertificates.IntegralProbes.sensors,
+ SpectralCertificates.IntegralProbes.sensors._proof_4,
+ SpectralCertificates.IntegralProbes.sensors.eq_1]
+project-deps SpectralCertificates.IntegralProbes.sensors [SpectralCertificates.IntegralProbes.sensors._proof_4]
+project-deps SpectralCertificates.IntegralProbes.separate_differences [SpectralCertificates.IntegralProbes.GoodWeights,
+ SpectralCertificates.IntegralProbes.fixed_measurements,
+ SpectralCertificates.IntegralProbes.reading,
+ SpectralCertificates.IntegralProbes.reading_sub,
+ SpectralCertificates.IntegralProbes.sensors]
+project-deps SpectralCertificates.IntegralProbes.shift_pencil []
+project-deps SpectralCertificates.IntegralProbes.sufficient_observer_iff [SpectralCertificates.IntegralProbes.sufficient_observer_iff._proof_2]
+project-deps SpectralCertificates.IntegralProbes.two_points_local []
+project-deps SpectralCertificates.IntegralProbes.two_points_obstruction [_private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unit_of_no_prime_zero,
+ SpectralCertificates.IntegralProbes.two_points_obstruction._proof_5]
+project-deps SpectralCertificates.IntegralProbes.weights_exist [SpectralCertificates.IntegralProbes.GoodWeights,
+ SpectralCertificates.IntegralProbes.weights_exist._proof_1]
+project-deps SpectralCertificates.IntegralProbes.zero_readings_iff [SpectralCertificates.IntegralProbes.GoodWeights,
+ SpectralCertificates.IntegralProbes.code,
+ SpectralCertificates.IntegralProbes.code_entry,
+ SpectralCertificates.IntegralProbes.entry,
+ SpectralCertificates.IntegralProbes.reading,
+ SpectralCertificates.IntegralProbes.sensors,
+ SpectralCertificates.IntegralProbes.sensors._proof_4,
+ SpectralCertificates.IntegralProbes.zero_readings_iff._proof_5,
+ SpectralCertificates.IntegralProbes.zero_readings_iff._proof_6,
+ SpectralCertificates.IntegralProbes.zero_readings_iff._proof_7,
+ SpectralCertificates.IntegralProbes.zero_readings_iff._proof_8]
 project-deps SpectralCertificates.IntegralTrace.bounded_iff_short_traces [SpectralCertificates.CriticalRate.Mat,
  SpectralCertificates.CriticalRate.VectorAdmitted,
  SpectralCertificates.CriticalRate.total,
@@ -13075,6 +13577,59 @@ project-deps SpectralCertificates.PermutationAverage.truncatedProduct [SpectralC
 project-deps SpectralCertificates.PermutationAverage.truncated_product_exact [SpectralCertificates.PermutationAverage.truncate,
  SpectralCertificates.PermutationAverage.truncate_mul,
  SpectralCertificates.PermutationAverage.truncatedProduct]
+project-deps SpectralCertificates.PolynomialProbes.Encodes [SpectralCertificates.PolynomialProbes.column,
+ SpectralCertificates.PolynomialProbes.top._proof_1]
+project-deps SpectralCertificates.PolynomialProbes.Sensor []
+project-deps SpectralCertificates.PolynomialProbes.bottom [SpectralCertificates.PolynomialProbes.top._proof_1]
+project-deps SpectralCertificates.PolynomialProbes.column []
+project-deps SpectralCertificates.PolynomialProbes.encoded_rank [SpectralCertificates.PolynomialProbes.Encodes,
+ SpectralCertificates.PolynomialProbes.bottom,
+ SpectralCertificates.PolynomialProbes.seed_separates,
+ SpectralCertificates.PolynomialProbes.top,
+ SpectralCertificates.PolynomialProbes.wedge,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.kernel_row,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.product_test,
+ SpectralCertificates.PolynomialProbes.encoded_rank._proof_2,
+ SpectralCertificates.PolynomialProbes.encoded_rank._proof_3]
+project-deps SpectralCertificates.PolynomialProbes.outputs []
+project-deps SpectralCertificates.PolynomialProbes.position [SpectralCertificates.PolynomialProbes.Sensor,
+ SpectralCertificates.PolynomialProbes.position._proof_10,
+ SpectralCertificates.PolynomialProbes.position._proof_11,
+ SpectralCertificates.PolynomialProbes.position._proof_9,
+ SpectralCertificates.PolynomialProbes.position.match_1,
+ SpectralCertificates.PolynomialProbes.top._proof_1]
+project-deps SpectralCertificates.PolynomialProbes.predicted [SpectralCertificates.PolynomialProbes.outputs,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pParam,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.qParam]
+project-deps SpectralCertificates.PolynomialProbes.reading [SpectralCertificates.PolynomialProbes.Sensor,
+ SpectralCertificates.PolynomialProbes.position,
+ SpectralCertificates.PolynomialProbes.predicted]
+project-deps SpectralCertificates.PolynomialProbes.rectangle_detects [SpectralCertificates.PolynomialProbes.Encodes,
+ SpectralCertificates.PolynomialProbes.Sensor,
+ SpectralCertificates.PolynomialProbes.column,
+ SpectralCertificates.PolynomialProbes.encoded_rank,
+ SpectralCertificates.PolynomialProbes.outputs,
+ SpectralCertificates.PolynomialProbes.predicted,
+ SpectralCertificates.PolynomialProbes.reading,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.matches_prediction,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.output_tail,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pParam,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack_coeff,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.qParam,
+ SpectralCertificates.PolynomialProbes.rectangle_detects._proof_12,
+ SpectralCertificates.PolynomialProbes.rectangle_detects._proof_13,
+ SpectralCertificates.PolynomialProbes.top._proof_1]
+project-deps SpectralCertificates.PolynomialProbes.seed_separates [SpectralCertificates.PolynomialProbes.bottom,
+ SpectralCertificates.PolynomialProbes.top,
+ SpectralCertificates.PolynomialProbes.wedge,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.quartic,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.quartic_zero,
+ SpectralCertificates.PolynomialProbes.top._proof_1]
+project-deps SpectralCertificates.PolynomialProbes.sensor_count [SpectralCertificates.PolynomialProbes.Sensor]
+project-deps SpectralCertificates.PolynomialProbes.top [SpectralCertificates.PolynomialProbes.top._proof_1]
+project-deps SpectralCertificates.PolynomialProbes.wedge []
 project-deps SpectralCertificates.PositiveRate.CircuitBound [SpectralCertificates.OccurrenceFlow.Circuit,
  SpectralCertificates.OccurrenceFlow.Vector,
  SpectralCertificates.OccurrenceFlow.polynomials,
@@ -14479,6 +15034,27 @@ project-deps SpectralCertificates.PrimeChart.universal_chart [SpectralCertificat
  SpectralCertificates.CriticalRate.VectorAdmitted,
  SpectralCertificates.PrimeChart.CountCuts,
  SpectralCertificates.PrimeChart.count_chart]
+project-deps SpectralCertificates.QuinticResponse.pair_response_X_iff_quintic [SpectralCertificates.FiveRowProbes.Plucker,
+ SpectralCertificates.FiveRowProbes.pair,
+ SpectralCertificates.FiveRowProbes.pair_plucker,
+ SpectralCertificates.FiveRowProbes.response,
+ SpectralCertificates.QuinticResponse.quintic,
+ SpectralCertificates.QuinticResponse.response_X_iff_quintic,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart_of_root,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart_pair,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.response_chart]
+project-deps SpectralCertificates.QuinticResponse.quintic [SpectralCertificates.QuinticResponse.quintic._proof_1,
+ SpectralCertificates.QuinticResponse.quintic._proof_2,
+ SpectralCertificates.QuinticResponse.quintic._proof_3]
+project-deps SpectralCertificates.QuinticResponse.response_X_iff_quintic [SpectralCertificates.FiveRowProbes.Plucker,
+ SpectralCertificates.FiveRowProbes.response,
+ SpectralCertificates.QuinticResponse.quintic,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart_of_response,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart_of_root,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.response_chart,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.root_of_chart]
 project-deps SpectralCertificates.RamifiedValuation.FieldAt []
 project-deps SpectralCertificates.RamifiedValuation.RateField [SpectralCertificates.RamifiedValuation.FieldAt]
 project-deps SpectralCertificates.RamifiedValuation.fieldAtNumberField [SpectralCertificates.RamifiedValuation.FieldAt]
@@ -18663,6 +19239,24 @@ project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.Po
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow._proof_7]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.weight []
+project-deps _private.SpectralCertificates.FiveRowProbes.0.SpectralCertificates.FiveRowProbes.poly []
+project-deps _private.SpectralCertificates.FiveRowProbes.0.SpectralCertificates.FiveRowProbes.poly_zero [_private.SpectralCertificates.FiveRowProbes.0.SpectralCertificates.FiveRowProbes.poly]
+project-deps _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.cubicAction [SpectralCertificates.FiveRowRank.cubic]
+project-deps _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.cubic_entries [SpectralCertificates.FiveRowProbes.dualBottom,
+ SpectralCertificates.FiveRowProbes.dualTop,
+ _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.cubicAction,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.left_inverse []
+project-deps _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.quadraticAction [SpectralCertificates.FiveRowRank.quadratic]
+project-deps _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.quadratic_entries [SpectralCertificates.FiveRowProbes.bottom,
+ SpectralCertificates.FiveRowProbes.middle,
+ SpectralCertificates.FiveRowProbes.top,
+ _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.quadraticAction,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.three_minors [SpectralCertificates.FiveRowProbes.triple,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.two_minors [SpectralCertificates.FiveRowProbes.pair,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
 project-deps _private.SpectralCertificates.FormalMagnitude.0.SpectralCertificates.FormalMagnitude.difference_is_monomial [SpectralCertificates.FormalMagnitude.contextDifference,
  SpectralCertificates.FormalMagnitude.letter,
  SpectralCertificates.FormalMagnitude.difference_is_monomial._proof_2,
@@ -18815,6 +19409,83 @@ project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertifica
  SpectralCertificates.HomogeneousOracle.Piece.intercept,
  SpectralCertificates.HomogeneousOracle.Piece.slope]
 project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.sum_counts []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.First [SpectralCertificates.IntegralProbes.atIndex]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.early_tail [SpectralCertificates.IntegralProbes.GoodWeights,
+ SpectralCertificates.IntegralProbes.lag,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.First,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.lag_before,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.early_tail._proof_4]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.ends_at_last [SpectralCertificates.IntegralProbes.GoodWeights,
+ SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.lag,
+ SpectralCertificates.IntegralProbes.op,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.First,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.early_tail,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.equation,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.ends_at_last._proof_4,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.ends_at_last._proof_5]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.equation [SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.lag,
+ SpectralCertificates.IntegralProbes.op,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.row_apply]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.first_diagonal [SpectralCertificates.IntegralProbes.GoodWeights,
+ SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.lag,
+ SpectralCertificates.IntegralProbes.op,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.First,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.early_tail,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.equation,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.lag_before,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.first_diagonal._proof_4,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.first_diagonal._proof_5]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.first_exists [SpectralCertificates.IntegralProbes.atIndex,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.First,
+ SpectralCertificates.IntegralProbes.first_exists._proof_4]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.index_basis [SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.index_basis._proof_4,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.index_basis._proof_5]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.lag_basis [SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.lag,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.index_basis,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.lag_basis._proof_4,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.lag_basis._proof_5]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.lag_before [SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.lag,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.First,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.lag_before._proof_4]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.local_tail [SpectralCertificates.IntegralProbes.GoodWeights,
+ SpectralCertificates.IntegralProbes.lag]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.row_apply [SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.lag,
+ SpectralCertificates.IntegralProbes.op,
+ SpectralCertificates.IntegralProbes.op._proof_1]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.starts_at_zero [SpectralCertificates.IntegralProbes.GoodWeights,
+ SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.lag,
+ SpectralCertificates.IntegralProbes.op,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.First,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.early_tail,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.equation,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.lag_before,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.starts_at_zero._proof_4,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.starts_at_zero._proof_5,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.starts_at_zero._proof_6,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.starts_at_zero._proof_7,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.starts_at_zero._proof_8]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unique_first [SpectralCertificates.IntegralProbes.GoodWeights,
+ SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.final_period,
+ SpectralCertificates.IntegralProbes.op,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.First,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.ends_at_last,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.first_diagonal,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.starts_at_zero,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unique_first._proof_4,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unique_first._proof_5,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unique_first._proof_6,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unique_first._proof_7]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unit_of_no_prime_zero [_private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unit_of_no_prime_zero._proof_5,
+ _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unit_of_no_prime_zero._proof_6]
 project-deps _private.SpectralCertificates.IntegralTrace.0.SpectralCertificates.IntegralTrace.conjugated_trace [SpectralCertificates.CriticalRate.Mat]
 project-deps _private.SpectralCertificates.IntegralTrace.0.SpectralCertificates.IntegralTrace.repeat_charge [SpectralCertificates.CriticalRate.charge]
 project-deps _private.SpectralCertificates.IntegralTrace.0.SpectralCertificates.IntegralTrace.repeat_total [SpectralCertificates.CriticalRate.total]
@@ -19683,6 +20354,43 @@ project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertific
 project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.two_slot_sum [SpectralCertificates.PermutationAverage.ordered,
  SpectralCertificates.PermutationAverage.permutationSum]
 project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.weight [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.degreeOfChoice.match_1]
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.kernel_row [SpectralCertificates.PolynomialProbes.Encodes,
+ SpectralCertificates.PolynomialProbes.bottom,
+ SpectralCertificates.PolynomialProbes.column,
+ SpectralCertificates.PolynomialProbes.top,
+ SpectralCertificates.PolynomialProbes.top._proof_1]
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.matches_prediction [SpectralCertificates.PolynomialProbes.Sensor,
+ SpectralCertificates.PolynomialProbes.position,
+ SpectralCertificates.PolynomialProbes.predicted,
+ SpectralCertificates.PolynomialProbes.reading,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pParam,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack_coeff,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.qParam,
+ SpectralCertificates.PolynomialProbes.top._proof_1,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.matches_prediction._proof_12,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.matches_prediction._proof_13,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.matches_prediction._proof_14,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.matches_prediction._proof_15,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.matches_prediction._proof_16,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.qParam._proof_3]
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.output_tail [SpectralCertificates.PolynomialProbes.outputs,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack_coeff,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.output_tail._proof_12,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.output_tail._proof_13]
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pParam [_private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.qParam,
+ SpectralCertificates.PolynomialProbes.top._proof_1,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pParam._proof_5]
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack []
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack_coeff [_private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack_coeff._proof_2]
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.product_test []
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.qParam [SpectralCertificates.PolynomialProbes.top._proof_1,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.qParam._proof_3]
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.quartic []
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.quartic_zero [_private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.quartic]
 project-deps _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow [_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.coordinate,
  _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.direction,
  _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.lower,
@@ -19855,6 +20563,41 @@ project-deps _private.SpectralCertificates.PrimeChart.0.SpectralCertificates.Pri
  _private.SpectralCertificates.PrimeChart.0.SpectralCertificates.PrimeChart.count_sum,
  SpectralCertificates.PrimeChart.short_count._proof_2,
  SpectralCertificates.PrimeChart.short_count._proof_3]
+project-deps _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart [_private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart._proof_4]
+project-deps _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart_of_response [SpectralCertificates.FiveRowProbes.response,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.coefficients,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.combination,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart._proof_4]
+project-deps _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart_of_root [SpectralCertificates.FiveRowProbes.Plucker,
+ SpectralCertificates.QuinticResponse.quintic,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart,
+ SpectralCertificates.FiveRowProbes.Plucker._proof_2,
+ SpectralCertificates.QuinticResponse.quintic._proof_1,
+ SpectralCertificates.QuinticResponse.quintic._proof_2,
+ SpectralCertificates.QuinticResponse.quintic._proof_3,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart._proof_4]
+project-deps _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart_pair [SpectralCertificates.FiveRowProbes.Plucker,
+ SpectralCertificates.FiveRowProbes.pair,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart,
+ SpectralCertificates.FiveRowProbes.Plucker._proof_2,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart._proof_4]
+project-deps _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.coefficients [_private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.combination]
+project-deps _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.combination []
+project-deps _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.response_chart [SpectralCertificates.FiveRowProbes.response,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.combination,
+ SpectralCertificates.FiveRowProbes.Plucker._proof_2,
+ SpectralCertificates.FiveRowProbes.response._proof_3,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart._proof_4]
+project-deps _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.root_of_chart [SpectralCertificates.FiveRowProbes.Plucker,
+ SpectralCertificates.QuinticResponse.quintic,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart,
+ SpectralCertificates.FiveRowProbes.Plucker._proof_2,
+ SpectralCertificates.QuinticResponse.quintic._proof_1,
+ SpectralCertificates.QuinticResponse.quintic._proof_2,
+ SpectralCertificates.QuinticResponse.quintic._proof_3,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart._proof_4]
 project-deps _private.SpectralCertificates.RamifiedValuation.0.SpectralCertificates.RamifiedValuation.Value []
 project-deps _private.SpectralCertificates.RamifiedValuation.0.SpectralCertificates.RamifiedValuation.discrete_principal [_private.SpectralCertificates.RamifiedValuation.0.SpectralCertificates.RamifiedValuation.Value]
 project-deps _private.SpectralCertificates.RamifiedValuation.0.SpectralCertificates.RamifiedValuation.normalize [_private.SpectralCertificates.RamifiedValuation.0.SpectralCertificates.RamifiedValuation.Value,
@@ -21750,6 +22493,11 @@ project-deps SpectralCertificates.Compression.wordReturn._sunfold [SpectralCerti
 project-deps SpectralCertificates.Compression.wordReturn.eq_1 [SpectralCertificates.Compression.wordReturn]
 project-deps SpectralCertificates.Compression.wordReturn.eq_2 [SpectralCertificates.Compression.wordReturn]
 project-deps SpectralCertificates.Compression.wordReturn.match_1 []
+project-deps SpectralCertificates.ConditionalBoundary.categorical_gram_iff._proof_1 []
+project-deps SpectralCertificates.ConditionalBoundary.facet_pin._proof_1 []
+project-deps SpectralCertificates.ConditionalBoundary.game_alternative._proof_1 []
+project-deps SpectralCertificates.ConditionalBoundary.pin.eq_1 [SpectralCertificates.ConditionalBoundary.pin]
+project-deps SpectralCertificates.ConditionalBoundary.pin_centers_iff._proof_1 []
 project-deps SpectralCertificates.ContextualDegree.Cube._sizeOf_1 [SpectralCertificates.ContextualDegree.Cube,
  SpectralCertificates.ContextualDegree.Cube.rec]
 project-deps SpectralCertificates.ContextualDegree.Cube._sizeOf_inst [SpectralCertificates.ContextualDegree.Cube,
@@ -22629,6 +23377,31 @@ project-deps SpectralCertificates.FiniteResidueProfile.step._proof_2 []
 project-deps SpectralCertificates.FiniteResidueProfile.step.eq_1 [SpectralCertificates.FiniteResidueProfile.step,
  SpectralCertificates.FiniteResidueProfile.step._proof_1,
  SpectralCertificates.FiniteResidueProfile.step._proof_2]
+project-deps SpectralCertificates.FiveRowProbes.Plucker._proof_2 []
+project-deps SpectralCertificates.FiveRowProbes.bottom.eq_1 [SpectralCertificates.FiveRowProbes.bottom,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.det3.eq_1 [SpectralCertificates.FiveRowProbes.det3]
+project-deps SpectralCertificates.FiveRowProbes.dualBottom.eq_1 [SpectralCertificates.FiveRowProbes.dualBottom,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.dualTop.eq_1 [SpectralCertificates.FiveRowProbes.dualTop,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.middle.eq_1 [SpectralCertificates.FiveRowProbes.middle,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.pair.eq_1 [SpectralCertificates.FiveRowProbes.pair,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.response._proof_3 []
+project-deps SpectralCertificates.FiveRowProbes.response.eq_1 [SpectralCertificates.FiveRowProbes.response,
+ _private.SpectralCertificates.FiveRowProbes.0.SpectralCertificates.FiveRowProbes.poly,
+ SpectralCertificates.FiveRowProbes.Plucker._proof_2,
+ SpectralCertificates.FiveRowProbes.response._proof_3]
+project-deps SpectralCertificates.FiveRowProbes.top.eq_1 [SpectralCertificates.FiveRowProbes.top,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowProbes.triple._proof_1 []
+project-deps SpectralCertificates.FiveRowProbes.triple.eq_1 [SpectralCertificates.FiveRowProbes.det3,
+ SpectralCertificates.FiveRowProbes.triple,
+ SpectralCertificates.FiveRowProbes.triple._proof_1]
+project-deps SpectralCertificates.FiveRowRank.cubic.eq_1 [SpectralCertificates.FiveRowRank.cubic]
+project-deps SpectralCertificates.FiveRowRank.quadratic.eq_1 [SpectralCertificates.FiveRowRank.quadratic]
 project-deps SpectralCertificates.FormalMagnitude.contextDifference.eq_1 [SpectralCertificates.FormalMagnitude.contextDifference,
  SpectralCertificates.FormalMagnitude.letter]
 project-deps SpectralCertificates.FormalMagnitude.difference_is_monomial._proof_2 []
@@ -22642,6 +23415,7 @@ project-deps SpectralCertificates.FormalMagnitude.letter.eq_1 [SpectralCertifica
 project-deps SpectralCertificates.FormalMagnitude.letter.eq_2 [SpectralCertificates.FormalMagnitude.letter]
 project-deps SpectralCertificates.FormalMagnitude.letter.match_1 []
 project-deps SpectralCertificates.FormalMagnitude.residue_iff._proof_1 []
+project-deps SpectralCertificates.FrameTransfer.exists_kernel_frame._proof_1 []
 project-deps SpectralCertificates.GradedLayers.Descent.below [SpectralCertificates.GradedLayers.Descent,
  SpectralCertificates.GradedLayers.Descent.below.empty,
  SpectralCertificates.GradedLayers.Descent.below.last]
@@ -22967,6 +23741,53 @@ project-deps SpectralCertificates.Horizon.field_horizon._proof_1 []
 project-deps SpectralCertificates.Horizon.field_horizon._proof_2 []
 project-deps SpectralCertificates.Horizon.layer.eq_1 [SpectralCertificates.Horizon.layer,
  SpectralCertificates.Horizon.wordValues]
+project-deps SpectralCertificates.IntegralProbes.atIndex.eq_1 [SpectralCertificates.IntegralProbes.atIndex]
+project-deps SpectralCertificates.IntegralProbes.code._proof_2 []
+project-deps SpectralCertificates.IntegralProbes.code._proof_3 []
+project-deps SpectralCertificates.IntegralProbes.code.eq_1 [SpectralCertificates.IntegralProbes.code,
+ SpectralCertificates.IntegralProbes.op,
+ SpectralCertificates.IntegralProbes.code._proof_2,
+ SpectralCertificates.IntegralProbes.code._proof_3]
+project-deps SpectralCertificates.IntegralProbes.code_entry._proof_4 []
+project-deps SpectralCertificates.IntegralProbes.code_entry._proof_5 []
+project-deps SpectralCertificates.IntegralProbes.code_entry._proof_6 []
+project-deps SpectralCertificates.IntegralProbes.entry.eq_1 [SpectralCertificates.IntegralProbes.entry]
+project-deps SpectralCertificates.IntegralProbes.final_period._proof_10 []
+project-deps SpectralCertificates.IntegralProbes.final_period._proof_11 []
+project-deps SpectralCertificates.IntegralProbes.final_period._proof_12 []
+project-deps SpectralCertificates.IntegralProbes.final_period._proof_4 []
+project-deps SpectralCertificates.IntegralProbes.final_period._proof_5 []
+project-deps SpectralCertificates.IntegralProbes.final_period._proof_6 []
+project-deps SpectralCertificates.IntegralProbes.final_period._proof_7 []
+project-deps SpectralCertificates.IntegralProbes.final_period._proof_8 []
+project-deps SpectralCertificates.IntegralProbes.final_period._proof_9 []
+project-deps SpectralCertificates.IntegralProbes.first_exists._proof_4 []
+project-deps SpectralCertificates.IntegralProbes.fixed_measurements._proof_5 []
+project-deps SpectralCertificates.IntegralProbes.index_basis._proof_4 []
+project-deps SpectralCertificates.IntegralProbes.lag.eq_1 [SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.lag]
+project-deps SpectralCertificates.IntegralProbes.op._proof_1 []
+project-deps SpectralCertificates.IntegralProbes.op.eq_1 [SpectralCertificates.IntegralProbes.atIndex,
+ SpectralCertificates.IntegralProbes.lag,
+ SpectralCertificates.IntegralProbes.op,
+ SpectralCertificates.IntegralProbes.op._proof_1]
+project-deps SpectralCertificates.IntegralProbes.prime_block_end._proof_4 []
+project-deps SpectralCertificates.IntegralProbes.rank_all_primes._proof_4 [SpectralCertificates.IntegralProbes.code,
+ SpectralCertificates.IntegralProbes.op]
+project-deps SpectralCertificates.IntegralProbes.reading.eq_1 [SpectralCertificates.IntegralProbes.entry,
+ SpectralCertificates.IntegralProbes.reading,
+ SpectralCertificates.IntegralProbes.sensors._proof_4]
+project-deps SpectralCertificates.IntegralProbes.sensors._proof_4 []
+project-deps SpectralCertificates.IntegralProbes.sensors.eq_1 [SpectralCertificates.IntegralProbes.sensors,
+ SpectralCertificates.IntegralProbes.sensors._proof_4]
+project-deps SpectralCertificates.IntegralProbes.sufficient_observer_iff._proof_1 []
+project-deps SpectralCertificates.IntegralProbes.sufficient_observer_iff._proof_2 []
+project-deps SpectralCertificates.IntegralProbes.two_points_obstruction._proof_5 []
+project-deps SpectralCertificates.IntegralProbes.weights_exist._proof_1 []
+project-deps SpectralCertificates.IntegralProbes.zero_readings_iff._proof_5 []
+project-deps SpectralCertificates.IntegralProbes.zero_readings_iff._proof_6 []
+project-deps SpectralCertificates.IntegralProbes.zero_readings_iff._proof_7 []
+project-deps SpectralCertificates.IntegralProbes.zero_readings_iff._proof_8 []
 project-deps SpectralCertificates.IntegralTrace.bounded_word_charge._proof_1 []
 project-deps SpectralCertificates.IntegralTrace.no_uniform_trace_horizon._proof_1 []
 project-deps SpectralCertificates.IntegralTrace.prime_scalar_trace_violation._proof_1 []
@@ -23557,6 +24378,30 @@ project-deps SpectralCertificates.PermutationAverage.symProduct.eq_def [Spectral
 project-deps SpectralCertificates.PermutationAverage.truncate_mul._proof_6 []
 project-deps SpectralCertificates.PermutationAverage.truncatedProduct.eq_1 [SpectralCertificates.PermutationAverage.truncate,
  SpectralCertificates.PermutationAverage.truncatedProduct]
+project-deps SpectralCertificates.PolynomialProbes.bottom.eq_1 [SpectralCertificates.PolynomialProbes.bottom,
+ SpectralCertificates.PolynomialProbes.top._proof_1]
+project-deps SpectralCertificates.PolynomialProbes.column.eq_1 [SpectralCertificates.PolynomialProbes.column]
+project-deps SpectralCertificates.PolynomialProbes.encoded_rank._proof_2 []
+project-deps SpectralCertificates.PolynomialProbes.encoded_rank._proof_3 []
+project-deps SpectralCertificates.PolynomialProbes.outputs.eq_1 [SpectralCertificates.PolynomialProbes.outputs]
+project-deps SpectralCertificates.PolynomialProbes.position._proof_10 [SpectralCertificates.PolynomialProbes.position._proof_7]
+project-deps SpectralCertificates.PolynomialProbes.position._proof_11 [SpectralCertificates.PolynomialProbes.position._proof_8]
+project-deps SpectralCertificates.PolynomialProbes.position._proof_6 []
+project-deps SpectralCertificates.PolynomialProbes.position._proof_7 []
+project-deps SpectralCertificates.PolynomialProbes.position._proof_8 []
+project-deps SpectralCertificates.PolynomialProbes.position._proof_9 [SpectralCertificates.PolynomialProbes.position._proof_6]
+project-deps SpectralCertificates.PolynomialProbes.position.match_1 [SpectralCertificates.PolynomialProbes.Sensor]
+project-deps SpectralCertificates.PolynomialProbes.predicted.eq_1 [SpectralCertificates.PolynomialProbes.outputs,
+ SpectralCertificates.PolynomialProbes.predicted,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pParam,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.qParam]
+project-deps SpectralCertificates.PolynomialProbes.rectangle_detects._proof_12 []
+project-deps SpectralCertificates.PolynomialProbes.rectangle_detects._proof_13 []
+project-deps SpectralCertificates.PolynomialProbes.top._proof_1 []
+project-deps SpectralCertificates.PolynomialProbes.top.eq_1 [SpectralCertificates.PolynomialProbes.top,
+ SpectralCertificates.PolynomialProbes.top._proof_1]
+project-deps SpectralCertificates.PolynomialProbes.wedge.eq_1 [SpectralCertificates.PolynomialProbes.wedge]
 project-deps SpectralCertificates.PositiveRate.castFlow._proof_4 []
 project-deps SpectralCertificates.PositiveRate.castFlow.eq_1 [SpectralCertificates.OccurrenceFlow.GateMass,
  SpectralCertificates.PositiveRate.castFlow,
@@ -23949,6 +24794,13 @@ project-deps SpectralCertificates.PrimeChart.mem_keys._proof_2 [_private.Spectra
 project-deps SpectralCertificates.PrimeChart.short_count._proof_2 [SpectralCertificates.GradedLayers.counts,
  _private.SpectralCertificates.GradedLayers.0.SpectralCertificates.GradedLayers.counts_zero]
 project-deps SpectralCertificates.PrimeChart.short_count._proof_3 []
+project-deps SpectralCertificates.QuinticResponse.quintic._proof_1 []
+project-deps SpectralCertificates.QuinticResponse.quintic._proof_2 []
+project-deps SpectralCertificates.QuinticResponse.quintic._proof_3 []
+project-deps SpectralCertificates.QuinticResponse.quintic.eq_1 [SpectralCertificates.QuinticResponse.quintic,
+ SpectralCertificates.QuinticResponse.quintic._proof_1,
+ SpectralCertificates.QuinticResponse.quintic._proof_2,
+ SpectralCertificates.QuinticResponse.quintic._proof_3]
 project-deps SpectralCertificates.RamifiedValuation.rateUnit._proof_8 []
 project-deps SpectralCertificates.RamifiedValuation.rootUnit._proof_7 [SpectralCertificates.RamifiedValuation.FieldAt,
  _private.SpectralCertificates.RamifiedValuation.0.SpectralCertificates.RamifiedValuation.root_exists]
@@ -25933,6 +26785,11 @@ project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.Po
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow,
  _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.unpackFlow._proof_7]
 project-deps _private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.weight.eq_1 [_private.SpectralCertificates.FiniteScale.0.SpectralCertificates.PositiveRate.weight]
+project-deps _private.SpectralCertificates.FiveRowProbes.0.SpectralCertificates.FiveRowProbes.poly.eq_1 [_private.SpectralCertificates.FiveRowProbes.0.SpectralCertificates.FiveRowProbes.poly]
+project-deps _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.cubicAction.eq_1 [SpectralCertificates.FiveRowRank.cubic,
+ _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.cubicAction]
+project-deps _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.quadraticAction.eq_1 [SpectralCertificates.FiveRowRank.quadratic,
+ _private.SpectralCertificates.FiveRowRank.0.SpectralCertificates.FiveRowRank.quadraticAction]
 project-deps _private.SpectralCertificates.GradedLayers.0.SpectralCertificates.GradedLayers.append_last._proof_1 []
 project-deps _private.SpectralCertificates.GradedLayers.0.SpectralCertificates.GradedLayers.predecessor_decreases._proof_1 []
 project-deps _private.SpectralCertificates.GradedLayers.0.SpectralCertificates.GradedLayers.predecessor_decreases._proof_2 [SpectralCertificates.GradedLayers.predecessor]
@@ -25981,6 +26838,26 @@ project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertifica
 project-deps _private.SpectralCertificates.HankelRealization.0.SpectralCertificates.HankelRealization.wordRow._proof_3 [SpectralCertificates.HankelRealization.row]
 project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clip.eq_1 [_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.clip]
 project-deps _private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.embed.eq_1 [_private.SpectralCertificates.HomogeneousOracle.0.SpectralCertificates.HomogeneousOracle.embed]
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.early_tail._proof_4 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.ends_at_last._proof_4 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.ends_at_last._proof_5 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.first_diagonal._proof_4 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.first_diagonal._proof_5 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.index_basis._proof_5 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.lag_basis._proof_4 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.lag_basis._proof_5 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.lag_before._proof_4 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.starts_at_zero._proof_4 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.starts_at_zero._proof_5 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.starts_at_zero._proof_6 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.starts_at_zero._proof_7 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.starts_at_zero._proof_8 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unique_first._proof_4 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unique_first._proof_5 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unique_first._proof_6 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unique_first._proof_7 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unit_of_no_prime_zero._proof_5 []
+project-deps _private.SpectralCertificates.IntegralProbes.0.SpectralCertificates.IntegralProbes.unit_of_no_prime_zero._proof_6 []
 project-deps _private.SpectralCertificates.IntegralTrace.0.SpectralCertificates.IntegralTrace.scalar_window._proof_1 []
 project-deps _private.SpectralCertificates.InteractionCollapse.0.SpectralCertificates.InteractionCollapse.block_powers._proof_1 []
 project-deps _private.SpectralCertificates.InteractionCollapse.0.SpectralCertificates.InteractionCollapse.block_powers._proof_2 []
@@ -26107,6 +26984,25 @@ project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertific
 project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sumMultilinear.eq_1 [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.sumMultilinear]
 project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.weight.eq_1 [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.weight]
 project-deps _private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.weight.eq_2 [_private.SpectralCertificates.PermutationAverage.0.SpectralCertificates.PermutationAverage.weight]
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.matches_prediction._proof_12 []
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.matches_prediction._proof_13 []
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.matches_prediction._proof_14 []
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.matches_prediction._proof_15 [_private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.matches_prediction._proof_14]
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.matches_prediction._proof_16 []
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.output_tail._proof_12 []
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.output_tail._proof_13 []
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pParam._proof_4 []
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pParam._proof_5 [_private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pParam._proof_4]
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pParam.eq_1 [_private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pParam,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.qParam,
+ SpectralCertificates.PolynomialProbes.top._proof_1,
+ _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pParam._proof_5]
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack.eq_1 [_private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack]
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.pack_coeff._proof_2 []
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.qParam._proof_2 []
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.qParam._proof_3 [_private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.qParam._proof_2]
+project-deps _private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.quartic.eq_1 [_private.SpectralCertificates.PolynomialProbes.0.SpectralCertificates.PolynomialProbes.quartic]
 project-deps _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow._sizeOf_1 [_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow,
  _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow.rec]
 project-deps _private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow._sizeOf_inst [_private.SpectralCertificates.PositiveRate.0.SpectralCertificates.PositiveRate.RateRow,
@@ -26195,6 +27091,10 @@ project-deps _private.SpectralCertificates.PrimeChart.0.SpectralCertificates.Pri
 project-deps _private.SpectralCertificates.PrimeChart.0.SpectralCertificates.PrimeChart.padded_card._proof_2 []
 project-deps _private.SpectralCertificates.PrimeChart.0.SpectralCertificates.PrimeChart.project.eq_1 [_private.SpectralCertificates.PrimeChart.0.SpectralCertificates.PrimeChart.project]
 project-deps _private.SpectralCertificates.PrimeChart.0.SpectralCertificates.PrimeChart.project_injective._proof_2 [_private.SpectralCertificates.PrimeChart.0.SpectralCertificates.PrimeChart.project]
+project-deps _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart._proof_4 []
+project-deps _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart.eq_1 [_private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart,
+ _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.chart._proof_4]
+project-deps _private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.combination.eq_1 [_private.SpectralCertificates.QuinticResponse.0.SpectralCertificates.QuinticResponse.combination]
 project-deps _private.SpectralCertificates.RamifiedValuation.0.SpectralCertificates.RamifiedValuation.normalize._proof_1 []
 project-deps _private.SpectralCertificates.RamifiedValuation.0.SpectralCertificates.RamifiedValuation.normalize._proof_2 [_private.SpectralCertificates.RamifiedValuation.0.SpectralCertificates.RamifiedValuation.Value,
  _private.SpectralCertificates.RamifiedValuation.0.SpectralCertificates.RamifiedValuation.normalize._proof_1]

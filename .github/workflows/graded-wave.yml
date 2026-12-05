@@ -1,0 +1,57 @@
+name: Check goal-relative matrix waves
+
+on:
+  pull_request:
+    # Include imported helpers and core Lean dependencies, not just the
+    # currently enumerated experimental entry points.
+    paths:
+      - "research/graded_wave/**"
+      - "math/**"
+      - "src/**"
+      - "tests/**"
+      - "formal/**"
+      - "requirements.txt"
+      - ".github/actions/install-elan/**"
+      - ".github/workflows/graded-wave.yml"
+      - "docs/PROJECT_ROUTES.json"
+      - "tools/project.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wave:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic and LP proposal dependencies
+        run: python -m pip install -r requirements.txt networkx==3.6.1 scipy==1.17.0
+      - name: Audit integrated ownership and executable registry
+        run: |
+          python tools/project.py audit
+          python tools/project.py run inventory
+      - name: Run exact source-bound wave and nonlinear checks
+        run: python tools/project.py run wave-python --log-dir wave-checks/python
+      - name: Install pinned elan
+        uses: ./.github/actions/install-elan
+      - name: Fetch pinned Mathlib cache and kernel-check the wave theory
+        working-directory: formal
+        run: |
+          lake --version
+          lake exe cache get
+          cd ..
+          python tools/project.py run wave-lean --log-dir wave-checks/lean
+      - name: Preserve experimental wave-check log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: goal-relative-wave-check
+          path: wave-checks/
+          if-no-files-found: ignore

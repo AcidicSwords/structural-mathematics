@@ -1,11 +1,17 @@
 # Kaggle workspaces
 
+The `competition/quantum` branch integrates the December 4 competition checkpoint and the previously isolated loader work. [Current quantum baseline and exact compiler extension](google-verifiable-quantum-circuit-compilation/README.md). The historical proof archives and source-specific receipts retain their original scope.
+
+Santa puzzle 892 has a certified 16-instruction optimum. The quantum search computes the best of all 16,777,216 gauge choices per fixed mask and measures what a circuit can gain from that choice. [Optimality proofs and current measurements](CONDITIONAL_OPTIMA.md) · [Fresh replay instructions](COMPETITION_REPLAY.md)
+
 | Competition | Mathematical focus |
 | --- | --- |
 | [Google Quantum AI – Verifiable Quantum Circuit Compilation](google-verifiable-quantum-circuit-compilation/README.md) | Connect the promised DQI decoding law to the phase and restored registers of a serialized circuit. The [branch handoff](../autonomy/STATE.md#branches-and-worktrees) points to current experiments. |
 | [Santa 2026 – The Elf Calculator](santa-2026/README.md) | Give the organizer's register machine exact replay semantics, then use a lower bound and a shorter legal program to certify an improvement. |
 
 Each event guide identifies the host's evaluation, examples, deadlines and open proof. General results go into the Lean workbench when their hypotheses and uses have been reviewed. Use the event directory for the implementation that consumes them. [Project roadmap](../GOAL.md) · [Current handoff](../autonomy/STATE.md)
+
+The conditional-boundary branch adds two independent shortest-program checks for Santa, a whole-file lower bound, and a fixed-table lower bound for the quantum loader. The comparison reports the actual scorer, the available upper bound and the scope of each optimality statement. [Certificates, scores and reproduction](STRUCTURAL_SWEEP.md)
 
 ## Local setup
 
