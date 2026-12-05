@@ -14,8 +14,14 @@ theorem triangle_sign : ∀ a b c : ZMod 3,
 
 theorem pair_nonzero_shift : ∀ a b c : ZMod 3,
     a ≠ 0 → b ≠ 0 → c ≠ 0 → a-b=c → a = -c ∧ b=c := by
-  intro a b c
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
+  intro a b c ha hb hc h
+  have hs : a + (-b) + (-c) = 0 := by
+    calc
+      a + (-b) + (-c) = (a-b)-c := by ring
+      _ = 0 := by rw [h, sub_self]
+  obtain ⟨h₁,h₂⟩ := (triangle_sign a (-b) (-c) ha
+    (neg_ne_zero.mpr hb) (neg_ne_zero.mpr hc)).mp hs
+  exact ⟨h₁.trans h₂, neg_injective h₂⟩
 
 theorem four_winding_zero (a b c d : ℤ)
     (ha : a=1 ∨ a=-1) (hb : b=1 ∨ b=-1)
