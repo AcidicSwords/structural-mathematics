@@ -250,3 +250,29 @@ assert semantic_breaker([constant],constant,1,2,2) is None
 w=semantic_breaker([constant],g,1,2,2);assert w is not None
 assert g.evaluate(w[0],4)!=g.evaluate(w[1],4)
 print('semantic grid path checks',4,flush=True)
+# Exact decoder synthesis; semantic sufficiency over a ring need not imply
+# polynomial descent. Check the full finite arithmetic degree cutoff.
+from gram_observer import (synthesize_decoder,verify_newton_decoder,
+                           evaluate_newton_decoder,decoder_degree_bound)
+f=Detector(((1,),),((2,((0,0),)),));g=Detector(f.port,((1,((0,0),)),))
+assert semantic_breaker([f],g,1,2,2) is None
+L=decoder_degree_bound(1,2,2);assert L==3
+c,points=synthesize_decoder([f],g,1,2,2,L);assert c is None
+for coeff in product(range(4),repeat=4):
+    assert any(sum(a*pow(f.evaluate(Z,4),j,4) for j,a in enumerate(coeff))%4!=g.evaluate(Z,4) for Z in points)
+f=Detector(((1,),),((1,((0,0),)),));g=Detector(f.port,((1,((0,0),(0,0))),))
+assert synthesize_decoder([f],g,1,5,1,1)[0] is None
+c,_=synthesize_decoder([f],g,1,5,1,2);assert c is not None and verify_newton_decoder([f],g,c,1,5,1)
+checks=0
+for _ in range(30):
+    p,e=rng.choice([(2,2),(3,1),(2,3)])
+    m=p**e;n=2;P,Q=matrix(n,1,m),matrix(n,1,m)
+    fs=[Detector(P,((1,((0,0),)),)),Detector(Q,((1,((0,0),)),))]
+    g=Detector(tuple(a+b for a,b in zip(P,Q)),((1,((0,0),(1,1))),(2,((1,1),))))
+    c,_=synthesize_decoder(fs,g,1,p,e,2);assert c is not None
+    assert verify_newton_decoder(fs,g,c,1,p,e)
+    for z in product(range(m),repeat=n):
+        Z=(z,);assert evaluate_newton_decoder(c,tuple(f.evaluate(Z,m) for f in fs),m)==g.evaluate(Z,m);checks+=1
+try:synthesize_decoder([f],g,1,5,1,2,max_terms=0);raise AssertionError('term cap accepted')
+except RuntimeError:pass
+print('decoder synthesis',{'systems':30,'full_factor_checks':checks,'torsion_no_polynomial_decoder':True,'degree_two_not_one':True},flush=True)
