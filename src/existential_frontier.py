@@ -283,3 +283,20 @@ def verify_synchronized(factors,pattern,prefixes):
                 if len(tensor_row_chart(new+[y],widths))!=len(new):raise ValueError('incomplete next span')
         old=new
     return 'SAT' if old else 'UNSAT'
+
+
+
+def parity(n,variables,charge):
+    """Boolean indicator of an affine parity equation, in supplied bit order."""
+    S=set(index(i) for i in variables)
+    if charge not in (0,1) or any(i<0 or i>=n for i in S):raise ValueError('parity equation')
+    if not n:return constant(0,int(charge==0))
+    cores=[]
+    for i in range(n):
+        core=[]
+        for b in (0,1):
+            states=(0,) if i==0 else (0,1)
+            dest=[s^(b if i in S else 0) for s in states]
+            core.append(tuple(int(t==charge) if i==n-1 else 1<<t for t in dest))
+        cores.append(tuple(core))
+    return minimize(Train((1,)+(2,)*(n-1)+(1,),tuple(cores)))
