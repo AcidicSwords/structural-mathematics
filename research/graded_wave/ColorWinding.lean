@@ -13,7 +13,9 @@ theorem triangle_sign : ∀ a b c : ZMod 3,
     a ≠ 0 → b ≠ 0 → c ≠ 0 → (a+b+c=0 ↔ a=b ∧ b=c) := by decide
 
 theorem pair_nonzero_shift : ∀ a b c : ZMod 3,
-    a ≠ 0 → b ≠ 0 → c ≠ 0 → a-b=c → a = -c ∧ b=c := by decide
+    a ≠ 0 → b ≠ 0 → c ≠ 0 → a-b=c → a = -c ∧ b=c := by
+  intro a b c
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
 
 theorem four_winding_zero (a b c d : ℤ)
     (ha : a=1 ∨ a=-1) (hb : b=1 ∨ b=-1)
