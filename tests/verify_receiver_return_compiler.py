@@ -224,7 +224,15 @@ def hidden_noncommuting_case():
             assert cur.eval(letters)==cur.ambient_eval(letters)
             if k>=4:assert cur.eval(letters)==0
     assert H0**4!=zeros(r)
+    # Independent previous FI.02 oracle is explicitly expensive and used only
+    # here. The production ReceiverReturn constructor never invokes it.
+    from port_return_compiler import compile_returns
+    full=compile_returns([A0,A1],B,[C0,C1],2)
+    fullP=len(full['P']['basis'].basis)
+    fullHs=[len(z.basis) for z in full['H']]
+    assert fullP==17 and fullHs==[13,13]
     return {'physical_dimension':d,'full_port_dimension':r,'receiver_suffix_rank':len(cur.suffix.generators),
+            'source_first_FI02_P_generators':fullP,'source_first_FI02_return_generators':fullHs,
             'reusable_code_states':cur.suffix_count(),'first_four_error_count_invisible':4,
             'lower_return_block_survives_four_errors':True,
             'whole_port_algebra_is_noncommutative':True}

@@ -196,7 +196,7 @@ The word `ω=((0,ε))` is the concrete breaker. This is *not* a numerical approx
 
 ### 5.2 A physically noncommuting return algebra with a one-coordinate receiver
 
-An explicit `d=24`, `r=5` block source has noncommuting nominal `A_0,A_1` and noncommuting full return operators `H_0,H_1`. The lower four port coordinates carry non-nilpotent behavior. But the receiver `c=e_0^T,b=e_0` sees only the upper scalar block: each return contributes a factor divisible by 2. Its complete code has only 16 states, with one retained suffix tag. After four marked returns the protected response is exactly zero modulo 16, even though the full return matrix product can remain nonzero indefinitely.
+An explicit `d=24`, `r=5` block source has noncommuting nominal `A_0,A_1` and noncommuting full return operators `H_0,H_1`. The lower four port coordinates carry non-nilpotent behavior. But the receiver `c=e_0^T,b=e_0` sees only the upper scalar block: each return contributes a factor divisible by 2. Its complete code has only 16 states, with one retained suffix tag. An independent previous-FI.02 compiler needs **17** generators for the complete `P=NB` module and **13** for each full labelled return module; this source-to-receiver compiler retains **one** generator in each ambient vector orbit. These counts measure generated modules, not an input-independent runtime speedup. After four marked returns the protected response is exactly zero modulo 16, even though the full return matrix product can remain nonzero indefinitely.
 
 This is a *receiver-specific* nilpotence theorem, not full operator nilpotence. Changing the receiver or admitting cross-block couplings would require rediscovery and can invalidate it.
 
