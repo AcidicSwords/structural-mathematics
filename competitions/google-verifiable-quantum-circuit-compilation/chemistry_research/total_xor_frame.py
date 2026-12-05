@@ -37,6 +37,8 @@ def frame(raw):
         q = [int(x[1:]) for x in args if x.startswith("q")]
         b = next((int(x[1:]) for x in args if x.startswith("b")), None)
         direction = 0
+        if op in ("CX", "X", "CCX") and b is not None:
+            raise ValueError("Conditional value gate is outside the frame contract")
         if op == "CX":
             left, right = q
             rows[right] ^= rows[left]
@@ -170,7 +172,7 @@ def minimum_changes(events, rows, fold_z_phases=False):
     return schedule, special
 
 
-def compile_frame(raw, fold_z_phases=False, output_gauge=None):
+def compile_frame(raw, fold_z_phases=False, output_gauge=None, joint_quadratic=False):
     header, prefix, events, rows, offsets = frame(raw)
     lines = header + prefix
     twisting = [0] * 5
@@ -311,12 +313,25 @@ def compile_frame(raw, fold_z_phases=False, output_gauge=None):
         else:
             raise ValueError("Unexpected cubic operation")
 
+    def cache_updates(updates):
+        if joint_quadratic:
+            from quadratic_broadcast import PAIRS4, lower
+            directions = [0] * 6
+            for j, direction in updates:
+                directions[PAIRS4.index(PAIRS[j])] ^= direction
+            lines.extend(lower(directions))
+        else:
+            for j, direction in updates:
+                if direction:
+                    broadcast(direction, lambda dest, _: emit("CCX", [*PAIRS[j], dest]))
+
     schedule, special = minimum_changes(events, rows, fold_z_phases)
     for t, event in enumerate(events):
+        updates = []
         for j, mask in schedule.get(t, []):
-            direction = mask ^ pending.pop(j, 0)
-            broadcast(direction, lambda dest, _: emit("CCX", [*PAIRS[j], dest]))
+            updates.append((j, mask ^ pending.pop(j, 0)))
             twisting[j] ^= mask
+        cache_updates(updates)
         if special[t]:
             direct_cubic(event)
         else:
@@ -340,6 +355,7 @@ def compile_frame(raw, fold_z_phases=False, output_gauge=None):
     for j, c in enumerate(offsets):
         if c:
             emit("X", [j])
+    updates = []
     for j, g in enumerate(CACHE):
         mask = sum(
             1 << i
@@ -347,5 +363,6 @@ def compile_frame(raw, fold_z_phases=False, output_gauge=None):
             if i not in CACHE and (((r & twisting[j]).bit_count() ^ (r >> g)) & 1)
         )
         if mask:
-            broadcast(mask, lambda t, _: emit("CCX", [*PAIRS[j], t]))
+            updates.append((j, mask))
+    cache_updates(updates)
     return "\n".join(lines + prefix[::-1]) + "\n"

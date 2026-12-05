@@ -1,5 +1,7 @@
 # What was actually scored
 
+**Historical PR #8 audit.** The December 4 full-merit replay subsequently established 33.62365268872931 on a different ZIP. The unpriced constructions below do not inherit either score. See the [active guide](../README.md) and [full-merit receipt](../leaderboard_run/evidence/full_merit_replay.json).
+
 The boundary-representation work in PR #8 has **not been priced as a complete
 competition submission**. The repeated number `33.62268064917154` belongs to
 the older v6 portfolio. None of the 22 changed files in its initial commit

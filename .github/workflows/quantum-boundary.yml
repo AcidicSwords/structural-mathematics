@@ -1,0 +1,42 @@
+name: Quantum boundary certificates
+on:
+  push:
+    branches: [competition/quantum]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Check finite optimum and exact circuit lowering
+        working-directory: competitions/google-verifiable-quantum-circuit-compilation/chemistry_research
+        run: |
+          python test_quadratic_broadcast.py
+          python test_quadratic_integration.py
+      - name: Check exclusive group rank certificates
+        working-directory: competitions/google-verifiable-quantum-circuit-compilation/loader_frontier
+        run: python test_group_rank_certificate.py
+      - name: Recompute source-bound portfolio prices
+        working-directory: competitions/google-verifiable-quantum-circuit-compilation
+        run: python verify_current_receipts.py
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/install-elan
+      - name: Check coefficient expansion in the pinned toolchain
+        working-directory: formal
+        run: |
+          lake exe cache get
+          lake env lean ../competitions/google-verifiable-quantum-circuit-compilation/chemistry_research/QuadraticBroadcast.lean
