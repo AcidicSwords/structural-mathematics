@@ -93,3 +93,27 @@ for trial in range(60):
     assert got==expected;checks+=1
 print('weighted independent-set projection',checks,'max_degree_seen',maxdegree,flush=True)
 print('all assertions passed',flush=True)
+# Every exterior assignment: independently enumerate all private orientations.
+from target_boundary import project_edge_interior,lift_edge_interior
+cases=0;lifts=0
+for trial in range(80):
+    n=rng.randrange(1,7);k=rng.randrange(0,5);allE=list(combinations(range(n),2));rng.shuffle(allE);E=allE[:rng.randrange(min(len(allE),7)+1)]
+    B=[tuple(rng.choice((-1,1))*rng.randrange(1,k+1) for _ in range(rng.randrange(4))) if k else () for _ in range(n)]
+    C,_=project_edge_interior(n,E,B)
+    for x in product((0,1),repeat=k):
+        def hit(c):return any(x[abs(a)-1]==int(a>0) for a in c)
+        covered={v for v,c in enumerate(B) if hit(c)}
+        yes=any(covered|{E[i][b] for i,b in enumerate(w)}==set(range(n)) for w in product((0,1),repeat=len(E)))
+        assert yes==all(map(hit,C));cases+=1
+        if yes:
+            h=lift_edge_interior(n,E,B,x);assert covered|set(h)==set(range(n));lifts+=1
+        else:
+            try:lift_edge_interior(n,E,B,x);raise AssertionError('invalid lift accepted')
+            except ValueError:pass
+print('boundary projection',dict(graphs=80,exterior_cases=cases,witness_lifts=lifts),flush=True)
+# Large tree and cyclic components: no private enumeration or weighted count.
+n=20000;E=[(i,i+1) for i in range(n-1)];B=[()]*n;B[17]=(1,);B[n-1]=(-2,)
+C,_=project_edge_interior(n,E,B);assert C==[(-2,1)]
+h=lift_edge_interior(n,E,B,(1,1));assert len(h)==n-1
+E.append((n-1,0));C,_=project_edge_interior(n,E,B);assert C==[]
+print('large projection',n,'vertices, one tree clause / no cycle clauses',flush=True)
