@@ -83,6 +83,8 @@ jobs:
         run: python tests/verify_capacity_boundary.py > capacity-boundary-verification.log
       - name: Verify singular quartic contraction and positive matching embeddings
         run: python tests/verify_quartic_boundary.py > quartic-boundary-verification.log
+      - name: Verify actual exchange, nonlinear feature and conditional proof boundaries
+        run: python tests/verify_exchange_boundary.py > exchange-boundary-verification.log
       - name: Install pinned elan
         uses: ./.github/actions/install-elan
       - name: Fetch pinned Mathlib cache and kernel-check the wave theory
@@ -142,5 +144,6 @@ jobs:
             target-boundary-verification.log
             capacity-boundary-verification.log
             quartic-boundary-verification.log
+            exchange-boundary-verification.log
             port-separator-verification.log
           if-no-files-found: ignore
