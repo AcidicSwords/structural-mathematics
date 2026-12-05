@@ -6,6 +6,25 @@ Minimize the total number of arithmetic instructions across 1,000 puzzles. Each 
 
 Entry and team merger close on **January 21, 2027 at 23:59 UTC**. Final submissions close on **January 28, 2027 at 23:59 UTC**. Keep the organizer's puzzles and sample in this workspace's ignored `data/` directory. [Local setup](../README.md) · [Timeline](https://www.kaggle.com/competitions/santa-2026/overview/timeline) · [Competition rules](https://www.kaggle.com/competitions/santa-2026/rules)
 
+
+## Joint coordinate acquisition — competitive search
+
+Use the current official leaderboard leader as the competitive upper bound. A local retained portfolio is only a search seed and is not the leaderboard standard. The latest leader score was not accessible during the December 5 experiment.
+
+The [coordinate optimizer](certificates/coordinate_optimizer.py) reverses the actual receiver demands of a candidate program to discover common one- and two-write helpers. It can retain neutral coordinate changes and replace multiple arithmetic cones together. The [support solver](certificates/support_bdd.py) computes the least rooted reachability fixed point of the selected grammar: for each optional value v, F(v) = X(v) AND OR over recipes (F(a) AND F(b)); starts are true. Minimizing the union of selected values across all targets charges shared helpers only once. Residual BDD functions on disjoint variable sets are minimized independently. This is an exact support optimum **only within the supplied grammar**, when the solver completes. Rootless cycles are not derivations. Caps and heuristic discovery/scheduling do not establish global infeasibility. Numerical support is not physical instruction count until register allocation and replay succeed.
+
+Run against the freshest legitimate public frontier or team portfolio, not just the historical local candidate:
+
+```sh
+S=competitions/santa-2026/certificates
+python "$S/test_support_acquisition.py"
+python "$S/coordinate_optimizer.py" "$PUZZLES" "$PUBLIC_FRONTIER" "$RUN/candidate.csv" --workers 8 --passes 3 --group-cap 512 --node-cap 400000
+```
+
+Use an existing run directory and fresh output filenames. The optimizer retains the parent program unless a shorter physical replay passes; its JSON receipt binds the inputs and output by SHA-256. Independently replay the resulting CSV with the organizer metric before submitting. No leaderboard submission is performed by this tool.
+
+Local checks: 650 inverse-operation comparisons and 280 exhaustive small-grammar comparisons; a constructed eight-target family acquired an unsupplied two-write common multiplier and fell from 16 to 10 legal instructions. On the retained large numerical fixture for scored_0470, the bounded acquisition scan did not find a shorter support. The actual incumbent CSV and complete current competition data were unavailable for this experiment. No official score improvement or universal optimum is claimed.
+
 ## Replay one puzzle
 
 Number the 48 registers from 0 to 47. Load `starting_values` in order starting at register 0. The remaining registers start undefined. A target counts as soon as it appears, including at initialization. Overwriting its register preserves that credit. Targets may appear in any order. [Puzzle specification](https://www.kaggle.com/competitions/santa-2026/data)
