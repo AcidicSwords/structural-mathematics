@@ -34,6 +34,8 @@ on:
       - "src/consequence_moments.py"
       - "src/target_recovery.py"
       - "tests/verify_target_recovery.py"
+      - "src/target_boundary.py"
+      - "tests/verify_target_boundary.py"
       - "tests/verify_consequence_moments.py"
       - "src/gram_observer.py"
       - "tests/verify_gram_observer.py"
@@ -118,6 +120,8 @@ jobs:
           python tests/verify_consequence_moments.py > consequence-moments-verification.log
       - name: Verify transposed target recovery, support surrogates and exact copy overlaps
         run: python tests/verify_target_recovery.py > target-recovery-verification.log
+      - name: Verify pure-input rigidity and exact decision boundary contraction
+        run: python tests/verify_target_boundary.py > target-boundary-verification.log
       - name: Install pinned elan
         uses: ./.github/actions/install-elan
       - name: Fetch pinned Mathlib cache and kernel-check the wave theory
@@ -144,6 +148,7 @@ jobs:
           lake env lean ../research/graded_wave/AlgebraicObserver.lean
           lake env lean ../research/graded_wave/ExistentialFrontier.lean
           lake env lean ../research/graded_wave/JetPorts.lean
+          lake env lean ../research/graded_wave/TargetBoundary.lean
           lake env lean ../research/graded_wave/PortSeparator.lean
       - name: Preserve experimental wave-check log
         if: always()
@@ -171,5 +176,6 @@ jobs:
             jet-ports-verification.log
             consequence-moments-verification.log
             target-recovery-verification.log
+            target-boundary-verification.log
             port-separator-verification.log
           if-no-files-found: ignore
