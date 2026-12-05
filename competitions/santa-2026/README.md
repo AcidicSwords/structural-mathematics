@@ -202,3 +202,7 @@ The [rooted arithmetic receiver construction](RETURN_TREES.md) acquires an exact
 ## Last-interaction core acquisition
 
 [Interaction core theory and proof scope](INTERACTION_CORE.md). The implicit bounded decision no longer needs a supplied numerical dictionary: peel the last interaction, derive one operand from the other and the output, and compute the joint suffix price for every acquired root. The three-helper, one-interaction route solves common-ancestor polynomial equations instead of expanding the second forward layer. Add `--return-merges 1` to the existing return-cut optimizer. Both prior scored optima (0676 and 0883) now have independently reproduced minimum interaction count one. No new official leaderboard gain is claimed.
+
+## Coupled interaction quotient
+
+[Joint core acquisition and two-root elimination](COUPLED_CORE.md) uses a canonical fractional-linear component chart, shared cycle root constraints, integer lattice/divisor domains and actual first-entry closure. The new unrestricted helper-budget route is `--return-joint` (omit `--return-merges`). It proves the entire published 25-value scored_0649 boundary optimum 28 independently, recovering the known witness; no new whole-portfolio score is claimed.

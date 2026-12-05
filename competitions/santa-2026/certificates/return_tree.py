@@ -239,7 +239,7 @@ def trim(graph,targets):
     return {v:r for v,r in graph.items() if v in need}
 
 
-def exchange(starts,targets,limit,incumbent_graph,cut_cap=64,helper_cap=3,seconds=20,node_cap=100000,merge_cap=0):
+def exchange(starts,targets,limit,incumbent_graph,cut_cap=64,helper_cap=3,seconds=20,node_cap=100000,merge_cap=0,joint=False):
     """Actual deletion-closure base, then exact shared unary receiver synthesis.
 
     Search selected old-helper deletions; require every remaining but blocked
@@ -249,7 +249,7 @@ def exchange(starts,targets,limit,incumbent_graph,cut_cap=64,helper_cap=3,second
     """
     from implicit_boundary import closure
     from itertools import combinations
-    if helper_cap<0 or cut_cap<1 or merge_cap<0:raise ValueError('invalid search cap')
+    if helper_cap<0 or cut_cap<1 or merge_cap<0 or (joint and merge_cap):raise ValueError('invalid or conflicting search options')
     S=set(starts);T=set(targets);G=trim(incumbent_graph,T);H=set(G)-T;D=S|set(G)
     degree={v:0 for v in H}
     for r in G.values():
@@ -259,7 +259,7 @@ def exchange(starts,targets,limit,incumbent_graph,cut_cap=64,helper_cap=3,second
     order=sorted(H,key=lambda v:(degree[v],v));deadline=monotonic()+seconds
     candidates=[];seen=set();tested=capped=attempted=work=core_work=core_joins=0
     def finish():
-        return sorted(candidates,key=len),dict(attempted=attempted,completed=tested,capped=capped,joined_states=work,merge_cap=merge_cap,core_work=core_work,core_joins=core_joins)
+        return sorted(candidates,key=len),dict(attempted=attempted,completed=tested,capped=capped,joined_states=work,merge_cap=merge_cap,joint=joint,core_work=core_work,core_joins=core_joins)
     for k in range(min(helper_cap+1,len(order)),0,-1):
         for U in combinations(order,k):
             if attempted>=cut_cap or monotonic()>=deadline:return finish()
@@ -267,7 +267,14 @@ def exchange(starts,targets,limit,incumbent_graph,cut_cap=64,helper_cap=3,second
             E=D-set(U)-R
             if len(E)>8:continue
             remaining=min(2,max(.001,deadline-monotonic()))
-            if merge_cap:
+            if joint:
+                from joint_core import decide
+                status,g2,stats=decide(R,E,limit,k-1,seconds=remaining,
+                                       states=node_cap,work=max(100000,node_cap*10),
+                                       prefer=set(G)-set(U)-R)
+                core_work+=stats.get('work',0);core_joins+=stats.get('joins',0)
+                if status=='UNKNOWN':capped+=1;continue
+            elif merge_cap:
                 from interaction_core import decide
                 status,g2,stats=decide(R,E,limit,len(E)+k-1,merge_cap,
                                        states=node_cap,seconds=remaining,

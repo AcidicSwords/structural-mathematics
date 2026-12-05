@@ -444,7 +444,10 @@
         "competitions/santa-2026/certificates/return_tree.py",
         "competitions/santa-2026/certificates/interaction_core.py",
         "competitions/santa-2026/certificates/fork_equations.py",
-        "competitions/santa-2026/INTERACTION_CORE.md"
+        "competitions/santa-2026/INTERACTION_CORE.md",
+        "competitions/santa-2026/certificates/joint_core.py",
+        "competitions/santa-2026/certificates/coupled_system.py",
+        "competitions/santa-2026/COUPLED_CORE.md"
       ],
       "receiver": "Cumulative target coverage on the actual register machine",
       "limit": "Retained local score and scoped optima; no universal program optimum."
@@ -1478,6 +1481,28 @@
       ],
       "kind": "lean",
       "path": "competitions/santa-2026/certificates/InteractionCore.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "check-santa-joint-core",
+      "route": "santa",
+      "groups": [
+        "santa-python"
+      ],
+      "kind": "python",
+      "path": "competitions/santa-2026/certificates/test_joint_core.py",
+      "cwd": "competitions/santa-2026/certificates",
+      "args": []
+    },
+    {
+      "id": "lean-santa-coupled-core",
+      "route": "santa",
+      "groups": [
+        "competition-lean"
+      ],
+      "kind": "lean",
+      "path": "competitions/santa-2026/certificates/CoupledCore.lean",
       "cwd": "formal",
       "args": []
     }

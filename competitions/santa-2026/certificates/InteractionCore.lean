@@ -220,7 +220,6 @@ theorem last_interaction_factor (legal : Gate V → Prop) (B : Set V)
   · have h1 := unary_merges_zero B p' up
     have h2 := unary_merges_zero B q hu
     rw [merges_append,h1,he,merges_append,merges_cons_binary B g q hn,h2]
-    omega
   · simp only [he,finish_append,finish]
     change finish (insert g.out P) q = finish P p' ∪ finish Q q'
     rw [eqn]
@@ -354,6 +353,25 @@ theorem attain_succ_iff (legal : Gate V → Prop) (B E : Set V) (k m : ℕ) :
       · rw [merges_append,merges_cons_binary B g post hn,unary_merges_zero B post hu]
         omega
 
+/-- Actual first entry across a closed numerical carrier. -/
+theorem first_exit (legal : Gate V → Prop) (A R : Set V) (xs : List (Gate V))
+    (hA : A ⊆ R) (hv : Valid legal A xs) (hout : ¬ finish A xs ⊆ R) :
+    ∃ g ∈ xs, legal g ∧ Enabled R g ∧ g.out ∉ R := by
+  classical
+  induction xs generalizing A with
+  | nil => exact False.elim (hout hA)
+  | cons g gs ih =>
+    obtain ⟨hl, he, ht⟩ := hv
+    by_cases hg : g.out ∈ R
+    · have hh : insert g.out A ⊆ R := by
+        intro x hx
+        rcases Set.mem_insert_iff.mp hx with rfl | hx
+        · exact hg
+        · exact hA hx
+      obtain ⟨q,hq,hlegal,hen,hqout⟩ := ih (insert g.out A) hh ht hout
+      exact ⟨q,List.mem_cons_of_mem g hq,hlegal,hen,hqout⟩
+    · exact ⟨g,List.mem_cons_self,hl,⟨hA he.1,hA he.2⟩,hg⟩
+
 /-- Cross multiplication of a common-ancestor fork. These equalities remain
 necessary at every positive integral evaluation of the paths. -/
 theorem fork_product (a b n d u v t : ℤ)
@@ -372,6 +390,7 @@ theorem fork_division (a b n d u v t : ℤ)
     (ha : a*d=n) (hb : b*v=u) (ht : a=t*b) : n*v=t*u*d := by
   rw [← ha, ← hb, ht] <;> ring
 
+#print axioms first_exit
 #print axioms partition_unary
 #print axioms last_interaction_factor
 #print axioms shortest_last_receiver
