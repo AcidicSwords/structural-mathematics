@@ -194,3 +194,7 @@ The existing portfolio optimizer accepts `--implicit-iterations 300
 --implicit-seconds 20` (off by default), preserves the independent cut
 receipt, and publishes a replacement only after the same physical allocation
 and replay checks. A capped solver gives no optimality assertion.
+
+## Rooted return trees
+
+The [rooted arithmetic receiver construction](RETURN_TREES.md) acquires an exact multi-output propagation graph from first entries and inverse exits. A subset-Steiner solver shares intermediate writes, with explicit separation of true two-nonbase-operand merge gates. Use `--return-cuts 64 --return-helpers 3 --return-seconds 20` in the existing optimizer. The reconstructed scored_0649 boundary gives 29 → 28 writes through independently acquired 442 and 471; the full 119 → 118 local replay ties the older public result. No new leaderboard score is claimed.
