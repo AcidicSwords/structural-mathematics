@@ -39,7 +39,6 @@ def oracle(A,d,w,p):
         return z if p is None else z%p
     return go((1<<n)-1)
 
-
 def random_skew(n,p):
     return matrix_from_edges(n,list(combinations(range(n),2)),[rng.randrange(p) for _ in combinations(range(n),2)],p)
 
