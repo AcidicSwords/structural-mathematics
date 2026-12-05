@@ -608,7 +608,11 @@
         "tests/verify_winding_frame.py",
         "tests/verify_winding_divisor.py",
         "research/graded_wave/ColorIntegralFrame.lean",
-        "math/COLOR_INTEGRAL_FRAME.md"
+        "math/COLOR_INTEGRAL_FRAME.md",
+        "src/winding_core.py",
+        "tests/verify_winding_core.py",
+        "research/graded_wave/ColorCoupledCore.lean",
+        "math/COLOR_COUPLED_CORE.md"
       ],
       "scopes": [],
       "references": [
@@ -617,8 +621,8 @@
         "math/GUARDED_BOUNDARY_ACQUISITION.md",
         "math/NONLINEAR_BOUNDARY.md"
       ],
-      "receiver": "Exact existential colour/gain/sign boundaries, actual witness lifts, packed norms and acquired quadratic/bilinear saturation with modular counting; integer winding lattice, exact integral fibre and minimum-cut repair, signed code symmetry; congruence-rounded cycle separation, exact star-period projection, thin lattice and implication completion; acquired unimodular difference frames, lazy normal acquisition and fixed-divisor circulation cuts",
-      "limit": "Supplied/admitted width, sign incidence, quadratic and bilinear hypotheses give polynomial exact projections. General support acquisition and residual search need not be small. Public proposals and local Lean scope are not upstream acceptance or P versus NP resolution. Fixed-square-homology decision has a proved fixed-integer-dimension reduction; unrestricted integer-period feasibility remains open. The reference enumerates periods, not Lenstra. Star period relaxation is exact under the graph condition; fixed projected integer dimension is tractable, no universal bound. Harmonic/LLL and implication admission failures refuse. The common-frame promise has a polynomial acquisition theorem using exact rational LP; the numerical reference accepts only replayed rational receipts. No uniform bound on coupled residual rank or divisor-group size."
+      "receiver": "Exact existential colour/gain/sign boundaries, actual witness lifts, packed norms and acquired quadratic/bilinear saturation with modular counting; integer winding lattice, exact integral fibre and minimum-cut repair, signed code symmetry; congruence-rounded cycle separation, exact star-period projection, thin lattice and implication completion; acquired unimodular difference frames, lazy normal acquisition and fixed-divisor circulation cuts; source-derived saturated exceptional integer core, signed parity projection and signed equality lattice lift",
+      "limit": "Supplied/admitted width, sign incidence, quadratic and bilinear hypotheses give polynomial exact projections. General support acquisition and residual search need not be small. Public proposals and local Lean scope are not upstream acceptance or P versus NP resolution. Fixed-square-homology decision has a proved fixed-integer-dimension reduction; unrestricted integer-period feasibility remains open. The reference enumerates periods, not Lenstra. Star period relaxation is exact under the graph condition; fixed projected integer dimension is tractable, no universal bound. Harmonic/LLL and implication admission failures refuse. The common-frame promise has a polynomial acquisition theorem using exact rational LP; the numerical reference accepts only replayed rational receipts. No uniform bound on coupled residual rank or divisor-group size. OG.30 proves unknown unimodular-core acquisition under bounded core and minimal-defect ranks; general signed-frame recognition and universal polynomial cost remain open."
     }
   ],
   "checks": [
@@ -1633,6 +1637,28 @@
       ],
       "kind": "lean",
       "path": "research/graded_wave/ColorIntegralFrame.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "check-winding-core",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_winding_core.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "lean-coupled-core",
+      "route": "color-boundary",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ColorCoupledCore.lean",
       "cwd": "formal",
       "args": []
     }
