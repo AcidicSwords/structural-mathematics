@@ -336,3 +336,361 @@ def path_moments(n,edges,s,t,r,d,target):
     return dict(moment_result(B[t],P[t],masks,target),tests=tests,peak=peak)
 
 
+def quadratic_path(h):
+    """A layered DAG whose s-t path labels are exactly q(x)=1, where
+    q=sum_i x_(2i)*x_(2i+1) over F2. Size O(h); no support enumeration.
+    """
+    ids={(0,0,0):0};E=[]
+    def v(t):
+        if t not in ids:ids[t]=len(ids)
+        return ids[t]
+    for j in range(h):
+        for q in (0,1):
+            u=(2*j,q,0)
+            if u not in ids:continue
+            for a in (0,1):
+                i=v((2*j+1,q,a));E.append((v(u),i,a<<(2*j)))
+                for b in (0,1):
+                    k=v((2*j+2,q^(a&b),0));E.append((i,k,b<<(2*j+1)))
+    t=ids[(2*h,1,0)]
+    return len(ids),tuple(E),0,t
+
+
+def binary_reduce(piv,x):
+    c=0
+    for k,(v,a) in sorted(piv.items(),reverse=True):
+        if x>>k&1:x^=v;c^=a
+    return x,c
+
+
+def local_label_table(n,E,M,labels,node_cap):
+    """Exact component support, with one actual matching per label; cap on
+    search nodes, not on distinct labels. Counts intentionally not protected.
+    """
+    adj=[[] for _ in range(n)]
+    for i,(u,v,_) in enumerate(E):adj[u].append(i)
+    order=sorted(range(n),key=lambda u:len(adj[u]));base=xor(labels[i] for i in M);T={};nodes=0;w=[None]*n
+    def visit(j,used,z):
+        nonlocal nodes
+        nodes+=1
+        if node_cap is not None and nodes>node_cap:raise RuntimeError('local matching budget exhausted')
+        if j==n:T.setdefault(z^base,tuple(w));return
+        u=order[j]
+        for i in adj[u]:
+            v=E[i][1]
+            if not used>>v&1:w[u]=i;visit(j+1,used|(1<<v),z^labels[i])
+    visit(0,0,0)
+    return list(T.items()),nodes
+
+
+def component_decision(n,E,M,labels,target,degree=2,local_cap=10000,join_cap=4096):
+    """Exact decision-specific SCC contraction. Saturated affine components
+    are quotiented by actual disjoint exchanges. Other local supports are
+    acquired under a search budget. A low-degree moment separator can
+    reject without reconstructing their global support. Final exact
+    target-window DP is optional and counts are not retained as authority.
+    """
+    A=arcs(n,E,M);G=nx.DiGraph();G.add_nodes_from(range(n));G.add_edges_from(A);H={};cycles=[];T=[];nodes=0;components=0;saturated=0
+    base=xor(labels[i] for i in M)
+    for C in nx.strongly_connected_components(G):
+        components+=1;V=sorted(C);pos={u:j for j,u in enumerate(V)};right={E[M[u]][1]:j for j,u in enumerate(V)}
+        I=[i for i,(u,v) in enumerate(A) if u in C and v in C];ids={i:j for j,i in enumerate(I)}
+        F=[(pos[E[i][0]],right[E[i][1]],E[i][2]) for i in I];N=tuple(ids[M[u]] for u in V);L=[labels[i] for i in I];a=xor(L[j] for j in N)
+        R=affine_exchange(len(V),F,N,L,a)
+        if R['saturated']:
+            saturated+=1
+            for cyc in R['inner_cycles']:
+                z=xor(L[j]^L[N[F[j][0]]] for j in cyc)
+                if binary_insert(H,z,1<<len(cycles)):cycles.append(tuple(I[j] for j in cyc))
+        else:
+            try:Q,num=local_label_table(len(V),F,N,L,local_cap)
+            except RuntimeError:return {'status':'UNRESOLVED','reason':'local matching cap','components':components}
+            nodes+=num;T.append([(z,tuple(I[j] for j in w)) for z,w in Q])
+    # Exact quotient by the attained independent translations from components.
+    t=binary_reduce(H,target^base)[0];Q=[[(binary_reduce(H,z)[0],w) for z,w in L] for L in T];B={};raw=[]
+    for L in Q:
+        for z,_ in L:
+            if binary_insert(B,z,1<<len(raw)):raw.append(z)
+    u=binary_coordinates(B,t)
+    info={'components':components,'saturated_components':saturated,'affine_rank':len(H),'residual_rank':len(B),'local_supports':tuple(len(L) for L in Q),'local_nodes':nodes}
+    if u is None:return dict(info,status='UNSAT',reason='quotient affine hull')
+    U=[[(binary_coordinates(B,z),w) for z,w in L] for L in Q];r=len(B)
+    J=moment_product(U,r,min(degree,r),u);info['moment_rank']=J['rank'];info['moment_features']=J['features']
+    if J['status']=='UNSAT':return dict(info,status='UNSAT',reason='moment separator',separator=J['separator'])
+    if J['status']=='OPEN':
+        if join_cap is None:return dict(info,status='UNRESOLVED',reason='moment hull only')
+        from capacity_boundary import syndrome_glue
+        J=syndrome_glue(U,u,cap=join_cap)
+        if J['status']!='SAT':return dict(info,status=J['status'],reason='exact residual window' if J['status']=='UNSAT' else 'residual window cap')
+    W=list(M)
+    for w in J['witness']:
+        for i in w:W[E[i][0]]=i
+    delta=target^xor(labels[i] for i in W);b=binary_coordinates(H,delta);assert b is not None
+    for j,cyc in enumerate(cycles):
+        if b>>j&1:
+            for i in cyc:W[E[i][0]]=i
+    assert is_matching(n,E,W) and xor(labels[i] for i in W)==target
+    return dict(info,status='SAT',witness=tuple(W))
+
+
+def solve_3dm_frontier(n,edges,degree=2,local_cap=10000,join_cap=4096):
+    n,E=validate(n,edges);R=reduce_3dm(n,E)
+    if R['status']!='OPEN':return R
+    ids=R['active'];F=[E[i] for i in ids];M=optimum(n,F,[0]*len(F));cols={c:i for i,c in enumerate(R['remaining'])};L=[1<<cols[z] if z in cols else 0 for _,_,z in F]
+    J=component_decision(n,F,M,L,(1<<len(cols))-1,degree,local_cap,join_cap)
+    R['component']=J;R['status']=J['status']
+    if J['status']=='SAT':
+        W=tuple(ids[i] for i in J['witness']);assert counts(n,E,W)==(1,)*n;R['witness']=W
+    return R
+
+
+def forced_hall(n,E,e):
+    """Hall obstruction after forcing triple e and excluding its used color.
+    Return None if the remaining ordinary bipartite graph has a perfect
+    matching; otherwise actual deficient left set in original coordinates.
+    """
+    u,v,z=E[e];left=set(range(n))-{u};right=set(range(n))-{v};G=nx.Graph();G.add_nodes_from(left);G.add_nodes_from(n+j for j in right)
+    G.add_edges_from((a,n+b) for a,b,c in E if a!=u and b!=v and c!=z)
+    M=nx.algorithms.bipartite.maximum_matching(G,top_nodes=left)
+    if all(a in M for a in left):return None
+    S={a for a in left if a not in M};T=set();Q=deque(S)
+    while Q:
+        a=Q.popleft()
+        for b in G[a]:
+            if b in T:continue
+            T.add(b)
+            assert b in M
+            j=M[b]
+            if j not in S:S.add(j);Q.append(j)
+    assert len(T)<len(S)
+    return tuple(sorted(S))
+
+
+def verify_forced_hall(n,E,e,S):
+    u,v,z=E[e];S=set(S)
+    if not S<=set(range(n))-{u}:return False
+    N={b for a,b,c in E if a in S and b!=v and c!=z}
+    return len(N)<len(S)
+
+
+def conditional_hall(n,edges):
+    """Iterate source-relative, single-triple Hall exclusions. Each deletion
+    has a local checkable Hall receipt; no branching on unproved choices.
+    """
+    n,E=validate(n,edges);active=list(range(len(E)));trace=[];calls=0
+    while True:
+        F=[E[i] for i in active];M=optimum(n,F,[0]*len(F));calls+=1
+        if M is None:return {'status':'UNSAT','active':tuple(active),'trace':trace,'calls':calls}
+        if counts(n,F,M)==(1,)*n:return {'status':'SAT','witness':tuple(active[i] for i in M),'active':tuple(active),'trace':trace,'calls':calls}
+        drop={}
+        for j in range(len(F)):
+            S=forced_hall(n,F,j);calls+=1
+            if S is not None:
+                assert verify_forced_hall(n,F,j,S);drop[j]=S
+        if not drop:return {'status':'OPEN','active':tuple(active),'trace':trace,'calls':calls}
+        trace.append({'active':tuple(active),'deletions':tuple((active[j],S) for j,S in drop.items())})
+        active=[i for j,i in enumerate(active) if j not in drop]
+
+
+def nonempty_exchange_family(h):
+    """3DM with every proper relative parity projection passing, yet no
+    rainbow. Root's compulsory cycle visits a nonempty subset of pairs.
+    """
+    if h<2:raise ValueError('h>=2')
+    r=2*h;n=r+1;E=[(u,u,u) for u in range(r)]
+    E.extend((r,u,r) for u in range(r))
+    for u in range(r):
+        E.append((u,r,u^1))
+        E.extend((u,v,u^1) for v in range(2*(u//2+1),r))
+    return n,E
+
+
+def poly_rem(a,b):
+    while a and a.bit_length()>=b.bit_length():a^=b<<(a.bit_length()-b.bit_length())
+    return a
+
+
+def poly_gcd(a,b):
+    while b:a,b=b,poly_rem(a,b)
+    return a
+
+
+class BinaryField:
+    """Small exact binary extension. Search irreducibles deterministically.
+    Construction cost is polynomial in field order, which is explicitly
+    chosen polynomial in the acquisition/error budget in the theorem.
+    """
+    def __init__(self,b=8):
+        if b<1:raise ValueError('field degree')
+        self.b=b;self.q=1<<b
+        for a in range(self.q+1,2*self.q,2):
+            x=poly_rem(2,a);z=x;ok=True
+            for i in range(1,b+1):
+                z=self._mul(z,z,a)
+                if i<=b//2 and poly_gcd(z^x,a)!=1:ok=False;break
+            if ok and z==x:self.f=a;break
+        else:raise AssertionError('no irreducible found')
+    def _mul(self,a,b,f):
+        z=0
+        while b:
+            if b&1:z^=a
+            b>>=1;a<<=1
+            if a&self.q:a^=f
+        return z
+    def mul(self,a,b):return self._mul(a,b,self.f)
+    def inv(self,a):
+        if not a:raise ZeroDivisionError
+        x=a;z=1;k=self.q-2
+        while k:
+            if k&1:z=self.mul(z,x)
+            x=self.mul(x,x);k>>=1
+        return z
+
+
+class MomentRing:
+    """F_{2^b}[eta]/(eta_i^2, monomials of degree>d), sparse coefficients."""
+    def __init__(self,r,d,F):self.r=r;self.d=d;self.F=F;self.masks=moment_masks(r,d);self.cache={}
+    def phi(self,s):
+        if s not in self.cache:self.cache[s]={a:1 for a in self.masks if s&a==a}
+        return self.cache[s]
+    def add(self,a,b):
+        c=dict(a)
+        for i,x in b.items():
+            y=c.get(i,0)^x
+            if y:c[i]=y
+            else:c.pop(i,None)
+        return c
+    def scale(self,a,b):return {i:self.F.mul(x,b) for i,x in a.items()} if b else {}
+    def mul(self,a,b):
+        c={};F=self.F
+        for i,x in a.items():
+            for j,y in b.items():
+                if i&j or (i|j).bit_count()>self.d:continue
+                k=i|j;z=c.get(k,0)^F.mul(x,y)
+                if z:c[k]=z
+                else:c.pop(k,None)
+        return c
+    def inv(self,a):
+        c=self.F.inv(a.get(0,0));u=self.scale({i:x for i,x in a.items() if i},c);z={0:1};s=z
+        for _ in range(self.d):
+            z=self.mul(z,u)
+            if not z:break
+            s=self.add(s,z)
+        return self.scale(s,c)
+
+
+def det_units(A,R):
+    A=[[dict(a) for a in row] for row in A];n=len(A);z={0:1}
+    for i in range(n):
+        j=next((j for j in range(i,n) if A[j][i].get(0,0)),None)
+        if j is None:return None
+        A[i],A[j]=A[j],A[i];a=A[i][i];z=R.mul(z,a);b=R.inv(a)
+        for j in range(i+1,n):
+            if A[j][i]:
+                c=R.mul(A[j][i],b)
+                for k in range(i+1,n):A[j][k]=R.add(A[j][k],R.mul(c,A[i][k]))
+    return z
+
+
+def det_moments(A,R):
+    """Exact numerical determinant over the local ring even if the base
+    matrix is singular. Interpolate det(A+xI) from unit-pivot shifts.
+    """
+    z=det_units(A,R)
+    if z is not None:return z
+    n=len(A);F=R.F
+    if F.q<=2*n+1:raise ValueError('larger field needed for singular interpolation')
+    T=[]
+    for a in range(1,F.q):
+        B=[[R.add(A[i][j],{0:a}) if i==j else A[i][j] for j in range(n)] for i in range(n)];z=det_units(B,R)
+        if z is not None:T.append((a,z))
+        if len(T)==n+1:break
+    assert len(T)==n+1
+    z={}
+    for a,v in T:
+        c=1
+        for b,_ in T:
+            if a!=b:c=F.mul(c,F.mul(b,F.inv(a^b)))
+        z=R.add(z,R.scale(v,c))
+    return z
+
+
+def matching_moments(n,E,labels,weights,R,left=None,right=None):
+    """Evaluate the formal same-word matching feature polynomial on a
+    specified weight assignment. Every edge has its own weight variable.
+    """
+    left=tuple(range(n)) if left is None else tuple(left);right=tuple(range(n)) if right is None else tuple(right)
+    if len(left)!=len(right) or len(E)!=len(labels) or len(E)!=len(weights):raise ValueError('matrix carrier')
+    L={u:i for i,u in enumerate(left)};V={v:i for i,v in enumerate(right)};A=[[{} for _ in right] for _ in left]
+    for (u,v,_),s,z in zip(E,labels,weights):
+        if u in L and v in V and z:
+            i,j=L[u],V[v];A[i][j]=R.add(A[i][j],R.scale(R.phi(s),z))
+    return det_moments(A,R)
+
+
+def query_moment(n,E,labels,separator,R,rng,trials=3):
+    """Find a real perfect matching on which the Boolean separator is one.
+    Independent random weights; zero after all trials is NOT an exact NO.
+    Cofactor expansion with the same weights lifts any nonzero result.
+    """
+    F=R.F;f=tuple(separator);evals=0
+    def value(a,s=0):return xor(R.mul(a,R.phi(s)).get(i,0) for i in f)
+    for _ in range(trials):
+        W=[rng.randrange(F.q) for _ in E];Z=matching_moments(n,E,labels,W,R);evals+=1
+        if value(Z):break
+    else:return {'status':'PIT_ZERO','evaluations':evals}
+    left=list(range(n));right=set(range(n));s=0;M=[]
+    while left:
+        u=left[0];found=False
+        for j,(a,v,_) in enumerate(E):
+            if a!=u or v not in right or not W[j]:continue
+            B=matching_moments(n,E,labels,W,R,left[1:],sorted(right-{v}));evals+=1
+            if value(B,s^labels[j]):
+                M.append(j);s^=labels[j];left=left[1:];right.remove(v);found=True;break
+        assert found
+    assert is_matching(n,E,M) and sum(s&i==i for i in f)%2==1
+    return {'status':'WITNESS','matching':tuple(M),'label':s,'evaluations':evals}
+
+
+def acquire_target_moments(n,E,labels,r,d,target,rng,field_degree=16,trials=3):
+    """Target-directed actual matching feature acquisition. Each nonzero
+    query enlarges the span. PIT_ZERO is a probabilistic candidate for a
+    global vanishing certificate, not admitted deterministic UNSAT.
+    """
+    F=BinaryField(field_degree);R=MomentRing(r,d,F);B=[];piv={};queries=evals=0
+    while True:
+        T=moment_result(B,piv,R.masks,target)
+        if T['status']!='UNSAT':return dict(T,queries=queries,evaluations=evals,field_order=F.q)
+        Q=query_moment(n,E,labels,T['separator'],R,rng,trials);queries+=1;evals+=Q['evaluations']
+        if Q['status']=='PIT_ZERO':
+            return dict(T,status='PIT_ZERO',queries=queries,evaluations=evals,field_order=F.q,per_query_error=min(1,n/F.q)**trials)
+        a=Q['label'];assert binary_insert(piv,feature(a,R.masks),1<<len(B));B.append((a,Q['matching']))
+
+
+def force_triple(n,E,e):
+    """Delete the three consumed coordinates and translate the actual source.
+    Returns the reduced triples and their original indices.
+    """
+    a,b,c=E[e];I=[i for i,(u,v,z) in enumerate(E) if u!=a and v!=b and z!=c]
+    return [(E[i][0]-int(E[i][0]>a),E[i][1]-int(E[i][1]>b),E[i][2]-int(E[i][2]>c)) for i in I],tuple(I)
+
+
+def conditioned_proof(n,edges,depth):
+    """Bounded source conditioning with exact face/lattice/affine leaf tests.
+    Depth controls actual triple choices, not a relaxation's degree. Failure
+    to close the tree returns OPEN. The tree is an executable reference;
+    serialized independent certificate replay remains separate.
+    """
+    n,E=validate(n,edges)
+    if depth<0:raise ValueError('depth')
+    R=reduce_3dm(n,E);nodes=1
+    if R['status']!='OPEN' or not depth:return dict(R,nodes=nodes)
+    I=R['active'];F=[E[i] for i in I];u=min(range(n),key=lambda a:sum(x==a for x,_,_ in F));children=[];unresolved=False
+    for j,(a,b,c) in enumerate(F):
+        if a!=u:continue
+        T,J=force_triple(n,F,j);Q=conditioned_proof(n-1,T,depth-1);nodes+=Q['nodes'];children.append((I[j],Q))
+        if Q['status']=='SAT':
+            W=(I[j],)+tuple(I[J[i]] for i in Q['witness']);W=tuple(sorted(W,key=lambda i:E[i][0]));assert is_matching(n,E,W) and counts(n,E,W)==(1,)*n
+            return dict(R,status='SAT',witness=W,nodes=nodes,children=children)
+        unresolved|=Q['status']!='UNSAT'
+    return dict(R,status='OPEN' if unresolved else 'UNSAT',nodes=nodes,children=children)
