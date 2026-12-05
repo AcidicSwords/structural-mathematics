@@ -86,7 +86,7 @@ for r in (1,2,3):
 assert possibilities(constant(5,1),(None,)*5)=={1:(0,)*5}
 print('passed',flush=True)
 # Compare the small Schur-product row chart with explicitly expanded tensors.
-from existential_frontier import tensor_row_chart,synchronized
+from existential_frontier import tensor_row_chart,synchronized,verify_synchronized
 from math import prod
 checks=0
 for _ in range(180):
@@ -103,7 +103,8 @@ for _ in range(80):
     fs=[minimize(clause(n,c)) for c in C]
     pat=tuple(rng.choice((0,1,None)) for _ in range(n))
     yes=any(truth(n,C,w) and all(a is None or a==b for a,b in zip(pat,w)) for w in cube((0,1),repeat=n))
-    out=synchronized(fs,pat)
+    out=synchronized(fs,pat,certificate=True)
+    assert verify_synchronized(fs,pat,out['prefixes'])==out['status']
     assert out['status']==('SAT' if yes else 'UNSAT')
     if yes:assert truth(n,C,out['witness']) and all(a is None or a==b for a,b in zip(pat,out['witness']))
     checks+=1
@@ -123,3 +124,15 @@ fs=[minimize(clause(9,(j,9))) for j in range(1,9)]
 out=synchronized(fs,cap=16)
 assert out['status']=='UNRESOLVED' and out['peak']==17
 print('unfavourable source order',out,flush=True)
+
+# Same-occurrence correlation and malformed UNSAT certificate rejection.
+fs=[clause(1,(1,)),clause(1,(-1,))]
+out=synchronized(fs,certificate=True)
+assert out['status']=='UNSAT' and verify_synchronized(fs,(None,),out['prefixes'])=='UNSAT'
+f=clause(2,(2,));out=synchronized([f],certificate=True)
+assert out['status']=='SAT'
+for bad in (((),(),()),(out['prefixes'][0],out['prefixes'][1],()),
+            (out['prefixes'][0],((2,),),out['prefixes'][2])):
+    try:verify_synchronized([f],(None,None),bad);raise AssertionError('bad proof accepted')
+    except ValueError:pass
+print('certificate replay',{'random_cases':80,'fixed_shared_choice_breaker':1,'malformed_rejected':3},flush=True)
