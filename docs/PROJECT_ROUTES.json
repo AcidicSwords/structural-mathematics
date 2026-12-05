@@ -592,7 +592,13 @@
         "tests/verify_color_sign_boundary.py",
         "tests/verify_color_norm_boundary.py",
         "research/graded_wave/ColorSignBoundary.lean",
-        "math/COLOR_SIGN_NORM.md"
+        "math/COLOR_SIGN_NORM.md",
+        "src/color_winding.py",
+        "src/color_cycle_receiver.py",
+        "tests/verify_color_winding.py",
+        "tests/verify_color_cycle_receiver.py",
+        "math/COLOR_WINDING.md",
+        "research/graded_wave/ColorWinding.lean"
       ],
       "scopes": [],
       "references": [
@@ -601,8 +607,8 @@
         "math/GUARDED_BOUNDARY_ACQUISITION.md",
         "math/NONLINEAR_BOUNDARY.md"
       ],
-      "receiver": "Exact existential colour/gain/sign boundaries, actual witness lifts, packed norms and acquired quadratic/bilinear saturation with modular counting",
-      "limit": "Supplied/admitted width, sign incidence, quadratic and bilinear hypotheses give polynomial exact projections. General support acquisition and residual search need not be small. Public proposals and local Lean scope are not upstream acceptance or P versus NP resolution."
+      "receiver": "Exact existential colour/gain/sign boundaries, actual witness lifts, packed norms and acquired quadratic/bilinear saturation with modular counting; integer winding lattice, exact integral fibre and minimum-cut repair, signed code symmetry",
+      "limit": "Supplied/admitted width, sign incidence, quadratic and bilinear hypotheses give polynomial exact projections. General support acquisition and residual search need not be small. Public proposals and local Lean scope are not upstream acceptance or P versus NP resolution. Fixed-square-homology decision has a proved fixed-integer-dimension reduction; unrestricted integer-period feasibility remains open. The reference enumerates periods, not Lenstra."
     }
   ],
   "checks": [
@@ -1529,6 +1535,39 @@
       ],
       "kind": "lean",
       "path": "research/graded_wave/ColorSignBoundary.lean",
+      "cwd": "formal",
+      "args": []
+    },
+    {
+      "id": "check-color-winding",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_winding.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "check-color-cycle-receiver",
+      "route": "color-boundary",
+      "groups": [
+        "wave-python"
+      ],
+      "kind": "python",
+      "path": "tests/verify_color_cycle_receiver.py",
+      "cwd": ".",
+      "args": []
+    },
+    {
+      "id": "lean-color-winding",
+      "route": "color-boundary",
+      "groups": [
+        "wave-lean"
+      ],
+      "kind": "lean",
+      "path": "research/graded_wave/ColorWinding.lean",
       "cwd": "formal",
       "args": []
     }
