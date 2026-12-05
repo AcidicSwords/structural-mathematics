@@ -254,31 +254,66 @@ theorem coset_lifts_span_eq (M : Submodule R V) (T : V →ₗ[R] V)
   · apply sup_le le_sup_left
     apply Submodule.span_le.mpr
     rintro _ ⟨i, rfl⟩
+    have hright : M.map T ≤ M ⊔ M.map T := le_sup_right
+    have hleft : M ≤ M ⊔ M.map T := le_sup_left
     have ht : T (g i) ∈ M ⊔ M.map T :=
-      le_sup_right ⟨g i, hg i, rfl⟩
+      hright ⟨g i, hg i, rfl⟩
     have hd : T (g i) - l i ∈ M ⊔ M.map T :=
-      le_sup_left (hLift i)
+      hleft (hLift i)
     have hsub := (M ⊔ M.map T).sub_mem ht hd
     have he : T (g i) - (T (g i) - l i) = l i := by abel
     rw [he] at hsub
     exact hsub
   · apply sup_le le_sup_left
-    have hc : M ≤ (M ⊔ Submodule.span R (Set.range l)).comap T := by
-      rw [← hGen]
+    have hc0 : Submodule.span R (Set.range g) ≤
+        (M ⊔ Submodule.span R (Set.range l)).comap T := by
       apply Submodule.span_le.mpr
       rintro _ ⟨i, rfl⟩
       change T (g i) ∈ M ⊔ Submodule.span R (Set.range l)
+      have hleft : M ≤ M ⊔ Submodule.span R (Set.range l) := le_sup_left
+      have hright : Submodule.span R (Set.range l) ≤
+          M ⊔ Submodule.span R (Set.range l) := le_sup_right
       have hd : T (g i) - l i ∈ M ⊔ Submodule.span R (Set.range l) :=
-        le_sup_left (hLift i)
+        hleft (hLift i)
       have hl : l i ∈ M ⊔ Submodule.span R (Set.range l) :=
-        le_sup_right (Submodule.subset_span ⟨i, rfl⟩)
+        hright (Submodule.subset_span ⟨i, rfl⟩)
       simpa only [sub_add_cancel] using
         (M ⊔ Submodule.span R (Set.range l)).add_mem hd hl
+    have hc : M ≤ (M ⊔ Submodule.span R (Set.range l)).comap T :=
+      hGen.ge.trans hc0
     rintro _ ⟨x, hx, rfl⟩
     exact hc hx
 
 #print axioms boundary_agrees_iff
 #print axioms boundary_zero_iff
 #print axioms coset_lifts_span_eq
+
+
+/-! ## CR.17: generation after reduction to the residue field -/
+
+section ResidueGeneration
+open TensorProduct
+variable {K W : Type*} [CommRing K] [IsLocalRing K]
+variable [AddCommGroup W] [Module K W] [Module.Finite K W]
+
+/-- The generation condition used by the exact image certificate is
+    Nakayama on the candidate finite module itself, not on the full ambient
+    free module. In particular the candidate may have torsion.
+    The triangular rank check and optimal price theorem are separate. -/
+theorem residue_generators_iff (S : Set W) :
+    Submodule.span (IsLocalRing.ResidueField K)
+      ((TensorProduct.mk K (IsLocalRing.ResidueField K) W
+        (1 : IsLocalRing.ResidueField K)) '' S) = ⊤ ↔
+    Submodule.span K S = ⊤ := by
+  let κ := IsLocalRing.ResidueField K
+  let g := TensorProduct.mk K κ W (1 : κ)
+  change Submodule.span κ (g '' S) = ⊤ ↔ Submodule.span K S = ⊤
+  rw [← Submodule.restrictScalars_eq_top_iff K, Submodule.restrictScalars_span K κ
+    Ideal.Quotient.mk_surjective, ← Submodule.map_span]
+  exact IsLocalRing.map_tensorProduct_mk_eq_top
+
+end ResidueGeneration
+
+#print axioms residue_generators_iff
 
 end SpectralCertificates.CompositionalResiduals
