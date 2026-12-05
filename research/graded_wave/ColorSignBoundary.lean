@@ -13,7 +13,7 @@ abbrev C := ZMod 3
 abbrev Support := C → Bool
 abbrev Rel := Bool → Bool → Bool
 
-def live (S : Support) : Prop := ∃ x, S x = true
+abbrev live (S : Support) : Prop := ∃ x, S x = true
 
 def singleton (x : C) : Support := fun y => decide (y=x)
 
@@ -58,7 +58,7 @@ theorem sumRun_exact (xs : List Support) (h : ∀ a ∈ xs, live a) :
 def shifted (c : C) (t : Option C) : Option C := t.map (fun a => c-a)
 
 theorem vertex_reduce : ∀ (S : Support) (c z : C), live S →
-    (∃ a : C, S a=true ∧ z+a≠c) ↔ shifted c (tag S) ≠ some z := by decide
+    ((∃ a : C, S a=true ∧ z+a≠c) ↔ shifted c (tag S) ≠ some z) := by decide
 
 def sign (b : Bool) : C := if b then 1 else -1
 
@@ -81,15 +81,18 @@ def perm (f : Bool) : Rel := fun a b => decide (b=xor a f)
 def compose (R S : Rel) : Rel := fun a b =>
   (R a false && S false b) || (R a true && S true b)
 
-def good (R : Rel) : Prop :=
+abbrev good (R : Rel) : Prop :=
   (∀ a, ∃ b, R a b=true) ∧ (∀ b, ∃ a, R a b=true)
 
-def wide (R : Rel) : Prop := ∃ a, R a false=true ∧ R a true=true
+abbrev wide (R : Rel) : Prop := ∃ a, R a false=true ∧ R a true=true
 
 def describes (R : Rel) (t : Option Bool) : Prop := good R ∧
   match t with
   | some f => ∀ a b, R a b=perm f a b
   | none => wide R
+
+instance (R : Rel) (t : Option Bool) : Decidable (describes R t) := by
+  cases t <;> unfold describes <;> infer_instance
 
 def rowTag (a b : Bool) (r : Option C) : Option Bool :=
   if r=some 0 then some (xor a b) else none
@@ -176,7 +179,7 @@ theorem packed_projection {K V : Type*} [Field K] [AddCommGroup V]
 
 -- Tag-polynomial injection without choosing a finite field extension.
 open Polynomial in
-def tagPack {K : Type*} [Field K] : List K → Polynomial K
+noncomputable def tagPack {K : Type*} [Field K] : List K → Polynomial K
   | [] => 0
   | a::as => Polynomial.C a + Polynomial.X * tagPack as
 
