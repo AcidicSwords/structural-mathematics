@@ -161,3 +161,57 @@ def conflict_graph(tables):
             for j in L[k+1:]:
                 if patterns[i][v]!=patterns[j][v]:E.add((i,j))
     return labels,tuple(sorted(E)),groups
+
+
+def project_edge_interior(n,edges,boundary):
+    """Eliminate opposite-signed private edge bits, retaining exterior clauses.
+    boundary[v] is a collection of exterior literals (nonzero signed integers).
+    Returns one disjunction per tree component, dropping cyclic components.
+    The raw component list also suffices to reconstruct a private witness.
+    """
+    E,inc=graph_data(n,edges);boundary=[tuple(B) for B in boundary]
+    if len(boundary)!=n or any(not a for B in boundary for a in B):raise ValueError('boundary clauses')
+    seen=set();components=[];clauses=[]
+    for r in range(n):
+        if r in seen:continue
+        Q=deque([r]);seen.add(r);V=[];F=set()
+        while Q:
+            v=Q.popleft();V.append(v)
+            for u,i in inc[v]:
+                F.add(i)
+                if u not in seen:seen.add(u);Q.append(u)
+        tree=len(F)==len(V)-1
+        components.append((tuple(V),tuple(sorted(F)),tree))
+        if tree:
+            C=tuple(sorted(set(a for v in V for a in boundary[v])))
+            if not any(-a in C for a in C):clauses.append(C)
+    return clauses,components
+
+
+def lift_edge_interior(n,edges,boundary,exterior):
+    """Given a satisfying projected exterior assignment, lift to edge heads.
+    Raises ValueError when the exterior assignment fails the projection.
+    """
+    E,inc=graph_data(n,edges);boundary=[tuple(B) for B in boundary]
+    _,components=project_edge_interior(n,E,boundary)
+    def yes(a):
+        if not 1<=abs(a)<=len(exterior):raise ValueError('exterior index')
+        return exterior[abs(a)-1]==int(a>0)
+    covered=[any(yes(a) for a in B) for B in boundary];head=[None]*len(E)
+    for V,F,tree in components:
+        if tree:
+            roots=[v for v in V if covered[v]]
+            if not roots:raise ValueError('exterior fails a tree component')
+            r=roots[0];seen={r};Q=deque([r])
+            while Q:
+                v=Q.popleft()
+                for u,i in inc[v]:
+                    if u not in seen:seen.add(u);head[i]=u;Q.append(u)
+        else:
+            ids={v:i for i,v in enumerate(V)}
+            out=orientation_cover(len(V),[(ids[E[i][0]],ids[E[i][1]]) for i in F])
+            assert out['status']=='SAT'
+            for i,h in zip(F,out['heads']):head[i]=V[h]
+    assert all(h in e for h,e in zip(head,E))
+    assert all(covered[v] or v in head for v in range(n))
+    return tuple(head)
