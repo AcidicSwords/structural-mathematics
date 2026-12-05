@@ -197,4 +197,88 @@ end Scalar
 #print axioms scaled_invariance_iff
 #print axioms short_output_submodule_iff
 
+
+/-! ## CR.12–14: boundary agreement and consequence-preserving lifts
+
+The annihilator separation premise is explicit; its finite-ring Smith proof
+and the optimal query and information count are not hidden inside these lemmas.
+-/
+
+/-- Every test annihilating M agrees on the two images of each x in M. -/
+def BoundaryAgrees (M : Submodule R V) (T U : V →ₗ[R] V) : Prop :=
+  ∀ x ∈ M, ∀ f : V →ₗ[R] R,
+    (∀ y ∈ M, f y = 0) → f (T x) = f (U x)
+
+/-- The exact quotient crossing is characterized by the boundary tests. -/
+theorem boundary_agrees_iff (M : Submodule R V)
+    (T U : V →ₗ[R] V)
+    (hSep : ∀ z : V,
+      (∀ f : V →ₗ[R] R, (∀ y ∈ M, f y = 0) → f z = 0) → z ∈ M) :
+    BoundaryAgrees M T U ↔ ∀ x ∈ M, T x - U x ∈ M := by
+  constructor
+  · intro h x hx
+    apply hSep
+    intro f hf
+    rw [map_sub, h x hx f hf, sub_self]
+  · intro h x hx f hf
+    have he := hf (T x - U x) (h x hx)
+    rw [map_sub] at he
+    exact sub_eq_zero.mp he
+
+/-- One boundary vanishing contract is precisely invariance. -/
+theorem boundary_zero_iff (M : Submodule R V)
+    (T : V →ₗ[R] V)
+    (hSep : ∀ z : V,
+      (∀ f : V →ₗ[R] R, (∀ y ∈ M, f y = 0) → f z = 0) → z ∈ M) :
+    Preserves T M ↔
+      ∀ x ∈ M, ∀ f : V →ₗ[R] R,
+        (∀ y ∈ M, f y = 0) → f (T x) = 0 := by
+  constructor
+  · intro h x hx f hf
+    exact hf _ (h x hx)
+  · intro h x hx
+    exact hSep _ (fun f hf => h x hx f hf)
+
+/-- Lifts of actual image cosets suffice to reconstruct the exact next
+    additive module. Neither the lifts nor the supplied generators need
+    be individually attained words. -/
+theorem coset_lifts_span_eq (M : Submodule R V) (T : V →ₗ[R] V)
+    (g l : ι → V) (hGen : Submodule.span R (Set.range g) = M)
+    (hLift : ∀ i, T (g i) - l i ∈ M) :
+    M ⊔ Submodule.span R (Set.range l) = M ⊔ M.map T := by
+  have hg : ∀ i, g i ∈ M := by
+    intro i
+    rw [← hGen]
+    exact Submodule.subset_span ⟨i, rfl⟩
+  apply le_antisymm
+  · apply sup_le le_sup_left
+    apply Submodule.span_le.mpr
+    rintro _ ⟨i, rfl⟩
+    have ht : T (g i) ∈ M ⊔ M.map T :=
+      le_sup_right ⟨g i, hg i, rfl⟩
+    have hd : T (g i) - l i ∈ M ⊔ M.map T :=
+      le_sup_left (hLift i)
+    have hsub := (M ⊔ M.map T).sub_mem ht hd
+    have he : T (g i) - (T (g i) - l i) = l i := by abel
+    rw [he] at hsub
+    exact hsub
+  · apply sup_le le_sup_left
+    have hc : M ≤ (M ⊔ Submodule.span R (Set.range l)).comap T := by
+      rw [← hGen]
+      apply Submodule.span_le.mpr
+      rintro _ ⟨i, rfl⟩
+      change T (g i) ∈ M ⊔ Submodule.span R (Set.range l)
+      have hd : T (g i) - l i ∈ M ⊔ Submodule.span R (Set.range l) :=
+        le_sup_left (hLift i)
+      have hl : l i ∈ M ⊔ Submodule.span R (Set.range l) :=
+        le_sup_right (Submodule.subset_span ⟨i, rfl⟩)
+      simpa only [sub_add_cancel] using
+        (M ⊔ Submodule.span R (Set.range l)).add_mem hd hl
+    rintro _ ⟨x, hx, rfl⟩
+    exact hc hx
+
+#print axioms boundary_agrees_iff
+#print axioms boundary_zero_iff
+#print axioms coset_lifts_span_eq
+
 end SpectralCertificates.CompositionalResiduals
