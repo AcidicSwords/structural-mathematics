@@ -14,7 +14,7 @@ import numpy as np
 from joint_banked import plan, emit
 
 
-def build(source, destination, splits=(16,32,64)):
+def build(source, destination, splits=(16,32,64), receiver_fiber=False):
     import kickmix
     from projective_loader import read_source
     from check_total_xor import prove
@@ -39,7 +39,7 @@ def build(source, destination, splits=(16,32,64)):
             expected=[pack((delta[:,j//7]>>(j%7))&1) for j in range(35)]
             candidates=[]
             for columns in splits:
-                p=plan(table,35,columns)
+                p=plan(table,35,columns,receiver_fiber=receiver_fiber)
                 try:
                     ops,r=emit(p,range(11),range(11,46),range(46,128))
                 except ValueError as e:
@@ -68,7 +68,7 @@ def build(source, destination, splits=(16,32,64)):
                                  **r,kmb_sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
         params['angle_words']=words
         np.savez(out/'submission.npz',**params)
-        report=dict(status='FULL_XOR_CERTIFIED_UNPRICED',
+        report=dict(status='FULL_XOR_CERTIFIED_UNPRICED',receiver_fiber=receiver_fiber,
                     source_sha256=hashlib.file_digest(source.open('rb'),'sha256').hexdigest(),
                     addresses=len(words),windows=receipts,
                     static_paid_per_pass=sum(r['paid_CCX'] for r in receipts))
@@ -80,4 +80,5 @@ def build(source, destination, splits=(16,32,64)):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('source',type=Path); p.add_argument('destination',type=Path)
-    a=p.parse_args(); print(json.dumps(build(a.source.resolve(),a.destination.resolve()),indent=2))
+    p.add_argument('--receiver-fiber',action='store_true')
+    a=p.parse_args(); print(json.dumps(build(a.source.resolve(),a.destination.resolve(),receiver_fiber=a.receiver_fiber),indent=2))

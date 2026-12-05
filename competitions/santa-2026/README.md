@@ -120,3 +120,7 @@ retained dictionary receipt (not the original physical trace) gives
 only the original numerical dictionary survives each closure. No shorter
 actual competition program was found. This is a chart-expressivity test,
 not an update to the leaderboard or a lower bound on unrestricted programs.
+
+## Multiport cost-conditioned acquisition
+
+The [deformation acquisition theorems](../../math/DEFORMATION_ACQUISITION.md) replace individual lines by integer lattice strata, derive collision and deletion-crossing conditions from actual arithmetic, and join separate lines at a common attainable helper. Enable `--multiport-charts 1 --slice-states 100 --entry-cap 100000` in the existing optimizer. All accepted changes still require physical register replay. The constructed joint fixture saves one of six writes despite 289 individually exhausted line dictionaries; the retained scored_0470 paired scan checks 77,131 collision candidates and finds no saving. The multiport scan is capped. No new competition score is claimed.

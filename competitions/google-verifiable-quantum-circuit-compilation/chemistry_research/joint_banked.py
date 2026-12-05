@@ -112,13 +112,14 @@ class Plan:
     independent_products: int
 
 
-def plan(table, outputs, columns=16):
+def plan(table, outputs, columns=16, receiver_fiber=False):
     """Packed vector-valued table on an initial interval of addresses."""
     table = list(map(int, table))
     if not table or outputs < 1 or columns < 1 or columns & (columns-1):
         raise ValueError('invalid table shape')
     if any(v < 0 or v >= 1 << outputs for v in table):
         raise ValueError('invalid output word')
+    valid = table.copy()
     h = (len(table)+columns-1)//columns
     # Choose a zero-mixed completion outside the valid address interval.
     while len(table) < h*columns:
@@ -134,8 +135,12 @@ def plan(table, outputs, columns=16):
                 for i in range(h) for j in range(columns))
         pure.append((a,b)); planes.append(m)
     products = mixed_generators(planes,h,columns)
-    return Plan(h,columns,outputs,tuple(pure),products,
-                sum((len(factor(m,h,columns))+1)//2 for m in planes))
+    p = Plan(h,columns,outputs,tuple(pure),products,
+             sum((len(factor(m,h,columns))+1)//2 for m in planes))
+    if receiver_fiber:
+        from rank_tight import improve_plan
+        return improve_plan(valid,p)
+    return p
 
 
 def eval_plan(p, address):

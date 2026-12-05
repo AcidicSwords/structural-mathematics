@@ -369,3 +369,7 @@ python projective_tree.py source/dfthcsos/submission.npz
 ```
 
 [Exact optimizer and exhaustive checker](projective_tree.py) · [Measured result and source hash](projective_tree.json)
+
+## Rank-tight shared receiver acquisition
+
+[DA.03–04](../../../math/DEFORMATION_ACQUISITION.md) acquires common rank-two mixed products from actual row/column intersections and inverse pairings. The partial bank is restored by a shared linear solve on its valid addresses. Enable `--receiver-fiber` in `build_joint_loader.py`; the old mixed-product plan is retained as a fallback. The balanced synthetic split uses 414 rather than 527 mixed terms; this is not an improvement over every address split or a real organizer measurement. The source-bound all-target/phase checker and portfolio pricing remain mandatory.
