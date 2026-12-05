@@ -320,3 +320,62 @@ def verify_polynomial_decoder(basis,candidate,decoder,rho,p,e,limit=None):
             value=(value+t)%m
         if value!=vals[-1]:return False
     return True
+
+
+def decoder_degree_bound(h,p,e):
+    m=modulus(p,e)
+    if h<0:raise ValueError('negative code dimension')
+    return min(h*(m-1),h*(p-1)+p*(e-1))
+
+
+def evaluate_newton_decoder(decoder,code,m):
+    ans=0
+    for c,alpha in decoder:
+        t=c
+        for x,a in zip(code,alpha):
+            for j in range(a):t=t*(x-j)%m
+        ans=(ans+t)%m
+    return ans
+
+
+def synthesize_decoder(basis,candidate,rho,p,e,max_degree,limit=None,max_terms=None):
+    """Exact bounded-degree Newton decoder, without an ambient polynomial lift.
+
+    None means no decoder at this degree; if the degree reaches the universal
+    bound it means no polynomial decoder over R at all. A resource cap raises.
+    Negative witnesses are actual factor points with inconsistent equations.
+    """
+    m=modulus(p,e);h=len(basis);fs=[*basis,candidate];n=len(candidate.port)
+    if max_degree<0:raise ValueError('negative degree')
+    indices=[]
+    for alpha in grid(h,min(max_degree,decoder_degree_bound(h,p,e)),p,e):
+        if max_terms is not None and len(indices)>=max_terms:raise RuntimeError('decoder term budget exhausted')
+        indices.append(alpha)
+    P,k,ops=compress([f.port for f in fs],p,e)
+    D=2*max(candidate.degree,max(sum(a*f.degree for a,f in zip(alpha,basis)) for alpha in indices))
+    space=RowSpan(p,e,len(indices)+1);rows=[];points=[];c=(0,)*len(indices)
+    for count,v in enumerate(grid(rho*k,D,p,e)):
+        if limit is not None and count>=limit:raise RuntimeError('decoder grid budget exhausted')
+        Y=tuple(v[i*k:(i+1)*k] for i in range(rho))
+        vals=tuple(evaluate_block(mm(Y,Q,m) if k else tuple((0,)*f.width for _ in range(rho)),f.terms,m) for f,Q in zip(fs,P))
+        row=tuple(evaluate_newton_decoder(((1,alpha),),vals[:-1],m) for alpha in indices)+(vals[-1],)
+        if space.add(row):
+            rows.append(row);points.append(v);c=solve(rows,len(indices),m)
+            if c is None:break
+    if c is None:
+        return None,[lift(tuple(v[i*k:(i+1)*k] for i in range(rho)),n,ops,m) for v in points]
+    return [(a,alpha) for a,alpha in zip(c,indices) if a],[]
+
+
+def verify_newton_decoder(basis,candidate,decoder,rho,p,e,limit=None):
+    m=modulus(p,e);fs=[*basis,candidate]
+    decoder=[(index(c),tuple(index(a) for a in alpha)) for c,alpha in decoder]
+    if any(len(alpha)!=len(basis) or any(a<0 for a in alpha) for _,alpha in decoder):raise ValueError('decoder exponents')
+    P,k,_=compress([f.port for f in fs],p,e)
+    D=2*max(candidate.degree,max((sum(a*f.degree for a,f in zip(alpha,basis)) for _,alpha in decoder),default=0))
+    for count,v in enumerate(grid(rho*k,D,p,e)):
+        if limit is not None and count>=limit:raise RuntimeError('decoder replay budget exhausted')
+        Y=tuple(v[i*k:(i+1)*k] for i in range(rho))
+        vals=tuple(evaluate_block(mm(Y,Q,m) if k else tuple((0,)*f.width for _ in range(rho)),f.terms,m) for f,Q in zip(fs,P))
+        if evaluate_newton_decoder(decoder,vals[:-1],m)!=vals[-1]:return False
+    return True
