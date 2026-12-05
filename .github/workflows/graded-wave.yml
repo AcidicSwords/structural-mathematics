@@ -16,6 +16,10 @@ on:
       - "math/GOAL_CONSEQUENCE.md"
       - "math/COMPOSITIONAL_RESIDUALS.md"
       - "tests/verify_compositional_residuals.py"
+      - "src/residual_frontier.py"
+      - "tests/verify_frontier.py"
+      - "src/scalar_envelope.py"
+      - "tests/verify_scalar_envelope.py"
       - "src/reflection_interface.py"
       - "src/two_terminal.py"
       - "tests/verify_two_terminal.py"
@@ -75,6 +79,10 @@ jobs:
         run: python -X utf8 tests/verify_receiver_return_compiler.py > receiver-return-verification.log
       - name: Verify compositional residual interaction and port horizons
         run: python tests/verify_compositional_residuals.py > residual-verification.log
+      - name: Verify exact frontier query bounds and sparse all-order acquisition
+        run: python tests/verify_frontier.py > frontier-verification.log
+      - name: Verify scalar all-prime envelope and parallel lasso
+        run: python tests/verify_scalar_envelope.py > scalar-envelope-verification.log
       - name: Install pinned elan
         uses: ./.github/actions/install-elan
       - name: Fetch pinned Mathlib cache and kernel-check the wave theory
@@ -96,6 +104,7 @@ jobs:
           lake env lean ../research/graded_wave/PartitionBoundary.lean
           lake env lean ../research/graded_wave/PortReturnCompiler.lean
           lake env lean ../research/graded_wave/ReceiverReturn.lean
+          lake build SpectralCertificates.Horizon
           lake env lean ../research/graded_wave/CompositionalResiduals.lean
       - name: Preserve experimental wave-check log
         if: always()
@@ -114,4 +123,6 @@ jobs:
             port-return-verification.log
             receiver-return-verification.log
             residual-verification.log
+            frontier-verification.log
+            scalar-envelope-verification.log
           if-no-files-found: ignore
