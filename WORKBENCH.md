@@ -2,6 +2,8 @@
 
 Use this guide to build a proof, check a published result, or register a new theorem. The [mathematical index](docs/CONTRACTS.md) gives the current coverage for each source record. For a new proof, the roadmap gives the prerequisites and the shared handoff identifies the first open implication. [Formalization roadmap](GOAL.md) · [Shared handoff](autonomy/STATE.md)
 
+For the active experimental continuation, first read the [live research map](GOAL.md#current-research-map-and-evidence-boundary), then inspect draft [PR #9](https://github.com/AcidicSwords/structural-mathematics/pull/9) and its exact branch head. The [experimental workflow](.github/workflows/graded-wave.yml) lists the Python reference tests and explicitly scoped Lean entry files. These are separate from the 101 historical proof contracts. A green experimental build verifies the listed tests and Lean declarations only; it does not silently extend the historical ledger. Run the original graded-wave verifier without rewriting retained evidence using `python -c "import runpy; runpy.run_path('tests/verify_graded_wave.py')['run']()"`. Do not update the pinned toolchain just to import a newer external proof; record a separate, versioned transfer with its exact hypotheses and dependencies.
+
 ## Set up a checkout
 
 Install Git, Python 3.12 and elan (the Lean toolchain manager). Clone the default `main` branch. In an existing clean checkout of `main`, use `git pull --ff-only` before starting a topic branch. [Pinned Lean toolchain](formal/lean-toolchain) · [Mathlib and dependency revisions](formal/lake-manifest.json) · [Python requirements](requirements.txt)
