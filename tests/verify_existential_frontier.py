@@ -136,3 +136,40 @@ for bad in (((),(),()),(out['prefixes'][0],out['prefixes'][1],()),
     try:verify_synchronized([f],(None,None),bad);raise AssertionError('bad proof accepted')
     except ValueError:pass
 print('certificate replay',{'random_cases':80,'fixed_shared_choice_breaker':1,'malformed_rejected':3},flush=True)
+# Odd-charge Tseitin: exact prefix ranks via graph incidence, independent
+# boundary syndrome enumeration, and transfer from parity to CNF factors.
+from existential_frontier import parity
+rankchecks=0;syndrome_checks=0;cnf_checks=0
+for nv,E in [(4,[(a,b) for a in range(4) for b in range(a+1,4)]),
+             (6,[(a,b) for a in range(3) for b in range(3,6)]),
+             (6,[(a,(a+1)%6) for a in range(6)])]:
+    for trial in range(8):
+        E=E[:];rng.shuffle(E);n=len(E);charge=[1]+[0]*(nv-1)
+        incident=[[i for i,(a,b) in enumerate(E) if v in (a,b)] for v in range(nv)]
+        fs=[parity(n,ls,q) for ls,q in zip(incident,charge)]
+        out=synchronized(fs,certificate=True);assert out['status']=='UNSAT'
+        assert verify_synchronized(fs,(None,)*n,out['prefixes'])=='UNSAT'
+        for i in range(n):
+            seen={v for v,ls in enumerate(incident) if any(j<i for j in ls)}
+            B={v for v in seen if any(j>=i for j in incident[v])};C=seen-B
+            parts=[{v} for v in range(nv)]
+            for a,b in E[:i]:
+                P=parts[a]|parts[b]
+                for v in P:parts[v]=P
+            c=len({frozenset(parts[v]) for v in seen})
+            expected=2**(len(B)-c)
+            assert len(out['prefixes'][i])==expected;rankchecks+=1
+            sigs=set()
+            for w in cube((0,1),repeat=i):
+                syndrome=[sum(w[j] for j in ls if j<i)%2 for ls in incident]
+                if all(syndrome[v]==charge[v] for v in C):sigs.add(tuple(syndrome[v] for v in sorted(B)))
+            assert len(sigs)==expected;syndrome_checks+=1
+        if nv==4 and trial<4:
+            clauses=[]
+            for ls,q in zip(incident,charge):
+                for w in cube((0,1),repeat=len(ls)):
+                    if sum(w)%2!=q:clauses.append(tuple(-j-1 if b else j+1 for j,b in zip(ls,w)))
+            cnf=synchronized([minimize(clause(n,c)) for c in clauses],certificate=True)
+            assert cnf['status']=='UNSAT'
+            assert all(len(a)>=len(b) for a,b in zip(cnf['prefixes'],out['prefixes']));cnf_checks+=n+1
+print('Tseitin',{'edge_orders':24,'prefix_rank_checks':rankchecks,'independent_syndrome_checks':syndrome_checks,'CNF_rank_transfer_checks':cnf_checks},flush=True)
