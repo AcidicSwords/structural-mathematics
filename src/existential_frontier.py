@@ -299,3 +299,84 @@ def parity(n,variables,charge):
             core.append(tuple(int(t==charge) if i==n-1 else 1<<t for t in dest))
         cores.append(tuple(core))
     return minimize(Train((1,)+(2,)*(n-1)+(1,),tuple(cores)))
+
+
+def nullspace(rows,n):
+    """Basis of vectors annihilated by the given binary rows."""
+    B=Basis()
+    for v in rows:B.insert(v)
+    piv={i:z for i,(z,_) in B.piv.items()}
+    out=[]
+    for j in range(n):
+        if j in piv:continue
+        x=1<<j
+        for i,row in sorted(piv.items()):
+            if (x&row).bit_count()%2:x^=1<<i
+        out.append(x)
+    return out
+
+
+class Affine:
+    def __init__(self,n):self.n=n;self.piv={};self.bad=False
+    def insert(self,row,b):
+        while row:
+            i=row.bit_length()-1
+            if i not in self.piv:self.piv[i]=(row,b);return True
+            r,c=self.piv[i];row^=r;b^=c
+        if b:self.bad=True
+        return False
+    def chart(self):
+        if self.bad:raise ValueError('inconsistent affine system')
+        x=0
+        for i,(row,b) in sorted(self.piv.items()):
+            if ((x&row).bit_count()%2)^b:x^=1<<i
+        return x,nullspace([row for row,_ in self.piv.values()],self.n)
+
+
+def project(x,indices):return sum(((x>>j)&1)<<i for i,j in enumerate(indices))
+
+
+def affine_residual(n,tables,cap=None):
+    """Acquire local affine consequences, then enumerate only the joint
+    nonlinear residual port. Each local table is (ordered indices, allowed
+    local bit masks). Tables must describe the actual input constraints.
+    The cap is on final residual rank, not a claim of global impossibility.
+    """
+    if n<0:raise ValueError('dimension')
+    T=[]
+    for ids,S in tables:
+        ids=tuple(index(i) for i in ids);S=frozenset(index(x) for x in S)
+        if len(set(ids))!=len(ids) or any(not 0<=i<n for i in ids) or any(not 0<=x<1<<len(ids) for x in S):raise ValueError('table')
+        T.append((ids,S))
+    A=Affine(n);rounds=0;checks=0
+    while True:
+        x,K=A.chart();before=len(A.piv);residual=[];rounds+=1
+        for ids,S in T:
+            b=project(x,ids);P=Basis()
+            for v in K:P.insert(project(v,ids))
+            feasible=[]
+            for s in S:
+                # Membership without changing P.
+                z=s^b
+                while z and z.bit_length()-1 in P.piv:z^=P.piv[z.bit_length()-1][0]
+                if not z:feasible.append(s)
+                checks+=1
+            if not feasible:return {'status':'UNSAT','rounds':rounds,'affine_rank':len(A.piv),'checks':checks,'residual_rank':None}
+            a=feasible[0]
+            for f in nullspace([y^a for y in feasible],len(ids)):
+                row=sum(1<<j for i,j in enumerate(ids) if f>>i&1)
+                A.insert(row,(f&a).bit_count()%2)
+                if A.bad:return {'status':'UNSAT','rounds':rounds,'affine_rank':len(A.piv),'checks':checks,'residual_rank':None}
+            if len(feasible)!=1<<len(P.raw):residual.append((ids,S))
+        if len(A.piv)==before:break
+    ids=tuple(sorted({j for I,_ in residual for j in I}));B=Basis()
+    for v in K:B.insert(project(v,ids),v)
+    r=len(B.raw);info={'rounds':rounds,'affine_rank':len(A.piv),'checks':checks,'residual_rank':r}
+    if cap is not None and r>cap:return dict(info,status='UNRESOLVED')
+    for c in range(1<<r):
+        y=x
+        for i in bits(c):y^=B.tags[i]
+        if all(project(y,I) in S for I,S in residual):
+            assert all(project(y,I) in S for I,S in T)
+            return dict(info,status='SAT',witness=tuple((y>>j)&1 for j in range(n)))
+    return dict(info,status='UNSAT')
