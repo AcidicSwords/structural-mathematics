@@ -7,6 +7,7 @@ that replay cost is deliberately separate from acquisition query counts.
 from collections import deque
 from dataclasses import dataclass
 from math import isqrt
+from operator import index
 
 @dataclass(frozen=True)
 class Tag:
@@ -21,7 +22,7 @@ class Basis:
     def reduce(self, v):
         if len(v) != self.d:
             raise ValueError('vector dimension')
-        x = [int(t) % self.p for t in v]
+        x = [index(t) % self.p for t in v]
         for k, r in self.rows:
             a = x[k]
             if a:
@@ -43,7 +44,10 @@ class Basis:
 
 
 def mv(A, x, p):
-    return tuple(sum(a*b for a,b in zip(row,x)) % p for row in A)
+    if any(len(row)!=len(x) for row in A):
+        raise ValueError('matrix/vector dimension')
+    x=tuple(index(b) for b in x)
+    return tuple(sum(index(a)*b for a,b in zip(row,x)) % p for row in A)
 
 
 def basis(tags, p, d):
@@ -97,6 +101,12 @@ def frontier(actions, baseline, colours, prior, p, d, factors=None):
     marked = set(all_ids)-set(baseline)
     if not set(factors) <= marked:
         raise ValueError('only marked factors allowed')
+    if any(len(actions[a])!=d or any(len(row)!=d for row in actions[a]) for a in all_ids):
+        raise ValueError('source action dimension')
+    for B,C in factors.values():
+        r=len(C)
+        if not r or len(B)!=d or any(len(row)!=r for row in B) or any(len(row)!=d for row in C):
+            raise ValueError('port factor dimension')
     L = basis((t for part in prior for t in part),p,d)
     M = basis(L.tags,p,d)
     queue = deque()
@@ -133,3 +143,38 @@ def frontier(actions, baseline, colours, prior, p, d, factors=None):
         for a in all_ids:
             apply(a,t)
     return M.tags, {'delta':len(M.tags)-len(L.tags),'widths':widths,'counts':counts}
+
+
+
+def reconstruct(active, mask, p, d):
+    """Only active birth generators are stored, not all subset modules."""
+    return basis((t for J,part in active.items() if J & mask == J for t in part),p,d).tags
+
+
+def acquire_interactions(actions, baseline, colours, baseline_tags, p, d, factors=None):
+    """Acquire all nonzero support residuals by extending active predecessors.
+
+    The baseline chart must already be source-certified. A missing subset
+    is reconstructed from the active birth generators supported inside it.
+    Full independent replay is separate from these acquisition counts.
+    """
+    k=len(colours)
+    active={0:basis(baseline_tags,p,d).tags}
+    reports={}
+    if not active[0]: return active,reports
+    for order in range(1,k+1):
+        candidates=sorted({J|(1<<i) for J,part in active.items()
+                           if J.bit_count()==order-1 and part
+                           for i in range(k) if not J>>i&1})
+        if not candidates: break
+        for I in candidates:
+            indices=[i for i in range(k) if I>>i&1]
+            groups=[colours[i] for i in indices]
+            prior=[reconstruct(active,I^(1<<i),p,d) for i in indices]
+            relevant={a for group in groups for a in group}
+            local_factors={a:f for a,f in (factors or {}).items() if a in relevant}
+            tags,meta=frontier(actions,baseline,groups,prior,p,d,local_factors)
+            reports[I]=meta
+            if meta['delta']:
+                active[I]=tags[-meta['delta']:]
+    return active,reports
