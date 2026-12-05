@@ -215,3 +215,51 @@ def lift_edge_interior(n,edges,boundary,exterior):
     assert all(h in e for h,e in zip(head,E))
     assert all(covered[v] or v in head for v in range(n))
     return tuple(head)
+
+
+def condense_cnf(n,clauses):
+    """Discover and eliminate pure and opposite read-twice variables.
+    Every step preserves exact existential projection on remaining variables.
+    Steps store only source-bound graph/assignment data for reverse lifting.
+    """
+    C=[]
+    for c in clauses:
+        S=set(c)
+        if any(not 1<=abs(a)<=n for a in S):raise ValueError('literal')
+        if not any(-a in S for a in S):C.append(tuple(sorted(S)))
+    trace=[];removed=set();before=sum(map(len,C))
+    while C and all(C):
+        occ={}
+        for j,c in enumerate(C):
+            for a in c:occ.setdefault(abs(a),[]).append((j,a>0))
+        pure={v:int(L[0][1]) for v,L in occ.items() if all(b==L[0][1] for _,b in L)}
+        if pure:
+            trace.append(('pure',tuple(sorted(pure.items()))));removed.update(pure)
+            C=[c for c in C if not any(abs(a) in pure for a in c)]
+        else:
+            private={v:L for v,L in occ.items() if len(L)==2}
+            if not private:break
+            variables=list(private);E=[tuple(j for j,_ in private[v]) for v in variables]
+            first=[int(private[v][0][1]) for v in variables]
+            B=[tuple(a for a in c if abs(a) not in private) for c in C]
+            trace.append(('edge',len(C),tuple(E),tuple(B),tuple(variables),tuple(first)))
+            removed.update(variables);C,_=project_edge_interior(len(C),E,B)
+        after=sum(map(len,C));assert after<=before;before=after
+    return {'clauses':C,'removed':tuple(sorted(removed)),'trace':trace}
+
+
+def lift_condensed(n,result,assignment):
+    """Lift any full-length assignment satisfying the reduced clauses.
+    Coordinates of eliminated variables may initially have arbitrary values.
+    """
+    x=list(assignment)
+    if len(x)!=n or any(b not in (0,1) for b in x):raise ValueError('assignment')
+    if not all(any(x[abs(a)-1]==int(a>0) for a in c) for c in result['clauses']):raise ValueError('reduced assignment is not satisfying')
+    for step in reversed(result['trace']):
+        if step[0]=='pure':
+            for v,b in step[1]:x[v-1]=b
+        else:
+            _,k,E,B,variables,first=step
+            heads=lift_edge_interior(k,E,B,x)
+            for v,e,b,h in zip(variables,E,first,heads):x[v-1]=b if h==e[0] else 1-b
+    return tuple(x)
