@@ -25,6 +25,9 @@ on:
       - "src/image_frontier.py"
       - "tests/verify_image_frontier.py"
       - "math/ALGEBRAIC_OBSERVER.md"
+      - "math/EXISTENTIAL_FRONTIER.md"
+      - "src/existential_frontier.py"
+      - "tests/verify_existential_frontier.py"
       - "src/gram_observer.py"
       - "tests/verify_gram_observer.py"
       - "src/port_separator.py"
@@ -100,6 +103,8 @@ jobs:
         run: python tests/verify_gram_observer.py > gram-observer-verification.log
       - name: Verify port-intersection separation and counterexample-guided decoders
         run: python tests/verify_port_separator.py > port-separator-verification.log
+      - name: Verify existential frontier, exact certificate ranks and affine residuals
+        run: python tests/verify_existential_frontier.py > existential-frontier-verification.log
       - name: Install pinned elan
         uses: ./.github/actions/install-elan
       - name: Fetch pinned Mathlib cache and kernel-check the wave theory
@@ -124,6 +129,7 @@ jobs:
           lake build SpectralCertificates.Horizon
           lake env lean ../research/graded_wave/CompositionalResiduals.lean
           lake env lean ../research/graded_wave/AlgebraicObserver.lean
+          lake env lean ../research/graded_wave/ExistentialFrontier.lean
           lake env lean ../research/graded_wave/PortSeparator.lean
       - name: Preserve experimental wave-check log
         if: always()
@@ -147,5 +153,6 @@ jobs:
             condition-boundary-verification.log
             image-frontier-verification.log
             gram-observer-verification.log
+            existential-frontier-verification.log
             port-separator-verification.log
           if-no-files-found: ignore
