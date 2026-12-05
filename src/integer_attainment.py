@@ -9,6 +9,10 @@ from itertools import combinations
 HOLE = ((0,0,2),(0,1,0),(0,2,1),(1,1,1),(1,2,0),(2,0,0),(2,2,1),(2,2,2))
 HOLE_FRACTION = tuple(Fraction(v,7) for v in (4,2,1,5,2,3,1,3))
 HOLE_SIGNED = (0,0,1,1,0,1,-1,1)
+HOLE2 = ((0,0,2),(0,1,0),(0,2,1),(0,2,2),(1,0,1),(1,2,0),(2,0,1),(2,1,2),(2,2,0))
+HOLE2_FRACTION = tuple(Fraction(v,5) for v in (1,2,1,1,3,2,1,3,1))
+HOLE2_SIGNED = (1,0,1,-1,0,1,0,1,0)
+HOLE2_COVERS = ((0,1,0,1,2,0,0,1,1),(1,1,1,0,2,1,0,2,1))
 
 
 def carrier(n, triples):
@@ -32,7 +36,7 @@ def incidence(n,T,u):
     return tuple(sum(u[j] for j in L) for L in rows(n,T))
 
 
-def single_defect(n,triples):
+def single_defect(n,triples,conductor_two=False):
     """Parsimonious synchronized fallback reduction for arbitrary 3DM.
     On 3-regular sources also supplies a uniform positive fractional lift.
     All auxiliary coordinates are local to the indicated vertex class.
@@ -42,21 +46,29 @@ def single_defect(n,triples):
         ((i,n+i,n+i),(n+i,i,2*n+i),(2*n+i,2*n+i,i)))
     connectors=tuple((n+i,2*n+i,n+i) for i in range(1,n))+tuple(
         (2*n+i,n+(i+1)%n,2*n+(i+1)%n) for i in range(n))
-    H=tuple(tuple(off+j for j in e) for e in HOLE)
+    gate=HOLE2 if conductor_two else HOLE
+    gate_fraction=HOLE2_FRACTION if conductor_two else HOLE_FRACTION
+    gate_signed=HOLE2_SIGNED if conductor_two else HOLE_SIGNED
+    pair=(0,5) if conductor_two else (0,4)
+    H=tuple(tuple(off+j for j in e) for e in gate)
     bridge=((off+2,2*n,n),(n,off+1,off+1))
     E=T+fallback+connectors+H+bridge
-    signed=(0,)*len(T)+(1,)*len(fallback)+(0,)*len(connectors)+HOLE_SIGNED+(0,0)
-    near=fallback+(H[2],H[5])
+    signed=(0,)*len(T)+(1,)*len(fallback)+(0,)*len(connectors)+gate_signed+(0,0)
+    near=fallback+tuple(H[j] for j in pair)
     assert incidence(N,E,signed)==(1,)*(3*N)
     assert len(near)==N-1 and all(len({e[i] for e in near})==N-1 for i in range(3))
-    fraction=None
+    fraction=None;dilations=()
+    if conductor_two:
+        dilations=tuple((0,)*len(T)+(k,)*len(fallback)+(0,)*len(connectors)+g+(0,0) for k,g in zip((2,3),HOLE2_COVERS))
+        assert all(incidence(N,E,g)==(k,)*(3*N) for k,g in zip((2,3),dilations))
     if all(len(L)==3 for L in rows(n,T)):
         fraction=(Fraction(1,6),)*len(T)+(Fraction(1,2),)*(len(fallback)+len(connectors))
-        fraction+=tuple(a/2+Fraction(int(j in (0,4)),2) for j,a in enumerate(HOLE_FRACTION))+(Fraction(1,2),)*2
-        assert incidence(N,E,fraction)==(1,)*(3*N) and min(fraction)>=Fraction(1,14)
+        fraction+=tuple(a/2+Fraction(int(j in pair),2) for j,a in enumerate(gate_fraction))+(Fraction(1,2),)*2
+        assert incidence(N,E,fraction)==(1,)*(3*N) and min(fraction)>=Fraction(1,10 if conductor_two else 14)
         assert max(map(len,rows(N,E)))<=4
     return dict(n=N,edges=E,signed=signed,near=near,fraction=fraction,
-                original_count=len(T),fallback_count=len(fallback),connector_count=len(connectors))
+                original_count=len(T),fallback_count=len(fallback),connector_count=len(connectors),
+                gate_size=len(gate),gate_pair=pair,dilations=dilations)
 
 
 def rref(eq,n):
