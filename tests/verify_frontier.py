@@ -150,3 +150,62 @@ assert verify(seeds,A,(0,1),T,p,d) and len(T)==l+3<d
 assert meta['widths']==[1,1] and meta['delta']==1
 assert sum(c['ambient'] for c in meta['counts'].values())==4
 print('proper_frontier',{'dimension':d,'old_dimension':l+2,'result_dimension':len(T),'widths':meta['widths'],'delta':meta['delta'],'frontier_queries':4,'fresh_queries':2*len(T)})
+
+
+# All-order compiler: independent actual closure for every subset.
+from residual_frontier import acquire_interactions, reconstruct
+count=0; checks=0; qsum=0; bound_sum=0; candidate_sum=0
+for rep in range(64):
+    p,d=2,4; k=4
+    seeds=[tuple(rng.randrange(p) for _ in range(d))]
+    baseline=(0,) if rep%2 else ()
+    colours=tuple((i+1,) for i in range(k))
+    ids=baseline+tuple(i+1 for i in range(k))
+    A={a:random_matrix(d,d,p) for a in ids}
+    if rep%3:
+        A.update({a:tuple(tuple(rng.randrange(p) if i==j+1 else 0 for j in range(d)) for i in range(d)) for a in ids})
+    D=close(seeds,A,baseline,p,d)
+    active,reports=acquire_interactions(A,baseline,colours,D,p,d)
+    for I in range(1<<k):
+        allowed=baseline+tuple(i+1 for i in range(k) if I>>i&1)
+        result=reconstruct(active,I,p,d)
+        assert verify(seeds,A,allowed,result,p,d)
+        actual=oracle(seeds,A,allowed,p,d)
+        assert span([t.vector for t in result],d,p)==actual
+        if I:
+            lower=span([t.vector for i in range(k) if I>>i&1 for t in reconstruct(active,I^(1<<i),p,d)],d,p)
+            assert len(actual)==len(lower)*2**len(active.get(I,()))
+        checks+=1
+    for I,meta in reports.items():
+        assert all(g<=len(active.get(I^(1<<i),())) for g,i in zip(meta['widths'],[i for i in range(k) if I>>i&1]))
+    q=sum(c['ambient'] for m in reports.values() for c in m['counts'].values())
+    bound=k*len(D)+(len(baseline)+k)*sum(len(part) for I,part in active.items() if I)
+    assert q<=bound
+    assert len(reports)<=sum(k-I.bit_count() for I,part in active.items() if part)
+    qsum+=q;bound_sum+=bound;candidate_sum+=len(reports);count+=1
+print('all_order',{'systems':count,'subset_checks':checks,'actual_queries':qsum,'sum_bound':bound_sum,'candidates':candidate_sum})
+# Million potential subsets, two nonempty active birth modules.
+k=20;d=4;p=2;seeds=[(1,0,0,0)]
+A={a:tuple(tuple(int((a,i,j) in ((1,1,0),(2,2,1))) for j in range(d)) for i in range(d)) for a in range(1,k+1)}
+D=close(seeds,A,(),p,d)
+active,reports=acquire_interactions(A,(),tuple((i+1,) for i in range(k)),D,p,d)
+assert set(active)=={0,1,3}
+assert verify(seeds,A,tuple(A),reconstruct(active,(1<<k)-1,p,d),p,d)
+q=sum(c['ambient'] for m in reports.values() for c in m['counts'].values())
+assert q<=k*3
+print('sparse_support',{'colours':k,'potential_subsets':1<<k,'candidates':len(reports),'active_nonempty':len(active)-1,'source_queries':q})
+
+# Source tag and malformed input rejection.
+from residual_frontier import Tag
+assert not verify(seeds,A,tuple(A),[Tag((0,1,0,0),0,())],p,d)
+try:
+    mv(((1,0),),(1,),2)
+    raise AssertionError('malformed dimension accepted')
+except ValueError:
+    pass
+try:
+    basis([Tag((1.5,0),0)],2,2)
+    raise AssertionError('noninteger residue accepted')
+except TypeError:
+    pass
+print('negative_source_checks',3)
