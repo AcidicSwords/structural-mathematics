@@ -16,7 +16,22 @@ from color_winding import difference_lift
 
 
 class Refusal(Exception):
-    pass
+    def __init__(self,message,*,calls=0,branches=0):
+        super().__init__(message)
+        self.calls=calls
+        self.branches=branches
+
+
+def exact_scalar(x):
+    """The replay carrier excludes floating point, including integer-looking floats."""
+    return type(x) in (int,Q)
+
+
+def linear_carrier(A,b,n,integral=False):
+    scalar=(lambda x:type(x) is int) if integral else exact_scalar
+    return (type(n) is int and n>=0 and len(A)==len(b) and
+            all(len(a)==n and all(scalar(x) for x in a) for a in A) and
+            all(scalar(x) for x in b))
 
 
 def mat(rows,n):
@@ -93,7 +108,7 @@ def signed_solve(rows,rhs,n):
     roundings are represented by 2-SAT. The rounding theorem is complete.
     """
     A=tuple(map(tuple,rows));b=tuple(rhs)
-    if any(len(a)!=n or not is_signed_row(a) for a in A) or len(A)!=len(b):raise ValueError('signed carrier')
+    if not linear_carrier(A,b,n,integral=True) or any(not is_signed_row(a) for a in A):raise ValueError('integer signed carrier')
     arcs=[]
     def node(i,s):return 2*i+int(s<0)
     for j,(a,c) in enumerate(zip(A,b)):
@@ -131,12 +146,14 @@ def certified_lp(A,b,n,c):
     Only checked rational receipts are admitted. Floating solver status is not a proof.
     """
     A=tuple(map(tuple,A));b=tuple(b);c=tuple(c);m=len(A)
+    if not linear_carrier(A,b,n) or len(c)!=n or not all(exact_scalar(x) for x in c):raise ValueError('exact LP carrier')
     if not n:
         bad=next((i for i,x in enumerate(b) if x<0),None)
         return dict(status='OPT',point=(),value=Q(0),dual=(Q(0),)*m) if bad is None else dict(status='EMPTY',dual=tuple(Q(int(i==bad)) for i in range(m)))
     import numpy as np
     from scipy.optimize import linprog
-    M=np.array(A,dtype=float).reshape((m,n));B=np.array(b,dtype=float);C=np.array(c,dtype=float)
+    try:M=np.array(A,dtype=float).reshape((m,n));B=np.array(b,dtype=float);C=np.array(c,dtype=float)
+    except (OverflowError,ValueError) as e:raise Refusal('LP coefficient outside proposal carrier') from e
     if not all(np.isfinite(x).all() for x in (M,B,C)):raise Refusal('LP coefficient outside proposal carrier')
     p=linprog(-C,A_ub=M,b_ub=B,bounds=[(None,None)]*n,method='highs-ds')
     for den in (10**3,10**6,10**9):
@@ -155,12 +172,17 @@ def certified_lp(A,b,n,c):
 
 
 def verify_lp(A,b,c,R):
-    y=R['dual'];n=len(c)
-    if len(y)!=len(A) or any(x<0 for x in y):return False
-    v=tuple(sum(a[j]*x for a,x in zip(A,y)) for j in range(n))
-    if R['status']=='EMPTY':return not any(v) and dot(y,b)<0
-    z=R['point']
-    return len(z)==n and v==tuple(c) and all(dot(a,z)<=d for a,d in zip(A,b)) and dot(y,b)==dot(c,z)==R['value']
+    """Reject malformed or inexact receipts before any arithmetic is trusted."""
+    try:
+        A=tuple(map(tuple,A));b=tuple(b);c=tuple(c);y=tuple(R['dual']);n=len(c)
+        if not linear_carrier(A,b,n) or not all(exact_scalar(x) for x in c):return False
+        if R['status'] not in ('EMPTY','OPT') or len(y)!=len(A) or any(not exact_scalar(x) or x<0 for x in y):return False
+        v=tuple(sum(a[j]*x for a,x in zip(A,y)) for j in range(n))
+        if R['status']=='EMPTY':return not any(v) and dot(y,b)<0
+        z=tuple(R['point'])
+        return (len(z)==n and all(exact_scalar(x) for x in z) and exact_scalar(R['value']) and
+                v==c and all(dot(a,z)<=d for a,d in zip(A,b)) and dot(y,b)==dot(c,z)==R['value'])
+    except (KeyError,TypeError,ValueError,IndexError):return False
 
 
 def vertexize(A,b,x,n):
@@ -183,8 +205,11 @@ def core_relaxation(A,b,n,d,lp_cap=None):
     A=tuple(map(tuple,A));b=tuple(b);Z=(0,)*n;calls=0;branches=0;stack=[(A,b,())];tree={}
     def lp(R,c,v):
         nonlocal calls
-        if lp_cap is not None and calls>=lp_cap:raise Refusal('core LP budget')
-        calls+=1;P=certified_lp(R,c,n,v);assert verify_lp(R,c,v,P);return P
+        if lp_cap is not None and calls>=lp_cap:raise Refusal('core LP budget',calls=calls,branches=branches)
+        calls+=1
+        try:P=certified_lp(R,c,n,v)
+        except Refusal as e:raise Refusal(str(e),calls=calls,branches=branches) from e
+        assert verify_lp(R,c,v,P);return P
     def pinned(R,c,i,k):
         a=tuple(int(j==i) for j in range(n));return R+(a,tuple(-x for x in a)),c+(k,-k)
     if d==1:
@@ -212,27 +237,33 @@ def core_relaxation(A,b,n,d,lp_cap=None):
 
 def verify_core_no(A,b,n,d,R):
     """Replay a complete core-only split tree or rank-one interval exclusion."""
-    A=tuple(map(tuple,A));b=tuple(b);Z=(0,)*n;kind=R['certificate_kind'];C=R['certificate']
-    if kind=='rank-one LP':return d==1 and C['status']=='EMPTY' and verify_lp(A,b,(1,)+(0,)*(n-1),C)
-    if kind=='rank-one interval':
-        if d!=1:return False
-        L,U=C;v=(1,)+(0,)*(n-1)
-        return L['status']==U['status']=='OPT' and verify_lp(A,b,tuple(-x for x in v),L) and verify_lp(A,b,v,U) and -L['value'].__floor__()>U['value'].__floor__()
-    if kind!='core split tree':return False
-    stack=[((),A,b)];seen=set()
-    while stack:
-        path,T,c=stack.pop();seen.add(path);node=C.get(path)
-        if node is None:return False
-        if node[0]=='leaf':
-            P=node[1]
-            if P['status']!='EMPTY' or not verify_lp(T,c,Z,P):return False
-        elif node[0]=='split':
-            _,i,k=node
-            if not 0<=i<d or type(k) is not int:return False
-            a=tuple(int(j==i) for j in range(n))
-            stack.extend(((path+(0,),T+(a,),c+(k,)),(path+(1,),T+(tuple(-x for x in a),),c+(-k-1,))))
-        else:return False
-    return seen==set(C)
+    try:
+        A=tuple(map(tuple,A));b=tuple(b)
+        if not linear_carrier(A,b,n) or type(d) is not int or not 0<=d<=n or R['status']!='EMPTY':return False
+        Z=(0,)*n;kind=R['certificate_kind'];C=R['certificate']
+        if kind=='rank-one LP':return d==1 and C['status']=='EMPTY' and verify_lp(A,b,(1,)+(0,)*(n-1),C)
+        if kind=='rank-one interval':
+            if d!=1:return False
+            L,U=C;v=(1,)+(0,)*(n-1)
+            return L['status']==U['status']=='OPT' and verify_lp(A,b,tuple(-x for x in v),L) and verify_lp(A,b,v,U) and -L['value'].__floor__()>U['value'].__floor__()
+        if kind!='core split tree' or not isinstance(C,dict):return False
+        if any(type(path) is not tuple or any(type(bit) is not int or bit not in (0,1) for bit in path) for path in C):return False
+        stack=[((),A,b)];seen=set()
+        while stack:
+            path,T,c=stack.pop();seen.add(path);node=C.get(path)
+            if not node:return False
+            if node[0]=='leaf':
+                if len(node)!=2:return False
+                P=node[1]
+                if P['status']!='EMPTY' or not verify_lp(T,c,Z,P):return False
+            elif node[0]=='split':
+                _,i,k=node
+                if type(i) is not int or not 0<=i<d or type(k) is not int:return False
+                a=tuple(int(j==i) for j in range(n))
+                stack.extend(((path+(0,),T+(a,),c+(k,)),(path+(1,),T+(tuple(-x for x in a),),c+(-k-1,))))
+            else:return False
+        return seen==set(C)
+    except (KeyError,TypeError,ValueError,IndexError):return False
 
 
 def simple_walks(W):
@@ -258,11 +289,19 @@ def cut_from_walk(B,base,basis,W):
 
 
 def verify_source_row(B,base,basis,receipt):
-    a,b,w,W=receipt
-    if not W:return False
-    if any((u,v)!=(B['edges'][e] if s==1 else B['edges'][e][::-1]) or s not in (-1,1) for u,v,_,_,e,s in W):return False
-    if len({x[0] for x in W})!=len(W) or not all(x[1]==y[0] for x,y in zip(W,W[1:]+W[:1])):return False
-    return cut_from_walk(B,base,basis,W)==(a,b,w)
+    try:
+        a,b,w,W=receipt;a=tuple(a);w=tuple(w);W=tuple(map(tuple,W));base=tuple(base);basis=tuple(map(tuple,basis));r=len(B['target'])
+        if (len(base)!=r or any(type(x) is not int for x in base) or
+            any((x-y)%6 for x,y in zip(base,crt_base(B))) or
+            any(len(v)!=r or any(type(x) is not int or x%6 for x in v) for v in basis) or
+            not linear_carrier((a,),(b,),len(basis),integral=True) or
+            len(w)!=r or any(type(x) is not int for x in w) or not W):return False
+        for u,v,_,_,e,s in W:
+            if type(e) is not int or not 0<=e<len(B['edges']) or type(s) is not int or s not in (-1,1):return False
+            if type(u) is not int or type(v) is not int or (u,v)!=(B['edges'][e] if s==1 else B['edges'][e][::-1]):return False
+        if len({x[0] for x in W})!=len(W) or not all(x[1]==y[0] for x,y in zip(W,W[1:]+W[:1])):return False
+        return cut_from_walk(B,base,basis,W)==(a,b,w)
+    except (KeyError,TypeError,ValueError,IndexError):return False
 
 
 def active_cycle_basis(B,base,basis,z,U,d):
@@ -322,7 +361,10 @@ def lazy_core(B,base=None,basis=None,cut_cap=200,integer_cap=None,lp_cap=1000,us
                 if R['status']=='UNSAT':return dict(status='UNSAT',reason=R['reason'],certificate=R,**stats())
                 y=tuple(map(Q,R['point']))
             else:
-                R=core_relaxation(T,b,h,d,lp_cap);calls+=R['calls'];branches+=R['branches']
+                try:R=core_relaxation(T,b,h,d,None if lp_cap is None else lp_cap-calls)
+                except Refusal as e:
+                    calls+=e.calls;branches+=e.branches;raise
+                calls+=R['calls'];branches+=R['branches']
                 if R['status']=='EMPTY':
                     assert verify_core_no(T,b,h,d,R)
                     return dict(status='UNSAT',reason='acquired integer-core relaxation',certificate=R,**stats())
@@ -365,7 +407,7 @@ def partial_signed_extension(rows,rhs,d,h,residue):
     sparse linear inequalities on k and auxiliaries. See OG.32.
     """
     A=tuple(map(tuple,rows));b=tuple(rhs);r=tuple(residue);n=h-d
-    if not 0<=d<=h or len(r)!=d or any(x not in (0,1) for x in r) or any(len(a)!=h or not is_signed_row(a[d:]) for a in A) or len(A)!=len(b):raise ValueError('partial signed carrier')
+    if type(d) is not int or not 0<=d<=h or len(r)!=d or any(type(x) is not int or x not in (0,1) for x in r) or not linear_carrier(A,b,h,integral=True) or any(not is_signed_row(a[d:]) for a in A):raise ValueError('integer partial signed carrier')
     out=[];arcs=[];N=d
     def new(k):
         nonlocal N
@@ -403,7 +445,7 @@ def signed_equality_projection(rows,rhs,d,h):
     Each returned affine expression has coefficients (constant, core...).
     """
     A=tuple(map(tuple,rows));b=tuple(rhs);n=h-d
-    if not 0<=d<=h or len(A)!=len(b) or any(len(a)!=h or not is_signed_row(a[d:]) for a in A):raise ValueError('signed equality carrier')
+    if type(d) is not int or not 0<=d<=h or not linear_carrier(A,b,h,integral=True) or any(not is_signed_row(a[d:]) for a in A):raise ValueError('integer signed equality carrier')
     adj=[[] for _ in range(n)];T=[]
     def scale(a,k):return tuple(k*x for x in a)
     def add(a,b):return tuple(x+y for x,y in zip(a,b))
@@ -438,6 +480,8 @@ def signed_equality_projection(rows,rhs,d,h):
 def lift_signed_equalities(C,x,free=None):
     x=tuple(x);d=C['d'];free={} if free is None else dict(free)
     if len(x)!=d or any(type(a) is not int for a in x):raise ValueError('integer core')
+    roots=set(C['root'])-set(C['pins'])
+    if any(type(r) is not int or r not in roots or type(v) is not int for r,v in free.items()):raise ValueError('integer free roots')
     def val(f):return f[0]+dot(f[1:],x)
     if any(val(f) for f in C['equalities']) or any(val(f)%k for k,f in C['congruences']):return None
     Y={r:val(f)//k for r,(k,f) in C['pins'].items()}
@@ -475,6 +519,7 @@ def fractional_vertex_cut(rows,rhs,x):
     the corresponding invariant factor to get NONNEGATIVE multipliers.
     """
     A=tuple(map(tuple,rows));b=tuple(rhs);x=tuple(map(Q,x));n=len(x)
+    if not linear_carrier(A,b,n,integral=True):raise ValueError('integer cut carrier')
     if all(v.denominator==1 for v in x):raise ValueError('not fractional')
     if any(dot(a,x)>c for a,c in zip(A,b)):raise ValueError('not feasible')
     tight=[i for i,a in enumerate(A) if dot(a,x)==b[i]];I=mat([A[i] for i in tight],n).T.rref()[1]
@@ -489,10 +534,19 @@ def fractional_vertex_cut(rows,rhs,x):
 
 
 def verify_fractional_cut(A,b,R):
-    J=R['indices'];d=R['divisor'];r=R['remainders'];a=R['normal'];c=R['bound']
-    return (d>0 and len(J)==len(r) and all(0<=j<len(A) for j in J) and all(0<=q<d for q in r) and
-            tuple(d*v for v in a)==tuple(sum(q*A[j][k] for j,q in zip(J,r)) for k in range(len(a))) and
-            c==sum(q*b[j] for j,q in zip(J,r))//d and dot(a,R['point'])>c)
+    """Check a CG consequence only after establishing its integer normal.
+    In particular, checking just d*a=sum(r_i*A_i) is unsound for rational a.
+    """
+    try:
+        A=tuple(map(tuple,A));b=tuple(b);J=tuple(R['indices']);d=R['divisor'];r=tuple(R['remainders']);a=tuple(R['normal']);c=R['bound'];x=tuple(R['point']);n=len(x)
+        return (linear_carrier(A,b,n,integral=True) and len(a)==n and all(type(v) is int for v in a) and
+                type(c) is int and type(d) is int and d>1 and all(exact_scalar(v) for v in x) and
+                len(J)==len(r) and all(type(j) is int and 0<=j<len(A) for j in J) and
+                all(type(q) is int and 0<=q<d for q in r) and
+                tuple(d*v for v in a)==tuple(sum(q*A[j][k] for j,q in zip(J,r)) for k in range(n)) and
+                c==sum(q*b[j] for j,q in zip(J,r))//d and
+                all(dot(row,x)<=bound for row,bound in zip(A,b)) and dot(a,x)>c)
+    except (KeyError,TypeError,ValueError,IndexError):return False
 
 
 def digit_cut_solve(B,base=None,basis=None,cut_cap=200,digit_cap=32):
@@ -511,7 +565,7 @@ def digit_cut_solve(B,base=None,basis=None,cut_cap=200,digit_cap=32):
         for s in (-1,1):A.append(tuple(s*v[i]//6 for v in K));b.append((L-s*base[i])//6)
     try:
         while True:
-            P=certified_lp(A,b,h,(0,)*h);calls+=1;assert verify_lp(A,b,(0,)*h,P)
+            calls+=1;P=certified_lp(A,b,h,(0,)*h);assert verify_lp(A,b,(0,)*h,P)
             if P['status']=='EMPTY':return report(status='UNSAT',certificate=P)
             x=vertexize(A,b,P['point'],h);t=tuple(base[i]+sum(v[i]*z for v,z in zip(K,x)) for i in range(r));R=rounded_separator(B,t)
             if R['status']=='CUT':

@@ -135,7 +135,6 @@ A=mat(A,h)*S;K=tuple(tuple(6*int(A[i,j]) for i in range(A.rows)) for j in range(
 R=lazy_core(B,tuple(base),K,integer_cap=2);assert R['status']=='SAT' and R['integer_rank']==2 and R['core_steps']==1,R
 print('minimal rank-two defect',dict(dimension=h,rank=R['integer_rank'],branches=R['core_branches']),flush=True)
 R=lazy_core(B,tuple(base),K,integer_cap=1);assert R['status']=='UNRESOLVED'
-print('all completed exact core assertions passed',flush=True)
 
 # Also test the complete CRT carrier without imposing the square equations
 # first: this exercises actual rounded-cycle acquisition, not just the
@@ -262,3 +261,60 @@ for i in range(1,h):
 B=bouquet(L,tuple(x%3 for x in base));K=tuple(tuple(6*a[j] for a in A) for j in range(h));R=digit_cut_solve(B,tuple(base),K,digit_cap=10)
 assert R['status']=='SAT' and R['digits']>=1
 print('24-dimensional conditional digit route', {k:R[k] for k in ('status','cycles','digits','lp_calls')},flush=True)
+
+# Retained certificate-admission breakers from the independent audit. These
+# are invalid receipts that the earlier arithmetic-only checker accepted;
+# they do not refute the generated exact cuts or the underlying CG theorem.
+from winding_core import cut_from_walk,simple_walks,rounded_separator
+bad={'normal':(Q(1,2),),'bound':0,'indices':(0,),'divisor':2,'remainders':(1,),'point':(1,)}
+assert dot((1,),(1,))<=1 and dot(bad['normal'],(1,))>bad['bound']
+assert not verify_fractional_cut(((1,),),(1,),bad) # integral normal is essential
+bad={'normal':(1,),'bound':-1,'indices':(0,),'divisor':2,'remainders':(1,),'point':(0,)}
+assert dot((2,1),(0,-1))<=-1 and dot(bad['normal'],(0,-1))>bad['bound']
+assert not verify_fractional_cut(((2,1),),(-1,),bad) # no truncated coordinates
+bad={'status':'OPT','point':(1.0,),'value':1.0,'dual':(1.0/(2**54+1),)}
+assert (2**54+1)>2**54
+assert not verify_lp(((2**54+1,),),(2**54,),(1,),bad) # float rounding hid violation
+A=((2,),);b=(1,);good=fractional_vertex_cut(A,b,(Q(1,2),))
+assert verify_fractional_cut(A,b,good)
+for key,value in (('point',(0.5,)),('point',()),('indices',(-1,)),('indices',(0.0,)),
+                  ('divisor',2.0),('remainders',(1.0,)),('normal',(1.0,)),('bound',0.0)):
+    assert not verify_fractional_cut(A,b,dict(good,**{key:value}))
+for bad in ({},{'status':'EMPTY','dual':(Q(-1),)},
+            {'status':'UNKNOWN','dual':(Q(1,2),),'point':(Q(1,2),),'value':Q(1,2)}):
+    assert not verify_lp(A,b,(1,),bad)
+assert not verify_lp(A,(),(1,),{'status':'EMPTY','dual':(Q(1),)})
+B=bouquet([3],(0,));base=crt_base(B);K=((6,),)
+W=next(simple_walks(rounded_separator(B,(9,))['walk']));rec=(*cut_from_walk(B,base,K,W),W)
+assert verify_source_row(B,base,K,rec)
+badW=list(W);u,v,w,r,e,s=badW[0];badW[0]=(u,v,w,r,e-len(B['edges']),s)
+badW=tuple(badW);badrec=(*cut_from_walk(B,base,K,badW),badW)
+assert not verify_source_row(B,base,K,badrec) # Python negative indices cannot alias edges
+assert not verify_source_row(B,base,K,((),rec[1],rec[2],W))
+C=signed_equality_projection([],[],0,1)
+assert lift_signed_equalities(C,(),{0:3})==(3,)
+for free in ({0:Q(1,2)},{0:3.0},{1:3}):
+    try:lift_signed_equalities(C,(),free)
+    except ValueError:pass
+    else:raise AssertionError('nonintegral or unbound free root admitted')
+for invoke in (lambda:signed_solve(((1,),),(Q(1,2),),1),
+               lambda:partial_signed_extension(((1,),),(1.0,),0,1,()),
+               lambda:signed_equality_projection(((1,),),(0.5,),0,1),
+               lambda:certified_lp(((1,),),(1.0,),1,(1,))):
+    try:invoke()
+    except ValueError:pass
+    else:raise AssertionError('inexact or nonintegral carrier admitted')
+try:certified_lp(((10**400,),), (1,), 1, (1,))
+except Refusal:pass
+else:raise AssertionError('overflowing LP proposal did not refuse')
+assert signed_solve([],[],0)['point']==()
+assert signed_solve([()],[-1],0)['status']=='UNSAT'
+assert equality_core_lattice(signed_equality_projection([()],[0],0,0))==((),())
+assert equality_core_lattice(signed_equality_projection([()],[1],0,0)) is None
+assert partial_signed_extension([],[],0,0,())['variables']==0
+B=chart(graph(5,((0,1),(0,2),(1,2),(1,3),(2,3),(0,4),(1,4),(2,4),(3,4))),(1,2,0,2,0))
+for cap in (0,1,2,3):
+    R=lazy_core(B,lp_cap=cap,use_signed=False)
+    assert R['status']=='UNRESOLVED' and R['reason']=='core LP budget' and R['lp_calls']==cap,R
+print('adversarial receipt carriers, zero dimensions and total LP budgets passed',flush=True)
+print('all completed exact core assertions passed',flush=True)

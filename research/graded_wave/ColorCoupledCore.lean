@@ -74,8 +74,7 @@ theorem signed_nearest_global {V E : Type*} (u v : E → V) (a b c : E → ℤ)
   · rintro ⟨z,hz⟩
     refine ⟨fun i => toward (h i) (z i), ?_, fun e => ?_⟩
     · intro i
-      unfold toward
-      split_ifs <;> simp_all
+      by_cases hi : 2*z i ≤ h i <;> simp [toward, hi]
     · exact nearest_signed_pair (a e) (b e) (h (u e)) (h (v e))
         (z (u e)) (z (v e)) (c e) (ha e) (hb e) (hhalf e) (hz e)
   · rintro ⟨z,_,hz⟩
