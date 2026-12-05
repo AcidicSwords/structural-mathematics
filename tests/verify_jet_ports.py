@@ -1,3 +1,6 @@
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from jet_ports import *
 from itertools import product
 from random import Random
@@ -103,3 +106,18 @@ for p in (2,3,101):
         D=R.mm(A,B);got,_,_=smith_ports(D,R)
         assert len(got)<=len(w) and all(a>=b for a,b in zip(got,w));checks+=1
 print('Smith minimal grades',checks)
+# Nontrivial valuation equality, not merely random nonsingular minors.
+p=101;R=Jets(p,13);degrees=[(1,2),(2,1),(3,0),(0,3)]
+P=[]
+for a,b in degrees:
+    f=R.one
+    for _ in range(a):f=R.mul(f,R.add(R.one,R.neg(R.z(1))))
+    for _ in range(b):f=R.mul(f,R.add(R.one,R.scale(R.z(1),-pow(2,-1,p))))
+    P.append(f)
+for t,j in [(1,0),(2,1)]:
+    A=[[shift(P[i],t,R) if i==k else R.zero for k in range(4)] for i in range(4)]
+    w,_,_=smith_ports(A,R)
+    assert w==tuple(sorted(x[j] for x in degrees))
+    assert R.val(det(A,R))==sum(w)
+    for a in (1,2,3,4):assert R.val(det(A,R))>=a*(4-sum(s<a for s in w))
+print('nontrivial determinant orders',2)
