@@ -285,7 +285,6 @@ def verify_synchronized(factors,pattern,prefixes):
     return 'SAT' if old else 'UNSAT'
 
 
-
 def parity(n,variables,charge):
     """Boolean indicator of an affine parity equation, in supplied bit order."""
     S=set(index(i) for i in variables)
