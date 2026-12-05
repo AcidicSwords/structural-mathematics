@@ -27,6 +27,8 @@ on:
       - "math/ALGEBRAIC_OBSERVER.md"
       - "src/gram_observer.py"
       - "tests/verify_gram_observer.py"
+      - "src/port_separator.py"
+      - "tests/verify_port_separator.py"
       - "src/reflection_interface.py"
       - "src/two_terminal.py"
       - "tests/verify_two_terminal.py"
@@ -96,6 +98,8 @@ jobs:
         run: python tests/verify_image_frontier.py > image-frontier-verification.log
       - name: Verify algebraic observers, semantic dependencies and exact decoder synthesis
         run: python tests/verify_gram_observer.py > gram-observer-verification.log
+      - name: Verify port-intersection separation and counterexample-guided decoders
+        run: python tests/verify_port_separator.py > port-separator-verification.log
       - name: Install pinned elan
         uses: ./.github/actions/install-elan
       - name: Fetch pinned Mathlib cache and kernel-check the wave theory
@@ -120,6 +124,7 @@ jobs:
           lake build SpectralCertificates.Horizon
           lake env lean ../research/graded_wave/CompositionalResiduals.lean
           lake env lean ../research/graded_wave/AlgebraicObserver.lean
+          lake env lean ../research/graded_wave/PortSeparator.lean
       - name: Preserve experimental wave-check log
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -142,4 +147,5 @@ jobs:
             condition-boundary-verification.log
             image-frontier-verification.log
             gram-observer-verification.log
+            port-separator-verification.log
           if-no-files-found: ignore
