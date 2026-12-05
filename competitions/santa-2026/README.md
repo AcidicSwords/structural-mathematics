@@ -198,3 +198,7 @@ and replay checks. A capped solver gives no optimality assertion.
 ## Rooted return trees
 
 The [rooted arithmetic receiver construction](RETURN_TREES.md) acquires an exact multi-output propagation graph from first entries and inverse exits. A subset-Steiner solver shares intermediate writes, with explicit separation of true two-nonbase-operand merge gates. Use `--return-cuts 64 --return-helpers 3 --return-seconds 20` in the existing optimizer. The reconstructed scored_0649 boundary gives 29 → 28 writes through independently acquired 442 and 471; the full 119 → 118 local replay ties the older public result. No new leaderboard score is claimed.
+
+## Last-interaction core acquisition
+
+[Interaction core theory and proof scope](INTERACTION_CORE.md). The implicit bounded decision no longer needs a supplied numerical dictionary: peel the last interaction, derive one operand from the other and the output, and compute the joint suffix price for every acquired root. The three-helper, one-interaction route solves common-ancestor polynomial equations instead of expanding the second forward layer. Add `--return-merges 1` to the existing return-cut optimizer. Both prior scored optima (0676 and 0883) now have independently reproduced minimum interaction count one. No new official leaderboard gain is claimed.
