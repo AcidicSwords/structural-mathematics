@@ -234,4 +234,88 @@ theorem odd_cycle_constant_bad (n : ℕ) (a k : C) (h : a≠k) :
 #print axioms odd_cycle_two_bad
 #print axioms odd_cycle_constant_bad
 
+
+-- Exact projection of arbitrary forbidden singleton guards. No assumption
+-- on the number of incident guards or on the size of their exterior.
+theorem rainbow_cover_values : ∀ a b c x : C, a+b+c=0 → a≠b →
+    x=a ∨ x=b ∨ x=c := by decide
+
+theorem singleton_guard_projection {ι : Type} (active : ι → Prop) (val : ι → C) :
+    (¬ ∃ x : C, ∀ i, active i → x ≠ val i) ↔
+      ∃ i j k, active i ∧ active j ∧ active k ∧
+        val i+val j+val k=0 ∧ val i≠val j := by
+  classical
+  constructor
+  · intro h
+    have cover : ∀ x : C, ∃ i, active i ∧ x=val i := by
+      intro x
+      by_contra hn
+      apply h
+      refine ⟨x, ?_⟩
+      intro i hi he
+      exact hn ⟨i,hi,he⟩
+    obtain ⟨i,hi,ei⟩ := cover 0
+    obtain ⟨j,hj,ej⟩ := cover 1
+    obtain ⟨k,hk,ek⟩ := cover 2
+    refine ⟨i,j,k,hi,hj,hk,?_,?_⟩
+    · rw [← ei,← ej,← ek]
+      decide
+    · rw [← ei,← ej]
+      decide
+  · rintro ⟨i,j,k,hi,hj,hk,hs,hd⟩ ⟨x,hx⟩
+    rcases rainbow_cover_values (val i) (val j) (val k) x hs hd with h|h|h
+    · exact hx i hi h
+    · exact hx j hj h
+    · exact hx k hk h
+
+theorem three_values : ∀ x : C, x=0 ∨ x=1 ∨ x=2 := by decide
+
+theorem arbitrary_guard_projection {ι : Type} (bad : ι → C → Prop) :
+    (¬ ∃ x : C, ∀ i, ¬ bad i x) ↔
+      ∃ i j k, bad i 0 ∧ bad j 1 ∧ bad k 2 := by
+  classical
+  constructor
+  · intro h
+    have cover : ∀ x : C, ∃ i, bad i x := by
+      intro x
+      by_contra hn
+      apply h
+      exact ⟨x,fun i hi => hn ⟨i,hi⟩⟩
+    obtain ⟨i,hi⟩ := cover 0
+    obtain ⟨j,hj⟩ := cover 1
+    obtain ⟨k,hk⟩ := cover 2
+    exact ⟨i,j,k,hi,hj,hk⟩
+  · rintro ⟨i,j,k,hi,hj,hk⟩ ⟨x,hx⟩
+    rcases three_values x with h|h|h
+    · exact hx i (h.symm ▸ hi)
+    · exact hx j (h.symm ▸ hj)
+    · exact hx k (h.symm ▸ hk)
+
+-- The supplied range certificate is enough to lift an actual value.
+theorem range_exclusion {ι : Type} (active : ι → Prop) (val : ι → C)
+    (h : ∀ i j k, val i+val j+val k=0 → val i=val j) :
+    ∃ x : C, ∀ i, active i → x≠val i := by
+  classical
+  by_contra hn
+  obtain ⟨i,j,k,_,_,_,hs,hd⟩ := (singleton_guard_projection active val).mp hn
+  exact hd (h i j k hs)
+
+-- Independent affine differences can force a rainbow. This is the
+-- receiver-relative rank-two branch of the universal range theorem.
+theorem rainbow_of_surjective_differences {Y : Type} (a b c : Y → C)
+    (h : Function.Surjective (fun y => (b y-a y,c y-a y))) :
+    ∃ y, a y+b y+c y=0 ∧ a y≠b y := by
+  obtain ⟨y,hy⟩ := h (1,2)
+  have h1 : b y-a y=1 := congrArg Prod.fst hy
+  have h2 : c y-a y=2 := congrArg Prod.snd hy
+  refine ⟨y,?_⟩
+  have localLaw : ∀ A B C' : C, B-A=1 → C'-A=2 →
+      A+B+C'=0 ∧ A≠B := by decide
+  exact localLaw (a y) (b y) (c y) h1 h2
+
+#print axioms singleton_guard_projection
+#print axioms arbitrary_guard_projection
+#print axioms range_exclusion
+#print axioms rainbow_of_surjective_differences
+
 end SpectralCertificates.ColorAffineBoundary
