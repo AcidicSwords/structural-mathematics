@@ -39,7 +39,8 @@ class Jets:
     def eye(self,n):return [[self.c(int(i==j)) for j in range(n)] for i in range(n)]
 
 def smith_ports(D,R):
-    """Return weights, L, B with D=L diag(z^weights) B mod z^J.
+    """Return weights, L_scaled, B with D=L_scaled B mod z^J.
+    Column i of L_scaled is divisible by z^weights[i].
     Full square frame tracking is used for this reference algorithm.
     """
     m,n=len(D),len(D[0]);C=[list(row) for row in D];L=R.eye(m);B=R.eye(n);weights=[]
