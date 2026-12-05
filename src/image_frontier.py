@@ -228,7 +228,6 @@ def verify_certificate(U,a,P,p,e,oracle):
                for x,f,z in certificate_queries(U,a,P,p,e))
 
 
-
 def inverse_frame(U,p,e):
     m=modulus(p,e);d=len(U)
     if not invertible(U,p):raise ValueError("singular frame")
