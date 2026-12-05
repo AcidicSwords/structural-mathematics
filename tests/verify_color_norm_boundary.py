@@ -184,3 +184,32 @@ for y in range(3):
     if want:
         w={2:y}|lift_bilinear(Q,{2:y});assert not any(evaluate(V,w,d));assert want%3==2
 print('automatic coupled projection and partial exterior checks passed',flush=True)
+# Nonlinear control-only RHS: the old total-degree-two grammar cannot
+# admit these systems. Independent counts still give (-1)^k modulo 3.
+checks=0
+for _ in range(35):
+    k=rng.randrange(1,4);n=2*k;rows=[]
+    for i in range(k):
+        P={(3<<(2*i),0):(1,),UNIT:(rng.randrange(3),)}
+        for j in range(n):P[(1<<j,0)]=(rng.randrange(3),)
+        for j in range(k):
+            ex=tuple(rng.randrange(3) for _ in range(k))
+            P[sum(1<<(2*l) for l,a in enumerate(ex) if a==1),sum(1<<(2*l) for l,a in enumerate(ex) if a==2)]=(rng.randrange(3),)
+        rows.append({m:v for m,v in P.items() if any(v)})
+    want=sum(all(not any(evaluate(P,dict(enumerate(x)),1)) for P in rows) for x in product(range(3),repeat=n))
+    R=solve_bilinear(rows,n);assert R['status']=='SAT' and want%3==pow(2,k,3);checks+=1
+print('nonlinear control count comparisons',checks,flush=True)
+k=60;n=2*k;rows=[]
+for i in range(k):
+    P={(3<<(2*i),0):(1,),UNIT:(rng.randrange(3),)}
+    for j in range(n):P[(1<<j,0)]=(rng.choice((1,2)),)
+    for j in range(k):
+        a,b,c=1<<(2*j),1<<(2*((j+1)%k)),1<<(2*((j+2)%k))
+        P[a|b,c]=(rng.choice((1,2)),)
+    rows.append(P)
+V,d=pack_rows(rows,n);assert saturation(V,range(n),d) is None
+R=solve_polynomials(rows,n,cap=1024);assert R['status']=='SAT' and R['bilinear_pairs']==k and R['norms']==0
+assert all(not any(evaluate(P,R['witness'],1)) for P in rows)
+N=count_mod3(rows,n,enumeration_cap=0);assert N['status']=='EXACT' and N['residue']==pow(2,k,3)
+print('high-degree dense controls',dict(equations=k,variables=n,**N),flush=True)
+print('all generalized block assertions passed',flush=True)

@@ -5,6 +5,8 @@ and norm/quotient projection. The graph ear acquisition and finite extension
 construction have separate written proofs. No machine-time claim is imported. -/
 namespace SpectralCertificates.ColorSignBoundary
 
+open scoped BigOperators
+
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 4096
 abbrev C := ZMod 3
@@ -264,7 +266,7 @@ theorem diagonal_completion {K : Type*} [Field K] : ∀ n (A : Fin n → Fin n �
       simp only [Fin.cons_zero, Fin.cons_succ]
       have hw : p*w = b 0 - ∑ j : Fin n, A 0 j.succ*y j := by
         dsimp [w]
-        field_simp [hp]
+        field_simp [hp] <;> ring
       calc
         (A 0 0 * w + ∑ j : Fin n, A 0 j.succ * y j) + (p-A 0 0)*w =
             p*w + ∑ j : Fin n, A 0 j.succ*y j := by ring
@@ -299,6 +301,16 @@ theorem coupled_bilinear_surjective {K : Type*} [Field K] (n : ℕ)
         ((∑ j, B i j*y j) + x i*y i) + ∑ j, A i j*x j := by ring
     _ = c i := by rw [h]; ring
 
+-- Arbitrary nonlinear dependence of the RHS on all controls is harmless:
+-- choose the diagonal before asking for the response to that actual RHS.
+theorem nonlinear_control_surjective {K : Type*} [Field K] (n : ℕ)
+    (B : Fin n → Fin n → K) (rhs : (Fin n → K) → (Fin n → K)) :
+    ∃ x z : Fin n → K, ∀ i,
+      (∑ j, B i j * z j) + x i*z i = rhs x i := by
+  obtain ⟨x,hx⟩ := diagonal_completion n B
+  obtain ⟨z,hz⟩ := hx (rhs x)
+  exact ⟨x,z,hz⟩
+
 #print axioms sumRun_exact
 #print axioms vertex_reduce
 #print axioms bridge_exact
@@ -315,5 +327,6 @@ theorem coupled_bilinear_surjective {K : Type*} [Field K] (n : ℕ)
 #print axioms quadratic_surjective
 #print axioms diagonal_completion
 #print axioms coupled_bilinear_surjective
+#print axioms nonlinear_control_surjective
 
 end SpectralCertificates.ColorSignBoundary

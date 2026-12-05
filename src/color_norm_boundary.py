@@ -301,20 +301,37 @@ def count_mod3(rows,n,cap=100000,enumeration_cap=4096):
 
 
 def acquire_bilinear(P,private,d):
-    """Acquire a whole dense block from the ACTUAL quadratic coefficients.
-    The pairs must form a matching of the private quadratic support, their
-    coefficient vectors must be independent, and all private dependence
-    must lie in their span. Linear coefficients may depend on the exterior.
-    Return actual frame and affine coefficient functions, or refuse.
+    """Acquire independent response columns from ACTUAL source terms.
+    A response variable z has degree one; its only private interaction is
+    x*z for one control x, with constant coefficient vector. Controls may
+    occur in ARBITRARY nonlinear terms not containing a response. All
+    private-containing coefficients must lie in the acquired pair span.
     """
-    private=tuple(sorted(private));mask=sum(1<<i for i in private);pairs=[];directions=[];seen=0
-    for (a,b),v in P.items():
-        deg=(a&mask).bit_count()+2*(b&mask).bit_count()
-        if deg<2:continue
-        if deg!=2 or b&mask or (a|b)&~mask:return None
-        if seen&a:return None
-        seen|=a;i,j=tuple(k for k in private if a>>k&1);pairs.append((i,j));directions.append(v)
-    if seen!=mask or not pairs:return None
+    private=tuple(sorted(private))
+    if len(set(private))!=len(private) or any(i<0 for i in private):raise ValueError('private set')
+    mask=sum(1<<i for i in private);candidate={};links={i:set() for i in private}
+    for z in private:
+        q=1<<z;partners=set();ok=True
+        for a,b in P:
+            if not (a|b)&q:continue
+            if b&q:ok=False;break
+            v=(a|b)&mask&~q
+            if not v:continue
+            if v.bit_count()!=1 or b&v or (a|b)&~mask:ok=False;break
+            partners.add(v.bit_length()-1)
+        if ok and len(partners)==1:
+            x=next(iter(partners));candidate[z]=x;links[z].add(x);links[x].add(z)
+    # Eligible response nodes have only one possible partner; a node
+    # adjacent to more than one eligible response cannot itself be one.
+    # The candidate components are stars, so full pairing is exact here.
+    if not private or any(len(L)!=1 for L in links.values()):return None
+    pairs=[];directions=[];seen=set()
+    for i in private:
+        if i in seen:continue
+        j=next(iter(links[i]));seen.update((i,j))
+        x,z=(i,j) if candidate.get(j)==i else (j,i)
+        assert candidate.get(z)==x
+        pairs.append((x,z));directions.append(P[(1<<x)|(1<<z),0])
     k=len(pairs);piv={};base=[]
     def red(v):
         v=list(v);c=[0]*len(base)
@@ -366,23 +383,23 @@ def linear_solve(A,b):
 
 
 def lift_bilinear(chart,exterior):
-    """Given zero in the projected quotient, lift all pairs together.
-    Recover the actual private linear coefficients by evaluating the
-    acquired frame polynomials. No search over ternary assignments.
+    """Given zero in the projected quotient, lift the entire response
+    block. The control-only receiver can be arbitrary nonlinear. Choose
+    the diagonal controls BEFORE evaluating its right-hand side.
     """
-    pairs=chart['pairs'];k=len(pairs);P=chart['parts'];mask=sum((1<<i)|(1<<j) for i,j in pairs)
-    Q={v:{} for ij in pairs for v in ij};A={}
+    pairs=chart['pairs'];k=len(pairs);P=chart['parts'];controls=sum(1<<i for i,j in pairs);responses=sum(1<<j for i,j in pairs)
+    Q={j:{} for i,j in pairs};A={}
     for (a,b),c in P.items():
-        q=a&mask
-        if (a|b)&mask:
-            if q.bit_count()==1:Q[q.bit_length()-1][(a&~mask,b)]=c
+        q=a&responses
+        if q:
+            assert q.bit_count()==1 and not b&responses
+            if not (a|b)&controls:Q[q.bit_length()-1][(a^q,b)]=c
         else:A[a,b]=c
-    h=evaluate(A,exterior,k)
-    L=[evaluate(Q[i],exterior,k) for i,j in pairs];M=[evaluate(Q[j],exterior,k) for i,j in pairs]
+    M=[evaluate(Q[j],exterior,k) for i,j in pairs]
     B=[[M[j][i] for j in range(k)] for i in range(k)];x=complete_diagonal(B)
+    control={i:a for (i,j),a in zip(pairs,x)};h=evaluate(A,dict(exterior)|control,k)
     C=[[ (B[i][j]+(x[i] if i==j else 0))%3 for j in range(k)] for i in range(k)]
-    rhs=[(-h[i]-sum(L[j][i]*x[j] for j in range(k)))%3 for i in range(k)]
-    z=linear_solve(C,rhs);return {v:a for (i,j),a,b in zip(pairs,x,z) for v,a in ((i,a),(j,b))}
+    z=linear_solve(C,[-a%3 for a in h]);return control|{j:a for (i,j),a in zip(pairs,z)}
 
 
 def solve_bilinear(rows,n,private=None,cap=100000):
