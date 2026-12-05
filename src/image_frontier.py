@@ -91,10 +91,17 @@ def contains(U,a,x,p,e):
                for row,b in zip(U,a))
 
 
-def _run(k,r,p,e,oracle,receipt=None):
+def _run(k,r,p,e,oracle,receipt=None,initial=None):
     m=modulus(p,e)
     if k<0 or r<1:raise ValueError("invalid dimensions")
-    U=eye(r);a=[e]*r;steps=[];queries=digits=0
+    if initial is None:
+        U=eye(r);a=[e]*r
+    else:
+        U,a=initial
+        U=[[index(x)%m for x in row] for row in U];a=[index(b) for b in a]
+        if len(U)!=r or len(a)!=r or not invertible(U,p) or list(a)!=sorted(a) or any(not 0<=b<=e for b in a):
+            raise ValueError("invalid initial Smith chart")
+    steps=[];queries=digits=0
     unit_pivots=[];length_gains=[]
     if receipt is not None and len(receipt)!=k:
         raise ValueError("incorrect stage count")
@@ -219,3 +226,62 @@ def verify_certificate(U,a,P,p,e,oracle):
     m=modulus(p,e)
     return all(index(oracle(x,f))%m==z
                for x,f,z in certificate_queries(U,a,P,p,e))
+
+
+
+def inverse_frame(U,p,e):
+    m=modulus(p,e);d=len(U)
+    if not invertible(U,p):raise ValueError("singular frame")
+    B=[[index(x)%m for x in row]+[int(i==j) for j in range(d)]
+       for i,row in enumerate(U)]
+    for j in range(d):
+        i=next(i for i in range(j,d) if B[i][j]%p)
+        B[j],B[i]=B[i],B[j]
+        c=pow(B[j][j],-1,m);B[j]=[x*c%m for x in B[j]]
+        for i in range(d):
+            if i==j:continue
+            c=B[i][j];B[i]=[(x-c*y)%m for x,y in zip(B[i],B[j])]
+    return [row[d:] for row in B]
+
+
+def frame_generators(U,a,p,e):
+    W=inverse_frame(U,p,e);m=p**e
+    return [tuple(p**b*row[i]%m for row in W)
+            for i,b in enumerate(a) if b<e]
+
+
+def acquire_closure(d,seeds,oracles,p,e,receipt=None):
+    """Least common invariant additive module from relative image acquisition.
+
+    Each oracle(x,f) is the actual scalar evaluation f(T_a x). In one
+    stage, the input generators are frozen to the current module. The
+    output frontier may grow while those generators are being processed.
+    This uses no prior-transcript reuse; it is a separate dense-free-of-
+    operator-coordinate-chart acquisition route. Replay recomputes each
+    deterministic stage using the named source. It is not a word-tag proof.
+    """
+    m=modulus(p,e);seeds=[tuple(index(x)%m for x in v) for v in seeds]
+    if d<1 or any(len(v)!=d for v in seeds):raise ValueError("seed dimensions")
+    oracles=tuple(oracles)
+    U,a=smith_frame([[v[i] for v in seeds] for i in range(d)],p,e)
+    stages=[];queries=digits=0;lengths=[e*d-sum(a)]
+    while True:
+        G=frame_generators(U,a,p,e)
+        inputs=[(op,x) for op in oracles for x in G]
+        def scalar(j,f):
+            op,x=inputs[j]
+            return op(x,f)
+        j=len(stages)
+        if receipt is not None and j>=len(receipt):
+            raise ValueError("closure receipt ends early")
+        V,b,info=_run(len(inputs),d,p,e,scalar,
+            receipt=None if receipt is None else receipt[j],initial=(U,a))
+        stages.append(info["receipt"])
+        queries+=info["queries"];digits+=info["digits"]
+        lengths.append(e*d-sum(b))
+        if sum(b)==sum(a):
+            if receipt is not None and len(receipt)!=len(stages):
+                raise ValueError("trailing closure stages")
+            return V,b,{"queries":queries,"digits":digits,"lengths":lengths,
+                         "receipt":stages}
+        U,a=V,b
