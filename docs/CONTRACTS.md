@@ -1,6 +1,6 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 10, for 95 indexed records. The active project has 906 named Lean theorems mapped to 58 records. A fresh Lean environment rechecked 4768 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 16, for 101 indexed records. The active project has 906 named Lean theorems mapped to 58 records. A fresh Lean environment rechecked 4768 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
@@ -717,3 +717,47 @@ Checked proofs include [replay_walk](../formal/SpectralCertificates/ResearchPlan
 [Written statement and proof, lines 160–206](../math/RESEARCH_CALCULUS.md?plain=1#L160-L206)
 Registered prerequisites include RC.01, RC.02, RC.03, FI.05.
 Checked proofs include [derivation_transport](../formal/SpectralCertificates/ResearchCalculus.lean#L68) · [independent_witness_breaker](../formal/SpectralCertificates/ResearchBoundary.lean#L250) · [primitive_sound](../formal/SpectralCertificates/CorpusAdmission.lean#L171) · [replay_sound](../formal/SpectralCertificates/CorpusReplay.lean#L112).
+
+## SI
+
+### SI.01 · Sufficient interfaces, source acquisition, and completion
+
+**Source only.** Written synthesis of typed source, continuation, precision, and attainment contracts. No new universal acquisition algorithm or complexity classification is claimed.
+
+[Written statement and proof, lines 7–83](../math/OPERATOR_CLOSED_INTERFACES.md?plain=1#L7-L83)
+Registered prerequisites include CO.01, CO.04, CO.05.
+
+### SI.02 · Certified recurrences and acquisition of the unexplained factor
+
+**Source only.** Written residual-annihilator and source-horizon proofs, exact rational implementation, and arithmetic-tower examples. Eight auxiliary Std-only Lean theorems are freshly replayed separately in applications/sufficient_interfaces/evidence/lean_receipt.json; the polynomial gcd and source matrix algorithm are not formalized by those eight theorems.
+
+[Written statement and proof, lines 84–484](../math/OPERATOR_CLOSED_INTERFACES.md?plain=1#L84-L484)
+Registered prerequisites include CO.02, CO.04, RR.01, FI.02.
+
+### SI.03 · Open-system closure, memory, physical metrics, and phase correction
+
+**Source only.** Written finite-dimensional Schur, derivative-metric, feedback, and phase-amplitude proofs with exact symbolic checks. Biophysical systems are stated models, not empirical validation. Uniform center-error control requires a small acquired correction and decoder/port bounds.
+
+[Written statement and proof, lines 485–1028](../math/OPERATOR_CLOSED_INTERFACES.md?plain=1#L485-L1028)
+Registered prerequisites include CO.01, FI.01.
+
+### SI.04 · Paired excursions, positivity, and prime-power distinguishability
+
+**Source only.** Exact three-block elimination and fixed-block positive transparency theorem, written and symbolically checked. Prime-power examples measure lost distinctions; they do not acquire an unknown factor for free. Real Gram positivity is not transferred to finite fields.
+
+[Written statement and proof, lines 1029–1194](../math/OPERATOR_CLOSED_INTERFACES.md?plain=1#L1029-L1194)
+Registered prerequisites include SI.03, CO.04.
+
+### SI.05 · Nonlinear Gaussian interfaces and source-local quartic defects
+
+**Source only.** Written Gaussian/Pfaffian closure, rank invariance, four-leg residual, and conditional bounded-defect expansion. Exact source tests are executed. Polynomial counting requires the supplied local signatures and admissible planar contraction grammar; no general small-defect guarantee or new Lean proof is claimed.
+
+[Written statement and proof, lines 1195–1421](../math/OPERATOR_CLOSED_INTERFACES.md?plain=1#L1195-L1421)
+Registered prerequisites include CO.01, FI.01.
+
+### SI.06 · Arithmetic coercivity, optimal faces, and shared cut witnesses
+
+**Source only.** Written PSD-face and integer-parity completion certificates with an exact source-edge-list checker. Structured graph optima are certified without assignment enumeration. No efficient certificate acquisition or sign-completion guarantee for general MAX-CUT is claimed.
+
+[Written statement and proof, lines 1422–1668](../math/OPERATOR_CLOSED_INTERFACES.md?plain=1#L1422-L1668)
+Registered prerequisites include CO.01, CO.04, RC.05.

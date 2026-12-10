@@ -1,0 +1,10 @@
+import CertifiedRecurrence
+
+#print axioms SpectralCertificates.CertifiedRecurrence.finite_prefix_forces_all
+#print axioms SpectralCertificates.CertifiedRecurrence.zero_residual_certificate
+#print axioms SpectralCertificates.CertifiedRecurrence.residual_has_short_witness
+#print axioms SpectralCertificates.CertifiedRecurrence.window_transport
+#print axioms SpectralCertificates.CertifiedRecurrence.delayed_prefix_agreement
+#print axioms SpectralCertificates.CertifiedRecurrence.delayed_prefix_eventually_differs
+#print axioms SpectralCertificates.CertifiedRecurrence.pell_doubling_floor
+#print axioms SpectralCertificates.CertifiedRecurrence.pell_output_size_floor

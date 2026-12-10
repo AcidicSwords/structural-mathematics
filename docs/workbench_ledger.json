@@ -5,7 +5,7 @@
   "release_ledger": "docs/formalization_ledger.json",
   "successor_registry": "docs/successor_registry.json",
   "release_contracts": 85,
-  "successor_contracts": 10,
+  "successor_contracts": 16,
   "successor_bridges": [
     {
       "contract_ids": [
@@ -23,7 +23,7 @@
       "scope": "Checked FI.05 factorized-trace separation; OC normalized directions and residue lifting remain obligations, not conclusions of this bridge."
     }
   ],
-  "indexed_contracts": 95,
+  "indexed_contracts": 101,
   "principal_theorems_verified": {
     "RS.01": [
       "SpectralCertificates.Switching.tagged_rankOne_minimum",
@@ -314,9 +314,9 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "d0020496b5f6f9a7d6ec1ed108db3410091c624d0e4862dd44ec9f98b62c92ae",
+    "docs/contract_scope.json": "b7283f2c8c32bd4293f45cf1f7c0f9f3e67220f3d4fb8745d76c79631584d868",
     "docs/proof_reviews.json": "d4ae81d29e6d06783a5cb2fb71052b7ccda01cb34ca3e6843477cd5fb6177be7",
-    "docs/successor_registry.json": "dcca5c1b0abab0843ba3bf69c2623bbf7b4bb5734427d3c28d672cd6a77693c8",
+    "docs/successor_registry.json": "e4c6416451bb55887f72ba9ce7e8d599cfb9f615304a759c5bb647f389b44755",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
     "evidence/corpus/mod8.request": "8c9a32a22d8d908233a1fc0fbd4b191f4ec44c563ec076a600ee69476ba2808a",
@@ -409,6 +409,7 @@
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
+    "math/OPERATOR_CLOSED_INTERFACES.md": "9fdc16885a82210f9fa087fb65599dade219f8403998e1dd52fd209e814d0fd4",
     "math/RESEARCH_CALCULUS.md": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
     "schemas/observation_certificate.schema.json": "b7495160cf6b1dac8e6b623c2b03ee413db369f5af0354fd8063084ad0d6910e",
     "src/observation_compiler.py": "fae5935881abc7a5816f4758f59847bb3a02be490f92948a586f555e7e1a6ea1",
@@ -1465,6 +1466,82 @@
         "RC.02",
         "RC.03",
         "FI.05"
+      ]
+    },
+    "SI.01": {
+      "file": "math/OPERATOR_CLOSED_INTERFACES.md",
+      "lines": [
+        7,
+        83
+      ],
+      "sha256": "9fdc16885a82210f9fa087fb65599dade219f8403998e1dd52fd209e814d0fd4",
+      "prerequisites": [
+        "CO.01",
+        "CO.04",
+        "CO.05"
+      ]
+    },
+    "SI.02": {
+      "file": "math/OPERATOR_CLOSED_INTERFACES.md",
+      "lines": [
+        84,
+        484
+      ],
+      "sha256": "9fdc16885a82210f9fa087fb65599dade219f8403998e1dd52fd209e814d0fd4",
+      "prerequisites": [
+        "CO.02",
+        "CO.04",
+        "RR.01",
+        "FI.02"
+      ]
+    },
+    "SI.03": {
+      "file": "math/OPERATOR_CLOSED_INTERFACES.md",
+      "lines": [
+        485,
+        1028
+      ],
+      "sha256": "9fdc16885a82210f9fa087fb65599dade219f8403998e1dd52fd209e814d0fd4",
+      "prerequisites": [
+        "CO.01",
+        "FI.01"
+      ]
+    },
+    "SI.04": {
+      "file": "math/OPERATOR_CLOSED_INTERFACES.md",
+      "lines": [
+        1029,
+        1194
+      ],
+      "sha256": "9fdc16885a82210f9fa087fb65599dade219f8403998e1dd52fd209e814d0fd4",
+      "prerequisites": [
+        "SI.03",
+        "CO.04"
+      ]
+    },
+    "SI.05": {
+      "file": "math/OPERATOR_CLOSED_INTERFACES.md",
+      "lines": [
+        1195,
+        1421
+      ],
+      "sha256": "9fdc16885a82210f9fa087fb65599dade219f8403998e1dd52fd209e814d0fd4",
+      "prerequisites": [
+        "CO.01",
+        "FI.01"
+      ]
+    },
+    "SI.06": {
+      "file": "math/OPERATOR_CLOSED_INTERFACES.md",
+      "lines": [
+        1422,
+        1668
+      ],
+      "sha256": "9fdc16885a82210f9fa087fb65599dade219f8403998e1dd52fd209e814d0fd4",
+      "prerequisites": [
+        "CO.01",
+        "CO.04",
+        "RC.05"
       ]
     }
   },

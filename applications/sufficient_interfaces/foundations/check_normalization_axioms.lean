@@ -1,0 +1,18 @@
+import RWLCNormalization
+
+#print axioms RWLCNormalization.backward_compose
+#print axioms RWLCNormalization.lens_left_identity
+#print axioms RWLCNormalization.lens_right_identity
+#print axioms RWLCNormalization.lens_associative
+#print axioms RWLCNormalization.reach_trans
+#print axioms RWLCNormalization.consequence_preserved
+#print axioms RWLCNormalization.normal_reaches_only_self
+#print axioms RWLCNormalization.confluence_unique_normal_form
+#print axioms RWLCNormalization.rank_wellFounded
+#print axioms RWLCNormalization.rank_has_normal_form
+#print axioms RWLCNormalization.rank_confluence_has_unique_normal_form
+#print axioms RWLCNormalization.rank_forbids_two_way_steps
+#print axioms RWLCNormalization.rank_no_infinite_path
+#print axioms RWLCNormalization.normal_forms_classify_consequences
+#print axioms RWLCNormalization.fork_terminates
+#print axioms RWLCNormalization.fork_two_normal_forms

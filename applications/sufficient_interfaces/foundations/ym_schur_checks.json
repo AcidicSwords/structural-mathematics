@@ -1,0 +1,188 @@
+{
+  "description": "Exact rational/symbolic checks; analytic tail arguments are proved in yang_mills.md.",
+  "check_count": 70,
+  "transfer_example": {
+    "matrix": [
+      [
+        "3/5",
+        "1/4",
+        "0"
+      ],
+      [
+        "1/4",
+        "1/5",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "19/20"
+      ]
+    ],
+    "q": "39/40",
+    "exact_self_energy": "5/62",
+    "schur_margin": "73/248",
+    "coarse_determinant_margin": "-17/400",
+    "return_moments": [
+      "1/16",
+      "1/80",
+      "1/400",
+      "1/2000",
+      "1/10000",
+      "1/50000",
+      "1/250000",
+      "1/1250000",
+      "1/6250000"
+    ],
+    "moment_enclosures": [
+      {
+        "N": 0,
+        "lower": "5/78",
+        "upper": "5/2",
+        "certifies_q": false
+      },
+      {
+        "N": 1,
+        "lower": "235/3042",
+        "upper": "15/26",
+        "certifies_q": false
+      },
+      {
+        "N": 2,
+        "lower": "9485/118638",
+        "upper": "185/1014",
+        "certifies_q": true
+      },
+      {
+        "N": 3,
+        "lower": "372475/4626882",
+        "upper": "4015/39546",
+        "certifies_q": true
+      },
+      {
+        "N": 4,
+        "lower": "14547005/180448398",
+        "upper": "130985/1542294",
+        "certifies_q": true
+      },
+      {
+        "N": 5,
+        "lower": "567497035/7037487522",
+        "upper": "4903615/60149466",
+        "certifies_q": true
+      },
+      {
+        "N": 6,
+        "lower": "22133695085/274462013358",
+        "upper": "189602585/2345829174",
+        "certifies_q": true
+      },
+      {
+        "N": 7,
+        "lower": "863224594075/10704018520962",
+        "upper": "7381393615/91487337786",
+        "certifies_q": true
+      },
+      {
+        "N": 8,
+        "lower": "33665843055005/417456722317518",
+        "upper": "287769493385/3568006173654",
+        "certifies_q": true
+      }
+    ]
+  },
+  "one_plaquette": {
+    "group": "SU(2), conjugation-invariant Hilbert space",
+    "operator": "H=-Delta_SU2+10*(2-chi_fund), -Delta chi_ell=ell*(ell+2) chi_ell",
+    "retained_labels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "threshold": "97/5",
+    "omitted_kinetic_floor": "63",
+    "tail_lower": "250/209",
+    "tail_upper": "250/109",
+    "endpoint_pivots": {
+      "zero": {
+        "sigma": "0",
+        "pivots": [
+          "3/5",
+          "-2446/15",
+          "56339/6115",
+          "1336942/281695",
+          "11798183/3342355",
+          "428899074/58990915",
+          "37363508741/1072247685"
+        ],
+        "signs": [
+          1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "lower": {
+        "sigma": "250/209",
+        "pivots": [
+          "3/5",
+          "-2446/15",
+          "56339/6115",
+          "1336942/281695",
+          "11798183/3342355",
+          "428899074/58990915",
+          "7540911405619/224099766165"
+        ],
+        "signs": [
+          1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "upper": {
+        "sigma": "250/109",
+        "pivots": [
+          "3/5",
+          "-2446/15",
+          "56339/6115",
+          "1336942/281695",
+          "11798183/3342355",
+          "428899074/58990915",
+          "3804560531519/116874997665"
+        ],
+        "signs": [
+          1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "trial": [
+      100,
+      118,
+      76,
+      32,
+      9,
+      2
+    ],
+    "ground_upper": "251484/30809",
+    "gap_strict_lower": "1731053/154045",
+    "gap_strict_lower_decimal": 11.237320263559349
+  },
+  "scope": "Proves a finite one-plaquette Hamiltonian certificate after the displayed analytic Schur bridge; no continuum or infinite-volume Yang-Mills gap claim."
+}

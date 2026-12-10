@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "lean_binary_sha256": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+  "theorems": 32,
+  "modules": [
+    {
+      "source": "formal/CertifiedRecurrence.lean",
+      "source_sha256": "1bb81e1907a87437356a03ee9d93d8466a3e66eb94000542c0cc1a5b564d3875",
+      "audit": "formal/check_recurrence_axioms.lean",
+      "audit_sha256": "caaa1d15985233f36da5a8f30b063f29e82cf0d294a45d507b7d6814d098dbc3",
+      "theorem_count": 8,
+      "axioms": {
+        "SpectralCertificates.CertifiedRecurrence.finite_prefix_forces_all": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.CertifiedRecurrence.zero_residual_certificate": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.CertifiedRecurrence.residual_has_short_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.CertifiedRecurrence.window_transport": [],
+        "SpectralCertificates.CertifiedRecurrence.delayed_prefix_agreement": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.CertifiedRecurrence.delayed_prefix_eventually_differs": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.CertifiedRecurrence.pell_doubling_floor": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.CertifiedRecurrence.pell_output_size_floor": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'SpectralCertificates.CertifiedRecurrence.finite_prefix_forces_all' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.CertifiedRecurrence.zero_residual_certificate' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.CertifiedRecurrence.residual_has_short_witness' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SpectralCertificates.CertifiedRecurrence.window_transport' does not depend on any axioms\n'SpectralCertificates.CertifiedRecurrence.delayed_prefix_agreement' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.CertifiedRecurrence.delayed_prefix_eventually_differs' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.CertifiedRecurrence.pell_doubling_floor' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.CertifiedRecurrence.pell_output_size_floor' depends on axioms: [propext, Quot.sound]\nSpectralCertificates.CertifiedRecurrence.finite_prefix_forces_all.{u} {\u03b1 : Type u} (r : Nat) (step : (Fin r \u2192 \u03b1) \u2192 \u03b1)\n  (h g : Nat \u2192 \u03b1) (hh : SpectralCertificates.CertifiedRecurrence.Follows r step h)\n  (hg : SpectralCertificates.CertifiedRecurrence.Follows r step g) (hPrefix : \u2200 (k : Nat), k < r \u2192 h k = g k)\n  (k : Nat) : h k = g k\nSpectralCertificates.CertifiedRecurrence.zero_residual_certificate.{u} {\u03b1 : Type u} (r : Nat) (step : (Fin r \u2192 \u03b1) \u2192 \u03b1)\n  (zero : \u03b1) (h : Nat \u2192 \u03b1) (law : SpectralCertificates.CertifiedRecurrence.Follows r step h)\n  (step_zero : (step fun x => zero) = zero) (hPrefix : \u2200 (k : Nat), k < r \u2192 h k = zero) (k : Nat) : h k = zero\nSpectralCertificates.CertifiedRecurrence.residual_has_short_witness.{u} {\u03b1 : Type u} (r : Nat) (step : (Fin r \u2192 \u03b1) \u2192 \u03b1)\n  (zero : \u03b1) (h : Nat \u2192 \u03b1) (law : SpectralCertificates.CertifiedRecurrence.Follows r step h)\n  (step_zero : (step fun x => zero) = zero) (nonzero : \u2203 k, h k \u2260 zero) : \u2203 k, k < r \u2227 h k \u2260 zero\nSpectralCertificates.CertifiedRecurrence.window_transport.{u} {\u03b1 \u03b2 : Type u} (r : Nat) (stepA : (Fin r \u2192 \u03b1) \u2192 \u03b1)\n  (stepB : (Fin r \u2192 \u03b2) \u2192 \u03b2) (C : \u03b1 \u2192 \u03b2) (h : Nat \u2192 \u03b1) (law : SpectralCertificates.CertifiedRecurrence.Follows r stepA h)\n  (closed : \u2200 (x : Fin r \u2192 \u03b1), C (stepA x) = stepB fun i => C (x i)) :\n  SpectralCertificates.CertifiedRecurrence.Follows r stepB fun n => C (h n)\nSpectralCertificates.CertifiedRecurrence.delayed_prefix_agreement (h : Nat \u2192 Int) (L k : Nat) (hk : k < L) :\n  SpectralCertificates.CertifiedRecurrence.delayedChange h L k = h k\nSpectralCertificates.CertifiedRecurrence.delayed_prefix_eventually_differs (h : Nat \u2192 Int) (L : Nat) :\n  SpectralCertificates.CertifiedRecurrence.delayedChange h L L \u2260 h L\nSpectralCertificates.CertifiedRecurrence.pell_doubling_floor (k : Nat) :\n  2 * SpectralCertificates.CertifiedRecurrence.pellObservation k \u2264\n    SpectralCertificates.CertifiedRecurrence.pellObservation (k + 1)\nSpectralCertificates.CertifiedRecurrence.pell_output_size_floor (k : Nat) :\n  2 ^ k \u2264 SpectralCertificates.CertifiedRecurrence.pellObservation k\n",
+      "audit_stderr": "",
+      "scope": "Finite determinacy under an explicitly supplied recurrence law, short residual witnesses, transport, prefix ambiguity, and Pell output-size floor. Does not formalize Cayley-Hamilton, polynomial gcd, Hankel acquisition, or the Python certificate checker."
+    },
+    {
+      "source": "foundations/common_Closure.lean",
+      "source_sha256": "302a66a118f488106b1b38366495906aace455f2721994cff58596e9220ac263",
+      "audit": "foundations/common_check_axioms.lean",
+      "audit_sha256": "a917d8d38ec916d0944e6b1cdc267b88f2fcc7e5ba403fde890179fdbab6d1ba",
+      "theorem_count": 8,
+      "axioms": {
+        "CommonClosure.embedding_transport": [],
+        "CommonClosure.observation_transport": [],
+        "CommonClosure.quotient_transport": [],
+        "CommonClosure.future_equivalence_stable": [],
+        "CommonClosure.equal_code_preserves_all_consequences": [],
+        "CommonClosure.current_observation_need_not_be_stable": [],
+        "CommonClosure.zero_squared_residual_does_not_force_zero": [],
+        "CommonClosure.exact_hankel_flatness_can_fail_to_propagate": []
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'CommonClosure.embedding_transport' does not depend on any axioms\n'CommonClosure.observation_transport' does not depend on any axioms\n'CommonClosure.quotient_transport' does not depend on any axioms\n'CommonClosure.future_equivalence_stable' does not depend on any axioms\n'CommonClosure.equal_code_preserves_all_consequences' does not depend on any axioms\n'CommonClosure.current_observation_need_not_be_stable' does not depend on any axioms\n'CommonClosure.zero_squared_residual_does_not_force_zero' does not depend on any axioms\n'CommonClosure.exact_hankel_flatness_can_fail_to_propagate' does not depend on any axioms\nCommonClosure.embedding_transport.{u, v, w} {S : Type u} {X : Type v} {Y : Type w} (A : S \u2192 X \u2192 X) (B : S \u2192 Y \u2192 Y)\n  (E : Y \u2192 X) (closed : \u2200 (j : S) (y : Y), A j (E y) = E (B j y)) (word : List S) (y : Y) :\n  CommonClosure.run A word (E y) = E (CommonClosure.run B word y)\nCommonClosure.observation_transport.{u, v, w, z} {S : Type u} {X : Type v} {Y : Type w} {Z : Type z} (A : S \u2192 X \u2192 X)\n  (B : S \u2192 Y \u2192 Y) (E : Y \u2192 X) (closed : \u2200 (j : S) (y : Y), A j (E y) = E (B j y)) (observe : X \u2192 Z) (word : List S)\n  (y : Y) : observe (CommonClosure.run A word (E y)) = observe (E (CommonClosure.run B word y))\nCommonClosure.quotient_transport.{u, v, w} {S : Type u} {X : Type v} {Y : Type w} (A : S \u2192 X \u2192 X) (B : S \u2192 Y \u2192 Y)\n  (C : X \u2192 Y) (closed : \u2200 (j : S) (x : X), C (A j x) = B j (C x)) (word : List S) (x : X) :\n  C (CommonClosure.run A word x) = CommonClosure.run B word (C x)\nCommonClosure.future_equivalence_stable.{u, v, z} {S : Type u} {X : Type v} {Z : Type z} (A : S \u2192 X \u2192 X)\n  (observe : X \u2192 Z) {x y : X} (h : CommonClosure.FutureEq A observe x y) (j : S) :\n  CommonClosure.FutureEq A observe (A j x) (A j y)\nCommonClosure.equal_code_preserves_all_consequences.{u, v, w, z} {S : Type u} {X : Type v} {Y : Type w} {Z : Type z}\n  (A : S \u2192 X \u2192 X) (B : S \u2192 Y \u2192 Y) (C : X \u2192 Y) (closed : \u2200 (j : S) (x : X), C (A j x) = B j (C x)) (observe : X \u2192 Z)\n  (decode : Y \u2192 Z) (factored : \u2200 (x : X), observe x = decode (C x)) {x y : X} (h : C x = C y) :\n  CommonClosure.FutureEq A observe x y\nCommonClosure.current_observation_need_not_be_stable :\n  let observe := fun x => x.fst;\n  let step := fun x => (x.snd, x.fst);\n  let x := (false, false);\n  let y := (false, true);\n  observe x = observe y \u2227 observe (step x) \u2260 observe (step y)\nCommonClosure.zero_squared_residual_does_not_force_zero :\n  CommonClosure.dot5 (CommonClosure.step5 CommonClosure.seed3) (CommonClosure.step5 CommonClosure.seed3) = 0 \u2227\n    CommonClosure.step5 CommonClosure.seed3 \u2260 CommonClosure.zero3\nCommonClosure.exact_hankel_flatness_can_fail_to_propagate :\n  CommonClosure.moment5 0 = 1 \u2227 CommonClosure.moment5 1 = 0 \u2227 CommonClosure.moment5 2 = 0 \u2227 CommonClosure.moment5 3 = 1\n",
+      "audit_stderr": "",
+      "scope": "Exact observation agreement under a supplied closed family of continuations and its logical consequences. Does not formalize the analytic Gram, Schur, or infinite-tail theorems."
+    },
+    {
+      "source": "foundations/RWLCNormalization.lean",
+      "source_sha256": "78eff9d193e6f084bf7e226a6b7c1eb41578ea41422f50a5090ff58093912535",
+      "audit": "foundations/check_normalization_axioms.lean",
+      "audit_sha256": "2ce7f7e3fa06be716036be6115ceeb2bb26ab263c8d330a14714a5953e9791f2",
+      "theorem_count": 16,
+      "axioms": {
+        "RWLCNormalization.backward_compose": [],
+        "RWLCNormalization.lens_left_identity": [],
+        "RWLCNormalization.lens_right_identity": [],
+        "RWLCNormalization.lens_associative": [],
+        "RWLCNormalization.reach_trans": [],
+        "RWLCNormalization.consequence_preserved": [],
+        "RWLCNormalization.normal_reaches_only_self": [],
+        "RWLCNormalization.confluence_unique_normal_form": [],
+        "RWLCNormalization.rank_wellFounded": [],
+        "RWLCNormalization.rank_has_normal_form": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RWLCNormalization.rank_confluence_has_unique_normal_form": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RWLCNormalization.rank_forbids_two_way_steps": [],
+        "RWLCNormalization.rank_no_infinite_path": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RWLCNormalization.normal_forms_classify_consequences": [],
+        "RWLCNormalization.fork_terminates": [
+          "propext"
+        ],
+        "RWLCNormalization.fork_two_normal_forms": [
+          "propext"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'RWLCNormalization.backward_compose' does not depend on any axioms\n'RWLCNormalization.lens_left_identity' does not depend on any axioms\n'RWLCNormalization.lens_right_identity' does not depend on any axioms\n'RWLCNormalization.lens_associative' does not depend on any axioms\n'RWLCNormalization.reach_trans' does not depend on any axioms\n'RWLCNormalization.consequence_preserved' does not depend on any axioms\n'RWLCNormalization.normal_reaches_only_self' does not depend on any axioms\n'RWLCNormalization.confluence_unique_normal_form' does not depend on any axioms\n'RWLCNormalization.rank_wellFounded' does not depend on any axioms\n'RWLCNormalization.rank_has_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RWLCNormalization.rank_confluence_has_unique_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RWLCNormalization.rank_forbids_two_way_steps' does not depend on any axioms\n'RWLCNormalization.rank_no_infinite_path' depends on axioms: [propext, Quot.sound]\n'RWLCNormalization.normal_forms_classify_consequences' does not depend on any axioms\n'RWLCNormalization.fork_terminates' depends on axioms: [propext]\n'RWLCNormalization.fork_two_normal_forms' depends on axioms: [propext]\nRWLCNormalization.backward_compose.{u, v, w, p, q, s} {X : Type u} {Y : Type v} {Z : Type w} {PX : X \u2192 Type p}\n  {PY : Y \u2192 Type q} {PZ : Z \u2192 Type s} (f : RWLCNormalization.DependentLens X Y PX PY)\n  (g : RWLCNormalization.DependentLens Y Z PY PZ) (x : X) (pz : PZ (g.forward (f.forward x))) :\n  (RWLCNormalization.composeLens f g).backward x pz = f.backward x (g.backward (f.forward x) pz)\nRWLCNormalization.lens_left_identity.{u, v, p, q} {X : Type u} {Y : Type v} {PX : X \u2192 Type p} {PY : Y \u2192 Type q}\n  (f : RWLCNormalization.DependentLens X Y PX PY) :\n  RWLCNormalization.composeLens (RWLCNormalization.identityLens PX) f = f\nRWLCNormalization.lens_right_identity.{u, v, p, q} {X : Type u} {Y : Type v} {PX : X \u2192 Type p} {PY : Y \u2192 Type q}\n  (f : RWLCNormalization.DependentLens X Y PX PY) :\n  RWLCNormalization.composeLens f (RWLCNormalization.identityLens PY) = f\nRWLCNormalization.lens_associative.{u, p} {X Y Z W : Type u} {PX : X \u2192 Type p} {PY : Y \u2192 Type p} {PZ : Z \u2192 Type p}\n  {PW : W \u2192 Type p} (f : RWLCNormalization.DependentLens X Y PX PY) (g : RWLCNormalization.DependentLens Y Z PY PZ)\n  (h : RWLCNormalization.DependentLens Z W PZ PW) :\n  RWLCNormalization.composeLens (RWLCNormalization.composeLens f g) h =\n    RWLCNormalization.composeLens f (RWLCNormalization.composeLens g h)\nRWLCNormalization.reach_trans.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} {x y z : X} (hxy : RWLCNormalization.Reach r x y)\n  (hyz : RWLCNormalization.Reach r y z) : RWLCNormalization.Reach r x z\nRWLCNormalization.consequence_preserved.{u, v} {X : Type u} {C : Type v} {r : X \u2192 X \u2192 Prop} (consequence : X \u2192 C)\n  (safe : \u2200 (x y : X), r x y \u2192 consequence x = consequence y) {x y : X} (hxy : RWLCNormalization.Reach r x y) :\n  consequence x = consequence y\nRWLCNormalization.normal_reaches_only_self.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} {x y : X}\n  (hn : RWLCNormalization.Normal r x) (hxy : RWLCNormalization.Reach r x y) : x = y\nRWLCNormalization.confluence_unique_normal_form.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} (hc : RWLCNormalization.Confluent r)\n  {x a b : X} (ha : RWLCNormalization.Reach r x a) (hb : RWLCNormalization.Reach r x b)\n  (hna : RWLCNormalization.Normal r a) (hnb : RWLCNormalization.Normal r b) : a = b\nRWLCNormalization.rank_wellFounded.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} (rank : X \u2192 Nat)\n  (decreases : \u2200 (x y : X), r x y \u2192 rank y < rank x) : WellFounded fun y x => r x y\nRWLCNormalization.rank_has_normal_form.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} (rank : X \u2192 Nat)\n  (decreases : \u2200 (x y : X), r x y \u2192 rank y < rank x) (x : X) :\n  \u2203 y, RWLCNormalization.Reach r x y \u2227 RWLCNormalization.Normal r y\nRWLCNormalization.rank_confluence_has_unique_normal_form.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} (rank : X \u2192 Nat)\n  (decreases : \u2200 (x y : X), r x y \u2192 rank y < rank x) (hc : RWLCNormalization.Confluent r) (x : X) :\n  \u2203 y,\n    (RWLCNormalization.Reach r x y \u2227 RWLCNormalization.Normal r y) \u2227\n      \u2200 (z : X), RWLCNormalization.Reach r x z \u2192 RWLCNormalization.Normal r z \u2192 z = y\nRWLCNormalization.rank_forbids_two_way_steps.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} (rank : X \u2192 Nat)\n  (decreases : \u2200 (x y : X), r x y \u2192 rank y < rank x) {x y : X} (hxy : r x y) : \u00acr y x\nRWLCNormalization.rank_no_infinite_path.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} (rank : X \u2192 Nat)\n  (decreases : \u2200 (x y : X), r x y \u2192 rank y < rank x) : \u00ac\u2203 path, \u2200 (n : Nat), r (path n) (path (n + 1))\nRWLCNormalization.normal_forms_classify_consequences.{u, v} {X : Type u} {C : Type v} {r : X \u2192 X \u2192 Prop}\n  (consequence : X \u2192 C) (nf : X \u2192 X) (safe : \u2200 (x y : X), r x y \u2192 consequence x = consequence y)\n  (reaches : \u2200 (x : X), RWLCNormalization.Reach r x (nf x)) (normal : \u2200 (x : X), RWLCNormalization.Normal r (nf x))\n  (complete :\n    \u2200 (x y : X), consequence x = consequence y \u2192 \u2203 z, RWLCNormalization.Reach r x z \u2227 RWLCNormalization.Reach r y z)\n  (x y : X) : nf x = nf y \u2194 consequence x = consequence y\nRWLCNormalization.fork_terminates (x y : RWLCNormalization.Fork) :\n  RWLCNormalization.forkStep x y \u2192 RWLCNormalization.forkRank y < RWLCNormalization.forkRank x\nRWLCNormalization.fork_two_normal_forms :\n  RWLCNormalization.Reach RWLCNormalization.forkStep RWLCNormalization.Fork.source RWLCNormalization.Fork.left \u2227\n    RWLCNormalization.Normal RWLCNormalization.forkStep RWLCNormalization.Fork.left \u2227\n      RWLCNormalization.Reach RWLCNormalization.forkStep RWLCNormalization.Fork.source RWLCNormalization.Fork.right \u2227\n        RWLCNormalization.Normal RWLCNormalization.forkStep RWLCNormalization.Fork.right \u2227\n          RWLCNormalization.Fork.left \u2260 RWLCNormalization.Fork.right\n",
+      "audit_stderr": "",
+      "scope": "Bidirectional composition and conditional termination, confluence, and consequence normalization. Does not prove that an arbitrary arithmetic or analytic system has such a normalization."
+    }
+  ],
+  "core_workbench_rebuilt": false,
+  "scope": "Fresh auxiliary-module compilation and exact axiom/type audit. Historical core workbench receipts are preserved separately."
+}

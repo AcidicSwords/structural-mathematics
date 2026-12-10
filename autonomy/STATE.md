@@ -1,5 +1,43 @@
 # Project handoff
 
+## 9 December 2026 — source-certified sufficient interfaces
+
+Topic `research/sufficient-interface-connective` starts from main
+`232ff5d8a8a52066a463f5a96506d974e49406d3`. The
+[new application](../applications/sufficient_interfaces/README.md) integrates
+six written records, SI.01–SI.06, through the existing successor registry,
+contract scope reviews, and dependency index. The
+[connection map](../docs/sufficient_interface_connections.json) pins the
+actual main, graded-wave, and competition source premises; cross-branch
+relations are not represented as unperformed Lean imports.
+
+The new mathematics gives receiver-relative recurrence certification and
+residual-factor acquisition; exact open-system memory and physical response
+metrics; paired-excursion sensitivity and prime-power precision; nonlinear
+Gaussian closure with local quartic defects; and source-bound PSD/parity
+certificates with actual shared cut witnesses. The 101-vertex fan has a
+checked optimum of 100. Regrouping the same weighted K5 source sharpens a
+local bound of 20 to the attained bound of 18. The C4/C2 source involution
+reduces the sufficient precision overhead of the displayed projector from
+three binary digits to one.
+
+Thirteen exact application suites were freshly replayed, including the
+preceding factoring, arithmetic-tower, one-plaquette infinite-tail, and
+absorption checks. Thirty-two auxiliary Std-only Lean declarations were
+freshly compiled and their types/axioms audited: eight new recurrence
+declarations and twenty-four preserved composition/closure declarations.
+The algebraic gcd theorem, analytic Schur estimates, and PSD/Pfaffian claims
+have written proofs and exact checks; those claims are not automatically
+covered by the auxiliary kernel. The core workbench Lean sources are
+unchanged, and its earlier kernel transcripts are preserved rather than
+presented as a fresh core build.
+
+The next acquisition targets are source-derived filters that expose useful
+nonunits at broadly controlled cost, coupling-uniform physical gauge
+response bounds, compact non-Gaussian defect interfaces, and shared
+arithmetic slack bounds that lift to literal witnesses. No general factoring
+algorithm, 4D continuum gap, or unrestricted MAX-CUT solver is claimed.
+
 Start a topic from an up-to-date `main`. It contains the mathematical workbench, both verified applications and both competition workspaces. Use the roadmap for priorities and the relevant proof ledger for the exact hypotheses. [Formalization roadmap](../GOAL.md) · [Setup and verification](../WORKBENCH.md)
 
 ## Branches and worktrees

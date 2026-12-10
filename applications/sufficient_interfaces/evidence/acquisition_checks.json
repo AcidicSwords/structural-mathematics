@@ -1,0 +1,144 @@
+{
+  "scope": "Exact source-conditioned arithmetic; no rank certification from finite prefix alone.",
+  "pell": {
+    "prefix": [
+      "1",
+      "2",
+      "5",
+      "12",
+      "29",
+      "70"
+    ],
+    "hankel": [
+      [
+        "1",
+        "2"
+      ],
+      [
+        "2",
+        "5"
+      ]
+    ],
+    "operator": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ]
+    ],
+    "proposal_order": 2,
+    "certificate": {
+      "kind": "explicit-source-Cayley-Hamilton",
+      "source_dimension": 2,
+      "order": 2,
+      "residual_samples": 2,
+      "source_observations": 4,
+      "residuals": [
+        "0",
+        "0"
+      ],
+      "source_polynomial_vector": [
+        "0",
+        "0"
+      ]
+    }
+  },
+  "delayed_counterexample": {
+    "source_dimension": 9,
+    "prefix_length": 6,
+    "first_difference": 6,
+    "witness": {
+      "status": "counterexample",
+      "source_sha256": "34a1bf63420688e957f16aea23ec94206b19ce7647a9bf2b8ea2ebf7a2ace5ba",
+      "time": 6,
+      "residual_time": 4,
+      "actual": "170",
+      "candidate": "169",
+      "residual": "1",
+      "preceding_residuals_zero": true
+    }
+  },
+  "receiver_only_certificate": {
+    "kind": "explicit-source-Cayley-Hamilton",
+    "source_dimension": 4,
+    "order": 2,
+    "residual_samples": 4,
+    "source_observations": 6,
+    "residuals": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "source_polynomial_vector": [
+      "0",
+      "0",
+      "20",
+      "72"
+    ]
+  },
+  "residual_isolation": {
+    "full_annihilator": "x**3 - 10*x**2 + 31*x - 30",
+    "candidate_filter": "x**2 - 5*x + 6",
+    "residual_initial": [
+      "6",
+      "30",
+      "150",
+      "750"
+    ],
+    "source_vector": [
+      "0",
+      "0",
+      "6"
+    ],
+    "residual_annihilator": "x - 5"
+  },
+  "multiplicity_example": {
+    "mu": "x**5 - 12*x**4 + 57*x**3 - 134*x**2 + 156*x - 72",
+    "filter": "x**3 - 11*x**2 + 32*x - 28",
+    "residual_annihilator": "x**3 - 8*x**2 + 21*x - 18"
+  },
+  "random_exact_gcd_checks": 100,
+  "independent_modular_evaluations": 63,
+  "huge_index_modular_consequence": {
+    "index": 1000000000000000000,
+    "modulus": 1000000007,
+    "value": 757426027,
+    "remainder": [
+      750345067,
+      3540480
+    ],
+    "polynomial_products": 83,
+    "squarings": 59,
+    "index_bits": 60
+  },
+  "expanded_integer_output_lower_bound_bits": 1000000000000000001,
+  "C4_even_frobenius": {
+    "certified_even_annihilator": "(x + 3)*(x**2 - 2*x + 9)",
+    "elliptic_filter": "x + 3",
+    "residual_annihilator": "x**2 - 2*x + 9",
+    "even_traces": [
+      6,
+      -2,
+      -10,
+      -146
+    ],
+    "filtered_even_traces": [
+      16,
+      -16,
+      -176
+    ],
+    "index": 1000000000000000000,
+    "modulus": 1000000007,
+    "trace_mod": 87438131,
+    "point_count_over_F3_power_2index_mod": 879232039,
+    "independent_quadratic_algebra_check": true,
+    "spectral_projector_denominator": 24,
+    "generic_2adic_spectral_precision_overhead": 3,
+    "geometric_degree_2_projector_precision_overhead": 1,
+    "precision_scope": "Formula budgets; actual optimal lattice precision may be lower."
+  }
+}

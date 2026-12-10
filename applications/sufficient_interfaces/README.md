@@ -1,0 +1,64 @@
+# Sufficient interfaces: proofs, acquisition, and completion
+
+The application connects the repository's contextual quotient, FI.02 return acquisition, nonlinear observers, quartic boundary calculus, arithmetic precision, and shared-witness requirements. It contains executable source certificates, not a general-purpose solver for the open problems.
+
+## Mathematical entry points
+
+- [Maintained continuation: SI.01–SI.06](../../math/OPERATOR_CLOSED_INTERFACES.md): complete new proofs and worked examples.
+- [Arithmetic, wave, factoring, gauge, and absorption foundations](../../math/RELATIONAL_FOUNDATIONS.md): the preceding fifteen-part consolidated development, preserved as the premise document.
+- [Pinned repository connections](../../docs/sufficient_interface_connections.json): actual source commits, byte hashes, record identifiers, and the new consequences that use them.
+- [Active contract index](../../docs/CONTRACTS.md#si): exact written and formal scopes in the existing project workflow.
+
+The earlier foundation proofs and executable sources are brought into this application so that C4/C2 filtering, Pell factor witnesses, and the infinite-tail one-plaquette calculation have their premises and verification code alongside the new continuation. Historical external-source audits retain their original scope; importing their records is not a fresh certification of those external claims.
+
+## Results that compose
+
+| Acquired object | Exact consequence | Implementation / source record |
+|---|---|---|
+| A proposed recurrence plus a source-derived residual horizon | All future scalar observations, or an actual short counterexample | `certified_recurrence.py`, SI.02 |
+| A previously explained polynomial factor | Residual minimal polynomial `mu / gcd(mu, f)`, retaining multiplicity | SI.02 and its exact checks |
+| A C4/C2 deck involution | The old-factor projector with a smaller sufficient 2-adic precision budget than the displayed spectral formula | SI.02, `foundations/adelic_and_curve_checks.py` |
+| A passive boundary response and admitted input/initial-state ports | Exact memory, a minimal symmetric cable quotient, reconstructed capacitance, and feedback-safe composition | SI.03, `dynamics_checks.py` |
+| A paired hidden excursion | Second-order closed response, first-order hidden-source response, and a positive Gram certificate of exact transparency | SI.04, `paired_returns_checks.py` |
+| A source-local four-leg Gaussian residual | Exact Pfaffian closure, a distinguishing continuation, or an expansion parameterized by actual defects | SI.05, `puzzle_interfaces.py` |
+| A source-bound PSD slack plus an integer parity image and common signs | An exact discrete optimum beyond the continuous relaxation | SI.06, `puzzle_interfaces.py` |
+
+The 101-vertex fan certificate proves a maximum cut of 100 from the original 150 edges and an attaining sign vector, without enumerating assignments or solving an SDP. The five-vertex regrouping example improves a valid bound of 20 to the attained bound of 18 on the same weighted source graph. These examples illustrate a structured certificate family; they do not establish efficient acquisition for general MAX-CUT.
+
+The earlier factoring code receives no factorization as an algorithm input. Its Pell/Cayley construction has explicitly conditional success and acquisition costs. The gauge certificate covers the full infinite character tail of one specified SU(2) one-plaquette Hamiltonian. Coupled physical blocks, thermodynamic limits, and the four-dimensional continuum mass gap remain separate obligations.
+
+## Replay
+
+Python 3 with SymPy is required for the symbolic verification scripts. The reusable recurrence and puzzle certificate routines use Python's standard library.
+
+From the repository root:
+
+```bash
+python applications/sufficient_interfaces/verify_all.py
+```
+
+To also freshly compile the three auxiliary proof modules, supply a Lean 4.19.0 executable:
+
+```bash
+python applications/sufficient_interfaces/verify_all.py --lean-bin /path/to/lean
+```
+
+The auxiliary audit can be run alone:
+
+```bash
+python applications/sufficient_interfaces/verify_lean.py --lean-bin /path/to/lean
+```
+
+Receipts are in `evidence/replay.json` and `evidence/lean_receipt.json`. Individual new calculation receipts are in `evidence/`; the prior foundation scripts retain their local result filenames. No compiled `.olean` objects are tracked; the auxiliary verifier uses a temporary build directory.
+
+## Exact formal scope
+
+The three freshly replayable Std-only modules contain 32 named theorems: eight new recurrence/finite-window declarations, eight prior observer-closure declarations, and sixteen prior composition/normalization declarations. Their elaborated types and axiom dependencies are retained by the verifier. Only Lean's three standard axioms are permitted; several declarations use fewer or none.
+
+The new recurrence kernel assumes the global recurrence law whose finite consequences it proves. It does not formalize the polynomial gcd theorem, Cayley–Hamilton acquisition bridge, Python checker, analytic Schur estimates, Pfaffian identities, or PSD/parity theorem. Those have written proofs and exact executable checks. The main workbench is unchanged at the Lean source level; its historical kernel transcripts remain separate from this fresh auxiliary replay.
+
+## Scope and next decisive obligations
+
+For factoring, acquire useful source filters and nonunit distinctions at a cost controlled for broad inputs, while retaining prime-power precision. For gauge theory, control the actual response and reconstructed norm uniformly when physical blocks are coupled. For counting, acquire a compact nonlinear family with a bounded, source-certified defect cost. For optimization, acquire a useful positive slack and arithmetic residual bound, then lift the result to one common literal witness.
+
+These are concrete acquisition and composition targets. A compact representation, a finite fitted pattern, a small defect in a neutral mode, or a relaxed optimum alone is not a completed certificate.

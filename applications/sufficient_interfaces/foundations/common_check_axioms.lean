@@ -1,0 +1,10 @@
+import common_Closure
+
+#print axioms CommonClosure.embedding_transport
+#print axioms CommonClosure.observation_transport
+#print axioms CommonClosure.quotient_transport
+#print axioms CommonClosure.future_equivalence_stable
+#print axioms CommonClosure.equal_code_preserves_all_consequences
+#print axioms CommonClosure.current_observation_need_not_be_stable
+#print axioms CommonClosure.zero_squared_residual_does_not_force_zero
+#print axioms CommonClosure.exact_hankel_flatness_can_fail_to_propagate
