@@ -11,6 +11,8 @@ import time
 
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = [
+ 'finite_tests.py', 'check_precision.py', 'flow.py', 'check_verifier.py',
+ 'hidden_phase.py', 'adaptive.py', 'missing.py',
  'aligned_focus.py', 'reviews/review_checks.py',
  'check_integer_interfaces.py', 'check_cubic_ports.py', 'two_loops.py',
  'record_gate.py', 'check_priced_receivers.py',
@@ -26,7 +28,7 @@ SCRIPTS = [
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--lean-bin', help='Also freshly compile the seven Std-only modules with this Lean 4.19.0 executable.')
+    parser.add_argument('--lean-bin', help='Also freshly compile the thirteen Std-only modules with this Lean 4.19.0 executable.')
     parser.add_argument('--source-repo', type=Path, default=ROOT.parents[1],
                         help='Checkout with the pinned competition commit available locally.')
     args = parser.parse_args()

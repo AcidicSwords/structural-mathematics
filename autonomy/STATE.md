@@ -1,5 +1,9 @@
 # Project handoff
 
+## 9 December 2026 — finite observations and limits
+
+[SI.13–19](../math/FINITE_OBSERVATIONS_AND_LIMITS.md) adds exact finite decision, arithmetic and escape criteria, a hidden quadratic counting algorithm, and a strong-coupling Wilson lattice transfer bound. The [application guide](../applications/sufficient_interfaces/README.md) distinguishes the written arguments from the 87 audited Lean declarations and 27 checked suites. The main counting question is whether one can acquire frames with small conditional deficiency or certified independent products before paying for large branches. Exact recovery in SI.17 assumes equality of the complete cross polar span. The missing-relation result accepts a supplied, verified frame.
+
 ## 9 December 2026 — joint acquisition and completion
 
 The [latest continuation](../math/JOINT_EXPERIMENTS.md) adds SI.07–SI.12 on the existing research/sufficient-interface-connective topic. See the [exact replay guide](../applications/sufficient_interfaces/README.md). Twenty application suites passed and seven auxiliary Lean modules were compiled and audited (58 declarations, 26 new). The original workbench was not rebuilt. The [connection map](../docs/sufficient_interface_connections.json) binds 17 actual source files. No new portfolio was scored.

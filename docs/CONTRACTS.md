@@ -1,6 +1,6 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 22, for 107 indexed records. The active project has 906 named Lean theorems mapped to 58 records. A fresh Lean environment rechecked 4768 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 29, for 114 indexed records. The active project has 906 named Lean theorems mapped to 58 records. A fresh Lean environment rechecked 4768 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
@@ -803,3 +803,52 @@ Registered prerequisites include SI.03, SI.07.
 
 [Written statement and proof, lines 630–929](../math/JOINT_EXPERIMENTS.md?plain=1#L630-L929)
 Registered prerequisites include SI.05, SI.06, SI.07, SI.09.
+
+### SI.13 · Finite decision and infinite ambiguity
+
+**Source only.** Compact separation and quotient proofs in writing. Seven Lean theorems on adaptive binary decisions, transport and fixed points.
+
+[Written statement and proof, lines 5–69](../math/FINITE_OBSERVATIONS_AND_LIMITS.md?plain=1#L5-L69)
+Registered prerequisites include SI.01, SI.07, SI.12.
+
+### SI.14 · Precision thresholds for integer laws and modular returns
+
+**Source only.** Optimal precision and higher-order factor examples. Four Lean statements on valuation guard and ambiguity. No general factoring time bound.
+
+[Written statement and proof, lines 71–203](../math/FINITE_OBSERVATIONS_AND_LIMITS.md?plain=1#L71-L203)
+Registered prerequisites include SI.02, SI.08, SI.13.
+
+### SI.15 · SAT, zero energy and local barriers
+
+**Source only.** Written rounding, mean-field obstruction, recovery and affine cover lower bound with exact parity checks. No unrestricted complexity conclusion.
+
+[Written statement and proof, lines 205–251](../math/FINITE_OBSERVATIONS_AND_LIMITS.md?plain=1#L205-L251)
+Registered prerequisites include SI.06, SI.09, SI.13.
+
+### SI.16 · Recovering hidden equations and multipliers
+
+**Source only.** Written signed system and cubic Pfaffian recovery with five Lean lemmas on branch logic and transitivity.
+
+[Written statement and proof, lines 253–403](../math/FINITE_OBSERVATIONS_AND_LIMITS.md?plain=1#L253-L403)
+Registered prerequisites include SI.09, SI.15.
+
+### SI.17 · Polynomial counting with arbitrary affine terms and missing relations
+
+**Source only.** Written polynomial counting proof, fixed-field extension and missing-relation bound. Three Lean theorems certify the numerical inequality given dimension bounds. Only binary algorithms implemented.
+
+[Written statement and proof, lines 405–499](../math/FINITE_OBSERVATIONS_AND_LIMITS.md?plain=1#L405-L499)
+Registered prerequisites include SI.13, SI.16.
+
+### SI.18 · Two link orientations and the Wilson transfer gap
+
+**Source only.** Four-dimensional strong-coupling Wilson lattice transfer, written analysis and three Lean arithmetic bounds. No continuum result.
+
+[Written statement and proof, lines 501–581](../math/FINITE_OBSERVATIONS_AND_LIMITS.md?plain=1#L501-L581)
+Registered prerequisites include SI.03, SI.10, SI.13.
+
+### SI.19 · Compatible escape flows and the integer limit
+
+**Source only.** Exact stochastic variational formula, port test and deterministic bounded-correction exclusion. Seven Lean lemmas on finite tables and energy identities. Neither Collatz question resolved.
+
+[Written statement and proof, lines 583–754](../math/FINITE_OBSERVATIONS_AND_LIMITS.md?plain=1#L583-L754)
+Registered prerequisites include SI.11, SI.13.

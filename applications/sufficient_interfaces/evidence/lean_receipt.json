@@ -2,8 +2,180 @@
   "status": "PASS",
   "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
   "lean_binary_sha256": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
-  "theorems": 58,
+  "theorems": 87,
   "modules": [
+    {
+      "source": "formal/FiniteDecision.lean",
+      "source_sha256": "89137571a1d955094bf283e31342b020b0e060a36619bed0efe531af2a7d6a00",
+      "audit": "formal/check_FiniteDecision_axioms.lean",
+      "audit_sha256": "00ead41693a581bdd8e7d2a409e1dae8484775035f5a75e379bf05a18a04845e",
+      "theorem_count": 7,
+      "axioms": {
+        "FiniteDecision.extend": [],
+        "FiniteDecision.mono": [],
+        "FiniteDecision.live_fixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FiniteDecision.coinduct": [],
+        "FiniteDecision.finite_or_trap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FiniteDecision.ranked": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FiniteDecision.transport": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'FiniteDecision.extend' does not depend on any axioms\n'FiniteDecision.mono' does not depend on any axioms\n'FiniteDecision.live_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FiniteDecision.coinduct' does not depend on any axioms\n'FiniteDecision.finite_or_trap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FiniteDecision.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FiniteDecision.transport' depends on axioms: [propext, Quot.sound]\nFiniteDecision.extend {S A : Type} (done : S \u2192 Prop) (next : S \u2192 A \u2192 Bool \u2192 S) {m : Nat} {s : S}\n  (h : FiniteDecision.Win done next m s) : FiniteDecision.Win done next (m + 1) s\nFiniteDecision.mono {S A : Type} (done : S \u2192 Prop) (next : S \u2192 A \u2192 Bool \u2192 S) {m n : Nat} {s : S} (le : m \u2264 n)\n  (h : FiniteDecision.Win done next m s) : FiniteDecision.Win done next n s\nFiniteDecision.live_fixed {S A : Type} (done : S \u2192 Prop) (next : S \u2192 A \u2192 Bool \u2192 S) (s : S) :\n  FiniteDecision.Live done next s \u2194 FiniteDecision.Phi done next (FiniteDecision.Live done next) s\nFiniteDecision.coinduct {S A : Type} (done : S \u2192 Prop) (next : S \u2192 A \u2192 Bool \u2192 S) (T : S \u2192 Prop)\n  (inv : \u2200 (x : S), T x \u2192 FiniteDecision.Phi done next T x) {s : S} (h : T s) : FiniteDecision.Live done next s\nFiniteDecision.finite_or_trap {S A : Type} (done : S \u2192 Prop) (next : S \u2192 A \u2192 Bool \u2192 S) (s : S) :\n  (\u00ac\u2203 m, FiniteDecision.Win done next m s) \u2194 \u2203 T, T s \u2227 \u2200 (x : S), T x \u2192 FiniteDecision.Phi done next T x\nFiniteDecision.ranked {S A : Type} (done : S \u2192 Prop) (next : S \u2192 A \u2192 Bool \u2192 S) (D : S \u2192 Prop) (r : S \u2192 Nat)\n  (cert : \u2200 (s : S), D s \u2192 \u00acdone s \u2192 \u2203 a, \u2200 (b : Bool), D (next s a b) \u2227 r (next s a b) < r s) (m : Nat) (s : S)\n  (ds : D s) (le : r s \u2264 m) : FiniteDecision.Win done next m s\nFiniteDecision.transport {S A : Type} (done : S \u2192 Prop) (next : S \u2192 A \u2192 Bool \u2192 S) {U : Type} (ready : U \u2192 Prop)\n  (step : U \u2192 A \u2192 Bool \u2192 U) (c : S \u2192 U) (terminal : \u2200 (x : S), done x \u2194 ready (c x))\n  (commute : \u2200 (x : S) (a : A) (b : Bool), c (next x a b) = step (c x) a b) (m : Nat) (s : S) :\n  FiniteDecision.Win done next m s \u2194 FiniteDecision.Win ready step m (c s)\n",
+      "audit_stderr": "",
+      "scope": "Finite binary-reply decision, greatest fixed point, postfixed obstructions, rank and exact transport."
+    },
+    {
+      "source": "formal/Precision.lean",
+      "source_sha256": "4d51b05a8d53891a948fc8ddcbf1c51917f0d37559741de97dab940046309001",
+      "audit": "formal/check_Precision_axioms.lean",
+      "audit_sha256": "78a50fd9fd3e3834a5d89096a8d2a6551805e39ce21a59875288b245cf8b1596",
+      "theorem_count": 4,
+      "axioms": {
+        "SpectralCertificates.IntegerPrecision.exact_local_guard": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.IntegerPrecision.guard_for_all": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.IntegerPrecision.same_stream": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.IntegerPrecision.no_stream_decoder": []
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'SpectralCertificates.IntegerPrecision.exact_local_guard' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.IntegerPrecision.guard_for_all' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.IntegerPrecision.same_stream' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.IntegerPrecision.no_stream_decoder' does not depend on any axioms\nSpectralCertificates.IntegerPrecision.exact_local_guard (a e b g : Nat) (he : 0 < e) (hb : 0 < b) :\n  (\u2200 (t : Nat), e * (b + g) \u2264 a + t \u2192 e * b \u2264 t) \u2194 a \u2264 e * g\nSpectralCertificates.IntegerPrecision.guard_for_all {I : Type} (a e : I \u2192 Nat) (b g : Nat) (he : \u2200 (i : I), 0 < e i)\n  (hb : 0 < b) : (\u2200 (i : I) (t : Nat), e i * (b + g) \u2264 a i + t \u2192 e i * b \u2264 t) \u2194 \u2200 (i : I), a i \u2264 e i * g\nSpectralCertificates.IntegerPrecision.same_stream {R : Type} (r : Nat) (F G : (Fin r \u2192 R) \u2192 R) (x y : Nat \u2192 R)\n  (hx : \u2200 (k : Nat), x (k + r) = F fun i => x (k + \u2191i)) (hy : \u2200 (k : Nat), y (k + r) = G fun i => y (k + \u2191i))\n  (agree : \u2200 (k : Nat), (F fun i => x (k + \u2191i)) = G fun i => x (k + \u2191i)) (init : \u2200 (k : Nat), k < r \u2192 x k = y k) : x = y\nSpectralCertificates.IntegerPrecision.no_stream_decoder {R C : Type} (x y : Nat \u2192 R) (a b : C) (he : x = y)\n  (h : a \u2260 b) : \u00ac\u2203 f, f x = a \u2227 f y = b\n",
+      "audit_stderr": "",
+      "scope": "Local and joint guard inequalities, infinite stream ambiguity and decoder exclusion."
+    },
+    {
+      "source": "formal/Verifier.lean",
+      "source_sha256": "78fccceabcda0e1a1be2657ed9e73892d29d8ce9434b2c8e57b676c3334b6a08",
+      "audit": "formal/check_Verifier_axioms.lean",
+      "audit_sha256": "79bcf1b4bd68fd8b385e0c9cdb24fe8b65d10a9da85e3bc69118f55fe2d806df",
+      "theorem_count": 5,
+      "axioms": {
+        "SignedVerifier.free_once": [],
+        "SignedVerifier.edge_once": [],
+        "SignedVerifier.split_count": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SignedVerifier.leaf_bound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SignedVerifier.transitive": []
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'SignedVerifier.free_once' does not depend on any axioms\n'SignedVerifier.edge_once' does not depend on any axioms\n'SignedVerifier.split_count' depends on axioms: [propext, Quot.sound]\n'SignedVerifier.leaf_bound' depends on axioms: [propext, Quot.sound]\n'SignedVerifier.transitive' does not depend on any axioms\nSignedVerifier.free_once (a b : Bool) (left : \u2200 (y : Bool), SignedVerifier.avoids false y a b)\n  (right : \u2200 (y : Bool), SignedVerifier.avoids true y a b) : False\nSignedVerifier.edge_once (a b : Bool) (L R : Prop) (left : L \u2192 \u2200 (y : Bool), SignedVerifier.avoids false y a b)\n  (right : R \u2192 \u2200 (y : Bool), SignedVerifier.avoids true y a b) : \u00ac(L \u2227 R)\nSignedVerifier.split_count {X : Type} (p f : X \u2192 Bool) (xs : List X) :\n  SignedVerifier.num f xs = SignedVerifier.num (fun x => f x && !p x) xs + SignedVerifier.num (fun x => f x && p x) xs\nSignedVerifier.leaf_bound {e n : Nat} (h : SignedVerifier.Charge e n) : n \u2264 e + 1\nSignedVerifier.transitive (x p y : Bool) :\n  SignedVerifier.failImp x y = (SignedVerifier.failImp x p && !y ^^ x && SignedVerifier.failImp p y)\n",
+      "audit_stderr": "",
+      "scope": "Signed edge forcing, disjoint split, tree size and implication transitivity."
+    },
+    {
+      "source": "formal/Debit.lean",
+      "source_sha256": "23ac23d4b0568ce92741d7173e8f5beac24e3ee9214dbdbde26d1cb18bee3dea",
+      "audit": "formal/check_Debit_axioms.lean",
+      "audit_sha256": "783c81974a08ee2f5cbdf80f1ea6e770a10ce5dc5eec5fe1dc6808940cea31f2",
+      "theorem_count": 3,
+      "axioms": {
+        "SpectralCertificates.Debit.small_product": [
+          "propext"
+        ],
+        "SpectralCertificates.Debit.potential_debit": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.Debit.strict_decrease": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'SpectralCertificates.Debit.small_product' depends on axioms: [propext]\n'SpectralCertificates.Debit.potential_debit' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.Debit.strict_decrease' depends on axioms: [propext, Quot.sound]\nSpectralCertificates.Debit.small_product (d\u2081 w w\u2081 m : Nat) (hd : d\u2081 \u2264 m + w) (hm : w\u2081 \u2264 m) (hw : w\u2081 \u2264 w) :\n  d\u2081 * w\u2081 \u2264 m * w + m * w\nSpectralCertificates.Debit.potential_debit (d\u2080 d\u2081 w w\u2080 w\u2081 m : Nat) (hd : d\u2081 \u2264 d\u2080) (hdw : d\u2081 \u2264 m + w) (hm : w\u2081 \u2264 m)\n  (hw : w\u2081 \u2264 w) (hw\u2080 : w\u2080 \u2264 w) : d\u2080 * d\u2080 * w\u2080 + d\u2081 * d\u2081 * w\u2081 + m * m * w \u2264 (d\u2080 + m) * (d\u2080 + m) * w\nSpectralCertificates.Debit.strict_decrease (d\u2080 d\u2081 w w\u2080 w\u2081 m : Nat) (hwpos : 1 \u2264 w) (hmpos : 1 \u2264 m) (hd : d\u2081 \u2264 d\u2080)\n  (hdw : d\u2081 \u2264 m + w) (hm : w\u2081 \u2264 m) (hw : w\u2081 \u2264 w) (hw\u2080 : w\u2080 \u2264 w) : d\u2080 * d\u2080 * w\u2080 + d\u2081 * d\u2081 * w\u2081 < (d\u2080 + m) * (d\u2080 + m) * w\n",
+      "audit_stderr": "",
+      "scope": "Joint child polynomial potential inequality and strict decrease given the dimension bounds."
+    },
+    {
+      "source": "formal/WilsonRows.lean",
+      "source_sha256": "f30a394a0199f8c73a4f6dc47ceb95e1c63b38d0e0ed105554b158bb643751ea",
+      "audit": "formal/check_WilsonRows_axioms.lean",
+      "audit_sha256": "588bc5d7cf7195cb683b1675e2d03d819c109307a96a86e2445709ebda1972a8",
+      "theorem_count": 3,
+      "axioms": {
+        "WilsonRows.spatial": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WilsonRows.temporal": [
+          "propext",
+          "Quot.sound"
+        ],
+        "WilsonRows.maximum_excess": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'WilsonRows.spatial' depends on axioms: [propext, Quot.sound]\n'WilsonRows.temporal' depends on axioms: [propext, Quot.sound]\n'WilsonRows.maximum_excess' depends on axioms: [propext, Quot.sound]\nWilsonRows.spatial {same prev post up down : Nat} (unit : Nat) (s : same \u2264 78 * unit) (p : prev \u2264 234 * unit)\n  (n : post \u2264 26 * unit) (u : up \u2264 45 * unit) (d : down \u2264 135 * unit) :\n  12 * same + prev + post + 2 * up + 2 * down + 4 * unit \u2264 20 * (78 * unit)\nWilsonRows.temporal {same left right : Nat} (unit : Nat) (t : same \u2264 45 * unit) (l : left \u2264 78 * unit)\n  (r : right \u2264 26 * unit) : 6 * same + 6 * left + 6 * right + 6 * unit \u2264 20 * (45 * unit)\nWilsonRows.maximum_excess (e m a b : Nat) (h : b \u2264 18 * e) (update : 20 * m * a + 20 * e \u2264 20 * m * e + b) :\n  20 * m * a + 2 * e \u2264 20 * m * e\n",
+      "audit_stderr": "",
+      "scope": "Spatial and temporal incidence estimates and the cleared maximum-excess step."
+    },
+    {
+      "source": "formal/PortFlow.lean",
+      "source_sha256": "5650248e85c8d87457696beebe92afcb65eec422a16a0d01f7e5bc0c8d2455a5",
+      "audit": "formal/check_PortFlow_axioms.lean",
+      "audit_sha256": "4fc9f35db0b715a5d1afacaa8f6e1a2303b0aabefe2afb12ac83788b73467abe",
+      "theorem_count": 7,
+      "axioms": {
+        "PortFlow.telescope": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PortFlow.floor_and_slack": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PortFlow.check37": [],
+        "PortFlow.check55": [],
+        "PortFlow.source_ratios": [],
+        "PortFlow.hall_failure": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PortFlow.mandatory_loss": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'PortFlow.telescope' depends on axioms: [propext, Quot.sound]\n'PortFlow.floor_and_slack' depends on axioms: [propext, Quot.sound]\n'PortFlow.check37' does not depend on any axioms\n'PortFlow.check55' does not depend on any axioms\n'PortFlow.source_ratios' does not depend on any axioms\n'PortFlow.hall_failure' depends on axioms: [propext, Quot.sound]\n'PortFlow.mandatory_loss' depends on axioms: [propext, Quot.sound]\nPortFlow.telescope (energy reverse phi : Nat \u2192 Nat) (h : \u2200 (i : Nat), energy i + phi i = reverse i + phi (i + 1))\n  (n : Nat) : PortFlow.total energy n + phi 0 = PortFlow.total reverse n + phi n\nPortFlow.floor_and_slack (energy reverse phi : Nat \u2192 Nat) (h : \u2200 (i : Nat), energy i + phi i = reverse i + phi (i + 1))\n  (n floor slack : Nat) (terminal : phi n = phi 0 + floor + slack) :\n  PortFlow.total energy n = floor + PortFlow.total reverse n + slack\nPortFlow.check37 : PortFlow.tab 37 0 4736 PortFlow.p37 = true \u2227 PortFlow.tab 37 43 296 PortFlow.r37 = true\nPortFlow.check55 : PortFlow.tab 55 0 37384 PortFlow.p55 = true \u2227 PortFlow.tab 55 65 37384 PortFlow.r55 = true\nPortFlow.source_ratios :\n  2 * PortFlow.value 37 43 296 PortFlow.r37 3 * 4736 = PortFlow.value 37 0 4736 PortFlow.p37 3 * 296 \u2227\n    115 * PortFlow.value 55 65 37384 PortFlow.r55 3 = 43 * PortFlow.value 55 0 37384 PortFlow.p55 3 \u2227\n      PortFlow.value 55 65 37384 PortFlow.r55 43 = PortFlow.value 55 0 37384 PortFlow.p55 43 \u2227\n        2 * PortFlow.value 55 0 37384 PortFlow.p55 43 = 37384\nPortFlow.hall_failure (mass first final : Nat) (pos : 0 < mass) (h : 2 * first = mass) (t : 115 * final = 43 * mass) :\n  \u00acfirst \u2264 final\nPortFlow.mandatory_loss (mass first final lost : Nat) (h : 2 * first = mass) (t : 115 * final = 43 * (mass - lost))\n  (bound : lost \u2264 mass) (cover : first \u2264 final + lost) : 29 * mass \u2264 144 * lost\n",
+      "audit_stderr": "",
+      "scope": "Telescope, finite Bellman tables and compulsory loss for the stochastic integer process."
+    },
     {
       "source": "formal/PhaseSum.lean",
       "source_sha256": "c8d18a5b53706b1c2de3a6e14b19636bb07dfd84f70692a4cd7e7c4b471a147d",

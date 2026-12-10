@@ -2,7 +2,23 @@
 
 The application connects the repository's contextual quotient, FI.02 return acquisition, nonlinear observers, quartic boundary calculus, arithmetic precision, and shared-witness requirements. It contains executable source certificates, not a general-purpose solver for the open problems.
 
-## New results and exact scope
+## Finite observations and limits
+
+[SI.13–19](../../math/FINITE_OBSERVATIONS_AND_LIMITS.md) adds seven chapters and seven new application suites. The fresh replay covers 27 suites and 87 declarations across 13 Lean 4.19 modules. The numbers below for prior editions are historical subsets.
+
+| Record | Run from this directory | What the new Lean modules establish |
+|---|---|---|
+| SI.13 | finite_tests.py | FiniteDecision, 7 results on decision trees, transport and greatest fixed point |
+| SI.14 | check_precision.py | Precision, 4 results on precision thresholds and infinite stream ambiguity |
+| SI.15 | finite_tests.py | Written proof and executable parity checks |
+| SI.16 | check_verifier.py and hidden_phase.py | Verifier, 5 results on signed splitting and implication |
+| SI.17 | adaptive.py and missing.py | Debit, 3 results on the numerical potential from the joint bounds |
+| SI.18 | finite_tests.py | WilsonRows, 3 results on cleared integer inequalities |
+| SI.19 | flow.py | PortFlow, 7 results on a telescope and specific integer tables |
+
+Read evidence/replay.json for the exact outputs and evidence/lean_receipt.json for elaborated signatures and axioms. The analytic, algebraic and complexity arguments in the chapters are written proofs. The original protected workbench was not recompiled. No competition entry was submitted.
+
+## Earlier joint experiments
 
 [Joint experiments, SI.07–12](../../math/JOINT_EXPERIMENTS.md) continues the six preceding records. The guide, evidence and formal declarations live in this application. The records use one shared witness wherever the source requires it.
 
@@ -15,7 +31,7 @@ The application connects the repository's contextual quotient, FI.02 return acqu
 | SI.11: first-ascent accounting for the stochastic walk | record_gate.py | RecordGate.lean: 10 integer gate theorems |
 | SI.12: priced-path and two-paid-gate classification | check_priced_receivers.py | PricedReceiver.lean: 6 general path and lifting theorems |
 
-The linear-algebraic, complexity, analytic and application-specific conclusions in the middle column are **not** attributed to the Lean modules. The 20 suites include the prior 13. The fresh audit includes 58 declarations over seven Std-only modules: 26 new, 32 retained. Scripts live here; proofs and axiom probes are in formal/ and generated certificates are in evidence/ or reviews/.
+The linear-algebraic, complexity, analytic and application-specific conclusions in the middle column are **not** attributed to the Lean modules. The 20 suites include the prior 13. The earlier audit included 58 declarations over seven Std-only modules: 26 new, 32 retained. Scripts live here; proofs and axiom probes are in formal/ and generated certificates are in evidence/ or reviews/.
 
 ## Mathematical entry points
 
@@ -40,7 +56,7 @@ The earlier foundation proofs and executable sources are brought into this appli
 
 The 101-vertex fan certificate proves a maximum cut of 100 from the original 150 edges and an attaining sign vector, without enumerating assignments or solving an SDP. The five-vertex regrouping example improves a valid bound of 20 to the attained bound of 18 on the same weighted source graph. These examples illustrate a structured certificate family; they do not establish efficient acquisition for general MAX-CUT.
 
-The earlier factoring code receives no factorization as an algorithm input. Its Pell/Cayley construction has explicitly conditional success and acquisition costs. The gauge certificate covers the full infinite character tail of one specified SU(2) one-plaquette Hamiltonian. SI.10 adds a specified coupled block. Volume-uniform gluing, thermodynamic limits, and the four-dimensional continuum mass gap remain separate obligations.
+The earlier factoring code receives no factorization as an algorithm input. Its Pell/Cayley construction has explicitly conditional success and acquisition costs. The gauge certificate covers the full infinite character tail of one specified SU(2) one-plaquette Hamiltonian. SI.10 adds a specified coupled block. SI.18 gives a volume-uniform strong-coupling lattice bound. A continuum mass gap remains a separate obligation.
 
 ## Replay
 
@@ -54,7 +70,7 @@ From the repository root:
 python applications/sufficient_interfaces/verify_all.py
 ```
 
-To also freshly compile the seven auxiliary proof modules, supply a Lean 4.19.0 executable:
+To also freshly compile the thirteen auxiliary proof modules, supply a Lean 4.19.0 executable:
 
 ```bash
 python applications/sufficient_interfaces/verify_all.py --lean-bin /path/to/lean

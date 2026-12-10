@@ -1,5 +1,5 @@
 {
-  "schema": 2,
+  "schema": 3,
   "date": "2026-12-09",
   "timezone": "America/Resolute",
   "base_main": "232ff5d8a8a52066a463f5a96506d974e49406d3",
@@ -16,13 +16,20 @@
     "SI.09",
     "SI.10",
     "SI.11",
-    "SI.12"
+    "SI.12",
+    "SI.13",
+    "SI.14",
+    "SI.15",
+    "SI.16",
+    "SI.17",
+    "SI.18",
+    "SI.19"
   ],
   "fresh_verification": {
-    "application_suites": 20,
-    "auxiliary_lean_theorems": 58,
-    "new_auxiliary_lean_theorems": 26,
-    "retained_auxiliary_lean_theorems": 32,
+    "application_suites": 27,
+    "auxiliary_lean_theorems": 87,
+    "new_auxiliary_lean_theorems": 29,
+    "retained_auxiliary_lean_theorems": 58,
     "core_lean_rebuilt": false,
     "original_manifest_files": 166,
     "original_manifest_verified": true,
@@ -34,19 +41,21 @@
     "new_paired_block_cases": 52,
     "new_paired_prime_power_cases": 18,
     "new_finite_field_cases": 5,
-    "records_total": 107,
+    "records_total": 114,
     "cubic_threshold_checks": 94,
     "gauge_vertex_checks": 7,
     "strict_record_box_sources": 2016,
     "active_local_blocks": 48,
-    "active_tape_assignments": 970496
+    "active_tape_assignments": 970496,
+    "arbitrary_tail_small_checks": 592,
+    "missing_relation_small_checks": 96
   },
   "boundaries": [
-    "Unknown general filter acquisition cost",
-    "Finite coupled model only; continuum comparison open",
-    "No unrestricted SAT time bound",
-    "Shallow-record divergence open",
-    "Local optimality does not certify whole-portfolio price"
+    "No general polynomial acquisition of low-defect frames",
+    "No arbitrary-input factoring guarantee",
+    "Strong bare lattice coupling only",
+    "No universal Collatz decision",
+    "Local optima do not certify a whole portfolio"
   ],
   "files": [
     {
@@ -56,8 +65,13 @@
     },
     {
       "file": "applications/sufficient_interfaces/README.md",
-      "bytes": 8117,
-      "sha256": "b7eaceac5346937e7a02e49ab2fd387a1eb79c697464e4544e6949681abd2be8"
+      "bytes": 9464,
+      "sha256": "e38089a0e89f08177061ab1fed44ffbe114ac821802566707865478733b7a355"
+    },
+    {
+      "file": "applications/sufficient_interfaces/adaptive.py",
+      "bytes": 5606,
+      "sha256": "f0e3ef4b4da6bf1b5a57de9a12e180eaef6d0da2de09612707b8718d817137de"
     },
     {
       "file": "applications/sufficient_interfaces/aligned_focus.py",
@@ -85,6 +99,11 @@
       "sha256": "bb9b49f27e92a190b5af6163fcb3f3cb981c7d7db065da43968c27cf34a7a632"
     },
     {
+      "file": "applications/sufficient_interfaces/check_precision.py",
+      "bytes": 5267,
+      "sha256": "d4acd87ca3e494dab661f431abd63fde4ce0e099ee16b6e8608229a18518f832"
+    },
+    {
       "file": "applications/sufficient_interfaces/check_priced_receivers.py",
       "bytes": 9318,
       "sha256": "b1a5583f6e319fcb9f7bc626193bd9d01eff0a0f37e8e4297de0eb2857aa3d61"
@@ -93,6 +112,11 @@
       "file": "applications/sufficient_interfaces/check_puzzle_interfaces.py",
       "bytes": 10636,
       "sha256": "da1bdd197f95df5f4f6210fe18951248bb725da5e06d77d5c8a6fc5b86522a85"
+    },
+    {
+      "file": "applications/sufficient_interfaces/check_verifier.py",
+      "bytes": 2758,
+      "sha256": "0f286363e9abcb8981deba92ae59e3c8f219616f56fe67610f0dda2e36179a29"
     },
     {
       "file": "applications/sufficient_interfaces/cubic_ports.py",
@@ -131,13 +155,18 @@
     },
     {
       "file": "applications/sufficient_interfaces/evidence/lean_receipt.json",
-      "bytes": 34480,
-      "sha256": "97bb15aac13b028b9454eebfc0940221335761da1e569a673b7dbb165c6d15a0"
+      "bytes": 49022,
+      "sha256": "2eb7f21cf9bd4276d63997a9a43fab97dd7df27b1e08904314923c4948188428"
     },
     {
       "file": "applications/sufficient_interfaces/evidence/paired_returns_checks.json",
       "bytes": 2895,
       "sha256": "8be33a3bd07cad83c403040fd7f8e92d72caff18cfb1c68cbfd9bda56a21b0e6"
+    },
+    {
+      "file": "applications/sufficient_interfaces/evidence/precision_checks.json",
+      "bytes": 4688,
+      "sha256": "7e0a4fad1e0dde2c2af7ae52e03f83215bd544d578210712d1376982f99ebdf3"
     },
     {
       "file": "applications/sufficient_interfaces/evidence/priced_receivers_receipt.json",
@@ -156,8 +185,8 @@
     },
     {
       "file": "applications/sufficient_interfaces/evidence/replay.json",
-      "bytes": 19900,
-      "sha256": "070e2c0a6631e11a273955873a3b283531a6f59a09b6b64438737db0fca42a2d"
+      "bytes": 30402,
+      "sha256": "27ec9e99ae9d59e060c8a0837346000400f9e954e0840ae88a8e02180db74b51"
     },
     {
       "file": "applications/sufficient_interfaces/evidence/two_loops.json",
@@ -165,14 +194,44 @@
       "sha256": "90d1c79815c4555f903962cdc8f762fd2bf4567f032a2e80832829772c0d27f4"
     },
     {
+      "file": "applications/sufficient_interfaces/finite_tests.py",
+      "bytes": 5081,
+      "sha256": "a8bb22769daa40e64f6bf261c303b4e3eb64888bade13910fde42d11327dfc6c"
+    },
+    {
+      "file": "applications/sufficient_interfaces/flow.py",
+      "bytes": 6629,
+      "sha256": "03288143bea721b79d2a44da7d9418edbac469608fe6b842e388421f3966830a"
+    },
+    {
       "file": "applications/sufficient_interfaces/formal/CertifiedRecurrence.lean",
       "bytes": 5015,
       "sha256": "1bb81e1907a87437356a03ee9d93d8466a3e66eb94000542c0cc1a5b564d3875"
     },
     {
+      "file": "applications/sufficient_interfaces/formal/Debit.lean",
+      "bytes": 1828,
+      "sha256": "23ac23d4b0568ce92741d7173e8f5beac24e3ee9214dbdbde26d1cb18bee3dea"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/FiniteDecision.lean",
+      "bytes": 3382,
+      "sha256": "89137571a1d955094bf283e31342b020b0e060a36619bed0efe531af2a7d6a00"
+    },
+    {
       "file": "applications/sufficient_interfaces/formal/PhaseSum.lean",
       "bytes": 2553,
       "sha256": "c8d18a5b53706b1c2de3a6e14b19636bb07dfd84f70692a4cd7e7c4b471a147d"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/PortFlow.lean",
+      "bytes": 2903,
+      "sha256": "5650248e85c8d87457696beebe92afcb65eec422a16a0d01f7e5bc0c8d2455a5"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/Precision.lean",
+      "bytes": 2615,
+      "sha256": "4d51b05a8d53891a948fc8ddcbf1c51917f0d37559741de97dab940046309001"
     },
     {
       "file": "applications/sufficient_interfaces/formal/PricedReceiver.lean",
@@ -190,9 +249,39 @@
       "sha256": "ab621324f63704feeeac46574d68956153d61e032de9d1551b78e946eeef14f0"
     },
     {
+      "file": "applications/sufficient_interfaces/formal/Verifier.lean",
+      "bytes": 1868,
+      "sha256": "78fccceabcda0e1a1be2657ed9e73892d29d8ce9434b2c8e57b676c3334b6a08"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/WilsonRows.lean",
+      "bytes": 757,
+      "sha256": "f30a394a0199f8c73a4f6dc47ceb95e1c63b38d0e0ed105554b158bb643751ea"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Debit_axioms.lean",
+      "bytes": 183,
+      "sha256": "783c81974a08ee2f5cbdf80f1ea6e770a10ce5dc5eec5fe1dc6808940cea31f2"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_FiniteDecision_axioms.lean",
+      "bytes": 290,
+      "sha256": "00ead41693a581bdd8e7d2a409e1dae8484775035f5a75e379bf05a18a04845e"
+    },
+    {
       "file": "applications/sufficient_interfaces/formal/check_PhaseSum_axioms.lean",
       "bytes": 314,
       "sha256": "fdff993ab28fee9dc930d09d78d9fa686c5edce712a2f4f64fe50098e36a75a2"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_PortFlow_axioms.lean",
+      "bytes": 262,
+      "sha256": "4fc9f35db0b715a5d1afacaa8f6e1a2303b0aabefe2afb12ac83788b73467abe"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Precision_axioms.lean",
+      "bytes": 288,
+      "sha256": "78a50fd9fd3e3834a5d89096a8d2a6551805e39ce21a59875288b245cf8b1596"
     },
     {
       "file": "applications/sufficient_interfaces/formal/check_PricedReceiver_axioms.lean",
@@ -208,6 +297,16 @@
       "file": "applications/sufficient_interfaces/formal/check_RegularFilter_axioms.lean",
       "bytes": 381,
       "sha256": "f27ee63ab57d240d9bb4956275d4740425a1fe39b11bc5e87dfe99ff1ebcb910"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Verifier_axioms.lean",
+      "bytes": 216,
+      "sha256": "79bcf1b4bd68fd8b385e0c9cdb24fe8b65d10a9da85e3bc69118f55fe2d806df"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_WilsonRows_axioms.lean",
+      "bytes": 126,
+      "sha256": "588bc5d7cf7195cb683b1675e2d03d819c109307a96a86e2445709ebda1972a8"
     },
     {
       "file": "applications/sufficient_interfaces/formal/check_recurrence_axioms.lean",
@@ -370,9 +469,24 @@
       "sha256": "2251e7a2d81cd70db1077685c9bce7790940bc5f7df8c8565a83100c6d04a98b"
     },
     {
+      "file": "applications/sufficient_interfaces/hidden_phase.py",
+      "bytes": 2751,
+      "sha256": "e7df96b4f1acc143cba6a2931bac4875a31b6c4a63a5dab9cda9dc5d5d7f23bf"
+    },
+    {
+      "file": "applications/sufficient_interfaces/missing.py",
+      "bytes": 4353,
+      "sha256": "3485073a631cbc80853699a7b71979ad03f70f90aa94340cc29561942b9d8c99"
+    },
+    {
       "file": "applications/sufficient_interfaces/paired_returns_checks.py",
       "bytes": 4539,
       "sha256": "f30d5f34ecb9eb63a4fc7a2c140a32b49ccbb69c5721318c5d46572d4f1b0fea"
+    },
+    {
+      "file": "applications/sufficient_interfaces/precision.py",
+      "bytes": 5096,
+      "sha256": "bf52fddc81800b67b82387b686ad6692af23a1d332420e77485eae5ad899b94c"
     },
     {
       "file": "applications/sufficient_interfaces/puzzle_interfaces.py",
@@ -455,19 +569,24 @@
       "sha256": "51a001fb3f208aad942816830e2d57bc7a9a0d9cde4dc3624bb788113d3da946"
     },
     {
+      "file": "applications/sufficient_interfaces/verifier.py",
+      "bytes": 6702,
+      "sha256": "42312ada4499dffe76629c1db7067a2cc1b1e61e2c2084a0755121540d40f7ea"
+    },
+    {
       "file": "applications/sufficient_interfaces/verifier_interfaces.py",
       "bytes": 3491,
       "sha256": "22338ad87e84b39471d9ff7127d393da3a749940b3704af25723a31acdaaba80"
     },
     {
       "file": "applications/sufficient_interfaces/verify_all.py",
-      "bytes": 3115,
-      "sha256": "094d2a8c9148243cbdfd92c51cc6d7b3e4444f757433f7fecd9753217d7d35ed"
+      "bytes": 3241,
+      "sha256": "189219157ea6d93a6e4b8dae6f2688a58dd57d609144f915a4137819d317eba9"
     },
     {
       "file": "applications/sufficient_interfaces/verify_lean.py",
-      "bytes": 6221,
-      "sha256": "46dba9009c550ef8125c4e47c521b4ffd7b29888ff8df7b969d8afd13d3e18d6"
+      "bytes": 7198,
+      "sha256": "54c38264b2900e87be4190050ea27608f54caa4ddb44a8aa6bbb89ad3c50e522"
     },
     {
       "file": "math/RELATIONAL_FOUNDATIONS.md",
@@ -485,9 +604,14 @@
       "sha256": "ec38ee70e56280f9f6512791cf1b7045aae25217d0e4944c3bbdafae14d23aae"
     },
     {
+      "file": "math/FINITE_OBSERVATIONS_AND_LIMITS.md",
+      "bytes": 95004,
+      "sha256": "43d8843155fa33d44657f537fdcf5964b476fbe5a088e93355bf87a71843d509"
+    },
+    {
       "file": "docs/sufficient_interface_connections.json",
-      "bytes": 11622,
-      "sha256": "b06c0dbf9e0f0f8e8f328a7c9404649698431040e3b27219482af5f580a5c50d"
+      "bytes": 12403,
+      "sha256": "4d2d4d8ac4ec252eab9aa65786296a03ce055c909a7c532f210de3bae7e9c801"
     }
   ]
 }

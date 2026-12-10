@@ -5,7 +5,7 @@
   "release_ledger": "docs/formalization_ledger.json",
   "successor_registry": "docs/successor_registry.json",
   "release_contracts": 85,
-  "successor_contracts": 22,
+  "successor_contracts": 29,
   "successor_bridges": [
     {
       "contract_ids": [
@@ -23,7 +23,7 @@
       "scope": "Checked FI.05 factorized-trace separation; OC normalized directions and residue lifting remain obligations, not conclusions of this bridge."
     }
   ],
-  "indexed_contracts": 107,
+  "indexed_contracts": 114,
   "principal_theorems_verified": {
     "RS.01": [
       "SpectralCertificates.Switching.tagged_rankOne_minimum",
@@ -314,9 +314,9 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "25170cfb8c8eb4d39942950105f1d963b27144f13c5ceb93ba9a1edeb2deae39",
+    "docs/contract_scope.json": "73f8b5bc4606bcc12abb2f2252a8b748a49d98a6f4a70fe0868ab8f81034ae19",
     "docs/proof_reviews.json": "d4ae81d29e6d06783a5cb2fb71052b7ccda01cb34ca3e6843477cd5fb6177be7",
-    "docs/successor_registry.json": "fe691835ffa58d88f23559adcf6f3c69ace41698a96706291af2279ff28239ae",
+    "docs/successor_registry.json": "a4ff9e032d305a0981410bab1996e8487aab1bfab37ab95bd710e97232332894",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
     "evidence/corpus/mod8.request": "8c9a32a22d8d908233a1fc0fbd4b191f4ec44c563ec076a600ee69476ba2808a",
@@ -408,6 +408,7 @@
     "formal/SpectralCertificates/Workbench.lean": "6d30c98063353c677874fbd1db917efa4ab8cbd89d21b6d73c880f5efecaed8a",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "math/FINITE_OBSERVATIONS_AND_LIMITS.md": "43d8843155fa33d44657f537fdcf5964b476fbe5a088e93355bf87a71843d509",
     "math/JOINT_EXPERIMENTS.md": "ec38ee70e56280f9f6512791cf1b7045aae25217d0e4944c3bbdafae14d23aae",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
     "math/OPERATOR_CLOSED_INTERFACES.md": "9fdc16885a82210f9fa087fb65599dade219f8403998e1dd52fd209e814d0fd4",
@@ -1621,6 +1622,94 @@
         "SI.06",
         "SI.07",
         "SI.09"
+      ]
+    },
+    "SI.13": {
+      "file": "math/FINITE_OBSERVATIONS_AND_LIMITS.md",
+      "lines": [
+        5,
+        69
+      ],
+      "sha256": "43d8843155fa33d44657f537fdcf5964b476fbe5a088e93355bf87a71843d509",
+      "prerequisites": [
+        "SI.01",
+        "SI.07",
+        "SI.12"
+      ]
+    },
+    "SI.14": {
+      "file": "math/FINITE_OBSERVATIONS_AND_LIMITS.md",
+      "lines": [
+        71,
+        203
+      ],
+      "sha256": "43d8843155fa33d44657f537fdcf5964b476fbe5a088e93355bf87a71843d509",
+      "prerequisites": [
+        "SI.02",
+        "SI.08",
+        "SI.13"
+      ]
+    },
+    "SI.15": {
+      "file": "math/FINITE_OBSERVATIONS_AND_LIMITS.md",
+      "lines": [
+        205,
+        251
+      ],
+      "sha256": "43d8843155fa33d44657f537fdcf5964b476fbe5a088e93355bf87a71843d509",
+      "prerequisites": [
+        "SI.06",
+        "SI.09",
+        "SI.13"
+      ]
+    },
+    "SI.16": {
+      "file": "math/FINITE_OBSERVATIONS_AND_LIMITS.md",
+      "lines": [
+        253,
+        403
+      ],
+      "sha256": "43d8843155fa33d44657f537fdcf5964b476fbe5a088e93355bf87a71843d509",
+      "prerequisites": [
+        "SI.09",
+        "SI.15"
+      ]
+    },
+    "SI.17": {
+      "file": "math/FINITE_OBSERVATIONS_AND_LIMITS.md",
+      "lines": [
+        405,
+        499
+      ],
+      "sha256": "43d8843155fa33d44657f537fdcf5964b476fbe5a088e93355bf87a71843d509",
+      "prerequisites": [
+        "SI.13",
+        "SI.16"
+      ]
+    },
+    "SI.18": {
+      "file": "math/FINITE_OBSERVATIONS_AND_LIMITS.md",
+      "lines": [
+        501,
+        581
+      ],
+      "sha256": "43d8843155fa33d44657f537fdcf5964b476fbe5a088e93355bf87a71843d509",
+      "prerequisites": [
+        "SI.03",
+        "SI.10",
+        "SI.13"
+      ]
+    },
+    "SI.19": {
+      "file": "math/FINITE_OBSERVATIONS_AND_LIMITS.md",
+      "lines": [
+        583,
+        754
+      ],
+      "sha256": "43d8843155fa33d44657f537fdcf5964b476fbe5a088e93355bf87a71843d509",
+      "prerequisites": [
+        "SI.11",
+        "SI.13"
       ]
     }
   },

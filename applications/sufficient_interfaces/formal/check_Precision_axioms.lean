@@ -1,0 +1,6 @@
+import Precision
+
+#print axioms SpectralCertificates.IntegerPrecision.exact_local_guard
+#print axioms SpectralCertificates.IntegerPrecision.guard_for_all
+#print axioms SpectralCertificates.IntegerPrecision.same_stream
+#print axioms SpectralCertificates.IntegerPrecision.no_stream_decoder

@@ -1,4 +1,4 @@
-"""Freshly compile the seven scoped Std-only modules and audit every theorem."""
+"""Freshly compile the thirteen scoped Std-only modules and audit every theorem."""
 from __future__ import annotations
 
 import argparse
@@ -14,6 +14,13 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 SPECS = [
+    ('formal/FiniteDecision.lean', 'formal/check_FiniteDecision_axioms.lean', 7, 'Finite binary-reply decision, greatest fixed point, postfixed obstructions, rank and exact transport.'),
+    ('formal/Precision.lean', 'formal/check_Precision_axioms.lean', 4, 'Local and joint guard inequalities, infinite stream ambiguity and decoder exclusion.'),
+    ('formal/Verifier.lean', 'formal/check_Verifier_axioms.lean', 5, 'Signed edge forcing, disjoint split, tree size and implication transitivity.'),
+    ('formal/Debit.lean', 'formal/check_Debit_axioms.lean', 3, 'Joint child polynomial potential inequality and strict decrease given the dimension bounds.'),
+    ('formal/WilsonRows.lean', 'formal/check_WilsonRows_axioms.lean', 3, 'Spatial and temporal incidence estimates and the cleared maximum-excess step.'),
+    ('formal/PortFlow.lean', 'formal/check_PortFlow_axioms.lean', 7, 'Telescope, finite Bellman tables and compulsory loss for the stochastic integer process.'),
+
     ('formal/PhaseSum.lean', 'formal/check_PhaseSum_axioms.lean', 5, 'Multiplier filter, paired Boolean Gaussian elimination, shared-state summation, and collision implication. Not a formalization of the trilinear optimization theorem.'),
     ('formal/RegularFilter.lean', 'formal/check_RegularFilter_axioms.lean', 5, 'Common generator cancellation under supplied ring and Bézout hypotheses, and adaptive oracle obstruction. Not a formalized polynomial Euclid solver or hidden-rank theorem.'),
     ('formal/RecordGate.lean', 'formal/check_RecordGate_axioms.lean', 10, 'Integer gate identities, cleared record pivot, centered arithmetic, first ascent and a family of deep children. No analytic ballot or eventual absorption claim.'),
