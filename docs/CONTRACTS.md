@@ -1,6 +1,6 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 33, for 118 indexed records. The active project has 906 named Lean theorems mapped to 58 records. A fresh Lean environment rechecked 4768 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 37, for 122 indexed records. The active project has 906 named Lean theorems mapped to 58 records. A fresh Lean environment rechecked 4768 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
@@ -880,3 +880,31 @@ Registered prerequisites include SI.17, SI.21.
 
 [Written statement and proof, lines 224–263](../math/VERIFIED_STRUCTURED_COUNTING.md?plain=1#L224-L263)
 Registered prerequisites include SI.15, SI.21, SI.22.
+
+### SI.24 · Executable quadratic counting and circuit witnesses
+
+**Source only.** Exact executable solver, exponential upper and lower examples and a separate structural bound. Machine costs are outside the kernel claims.
+
+[Written statement and proof, lines 265–299](../math/VERIFIED_STRUCTURED_COUNTING.md?plain=1#L265-L299)
+Registered prerequisites include SI.17, SI.21, SI.22, SI.23.
+
+### SI.25 · Quadratic graphs and the exact MAX-3-SAT price
+
+**Source only.** Exact affine cost via common isotropic dimension. Clause reduction, amplification, numerical recovery and its endpoint. Complexity consequences use standard finite encodings.
+
+[Written statement and proof, lines 301–343](../math/VERIFIED_STRUCTURED_COUNTING.md?plain=1#L301-L343)
+Registered prerequisites include SI.20, SI.22, SI.23, SI.24.
+
+### SI.26 · A sharp joint error threshold
+
+**Source only.** Strict quarter threshold for arbitrary edge-product graphs. No claim of a polynomial acquisition algorithm or that the endpoint is sharp on clause graphs.
+
+[Written statement and proof, lines 345–385](../math/VERIFIED_STRUCTURED_COUNTING.md?plain=1#L345-L385)
+Registered prerequisites include SI.25.
+
+### SI.27 · Clause search and the cost of choosing
+
+**Source only.** Executable SAT witness recovery by dominance, width examples, conditional coarse scores, sharp retention and a restricted query lower bound. P versus NP remains unresolved.
+
+[Written statement and proof, lines 387–445](../math/VERIFIED_STRUCTURED_COUNTING.md?plain=1#L387-L445)
+Registered prerequisites include SI.01, SI.06, SI.23, SI.24, SI.25, SI.26.

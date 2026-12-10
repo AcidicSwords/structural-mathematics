@@ -2,7 +2,7 @@
 
 ## December 2026 — verified structured counting
 
-[SI.20–23](../math/VERIFIED_STRUCTURED_COUNTING.md) connects arbitrary quadratic families to finite sufficient rows and proves the Boolean counting tree in a supplied frame. The [aggregate theorem](../applications/sufficient_interfaces/formal/SI17Audit.lean) includes an executable recognition dichotomy and the exact 16-piece mixed example. The auxiliary replay covers 324 declarations in 50 modules and 27 suites. Next obligations include acquiring the frame, implementing the tree with a verified machine cost, and recognizing product structure before partition growth. The protected core remains separate.
+[SI.20–23](../math/VERIFIED_STRUCTURED_COUNTING.md) connects arbitrary quadratic families to finite sufficient rows and proves the Boolean counting tree in a supplied frame. The [aggregate theorem](../applications/sufficient_interfaces/formal/SI17Audit.lean) includes an executable recognition dichotomy and the exact 16-piece mixed example. The auxiliary replay covers 601 declarations in 99 modules and 27 suites after SI.24–27. The [SAT equivalences](../applications/sufficient_interfaces/formal/Resolution.lean) include strict quarter-error tolerance on graph products and a verified clause solver. Open work includes charging the source cost of selection, recovering an efficient order and recognizing small sufficient relations before frontier expansion. P versus NP is open. The protected core remains separate.
 
 ## 9 December 2026 — finite observations and limits
 

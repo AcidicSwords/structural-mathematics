@@ -2,6 +2,14 @@
 
 The application connects the repository's contextual quotient, FI.02 return acquisition, nonlinear observers, quartic boundary calculus, arithmetic precision, and shared-witness requirements. It contains executable source certificates, not a general-purpose solver for the open problems.
 
+## SAT decision and the cost of an affine representation
+
+[SI.24–27](../../math/VERIFIED_STRUCTURED_COUNTING.md) adds **277 audited public theorems in 49 modules** to the previous 324. All 601 public theorems across 99 auxiliary modules were rebuilt. All 27 suites passed. The first 87 predate the counting series and the remaining 514 are indexed in [counting_index.json](evidence/counting_index.json).
+
+Start at [Resolution](formal/Resolution.lean). [Frontier](formal/Frontier.lean) is an executable 3-SAT solver returning a checked assignment. [Orders](formal/Orders.lean) demonstrates why order matters. [NetSolve](formal/NetSolve.lean) handles circuit counts and witnesses. [QuadraticPrice](formal/QuadraticPrice.lean), [SatCost](formal/SatCost.lean) and [Near](formal/Near.lean) connect exact and approximate representations to MAX-3-SAT. [Flip](formal/Flip.lean) proves the joint error bound. [SignalShare](formal/SignalShare.lean) and [SignalSharp](formal/SignalSharp.lean) give a sharp coarse-selection guarantee. [Blind](formal/Blind.lean) limits membership-query search, and [PairPorts](formal/PairPorts.lean) limits preservation of the full completion relation. Neither is a general computational lower bound.
+
+The formal results are combinatorial. No uniform polynomial-time bound for general SAT is claimed. Axioms and full signatures appear in [lean_receipt.json](evidence/lean_receipt.json). Earlier counts describe their respective revisions.
+
 ## Verified structured counting
 
 [SI.20–23](../../math/VERIFIED_STRUCTURED_COUNTING.md) extends the auxiliary Lean 4.19 development with **237 public theorems in 37 new modules**. All 324 names across 50 modules were rebuilt with a clean temporary import path. All 27 application suites also passed. Earlier counts below describe their own editions.
