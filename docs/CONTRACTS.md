@@ -1,6 +1,6 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 29, for 114 indexed records. The active project has 906 named Lean theorems mapped to 58 records. A fresh Lean environment rechecked 4768 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 33, for 118 indexed records. The active project has 906 named Lean theorems mapped to 58 records. A fresh Lean environment rechecked 4768 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
@@ -852,3 +852,31 @@ Registered prerequisites include SI.03, SI.10, SI.13.
 
 [Written statement and proof, lines 583–754](../math/FINITE_OBSERVATIONS_AND_LIMITS.md?plain=1#L583-L754)
 Registered prerequisites include SI.11, SI.13.
+
+### SI.20 · Finite determination of infinite quadratic families
+
+**Source only.** Finite records, preservation of zero sets and affine targets, delayed contradiction and conditional counting for infinite index types. No uniform stopping oracle.
+
+[Written statement and proof, lines 7–45](../math/VERIFIED_STRUCTURED_COUNTING.md?plain=1#L7-L45)
+Registered prerequisites include SI.01, SI.13, SI.17.
+
+### SI.21 · Certified recovery, obstruction and the counting tree
+
+**Source only.** Finite row recognition and a dual witness of failure in a supplied frame. Exact structural count bounds from the original source. Frame discovery and bit complexity remain separate.
+
+[Written statement and proof, lines 47–168](../math/VERIFIED_STRUCTURED_COUNTING.md?plain=1#L47-L168)
+Registered prerequisites include SI.13, SI.16, SI.17, SI.20.
+
+### SI.22 · Optimal affine partitions of three blocks
+
+**Source only.** Lean verifies the exact minimum 2t for disjoint affine partitions, the 766-witness count and a mixed 24-bit instance with certified optimum 16. No priority claim.
+
+[Written statement and proof, lines 170–222](../math/VERIFIED_STRUCTURED_COUNTING.md?plain=1#L170-L222)
+Registered prerequisites include SI.17, SI.21.
+
+### SI.23 · When multiplication replaces partitioning
+
+**Source only.** Exchange criterion, product and XOR transport, diagonal discrepancy and exponential lower bound even for overlapping affine covers. No general SAT complexity conclusion.
+
+[Written statement and proof, lines 224–263](../math/VERIFIED_STRUCTURED_COUNTING.md?plain=1#L224-L263)
+Registered prerequisites include SI.15, SI.21, SI.22.

@@ -2,9 +2,23 @@
 
 The application connects the repository's contextual quotient, FI.02 return acquisition, nonlinear observers, quartic boundary calculus, arithmetic precision, and shared-witness requirements. It contains executable source certificates, not a general-purpose solver for the open problems.
 
+## Verified structured counting
+
+[SI.20–23](../../math/VERIFIED_STRUCTURED_COUNTING.md) extends the auxiliary Lean 4.19 development with **237 public theorems in 37 new modules**. All 324 names across 50 modules were rebuilt with a clean temporary import path. All 27 application suites also passed. Earlier counts below describe their own editions.
+
+| Question | Entry point |
+|---|---|
+| Can one list of actual rows preserve even infinitely many available equations? | [InfiniteRows](formal/InfiniteRows.lean) and [Windows](formal/Windows.lean) |
+| Which lifts can we acquire from the source? | [Discover](formal/Discover.lean), [FromSource](formal/FromSource.lean), [three-bit demonstration](formal/AcqDemo.lean) |
+| Does the whole tree fit the claimed budget? | [JointBound](formal/JointBound.lean), [Plan](formal/Plan.lean), [SI17](formal/SI17.lean), [NoTrap](formal/NoTrap.lean) |
+| Can the observed 17 pieces be improved? | [16-piece construction](formal/PairCover.lean), [lower bound](formal/PriceLower.lean), [affine mixing](formal/MixedDemo.lean) |
+| When does factoring the count replace an exponential partition? | [Product](formal/Product.lean) and [PairBarrier](formal/PairBarrier.lean) |
+
+Start at [SI17Audit](formal/SI17Audit.lean) for the two aggregate theorems. The count and the optimality result are kernel statements. The row recognition procedure is executable. The tree proof is structural and uses classical choices. There is no kernel claim about the runtime of the Python solver, recovery of a hidden frame, or arbitrary SAT. See [the theorem index](evidence/counting_index.json) and [full signatures and axiom report](evidence/lean_receipt.json). In the index, project constants record direct references from the elaborated terms within the counting namespaces. The next named dependencies trace through auxiliary constants to named results. Standard library constants are excluded.
+
 ## Finite observations and limits
 
-[SI.13–19](../../math/FINITE_OBSERVATIONS_AND_LIMITS.md) adds seven chapters and seven new application suites. The fresh replay covers 27 suites and 87 declarations across 13 Lean 4.19 modules. The numbers below for prior editions are historical subsets.
+[SI.13–19](../../math/FINITE_OBSERVATIONS_AND_LIMITS.md) adds seven chapters and seven new application suites. That edition covered 27 suites and 87 declarations across 13 Lean 4.19 modules. The numbers below for prior editions are historical subsets.
 
 | Record | Run from this directory | What the new Lean modules establish |
 |---|---|---|
@@ -70,7 +84,7 @@ From the repository root:
 python applications/sufficient_interfaces/verify_all.py
 ```
 
-To also freshly compile the thirteen auxiliary proof modules, supply a Lean 4.19.0 executable:
+To also freshly compile all auxiliary proof modules, supply a Lean 4.19.0 executable:
 
 ```bash
 python applications/sufficient_interfaces/verify_all.py --lean-bin /path/to/lean

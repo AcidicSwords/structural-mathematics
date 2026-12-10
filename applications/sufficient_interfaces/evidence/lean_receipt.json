@@ -2,7 +2,7 @@
   "status": "PASS",
   "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
   "lean_binary_sha256": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
-  "theorems": 87,
+  "theorems": 324,
   "modules": [
     {
       "source": "formal/FiniteDecision.lean",
@@ -433,6 +433,1496 @@
       "audit_stdout": "'RWLCNormalization.backward_compose' does not depend on any axioms\n'RWLCNormalization.lens_left_identity' does not depend on any axioms\n'RWLCNormalization.lens_right_identity' does not depend on any axioms\n'RWLCNormalization.lens_associative' does not depend on any axioms\n'RWLCNormalization.reach_trans' does not depend on any axioms\n'RWLCNormalization.consequence_preserved' does not depend on any axioms\n'RWLCNormalization.normal_reaches_only_self' does not depend on any axioms\n'RWLCNormalization.confluence_unique_normal_form' does not depend on any axioms\n'RWLCNormalization.rank_wellFounded' does not depend on any axioms\n'RWLCNormalization.rank_has_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RWLCNormalization.rank_confluence_has_unique_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RWLCNormalization.rank_forbids_two_way_steps' does not depend on any axioms\n'RWLCNormalization.rank_no_infinite_path' depends on axioms: [propext, Quot.sound]\n'RWLCNormalization.normal_forms_classify_consequences' does not depend on any axioms\n'RWLCNormalization.fork_terminates' depends on axioms: [propext]\n'RWLCNormalization.fork_two_normal_forms' depends on axioms: [propext]\nRWLCNormalization.backward_compose.{u, v, w, p, q, s} {X : Type u} {Y : Type v} {Z : Type w} {PX : X \u2192 Type p}\n  {PY : Y \u2192 Type q} {PZ : Z \u2192 Type s} (f : RWLCNormalization.DependentLens X Y PX PY)\n  (g : RWLCNormalization.DependentLens Y Z PY PZ) (x : X) (pz : PZ (g.forward (f.forward x))) :\n  (RWLCNormalization.composeLens f g).backward x pz = f.backward x (g.backward (f.forward x) pz)\nRWLCNormalization.lens_left_identity.{u, v, p, q} {X : Type u} {Y : Type v} {PX : X \u2192 Type p} {PY : Y \u2192 Type q}\n  (f : RWLCNormalization.DependentLens X Y PX PY) :\n  RWLCNormalization.composeLens (RWLCNormalization.identityLens PX) f = f\nRWLCNormalization.lens_right_identity.{u, v, p, q} {X : Type u} {Y : Type v} {PX : X \u2192 Type p} {PY : Y \u2192 Type q}\n  (f : RWLCNormalization.DependentLens X Y PX PY) :\n  RWLCNormalization.composeLens f (RWLCNormalization.identityLens PY) = f\nRWLCNormalization.lens_associative.{u, p} {X Y Z W : Type u} {PX : X \u2192 Type p} {PY : Y \u2192 Type p} {PZ : Z \u2192 Type p}\n  {PW : W \u2192 Type p} (f : RWLCNormalization.DependentLens X Y PX PY) (g : RWLCNormalization.DependentLens Y Z PY PZ)\n  (h : RWLCNormalization.DependentLens Z W PZ PW) :\n  RWLCNormalization.composeLens (RWLCNormalization.composeLens f g) h =\n    RWLCNormalization.composeLens f (RWLCNormalization.composeLens g h)\nRWLCNormalization.reach_trans.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} {x y z : X} (hxy : RWLCNormalization.Reach r x y)\n  (hyz : RWLCNormalization.Reach r y z) : RWLCNormalization.Reach r x z\nRWLCNormalization.consequence_preserved.{u, v} {X : Type u} {C : Type v} {r : X \u2192 X \u2192 Prop} (consequence : X \u2192 C)\n  (safe : \u2200 (x y : X), r x y \u2192 consequence x = consequence y) {x y : X} (hxy : RWLCNormalization.Reach r x y) :\n  consequence x = consequence y\nRWLCNormalization.normal_reaches_only_self.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} {x y : X}\n  (hn : RWLCNormalization.Normal r x) (hxy : RWLCNormalization.Reach r x y) : x = y\nRWLCNormalization.confluence_unique_normal_form.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} (hc : RWLCNormalization.Confluent r)\n  {x a b : X} (ha : RWLCNormalization.Reach r x a) (hb : RWLCNormalization.Reach r x b)\n  (hna : RWLCNormalization.Normal r a) (hnb : RWLCNormalization.Normal r b) : a = b\nRWLCNormalization.rank_wellFounded.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} (rank : X \u2192 Nat)\n  (decreases : \u2200 (x y : X), r x y \u2192 rank y < rank x) : WellFounded fun y x => r x y\nRWLCNormalization.rank_has_normal_form.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} (rank : X \u2192 Nat)\n  (decreases : \u2200 (x y : X), r x y \u2192 rank y < rank x) (x : X) :\n  \u2203 y, RWLCNormalization.Reach r x y \u2227 RWLCNormalization.Normal r y\nRWLCNormalization.rank_confluence_has_unique_normal_form.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} (rank : X \u2192 Nat)\n  (decreases : \u2200 (x y : X), r x y \u2192 rank y < rank x) (hc : RWLCNormalization.Confluent r) (x : X) :\n  \u2203 y,\n    (RWLCNormalization.Reach r x y \u2227 RWLCNormalization.Normal r y) \u2227\n      \u2200 (z : X), RWLCNormalization.Reach r x z \u2192 RWLCNormalization.Normal r z \u2192 z = y\nRWLCNormalization.rank_forbids_two_way_steps.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} (rank : X \u2192 Nat)\n  (decreases : \u2200 (x y : X), r x y \u2192 rank y < rank x) {x y : X} (hxy : r x y) : \u00acr y x\nRWLCNormalization.rank_no_infinite_path.{u} {X : Type u} {r : X \u2192 X \u2192 Prop} (rank : X \u2192 Nat)\n  (decreases : \u2200 (x y : X), r x y \u2192 rank y < rank x) : \u00ac\u2203 path, \u2200 (n : Nat), r (path n) (path (n + 1))\nRWLCNormalization.normal_forms_classify_consequences.{u, v} {X : Type u} {C : Type v} {r : X \u2192 X \u2192 Prop}\n  (consequence : X \u2192 C) (nf : X \u2192 X) (safe : \u2200 (x y : X), r x y \u2192 consequence x = consequence y)\n  (reaches : \u2200 (x : X), RWLCNormalization.Reach r x (nf x)) (normal : \u2200 (x : X), RWLCNormalization.Normal r (nf x))\n  (complete :\n    \u2200 (x y : X), consequence x = consequence y \u2192 \u2203 z, RWLCNormalization.Reach r x z \u2227 RWLCNormalization.Reach r y z)\n  (x y : X) : nf x = nf y \u2194 consequence x = consequence y\nRWLCNormalization.fork_terminates (x y : RWLCNormalization.Fork) :\n  RWLCNormalization.forkStep x y \u2192 RWLCNormalization.forkRank y < RWLCNormalization.forkRank x\nRWLCNormalization.fork_two_normal_forms :\n  RWLCNormalization.Reach RWLCNormalization.forkStep RWLCNormalization.Fork.source RWLCNormalization.Fork.left \u2227\n    RWLCNormalization.Normal RWLCNormalization.forkStep RWLCNormalization.Fork.left \u2227\n      RWLCNormalization.Reach RWLCNormalization.forkStep RWLCNormalization.Fork.source RWLCNormalization.Fork.right \u2227\n        RWLCNormalization.Normal RWLCNormalization.forkStep RWLCNormalization.Fork.right \u2227\n          RWLCNormalization.Fork.left \u2260 RWLCNormalization.Fork.right\n",
       "audit_stderr": "",
       "scope": "Bidirectional composition and conditional termination, confluence, and consequence normalization. Does not prove that an arbitrary arithmetic or analytic system has such a normalization."
+    },
+    {
+      "source": "formal/Space.lean",
+      "source_sha256": "b0896c98d81e11c3068837e43cf94d6a8c2ca4fe96f9b8dc50f88648945d5139",
+      "audit": "formal/check_Space_axioms.lean",
+      "audit_sha256": "fe4565d249cd1c118fa05d3fd58b3b4f32ed7d9d2d576175c69cc8f4981e62a1",
+      "theorem_count": 10,
+      "axioms": {
+        "Joint.add_zero": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.zero_add": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.add_self": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.add_comm": [
+          "Quot.sound"
+        ],
+        "Joint.add_assoc": [
+          "Quot.sound"
+        ],
+        "Joint.dir_space": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.diff_dir": [
+          "Quot.sound"
+        ],
+        "Joint.space_meet": [],
+        "Joint.space_kill": [],
+        "Joint.space_block": [
+          "propext"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.add_zero' depends on axioms: [propext, Quot.sound]\n'Joint.zero_add' depends on axioms: [propext, Quot.sound]\n'Joint.add_self' depends on axioms: [propext, Quot.sound]\n'Joint.add_comm' depends on axioms: [Quot.sound]\n'Joint.add_assoc' depends on axioms: [Quot.sound]\n'Joint.dir_space' depends on axioms: [propext, Quot.sound]\n'Joint.diff_dir' depends on axioms: [Quot.sound]\n'Joint.space_meet' does not depend on any axioms\n'Joint.space_kill' does not depend on any axioms\n'Joint.space_block' depends on axioms: [propext]\nJoint.add_zero {I : Type} (x : Joint.Vec I) : Joint.add x (Joint.zero I) = x\nJoint.zero_add {I : Type} (x : Joint.Vec I) : Joint.add (Joint.zero I) x = x\nJoint.add_self {I : Type} (x : Joint.Vec I) : Joint.add x x = Joint.zero I\nJoint.add_comm {I : Type} (x y : Joint.Vec I) : Joint.add x y = Joint.add y x\nJoint.add_assoc {I : Type} (x y z : Joint.Vec I) : Joint.add (Joint.add x y) z = Joint.add x (Joint.add y z)\nJoint.dir_space {I : Type} (P : Joint.Vec I \u2192 Prop) : Joint.Space (Joint.dir P)\nJoint.diff_dir {I : Type} {P : Joint.Vec I \u2192 Prop} (hp : Joint.Flat P) {x y : Joint.Vec I} (hx : P x) (hy : P y) :\n  Joint.dir P (Joint.add x y)\nJoint.space_meet {I : Type} {S T : Joint.Vec I \u2192 Prop} (s : Joint.Space S) (t : Joint.Space T) :\n  Joint.Space (Joint.meet S T)\nJoint.space_kill {I : Type} {S : Joint.Vec I \u2192 Prop} (s : Joint.Space S) (i : I) : Joint.Space (Joint.kill S i)\nJoint.space_block {I B : Type} (g : I \u2192 B) (a : B) : Joint.Space (Joint.block g a)\n",
+      "audit_stderr": "",
+      "scope": "Ternary affine closure, translations and binary operations."
+    },
+    {
+      "source": "formal/BinaryRank.lean",
+      "source_sha256": "dd3d2b9779a51327785ccf336fa495b899c9b0377b102d57bb8370de596cbf8d",
+      "audit": "formal/check_BinaryRank_axioms.lean",
+      "audit_sha256": "f470395232419050c7e3fd7743df7233938633008525c959171f711e6ae0a3cb",
+      "theorem_count": 4,
+      "axioms": {
+        "Joint.dim_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.mono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.strict": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.diamond": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.dim_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.diamond' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.dim_le {I : Type} (is : List I) (S : Joint.Vec I \u2192 Prop) : Joint.dim is S \u2264 is.length\nJoint.mono {I : Type} {is : List I} {S T : Joint.Vec I \u2192 Prop} (h : Joint.Sub S T) : Joint.dim is S \u2264 Joint.dim is T\nJoint.strict {I : Type} {is : List I} {S T : Joint.Vec I \u2192 Prop} (cov : Joint.Covers is) (s : Joint.Space S)\n  (t : Joint.Space T) (h : Joint.Sub S T) (e : \u2203 x, T x \u2227 \u00acS x) : Joint.dim is S < Joint.dim is T\nJoint.diamond {I : Type} {is : List I} {S T U : Joint.Vec I \u2192 Prop} (cov : Joint.Covers is) (s : Joint.Space S)\n  (t : Joint.Space T) (u : Joint.Space U) (hs : Joint.Sub S U) (ht : Joint.Sub T U) :\n  Joint.dim is S + Joint.dim is T \u2264 Joint.dim is U + Joint.dim is (Joint.meet S T)\n",
+      "audit_stderr": "",
+      "scope": "Coordinate dimension, strict inclusion and the intersection estimate."
+    },
+    {
+      "source": "formal/ThinRows.lean",
+      "source_sha256": "42f23e3bb462aca90dca5fe3000d4aaeb397b90ad5f0a831d5a7e2b27b0d134b",
+      "audit": "formal/check_ThinRows_axioms.lean",
+      "audit_sha256": "014dec58c9b9e012676fe339120060599bc5d56f4b5bcd728580e8a3f3a84124",
+      "theorem_count": 3,
+      "axioms": {
+        "Joint.foldRows_append": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.thin_nodup": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.thin": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.foldRows_append' depends on axioms: [propext, Quot.sound]\n'Joint.thin_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.thin' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.foldRows_append {A K : Type} (F : K \u2192 Joint.Vec A) (l r : List K) :\n  Joint.foldRows F (l ++ r) = Joint.add (Joint.foldRows F l) (Joint.foldRows F r)\nJoint.thin_nodup {A K : Type} {as : List A} (cov : Joint.Covers as) (F : K \u2192 Joint.Vec A) :\n  \u2203 ks, ks.Nodup \u2227 ks.length \u2264 as.length \u2227 \u2200 (k : K), \u2203 w, (\u2200 (j : K), j \u2208 w \u2192 j \u2208 ks) \u2227 Joint.foldRows F w = F k\nJoint.thin {A K : Type} {as : List A} (cov : Joint.Covers as) (F : K \u2192 Joint.Vec A) :\n  \u2203 ks, ks.length \u2264 as.length \u2227 \u2200 (k : K), \u2203 w, (\u2200 (j : K), j \u2208 w \u2192 j \u2208 ks) \u2227 Joint.foldRows F w = F k\n",
+      "audit_stderr": "",
+      "scope": "Extraction of a bounded spanning subfamily of original generators."
+    },
+    {
+      "source": "formal/CrossRows.lean",
+      "source_sha256": "fa939098268c2f2b4c5ede34d40cd525ee8f48f61ee6934f7ed5bec7d1e70753",
+      "audit": "formal/check_CrossRows_axioms.lean",
+      "audit_sha256": "85b9ca8a725617542836af044125abba05951ba2705730bdacde4fc714232447",
+      "theorem_count": 6,
+      "axioms": {
+        "Joint.exact_split": [],
+        "Joint.child_sub": [],
+        "Joint.child_flat": [
+          "propext"
+        ],
+        "Joint.child_dir_sub_kill": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.common_dir": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.leaf_flat": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.exact_split' does not depend on any axioms\n'Joint.child_sub' does not depend on any axioms\n'Joint.child_flat' depends on axioms: [propext]\n'Joint.child_dir_sub_kill' depends on axioms: [propext, Quot.sound]\n'Joint.common_dir' depends on axioms: [propext, Quot.sound]\n'Joint.leaf_flat' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.exact_split {I B : Type} {g : I \u2192 B} (R : Joint.Rows g) (P : Joint.Vec I \u2192 Prop) (i : I) (b : Bool)\n  (x : Joint.Vec I) : Joint.meet (Joint.child R P i b) (Joint.good R) x \u2194 Joint.meet P (Joint.good R) x \u2227 x i = b\nJoint.child_sub {I B : Type} {g : I \u2192 B} (R : Joint.Rows g) (P : Joint.Vec I \u2192 Prop) (i : I) (b : Bool) :\n  Joint.Sub (Joint.child R P i b) P\nJoint.child_flat {I B : Type} {g : I \u2192 B} (R : Joint.Rows g) {P : Joint.Vec I \u2192 Prop} (flat : Joint.Flat P) (i : I)\n  (b : Bool) : Joint.Flat (Joint.child R P i b)\nJoint.child_dir_sub_kill {I B : Type} {g : I \u2192 B} (R : Joint.Rows g) {P : Joint.Vec I \u2192 Prop} (flat : Joint.Flat P)\n  (i : I) (b : Bool) (ne : \u2203 x, Joint.child R P i b x) :\n  Joint.Sub (Joint.dir (Joint.child R P i b)) (Joint.kill (Joint.dir P) i)\nJoint.common_dir {I B : Type} {g : I \u2192 B} (R : Joint.Rows g) (P : Joint.Vec I \u2192 Prop) (i : I)\n  (ne0 : \u2203 x, Joint.child R P i false x) (ne1 : \u2203 x, Joint.child R P i true x) :\n  Joint.Sub (Joint.meet (Joint.dir (Joint.child R P i false)) (Joint.dir (Joint.child R P i true)))\n    (Joint.block g (g i))\nJoint.leaf_flat {I B : Type} {g : I \u2192 B} (R : Joint.Rows g) {P : Joint.Vec I \u2192 Prop} (flat : Joint.Flat P) (a : B)\n  (small : Joint.Sub (Joint.dir P) (Joint.block g a)) : Joint.Flat (Joint.meet P (Joint.good R))\n",
+      "audit_stderr": "",
+      "scope": "Complete ordered cross products with arbitrary affine tails."
+    },
+    {
+      "source": "formal/PartialRows.lean",
+      "source_sha256": "7e5cad83ff226527bc1fd5a8b5108b7d3a89148054f73100b7645c59edae0b44",
+      "audit": "formal/check_PartialRows_axioms.lean",
+      "audit_sha256": "a27d87f34d872b5f0b4890257969a3e9d02ff250714f43e36cd43bd19c5eeb80",
+      "theorem_count": 10,
+      "axioms": {
+        "Joint.block_blind": [],
+        "Joint.blind_space": [
+          "propext"
+        ],
+        "Joint.branch_exact": [],
+        "Joint.branch_sub": [],
+        "Joint.branch_flat": [
+          "propext"
+        ],
+        "Joint.branch_dir_sub_kill": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.branch_common": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.branch_leaf_flat": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.full_valid": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.full_blind": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.block_blind' does not depend on any axioms\n'Joint.blind_space' depends on axioms: [propext]\n'Joint.branch_exact' does not depend on any axioms\n'Joint.branch_sub' does not depend on any axioms\n'Joint.branch_flat' depends on axioms: [propext]\n'Joint.branch_dir_sub_kill' depends on axioms: [propext, Quot.sound]\n'Joint.branch_common' depends on axioms: [propext, Quot.sound]\n'Joint.branch_leaf_flat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.full_valid' depends on axioms: [propext, Quot.sound]\n'Joint.full_blind' depends on axioms: [propext, Quot.sound]\nJoint.block_blind {I B J : Type} {g : I \u2192 B} (R : Joint.GeneralRows g J) (i : I) :\n  Joint.Sub (Joint.block g (g i)) (Joint.blind R i)\nJoint.blind_space {I B J : Type} {g : I \u2192 B} (R : Joint.GeneralRows g J) (i : I) : Joint.Space (Joint.blind R i)\nJoint.branch_exact {I B J : Type} {g : I \u2192 B} (R : Joint.GeneralRows g J) (P : Joint.Vec I \u2192 Prop) (i : I) (b : Bool)\n  (x : Joint.Vec I) : Joint.meet (Joint.branch R P i b) (Joint.valid R) x \u2194 Joint.meet P (Joint.valid R) x \u2227 x i = b\nJoint.branch_sub {I B J : Type} {g : I \u2192 B} (R : Joint.GeneralRows g J) (P : Joint.Vec I \u2192 Prop) (i : I) (b : Bool) :\n  Joint.Sub (Joint.branch R P i b) P\nJoint.branch_flat {I B J : Type} {g : I \u2192 B} (R : Joint.GeneralRows g J) {P : Joint.Vec I \u2192 Prop} (flat : Joint.Flat P)\n  (i : I) (b : Bool) : Joint.Flat (Joint.branch R P i b)\nJoint.branch_dir_sub_kill {I B J : Type} {g : I \u2192 B} (R : Joint.GeneralRows g J) {P : Joint.Vec I \u2192 Prop}\n  (flat : Joint.Flat P) (i : I) (b : Bool) (ne : \u2203 x, Joint.branch R P i b x) :\n  Joint.Sub (Joint.dir (Joint.branch R P i b)) (Joint.kill (Joint.dir P) i)\nJoint.branch_common {I B J : Type} {g : I \u2192 B} (R : Joint.GeneralRows g J) (P : Joint.Vec I \u2192 Prop) (i : I)\n  (ne0 : \u2203 x, Joint.branch R P i false x) (ne1 : \u2203 x, Joint.branch R P i true x) :\n  Joint.Sub (Joint.meet (Joint.dir (Joint.branch R P i false)) (Joint.dir (Joint.branch R P i true))) (Joint.blind R i)\nJoint.branch_leaf_flat {I B J : Type} {g : I \u2192 B} (R : Joint.GeneralRows g J) {P : Joint.Vec I \u2192 Prop}\n  (flat : Joint.Flat P) (a : B) (small : Joint.Sub (Joint.dir P) (Joint.block g a)) :\n  Joint.Flat (Joint.meet P (Joint.valid R))\nJoint.full_valid {I B : Type} {g : I \u2192 B} (Q : Joint.Rows g) : Joint.valid (Joint.fullRows Q) = Joint.good Q\nJoint.full_blind {I B : Type} {g : I \u2192 B} (Q : Joint.Rows g) (i : I) :\n  Joint.blind (Joint.fullRows Q) i = Joint.block g (g i)\n",
+      "audit_stderr": "",
+      "scope": "Joint blind spaces, affine cancellation, exact residuals and full neighborhoods."
+    },
+    {
+      "source": "formal/CrossSums.lean",
+      "source_sha256": "63762a297bfe4e2e6ddbbd7ffcdd6cf39a7591e14de59b54a24e53b1d98c18d8",
+      "audit": "formal/check_CrossSums_axioms.lean",
+      "audit_sha256": "e11426773513b876f793909af81b88d738354085e3e3dc609215ad7dee3d1a44",
+      "theorem_count": 6,
+      "axioms": {
+        "Joint.xorList_zero": [
+          "propext"
+        ],
+        "Joint.xorList_add": [
+          "propext"
+        ],
+        "Joint.xorList_congr": [
+          "propext"
+        ],
+        "Joint.cross_affine_on": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.cross_flat": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.combination_valid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.xorList_zero' depends on axioms: [propext]\n'Joint.xorList_add' depends on axioms: [propext]\n'Joint.xorList_congr' depends on axioms: [propext]\n'Joint.cross_affine_on' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.cross_flat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.combination_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.xorList_zero {A : Type} (f : A \u2192 Bool) (xs : List A) (h : \u2200 (a : A), a \u2208 xs \u2192 f a = false) :\n  Joint.xorList f xs = false\nJoint.xorList_add {A : Type} (f g : A \u2192 Bool) (xs : List A) :\n  Joint.xorList (fun i => f i ^^ g i) xs = (Joint.xorList f xs ^^ Joint.xorList g xs)\nJoint.xorList_congr {A : Type} (f g : A \u2192 Bool) (xs : List A) (h : \u2200 (i : A), i \u2208 xs \u2192 f i = g i) :\n  Joint.xorList f xs = Joint.xorList g xs\nJoint.cross_affine_on {I B : Type} {g : I \u2192 B} (q : Joint.CrossPoly g) (P : Joint.Vec I \u2192 Prop) (flat : Joint.Flat P)\n  (a : B) (small : Joint.Sub (Joint.dir P) (Joint.block g a)) (x y z : Joint.Vec I) (hx : P x) (hy : P y) (hz : P z) :\n  Joint.crossValue q (Joint.add (Joint.add x y) z) =\n    (Joint.crossValue q x ^^ Joint.crossValue q y ^^ Joint.crossValue q z)\nJoint.cross_flat {I B K : Type} {g : I \u2192 B} (Q : K \u2192 Joint.CrossPoly g) (P : Joint.Vec I \u2192 Prop) (flat : Joint.Flat P)\n  (a : B) (small : Joint.Sub (Joint.dir P) (Joint.block g a)) : Joint.Flat (Joint.meet P (Joint.crossSystem Q))\nJoint.combination_valid {I B J K : Type} {g : I \u2192 B} (Q : K \u2192 Joint.CrossPoly g) (D : Joint.PivotData g J K)\n  (h : Joint.Sourced Q D) : Joint.valid (Joint.rows_of_combinations Q D) = Joint.crossSystem Q\n",
+      "audit_stderr": "",
+      "scope": "Provenance of pivot combinations with all original rows retained."
+    },
+    {
+      "source": "formal/ProbeRows.lean",
+      "source_sha256": "630171d89d073a50bd95df805b86ef12a3568b4e115e491ebd72976d60177ec4",
+      "audit": "formal/check_ProbeRows_axioms.lean",
+      "audit_sha256": "3866d3168b55a053cd209576a0d35b49f54d0faedb506629d0dff80f3c88d588",
+      "theorem_count": 14,
+      "axioms": {
+        "Joint.aff_bit_const": [
+          "propext"
+        ],
+        "Joint.aff_bit_input": [],
+        "Joint.aff_bit_xor": [],
+        "Joint.aff_bit_deriv": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.quad_of_aff": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.quad_bit_xor": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.quad_bit_prod": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.quad_bit_sum": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.quad_cross": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.aff_bit_sum": [
+          "propext"
+        ],
+        "Joint.bits_generate": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.affine_zero": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.quad_zero": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.probed_iff": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.aff_bit_const' depends on axioms: [propext]\n'Joint.aff_bit_input' does not depend on any axioms\n'Joint.aff_bit_xor' does not depend on any axioms\n'Joint.aff_bit_deriv' depends on axioms: [propext, Quot.sound]\n'Joint.quad_of_aff' depends on axioms: [propext, Quot.sound]\n'Joint.quad_bit_xor' depends on axioms: [propext, Quot.sound]\n'Joint.quad_bit_prod' depends on axioms: [propext, Quot.sound]\n'Joint.quad_bit_sum' depends on axioms: [propext, Quot.sound]\n'Joint.quad_cross' depends on axioms: [propext, Quot.sound]\n'Joint.aff_bit_sum' depends on axioms: [propext]\n'Joint.bits_generate' depends on axioms: [propext, Quot.sound]\n'Joint.affine_zero' depends on axioms: [propext, Quot.sound]\n'Joint.quad_zero' depends on axioms: [propext, Quot.sound]\n'Joint.probed_iff' depends on axioms: [propext, Quot.sound]\nJoint.aff_bit_const {I : Type} (b : Bool) : Joint.AffBit fun x => b\nJoint.aff_bit_input {I : Type} (i : I) : Joint.AffBit fun x => x i\nJoint.aff_bit_xor {I : Type} {f h : Joint.Vec I \u2192 Bool} (hf : Joint.AffBit f) (hh : Joint.AffBit h) :\n  Joint.AffBit fun x => f x ^^ h x\nJoint.aff_bit_deriv {I : Type} {f : Joint.Vec I \u2192 Bool} (hf : Joint.AffBit f) (x u : Joint.Vec I) :\n  f (Joint.add x u) = (f x ^^ (f u ^^ f (Joint.zero I)))\nJoint.quad_of_aff {I : Type} {f : Joint.Vec I \u2192 Bool} (hf : Joint.AffBit f) : Joint.QuadBit f\nJoint.quad_bit_xor {I : Type} {f h : Joint.Vec I \u2192 Bool} (hf : Joint.QuadBit f) (hh : Joint.QuadBit h) :\n  Joint.QuadBit fun x => f x ^^ h x\nJoint.quad_bit_prod {I : Type} {f h : Joint.Vec I \u2192 Bool} (hf : Joint.AffBit f) (hh : Joint.AffBit h) :\n  Joint.QuadBit fun x => f x && h x\nJoint.quad_bit_sum {I A : Type} {f : A \u2192 Joint.Vec I \u2192 Bool} (hf : \u2200 (i : A), Joint.QuadBit (f i)) (xs : List A) :\n  Joint.QuadBit fun x => Joint.xorList (fun k => f k x) xs\nJoint.quad_cross {I B : Type} {g : I \u2192 B} (q : Joint.CrossPoly g) : Joint.QuadBit (Joint.crossValue q)\nJoint.aff_bit_sum {I : Type} (xs : List I) : Joint.AffBit fun x => Joint.xorList x xs\nJoint.bits_generate {I : Type} [DecidableEq I] (is : List I) (P : Joint.Vec I \u2192 Prop) (z : P (Joint.zero I))\n  (step : \u2200 (x : Joint.Vec I), P x \u2192 \u2200 (i : I), P (Joint.add x (Joint.unitBit i))) (x : Joint.Vec I)\n  (support : \u2200 (j : I), \u00acj \u2208 is \u2192 x j = false) : P x\nJoint.affine_zero {I : Type} [DecidableEq I] {is : List I} (cov : Joint.Covers is) {f : Joint.Vec I \u2192 Bool}\n  (hf : Joint.AffBit f) (hz : f (Joint.zero I) = false) (hs : \u2200 (i : I), f (Joint.unitBit i) = false)\n  (x : Joint.Vec I) : f x = false\nJoint.quad_zero {I : Type} [DecidableEq I] {is : List I} (cov : Joint.Covers is) {f : Joint.Vec I \u2192 Bool}\n  (hf : Joint.QuadBit f) (hz : f (Joint.zero I) = false) (hs : \u2200 (i : I), f (Joint.unitBit i) = false)\n  (hp : \u2200 (i j : I), f (Joint.add (Joint.unitBit i) (Joint.unitBit j)) = false) (x : Joint.Vec I) : f x = false\nJoint.probed_iff {I B J K : Type} {g : I \u2192 B} [DecidableEq I] {is : List I} (cov : Joint.Covers is)\n  (Q : K \u2192 Joint.CrossPoly g) (D : Joint.PivotData g J K) : Joint.Probed Q D \u2194 Joint.Sourced Q D\n",
+      "audit_stderr": "",
+      "scope": "Completeness of weight-zero, one and two tests under the quadratic promise."
+    },
+    {
+      "source": "formal/Windows.lean",
+      "source_sha256": "5b104d9352c166b0f239520e6a1f93977dd51f961a336d9cbe9f97ff107c866c",
+      "audit": "formal/check_Windows_axioms.lean",
+      "audit_sha256": "61e728ba84707037adadad2aeb8463e790182ffd4c795196123793713cfa8b4b",
+      "theorem_count": 6,
+      "axioms": {
+        "Joint.sample_length": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.sample_zero": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.sample_single": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.sample_pair": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.sample_injective": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.pair_hidden": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.sample_length' depends on axioms: [propext, Quot.sound]\n'Joint.sample_zero' depends on axioms: [propext, Quot.sound]\n'Joint.sample_single' depends on axioms: [propext, Quot.sound]\n'Joint.sample_pair' depends on axioms: [propext, Quot.sound]\n'Joint.sample_injective' depends on axioms: [propext, Quot.sound]\n'Joint.pair_hidden' depends on axioms: [propext, Quot.sound]\nJoint.sample_length {I : Type} [DecidableEq I] (xs : List I) :\n  (Joint.sample xs).length = 1 + xs.length * (xs.length + 1) / 2\nJoint.sample_zero {I : Type} [DecidableEq I] (xs : List I) : Joint.zero I \u2208 Joint.sample xs\nJoint.sample_single {I : Type} [DecidableEq I] {is : List I} {i : I} (hi : i \u2208 is) : Joint.unitBit i \u2208 Joint.sample is\nJoint.sample_pair {I : Type} [DecidableEq I] {is : List I} {i j : I} (hi : i \u2208 is) (hj : j \u2208 is) :\n  Joint.add (Joint.unitBit i) (Joint.unitBit j) \u2208 Joint.sample is\nJoint.sample_injective {I : Type} [DecidableEq I] {is : List I} (ci : Joint.Covers is) {f h : Joint.Vec I \u2192 Bool}\n  (qf : Joint.QuadBit f) (qh : Joint.QuadBit h) (agree : \u2200 (x : Joint.Vec I), x \u2208 Joint.sample is \u2192 f x = h x) : f = h\nJoint.pair_hidden {I : Type} (i j : I) :\n  \u2203 f, Joint.QuadBit f \u2227 (\u2200 (x : Joint.Vec I), x i = false \u2228 x j = false \u2192 f x = false) \u2227 \u2203 x, f x = true\n",
+      "audit_stderr": "",
+      "scope": "A triangular set of quadratic probes, cardinality and injectivity."
+    },
+    {
+      "source": "formal/SmallWords.lean",
+      "source_sha256": "53a325533d50d7becebe17dafb4ec3078529703bf32b1cdac2da0b9693b7a558",
+      "audit": "formal/check_SmallWords_axioms.lean",
+      "audit_sha256": "36fe614f6d3a30d7d26c4929965c3d863adb587b35f74d8f29bdff7987f93a82",
+      "theorem_count": 4,
+      "axioms": {
+        "Joint.fuse_xor": [
+          "propext"
+        ],
+        "Joint.fuse_nodup": [
+          "propext"
+        ],
+        "Joint.fuse_mem": [
+          "propext"
+        ],
+        "Joint.fuse_min_support": [
+          "propext"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.fuse_xor' depends on axioms: [propext]\n'Joint.fuse_nodup' depends on axioms: [propext]\n'Joint.fuse_mem' depends on axioms: [propext]\n'Joint.fuse_min_support' depends on axioms: [propext]\nJoint.fuse_xor {K : Type} [DecidableEq K] (f : K \u2192 Bool) (l r : List K) :\n  Joint.xorList f (Joint.fuse l r) = (Joint.xorList f l ^^ Joint.xorList f r)\nJoint.fuse_nodup {K : Type} [DecidableEq K] {l r : List K} (hr : r.Nodup) : (Joint.fuse l r).Nodup\nJoint.fuse_mem {K : Type} [DecidableEq K] {l r : List K} {k : K} (h : k \u2208 Joint.fuse l r) : k \u2208 l \u2228 k \u2208 r\nJoint.fuse_min_support {K : Type} [DecidableEq K] {l r w : List K} (hr : r.Nodup)\n  (eq : \u2200 (f : K \u2192 Bool), Joint.xorList f w = (Joint.xorList f l ^^ Joint.xorList f r)) (k : K) :\n  k \u2208 Joint.fuse l r \u2192 k \u2208 w\n",
+      "audit_stderr": "",
+      "scope": "Bounded provenance through XOR cancellation and minimal formal support."
+    },
+    {
+      "source": "formal/Acquire.lean",
+      "source_sha256": "bc3e9b92a7473695d0e98f44b2a8e4efc0059485821e2ac55cdcdb9fcab99412",
+      "audit": "formal/check_Acquire_axioms.lean",
+      "audit_sha256": "416aab98d0253523b953f4d4fa6315a313a1ee11f7029525c3486c22200af0ad",
+      "theorem_count": 5,
+      "axioms": {
+        "Joint.Acquire.test_add": [
+          "propext"
+        ],
+        "Joint.Acquire.ev_fuse": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.Acquire.ev_clear": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.Acquire.test_extend": [
+          "propext"
+        ],
+        "Joint.Acquire.solve_spec": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.Acquire.test_add' depends on axioms: [propext]\n'Joint.Acquire.ev_fuse' depends on axioms: [propext, Quot.sound]\n'Joint.Acquire.ev_clear' depends on axioms: [propext, Quot.sound]\n'Joint.Acquire.test_extend' depends on axioms: [propext]\n'Joint.Acquire.solve_spec' depends on axioms: [propext, Quot.sound]\nJoint.Acquire.test_add {A : Type} (ds : List A) (v w : Joint.Vec A) :\n  Joint.Acquire.test ds (Joint.add v w) = (Joint.Acquire.test ds v ^^ Joint.Acquire.test ds w)\nJoint.Acquire.ev_fuse {A K : Type} [DecidableEq K] (F : K \u2192 Joint.Vec A) (u v : List K) :\n  Joint.Acquire.ev F (Joint.fuse u v) = Joint.add (Joint.Acquire.ev F u) (Joint.Acquire.ev F v)\nJoint.Acquire.ev_clear {A K : Type} [DecidableEq K] (F : K \u2192 Joint.Vec A) (a : A) (p w : List K) :\n  Joint.Acquire.ev F (Joint.Acquire.clearAt F a p w) = Joint.Acquire.reduceAt F a p (Joint.Acquire.ev F w)\nJoint.Acquire.test_extend {A K : Type} (F : K \u2192 Joint.Vec A) (a : A) (p : List K) (ds : List A) (v : Joint.Vec A) :\n  Joint.Acquire.test (Joint.Acquire.extend F a p ds) v = Joint.Acquire.test ds (Joint.Acquire.reduceAt F a p v)\nJoint.Acquire.solve_spec {A K : Type} [DecidableEq K] (F : K \u2192 Joint.Vec A) (xs : List A) (rs : List (List K))\n  (v : Joint.Vec A) : Joint.Acquire.Spec F xs rs v (Joint.Acquire.solve F xs rs v)\n",
+      "audit_stderr": "",
+      "scope": "Executable binary elimination with positive witnesses and dual separation."
+    },
+    {
+      "source": "formal/Polar.lean",
+      "source_sha256": "097c79303e1e48468fbc55e2f1a05dd208effd0720692305502a3422880e6bba",
+      "audit": "formal/check_Polar_axioms.lean",
+      "audit_sha256": "828de3cbe779498b0b2dea712cb2e6d97ea46413a350f041cf244c22171fe624",
+      "theorem_count": 3,
+      "axioms": {
+        "Joint.polar_xor": [],
+        "Joint.polar_sum": [
+          "propext"
+        ],
+        "Joint.zero_polar_iff": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.polar_xor' does not depend on any axioms\n'Joint.polar_sum' depends on axioms: [propext]\n'Joint.zero_polar_iff' depends on axioms: [propext, Quot.sound]\nJoint.polar_xor {I : Type} [DecidableEq I] {f h : Joint.Vec I \u2192 Bool} (p : I \u00d7 I) :\n  Joint.polar (fun x => f x ^^ h x) p = (Joint.polar f p ^^ Joint.polar h p)\nJoint.polar_sum {I K : Type} [DecidableEq I] (F : K \u2192 Joint.Vec I \u2192 Bool) (ks : List K) (p : I \u00d7 I) :\n  Joint.polar (fun x => Joint.xorList (fun k => F k x) ks) p = Joint.xorList (fun k => Joint.polar (F k) p) ks\nJoint.zero_polar_iff {I : Type} [DecidableEq I] {is : List I} (cov : Joint.Covers is) {f : Joint.Vec I \u2192 Bool}\n  (q : Joint.QuadBit f) : (\u2200 (p : I \u00d7 I), Joint.polar f p = false) \u2194 Joint.AffBit f\n",
+      "audit_stderr": "",
+      "scope": "Polar table linearity and the exact affine kernel on quadratics."
+    },
+    {
+      "source": "formal/Width.lean",
+      "source_sha256": "01eb0e1dba01df179ad981ccc1a2f59fc4360b32684040e3b1d443b4e6c3ebd8",
+      "audit": "formal/check_Width_axioms.lean",
+      "audit_sha256": "43ca31a0c045b90d5ad506168baa65177d2c974301ed67f3a6b435dd6e0f363d",
+      "theorem_count": 8,
+      "axioms": {
+        "Joint.attain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.width_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.width_dim": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.width_mono": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.only_zero_dim": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.other_block": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.pivot_exists": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.live_kill": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.attain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.width_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.width_dim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.width_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.only_zero_dim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.other_block' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.pivot_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.live_kill' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.attain {B : Type} [Nonempty B] (f : B \u2192 Nat) : \u2203 b, \u2200 (a : B), f b \u2264 f a\nJoint.width_le {I B : Type} [Nonempty B] (is : List I) (g : I \u2192 B) (S : Joint.Vec I \u2192 Prop) (a : B) :\n  Joint.width is g S \u2264 Joint.dim is S - Joint.dim is (Joint.meet S (Joint.block g a))\nJoint.width_dim {I B : Type} [Nonempty B] (is : List I) (g : I \u2192 B) (S : Joint.Vec I \u2192 Prop) :\n  Joint.width is g S \u2264 Joint.dim is S\nJoint.width_mono {I B : Type} {is : List I} {g : I \u2192 B} {S T : Joint.Vec I \u2192 Prop} [Nonempty B] (cov : Joint.Covers is)\n  (s : Joint.Space S) (t : Joint.Space T) (st : Joint.Sub S T) : Joint.width is g S \u2264 Joint.width is g T\nJoint.only_zero_dim {I : Type} (is : List I) {S : Joint.Vec I \u2192 Prop}\n  (h : \u2200 (v : Joint.Vec I), S v \u2192 v = Joint.zero I) : Joint.dim is S = 0\nJoint.other_block {I B : Type} {is : List I} {g : I \u2192 B} {S : Joint.Vec I \u2192 Prop} [Nonempty B] (cov : Joint.Covers is)\n  (s : Joint.Space S) {b : B} (diff : b \u2260 Joint.best is g S) :\n  Joint.dim is (Joint.meet S (Joint.block g b)) \u2264 Joint.width is g S\nJoint.pivot_exists {I B : Type} {is : List I} {g : I \u2192 B} {S : Joint.Vec I \u2192 Prop} [Nonempty B]\n  (w : 0 < Joint.width is g S) : \u2203 i, g i \u2260 Joint.best is g S \u2227 \u2203 x, S x \u2227 x i = true\nJoint.live_kill {I : Type} {is : List I} {S : Joint.Vec I \u2192 Prop} (cov : Joint.Covers is) (s : Joint.Space S) {i : I}\n  (live : \u2203 x, S x \u2227 x i = true) : Joint.dim is (Joint.kill S i) < Joint.dim is S\n",
+      "audit_stderr": "",
+      "scope": "Width, live pivot selection and dimension outside the maximizing block."
+    },
+    {
+      "source": "formal/JointBound.lean",
+      "source_sha256": "dd687a825713037c7d5ba8ac601a9f1c8c50b5c31579366112074d7fdb51712e",
+      "audit": "formal/check_JointBound_axioms.lean",
+      "audit_sha256": "c544c3f05d13ca6a115c4214f423a7c46b5ee94a7d8ed5467353cdebb1b9f709",
+      "theorem_count": 7,
+      "axioms": {
+        "Joint.activeSpace": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.active_kill": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.active_common": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.full_defect": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.shifted_strict": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.ordered_children": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.branches_decrease": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.activeSpace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.active_kill' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.active_common' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.full_defect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.shifted_strict' depends on axioms: [propext, Quot.sound]\n'Joint.ordered_children' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.branches_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.activeSpace {I : Type} (P : Joint.Vec I \u2192 Prop) : Joint.Space (Joint.activeDir P)\nJoint.active_kill {I B J : Type} {g : I \u2192 B} {P : Joint.Vec I \u2192 Prop} (R : Joint.GeneralRows g J) (hp : Joint.Flat P)\n  (i : I) (b : Bool) : Joint.Sub (Joint.activeDir (Joint.branch R P i b)) (Joint.kill (Joint.dir P) i)\nJoint.active_common {I B J : Type} {g : I \u2192 B} (R : Joint.GeneralRows g J) (P : Joint.Vec I \u2192 Prop) (i : I) :\n  Joint.Sub (Joint.meet (Joint.activeDir (Joint.branch R P i false)) (Joint.activeDir (Joint.branch R P i true)))\n    (Joint.blind R i)\nJoint.full_defect {I B : Type} {g : I \u2192 B} (is : List I) (R : Joint.Rows g) : Joint.DefectAtMost is (Joint.fullRows R) 0\nJoint.shifted_strict {d a b w u v h : Nat} (dp : 2 * h < d) (wp : h < w) (ad : a < d) (ba : b \u2264 a) (uw : u \u2264 w)\n  (vw : v \u2264 w) (ab : a + b \u2264 d + w + h) (av : a + v \u2264 d + h) :\n  (a - 2 * h) * (a - 2 * h) * (u - h) + (b - 2 * h) * (b - 2 * h) * (v - h) < (d - 2 * h) * (d - 2 * h) * (w - h)\nJoint.ordered_children {I B J : Type} {g : I \u2192 B} {S T U : Joint.Vec I \u2192 Prop} {is : List I} {i : I} {h : Nat}\n  [Nonempty B] (R : Joint.GeneralRows g J) (cov : Joint.Covers is) (budget : Joint.DefectAtMost is R h)\n  (s : Joint.Space S) (t : Joint.Space T) (u : Joint.Space U) (diff : g i \u2260 Joint.best is g S)\n  (live : \u2203 v, S v \u2227 v i = true) (tk : Joint.Sub T (Joint.kill S i)) (uk : Joint.Sub U (Joint.kill S i))\n  (common : Joint.Sub (Joint.meet T U) (Joint.blind R i)) (dp : 2 * h < Joint.dim is S) (wp : h < Joint.width is g S)\n  (ord : Joint.dim is U \u2264 Joint.dim is T) :\n  Joint.potential is g h T + Joint.potential is g h U < Joint.potential is g h S\nJoint.branches_decrease {I B J : Type} {g : I \u2192 B} {P : Joint.Vec I \u2192 Prop} {is : List I} {i : I} {h : Nat} [Nonempty B]\n  (R : Joint.GeneralRows g J) (cov : Joint.Covers is) (budget : Joint.DefectAtMost is R h) (hp : Joint.Flat P)\n  (diff : g i \u2260 Joint.best is g (Joint.dir P)) (live : \u2203 v, Joint.dir P v \u2227 v i = true)\n  (dp : 2 * h < Joint.dim is (Joint.dir P)) (wp : h < Joint.width is g (Joint.dir P)) :\n  Joint.potential is g h (Joint.activeDir (Joint.branch R P i false)) +\n      Joint.potential is g h (Joint.activeDir (Joint.branch R P i true)) <\n    Joint.potential is g h (Joint.dir P)\n",
+      "audit_stderr": "",
+      "scope": "Simultaneous bounds on both descendant spaces, including missing relations."
+    },
+    {
+      "source": "formal/Cover.lean",
+      "source_sha256": "a94fd944e070bd1a81ee4e4986b9bf43229fe4b082de5a89210598f461fd010f",
+      "audit": "formal/check_Cover_axioms.lean",
+      "audit_sha256": "1f7b5872657a2f89d7056802d7181550eba0114f60175e4f69e78b3706a65beb",
+      "theorem_count": 1,
+      "axioms": {
+        "Joint.cover_positive": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.cover_positive' depends on axioms: [propext, Quot.sound]\nJoint.cover_positive {I : Type} {P : Joint.Vec I \u2192 Prop} {k : Nat} (cv : Joint.Cover P k) : 0 < k\n",
+      "audit_stderr": "",
+      "scope": "Disjoint affine partitions with a positive number of leaves."
+    },
+    {
+      "source": "formal/Slicing.lean",
+      "source_sha256": "f73d312f182ead0cb168faaba26ad1c7737432cfd1e19035389afb841d82fa11",
+      "audit": "formal/check_Slicing_axioms.lean",
+      "audit_sha256": "9139bc48a55c6a9d561a259806490ab3874953402f403dcca9800611a934aede",
+      "theorem_count": 1,
+      "axioms": {
+        "Joint.slice_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.slice_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.slice_cover {I B : Type} {is : List I} {g : I \u2192 B} {a : B} {P H : Joint.Vec I \u2192 Prop} (cov : Joint.Covers is)\n  (hp : Joint.Flat P)\n  (leaf :\n    \u2200 (Q : Joint.Vec I \u2192 Prop),\n      Joint.Sub Q P \u2192 Joint.Flat Q \u2192 Joint.Sub (Joint.dir Q) (Joint.block g a) \u2192 Joint.Flat (Joint.meet Q H)) :\n  \u2203 k,\n    Joint.Cover (Joint.meet P H) k \u2227\n      k \u2264 2 ^ (Joint.dim is (Joint.dir P) - Joint.dim is (Joint.meet (Joint.dir P) (Joint.block g a)))\n",
+      "audit_stderr": "",
+      "scope": "Affine slicing to a single varying block."
+    },
+    {
+      "source": "formal/AffineCount.lean",
+      "source_sha256": "b0e6d927f4231d64f923de19b762181bac04421aabd8cd38fe4dc92bd95a30c7",
+      "audit": "formal/check_AffineCount_axioms.lean",
+      "audit_sha256": "d1965159a614a82b2e95e80f5b4aa1ea5883b518913be5a76fb5028ebe84dc94",
+      "theorem_count": 10,
+      "axioms": {
+        "Joint.list_count_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.hasCount_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.hasCount_empty": [
+          "propext"
+        ],
+        "Joint.hasCount_join": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.hasCount_translate": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.space_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.flat_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.hasCount_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.hasCount_positive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.hasCount_transport": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.list_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.hasCount_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.hasCount_empty' depends on axioms: [propext]\n'Joint.hasCount_join' depends on axioms: [propext, Quot.sound]\n'Joint.hasCount_translate' depends on axioms: [propext, Quot.sound]\n'Joint.space_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.flat_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.hasCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.hasCount_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.hasCount_transport' depends on axioms: [propext, Quot.sound]\nJoint.list_count_bound {\u03b1 : Type} {xs ys : List \u03b1} (nd : xs.Nodup) (inc : \u2200 (x : \u03b1), x \u2208 xs \u2192 x \u2208 ys) :\n  xs.length \u2264 ys.length\nJoint.hasCount_unique {I : Type} {P : Joint.Vec I \u2192 Prop} {m n : Nat} (h : Joint.HasCount P m)\n  (k : Joint.HasCount P n) : m = n\nJoint.hasCount_empty {I : Type} {P : Joint.Vec I \u2192 Prop} (h : \u00ac\u2203 x, P x) : Joint.HasCount P 0\nJoint.hasCount_join {I : Type} {P Q R : Joint.Vec I \u2192 Prop} {m n : Nat} (h : Joint.HasCount P m)\n  (k : Joint.HasCount Q n) (disj : \u2200 (x : Joint.Vec I), P x \u2192 Q x \u2192 False)\n  (join : \u2200 (x : Joint.Vec I), R x \u2194 P x \u2228 Q x) : Joint.HasCount R (m + n)\nJoint.hasCount_translate {I : Type} {P Q : Joint.Vec I \u2192 Prop} {m : Nat} (h : Joint.HasCount P m) (v : Joint.Vec I)\n  (shift : \u2200 (x : Joint.Vec I), Q x \u2194 P (Joint.add v x)) : Joint.HasCount Q m\nJoint.space_count {I : Type} {is : List I} {S : Joint.Vec I \u2192 Prop} (ss : Joint.Space S)\n  (sep : \u2200 (x : Joint.Vec I), S x \u2192 (\u2200 (i : I), i \u2208 is \u2192 x i = false) \u2192 x = Joint.zero I) :\n  Joint.HasCount S (2 ^ Joint.dim is S)\nJoint.flat_count {I : Type} {is : List I} {P : Joint.Vec I \u2192 Prop} (cov : Joint.Covers is) (hp : Joint.Flat P)\n  (ne : \u2203 x, P x) : Joint.HasCount P (2 ^ Joint.dim is (Joint.dir P))\nJoint.hasCount_zero {I : Type} {P : Joint.Vec I \u2192 Prop} {n : Nat} (h : Joint.HasCount P n) : n = 0 \u2194 \u00ac\u2203 x, P x\nJoint.hasCount_positive {I : Type} {P : Joint.Vec I \u2192 Prop} {n : Nat} (h : Joint.HasCount P n) : 0 < n \u2194 \u2203 x, P x\nJoint.hasCount_transport {I J : Type} {P : Joint.Vec I \u2192 Prop} {Q : Joint.Vec J \u2192 Prop} {n : Nat}\n  (h : Joint.HasCount P n) (f : Joint.Vec I \u2192 Joint.Vec J) (inj : \u2200 (x y : Joint.Vec I), P x \u2192 P y \u2192 f x = f y \u2192 x = y)\n  (image : \u2200 (y : Joint.Vec J), Q y \u2194 \u2203 x, P x \u2227 f x = y) : Joint.HasCount Q n\n",
+      "audit_stderr": "",
+      "scope": "Cardinality via distinct witnesses and the dimension of an affine slice."
+    },
+    {
+      "source": "formal/Tally.lean",
+      "source_sha256": "df615eff261d78c9b230226f60ad16bc9394d6d15965271142a004fd96b36190",
+      "audit": "formal/check_Tally_axioms.lean",
+      "audit_sha256": "b3925f3dec5ea7d2a93e521de5b317ba61cc7cfc19050d27f28437cd0cb7dd57",
+      "theorem_count": 7,
+      "axioms": {
+        "Joint.cover_tally": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.tally_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.tally_sound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.tally_unique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.hasCount_frame": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.tally_frame": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.frame_lift": []
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.cover_tally' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.tally_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.tally_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.tally_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.hasCount_frame' depends on axioms: [propext, Quot.sound]\n'Joint.tally_frame' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.frame_lift' does not depend on any axioms\nJoint.cover_tally {I : Type} {is : List I} {P : Joint.Vec I \u2192 Prop} {k : Nat} (c : Joint.Cover P k) :\n  \u2203 n, Joint.Tally is P k n\nJoint.tally_cover {I : Type} {is : List I} {P : Joint.Vec I \u2192 Prop} {k n : Nat} (t : Joint.Tally is P k n) :\n  Joint.Cover P k\nJoint.tally_sound {I : Type} {is : List I} {P : Joint.Vec I \u2192 Prop} {k n : Nat} (cov : Joint.Covers is)\n  (t : Joint.Tally is P k n) : Joint.HasCount P n\nJoint.tally_unique {I : Type} {is js : List I} {P : Joint.Vec I \u2192 Prop} {k l n m : Nat} (ci : Joint.Covers is)\n  (cj : Joint.Covers js) (t : Joint.Tally is P k n) (u : Joint.Tally js P l m) : n = m\nJoint.hasCount_frame {I J : Type} {P : Joint.Vec I \u2192 Prop} {Q : Joint.Vec J \u2192 Prop} {n : Nat}\n  (f : Joint.Vec I \u2192 Joint.Vec J) (g : Joint.Vec J \u2192 Joint.Vec I) (gf : \u2200 (x : Joint.Vec I), g (f x) = x)\n  (fg : \u2200 (y : Joint.Vec J), f (g y) = y) (bind : \u2200 (x : Joint.Vec I), P x \u2194 Q (f x)) :\n  Joint.HasCount P n \u2194 Joint.HasCount Q n\nJoint.tally_frame {I J : Type} {P : Joint.Vec I \u2192 Prop} {Q : Joint.Vec J \u2192 Prop} {is : List J} {k n : Nat}\n  (f : Joint.Vec I \u2192 Joint.Vec J) (g : Joint.Vec J \u2192 Joint.Vec I) (gf : \u2200 (x : Joint.Vec I), g (f x) = x)\n  (fg : \u2200 (y : Joint.Vec J), f (g y) = y) (bind : \u2200 (x : Joint.Vec I), P x \u2194 Q (f x)) (cov : Joint.Covers is)\n  (t : Joint.Tally is Q k n) : Joint.HasCount P n\nJoint.frame_lift {I J : Type} {P : Joint.Vec I \u2192 Prop} {Q : Joint.Vec J \u2192 Prop} (f : Joint.Vec I \u2192 Joint.Vec J)\n  (g : Joint.Vec J \u2192 Joint.Vec I) (fg : \u2200 (y : Joint.Vec J), f (g y) = y) (bind : \u2200 (x : Joint.Vec I), P x \u2194 Q (f x))\n  {y : Joint.Vec J} (hy : Q y) : P (g y)\n",
+      "audit_stderr": "",
+      "scope": "Exact summation of disjoint leaves and transport back to original coordinates."
+    },
+    {
+      "source": "formal/TallyTests.lean",
+      "source_sha256": "36b5294cec81e935b8e9b12a6927633d859b2c9b23353841b8b7ed918a016160",
+      "audit": "formal/check_TallyTests_axioms.lean",
+      "audit_sha256": "ddc1b998789b5f5683a8e9a6f6a23fc28b7f059940e3475a61210266f366c6cb",
+      "theorem_count": 5,
+      "axioms": {
+        "Joint.dim_canonical": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.hasCount_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.tally_bits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.missing_coordinate_breaker": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.duplicate_leaf_breaker": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.dim_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.hasCount_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.tally_bits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.missing_coordinate_breaker' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.duplicate_leaf_breaker' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.dim_canonical {I : Type} {is js : List I} {S : Joint.Vec I \u2192 Prop} (ci : Joint.Covers is) (cj : Joint.Covers js)\n  (sp : Joint.Space S) : Joint.dim is S = Joint.dim js S\nJoint.hasCount_upper {I : Type} {is : List I} {P : Joint.Vec I \u2192 Prop} {n : Nat} (cov : Joint.Covers is)\n  (h : Joint.HasCount P n) : n \u2264 2 ^ is.length\nJoint.tally_bits {I : Type} {is : List I} {P : Joint.Vec I \u2192 Prop} {k n : Nat} (cov : Joint.Covers is)\n  (t : Joint.Tally is P k n) : n.log2 + 1 \u2264 is.length + 1\nJoint.missing_coordinate_breaker :\n  let U := fun x => True;\n  \u00acJoint.Covers [] \u2227 Joint.Tally [] U 1 1 \u2227 Joint.HasCount U 2 \u2227 \u00acJoint.HasCount U 1\nJoint.duplicate_leaf_breaker :\n  let U := fun x => True;\n  Joint.Covers [()] \u2227 Joint.Tally [()] U 1 2 \u2227 (\u2200 (x : Joint.Vec Unit), U x \u2194 U x \u2228 U x) \u2227 \u00acJoint.HasCount U (2 + 2)\n",
+      "audit_stderr": "",
+      "scope": "Count width and failures due to omitted coordinates or repeated leaves."
+    },
+    {
+      "source": "formal/Plan.lean",
+      "source_sha256": "2c8a9d7029c7ede06eff14aafc8f9b71cc0fd341f4d23ed1047653432833587b",
+      "audit": "formal/check_Plan_axioms.lean",
+      "audit_sha256": "59f8b563037702f511f4aa3b0d2a2483b93072402e5983742ed0392fcd4a6715",
+      "theorem_count": 6,
+      "axioms": {
+        "Joint.tree_size": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.cost_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.fork_decrease": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.run_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.run_exists": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.run_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.tree_size' depends on axioms: [propext, Quot.sound]\n'Joint.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.fork_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.run_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.tree_size {I : Type} (t : Joint.Tree I) : Joint.nodes t + 1 = 2 * Joint.leaves t\nJoint.cost_le {I B : Type} [Nonempty B] (is : List I) (g : I \u2192 B) (h : Nat) (P : Joint.Vec I \u2192 Prop) :\n  Joint.cost is g h P \u2264 is.length ^ 3\nJoint.fork_decrease {I B J : Type} {g : I \u2192 B} {P : Joint.Vec I \u2192 Prop} {is : List I} {h : Nat} [Nonempty B]\n  (R : Joint.GeneralRows g J) (cov : Joint.Covers is) (bud : Joint.DefectAtMost is R h) (flat : Joint.Flat P)\n  (ne : \u2203 x, P x) {i : I} (dp : 2 * h < Joint.dim is (Joint.dir P)) (wp : h < Joint.width is g (Joint.dir P))\n  (dif : g i \u2260 Joint.best is g (Joint.dir P)) (live : \u2203 v, Joint.dir P v \u2227 v i = true) :\n  Joint.cost is g h (Joint.branch R P i false) + Joint.cost is g h (Joint.branch R P i true) < Joint.cost is g h P\nJoint.run_bound {I B J : Type} {g : I \u2192 B} {P : Joint.Vec I \u2192 Prop} {is : List I} {h : Nat} [Nonempty B]\n  {R : Joint.GeneralRows g J} {t : Joint.Tree I} (cov : Joint.Covers is) (bud : Joint.DefectAtMost is R h)\n  (flat : Joint.Flat P) (run : Joint.Run is R h P t) : Joint.leaves t \u2264 Joint.cost is g h P + 1\nJoint.run_exists {I B J : Type} {g : I \u2192 B} {P : Joint.Vec I \u2192 Prop} {is : List I} {h : Nat} [Nonempty B]\n  {R : Joint.GeneralRows g J} (cov : Joint.Covers is) (bud : Joint.DefectAtMost is R h) (flat : Joint.Flat P) :\n  \u2203 t, Joint.Run is R h P t\nJoint.run_cover {I B J : Type} {g : I \u2192 B} {P : Joint.Vec I \u2192 Prop} {is : List I} {h : Nat} [Nonempty B]\n  {R : Joint.GeneralRows g J} {t : Joint.Tree I} (cov : Joint.Covers is) (flat : Joint.Flat P)\n  (run : Joint.Run is R h P t) : \u2203 k, Joint.Cover (Joint.meet P (Joint.valid R)) k \u2227 k \u2264 Joint.leaves t * 2 ^ (2 * h)\n",
+      "audit_stderr": "",
+      "scope": "Existence, universal size bound and affine refinement of legal pivot trees."
+    },
+    {
+      "source": "formal/SI17.lean",
+      "source_sha256": "1526f4e510b8d4cccf5a2ada90e760d6d05e1778b461d7526ab8eaa5a3897f48",
+      "audit": "formal/check_SI17_axioms.lean",
+      "audit_sha256": "bf6844534d5f9a26729bfb62a43e63f970b55557d2b7d612fb793af21fe1cdb7",
+      "theorem_count": 4,
+      "axioms": {
+        "Joint.structured_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.complete_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.source_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.on_original": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.structured_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.complete_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.source_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.on_original' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.structured_count {I B J : Type} {g : I \u2192 B} [Nonempty B] {is : List I} {P : Joint.Vec I \u2192 Prop} {h : Nat}\n  (R : Joint.GeneralRows g J) (cov : Joint.Covers is) (bud : Joint.DefectAtMost is R h) (flat : Joint.Flat P) :\n  \u2203 t k n,\n    Joint.Run is R h P t \u2227\n      Joint.leaves t \u2264 Joint.cost is g h P + 1 \u2227\n        Joint.nodes t + 1 \u2264 2 * (is.length ^ 3 + 1) \u2227\n          k \u2264 Joint.leaves t * 2 ^ (2 * h) \u2227\n            Joint.Tally is (Joint.meet P (Joint.valid R)) k n \u2227\n              Joint.HasCount (Joint.meet P (Joint.valid R)) n \u2227\n                (n = 0 \u2194 \u00ac\u2203 x, P x \u2227 Joint.valid R x) \u2227\n                  (0 < n \u2194 \u2203 x, P x \u2227 Joint.valid R x) \u2227 n.log2 + 1 \u2264 is.length + 1\nJoint.complete_count {I B : Type} {g : I \u2192 B} [Nonempty B] {is : List I} {P : Joint.Vec I \u2192 Prop} (R : Joint.Rows g)\n  (cov : Joint.Covers is) (flat : Joint.Flat P) :\n  \u2203 t k n,\n    Joint.Run is (Joint.fullRows R) 0 P t \u2227\n      Joint.leaves t \u2264 Joint.cost is g 0 P + 1 \u2227\n        k \u2264 is.length ^ 3 + 1 \u2227\n          Joint.Tally is (Joint.meet P (Joint.good R)) k n \u2227\n            Joint.HasCount (Joint.meet P (Joint.good R)) n \u2227 (0 < n \u2194 \u2203 x, P x \u2227 Joint.good R x)\nJoint.source_count {I B J K : Type} {g : I \u2192 B} [Nonempty B] {is : List I} {P : Joint.Vec I \u2192 Prop} {h : Nat}\n  [DecidableEq I] (Q : K \u2192 Joint.CrossPoly g) (D : Joint.PivotData g J K) (cov : Joint.Covers is) (flat : Joint.Flat P)\n  (tested : Joint.Probed Q D) (bud : Joint.DefectAtMost is (Joint.rows_of_combinations Q D) h) :\n  \u2203 t k n,\n    Joint.Run is (Joint.rows_of_combinations Q D) h P t \u2227\n      Joint.leaves t \u2264 is.length ^ 3 + 1 \u2227\n        k \u2264 (is.length ^ 3 + 1) * 2 ^ (2 * h) \u2227\n          Joint.Tally is (Joint.meet P (Joint.crossSystem Q)) k n \u2227\n            Joint.HasCount (Joint.meet P (Joint.crossSystem Q)) n \u2227\n              (n = 0 \u2194 \u00ac\u2203 x, P x \u2227 Joint.crossSystem Q x) \u2227\n                (0 < n \u2194 \u2203 x, P x \u2227 Joint.crossSystem Q x) \u2227 n.log2 + 1 \u2264 is.length + 1\nJoint.on_original {I B J K L : Type} {g : I \u2192 B} [Nonempty B] {is : List I} {P : Joint.Vec I \u2192 Prop} {h : Nat}\n  [DecidableEq I] (Q : K \u2192 Joint.CrossPoly g) (D : Joint.PivotData g J K) (cov : Joint.Covers is) (flat : Joint.Flat P)\n  (tested : Joint.Probed Q D) (bud : Joint.DefectAtMost is (Joint.rows_of_combinations Q D) h)\n  (raw : Joint.Vec L \u2192 Prop) (toBlocks : Joint.Vec L \u2192 Joint.Vec I) (restore : Joint.Vec I \u2192 Joint.Vec L)\n  (left : \u2200 (x : Joint.Vec L), restore (toBlocks x) = x) (right : \u2200 (y : Joint.Vec I), toBlocks (restore y) = y)\n  (bind : \u2200 (x : Joint.Vec L), raw x \u2194 P (toBlocks x) \u2227 Joint.crossSystem Q (toBlocks x)) :\n  \u2203 k n,\n    k \u2264 (is.length ^ 3 + 1) * 2 ^ (2 * h) \u2227\n      Joint.Tally is (Joint.meet P (Joint.crossSystem Q)) k n \u2227\n        Joint.HasCount raw n \u2227 (0 < n \u2194 \u2203 x, raw x) \u2227 \u2200 (y : Joint.Vec I), P y \u2192 Joint.crossSystem Q y \u2192 raw (restore y)\n",
+      "audit_stderr": "",
+      "scope": "Structured and complete counting, source probes and transfer under a supplied binding."
+    },
+    {
+      "source": "formal/ProbeTests.lean",
+      "source_sha256": "358d417b8b26c338f65c1a3fd6dd8518735a4f137415d0aef5c4d9e73c121770",
+      "audit": "formal/check_ProbeTests_axioms.lean",
+      "audit_sha256": "63817691f34fede5a748438a6cd9ac1053079dec67c40c0d268a95126a6edd7a",
+      "theorem_count": 5,
+      "axioms": {
+        "Joint.example_probes": [
+          "propext"
+        ],
+        "Joint.example_sourced": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.example_residual": [
+          "propext"
+        ],
+        "Joint.example_singletons_insufficient": [
+          "propext"
+        ],
+        "Joint.example_false_certificate_removes_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.example_probes' depends on axioms: [propext]\n'Joint.example_sourced' depends on axioms: [propext, Quot.sound]\n'Joint.example_residual' depends on axioms: [propext]\n'Joint.example_singletons_insufficient' depends on axioms: [propext]\n'Joint.example_false_certificate_removes_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.example_probes : Joint.Probed (Joint.probeSource false) Joint.demoPivot\nJoint.example_sourced : Joint.Sourced (Joint.probeSource false) Joint.demoPivot\nJoint.example_residual :\n  \u2203 x,\n    (\u2200 (i : Bool) (j : Unit),\n        Joint.demoPivot.active i j \u2192\n          (x i && Joint.xorList x (Joint.demoPivot.neighbors i j)) = Joint.demoPivot.tail i j x) \u2227\n      \u00acJoint.crossSystem (Joint.probeSource false) x\nJoint.example_singletons_insufficient :\n  (\u2200 (i : Bool) (j : Unit),\n      Joint.demoPivot.active i j \u2192\n        Joint.Agrees (Joint.probeSource true) Joint.demoPivot i j (Joint.zero Bool) \u2227\n          \u2200 (u : Bool), Joint.Agrees (Joint.probeSource true) Joint.demoPivot i j (Joint.unitBit u)) \u2227\n    \u00acJoint.Probed (Joint.probeSource true) Joint.demoPivot\nJoint.example_false_certificate_removes_witness :\n  (\u2200 (i : Bool) (j : Unit),\n      Joint.demoPivot.active i j \u2192\n        Joint.Agrees Joint.nullExample Joint.demoPivot i j (Joint.zero Bool) \u2227\n          \u2200 (u : Bool), Joint.Agrees Joint.nullExample Joint.demoPivot i j (Joint.unitBit u)) \u2227\n    \u00acJoint.Probed Joint.nullExample Joint.demoPivot \u2227\n      \u2203 x,\n        Joint.crossSystem Joint.nullExample x \u2227\n          \u00acJoint.valid (Joint.rows_of_combinations Joint.nullExample Joint.demoPivot) x\n",
+      "audit_stderr": "",
+      "scope": "Edits, hidden residuals, and deletion of a real witness by an invalid lift."
+    },
+    {
+      "source": "formal/Discover.lean",
+      "source_sha256": "abbac2851cc54ac40ce54b3755909bbabc5d5133f25aab5affa71403cf319fc1",
+      "audit": "formal/check_Discover_axioms.lean",
+      "audit_sha256": "4186d03cdb28ec6dda07ca3e0c566a46fa2bd6f90bf41a7a68d68a5ff5c03302",
+      "theorem_count": 6,
+      "axioms": {
+        "Joint.pairList_covers": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.remainder_affine": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.dual_zero": [
+          "propext"
+        ],
+        "Joint.discover_spec": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.found_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.found_tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.pairList_covers' depends on axioms: [propext, Quot.sound]\n'Joint.remainder_affine' depends on axioms: [propext, Quot.sound]\n'Joint.dual_zero' depends on axioms: [propext]\n'Joint.discover_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.found_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.found_tail' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.pairList_covers {I : Type} {is : List I} (h : Joint.Covers is) : Joint.Covers (Joint.pairList is)\nJoint.remainder_affine {I K B : Type} [DecidableEq I] {g : I \u2192 B} {is : List I} (cov : Joint.Covers is)\n  (Q : K \u2192 Joint.CrossPoly g) (i : I) (js : List I) (w : List K) :\n  Joint.AffBit (Joint.remainder Q i js w) \u2194 Joint.Acquire.ev (Joint.table Q) w = Joint.polar (Joint.target i js)\nJoint.dual_zero {K A : Type} (F : K \u2192 Joint.Vec A) (ds : List A) (h : \u2200 (k : K), Joint.Acquire.test ds (F k) = false)\n  (w : List K) : Joint.Acquire.test ds (Joint.Acquire.ev F w) = false\nJoint.discover_spec {I K B : Type} [DecidableEq I] {g : I \u2192 B} {is : List I} {ks : List K} [DecidableEq K]\n  (cov : Joint.Covers is) (src : Joint.Covers ks) (Q : K \u2192 Joint.CrossPoly g) (i : I) (js : List I) :\n  match Joint.discover is ks Q i js with\n  | Sum.inl w => Joint.AffBit (Joint.remainder Q i js w) \u2227 w.Nodup \u2227 w.length \u2264 ks.length\n  | Sum.inr ds =>\n    (\u2200 (k : K), Joint.Acquire.test ds (Joint.table Q k) = false) \u2227\n      Joint.Acquire.test ds (Joint.polar (Joint.target i js)) = true \u2227 \u00ac\u2203 w, Joint.AffBit (Joint.remainder Q i js w)\nJoint.found_iff {I K B : Type} [DecidableEq I] {g : I \u2192 B} {is : List I} {ks : List K} [DecidableEq K]\n  (cov : Joint.Covers is) (src : Joint.Covers ks) (Q : K \u2192 Joint.CrossPoly g) (i : I) (js : List I) :\n  Joint.found is ks Q i js = true \u2194 \u2203 w, Joint.AffBit (Joint.remainder Q i js w)\nJoint.found_tail {I K B : Type} [DecidableEq I] {g : I \u2192 B} {is : List I} {ks : List K} [DecidableEq K]\n  (cov : Joint.Covers is) (src : Joint.Covers ks) (Q : K \u2192 Joint.CrossPoly g) (i : I) (js : List I)\n  (ok : Joint.found is ks Q i js = true) : Joint.AffBit (Joint.remainder Q i js (Joint.originsFor is ks Q i js))\n",
+      "audit_stderr": "",
+      "scope": "Extraction of a source combination for any requested neighbor sum or a refutation."
+    },
+    {
+      "source": "formal/FromSource.lean",
+      "source_sha256": "8d5600e4d24cb57df8c741f2d1556c58408fdc28e19e04a52365dbcb216fb9ba",
+      "audit": "formal/check_FromSource_axioms.lean",
+      "audit_sha256": "5d923fa8761c85bce75902175f759d7aff1a85d8581c18bca1c6d32898b2e662",
+      "theorem_count": 5,
+      "axioms": {
+        "Joint.acquired_source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.acquired_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.completeTest_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.acquired_blind": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.recognized_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.acquired_source' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.acquired_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.completeTest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.acquired_blind' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.recognized_count' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.acquired_source {I B K J : Type} [DecidableEq I] [DecidableEq K] {g : I \u2192 B} {is : List I} {ks : List K}\n  (cov : Joint.Covers is) (src : Joint.Covers ks) (Q : K \u2192 Joint.CrossPoly g) (menu : I \u2192 J \u2192 List I) :\n  Joint.Sourced Q (Joint.acquired cov src Q menu)\nJoint.acquired_count {I B K J : Type} [DecidableEq I] [DecidableEq K] {g : I \u2192 B} {is : List I} {ks : List K}\n  (cov : Joint.Covers is) (src : Joint.Covers ks) (Q : K \u2192 Joint.CrossPoly g) [Nonempty B] {P : Joint.Vec I \u2192 Prop}\n  {h : Nat} (menu : I \u2192 J \u2192 List I) (flat : Joint.Flat P)\n  (bud : Joint.DefectAtMost is (Joint.rows_of_combinations Q (Joint.acquired cov src Q menu)) h) :\n  \u2203 k n,\n    k \u2264 (is.length ^ 3 + 1) * 2 ^ (2 * h) \u2227\n      Joint.Tally is (Joint.meet P (Joint.crossSystem Q)) k n \u2227\n        Joint.HasCount (Joint.meet P (Joint.crossSystem Q)) n \u2227\n          (n = 0 \u2194 \u00ac\u2203 x, P x \u2227 Joint.crossSystem Q x) \u2227 (0 < n \u2194 \u2203 x, P x \u2227 Joint.crossSystem Q x)\nJoint.completeTest_iff {I B K : Type} [DecidableEq I] [DecidableEq K] {g : I \u2192 B} {is : List I} {ks : List K}\n  (Q : K \u2192 Joint.CrossPoly g) [DecidableEq B] (ci : Joint.Covers is) (ck : Joint.Covers ks) :\n  Joint.completeTest is ks Q = true \u2194 \u2200 (i j : I), g i \u2260 g j \u2192 \u2203 w, Joint.AffBit (Joint.remainder Q i [j] w)\nJoint.acquired_blind {I B K : Type} [DecidableEq I] [DecidableEq K] {g : I \u2192 B} {is : List I} {ks : List K}\n  (Q : K \u2192 Joint.CrossPoly g) [DecidableEq B] (ci : Joint.Covers is) (ck : Joint.Covers ks)\n  (ok : Joint.completeTest is ks Q = true) (i : I) :\n  Joint.blind (Joint.rows_of_combinations Q (Joint.acquired ci ck Q fun x j => [j])) i = Joint.block g (g i)\nJoint.recognized_count {I B K : Type} [DecidableEq I] [DecidableEq K] {g : I \u2192 B} {is : List I} {ks : List K}\n  (Q : K \u2192 Joint.CrossPoly g) [Nonempty B] {P : Joint.Vec I \u2192 Prop} [DecidableEq B] (ci : Joint.Covers is)\n  (ck : Joint.Covers ks) (flat : Joint.Flat P) (ok : Joint.completeTest is ks Q = true) :\n  \u2203 k n,\n    k \u2264 is.length ^ 3 + 1 \u2227\n      Joint.Tally is (Joint.meet P (Joint.crossSystem Q)) k n \u2227\n        Joint.HasCount (Joint.meet P (Joint.crossSystem Q)) n \u2227\n          (n = 0 \u2194 \u00ac\u2203 x, P x \u2227 Joint.crossSystem Q x) \u2227 (0 < n \u2194 \u2203 x, P x \u2227 Joint.crossSystem Q x)\n",
+      "audit_stderr": "",
+      "scope": "Executable complete-frame test, verified acquisition, and structural count."
+    },
+    {
+      "source": "formal/InfiniteRows.lean",
+      "source_sha256": "2df08c687bfe38d4c56c81a681062386a35d770fdafae9fe36d5e5271d1a469e",
+      "audit": "formal/check_InfiniteRows_axioms.lean",
+      "audit_sha256": "f2b1418e2b1a8bfad5f80b4d1a890bd6a5933e7cf0fe92f2d2c509d2b0c13e4f",
+      "theorem_count": 6,
+      "axioms": {
+        "Joint.combo_append": [
+          "propext"
+        ],
+        "Joint.finite_records": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.records_zero": [
+          "propext"
+        ],
+        "Joint.records_targets": [],
+        "Joint.delayed_row": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.unbounded_source_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.combo_append' depends on axioms: [propext]\n'Joint.finite_records' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.records_zero' depends on axioms: [propext]\n'Joint.records_targets' does not depend on any axioms\n'Joint.delayed_row' depends on axioms: [propext, Quot.sound]\n'Joint.unbounded_source_count' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.combo_append {I K : Type} (F : K \u2192 Joint.Vec I \u2192 Bool) (l r : List K) (x : Joint.Vec I) :\n  Joint.combo F (l ++ r) x = (Joint.combo F l x ^^ Joint.combo F r x)\nJoint.finite_records {I K : Type} [DecidableEq I] {is : List I} (ci : Joint.Covers is) (F : K \u2192 Joint.Vec I \u2192 Bool)\n  (q : \u2200 (k : K), Joint.QuadBit (F k)) :\n  \u2203 ks, ks.Nodup \u2227 ks.length \u2264 1 + is.length * (is.length + 1) / 2 \u2227 Joint.Records F ks\nJoint.records_zero {I K : Type} {F : K \u2192 Joint.Vec I \u2192 Bool} {ks : List K} (r : Joint.Records F ks) (x : Joint.Vec I) :\n  (\u2200 (k : K), k \u2208 ks \u2192 F k x = false) \u2194 \u2200 (k : K), F k x = false\nJoint.records_targets {I K : Type} {F : K \u2192 Joint.Vec I \u2192 Bool} {ks : List K} (r : Joint.Records F ks)\n  (f : Joint.Vec I \u2192 Bool) :\n  (\u2203 w, Joint.AffBit fun x => f x ^^ Joint.combo F w x) \u2194\n    \u2203 u, (\u2200 (k : K), k \u2208 u \u2192 k \u2208 ks) \u2227 Joint.AffBit fun x => f x ^^ Joint.combo F u x\nJoint.delayed_row {I : Type} (n : Nat) :\n  \u2203 F,\n    (\u2200 (k : Nat), Joint.QuadBit (F k)) \u2227\n      (\u2200 (k : Nat), k < n \u2192 \u2200 (x : Joint.Vec I), F k x = false) \u2227 \u00ac\u2203 x, \u2200 (k : Nat), F k x = false\nJoint.unbounded_source_count {I K B : Type} [DecidableEq I] {is : List I} {g : I \u2192 B} [Nonempty B]\n  (ci : Joint.Covers is) (Q : K \u2192 Joint.CrossPoly g) {P : Joint.Vec I \u2192 Prop} (flat : Joint.Flat P)\n  (available : \u2200 (i j : I), g i \u2260 g j \u2192 \u2203 w, Joint.AffBit (Joint.remainder Q i [j] w)) :\n  \u2203 ks,\n    ks.Nodup \u2227\n      ks.length \u2264 1 + is.length * (is.length + 1) / 2 \u2227\n        Joint.Records (fun k => Joint.crossValue (Q k)) ks \u2227\n          \u2203 k n,\n            k \u2264 is.length ^ 3 + 1 \u2227\n              Joint.Tally is (Joint.meet P (Joint.crossSystem Q)) k n \u2227\n                Joint.HasCount (Joint.meet P (Joint.crossSystem Q)) n \u2227 (n = 0 \u2194 \u00ac\u2203 x, P x \u2227 Joint.crossSystem Q x)\n",
+      "audit_stderr": "",
+      "scope": "Infinite sources, finite preservation of every row word and late contradictions."
+    },
+    {
+      "source": "formal/DualSize.lean",
+      "source_sha256": "4d320377818e4534bbf2747c0b45a82250a3e122f9938451a8b770ecd5ab7385",
+      "audit": "formal/check_DualSize_axioms.lean",
+      "audit_sha256": "74500b218bda45832b2162ac943ef32ec5ca69989eb6cfab5f373b8a6c777fee",
+      "theorem_count": 2,
+      "axioms": {
+        "Joint.Acquire.dual_size": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.rejected_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.Acquire.dual_size' depends on axioms: [propext, Quot.sound]\n'Joint.rejected_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.Acquire.dual_size {A K : Type} [DecidableEq K] (F : K \u2192 Joint.Vec A) (xs : List A) (rs : List (List K))\n  (v : Joint.Vec A) (ds : List A) (h : Joint.Acquire.solve F xs rs v = Sum.inr ds) : ds.length \u2264 xs.length\nJoint.rejected_witness {I K B : Type} [DecidableEq I] [DecidableEq K] [DecidableEq B] {g : I \u2192 B} {is : List I}\n  {ks : List K} (ci : Joint.Covers is) (ck : Joint.Covers ks) (Q : K \u2192 Joint.CrossPoly g)\n  (bad : Joint.completeTest is ks Q = false) :\n  \u2203 i j,\n    g i \u2260 g j \u2227\n      \u2203 ds,\n        ds.length \u2264 is.length ^ 2 \u2227\n          (\u2200 (k : K), Joint.Acquire.test ds (Joint.table Q k) = false) \u2227\n            Joint.Acquire.test ds (Joint.polar (Joint.target i [j])) = true \u2227\n              \u00ac\u2203 w, Joint.AffBit (Joint.remainder Q i [j] w)\n",
+      "audit_stderr": "",
+      "scope": "Quadratic length bound for a dual witness of rejection."
+    },
+    {
+      "source": "formal/AcqDemo.lean",
+      "source_sha256": "12b379f65731ead7375ab94da1fa8a34159cc6198de758fe55d4cac231ca973b",
+      "audit": "formal/check_AcqDemo_axioms.lean",
+      "audit_sha256": "79484437f25fbc00b63c305fb6b66dae6bf6149657ef6e1e1989b88ce6c34c0c",
+      "theorem_count": 14,
+      "axioms": {
+        "Joint.AcqDemo.all_bits": [
+          "propext"
+        ],
+        "Joint.AcqDemo.all_rows": [
+          "propext"
+        ],
+        "Joint.AcqDemo.one_row": [
+          "propext"
+        ],
+        "Joint.AcqDemo.complete": [
+          "propext"
+        ],
+        "Joint.AcqDemo.incomplete": [
+          "propext"
+        ],
+        "Joint.AcqDemo.recover_xy": [
+          "propext"
+        ],
+        "Joint.AcqDemo.recover_xy_identity": [
+          "propext"
+        ],
+        "Joint.AcqDemo.separate_xy": [
+          "propext"
+        ],
+        "Joint.AcqDemo.no_affine_recovery": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.AcqDemo.recover_joint": [
+          "propext"
+        ],
+        "Joint.AcqDemo.recover_joint_identity": [
+          "propext"
+        ],
+        "Joint.AcqDemo.demo_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.AcqDemo.five": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.AcqDemo.five_tally": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.AcqDemo.all_bits' depends on axioms: [propext]\n'Joint.AcqDemo.all_rows' depends on axioms: [propext]\n'Joint.AcqDemo.one_row' depends on axioms: [propext]\n'Joint.AcqDemo.complete' depends on axioms: [propext]\n'Joint.AcqDemo.incomplete' depends on axioms: [propext]\n'Joint.AcqDemo.recover_xy' depends on axioms: [propext]\n'Joint.AcqDemo.recover_xy_identity' depends on axioms: [propext]\n'Joint.AcqDemo.separate_xy' depends on axioms: [propext]\n'Joint.AcqDemo.no_affine_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.AcqDemo.recover_joint' depends on axioms: [propext]\n'Joint.AcqDemo.recover_joint_identity' depends on axioms: [propext]\n'Joint.AcqDemo.demo_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.AcqDemo.five' depends on axioms: [propext, Quot.sound]\n'Joint.AcqDemo.five_tally' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.AcqDemo.all_bits : Joint.Covers Joint.AcqDemo.bits\nJoint.AcqDemo.all_rows : Joint.Covers [false, true]\nJoint.AcqDemo.one_row : Joint.Covers [()]\nJoint.AcqDemo.complete : Joint.completeTest Joint.AcqDemo.bits [false, true] Joint.AcqDemo.both = true\nJoint.AcqDemo.incomplete : Joint.completeTest Joint.AcqDemo.bits [()] Joint.AcqDemo.alone = false\nJoint.AcqDemo.recover_xy :\n  Joint.discover Joint.AcqDemo.bits [false, true] Joint.AcqDemo.both 0 [1] = Sum.inl [false, true]\nJoint.AcqDemo.recover_xy_identity (x : Joint.Vec (Fin 3)) :\n  (Joint.crossValue (Joint.AcqDemo.both false) x ^^ Joint.crossValue (Joint.AcqDemo.both true) x) = (x 0 && x 1)\nJoint.AcqDemo.separate_xy : Joint.discover Joint.AcqDemo.bits [()] Joint.AcqDemo.alone 0 [1] = Sum.inr [(0, 1), (0, 2)]\nJoint.AcqDemo.no_affine_recovery : \u00ac\u2203 w, Joint.AffBit (Joint.remainder Joint.AcqDemo.alone 0 [1] w)\nJoint.AcqDemo.recover_joint : Joint.discover Joint.AcqDemo.bits [()] Joint.AcqDemo.alone 0 [1, 2] = Sum.inl [()]\nJoint.AcqDemo.recover_joint_identity (x : Joint.Vec (Fin 3)) :\n  Joint.crossValue (Joint.AcqDemo.alone ()) x = (x 0 && (x 1 ^^ x 2))\nJoint.AcqDemo.demo_count {P : Joint.Vec (Fin 3) \u2192 Prop} (flat : Joint.Flat P) :\n  \u2203 k n,\n    k \u2264 28 \u2227\n      Joint.Tally Joint.AcqDemo.bits (Joint.meet P (Joint.crossSystem Joint.AcqDemo.both)) k n \u2227\n        Joint.HasCount (Joint.meet P (Joint.crossSystem Joint.AcqDemo.both)) n \u2227\n          (n = 0 \u2194 \u00ac\u2203 x, P x \u2227 Joint.crossSystem Joint.AcqDemo.both x) \u2227\n            (0 < n \u2194 \u2203 x, P x \u2227 Joint.crossSystem Joint.AcqDemo.both x)\nJoint.AcqDemo.five : Joint.HasCount (Joint.crossSystem Joint.AcqDemo.both) 5\nJoint.AcqDemo.five_tally : \u2203 k, k \u2264 28 \u2227 Joint.Tally Joint.AcqDemo.bits (Joint.crossSystem Joint.AcqDemo.both) k 5\n",
+      "audit_stderr": "",
+      "scope": "Kernel-reduced recovery, separation, joint recovery and exact five-witness test."
+    },
+    {
+      "source": "formal/ThreeBlocks.lean",
+      "source_sha256": "1432a9621b4c856eaf0e48d07819ec9850af875238714c7186dfc68a439ddb97",
+      "audit": "formal/check_ThreeBlocks_axioms.lean",
+      "audit_sha256": "35762f4fbf984502536f80488795b20972347f494e066cb2ee82e1ca1e26e846",
+      "theorem_count": 10,
+      "axioms": {
+        "Joint.all_bits": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.grid_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.three_blocks": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.count_766": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.pair_unique": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.pair_count": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.pair_polar": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.same_polar_different_counts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.off_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.grid_covers": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.all_bits' depends on axioms: [propext, Quot.sound]\n'Joint.grid_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.three_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.count_766' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.pair_unique' depends on axioms: [propext, Quot.sound]\n'Joint.pair_count' depends on axioms: [propext, Quot.sound]\n'Joint.pair_polar' depends on axioms: [propext, Quot.sound]\n'Joint.same_polar_different_counts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.off_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.grid_covers' depends on axioms: [propext, Quot.sound]\nJoint.all_bits (t : Nat) : Joint.HasCount (fun x => True) (2 ^ t)\nJoint.grid_count {B : Type} (t : Nat) (bs : List B) (distinct : bs.Nodup) (cover : \u2200 (b : B), b \u2208 bs) :\n  Joint.HasCount (Joint.good (Joint.gridRows B t)) (1 + bs.length * (2 ^ t - 1))\nJoint.three_blocks (t : Nat) : Joint.HasCount (Joint.good (Joint.zeroRows t)) (1 + 3 * (2 ^ t - 1))\nJoint.count_766 : Joint.HasCount (Joint.good (Joint.zeroRows 8)) 766\nJoint.pair_unique {B : Type} {t : Nat} [DecidableEq B] (p q : Joint.Grid B t) (diff : p.fst \u2260 q.fst)\n  (x : Joint.Vec (Joint.Grid B t)) : Joint.good (Joint.pairRows p q) x \u2194 x = Joint.pairWitness p q\nJoint.pair_count {B : Type} {t : Nat} [DecidableEq B] (p q : Joint.Grid B t) (diff : p.fst \u2260 q.fst) :\n  Joint.HasCount (Joint.good (Joint.pairRows p q)) 1\nJoint.pair_polar {B : Type} {t : Nat} [DecidableEq B] (p q : Joint.Grid B t) :\n  Joint.rowPolar (Joint.pairRows p q) = Joint.rowPolar (Joint.gridRows B t)\nJoint.same_polar_different_counts :\n  \u2203 R,\n    Joint.rowPolar R = Joint.rowPolar (Joint.zeroRows 8) \u2227\n      Joint.HasCount (Joint.good R) 1 \u2227 Joint.HasCount (Joint.good (Joint.zeroRows 8)) 766\nJoint.off_count {t : Nat} (a : Fin 3) :\n  Joint.HasCount (fun x => x \u2260 Joint.zero (Joint.Grid (Fin 3) t) \u2227 Joint.block Prod.fst a x) (2 ^ t - 1)\nJoint.grid_covers (t : Nat) : \u2203 is, Joint.Covers is\n",
+      "audit_stderr": "",
+      "scope": "Symbolic grid counts, 766 and the same-polar constant perturbation."
+    },
+    {
+      "source": "formal/PairCover.lean",
+      "source_sha256": "a95e5fcfebdce51b0c11f619bcb96fb1df9a2dd7cb2e0cecbe7743e0f56eaf6d",
+      "audit": "formal/check_PairCover_axioms.lean",
+      "audit_sha256": "b8a22b583165476d51506cfa309ae0f21bd9396bb0957e5ced95622669538c4f",
+      "theorem_count": 3,
+      "axioms": {
+        "Joint.three_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.sixteen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.sixteen_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.three_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.sixteen_count' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.three_cover (t : Nat) : Joint.Cover (Joint.good (Joint.zeroRows (t + 1))) (2 * (t + 1))\nJoint.sixteen : Joint.Cover (Joint.good (Joint.zeroRows 8)) 16\nJoint.sixteen_count {is : List (Joint.Grid (Fin 3) 8)} (cov : Joint.Covers is) :\n  Joint.Tally is (Joint.good (Joint.zeroRows 8)) 16 766\n",
+      "audit_stderr": "",
+      "scope": "Upper bound by pairing the remaining isolated witnesses."
+    },
+    {
+      "source": "formal/LeafGeometry.lean",
+      "source_sha256": "aeebf2ec6b3b546d05aa5a53553d4d781872f2078e450121df2922f6f06bd1e8",
+      "audit": "formal/check_LeafGeometry_axioms.lean",
+      "audit_sha256": "a381614b30d3589d02afb1b34b8f358f5cb497e084596c9518526480407ee135",
+      "theorem_count": 5,
+      "axioms": {
+        "Joint.support_one": [],
+        "Joint.unique_block": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.off_block_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.same_block_from_four": [
+          "Quot.sound"
+        ],
+        "Joint.leaf_shape": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.support_one' does not depend on any axioms\n'Joint.unique_block' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.off_block_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.same_block_from_four' depends on axioms: [Quot.sound]\n'Joint.leaf_shape' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.support_one {t : Nat} {x : Joint.Vec (Joint.Grid (Fin 3) t)} (h : Joint.good (Joint.zeroRows t) x)\n  (i : Joint.Grid (Fin 3) t) (hi : x i = true) : Joint.block Prod.fst i.fst x\nJoint.unique_block {t : Nat} {x : Joint.Vec (Joint.Grid (Fin 3) t)} (h : Joint.good (Joint.zeroRows t) x)\n  (nz : x \u2260 Joint.zero (Joint.Grid (Fin 3) t)) :\n  \u2203 a, Joint.block Prod.fst a x \u2227 \u2200 (b : Fin 3), Joint.block Prod.fst b x \u2192 b = a\nJoint.off_block_witness {t : Nat} {V : Joint.Vec (Joint.Grid (Fin 3) t) \u2192 Prop}\n  (h : \u00ac\u2203 a, Joint.Sub V (Joint.block Prod.fst a)) (a : Fin 3) : \u2203 x, V x \u2227 \u2203 i, i.fst \u2260 a \u2227 x i = true\nJoint.same_block_from_four {t : Nat} {x y z : Joint.Vec (Joint.Grid (Fin 3) t)} {i j : Joint.Grid (Fin 3) t}\n  (diff : i.fst \u2260 j.fst) (hx : Joint.block Prod.fst i.fst x) (hy : Joint.block Prod.fst j.fst y)\n  (hz : Joint.block Prod.fst i.fst z) (ht : Joint.block Prod.fst j.fst (Joint.add (Joint.add x y) z)) : z = x\nJoint.leaf_shape {t : Nat} {V : Joint.Vec (Joint.Grid (Fin 3) t) \u2192 Prop} (f : Joint.Flat V)\n  (s : Joint.Sub V (Joint.good (Joint.zeroRows t))) :\n  (\u2203 a, Joint.Sub V (Joint.block Prod.fst a)) \u2228\n    \u2203 x y,\n      x \u2260 y \u2227\n        x \u2260 Joint.zero (Joint.Grid (Fin 3) t) \u2227\n          y \u2260 Joint.zero (Joint.Grid (Fin 3) t) \u2227 \u2200 (z : Joint.Vec (Joint.Grid (Fin 3) t)), V z \u2194 z = x \u2228 z = y\n",
+      "audit_stderr": "",
+      "scope": "An affine piece in the three-block union lies in one block or has two points."
+    },
+    {
+      "source": "formal/BitPrice.lean",
+      "source_sha256": "629cb5afb8285656f74150b3199105f26a40345968466164736481c43e87bbc1",
+      "audit": "formal/check_BitPrice_axioms.lean",
+      "audit_sha256": "bad9c051f34d377fb072cf8cef5ab68c1856623c0884d65c8ab2c850d336c963",
+      "theorem_count": 8,
+      "axioms": {
+        "Joint.ones_step": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.ones_carry": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.ones_add_power": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.bit_price_add_power": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.ones_full": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.full_price": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.bit_price_pieces": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.bit_price_lower": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.ones_step' depends on axioms: [propext, Quot.sound]\n'Joint.ones_carry' depends on axioms: [propext, Quot.sound]\n'Joint.ones_add_power' depends on axioms: [propext, Quot.sound]\n'Joint.bit_price_add_power' depends on axioms: [propext, Quot.sound]\n'Joint.ones_full' depends on axioms: [propext, Quot.sound]\n'Joint.full_price' depends on axioms: [propext, Quot.sound]\n'Joint.bit_price_pieces' depends on axioms: [propext, Quot.sound]\n'Joint.bit_price_lower' depends on axioms: [propext, Quot.sound]\nJoint.ones_step (n : Nat) : Joint.onesCount n = n % 2 + Joint.onesCount (n / 2)\nJoint.ones_carry (n : Nat) : Joint.onesCount (n + 1) \u2264 Joint.onesCount n + 1\nJoint.ones_add_power (n e : Nat) : Joint.onesCount (n + 2 ^ e) \u2264 Joint.onesCount n + 1\nJoint.bit_price_add_power (n e : Nat) : Joint.bitPrice (n + 2 ^ e) \u2264 Joint.bitPrice n + if e = 0 then 1 else 2\nJoint.ones_full (t : Nat) : Joint.onesCount (2 ^ t - 1) = t\nJoint.full_price (t : Nat) : Joint.bitPrice (2 ^ (t + 1) - 1) = 2 * (t + 1) - 1\nJoint.bit_price_pieces (es : List Nat) :\n  Joint.bitPrice (List.map (fun e => 2 ^ e) es).sum \u2264 (List.map (fun e => if e = 0 then 1 else 2) es).sum\nJoint.bit_price_lower (es : List Nat) (t : Nat) (total : (List.map (fun e => 2 ^ e) es).sum = 2 ^ (t + 1) - 1) :\n  2 * (t + 1) - 1 \u2264 (List.map (fun e => if e = 0 then 1 else 2) es).sum\n",
+      "audit_stderr": "",
+      "scope": "Binary carries and the lower cost of covering a punctured block."
+    },
+    {
+      "source": "formal/PriceLower.lean",
+      "source_sha256": "8ca320c994e34edd7a300f893841cf2f8dd798e7be186b0a88d902aba5bf99a5",
+      "audit": "formal/check_PriceLower_axioms.lean",
+      "audit_sha256": "b934608e187ac5ca38b9c904a254d3fc02eca95ba392e66a7a9f2cf0a83ba444",
+      "theorem_count": 10,
+      "axioms": {
+        "Joint.Price.bill_join": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.Price.off_none": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.Price.pure_bill": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.Price.single_bill": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.Price.leaf_bill": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.Price.cover_price": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.Price.total_off": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.three_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.three_optimum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.sixteen_optimum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.Price.bill_join' depends on axioms: [propext, Quot.sound]\n'Joint.Price.off_none' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.Price.pure_bill' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.Price.single_bill' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.Price.leaf_bill' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.Price.cover_price' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.Price.total_off' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.three_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.three_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.sixteen_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.Price.bill_join {t d e cap : Nat} {P Q R : Joint.Price.Trio t \u2192 Prop} {b c : Fin 3} (l : Joint.Price.Bill P b c d)\n  (r : Joint.Price.Bill Q b c e) (disj : \u2200 (x : Joint.Price.Trio t), P x \u2192 Q x \u2192 False)\n  (un : \u2200 (x : Joint.Price.Trio t), R x \u2194 P x \u2228 Q x) (hd : d + e \u2264 cap) : Joint.Price.Bill R b c cap\nJoint.Price.off_none {t : Nat} {P : Joint.Price.Trio t \u2192 Prop} {a b : Fin 3}\n  (s : Joint.Sub P (Joint.good (Joint.zeroRows t))) (p : Joint.Sub P (Joint.block Prod.fst a)) (h : b \u2260 a) :\n  Joint.HasCount (Joint.Price.off P b) 0\nJoint.Price.pure_bill {t e cap : Nat} {P : Joint.Price.Trio t \u2192 Prop} {a b c : Fin 3}\n  (s : Joint.Sub P (Joint.good (Joint.zeroRows t))) (p : Joint.Sub P (Joint.block Prod.fst a))\n  (no : \u00acP (Joint.zero (Joint.Grid (Fin 3) t))) (hc : Joint.HasCount P (2 ^ e)) (bc : b \u2260 c)\n  (bd : (if e = 0 then 1 else 2) \u2264 cap) : Joint.Price.Bill P b c cap\nJoint.Price.single_bill {t : Nat} {b c : Fin 3} {x : Joint.Price.Trio t} (g : Joint.good (Joint.zeroRows t) x)\n  (nz : x \u2260 Joint.zero (Joint.Grid (Fin 3) t)) (bc : b \u2260 c) : Joint.Price.Bill (fun z => z = x) b c 1\nJoint.Price.leaf_bill {t : Nat} {P : Joint.Price.Trio t \u2192 Prop} {b c : Fin 3} (f : Joint.Flat P)\n  (s : Joint.Sub P (Joint.good (Joint.zeroRows t))) (no : \u00acP (Joint.zero (Joint.Grid (Fin 3) t))) (bc : b \u2260 c) :\n  Joint.Price.Bill P b c 2\nJoint.Price.cover_price {t k : Nat} {P : Joint.Price.Trio t \u2192 Prop} (cv : Joint.Cover P k)\n  (s : Joint.Sub P (Joint.good (Joint.zeroRows t))) :\n  (\u00acP (Joint.zero (Joint.Grid (Fin 3) t)) \u2192 \u2200 (b c : Fin 3), b \u2260 c \u2192 Joint.Price.Bill P b c (2 * k)) \u2227\n    (P (Joint.zero (Joint.Grid (Fin 3) t)) \u2192 \u2203 b c, b \u2260 c \u2227 Joint.Price.Bill P b c (2 * k - 2))\nJoint.Price.total_off {t : Nat} (a : Fin 3) :\n  Joint.HasCount (Joint.Price.off (Joint.good (Joint.zeroRows t)) a) (2 ^ t - 1)\nJoint.three_lower {t k : Nat} (cv : Joint.Cover (Joint.good (Joint.zeroRows (t + 1))) k) : 2 * (t + 1) \u2264 k\nJoint.three_optimum (t : Nat) :\n  Joint.Cover (Joint.good (Joint.zeroRows (t + 1))) (2 * (t + 1)) \u2227\n    \u2200 (k : Nat), Joint.Cover (Joint.good (Joint.zeroRows (t + 1))) k \u2192 2 * (t + 1) \u2264 k\nJoint.sixteen_optimum :\n  Joint.Cover (Joint.good (Joint.zeroRows 8)) 16 \u2227 \u2200 (k : Nat), Joint.Cover (Joint.good (Joint.zeroRows 8)) k \u2192 16 \u2264 k\n",
+      "audit_stderr": "",
+      "scope": "Exact minimum for disjoint affine partitions of three equal blocks."
+    },
+    {
+      "source": "formal/MixedDemo.lean",
+      "source_sha256": "7a32cb2523bfdaa75c49c4bac83c42fb8f18e97734a79a69d27d611b9b0bbc9a",
+      "audit": "formal/check_MixedDemo_axioms.lean",
+      "audit_sha256": "b30b7a68a8f0c1790d69e0af83b43589da0dc78fd02eeda3f0fff7cdb20f027f",
+      "theorem_count": 11,
+      "axioms": {
+        "Joint.cover_pullback": [],
+        "Joint.cover_frame": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.mix24_invol": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.mix24_affine": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.mixed_separation": [
+          "propext"
+        ],
+        "Joint.mixed_cover_iff": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.mixed_sixteen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.mixed_optimum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.mixed_766": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.mixed_tally": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.mixed_sensitivity": [
+          "propext"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.cover_pullback' does not depend on any axioms\n'Joint.cover_frame' depends on axioms: [propext, Quot.sound]\n'Joint.mix24_invol' depends on axioms: [propext, Quot.sound]\n'Joint.mix24_affine' depends on axioms: [propext, Quot.sound]\n'Joint.mixed_separation' depends on axioms: [propext]\n'Joint.mixed_cover_iff' depends on axioms: [propext, Quot.sound]\n'Joint.mixed_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.mixed_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.mixed_766' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.mixed_tally' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.mixed_sensitivity' depends on axioms: [propext]\nJoint.cover_pullback {I J : Type} (f : Joint.Vec I \u2192 Joint.Vec J) (hf : Joint.TernaryAffine f) {P : Joint.Vec J \u2192 Prop}\n  {k : Nat} (h : Joint.Cover P k) : Joint.Cover (fun x => P (f x)) k\nJoint.cover_frame {I J : Type} {P : Joint.Vec I \u2192 Prop} {Q : Joint.Vec J \u2192 Prop} {k : Nat}\n  (f : Joint.Vec I \u2192 Joint.Vec J) (g : Joint.Vec J \u2192 Joint.Vec I) (hf : Joint.TernaryAffine f)\n  (hg : Joint.TernaryAffine g) (fg : \u2200 (y : Joint.Vec J), f (g y) = y) (bind : \u2200 (x : Joint.Vec I), P x \u2194 Q (f x)) :\n  Joint.Cover P k \u2194 Joint.Cover Q k\nJoint.mix24_invol (x : Joint.Vec Joint.Bit24) : Joint.mix24 (Joint.mix24 x) = x\nJoint.mix24_affine : Joint.TernaryAffine Joint.mix24\nJoint.mixed_separation :\n  Joint.good (Joint.zeroRows 8) (Joint.zero (Joint.Grid (Fin 3) 8)) \u2227 \u00acJoint.mixed24 (Joint.zero Joint.Bit24)\nJoint.mixed_cover_iff {k : Nat} : Joint.Cover Joint.mixed24 k \u2194 Joint.Cover (Joint.good (Joint.zeroRows 8)) k\nJoint.mixed_sixteen : Joint.Cover Joint.mixed24 16\nJoint.mixed_optimum : Joint.Cover Joint.mixed24 16 \u2227 \u2200 (k : Nat), Joint.Cover Joint.mixed24 k \u2192 16 \u2264 k\nJoint.mixed_766 : Joint.HasCount Joint.mixed24 766\nJoint.mixed_tally {is : List Joint.Bit24} (cov : Joint.Covers is) : Joint.Tally is Joint.mixed24 16 766\nJoint.mixed_sensitivity (x : Joint.Vec Joint.Bit24) (i : Joint.Bit24) (a : Fin 3) (h : i.fst \u2260 a) :\n  Joint.mix24 (Joint.flipFirst x a) i = !Joint.mix24 x i\n",
+      "audit_stderr": "",
+      "scope": "Pullback, an affine shear, its sensitivity, and the exact optimum after mixing."
+    },
+    {
+      "source": "formal/Matching.lean",
+      "source_sha256": "f557825a23461ab08a0082dc3e3cbe937d91228724a1427de3b3cccd52890092",
+      "audit": "formal/check_Matching_axioms.lean",
+      "audit_sha256": "5a9fb615a11cbf50958af4fee1b893e400f182072493ed24532b47e3cd76ebc7",
+      "theorem_count": 8,
+      "axioms": {
+        "Joint.matching_kernel": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.matching_dimension": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.matching_defect": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.matching_covers": [
+          "propext"
+        ],
+        "Joint.matching_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.matched_pairs_count": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.matching_zero_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.count_8203": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.matching_kernel' depends on axioms: [propext, Quot.sound]\n'Joint.matching_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.matching_defect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.matching_covers' depends on axioms: [propext]\n'Joint.matching_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.matched_pairs_count' depends on axioms: [propext, Quot.sound]\n'Joint.matching_zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.count_8203' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.matching_kernel {n : Nat} (R : Joint.Rows fun i => i.fst) (i : Joint.Grid Bool n) :\n  Joint.kill (Joint.blind (Joint.matchingRows R) i) (Joint.missingMate i) = Joint.block Prod.fst i.fst\nJoint.matching_dimension {n : Nat} (R : Joint.Rows fun i => i.fst) {is : List (Joint.Grid Bool n)}\n  (cov : Joint.Covers is) (i : Joint.Grid Bool n) :\n  Joint.dim is (Joint.blind (Joint.matchingRows R) i) = Joint.dim is (Joint.block Prod.fst i.fst) + 1\nJoint.matching_defect {n : Nat} (R : Joint.Rows fun i => i.fst) {is : List (Joint.Grid Bool n)}\n  (cov : Joint.Covers is) : Joint.DefectAtMost is (Joint.matchingRows R) 0\nJoint.matching_covers (n : Nat) : Joint.Covers (Joint.matchingList n)\nJoint.matching_count {n : Nat} (R : Joint.Rows fun i => i.fst) {P : Joint.Vec (Joint.Grid Bool n) \u2192 Prop}\n  (flat : Joint.Flat P) :\n  \u2203 t k m,\n    Joint.Run (Joint.matchingList n) (Joint.matchingRows R) 0 P t \u2227\n      k \u2264 (2 * n) ^ 3 + 1 \u2227\n        Joint.Tally (Joint.matchingList n) (Joint.meet P (Joint.valid (Joint.matchingRows R))) k m \u2227\n          Joint.HasCount (Joint.meet P (Joint.valid (Joint.matchingRows R))) m \u2227\n            (0 < m \u2194 \u2203 x, P x \u2227 Joint.valid (Joint.matchingRows R) x)\nJoint.matched_pairs_count (n : Nat) : Joint.HasCount (fun x => \u2203 j, Joint.matchedPair j = x) n\nJoint.matching_zero_count (n : Nat) :\n  Joint.HasCount (Joint.valid (Joint.matchingRows (Joint.gridRows Bool n))) (1 + 2 * (2 ^ n - 1) + n)\nJoint.count_8203 : Joint.HasCount (Joint.valid (Joint.matchingRows (Joint.gridRows Bool 12))) 8203\n",
+      "audit_stderr": "",
+      "scope": "Deleting a perfect matching costs one blind dimension and gives 8203 at size 12."
+    },
+    {
+      "source": "formal/PairBarrier.lean",
+      "source_sha256": "6ccc98bd321e00fbb677405e74830476070ba0f4fab4944a5a44556a948621d8",
+      "audit": "formal/check_PairBarrier_axioms.lean",
+      "audit_sha256": "433662393b1796736fb4798c4eccd3f84cc2b14470936cfef0d8a11d0ad857de",
+      "theorem_count": 9,
+      "axioms": {
+        "Joint.pair_sum": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.active_pair_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.cartesian_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.pair_obstruction": [
+          "propext"
+        ],
+        "Joint.pair_leaf": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.pair_cover_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.pair_barrier": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.hasCount_union_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.pair_overlap_barrier": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.pair_sum' depends on axioms: [propext, Quot.sound]\n'Joint.active_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.cartesian_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.pair_obstruction' depends on axioms: [propext]\n'Joint.pair_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.pair_cover_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.pair_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.hasCount_union_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.pair_overlap_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.pair_sum {I : Type} {P : Joint.Vec (I \u00d7 Bool) \u2192 Prop} {i : I} {p q r : Nat} (ok : Joint.Sub P Joint.PairOK)\n  (h\u2081 : Joint.HasCount (Joint.pairSlice P i true false) p) (h\u2082 : Joint.HasCount (Joint.pairSlice P i false true) q)\n  (h\u2083 : Joint.HasCount (Joint.pairSlice P i true true) r) : Joint.HasCount P (p + q + r)\nJoint.active_pair_count {I : Type} (js : List I) (nd : js.Nodup) : Joint.HasCount (Joint.activePairs js) (3 ^ js.length)\nJoint.cartesian_count {I : Type} {is : List I} (cov : Joint.Covers is) (nd : is.Nodup) :\n  Joint.HasCount Joint.PairOK (3 ^ is.length)\nJoint.pair_obstruction {I : Type} {P : Joint.Vec (I \u00d7 Bool) \u2192 Prop} (hp : Joint.Flat P) (ok : Joint.Sub P Joint.PairOK)\n  (i : I) :\n  \u00ac((\u2203 x, Joint.pairSlice P i true false x) \u2227\n      (\u2203 y, Joint.pairSlice P i false true y) \u2227 \u2203 z, Joint.pairSlice P i true true z)\nJoint.pair_leaf {I : Type} {P : Joint.Vec (I \u00d7 Bool) \u2192 Prop} (is : List I) (hp : Joint.Flat P)\n  (ok : Joint.Sub P Joint.PairOK)\n  (fixed : \u2200 (x y : Joint.Vec (I \u00d7 Bool)), P x \u2192 P y \u2192 \u2200 (j : I), \u00acj \u2208 is \u2192 \u2200 (b : Bool), x (j, b) = y (j, b)) :\n  \u2203 n, Joint.HasCount P n \u2227 n \u2264 2 ^ is.length\nJoint.pair_cover_upper {I : Type} {P : Joint.Vec (I \u00d7 Bool) \u2192 Prop} {is : List I} {k : Nat} (cov : Joint.Covers is)\n  (c : Joint.Cover P k) (ok : Joint.Sub P Joint.PairOK) : \u2203 n, Joint.HasCount P n \u2227 n \u2264 k * 2 ^ is.length\nJoint.pair_barrier {I : Type} {is : List I} {k : Nat} (cov : Joint.Covers is) (nd : is.Nodup)\n  (c : Joint.Cover Joint.PairOK k) : 3 ^ is.length \u2264 k * 2 ^ is.length\nJoint.hasCount_union_le {I : Type} {P Q : Joint.Vec I \u2192 Prop} {m n : Nat} (h : Joint.HasCount P m)\n  (k : Joint.HasCount Q n) : \u2203 a, Joint.HasCount (fun x => P x \u2228 Q x) a \u2227 a \u2264 m + n\nJoint.pair_overlap_barrier {I : Type} {is : List I} (cov : Joint.Covers is) (nd : is.Nodup)\n  (leaves : List (Joint.Vec (I \u00d7 Bool) \u2192 Prop)) (flat : \u2200 (P : Joint.Vec (I \u00d7 Bool) \u2192 Prop), P \u2208 leaves \u2192 Joint.Flat P)\n  (exactly : \u2200 (x : Joint.Vec (I \u00d7 Bool)), Joint.PairOK x \u2194 \u2203 P, P \u2208 leaves \u2227 P x) :\n  3 ^ is.length \u2264 leaves.length * 2 ^ is.length\n",
+      "audit_stderr": "",
+      "scope": "Independent clauses force many affine pieces, even with overlap."
+    },
+    {
+      "source": "formal/Product.lean",
+      "source_sha256": "ded1dcf974859a2979205914aaccebe04a6e36b8a071ffed91a15c3746f78ef2",
+      "audit": "formal/check_Product_axioms.lean",
+      "audit_sha256": "ea147261fc5eca519dfd722f119768448c0353c4bd0546c137de3815b29c582f",
+      "theorem_count": 10,
+      "axioms": {
+        "Joint.zipBits_eta": [
+          "Quot.sound"
+        ],
+        "Joint.hasCount_product": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.product_positive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.independent_hull": [
+          "Quot.sound"
+        ],
+        "Joint.exchange_iff_product": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.count_subset": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.product_sharp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.xorShear_involutive": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.xor_product": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Joint.diagonal_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.zipBits_eta' depends on axioms: [Quot.sound]\n'Joint.hasCount_product' depends on axioms: [propext, Quot.sound]\n'Joint.product_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.independent_hull' depends on axioms: [Quot.sound]\n'Joint.exchange_iff_product' depends on axioms: [propext, Quot.sound]\n'Joint.count_subset' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.product_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.xorShear_involutive' depends on axioms: [propext, Quot.sound]\n'Joint.xor_product' depends on axioms: [propext, Quot.sound]\n'Joint.diagonal_count' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.zipBits_eta {I J : Type} (z : Joint.Vec (I \u2295 J)) : Joint.zipBits (Joint.bitLeft z) (Joint.bitRight z) = z\nJoint.hasCount_product {I J : Type} {P : Joint.Vec I \u2192 Prop} {Q : Joint.Vec J \u2192 Prop} {m n : Nat}\n  (p : Joint.HasCount P m) (q : Joint.HasCount Q n) : Joint.HasCount (Joint.independent P Q) (m * n)\nJoint.product_positive {I J : Type} {P : Joint.Vec I \u2192 Prop} {Q : Joint.Vec J \u2192 Prop} {m n : Nat}\n  (p : Joint.HasCount P m) (q : Joint.HasCount Q n) : 0 < m * n \u2194 (\u2203 x, P x) \u2227 \u2203 y, Q y\nJoint.independent_hull {I J : Type} (R : Joint.Vec (I \u2295 J) \u2192 Prop) :\n  Joint.Sub R (Joint.independent (Joint.firstProjection R) (Joint.secondProjection R))\nJoint.exchange_iff_product {I J : Type} (R : Joint.Vec (I \u2295 J) \u2192 Prop) :\n  Joint.ExchangeClosed R \u2194 R = Joint.independent (Joint.firstProjection R) (Joint.secondProjection R)\nJoint.count_subset {I : Type} {m n : Nat} {A B : Joint.Vec I \u2192 Prop} (a : Joint.HasCount A m) (b : Joint.HasCount B n)\n  (sub : Joint.Sub A B) : m \u2264 n\nJoint.product_sharp {I J : Type} {m n : Nat} (R : Joint.Vec (I \u2295 J) \u2192 Prop) {k : Nat} (r : Joint.HasCount R k)\n  (p : Joint.HasCount (Joint.firstProjection R) m) (q : Joint.HasCount (Joint.secondProjection R) n) :\n  k \u2264 m * n \u2227 (k = m * n \u2194 Joint.ExchangeClosed R)\nJoint.xorShear_involutive {I J : Type} (f : Joint.Vec I \u2192 Joint.Vec J) (z : Joint.Vec (I \u2295 J)) :\n  Joint.xorShear f (Joint.xorShear f z) = z\nJoint.xor_product {I J : Type} {P : Joint.Vec I \u2192 Prop} {Q : Joint.Vec J \u2192 Prop} {m n : Nat}\n  (f : Joint.Vec I \u2192 Joint.Vec J) (p : Joint.HasCount P m) (q : Joint.HasCount Q n) :\n  Joint.HasCount (fun z => P (Joint.bitLeft z) \u2227 Q (Joint.add (f (Joint.bitLeft z)) (Joint.bitRight z))) (m * n)\nJoint.diagonal_count {I : Type} {P : Joint.Vec I \u2192 Prop} {m : Nat} (p : Joint.HasCount P m) :\n  Joint.HasCount (Joint.diagonalPair P) m \u2227\n    Joint.firstProjection (Joint.diagonalPair P) = P \u2227\n      Joint.secondProjection (Joint.diagonalPair P) = P \u2227 (Joint.ExchangeClosed (Joint.diagonalPair P) \u2194 m \u2264 1)\n",
+      "audit_stderr": "",
+      "scope": "Product counts, necessity of exchange closure, diagonal loss and triangular XOR."
+    },
+    {
+      "source": "formal/NoTrap.lean",
+      "source_sha256": "dfe0c87e5e123c907aec44d446f513842e5de166f290ca7c319331f620f0dbb2",
+      "audit": "formal/check_NoTrap_axioms.lean",
+      "audit_sha256": "7ac969758d5633c56b9d3874846b597989d254b0d758528243bb7d360e184588",
+      "theorem_count": 3,
+      "axioms": {
+        "Joint.finite_horizon": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.no_infinite_trap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.polynomial_budget": [
+          "propext"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.finite_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.no_infinite_trap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.polynomial_budget' depends on axioms: [propext]\nJoint.finite_horizon {I B J : Type} [Nonempty B] {g : I \u2192 B} {is : List I} {h : Nat} {P : Joint.Vec I \u2192 Prop}\n  (R : Joint.GeneralRows g J) (ci : Joint.Covers is) (bud : Joint.DefectAtMost is R h) (flat : Joint.Flat P) :\n  FiniteDecision.Win (Joint.ready is g h) (Joint.branch R) (is.length ^ 3) P\nJoint.no_infinite_trap {I B J : Type} [Nonempty B] {g : I \u2192 B} {is : List I} {h : Nat} {P : Joint.Vec I \u2192 Prop}\n  (R : Joint.GeneralRows g J) (ci : Joint.Covers is) (bud : Joint.DefectAtMost is R h) (flat : Joint.Flat P) :\n  \u00ac\u2203 T, T P \u2227 \u2200 (S : Joint.Vec I \u2192 Prop), T S \u2192 FiniteDecision.Phi (Joint.ready is g h) (Joint.branch R) T S\nJoint.polynomial_budget {h m c k : Nat} (bound : k \u2264 (m ^ 3 + 1) * 2 ^ (2 * h)) (scale : 2 ^ h \u2264 (m + 1) ^ c) :\n  k \u2264 (m ^ 3 + 1) * (m + 1) ^ (c * 2)\n",
+      "audit_stderr": "",
+      "scope": "Finite resolution horizon, absence of invariant traps and logarithmic defect regime."
+    },
+    {
+      "source": "formal/SI17Audit.lean",
+      "source_sha256": "642d8f5f384dead12a097dab764c1764c1ebd0d7f7862653f14f8f4c1673c0f9",
+      "audit": "formal/check_SI17Audit_axioms.lean",
+      "audit_sha256": "f1ec6981059ffe98403422f748274f1d0e17beb7061561a7ee908327764a1f32",
+      "theorem_count": 2,
+      "axioms": {
+        "Joint.count_or_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Joint.demo_optimal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'Joint.count_or_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Joint.demo_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]\nJoint.count_or_obstruction {I K B : Type} [DecidableEq I] [DecidableEq K] [DecidableEq B] [Nonempty B] {g : I \u2192 B}\n  {is : List I} {ks : List K} {P : Joint.Vec I \u2192 Prop} (ci : Joint.Covers is) (ck : Joint.Covers ks)\n  (Q : K \u2192 Joint.CrossPoly g) (flat : Joint.Flat P) :\n  (Joint.completeTest is ks Q = true \u2227\n      \u2203 k n,\n        k \u2264 is.length ^ 3 + 1 \u2227\n          Joint.Tally is (Joint.meet P (Joint.crossSystem Q)) k n \u2227\n            Joint.HasCount (Joint.meet P (Joint.crossSystem Q)) n \u2227\n              (n = 0 \u2194 \u00ac\u2203 x, P x \u2227 Joint.crossSystem Q x) \u2227 (0 < n \u2194 \u2203 x, P x \u2227 Joint.crossSystem Q x)) \u2228\n    Joint.completeTest is ks Q = false \u2227\n      \u2203 i j,\n        g i \u2260 g j \u2227\n          \u2203 ds,\n            ds.length \u2264 is.length ^ 2 \u2227\n              (\u2200 (k : K), Joint.Acquire.test ds (Joint.table Q k) = false) \u2227\n                Joint.Acquire.test ds (Joint.polar (Joint.target i [j])) = true \u2227\n                  \u00ac\u2203 w, Joint.AffBit (Joint.remainder Q i [j] w)\nJoint.demo_optimal {js : List Joint.Bit24} (cj : Joint.Covers js) :\n  Joint.Tally js Joint.mixed24 16 766 \u2227 \u2200 (k n : Nat), Joint.Tally js Joint.mixed24 k n \u2192 16 \u2264 k \u2227 n = 766\n",
+      "audit_stderr": "",
+      "scope": "Aggregate theorem on frame recognition, counting or obstruction, and mixed optimum."
     }
   ],
   "core_workbench_rebuilt": false,

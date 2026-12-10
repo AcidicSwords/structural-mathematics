@@ -1,5 +1,9 @@
 # Project handoff
 
+## December 2026 — verified structured counting
+
+[SI.20–23](../math/VERIFIED_STRUCTURED_COUNTING.md) connects arbitrary quadratic families to finite sufficient rows and proves the Boolean counting tree in a supplied frame. The [aggregate theorem](../applications/sufficient_interfaces/formal/SI17Audit.lean) includes an executable recognition dichotomy and the exact 16-piece mixed example. The auxiliary replay covers 324 declarations in 50 modules and 27 suites. Next obligations include acquiring the frame, implementing the tree with a verified machine cost, and recognizing product structure before partition growth. The protected core remains separate.
+
 ## 9 December 2026 — finite observations and limits
 
 [SI.13–19](../math/FINITE_OBSERVATIONS_AND_LIMITS.md) adds exact finite decision, arithmetic and escape criteria, a hidden quadratic counting algorithm, and a strong-coupling Wilson lattice transfer bound. The [application guide](../applications/sufficient_interfaces/README.md) distinguishes the written arguments from the 87 audited Lean declarations and 27 checked suites. The main counting question is whether one can acquire frames with small conditional deficiency or certified independent products before paying for large branches. Exact recovery in SI.17 assumes equality of the complete cross polar span. The missing-relation result accepts a supplied, verified frame.

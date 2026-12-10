@@ -28,7 +28,7 @@ SCRIPTS = [
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--lean-bin', help='Also freshly compile the thirteen Std-only modules with this Lean 4.19.0 executable.')
+    parser.add_argument('--lean-bin', help='Also freshly compile all Std-only modules with this Lean 4.19.0 executable.')
     parser.add_argument('--source-repo', type=Path, default=ROOT.parents[1],
                         help='Checkout with the pinned competition commit available locally.')
     args = parser.parse_args()

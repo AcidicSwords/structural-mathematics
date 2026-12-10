@@ -1,6 +1,6 @@
 {
-  "schema": 3,
-  "date": "2026-12-09",
+  "schema": 4,
+  "date": "2026-12-10",
   "timezone": "America/Resolute",
   "base_main": "232ff5d8a8a52066a463f5a96506d974e49406d3",
   "topic": "research/sufficient-interface-connective",
@@ -23,13 +23,17 @@
     "SI.16",
     "SI.17",
     "SI.18",
-    "SI.19"
+    "SI.19",
+    "SI.20",
+    "SI.21",
+    "SI.22",
+    "SI.23"
   ],
   "fresh_verification": {
     "application_suites": 27,
-    "auxiliary_lean_theorems": 87,
-    "new_auxiliary_lean_theorems": 29,
-    "retained_auxiliary_lean_theorems": 58,
+    "auxiliary_lean_theorems": 324,
+    "new_auxiliary_lean_theorems": 237,
+    "retained_auxiliary_lean_theorems": 87,
     "core_lean_rebuilt": false,
     "original_manifest_files": 166,
     "original_manifest_verified": true,
@@ -41,21 +45,25 @@
     "new_paired_block_cases": 52,
     "new_paired_prime_power_cases": 18,
     "new_finite_field_cases": 5,
-    "records_total": 114,
+    "records_total": 118,
     "cubic_threshold_checks": 94,
     "gauge_vertex_checks": 7,
     "strict_record_box_sources": 2016,
     "active_local_blocks": 48,
     "active_tape_assignments": 970496,
     "arbitrary_tail_small_checks": 592,
-    "missing_relation_small_checks": 96
+    "missing_relation_small_checks": 96,
+    "auxiliary_lean_modules": 50
   },
   "boundaries": [
     "No general polynomial acquisition of low-defect frames",
     "No arbitrary-input factoring guarantee",
     "Strong bare lattice coupling only",
     "No universal Collatz decision",
-    "Local optima do not certify a whole portfolio"
+    "Local optima do not certify a whole portfolio",
+    "Verified row recognition requires supplied block coordinates",
+    "No verified machine-running-time analysis of the counting tree",
+    "An infinite row family need not reveal a finite generating list after a uniform prefix"
   ],
   "files": [
     {
@@ -65,8 +73,8 @@
     },
     {
       "file": "applications/sufficient_interfaces/README.md",
-      "bytes": 9464,
-      "sha256": "e38089a0e89f08177061ab1fed44ffbe114ac821802566707865478733b7a355"
+      "bytes": 11365,
+      "sha256": "a05ce4893a1c6d6858b1ed2251ecf3a36ea564b7f742510e4c0afce0ae062ef7"
     },
     {
       "file": "applications/sufficient_interfaces/adaptive.py",
@@ -139,6 +147,11 @@
       "sha256": "91c08c4f180a6ae2a0bb853a797d1836e9485eba67d5ada8e0cf8c030a2e190d"
     },
     {
+      "file": "applications/sufficient_interfaces/evidence/counting_index.json",
+      "bytes": 166069,
+      "sha256": "448992d1be515dbab472764653c65af29697fe5a8ca330465e3aa48c23f4de94"
+    },
+    {
       "file": "applications/sufficient_interfaces/evidence/cubic_checks.json",
       "bytes": 2657,
       "sha256": "b9b8107f56ac1a5a9fe0ae89a9bf672b05e95c6e319dcd35e092fb7ddd546432"
@@ -155,8 +168,8 @@
     },
     {
       "file": "applications/sufficient_interfaces/evidence/lean_receipt.json",
-      "bytes": 49022,
-      "sha256": "2eb7f21cf9bd4276d63997a9a43fab97dd7df27b1e08904314923c4948188428"
+      "bytes": 161125,
+      "sha256": "65ba6ce04f48c54abed1cbe3f46e9200e6afcb131db23ac3a7ecd17e1b9723af"
     },
     {
       "file": "applications/sufficient_interfaces/evidence/paired_returns_checks.json",
@@ -186,7 +199,7 @@
     {
       "file": "applications/sufficient_interfaces/evidence/replay.json",
       "bytes": 30402,
-      "sha256": "27ec9e99ae9d59e060c8a0837346000400f9e954e0840ae88a8e02180db74b51"
+      "sha256": "f5385db99e137396511461c0c439540c38450b21ac3b8186c8eebfc8c33fea42"
     },
     {
       "file": "applications/sufficient_interfaces/evidence/two_loops.json",
@@ -204,9 +217,49 @@
       "sha256": "03288143bea721b79d2a44da7d9418edbac469608fe6b842e388421f3966830a"
     },
     {
+      "file": "applications/sufficient_interfaces/formal/AcqDemo.lean",
+      "bytes": 3594,
+      "sha256": "12b379f65731ead7375ab94da1fa8a34159cc6198de758fe55d4cac231ca973b"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/Acquire.lean",
+      "bytes": 4850,
+      "sha256": "bc3e9b92a7473695d0e98f44b2a8e4efc0059485821e2ac55cdcdb9fcab99412"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/AffineCount.lean",
+      "bytes": 6914,
+      "sha256": "b0e6d927f4231d64f923de19b762181bac04421aabd8cd38fe4dc92bd95a30c7"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/BinaryRank.lean",
+      "bytes": 7596,
+      "sha256": "dd3d2b9779a51327785ccf336fa495b899c9b0377b102d57bb8370de596cbf8d"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/BitPrice.lean",
+      "bytes": 3025,
+      "sha256": "629cb5afb8285656f74150b3199105f26a40345968466164736481c43e87bbc1"
+    },
+    {
       "file": "applications/sufficient_interfaces/formal/CertifiedRecurrence.lean",
       "bytes": 5015,
       "sha256": "1bb81e1907a87437356a03ee9d93d8466a3e66eb94000542c0cc1a5b564d3875"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/Cover.lean",
+      "bytes": 552,
+      "sha256": "a94fd944e070bd1a81ee4e4986b9bf43229fe4b082de5a89210598f461fd010f"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/CrossRows.lean",
+      "bytes": 4197,
+      "sha256": "fa939098268c2f2b4c5ede34d40cd525ee8f48f61ee6934f7ed5bec7d1e70753"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/CrossSums.lean",
+      "bytes": 4754,
+      "sha256": "63762a297bfe4e2e6ddbbd7ffcdd6cf39a7591e14de59b54a24e53b1d98c18d8"
     },
     {
       "file": "applications/sufficient_interfaces/formal/Debit.lean",
@@ -214,14 +267,84 @@
       "sha256": "23ac23d4b0568ce92741d7173e8f5beac24e3ee9214dbdbde26d1cb18bee3dea"
     },
     {
+      "file": "applications/sufficient_interfaces/formal/Discover.lean",
+      "bytes": 4503,
+      "sha256": "abbac2851cc54ac40ce54b3755909bbabc5d5133f25aab5affa71403cf319fc1"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/DualSize.lean",
+      "bytes": 2401,
+      "sha256": "4d320377818e4534bbf2747c0b45a82250a3e122f9938451a8b770ecd5ab7385"
+    },
+    {
       "file": "applications/sufficient_interfaces/formal/FiniteDecision.lean",
       "bytes": 3382,
       "sha256": "89137571a1d955094bf283e31342b020b0e060a36619bed0efe531af2a7d6a00"
     },
     {
+      "file": "applications/sufficient_interfaces/formal/FromSource.lean",
+      "bytes": 3625,
+      "sha256": "8d5600e4d24cb57df8c741f2d1556c58408fdc28e19e04a52365dbcb216fb9ba"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/InfiniteRows.lean",
+      "bytes": 5425,
+      "sha256": "2df08c687bfe38d4c56c81a681062386a35d770fdafae9fe36d5e5271d1a469e"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/JointBound.lean",
+      "bytes": 5251,
+      "sha256": "dd687a825713037c7d5ba8ac601a9f1c8c50b5c31579366112074d7fdb51712e"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/LeafGeometry.lean",
+      "bytes": 3486,
+      "sha256": "aeebf2ec6b3b546d05aa5a53553d4d781872f2078e450121df2922f6f06bd1e8"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/Matching.lean",
+      "bytes": 6087,
+      "sha256": "f557825a23461ab08a0082dc3e3cbe937d91228724a1427de3b3cccd52890092"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/MixedDemo.lean",
+      "bytes": 4955,
+      "sha256": "7a32cb2523bfdaa75c49c4bac83c42fb8f18e97734a79a69d27d611b9b0bbc9a"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/NoTrap.lean",
+      "bytes": 1757,
+      "sha256": "dfe0c87e5e123c907aec44d446f513842e5de166f290ca7c319331f620f0dbb2"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/PairBarrier.lean",
+      "bytes": 10053,
+      "sha256": "6ccc98bd321e00fbb677405e74830476070ba0f4fab4944a5a44556a948621d8"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/PairCover.lean",
+      "bytes": 8024,
+      "sha256": "a95e5fcfebdce51b0c11f619bcb96fb1df9a2dd7cb2e0cecbe7743e0f56eaf6d"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/PartialRows.lean",
+      "bytes": 5330,
+      "sha256": "7e5cad83ff226527bc1fd5a8b5108b7d3a89148054f73100b7645c59edae0b44"
+    },
+    {
       "file": "applications/sufficient_interfaces/formal/PhaseSum.lean",
       "bytes": 2553,
       "sha256": "c8d18a5b53706b1c2de3a6e14b19636bb07dfd84f70692a4cd7e7c4b471a147d"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/Plan.lean",
+      "bytes": 5317,
+      "sha256": "2c8a9d7029c7ede06eff14aafc8f9b71cc0fd341f4d23ed1047653432833587b"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/Polar.lean",
+      "bytes": 2657,
+      "sha256": "097c79303e1e48468fbc55e2f1a05dd208effd0720692305502a3422880e6bba"
     },
     {
       "file": "applications/sufficient_interfaces/formal/PortFlow.lean",
@@ -234,9 +357,29 @@
       "sha256": "4d51b05a8d53891a948fc8ddcbf1c51917f0d37559741de97dab940046309001"
     },
     {
+      "file": "applications/sufficient_interfaces/formal/PriceLower.lean",
+      "bytes": 6494,
+      "sha256": "8ca320c994e34edd7a300f893841cf2f8dd798e7be186b0a88d902aba5bf99a5"
+    },
+    {
       "file": "applications/sufficient_interfaces/formal/PricedReceiver.lean",
       "bytes": 3515,
       "sha256": "a7892127aa0140a8966d2b6fb1060ae470e870b5df69beffde07e9e2559f3b37"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/ProbeRows.lean",
+      "bytes": 6804,
+      "sha256": "630171d89d073a50bd95df805b86ef12a3568b4e115e491ebd72976d60177ec4"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/ProbeTests.lean",
+      "bytes": 3078,
+      "sha256": "358d417b8b26c338f65c1a3fd6dd8518735a4f137415d0aef5c4d9e73c121770"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/Product.lean",
+      "bytes": 7046,
+      "sha256": "ded1dcf974859a2979205914aaccebe04a6e36b8a071ffed91a15c3746f78ef2"
     },
     {
       "file": "applications/sufficient_interfaces/formal/RecordGate.lean",
@@ -249,9 +392,59 @@
       "sha256": "ab621324f63704feeeac46574d68956153d61e032de9d1551b78e946eeef14f0"
     },
     {
+      "file": "applications/sufficient_interfaces/formal/SI17.lean",
+      "bytes": 4116,
+      "sha256": "1526f4e510b8d4cccf5a2ada90e760d6d05e1778b461d7526ab8eaa5a3897f48"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/SI17Audit.lean",
+      "bytes": 1567,
+      "sha256": "642d8f5f384dead12a097dab764c1764c1ebd0d7f7862653f14f8f4c1673c0f9"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/Slicing.lean",
+      "bytes": 4575,
+      "sha256": "f73d312f182ead0cb168faaba26ad1c7737432cfd1e19035389afb841d82fa11"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/SmallWords.lean",
+      "bytes": 3457,
+      "sha256": "53a325533d50d7becebe17dafb4ec3078529703bf32b1cdac2da0b9693b7a558"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/Space.lean",
+      "bytes": 2236,
+      "sha256": "b0896c98d81e11c3068837e43cf94d6a8c2ca4fe96f9b8dc50f88648945d5139"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/Tally.lean",
+      "bytes": 3647,
+      "sha256": "df615eff261d78c9b230226f60ad16bc9394d6d15965271142a004fd96b36190"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/TallyTests.lean",
+      "bytes": 3718,
+      "sha256": "36b5294cec81e935b8e9b12a6927633d859b2c9b23353841b8b7ed918a016160"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/ThinRows.lean",
+      "bytes": 3068,
+      "sha256": "42f23e3bb462aca90dca5fe3000d4aaeb397b90ad5f0a831d5a7e2b27b0d134b"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/ThreeBlocks.lean",
+      "bytes": 8671,
+      "sha256": "1432a9621b4c856eaf0e48d07819ec9850af875238714c7186dfc68a439ddb97"
+    },
+    {
       "file": "applications/sufficient_interfaces/formal/Verifier.lean",
       "bytes": 1868,
       "sha256": "78fccceabcda0e1a1be2657ed9e73892d29d8ce9434b2c8e57b676c3334b6a08"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/Width.lean",
+      "bytes": 3645,
+      "sha256": "01eb0e1dba01df179ad981ccc1a2f59fc4360b32684040e3b1d443b4e6c3ebd8"
     },
     {
       "file": "applications/sufficient_interfaces/formal/WilsonRows.lean",
@@ -259,9 +452,64 @@
       "sha256": "f30a394a0199f8c73a4f6dc47ceb95e1c63b38d0e0ed105554b158bb643751ea"
     },
     {
+      "file": "applications/sufficient_interfaces/formal/Windows.lean",
+      "bytes": 2409,
+      "sha256": "5b104d9352c166b0f239520e6a1f93977dd51f961a336d9cbe9f97ff107c866c"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_AcqDemo_axioms.lean",
+      "bytes": 580,
+      "sha256": "79484437f25fbc00b63c305fb6b66dae6bf6149657ef6e1e1989b88ce6c34c0c"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Acquire_axioms.lean",
+      "bytes": 205,
+      "sha256": "416aab98d0253523b953f4d4fa6315a313a1ee11f7029525c3486c22200af0ad"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_AffineCount_axioms.lean",
+      "bytes": 375,
+      "sha256": "d1965159a614a82b2e95e80f5b4aa1ea5883b518913be5a76fb5028ebe84dc94"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_BinaryRank_axioms.lean",
+      "bytes": 126,
+      "sha256": "f470395232419050c7e3fd7743df7233938633008525c959171f711e6ae0a3cb"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_BitPrice_axioms.lean",
+      "bytes": 287,
+      "sha256": "bad9c051f34d377fb072cf8cef5ab68c1856623c0884d65c8ab2c850d336c963"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Cover_axioms.lean",
+      "bytes": 49,
+      "sha256": "1f7b5872657a2f89d7056802d7181550eba0114f60175e4f69e78b3706a65beb"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_CrossRows_axioms.lean",
+      "bytes": 211,
+      "sha256": "85b9ca8a725617542836af044125abba05951ba2705730bdacde4fc714232447"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_CrossSums_axioms.lean",
+      "bytes": 222,
+      "sha256": "e11426773513b876f793909af81b88d738354085e3e3dc609215ad7dee3d1a44"
+    },
+    {
       "file": "applications/sufficient_interfaces/formal/check_Debit_axioms.lean",
       "bytes": 183,
       "sha256": "783c81974a08ee2f5cbdf80f1ea6e770a10ce5dc5eec5fe1dc6808940cea31f2"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Discover_axioms.lean",
+      "bytes": 215,
+      "sha256": "4186d03cdb28ec6dda07ca3e0c566a46fa2bd6f90bf41a7a68d68a5ff5c03302"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_DualSize_axioms.lean",
+      "bytes": 92,
+      "sha256": "74500b218bda45832b2162ac943ef32ec5ca69989eb6cfab5f373b8a6c777fee"
     },
     {
       "file": "applications/sufficient_interfaces/formal/check_FiniteDecision_axioms.lean",
@@ -269,9 +517,69 @@
       "sha256": "00ead41693a581bdd8e7d2a409e1dae8484775035f5a75e379bf05a18a04845e"
     },
     {
+      "file": "applications/sufficient_interfaces/formal/check_FromSource_axioms.lean",
+      "bytes": 199,
+      "sha256": "5d923fa8761c85bce75902175f759d7aff1a85d8581c18bca1c6d32898b2e662"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_InfiniteRows_axioms.lean",
+      "bytes": 233,
+      "sha256": "f2b1418e2b1a8bfad5f80b4d1a890bd6a5933e7cf0fe92f2d2c509d2b0c13e4f"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_JointBound_axioms.lean",
+      "bytes": 259,
+      "sha256": "c544c3f05d13ca6a115c4214f423a7c46b5ee94a7d8ed5467353cdebb1b9f709"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_LeafGeometry_axioms.lean",
+      "bytes": 196,
+      "sha256": "a381614b30d3589d02afb1b34b8f358f5cb497e084596c9518526480407ee135"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Matching_axioms.lean",
+      "bytes": 310,
+      "sha256": "5a9fb615a11cbf50958af4fee1b893e400f182072493ed24532b47e3cd76ebc7"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_MixedDemo_axioms.lean",
+      "bytes": 391,
+      "sha256": "b30b7a68a8f0c1790d69e0af83b43589da0dc78fd02eeda3f0fff7cdb20f027f"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_NoTrap_axioms.lean",
+      "bytes": 125,
+      "sha256": "7ac969758d5633c56b9d3874846b597989d254b0d758528243bb7d360e184588"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_PairBarrier_axioms.lean",
+      "bytes": 339,
+      "sha256": "433662393b1796736fb4798c4eccd3f84cc2b14470936cfef0d8a11d0ad857de"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_PairCover_axioms.lean",
+      "bytes": 112,
+      "sha256": "b8a22b583165476d51506cfa309ae0f21bd9396bb0957e5ced95622669538c4f"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_PartialRows_axioms.lean",
+      "bytes": 353,
+      "sha256": "a27d87f34d872b5f0b4890257969a3e9d02ff250714f43e36cd43bd19c5eeb80"
+    },
+    {
       "file": "applications/sufficient_interfaces/formal/check_PhaseSum_axioms.lean",
       "bytes": 314,
       "sha256": "fdff993ab28fee9dc930d09d78d9fa686c5edce712a2f4f64fe50098e36a75a2"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Plan_axioms.lean",
+      "bytes": 196,
+      "sha256": "59f8b563037702f511f4aa3b0d2a2483b93072402e5983742ed0392fcd4a6715"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Polar_axioms.lean",
+      "bytes": 109,
+      "sha256": "828de3cbe779498b0b2dea712cb2e6d97ea46413a350f041cf244c22171fe624"
     },
     {
       "file": "applications/sufficient_interfaces/formal/check_PortFlow_axioms.lean",
@@ -284,9 +592,29 @@
       "sha256": "78a50fd9fd3e3834a5d89096a8d2a6551805e39ce21a59875288b245cf8b1596"
     },
     {
+      "file": "applications/sufficient_interfaces/formal/check_PriceLower_axioms.lean",
+      "bytes": 376,
+      "sha256": "b934608e187ac5ca38b9c904a254d3fc02eca95ba392e66a7a9f2cf0a83ba444"
+    },
+    {
       "file": "applications/sufficient_interfaces/formal/check_PricedReceiver_axioms.lean",
       "bytes": 296,
       "sha256": "08d7b7730b868f82bbadabc11c48ec4a105ee671874b88f3d831adaaea796497"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_ProbeRows_axioms.lean",
+      "bytes": 474,
+      "sha256": "3866d3168b55a053cd209576a0d35b49f54d0faedb506629d0dff80f3c88d588"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_ProbeTests_axioms.lean",
+      "bytes": 241,
+      "sha256": "63817691f34fede5a748438a6cd9ac1053079dec67c40c0d268a95126a6edd7a"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Product_axioms.lean",
+      "bytes": 374,
+      "sha256": "ea147261fc5eca519dfd722f119768448c0353c4bd0546c137de3815b29c582f"
     },
     {
       "file": "applications/sufficient_interfaces/formal/check_RecordGate_axioms.lean",
@@ -299,14 +627,69 @@
       "sha256": "f27ee63ab57d240d9bb4956275d4740425a1fe39b11bc5e87dfe99ff1ebcb910"
     },
     {
+      "file": "applications/sufficient_interfaces/formal/check_SI17Audit_axioms.lean",
+      "bytes": 92,
+      "sha256": "f1ec6981059ffe98403422f748274f1d0e17beb7061561a7ee908327764a1f32"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_SI17_axioms.lean",
+      "bytes": 150,
+      "sha256": "bf6844534d5f9a26729bfb62a43e63f970b55557d2b7d612fb793af21fe1cdb7"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Slicing_axioms.lean",
+      "bytes": 48,
+      "sha256": "9139bc48a55c6a9d561a259806490ab3874953402f403dcca9800611a934aede"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_SmallWords_axioms.lean",
+      "bytes": 145,
+      "sha256": "36fe614f6d3a30d7d26c4929965c3d863adb587b35f74d8f29bdff7987f93a82"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Space_axioms.lean",
+      "bytes": 313,
+      "sha256": "fe4565d249cd1c118fa05d3fd58b3b4f32ed7d9d2d576175c69cc8f4981e62a1"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_TallyTests_axioms.lean",
+      "bytes": 209,
+      "sha256": "ddc1b998789b5f5683a8e9a6f6a23fc28b7f059940e3475a61210266f366c6cb"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Tally_axioms.lean",
+      "bytes": 241,
+      "sha256": "b3925f3dec5ea7d2a93e521de5b317ba61cc7cfc19050d27f28437cd0cb7dd57"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_ThinRows_axioms.lean",
+      "bytes": 109,
+      "sha256": "014dec58c9b9e012676fe339120060599bc5d56f4b5bcd728580e8a3f3a84124"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_ThreeBlocks_axioms.lean",
+      "bytes": 347,
+      "sha256": "35762f4fbf984502536f80488795b20972347f494e066cb2ee82e1ca1e26e846"
+    },
+    {
       "file": "applications/sufficient_interfaces/formal/check_Verifier_axioms.lean",
       "bytes": 216,
       "sha256": "79bcf1b4bd68fd8b385e0c9cdb24fe8b65d10a9da85e3bc69118f55fe2d806df"
     },
     {
+      "file": "applications/sufficient_interfaces/formal/check_Width_axioms.lean",
+      "bytes": 260,
+      "sha256": "43ca31a0c045b90d5ad506168baa65177d2c974301ed67f3a6b435dd6e0f363d"
+    },
+    {
       "file": "applications/sufficient_interfaces/formal/check_WilsonRows_axioms.lean",
       "bytes": 126,
       "sha256": "588bc5d7cf7195cb683b1675e2d03d819c109307a96a86e2445709ebda1972a8"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_Windows_axioms.lean",
+      "bytes": 217,
+      "sha256": "61e728ba84707037adadad2aeb8463e790182ffd4c795196123793713cfa8b4b"
     },
     {
       "file": "applications/sufficient_interfaces/formal/check_recurrence_axioms.lean",
@@ -580,13 +963,13 @@
     },
     {
       "file": "applications/sufficient_interfaces/verify_all.py",
-      "bytes": 3241,
-      "sha256": "189219157ea6d93a6e4b8dae6f2688a58dd57d609144f915a4137819d317eba9"
+      "bytes": 3232,
+      "sha256": "8bb76a572076c1e1ab1416863e7d944b4bc4c85b0ed728d300e22c99b089ba47"
     },
     {
       "file": "applications/sufficient_interfaces/verify_lean.py",
-      "bytes": 7198,
-      "sha256": "54c38264b2900e87be4190050ea27608f54caa4ddb44a8aa6bbb89ad3c50e522"
+      "bytes": 15489,
+      "sha256": "c7e8df6d05c843798fe1570135c392bfcd481e77fac54b4a3756db4bb2e35b70"
     },
     {
       "file": "math/RELATIONAL_FOUNDATIONS.md",
@@ -609,9 +992,14 @@
       "sha256": "43d8843155fa33d44657f537fdcf5964b476fbe5a088e93355bf87a71843d509"
     },
     {
+      "file": "math/VERIFIED_STRUCTURED_COUNTING.md",
+      "bytes": 25004,
+      "sha256": "c7a55d416dd824fd2e4ed0ceca46a7eef714d2782a67f5bd44cd338777a5b89a"
+    },
+    {
       "file": "docs/sufficient_interface_connections.json",
-      "bytes": 12403,
-      "sha256": "4d2d4d8ac4ec252eab9aa65786296a03ce055c909a7c532f210de3bae7e9c801"
+      "bytes": 12911,
+      "sha256": "488f83e2a44c8ef37940d3e5a4e9ba3475420f04ec377926a90b1a3f246c5e7a"
     }
   ]
 }
