@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "date": "2026-12-09",
   "timezone": "America/Resolute",
   "base_main": "232ff5d8a8a52066a463f5a96506d974e49406d3",
@@ -10,13 +10,19 @@
     "SI.03",
     "SI.04",
     "SI.05",
-    "SI.06"
+    "SI.06",
+    "SI.07",
+    "SI.08",
+    "SI.09",
+    "SI.10",
+    "SI.11",
+    "SI.12"
   ],
   "fresh_verification": {
-    "application_suites": 13,
-    "auxiliary_lean_theorems": 32,
-    "new_auxiliary_lean_theorems": 8,
-    "retained_auxiliary_lean_theorems": 24,
+    "application_suites": 20,
+    "auxiliary_lean_theorems": 58,
+    "new_auxiliary_lean_theorems": 26,
+    "retained_auxiliary_lean_theorems": 32,
     "core_lean_rebuilt": false,
     "original_manifest_files": 166,
     "original_manifest_verified": true,
@@ -27,13 +33,20 @@
     "new_modular_cases": 63,
     "new_paired_block_cases": 52,
     "new_paired_prime_power_cases": 18,
-    "new_finite_field_cases": 5
+    "new_finite_field_cases": 5,
+    "records_total": 107,
+    "cubic_threshold_checks": 94,
+    "gauge_vertex_checks": 7,
+    "strict_record_box_sources": 2016,
+    "active_local_blocks": 48,
+    "active_tape_assignments": 970496
   },
   "boundaries": [
-    "general efficient factoring acquisition remains open",
-    "the gauge gap is for one specified one-plaquette Hamiltonian, not full Yang-Mills",
-    "counting requires an admissible composition grammar and acquired local signatures",
-    "optimization certificates are source- and witness-bound, not a general solver"
+    "Unknown general filter acquisition cost",
+    "Finite coupled model only; continuum comparison open",
+    "No unrestricted SAT time bound",
+    "Shallow-record divergence open",
+    "Local optimality does not certify whole-portfolio price"
   ],
   "files": [
     {
@@ -43,8 +56,13 @@
     },
     {
       "file": "applications/sufficient_interfaces/README.md",
-      "bytes": 6081,
-      "sha256": "2c24c4e471fd1f7057f99329ed7bfa438710c3d6156841723ea9ace2597de343"
+      "bytes": 8117,
+      "sha256": "b7eaceac5346937e7a02e49ab2fd387a1eb79c697464e4544e6949681abd2be8"
+    },
+    {
+      "file": "applications/sufficient_interfaces/aligned_focus.py",
+      "bytes": 3625,
+      "sha256": "adda49035c1710b8b42f7801f5212d8b93014a4b14d517c40bcce6e24713dc3f"
     },
     {
       "file": "applications/sufficient_interfaces/certified_recurrence.py",
@@ -57,9 +75,29 @@
       "sha256": "4e2c7b7cde418e1062b4cc5a7f64d2901f4cc45c2adf0ef2235334b5ce47d534"
     },
     {
+      "file": "applications/sufficient_interfaces/check_cubic_ports.py",
+      "bytes": 3937,
+      "sha256": "efc95949e249987c7c1803c37201193eaddab38a52e120fbab9e794579703982"
+    },
+    {
+      "file": "applications/sufficient_interfaces/check_integer_interfaces.py",
+      "bytes": 8340,
+      "sha256": "bb9b49f27e92a190b5af6163fcb3f3cb981c7d7db065da43968c27cf34a7a632"
+    },
+    {
+      "file": "applications/sufficient_interfaces/check_priced_receivers.py",
+      "bytes": 9318,
+      "sha256": "b1a5583f6e319fcb9f7bc626193bd9d01eff0a0f37e8e4297de0eb2857aa3d61"
+    },
+    {
       "file": "applications/sufficient_interfaces/check_puzzle_interfaces.py",
       "bytes": 10636,
       "sha256": "da1bdd197f95df5f4f6210fe18951248bb725da5e06d77d5c8a6fc5b86522a85"
+    },
+    {
+      "file": "applications/sufficient_interfaces/cubic_ports.py",
+      "bytes": 8234,
+      "sha256": "f35d89ea46e9f3a15af29189cc04daee1f915cbf46ec0fdb514f83424a8e87da"
     },
     {
       "file": "applications/sufficient_interfaces/dynamics_checks.py",
@@ -72,14 +110,29 @@
       "sha256": "4e5b30ba6ebb2e84bdcd7acd70effe437cf39edabb82dd466452c15c17982f86"
     },
     {
+      "file": "applications/sufficient_interfaces/evidence/aligned_checks.json",
+      "bytes": 671,
+      "sha256": "91c08c4f180a6ae2a0bb853a797d1836e9485eba67d5ada8e0cf8c030a2e190d"
+    },
+    {
+      "file": "applications/sufficient_interfaces/evidence/cubic_checks.json",
+      "bytes": 2657,
+      "sha256": "b9b8107f56ac1a5a9fe0ae89a9bf672b05e95c6e319dcd35e092fb7ddd546432"
+    },
+    {
       "file": "applications/sufficient_interfaces/evidence/dynamics_checks.json",
       "bytes": 3252,
       "sha256": "5d3e59724557ee9a6b02459116c9c7fe96546883cc40ca33c9bfce8c0aea0ecc"
     },
     {
+      "file": "applications/sufficient_interfaces/evidence/integer_checks.json",
+      "bytes": 26505,
+      "sha256": "cd2bd4dd09235180577a3b659736f4078dc211a557705cb846b87c9624722f1a"
+    },
+    {
       "file": "applications/sufficient_interfaces/evidence/lean_receipt.json",
-      "bytes": 17615,
-      "sha256": "dab8c73b8bc0823f11688ceb0d2ac4f59a2e359eb0eae8c7032d4edba59b46b1"
+      "bytes": 34480,
+      "sha256": "97bb15aac13b028b9454eebfc0940221335761da1e569a673b7dbb165c6d15a0"
     },
     {
       "file": "applications/sufficient_interfaces/evidence/paired_returns_checks.json",
@@ -87,19 +140,74 @@
       "sha256": "8be33a3bd07cad83c403040fd7f8e92d72caff18cfb1c68cbfd9bda56a21b0e6"
     },
     {
+      "file": "applications/sufficient_interfaces/evidence/priced_receivers_receipt.json",
+      "bytes": 232992,
+      "sha256": "d9c85a9e6033dfb71289de9dc08fda346d14e9fe95d83b49f4ca8ceebf3ad24c"
+    },
+    {
       "file": "applications/sufficient_interfaces/evidence/puzzle_interfaces_checks.json",
       "bytes": 4146,
       "sha256": "9a2e0bb6c42d816bddf031245f8c4db1eff04130bb67eb5b527dfbf93d4e8f05"
     },
     {
+      "file": "applications/sufficient_interfaces/evidence/record_gate_checks.json",
+      "bytes": 5361,
+      "sha256": "8ea5e7ea325aa6e55448ad83a4d52696dd5959fd21c23f4e941f60a74660dbec"
+    },
+    {
       "file": "applications/sufficient_interfaces/evidence/replay.json",
-      "bytes": 16501,
-      "sha256": "b0cc005d9bccdf052fe926da7afd0d94aea6e8fe5c9255a7000b9dfb29fe2986"
+      "bytes": 19900,
+      "sha256": "070e2c0a6631e11a273955873a3b283531a6f59a09b6b64438737db0fca42a2d"
+    },
+    {
+      "file": "applications/sufficient_interfaces/evidence/two_loops.json",
+      "bytes": 4744,
+      "sha256": "90d1c79815c4555f903962cdc8f762fd2bf4567f032a2e80832829772c0d27f4"
     },
     {
       "file": "applications/sufficient_interfaces/formal/CertifiedRecurrence.lean",
       "bytes": 5015,
       "sha256": "1bb81e1907a87437356a03ee9d93d8466a3e66eb94000542c0cc1a5b564d3875"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/PhaseSum.lean",
+      "bytes": 2553,
+      "sha256": "c8d18a5b53706b1c2de3a6e14b19636bb07dfd84f70692a4cd7e7c4b471a147d"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/PricedReceiver.lean",
+      "bytes": 3515,
+      "sha256": "a7892127aa0140a8966d2b6fb1060ae470e870b5df69beffde07e9e2559f3b37"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/RecordGate.lean",
+      "bytes": 3549,
+      "sha256": "d7f8b295b6df1cf5e0d36e74dfc02704b6dabd2ffc12d355b7284ff8fd599558"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/RegularFilter.lean",
+      "bytes": 4490,
+      "sha256": "ab621324f63704feeeac46574d68956153d61e032de9d1551b78e946eeef14f0"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_PhaseSum_axioms.lean",
+      "bytes": 314,
+      "sha256": "fdff993ab28fee9dc930d09d78d9fa686c5edce712a2f4f64fe50098e36a75a2"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_PricedReceiver_axioms.lean",
+      "bytes": 296,
+      "sha256": "08d7b7730b868f82bbadabc11c48ec4a105ee671874b88f3d831adaaea796497"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_RecordGate_axioms.lean",
+      "bytes": 623,
+      "sha256": "f877d600ea14b8e21e9c64b52f3356c9d8799c799a26478c577ff68e1dddd6e2"
+    },
+    {
+      "file": "applications/sufficient_interfaces/formal/check_RegularFilter_axioms.lean",
+      "bytes": 381,
+      "sha256": "f27ee63ab57d240d9bb4956275d4740425a1fe39b11bc5e87dfe99ff1ebcb910"
     },
     {
       "file": "applications/sufficient_interfaces/formal/check_recurrence_axioms.lean",
@@ -272,6 +380,21 @@
       "sha256": "79f2871f9695b7511971228411c1bad497f789b65597569664764bd180bf23f3"
     },
     {
+      "file": "applications/sufficient_interfaces/quantum_interfaces.py",
+      "bytes": 15761,
+      "sha256": "63c6b712d1778bc9cc53b6ebcff167830d26b96a5575b297c5088e06b5a4f0a4"
+    },
+    {
+      "file": "applications/sufficient_interfaces/record_gate.py",
+      "bytes": 8641,
+      "sha256": "9977a09d521f7ab4157b988d9d528b80b7a81e747fe6c3ecd63d56a5100f5290"
+    },
+    {
+      "file": "applications/sufficient_interfaces/residual_ideals.py",
+      "bytes": 16988,
+      "sha256": "4e4bc82229640f5d6587a26eaee887120f49655ec611633eddca4159e004cc65"
+    },
+    {
       "file": "applications/sufficient_interfaces/reviews/acquisition_independent_review.md",
       "bytes": 8104,
       "sha256": "8dbbbbf9087c8058aa7fd19f7cbbffa9c1b9be3e5211af543712a5fd8e43baca"
@@ -292,6 +415,11 @@
       "sha256": "0a15f33239f4731ed94645cbcfa1ae1695b6166bff4f2fd414a4baf1e72edcf3"
     },
     {
+      "file": "applications/sufficient_interfaces/reviews/cubic_and_gauge_review.md",
+      "bytes": 3787,
+      "sha256": "5ea86192b27feadccd13e5be9f2d03b059feb46cdec37996ca889af9a5adbe4f"
+    },
+    {
       "file": "applications/sufficient_interfaces/reviews/independent_review.md",
       "bytes": 5457,
       "sha256": "11dfcbb474b8df692cb88c93b711d597e908f6f1d2914fb0ea646a1e06dfdf4e"
@@ -302,19 +430,44 @@
       "sha256": "456df220f5730163d700ad0768832b4b983f5ca1486ec828821f2ab4aa4a355e"
     },
     {
+      "file": "applications/sufficient_interfaces/reviews/quantum_sign_review.md",
+      "bytes": 2801,
+      "sha256": "8a9934d491ea45f5a0ae9bd90452a6bf2c9623bf5afb0672cf25ad0d6a26d480"
+    },
+    {
+      "file": "applications/sufficient_interfaces/reviews/review_checks.json",
+      "bytes": 99,
+      "sha256": "8f9a5c59b1d48fb624439d949687f11d9bdd0bfd6f7955f7659bf25f9762a799"
+    },
+    {
+      "file": "applications/sufficient_interfaces/reviews/review_checks.py",
+      "bytes": 2751,
+      "sha256": "93fbf0ac2caf5d064d69f99351f6ba27fdad991fa30085e7604983e666e9f8bb"
+    },
+    {
+      "file": "applications/sufficient_interfaces/santa_interfaces.py",
+      "bytes": 14685,
+      "sha256": "b1ee7f9483636cc75f80b0a79dbf8b9cd67fe51422d2f0575ac93c137a393a7d"
+    },
+    {
+      "file": "applications/sufficient_interfaces/two_loops.py",
+      "bytes": 6523,
+      "sha256": "51a001fb3f208aad942816830e2d57bc7a9a0d9cde4dc3624bb788113d3da946"
+    },
+    {
+      "file": "applications/sufficient_interfaces/verifier_interfaces.py",
+      "bytes": 3491,
+      "sha256": "22338ad87e84b39471d9ff7127d393da3a749940b3704af25723a31acdaaba80"
+    },
+    {
       "file": "applications/sufficient_interfaces/verify_all.py",
-      "bytes": 2501,
-      "sha256": "d425e79464305ff7a536f6fbed9e2077d678afd1a8b953394a32872d06c09a9e"
+      "bytes": 3115,
+      "sha256": "094d2a8c9148243cbdfd92c51cc6d7b3e4444f757433f7fecd9753217d7d35ed"
     },
     {
       "file": "applications/sufficient_interfaces/verify_lean.py",
-      "bytes": 5265,
-      "sha256": "eba8acea31a9a1891db41825a223bd594b838d61526dad8a45c19a4132d40d20"
-    },
-    {
-      "file": "math/OPERATOR_CLOSED_INTERFACES.md",
-      "bytes": 91454,
-      "sha256": "9fdc16885a82210f9fa087fb65599dade219f8403998e1dd52fd209e814d0fd4"
+      "bytes": 6221,
+      "sha256": "46dba9009c550ef8125c4e47c521b4ffd7b29888ff8df7b969d8afd13d3e18d6"
     },
     {
       "file": "math/RELATIONAL_FOUNDATIONS.md",
@@ -322,9 +475,19 @@
       "sha256": "2edbe4b0377485eadeae783649ea9851feac8d718aea9ec240de409fe4a5ca95"
     },
     {
+      "file": "math/OPERATOR_CLOSED_INTERFACES.md",
+      "bytes": 91454,
+      "sha256": "9fdc16885a82210f9fa087fb65599dade219f8403998e1dd52fd209e814d0fd4"
+    },
+    {
+      "file": "math/JOINT_EXPERIMENTS.md",
+      "bytes": 113489,
+      "sha256": "ec38ee70e56280f9f6512791cf1b7045aae25217d0e4944c3bbdafae14d23aae"
+    },
+    {
       "file": "docs/sufficient_interface_connections.json",
-      "bytes": 6594,
-      "sha256": "66003d6b21375bcd716f3faac2c53c77c5c1ec41740d774a72560f425e0546a7"
+      "bytes": 11622,
+      "sha256": "b06c0dbf9e0f0f8e8f328a7c9404649698431040e3b27219482af5f580a5c50d"
     }
   ]
 }

@@ -1,4 +1,4 @@
-"""Freshly compile the three scoped Std-only modules and audit every theorem."""
+"""Freshly compile the seven scoped Std-only modules and audit every theorem."""
 from __future__ import annotations
 
 import argparse
@@ -14,6 +14,11 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 SPECS = [
+    ('formal/PhaseSum.lean', 'formal/check_PhaseSum_axioms.lean', 5, 'Multiplier filter, paired Boolean Gaussian elimination, shared-state summation, and collision implication. Not a formalization of the trilinear optimization theorem.'),
+    ('formal/RegularFilter.lean', 'formal/check_RegularFilter_axioms.lean', 5, 'Common generator cancellation under supplied ring and Bézout hypotheses, and adaptive oracle obstruction. Not a formalized polynomial Euclid solver or hidden-rank theorem.'),
+    ('formal/RecordGate.lean', 'formal/check_RecordGate_axioms.lean', 10, 'Integer gate identities, cleared record pivot, centered arithmetic, first ascent and a family of deep children. No analytic ballot or eventual absorption claim.'),
+    ('formal/PricedReceiver.lean', 'formal/check_PricedReceiver_axioms.lean', 6, 'Abstract path costs, consistency, tight-subgraph obstruction and lifting. Does not formalize host semantics or the quartic obstruction.'),
+
     ('formal/CertifiedRecurrence.lean', 'formal/check_recurrence_axioms.lean', 8,
      'Finite determinacy under an explicitly supplied recurrence law, short residual witnesses, transport, prefix ambiguity, and Pell output-size floor. Does not formalize Cayley-Hamilton, polynomial gcd, Hankel acquisition, or the Python certificate checker.'),
     ('foundations/common_Closure.lean', 'foundations/common_check_axioms.lean', 8,

@@ -1,5 +1,11 @@
 # Project handoff
 
+## 9 December 2026 — joint acquisition and completion
+
+The [latest continuation](../math/JOINT_EXPERIMENTS.md) adds SI.07–SI.12 on the existing research/sufficient-interface-connective topic. See the [exact replay guide](../applications/sufficient_interfaces/README.md). Twenty application suites passed and seven auxiliary Lean modules were compiled and audited (58 declarations, 26 new). The original workbench was not rebuilt. The [connection map](../docs/sufficient_interface_connections.json) binds 17 actual source files. No new portfolio was scored.
+
+The next substantive tests are to acquire separating factors without smooth-order promises, change the verifier before optimizing the cubic index, transport a common codimension-one bound across increasing physical volumes, and prove or refute divergence of the remaining shallow-record hazards. For compilation the local prices cannot be added without controlling cross-block cancellation.
+
 ## 9 December 2026 — source-certified sufficient interfaces
 
 Topic `research/sufficient-interface-connective` starts from main

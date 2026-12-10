@@ -11,6 +11,9 @@ import time
 
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = [
+ 'aligned_focus.py', 'reviews/review_checks.py',
+ 'check_integer_interfaces.py', 'check_cubic_ports.py', 'two_loops.py',
+ 'record_gate.py', 'check_priced_receivers.py',
  'check_certified_recurrence.py', 'dynamics_checks.py',
  'paired_returns_checks.py', 'check_puzzle_interfaces.py',
  'foundations/adelic_and_curve_checks.py', 'foundations/geometry_exact_checks.py',
@@ -23,13 +26,18 @@ SCRIPTS = [
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--lean-bin', help='Also freshly compile the three Std-only modules with this Lean 4.19.0 executable.')
+    parser.add_argument('--lean-bin', help='Also freshly compile the seven Std-only modules with this Lean 4.19.0 executable.')
+    parser.add_argument('--source-repo', type=Path, default=ROOT.parents[1],
+                        help='Checkout with the pinned competition commit available locally.')
     args = parser.parse_args()
+    if not __debug__:
+        raise SystemExit('Please run the exact checks without -O or PYTHONOPTIMIZE.')
     (ROOT/'evidence').mkdir(exist_ok=True)
     runs=[]
     for name in SCRIPTS:
         start=time.monotonic()
-        process=subprocess.run([sys.executable,str(ROOT/name)],cwd=ROOT,
+        extra = [str(args.source_repo.resolve()), '--output', str(ROOT/'evidence/priced_receivers_receipt.json')] if name=='check_priced_receivers.py' else []
+        process=subprocess.run([sys.executable,str(ROOT/name)]+extra,cwd=ROOT,
                                capture_output=True,text=True)
         runs.append({'script':name,'sha256':hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),
                      'returncode':process.returncode,'stdout':process.stdout,'stderr':process.stderr,

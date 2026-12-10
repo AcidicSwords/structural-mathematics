@@ -1,0 +1,7 @@
+import RegularFilter
+
+#print axioms SpectralCertificates.RegularFilter.generated_probe
+#print axioms SpectralCertificates.RegularFilter.regular_family_annihilator
+#print axioms SpectralCertificates.RegularFilter.observed_family_annihilator
+#print axioms SpectralCertificates.OracleAcquisition.missed_witness
+#print axioms SpectralCertificates.OracleAcquisition.exact_search_covers

@@ -2,6 +2,21 @@
 
 The application connects the repository's contextual quotient, FI.02 return acquisition, nonlinear observers, quartic boundary calculus, arithmetic precision, and shared-witness requirements. It contains executable source certificates, not a general-purpose solver for the open problems.
 
+## New results and exact scope
+
+[Joint experiments, SI.07–12](../../math/JOINT_EXPERIMENTS.md) continues the six preceding records. The guide, evidence and formal declarations live in this application. The records use one shared witness wherever the source requires it.
+
+| Claim | Source replay | Formal scope |
+|---|---|---|
+| SI.07: exact replacement in a joint experiment | Prior contextual examples plus the tests below | Written |
+| SI.08: aligned scalar gcd acquisition; ordered interfaces | check_integer_interfaces.py, aligned_focus.py | RegularFilter.lean: 5 cancellation and adaptive-search theorems |
+| SI.09: common isotropic subspace, iterative compression, verifier counting | check_cubic_ports.py | PhaseSum.lean: 5 phase and collision theorems |
+| SI.10: two-loop gap above 11 across [0,20], above 12 at 10 | two_loops.py, reviews/review_checks.py | Written spectral argument with rational certificates |
+| SI.11: first-ascent accounting for the stochastic walk | record_gate.py | RecordGate.lean: 10 integer gate theorems |
+| SI.12: priced-path and two-paid-gate classification | check_priced_receivers.py | PricedReceiver.lean: 6 general path and lifting theorems |
+
+The linear-algebraic, complexity, analytic and application-specific conclusions in the middle column are **not** attributed to the Lean modules. The 20 suites include the prior 13. The fresh audit includes 58 declarations over seven Std-only modules: 26 new, 32 retained. Scripts live here; proofs and axiom probes are in formal/ and generated certificates are in evidence/ or reviews/.
+
 ## Mathematical entry points
 
 - [Maintained continuation: SI.01–SI.06](../../math/OPERATOR_CLOSED_INTERFACES.md): complete new proofs and worked examples.
@@ -25,11 +40,13 @@ The earlier foundation proofs and executable sources are brought into this appli
 
 The 101-vertex fan certificate proves a maximum cut of 100 from the original 150 edges and an attaining sign vector, without enumerating assignments or solving an SDP. The five-vertex regrouping example improves a valid bound of 20 to the attained bound of 18 on the same weighted source graph. These examples illustrate a structured certificate family; they do not establish efficient acquisition for general MAX-CUT.
 
-The earlier factoring code receives no factorization as an algorithm input. Its Pell/Cayley construction has explicitly conditional success and acquisition costs. The gauge certificate covers the full infinite character tail of one specified SU(2) one-plaquette Hamiltonian. Coupled physical blocks, thermodynamic limits, and the four-dimensional continuum mass gap remain separate obligations.
+The earlier factoring code receives no factorization as an algorithm input. Its Pell/Cayley construction has explicitly conditional success and acquisition costs. The gauge certificate covers the full infinite character tail of one specified SU(2) one-plaquette Hamiltonian. SI.10 adds a specified coupled block. Volume-uniform gluing, thermodynamic limits, and the four-dimensional continuum mass gap remain separate obligations.
 
 ## Replay
 
 Python 3 with SymPy is required for the symbolic verification scripts. The reusable recurrence and puzzle certificate routines use Python's standard library.
+
+For the competition replay the local Git object database must contain commit 25f1e77b3a1ba2b40e1db8184029dc70ef9dcba4 (competition/quantum). In a shallow or single-branch checkout fetch that branch first. In a standalone archive pass --source-repo /path/to/full/checkout to verify_all.py. Neither the official contest datasets nor the Lean runtime are redistributed. The other scripts may be run individually without this Git history.
 
 From the repository root:
 
@@ -37,7 +54,7 @@ From the repository root:
 python applications/sufficient_interfaces/verify_all.py
 ```
 
-To also freshly compile the three auxiliary proof modules, supply a Lean 4.19.0 executable:
+To also freshly compile the seven auxiliary proof modules, supply a Lean 4.19.0 executable:
 
 ```bash
 python applications/sufficient_interfaces/verify_all.py --lean-bin /path/to/lean
@@ -53,7 +70,7 @@ Receipts are in `evidence/replay.json` and `evidence/lean_receipt.json`. Individ
 
 ## Exact formal scope
 
-The three freshly replayable Std-only modules contain 32 named theorems: eight new recurrence/finite-window declarations, eight prior observer-closure declarations, and sixteen prior composition/normalization declarations. Their elaborated types and axiom dependencies are retained by the verifier. Only Lean's three standard axioms are permitted; several declarations use fewer or none.
+The three earlier Std-only modules contain 32 named theorems: eight new recurrence/finite-window declarations, eight prior observer-closure declarations, and sixteen prior composition/normalization declarations. Their elaborated types and axiom dependencies are retained by the verifier. Only Lean's three standard axioms are permitted; several declarations use fewer or none.
 
 The new recurrence kernel assumes the global recurrence law whose finite consequences it proves. It does not formalize the polynomial gcd theorem, Cayley–Hamilton acquisition bridge, Python checker, analytic Schur estimates, Pfaffian identities, or PSD/parity theorem. Those have written proofs and exact executable checks. The main workbench is unchanged at the Lean source level; its historical kernel transcripts remain separate from this fresh auxiliary replay.
 

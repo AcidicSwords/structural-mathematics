@@ -5,7 +5,7 @@
   "release_ledger": "docs/formalization_ledger.json",
   "successor_registry": "docs/successor_registry.json",
   "release_contracts": 85,
-  "successor_contracts": 16,
+  "successor_contracts": 22,
   "successor_bridges": [
     {
       "contract_ids": [
@@ -23,7 +23,7 @@
       "scope": "Checked FI.05 factorized-trace separation; OC normalized directions and residue lifting remain obligations, not conclusions of this bridge."
     }
   ],
-  "indexed_contracts": 101,
+  "indexed_contracts": 107,
   "principal_theorems_verified": {
     "RS.01": [
       "SpectralCertificates.Switching.tagged_rankOne_minimum",
@@ -314,9 +314,9 @@
     "verification/lean-fixture.log"
   ],
   "reviewed_files": {
-    "docs/contract_scope.json": "b7283f2c8c32bd4293f45cf1f7c0f9f3e67220f3d4fb8745d76c79631584d868",
+    "docs/contract_scope.json": "25170cfb8c8eb4d39942950105f1d963b27144f13c5ceb93ba9a1edeb2deae39",
     "docs/proof_reviews.json": "d4ae81d29e6d06783a5cb2fb71052b7ccda01cb34ca3e6843477cd5fb6177be7",
-    "docs/successor_registry.json": "e4c6416451bb55887f72ba9ce7e8d599cfb9f615304a759c5bb647f389b44755",
+    "docs/successor_registry.json": "fe691835ffa58d88f23559adcf6f3c69ace41698a96706291af2279ff28239ae",
     "evidence/compiler_benchmark.json": "f29d6b2bb2373c28e1836d1321f99c4db0fe6c211aa7ff873b0ba3930286c183",
     "evidence/compression_certificates.json": "9c07640aef643cf01cdde75bc5b6cf7e5311169e405a5b06ae43f99f678b67aa",
     "evidence/corpus/mod8.request": "8c9a32a22d8d908233a1fc0fbd4b191f4ec44c563ec076a600ee69476ba2808a",
@@ -408,6 +408,7 @@
     "formal/SpectralCertificates/Workbench.lean": "6d30c98063353c677874fbd1db917efa4ab8cbd89d21b6d73c880f5efecaed8a",
     "formal/lake-manifest.json": "f154790f0fc64bf80ef9733a5134673e146beee1a8f5b24f20edad4b326255d9",
     "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "math/JOINT_EXPERIMENTS.md": "ec38ee70e56280f9f6512791cf1b7045aae25217d0e4944c3bbdafae14d23aae",
     "math/OBSERVATION.md": "bb743b812e4063785f6b9be99a1346328c5710ea360ed6666df0054f7e085839",
     "math/OPERATOR_CLOSED_INTERFACES.md": "9fdc16885a82210f9fa087fb65599dade219f8403998e1dd52fd209e814d0fd4",
     "math/RESEARCH_CALCULUS.md": "10c51aa16c2b0c423e54c22e92495273a140c2cd178cf4dc939db6e19a399375",
@@ -1542,6 +1543,84 @@
         "CO.01",
         "CO.04",
         "RC.05"
+      ]
+    },
+    "SI.07": {
+      "file": "math/JOINT_EXPERIMENTS.md",
+      "lines": [
+        5,
+        32
+      ],
+      "sha256": "ec38ee70e56280f9f6512791cf1b7045aae25217d0e4944c3bbdafae14d23aae",
+      "prerequisites": [
+        "SI.01",
+        "SI.03"
+      ]
+    },
+    "SI.08": {
+      "file": "math/JOINT_EXPERIMENTS.md",
+      "lines": [
+        34,
+        256
+      ],
+      "sha256": "ec38ee70e56280f9f6512791cf1b7045aae25217d0e4944c3bbdafae14d23aae",
+      "prerequisites": [
+        "SI.02",
+        "SI.04",
+        "SI.07",
+        "RR.01"
+      ]
+    },
+    "SI.09": {
+      "file": "math/JOINT_EXPERIMENTS.md",
+      "lines": [
+        258,
+        328
+      ],
+      "sha256": "ec38ee70e56280f9f6512791cf1b7045aae25217d0e4944c3bbdafae14d23aae",
+      "prerequisites": [
+        "SI.05",
+        "SI.07",
+        "SI.08"
+      ]
+    },
+    "SI.10": {
+      "file": "math/JOINT_EXPERIMENTS.md",
+      "lines": [
+        330,
+        415
+      ],
+      "sha256": "ec38ee70e56280f9f6512791cf1b7045aae25217d0e4944c3bbdafae14d23aae",
+      "prerequisites": [
+        "SI.03",
+        "SI.04",
+        "SI.07"
+      ]
+    },
+    "SI.11": {
+      "file": "math/JOINT_EXPERIMENTS.md",
+      "lines": [
+        417,
+        628
+      ],
+      "sha256": "ec38ee70e56280f9f6512791cf1b7045aae25217d0e4944c3bbdafae14d23aae",
+      "prerequisites": [
+        "SI.03",
+        "SI.07"
+      ]
+    },
+    "SI.12": {
+      "file": "math/JOINT_EXPERIMENTS.md",
+      "lines": [
+        630,
+        929
+      ],
+      "sha256": "ec38ee70e56280f9f6512791cf1b7045aae25217d0e4944c3bbdafae14d23aae",
+      "prerequisites": [
+        "SI.05",
+        "SI.06",
+        "SI.07",
+        "SI.09"
       ]
     }
   },

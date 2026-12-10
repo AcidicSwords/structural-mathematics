@@ -1,6 +1,6 @@
 # Mathematical contract index
 
-The supplied handoff contains 85 records. The separately registered successor adds 16, for 101 indexed records. The active project has 906 named Lean theorems mapped to 58 records. A fresh Lean environment rechecked 4768 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
+The supplied handoff contains 85 records. The separately registered successor adds 22, for 107 indexed records. The active project has 906 named Lean theorems mapped to 58 records. A fresh Lean environment rechecked 4768 compiled library declarations. Four named theorems replay one retained finite certificate directly from JSON.
 
 Each source link opens the versioned written statement and proof. The named Lean links open the checked proofs. Each declaration’s exact elaborated hypotheses, axioms and project dependencies appear in the [proof ledger](workbench_ledger.json). Written dependency and context relationships retain their original labels in the [source dependency table](dependencies.tsv).
 
@@ -761,3 +761,45 @@ Registered prerequisites include CO.01, FI.01.
 
 [Written statement and proof, lines 1422–1668](../math/OPERATOR_CLOSED_INTERFACES.md?plain=1#L1422-L1668)
 Registered prerequisites include CO.01, CO.04, RC.05.
+
+### SI.07 · Joint experiments, lawful replacement and proof transfer
+
+**Source only.** Profile factorization, shared-fiber tests and cost attainment. Written synthesis, not an algorithm for acquiring all observations.
+
+[Written statement and proof, lines 5–32](../math/JOINT_EXPERIMENTS.md?plain=1#L5-L32)
+Registered prerequisites include SI.01, SI.03.
+
+### SI.08 · Composite-ring acquisition, scalar focusing and ordered witnesses
+
+**Source only.** Written joint ideal and aligned finite focusing theorems with exact modular examples. Five auxiliary Lean theorems cover generated combination, regular cancellation and adaptive search. No uniform probe supply or general factoring guarantee.
+
+[Written statement and proof, lines 34–256](../math/JOINT_EXPERIMENTS.md?plain=1#L34-L256)
+Registered prerequisites include SI.02, SI.04, SI.07, RR.01.
+
+### SI.09 · Cubic phase counting, optimal linear fibers and constructive acquisition
+
+**Source only.** Written common-subspace formula, vertex cover identity, two deterministic acquisition algorithms and exact counts. Five auxiliary Lean theorems for Boolean phase elimination and collision logic. No general polynomial time bound.
+
+[Written statement and proof, lines 258–328](../math/JOINT_EXPERIMENTS.md?plain=1#L258-L328)
+Registered prerequisites include SI.05, SI.07, SI.08.
+
+### SI.10 · Full two-loop SU(2) response and common interval certificates
+
+**Source only.** Written analytic spectral proof including all angular channels and the infinite tail. Seven exact rational endpoint checks on the specified compact model. No continuum mass gap or Lean spectral proof claimed.
+
+[Written statement and proof, lines 330–415](../math/JOINT_EXPERIMENTS.md?plain=1#L330-L415)
+Registered prerequisites include SI.03, SI.04, SI.07.
+
+### SI.11 · Stochastic Collatz: strict records, sharp gate and shallow hazards
+
+**Source only.** Written record elimination and ballot bounds with exact source checks. Ten Lean lemmas on cleared pivots and centered paths. The shallow hazard divergence problem stays open.
+
+[Written statement and proof, lines 417–628](../math/JOINT_EXPERIMENTS.md?plain=1#L417-L628)
+Registered prerequisites include SI.03, SI.07.
+
+### SI.12 · Santa price obstructions and a two-gate quantum classification
+
+**Source only.** Written cost, sign-grammar and local optimality proofs, 48 source blocks and actual Santa fixtures. Six Lean theorems on consistency and lifting. No new whole-portfolio score.
+
+[Written statement and proof, lines 630–929](../math/JOINT_EXPERIMENTS.md?plain=1#L630-L929)
+Registered prerequisites include SI.05, SI.06, SI.07, SI.09.

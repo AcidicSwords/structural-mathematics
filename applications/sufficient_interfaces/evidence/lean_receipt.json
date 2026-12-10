@@ -2,8 +2,155 @@
   "status": "PASS",
   "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
   "lean_binary_sha256": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
-  "theorems": 32,
+  "theorems": 58,
   "modules": [
+    {
+      "source": "formal/PhaseSum.lean",
+      "source_sha256": "c8d18a5b53706b1c2de3a6e14b19636bb07dfd84f70692a4cd7e7c4b471a147d",
+      "audit": "formal/check_PhaseSum_axioms.lean",
+      "audit_sha256": "fdff993ab28fee9dc930d09d78d9fa686c5edce712a2f4f64fe50098e36a75a2",
+      "theorem_count": 5,
+      "axioms": {
+        "SpectralCertificates.PhaseSum.eqs_filter": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.PhaseSum.one_pair": [],
+        "SpectralCertificates.PhaseSum.shared_elimination": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.PhaseSum.consistent_weight": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.PhaseSum.collision_direction": []
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'SpectralCertificates.PhaseSum.eqs_filter' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.PhaseSum.one_pair' does not depend on any axioms\n'SpectralCertificates.PhaseSum.shared_elimination' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.PhaseSum.consistent_weight' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.PhaseSum.collision_direction' does not depend on any axioms\nSpectralCertificates.PhaseSum.eqs_filter (bs : List Bool) :\n  SpectralCertificates.PhaseSum.eqs bs = if (bs.all fun x => !x) = true then 2 ^ bs.length else 0\nSpectralCertificates.PhaseSum.one_pair (a b c : Bool) :\n  SpectralCertificates.PhaseSum.sgn (SpectralCertificates.PhaseSum.pair false false a b c) +\n          SpectralCertificates.PhaseSum.sgn (SpectralCertificates.PhaseSum.pair false true a b c) +\n        SpectralCertificates.PhaseSum.sgn (SpectralCertificates.PhaseSum.pair true false a b c) +\n      SpectralCertificates.PhaseSum.sgn (SpectralCertificates.PhaseSum.pair true true a b c) =\n    2 * SpectralCertificates.PhaseSum.sgn (SpectralCertificates.PhaseSum.eliminated a b c)\nSpectralCertificates.PhaseSum.shared_elimination {X : Type} (A B C : X \u2192 Bool) (xs : List X) :\n  SpectralCertificates.PhaseSum.evalSum\n      (fun x =>\n        SpectralCertificates.PhaseSum.sgn (SpectralCertificates.PhaseSum.pair false false (A x) (B x) (C x)) +\n              SpectralCertificates.PhaseSum.sgn (SpectralCertificates.PhaseSum.pair false true (A x) (B x) (C x)) +\n            SpectralCertificates.PhaseSum.sgn (SpectralCertificates.PhaseSum.pair true false (A x) (B x) (C x)) +\n          SpectralCertificates.PhaseSum.sgn (SpectralCertificates.PhaseSum.pair true true (A x) (B x) (C x)))\n      xs =\n    2 *\n      SpectralCertificates.PhaseSum.evalSum\n        (fun x => SpectralCertificates.PhaseSum.sgn (SpectralCertificates.PhaseSum.eliminated (A x) (B x) (C x))) xs\nSpectralCertificates.PhaseSum.consistent_weight {X : Type} (Q : X \u2192 List Bool) (m : Nat)\n  (hm : \u2200 (x : X), (Q x).length = m) (xs : List X) :\n  SpectralCertificates.PhaseSum.evalSum (fun x => SpectralCertificates.PhaseSum.eqs (Q x)) xs =\n    2 ^ m * \u2191(List.filter (fun x => (Q x).all fun x => !x) xs).length\nSpectralCertificates.PhaseSum.collision_direction {X Y : Type} (code : X \u2192 Y) (add : X \u2192 X \u2192 X) (z : X)\n  (hz : \u2200 (u v : X), add u v = z \u2192 u = v) (hc : \u2200 (u v : X), code u = code v \u2192 code (add u v) = code z)\n  (cheap : X \u2192 Prop) (bound : \u2200 (u : X), code u = code z \u2192 cheap u) (u v : X) (ne : u \u2260 v) (same : code u = code v) :\n  add u v \u2260 z \u2227 cheap (add u v)\n",
+      "audit_stderr": "",
+      "scope": "Multiplier filter, paired Boolean Gaussian elimination, shared-state summation, and collision implication. Not a formalization of the trilinear optimization theorem."
+    },
+    {
+      "source": "formal/RegularFilter.lean",
+      "source_sha256": "ab621324f63704feeeac46574d68956153d61e032de9d1551b78e946eeef14f0",
+      "audit": "formal/check_RegularFilter_axioms.lean",
+      "audit_sha256": "f27ee63ab57d240d9bb4956275d4740425a1fe39b11bc5e87dfe99ff1ebcb910",
+      "theorem_count": 5,
+      "axioms": {
+        "SpectralCertificates.RegularFilter.generated_probe": [],
+        "SpectralCertificates.RegularFilter.regular_family_annihilator": [],
+        "SpectralCertificates.RegularFilter.observed_family_annihilator": [
+          "propext"
+        ],
+        "SpectralCertificates.OracleAcquisition.missed_witness": [
+          "propext"
+        ],
+        "SpectralCertificates.OracleAcquisition.exact_search_covers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'SpectralCertificates.RegularFilter.generated_probe' does not depend on any axioms\n'SpectralCertificates.RegularFilter.regular_family_annihilator' does not depend on any axioms\n'SpectralCertificates.RegularFilter.observed_family_annihilator' depends on axioms: [propext]\n'SpectralCertificates.OracleAcquisition.missed_witness' depends on axioms: [propext]\n'SpectralCertificates.OracleAcquisition.exact_search_covers' depends on axioms: [propext, Classical.choice, Quot.sound]\nSpectralCertificates.RegularFilter.generated_probe {R : Type} [Mul R] [Add R]\n  (L : SpectralCertificates.RegularFilter.Laws R) (seed : R \u2192 Prop) (x \u03bc : R)\n  (hs : \u2200 (a : R), seed a \u2192 SpectralCertificates.RegularFilter.Multiple \u03bc (a * x)) {b : R}\n  (hb : SpectralCertificates.RegularFilter.Generated seed b) : SpectralCertificates.RegularFilter.Multiple \u03bc (b * x)\nSpectralCertificates.RegularFilter.regular_family_annihilator {R : Type} [Mul R] [Add R]\n  (L : SpectralCertificates.RegularFilter.Laws R) (filter : R \u2192 Prop) (\u03bc g \u03bd x : R) (hm : \u03bc = g * \u03bd)\n  (hc : \u2200 (u v : R), g * u = g * v \u2192 u = v) (hd : \u2200 (a : R), filter a \u2192 SpectralCertificates.RegularFilter.Multiple g a)\n  (hb : SpectralCertificates.RegularFilter.Generated (fun a => a = \u03bc \u2228 filter a) g) :\n  (\u2200 (a : R), filter a \u2192 SpectralCertificates.RegularFilter.Multiple \u03bc (a * x)) \u2194\n    SpectralCertificates.RegularFilter.Multiple \u03bd x\nSpectralCertificates.RegularFilter.observed_family_annihilator {R : Type} [Mul R] [Add R]\n  (L : SpectralCertificates.RegularFilter.Laws R) (filter silent : R \u2192 Prop) (\u03bc g \u03bd x : R)\n  (source : \u2200 (b : R), silent b \u2194 SpectralCertificates.RegularFilter.Multiple \u03bc b) (hm : \u03bc = g * \u03bd)\n  (hc : \u2200 (u v : R), g * u = g * v \u2192 u = v) (hd : \u2200 (a : R), filter a \u2192 SpectralCertificates.RegularFilter.Multiple g a)\n  (hb : SpectralCertificates.RegularFilter.Generated (fun a => a = \u03bc \u2228 filter a) g) :\n  (\u2200 (a : R), filter a \u2192 silent (a * x)) \u2194 SpectralCertificates.RegularFilter.Multiple \u03bd x\nSpectralCertificates.OracleAcquisition.missed_witness {W : Type} [DecidableEq W]\n  (s : SpectralCertificates.OracleAcquisition.Search W) (w : W) (h : \u00acw \u2208 s.emptyPath) :\n  SpectralCertificates.OracleAcquisition.Search.run (SpectralCertificates.OracleAcquisition.spike w) s =\n    SpectralCertificates.OracleAcquisition.Search.run (fun x => false) s\nSpectralCertificates.OracleAcquisition.exact_search_covers {W : Type} [DecidableEq W]\n  (s : SpectralCertificates.OracleAcquisition.Search W)\n  (correct : \u2200 (f : W \u2192 Bool), SpectralCertificates.OracleAcquisition.Search.run f s = true \u2194 \u2203 w, f w = true) (w : W) :\n  w \u2208 s.emptyPath\n",
+      "audit_stderr": "",
+      "scope": "Common generator cancellation under supplied ring and B\u00e9zout hypotheses, and adaptive oracle obstruction. Not a formalized polynomial Euclid solver or hidden-rank theorem."
+    },
+    {
+      "source": "formal/RecordGate.lean",
+      "source_sha256": "d7f8b295b6df1cf5e0d36e74dfc02704b6dabd2ffc12d355b7284ff8fd599558",
+      "audit": "formal/check_RecordGate_axioms.lean",
+      "audit_sha256": "f877d600ea14b8e21e9c64b52f3356c9d8799c799a26478c577ff68e1dddd6e2",
+      "theorem_count": 10,
+      "axioms": {
+        "SpectralCertificates.RecordGate.cleared_row": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.RecordGate.pivot_unique": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.RecordGate.positive_center": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.RecordGate.negative_center": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.RecordGate.frozen_positive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.RecordGate.frozen_negative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.RecordGate.ray_product": [
+          "propext"
+        ],
+        "SpectralCertificates.RecordGate.first_ascent_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.RecordGate.seed_identity": [
+          "propext",
+          "Quot.sound"
+        ],
+        "SpectralCertificates.RecordGate.deep_child": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'SpectralCertificates.RecordGate.cleared_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralCertificates.RecordGate.pivot_unique' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.RecordGate.positive_center' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralCertificates.RecordGate.negative_center' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralCertificates.RecordGate.frozen_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralCertificates.RecordGate.frozen_negative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralCertificates.RecordGate.ray_product' depends on axioms: [propext]\n'SpectralCertificates.RecordGate.first_ascent_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SpectralCertificates.RecordGate.seed_identity' depends on axioms: [propext, Quot.sound]\n'SpectralCertificates.RecordGate.deep_child' depends on axioms: [propext, Classical.choice, Quot.sound]\nSpectralCertificates.RecordGate.cleared_row (a r b D : Nat) (h : a + r + b = D) (p : 0 < D) :\n  a + b + D = 2 * D - r \u2227 D \u2264 2 * D - r \u2227 0 < 2 * D - r \u2227 2 * a \u2264 2 * D - r \u2227 2 * D - r \u2264 2 * D\nSpectralCertificates.RecordGate.pivot_unique (D r a x y : Nat) (p : 0 < D) (h : r \u2264 D) (hx : (2 * D - r) * x = a)\n  (hy : (2 * D - r) * y = a) : x = y\nSpectralCertificates.RecordGate.positive_center (v : Nat) :\n  3 * (4 * v + 1) - 1 = 2 * (6 * v + 1) \u2227\n    3 * (4 * v + 1) + 1 = 4 * (3 * v + 1) \u2227 (0 < v \u2192 4 * v + 1 < 6 * v + 1 \u2227 3 * v + 1 < 4 * v + 1)\nSpectralCertificates.RecordGate.negative_center (v : Nat) :\n  3 * (4 * v + 3) + 1 = 2 * (6 * v + 5) \u2227\n    3 * (4 * v + 3) - 1 = 4 * (3 * v + 2) \u2227 4 * v + 3 < 6 * v + 5 \u2227 3 * v + 2 < 4 * v + 3\nSpectralCertificates.RecordGate.frozen_positive (u : Nat) :\n  3 * (8 * u + 1) - 1 = 2 * (12 * u + 1) \u2227\n    3 * (8 * u + 1) + 1 = 4 * (6 * u + 1) \u2227 (12 * u + 1) % 2 = 1 \u2227 (6 * u + 1) % 2 = 1\nSpectralCertificates.RecordGate.frozen_negative (u : Nat) (p : 0 < u) :\n  3 * (8 * u - 1) + 1 = 2 * (12 * u - 1) \u2227\n    3 * (8 * u - 1) - 1 = 4 * (6 * u - 1) \u2227 (12 * u - 1) % 2 = 1 \u2227 (6 * u - 1) % 2 = 1\nSpectralCertificates.RecordGate.ray_product {x y t A : Nat} (h : SpectralCertificates.RecordGate.Ray x y t A) :\n  2 ^ A * y = 3 ^ t * x\nSpectralCertificates.RecordGate.first_ascent_test {x y t A : Nat} (p : 0 < x)\n  (h : SpectralCertificates.RecordGate.Ray x y t A) : x < y \u2194 2 ^ A < 3 ^ t\nSpectralCertificates.RecordGate.seed_identity (r : Nat) :\n  18 * SpectralCertificates.RecordGate.seed r + 10 = 2 ^ (6 * (r + 1))\nSpectralCertificates.RecordGate.deep_child (r : Nat) :\n  SpectralCertificates.RecordGate.shallow r % 3 = 2 \u2227\n    SpectralCertificates.RecordGate.shallow r % 8 = 5 \u2227\n      3 * SpectralCertificates.RecordGate.shallow r + 1 = 8 * (2 ^ (6 * (r + 1)) + 1) \u2227\n        (2 ^ (6 * (r + 1)) + 1) % 2 = 1 \u2227\n          SpectralCertificates.RecordGate.shallow r - 1 \u2264 3 * 2 ^ (6 * (r + 1)) \u2227\n            3 * SpectralCertificates.RecordGate.shallow r - 1 = 2 * (72 * SpectralCertificates.RecordGate.seed r + 43) \u2227\n              (72 * SpectralCertificates.RecordGate.seed r + 43) % 2 = 1 \u2227\n                SpectralCertificates.RecordGate.shallow r < 72 * SpectralCertificates.RecordGate.seed r + 43\n",
+      "audit_stderr": "",
+      "scope": "Integer gate identities, cleared record pivot, centered arithmetic, first ascent and a family of deep children. No analytic ballot or eventual absorption claim."
+    },
+    {
+      "source": "formal/PricedReceiver.lean",
+      "source_sha256": "a7892127aa0140a8966d2b6fb1060ae470e870b5df69beffde07e9e2559f3b37",
+      "audit": "formal/check_PricedReceiver_axioms.lean",
+      "audit_sha256": "08d7b7730b868f82bbadabc11c48ec4a105ee671874b88f3d831adaaea796497",
+      "theorem_count": 6,
+      "axioms": {
+        "PricedReceiver.cost_lower": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PricedReceiver.path_residual": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PricedReceiver.equality_forces_tight": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PricedReceiver.closed_transfer": [],
+        "PricedReceiver.no_tight_increment": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PricedReceiver.acquisition_lift": []
+      },
+      "build_stdout": "",
+      "build_stderr": "",
+      "audit_stdout": "'PricedReceiver.cost_lower' depends on axioms: [propext, Quot.sound]\n'PricedReceiver.path_residual' depends on axioms: [propext, Quot.sound]\n'PricedReceiver.equality_forces_tight' depends on axioms: [propext, Quot.sound]\n'PricedReceiver.closed_transfer' does not depend on any axioms\n'PricedReceiver.no_tight_increment' depends on axioms: [propext, Quot.sound]\n'PricedReceiver.acquisition_lift' does not depend on any axioms\nPricedReceiver.cost_lower.{u} {State : Type u} {Step : State \u2192 State \u2192 Nat \u2192 Prop} {h : State \u2192 Nat}\n  (ok : PricedReceiver.Consistent Step h) {x z : State} {n : Nat} (p : PricedReceiver.Path Step x z n) : h x \u2264 n + h z\nPricedReceiver.path_residual.{u} {State : Type u} {Step : State \u2192 State \u2192 Nat \u2192 Prop} {h : State \u2192 Nat}\n  (ok : PricedReceiver.Consistent Step h) {x z : State} {n : Nat} (p : PricedReceiver.Path Step x z n) :\n  \u2203 r, PricedReceiver.Path (PricedReceiver.Residual Step h) x z r \u2227 n + h z = h x + r\nPricedReceiver.equality_forces_tight.{u} {State : Type u} {Step : State \u2192 State \u2192 Nat \u2192 Prop} {h : State \u2192 Nat}\n  (ok : PricedReceiver.Consistent Step h) {x z : State} {n : Nat} (p : PricedReceiver.Path Step x z n)\n  (eq : h x = n + h z) : PricedReceiver.Path (PricedReceiver.Tight Step h) x z n\nPricedReceiver.closed_transfer.{u} {State : Type u} {Step : State \u2192 State \u2192 Nat \u2192 Prop} {P : State \u2192 Prop}\n  (closed : \u2200 \u2983x y : State\u2984 \u2983c : Nat\u2984, Step x y c \u2192 P x \u2192 P y) {x z : State} {n : Nat}\n  (p : PricedReceiver.Path Step x z n) (hx : P x) : P z\nPricedReceiver.no_tight_increment.{u} {State : Type u} {Step : State \u2192 State \u2192 Nat \u2192 Prop} {h : State \u2192 Nat}\n  {P : State \u2192 Prop} (ok : PricedReceiver.Consistent Step h)\n  (closed : \u2200 \u2983x y : State\u2984 \u2983c : Nat\u2984, PricedReceiver.Tight Step h x y c \u2192 P x \u2192 P y) {x z : State} {n : Nat}\n  (p : PricedReceiver.Path Step x z n) (hx : P x) (hz : \u00acP z) (terminal : h z = 0) : h x + 1 \u2264 n\nPricedReceiver.acquisition_lift.{u, v} {State : Type u} {Step : State \u2192 State \u2192 Nat \u2192 Prop} {Physical : Type v}\n  {Concrete : Physical \u2192 Physical \u2192 Nat \u2192 Prop} {R : Physical \u2192 State \u2192 Prop}\n  (lift : \u2200 \u2983a : Physical\u2984 \u2983x y : State\u2984 \u2983c : Nat\u2984, R a x \u2192 Step x y c \u2192 \u2203 b, Concrete a b c \u2227 R b y) {x z : State}\n  {n : Nat} (p : PricedReceiver.Path Step x z n) {a : Physical} (ha : R a x) :\n  \u2203 b, PricedReceiver.Path Concrete a b n \u2227 R b z\n",
+      "audit_stderr": "",
+      "scope": "Abstract path costs, consistency, tight-subgraph obstruction and lifting. Does not formalize host semantics or the quartic obstruction."
+    },
     {
       "source": "formal/CertifiedRecurrence.lean",
       "source_sha256": "1bb81e1907a87437356a03ee9d93d8466a3e66eb94000542c0cc1a5b564d3875",

@@ -1,14 +1,70 @@
 {
   "status": "PASS",
-  "script_count": 13,
+  "script_count": 20,
   "runs": [
+    {
+      "script": "aligned_focus.py",
+      "sha256": "adda49035c1710b8b42f7801f5212d8b93014a4b14d517c40bcce6e24713dc3f",
+      "returncode": 0,
+      "stdout": "{'torsion_fixture': {'kind': 'factor', 'factor': 5, 'method': 'aligned coefficient', 'samples': [(0, (0, 1)), (1, (15, 1)), (2, (20, 1))], 'pair': [[0, (0, 1)], [1, (15, 1)]], 'difference': -15}, 'small_cyclic_sources': {'fixtures': 300, 'regular_generator': 90, 'factors': 210, 'nonregular_forced': 15}}\n",
+      "stderr": "",
+      "seconds": 0.1947
+    },
+    {
+      "script": "reviews/review_checks.py",
+      "sha256": "93fbf0ac2caf5d064d69f99351f6ba27fdad991fa30085e7604983e666e9f8bb",
+      "returncode": 0,
+      "stdout": "{'pointwise_move_identities': 666, 'endpoint_tests': 7, 'all_graphs_on_four_vertices': 64}\n",
+      "stderr": "",
+      "seconds": 18.4282
+    },
+    {
+      "script": "check_integer_interfaces.py",
+      "sha256": "bb9b49f27e92a190b5af6163fcb3f3cb981c7d7db065da43968c27cf34a7a632",
+      "returncode": 0,
+      "stdout": "All exact checks passed. {'fixtures': 800, 'nonregular': 222, 'regular': 578, 'regular_but_pivot_factor': 382} CNFs: 160\nSelected grid: {'k': 12, 'max_live': 13, 'max_width': 466, 'exact_count': 162481813349792588536582997, 'row_order_cut': {'k': 12, 'crossing_edges': 12, 'induced_matching': [(61, 73), (63, 75), (65, 77), (67, 79), (69, 81), (71, 83)], 'forced_ordered_width': 64}, 'other_orders_checked': 20}\n",
+      "stderr": "",
+      "seconds": 0.6101
+    },
+    {
+      "script": "check_cubic_ports.py",
+      "sha256": "efc95949e249987c7c1803c37201193eaddab38a52e120fbab9e794579703982",
+      "returncode": 0,
+      "stdout": "{'small_exact': 90, 'quadratic_systems': 54, 'rejected_slices': 57} 8388608 1 4\n",
+      "stderr": "",
+      "seconds": 2.6368
+    },
+    {
+      "script": "two_loops.py",
+      "sha256": "51a001fb3f208aad942816830e2d57bc7a9a0d9cde4dc3624bb788113d3da946",
+      "returncode": 0,
+      "stdout": "PASS: full tail by analytic comparison; 7 exact vertex tests, gap >11 on [0,20], >12 at 10.\n",
+      "stderr": "",
+      "seconds": 2.2986
+    },
+    {
+      "script": "record_gate.py",
+      "sha256": "9977a09d521f7ab4157b988d9d528b80b7a81e747fe6c3ecd63d56a5100f5290",
+      "returncode": 0,
+      "stdout": "PASS: strict records, fair-sign boxes, and large old-ceiling gate\n",
+      "stderr": "",
+      "seconds": 0.3846
+    },
+    {
+      "script": "check_priced_receivers.py",
+      "sha256": "b1a5583f6e319fcb9f7bc626193bd9d01eff0a0f37e8e4297de0eb2857aa3d61",
+      "returncode": 0,
+      "stdout": "{\n  \"santa\": {\n    \"scored_0676\": [\n      6,\n      6,\n      6,\n      6\n    ],\n    \"scored_0883\": [\n      5,\n      6,\n      6,\n      7\n    ],\n    \"joint_order_strict\": [\n      4,\n      5,\n      5\n    ],\n    \"bounded_memory\": [\n      5,\n      5,\n      7\n    ],\n    \"persistent_comparison\": [\n      5,\n      5,\n      5\n    ]\n  },\n  \"tiny_comparisons\": 224,\n  \"consistent_edges\": 472,\n  \"active_optima\": {\n    \"1\": 4,\n    \"2\": 8,\n    \"3\": 18,\n    \"4\": 18\n  },\n  \"entry_and_tape_checks\": 970496,\n  \"quartic\": {\n    \"all_transverse_planes\": 651,\n    \"feasible_planes\": 280,\n    \"infeasible_planes\": 371,\n    \"literal_generated_quartic_branches\": 317,\n    \"exceptional_invertible_frames\": 100\n  }\n}\n",
+      "stderr": "",
+      "seconds": 1.5461
+    },
     {
       "script": "check_certified_recurrence.py",
       "sha256": "4e2c7b7cde418e1062b4cc5a7f64d2901f4cc45c2adf0ef2235334b5ce47d534",
       "returncode": 0,
       "stdout": "{\n  \"gcd_checks\": 100,\n  \"modular_checks\": 63,\n  \"huge\": {\n    \"value\": 757426027,\n    \"remainder\": [\n      750345067,\n      3540480\n    ],\n    \"polynomial_products\": 83,\n    \"squarings\": 59,\n    \"index_bits\": 60\n  }\n}\n",
       "stderr": "",
-      "seconds": 0.742
+      "seconds": 0.7677
     },
     {
       "script": "dynamics_checks.py",
@@ -16,7 +72,7 @@
       "returncode": 0,
       "stdout": "{\"checks\": 53, \"status\": \"passed\", \"output\": \"/workspace/scratch/ccbb2a6e3e29/structural-mathematics-interface/applications/sufficient_interfaces/evidence/dynamics_checks.json\"}\n",
       "stderr": "",
-      "seconds": 1.4926
+      "seconds": 1.2804
     },
     {
       "script": "paired_returns_checks.py",
@@ -24,7 +80,7 @@
       "returncode": 0,
       "stdout": "{\"status\": \"PASS\", \"exact_block_sources\": 52, \"prime_power_cases\": 18, \"finite_field_isotropic_cases\": 5}\n",
       "stderr": "",
-      "seconds": 0.5294
+      "seconds": 0.484
     },
     {
       "script": "check_puzzle_interfaces.py",
@@ -32,7 +88,7 @@
       "returncode": 0,
       "stdout": "{\"passed\": 382, \"receipt\": \"/workspace/scratch/ccbb2a6e3e29/structural-mathematics-interface/applications/sufficient_interfaces/evidence/puzzle_interfaces_checks.json\", \"fan_50_cut\": 100, \"same_graph_regrouped_cut\": 18}\n",
       "stderr": "",
-      "seconds": 1.2283
+      "seconds": 1.0969
     },
     {
       "script": "foundations/adelic_and_curve_checks.py",
@@ -40,7 +96,7 @@
       "returncode": 0,
       "stdout": "{\n  \"p3_counts\": [\n    {\n      \"p\": 3,\n      \"extension_degree\": 1,\n      \"field_size\": 3,\n      \"irreducible_polynomial_low_first\": [\n        0,\n        1\n      ],\n      \"points_at_infinity\": 0,\n      \"counts\": {\n        \"2\": 4,\n        \"4\": 4\n      }\n    },\n    {\n      \"p\": 3,\n      \"extension_degree\": 2,\n      \"field_size\": 9,\n      \"irreducible_polynomial_low_first\": [\n        1,\n        0,\n        1\n      ],\n      \"points_at_infinity\": 2,\n      \"counts\": {\n        \"2\": 16,\n        \"4\": 12\n      }\n    },\n    {\n      \"p\": 3,\n      \"extension_degree\": 3,\n      \"field_size\": 27,\n      \"irreducible_polynomial_low_first\": [\n        1,\n        0,\n        2,\n        1\n      ],\n      \"points_at_infinity\": 0,\n      \"counts\": {\n        \"2\": 28,\n        \"4\": 28\n      }\n    },\n    {\n      \"p\": 3,\n      \"extension_degree\": 4,\n      \"field_size\": 81,\n      \"irreducible_polynomial_low_first\": [\n        1,\n        0,\n        1,\n        1,\n        1\n      ],\n      \"points_at_infinity\": 2,\n      \"counts\": {\n        \"2\": 64,\n        \"4\": 92\n      }\n    },\n    {\n      \"p\": 3,\n      \"extension_degree\": 5,\n      \"field_size\": 243,\n      \"irreducible_polynomial_low_first\": [\n        1,\n        0,\n        0,\n        0,\n        2,\n        1\n      ],\n      \"points_at_infinity\": 0,\n      \"counts\": {\n        \"2\": 244,\n        \"4\": 244\n      }\n    },\n    {\n      \"p\": 3,\n      \"extension_degree\": 6,\n      \"field_size\": 729,\n      \"irreducible_polynomial_low_first\": [\n        1,\n        0,\n        0,\n        0,\n        1,\n        1,\n        1\n      ],\n      \"points_at_infinity\": 2,\n      \"counts\": {\n        \"2\": 784,\n        \"4\": 876\n      }\n    }\n  ],\n  \"p3_polynomials\": {\n    \"2\": \"3*T**2 + 1\",\n    \"4\": \"27*T**6 + 3*T**4 + T**2 + 1\"\n  },\n  \"prym_factor\": \"9*T**4 - 2*T**2 + 1\",\n  \"finite_chirp_moduli\": [\n    3,\n    5,\n    7,\n    9,\n    15\n  ],\n  \"shell_degrees_checked\": 31,\n  \"CM_degrees_checked\": 31,\n  \"jacobi_cycle_acquisition\": {\n    \"field\": \"F_3[u]/(u^2+1)\",\n    \"generator\": \"1+u\",\n    \"cyclotomic_variable\": \"X represents zeta_8, X^4+1=0\",\n    \"jacobi_sums_J_chi_j_eta\": {\n      \"1\": \"2*X**3 + 2*X - 1\",\n      \"2\": \"3\",\n      \"3\": \"2*X**3 + 2*X - 1\",\n      \"5\": \"-2*X**3 - 2*X - 1\",\n      \"6\": \"3\",\n      \"7\": \"-2*X**3 - 2*X - 1\"\n    },\n    \"character_orbits\": [\n      [\n        1,\n        3\n      ],\n      [\n        2,\n        6\n      ],\n      [\n        5,\n        7\n      ]\n    ],\n    \"cycle_products_minus_J\": [\n      \"-2*X**3 - 2*X + 1\",\n      \"-3\",\n      \"2*X**3 + 2*X + 1\"\n    ],\n    \"frobenius_polynomial_acquired_from_cycles\": \"27*T**6 + 3*T**4 + T**2 + 1\",\n    \"matches_independent_point_count_polynomial\": true\n  },\n  \"output\": \"/workspace/scratch/ccbb2a6e3e29/structural-mathematics-interface/applications/sufficient_interfaces/foundations/adelic_and_curve_checks.json\"\n}\n",
       "stderr": "",
-      "seconds": 0.6745
+      "seconds": 0.6898
     },
     {
       "script": "foundations/geometry_exact_checks.py",
@@ -48,7 +104,7 @@
       "returncode": 0,
       "stdout": "{\n  \"contact\": {\n    \"c2\": \"(n - 1)/2\",\n    \"c4\": \"(n - 3)*(n - 1)*(2*n - 1)/24\",\n    \"c6\": \"(n - 5)*(n - 1)*(2*n - 1)*(8*n**2 - 23*n + 9)/720\",\n    \"difference_y4\": \"-n*(n - 1)*(n + 1)/24\",\n    \"difference_y6\": \"-n*(n - 2)*(n - 1)*(n + 1)*(29*n - 17)/720\"\n  },\n  \"geometry\": [\n    {\n      \"n\": 2,\n      \"area\": 3.525494348078172,\n      \"petal_length\": 2.6220575542921196,\n      \"overlap_ratio\": 0.7653668647301796,\n      \"intersection_angle_degrees\": 99.87928194727864\n    },\n    {\n      \"n\": 3,\n      \"area\": 3.3885520264119213,\n      \"petal_length\": 2.4286506478875816,\n      \"overlap_ratio\": 0.7764571353075623,\n      \"intersection_angle_degrees\": 101.87465779704648\n    },\n    {\n      \"n\": 4,\n      \"area\": 3.32358486472375,\n      \"petal_length\": 2.3271851424365386,\n      \"overlap_ratio\": 0.7803612880645131,\n      \"intersection_angle_degrees\": 102.58733301559448\n    },\n    {\n      \"n\": 8,\n      \"area\": 3.230250435316922,\n      \"petal_length\": 2.168204838178412,\n      \"overlap_ratio\": 0.7841371226364848,\n      \"intersection_angle_degrees\": 103.28188588028812\n    },\n    {\n      \"n\": 16,\n      \"area\": 3.185354786281402,\n      \"petal_length\": 2.085341080486351,\n      \"overlap_ratio\": 0.7850827892386882,\n      \"intersection_angle_degrees\": 103.45667180463695\n    },\n    {\n      \"n\": 32,\n      \"area\": 3.1633341934335952,\n      \"petal_length\": 2.0429919704277126,\n      \"overlap_ratio\": 0.7853193127331932,\n      \"intersection_angle_degrees\": 103.50044087145697\n    },\n    {\n      \"n\": 64,\n      \"area\": 3.1524288083223326,\n      \"petal_length\": 2.021577887444041,\n      \"overlap_ratio\": 0.7853784502860752,\n      \"intersection_angle_degrees\": 103.51138768832278\n    }\n  ],\n  \"area_first_coefficient\": 0.6913098038983282,\n  \"area_pell\": 3.525494348078172,\n  \"lattes\": {\n    \"f_1_plus_i\": \"-I*(x**2 - 1)/(2*x)\",\n    \"duplication\": \"(x**2 + 1)**2/(4*x*(x**2 - 1))\",\n    \"f_comp_f_plus_F\": \"0\",\n    \"duplication_derivative\": \"(x**2 + 1)*(x**2 - 2*x - 1)*(x**2 + 2*x - 1)/(4*x**2*(x - 1)**2*(x + 1)**2)\"\n  },\n  \"belyi_rational\": [\n    {\n      \"x\": \"1\",\n      \"triple\": [\n        4,\n        121,\n        125\n      ],\n      \"radical\": 110,\n      \"quality\": 1.027195810121916\n    },\n    {\n      \"x\": \"5/3\",\n      \"triple\": [\n        375,\n        3721,\n        4096\n      ],\n      \"radical\": 1830,\n      \"quality\": 1.1072533652194176\n    }\n  ],\n  \"chebyshev_checked_n\": [\n    1,\n    2,\n    3,\n    4,\n    5,\n    6,\n    7,\n    8,\n    9,\n    10,\n    11,\n    12,\n    13,\n    14,\n    15,\n    16,\n    17,\n    18,\n    19,\n    20,\n    21,\n    22,\n    23,\n    24,\n    25,\n    26,\n    27,\n    28,\n    29\n  ],\n  \"pell\": {\n    \"word_RLLRRL\": \"Matrix([[10, 7], [7, 5]])\",\n    \"inverse_endpoint\": \"Matrix([[1], [1]])\",\n    \"U\": \"Matrix([[3, 4], [2, 3]])\",\n    \"L2R2\": \"Matrix([[1, 2], [2, 5]])\",\n    \"exact_conjugacy\": true\n  },\n  \"lemniscate_derivatives_first\": {\n    \"1\": \"1\",\n    \"5\": \"-12\",\n    \"9\": \"3024\",\n    \"13\": \"-4390848\",\n    \"17\": \"21224560896\",\n    \"21\": \"-257991277243392\",\n    \"25\": \"6628234834692624384\",\n    \"29\": \"-319729080846260095008768\"\n  },\n  \"split_prime_counterexamples\": [\n    {\n      \"prime\": 157,\n      \"index\": 101,\n      \"valuation\": 1,\n      \"A_n\": \"-16881395076267300214914984939559032110578255489561271201946873647430845378419859176567040180949161866552822541305808215187607930273792\"\n    },\n    {\n      \"prime\": 181,\n      \"index\": 105,\n      \"valuation\": 1,\n      \"A_n\": \"163892650584509559183783379862947414747205131322526940978981825197439859256089570750719229631097949417233835986852028168610807164090852573184\"\n    },\n    {\n      \"prime\": 233,\n      \"index\": 229,\n      \"valuation\": 1,\n      \"A_n\": \"-2889705949064101604935849736053268427768026929935170633544867487189997912727219256236003145920235086716612600192208599314244003639393458539181627379215690052478186637465377130887691417904983778287068688305713295459530607865274546136256443087639836876245474309973218149644738049061375999516386633768095365205352626158679401938919215222577508763801369504464040420427875535649853407232\"\n    },\n    {\n      \"prime\": 337,\n      \"index\": 193,\n      \"valuation\": 1,\n      \"A_n\": \"26373063612916613936898022505964530881191505529239696291998805520876211038385232917819408921930483851289677657043008189238000898335609523698997361699435970230444638185057967419534314277117937035220504015959769468001181822737005330169725981440497320027781202229869776757387062021067162045560625576580309057536\"\n    },\n    {\n      \"prime\": 353,\n      \"index\": 245,\n      \"valuation\": 1,\n      \"A_n\": \"-15140024449478016839985149810119848186847182578297960564652252476319164801055613442309104545061976153129473164097274326956270441088420788447904767604765216235148503958730420278806570182938187503199975878754121501942375766763764878055659278479510472822017250762742291916861477068223068408193234104506428356025088809907651274706074474265507061271215752375272169044138518711205346029925995537824407897583611855306227712\"\n    },\n    {\n      \"prime\": 409,\n      \"index\": 361,\n      \"valuation\": 1,\n      \"A_n\": \"498587271147922549070842546736967430843254254273416108164335394480577034876691144739803138632918225758930656321241896015986333056904249545971401276315463761134081556517895631663874954895876947966700408750397827436771906704553644494169775875120902973498545784411255277358309202245891494423710756398524947764024659226865941679553535059935058472421438816670209513236731644092223015136329859965409899722735412006490388351683785600722894545123733227850702122688490043154374891192800729871385524588344037661775421907026679037981400174112843205177064199540337151280994513818056442373332564299262130692970610668071931937647844964800069985367736020221367741788857523056229161631744\"\n    },\n    {\n      \"prime\": 449,\n      \"index\": 109,\n      \"valuation\": 1,\n      \"A_n\": \"-1851784675374349691512311241395128568176880124903481837085915621639183198153607604817661035603232174678747185786097337797033533628903178745170362368\"\n    }\n  ],\n  \"split_prime_independent_verification\": {\n    \"p\": 157,\n    \"index\": 101,\n    \"modulus\": 24649,\n    \"A_n_mod_p_squared\": 471,\n    \"two_recurrences_agree\": true\n  }\n}\n",
       "stderr": "",
-      "seconds": 2.7937
+      "seconds": 2.7918
     },
     {
       "script": "foundations/waves_transfer_checks.py",
@@ -56,7 +112,7 @@
       "returncode": 0,
       "stdout": "{\"all_passed\": true, \"total_cases\": 126, \"output\": \"/workspace/scratch/ccbb2a6e3e29/structural-mathematics-interface/applications/sufficient_interfaces/foundations/waves_transfer_checks.json\"}\n",
       "stderr": "",
-      "seconds": 1.6082
+      "seconds": 1.6469
     },
     {
       "script": "foundations/common_structure_checks.py",
@@ -64,7 +120,7 @@
       "returncode": 0,
       "stdout": "{\"checks\": 51, \"passed\": true, \"receipt\": \"/workspace/scratch/ccbb2a6e3e29/structural-mathematics-interface/applications/sufficient_interfaces/foundations/common_structure_checks.json\"}\n",
       "stderr": "",
-      "seconds": 0.3759
+      "seconds": 0.4349
     },
     {
       "script": "foundations/factoring_checks.py",
@@ -72,7 +128,7 @@
       "returncode": 0,
       "stdout": "{\"output\": \"/workspace/scratch/ccbb2a6e3e29/structural-mathematics-interface/applications/sufficient_interfaces/foundations/factoring_checks.json\", \"matrix_cases\": 420, \"torus_points_checked\": 3196, \"pell_examples\": 5, \"all_checks_passed\": true}\n",
       "stderr": "",
-      "seconds": 0.1361
+      "seconds": 0.1274
     },
     {
       "script": "foundations/ym_schur_checks.py",
@@ -80,7 +136,7 @@
       "returncode": 0,
       "stdout": "{\"checks\": 70, \"output\": \"/workspace/scratch/ccbb2a6e3e29/structural-mathematics-interface/applications/sufficient_interfaces/foundations/ym_schur_checks.json\", \"gap_strict_lower\": \"1731053/154045\"}\n",
       "stderr": "",
-      "seconds": 0.4755
+      "seconds": 0.5108
     },
     {
       "script": "foundations/spectral_completion_checks.py",
@@ -88,7 +144,7 @@
       "returncode": 0,
       "stdout": "{\n  \"orders\": 17,\n  \"moment_equalities\": 153,\n  \"interpolation_checks\": 153,\n  \"sha256\": \"0e0a01ed863b763316be9ba9df3cef306ebbc9ecd6b7d39a386e70f885392ab3\",\n  \"example_m4\": {\n    \"order\": 4,\n    \"nodes\": [\n      \"1/12\",\n      \"1/6\",\n      \"1/4\",\n      \"1/3\",\n      \"5/12\"\n    ],\n    \"original_weights\": [\n      \"1/5\",\n      \"1/5\",\n      \"1/5\",\n      \"1/5\",\n      \"1/5\"\n    ],\n    \"tail_total_mass\": \"1/15400\",\n    \"corrected_node_weights\": [\n      \"9756757/50127000\",\n      \"320723/1432200\",\n      \"121013/759500\",\n      \"1449202/6265875\",\n      \"1365887/7161000\"\n    ],\n    \"lagrange_at_1\": [\n      \"210\",\n      \"-924\",\n      \"1540\",\n      \"-1155\",\n      \"330\"\n    ],\n    \"mean_lagrange_on_infinite_tail\": [\n      \"268643/3255\",\n      \"-34283/93\",\n      \"679514/1085\",\n      \"-1568216/3255\",\n      \"66313/465\"\n    ],\n    \"common_moments\": [\n      \"1\",\n      \"1/4\",\n      \"11/144\",\n      \"5/192\",\n      \"979/103680\"\n    ],\n    \"gapped_top_transfer_eigenvalue\": \"5/12\",\n    \"gapless_tail\": {\n      \"j_start\": 2,\n      \"transfer_eigenvalue\": \"1-2^-j\",\n      \"mass\": \"eta * 2^(1-j)\",\n      \"atom_at_1\": false\n    },\n    \"equality_checks\": 5\n  }\n}\n",
       "stderr": "",
-      "seconds": 0.2361
+      "seconds": 0.2327
     },
     {
       "script": "foundations/markov_return_checks.py",
@@ -96,7 +152,7 @@
       "returncode": 0,
       "stdout": "{\"singular_residual_example\": {\"R\": \"7/18\", \"target_before_return\": \"4/9\", \"escape_before_return\": \"1/6\", \"absorption\": \"8/11\"}, \"half_line_absorption\": {\"symmetric\": \"1\", \"p_2_over_3\": \"2/3\"}, \"finite_gamblers_ruin_recurrence_checks\": 273, \"scope\": \"Exact finite identities; infinite limits and minimality proved in markov_returns.md.\"}\n",
       "stderr": "",
-      "seconds": 0.4453
+      "seconds": 0.4418
     },
     {
       "script": "foundations/common_independent_review_checks.py",
@@ -104,10 +160,10 @@
       "returncode": 0,
       "stdout": "{\"checks\": 15, \"passed\": true}\n",
       "stderr": "",
-      "seconds": 0.4157
+      "seconds": 0.4195
     }
   ],
-  "fresh_auxiliary_lean_theorems": 32,
+  "fresh_auxiliary_lean_theorems": 58,
   "core_workbench_rebuilt": false,
   "scope": "Exact finite examples and checker validation; universal analytic/arithmetic proofs are in the written source. Full 4D Yang-Mills, general polynomial-time factoring, and general MAX-CUT are not proved."
 }
