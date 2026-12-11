@@ -1,0 +1,279 @@
+{
+  "status": "PASS",
+  "source_sha256": "1becb61a4af8dd76ff659a4e6e85cd072d631dba2ead722067f5b6d298dc1774",
+  "olean_sha256": "e98edd5177b834f5f0ebe2bb9b345d1cf6082c42dd7292ea1402f39732071809",
+  "controls": {
+    "controls/checkpoint/boundary/reject_drop_boundary.lean": {
+      "sha256": "ca225b9d171531546ccf9eae9b03ec79dd2cf5eba400b4a0142cbc07dcb37b1d",
+      "exit_code": 1,
+      "seconds": 1.643,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_boundary_reject_drop_boundary.lean:7:2: error: Tactic `decide` proved that the proposition\n  \u2203 inside, formulaValue (join inside fun x => true) (source [] [(0, ())]) = true\nis false\n"
+    },
+    "controls/checkpoint/boundary/reject_drop_hidden_goal.lean": {
+      "sha256": "2c166c3e070b8d9d1ef3ce5c0bd0c193b74bcdf4e17cfafddb7ff2d081bd978d",
+      "exit_code": 1,
+      "seconds": 1.586,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_boundary_reject_drop_hidden_goal.lean:6:2: error: Tactic `decide` proved that the proposition\n  0 < goalLiftCount [] [] [[Literal.neg (Sum.inl 0)]] fun x => false\nis false\n"
+    },
+    "controls/checkpoint/boundary/reject_free_boundary_table.lean": {
+      "sha256": "66d4e5ad90de96ea470c4c4e7cd7d2111fd23f31d39dce0b10c4c4184e4b94da",
+      "exit_code": 1,
+      "seconds": 1.599,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_boundary_reject_free_boundary_table.lean:4:2: error: Tactic `decide` proved that the proposition\n  Fintype.card (Fin 3 \u2192 Bool) = 3\nis false\n"
+    },
+    "controls/checkpoint/boundary/reject_independent_support_composition.lean": {
+      "sha256": "de0bcc9bf369f60de2b4d002a9729590e7534d385d7ac2f5e432f6b638a50bb0",
+      "exit_code": 1,
+      "seconds": 1.316,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_boundary_reject_independent_support_composition.lean:4:2: error: Tactic `decide` proved that the proposition\n  \u2203 b, b = false \u2227 b = true\nis false\n"
+    },
+    "controls/checkpoint/boundary/reject_modular_mass_for_existence.lean": {
+      "sha256": "f69438f139c9099c639cb061083696f9da8503749b050a69759bfe56882f426c",
+      "exit_code": 1,
+      "seconds": 1.187,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_boundary_reject_modular_mass_for_existence.lean:5:2: error: Tactic `decide` proved that the proposition\n  0 < (residualCount [] fun x => false) % 3\nis false\n"
+    },
+    "controls/checkpoint/boundary/reject_pair_boundary_as_extendible.lean": {
+      "sha256": "3e6c5b688dd89bf0a0940d4580ad07879441515980ea80c2a2d312c5a0da489e",
+      "exit_code": 1,
+      "seconds": 1.166,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_boundary_reject_pair_boundary_as_extendible.lean:5:2: error: Tactic `decide` proved that the proposition\n  0 < Expr.eval (critical fun x => false) (compileResidual (pairEdges 2))\nis false\n"
+    },
+    "controls/checkpoint/boundary/reject_raw_count_as_selector_count.lean": {
+      "sha256": "16c9cdf515d26ab28d562525af54ac1cd151650abb5390a288471750004e0602",
+      "exit_code": 1,
+      "seconds": 1.813,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_boundary_reject_raw_count_as_selector_count.lean:5:2: error: Tactic `decide` proved that the proposition\n  (residualCount [] fun x => false) = 2\nis false\n"
+    },
+    "controls/checkpoint/compiler/reject_bad_hall_certificate_as_answer.lean": {
+      "sha256": "bbabe5c7294870a79229f322d46336af00c3c40b4da19473ec469f7965f255ab",
+      "exit_code": 1,
+      "seconds": 1.283,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_compiler_reject_bad_hall_certificate_as_answer.lean:9:2: error: Tactic `decide` proved that the proposition\n  UnifiedCompiler.isUnsupported\n      (match PreservationPush.AcquiredExtension.Result.unsupported with\n      | PreservationPush.AcquiredExtension.Result.unsupported =>\n        fromCluster\n          (CompatibilityPush.ClusterMatching.readRawCertificate (protectedSource ColoringStall.source []) fun x =>\n            CompatibilityPush.ClusterMatching.Certificate.hallCut Finset.univ)\n      | PreservationPush.AcquiredExtension.Result.unsat => PreservationPush.AcquiredExtension.Result.unsat\n      | PreservationPush.AcquiredExtension.Result.witness w => PreservationPush.AcquiredExtension.Result.witness w) =\n    false\nis false\n"
+    },
+    "controls/checkpoint/compiler/reject_boundary_gate_drops_hidden_constraint.lean": {
+      "sha256": "3fed2d532c0e23fabaede7386809e0e5a6ecefe06038faabf4324d4368922a46",
+      "exit_code": 1,
+      "seconds": 1.814,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_compiler_reject_boundary_gate_drops_hidden_constraint.lean:6:68: error: Tactic `decide` proved that the proposition\n  (acquire badSource missingConstraint).isSome = true\nis false\n"
+    },
+    "controls/checkpoint/compiler/reject_malformed_word_as_witness.lean": {
+      "sha256": "4b2a2feabda788346a99e6d3154cc134a2bbb5c3f5da0e9f9e22743728e99800",
+      "exit_code": 1,
+      "seconds": 1.293,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_compiler_reject_malformed_word_as_witness.lean:4:73: error: Tactic `decide` proved that the proposition\n  ExtensionCompiler.isWitness (EncodedExtension.solveWord [] fun x x_1 => ClusterMatching.Certificate.hallCut \u2205) = true\nis false\n"
+    },
+    "controls/checkpoint/compiler/reject_protected_goal_erased.lean": {
+      "sha256": "8dfde6e6da5d1e0a7617a87093546859ea16736b797bd66e424eac2b25aefc89",
+      "exit_code": 1,
+      "seconds": 1.938,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_compiler_reject_protected_goal_erased.lean:4:57: error: Tactic `decide` proved that the proposition\n  Sat (fun x => true) (protectedSource [] [Literal.neg 0])\nis false\n"
+    },
+    "controls/checkpoint/matching/reject_conditioning_forced_conflict.lean": {
+      "sha256": "06e87b083da656e11974d5e7ea660d843f340704b3ca48734cb1e2381f8e66de",
+      "exit_code": 1,
+      "seconds": 1.909,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_matching_reject_conditioning_forced_conflict.lean:5:2: error: Tactic `decide` proved that the proposition\n  \u2200 e \u2208 [(0, 1)], \u00ac(e.1 \u2208 {0, 1} \u2227 e.2 \u2208 {0, 1})\nis false\n"
+    },
+    "controls/checkpoint/matching/reject_conditioning_free_branch_count.lean": {
+      "sha256": "55194dcb5c8e113a97fa769c256fd76f4b6bbac32e858da3d60ec056b4e4ae56",
+      "exit_code": 1,
+      "seconds": 1.346,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_matching_reject_conditioning_free_branch_count.lean:2:61: error: Tactic `decide` proved that the proposition\n  {0, 1}.powerset.card = 2\nis false\n"
+    },
+    "controls/checkpoint/matching/reject_conditioning_ignores_forced_neighbor.lean": {
+      "sha256": "d1bf872ad36901707f414d2255533962211546b7463f1131aa962450a5a9eb4a",
+      "exit_code": 1,
+      "seconds": 1.646,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_matching_reject_conditioning_ignores_forced_neighbor.lean:3:63: error: Tactic `decide` proved that the proposition\n  Available [(0, 1)] {0} {0} 1\nis false\n"
+    },
+    "controls/checkpoint/matching/reject_invalid_matching.lean": {
+      "sha256": "87aa10180d13ed2931a0aba21c9e7afadf408f8b2241f1b21ae43276ddd1d025",
+      "exit_code": 1,
+      "seconds": 1.347,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_matching_reject_invalid_matching.lean:5:98: error: Tactic `decide` proved that the proposition\n  Selection k2Blocks (representative k2Edges) fun i => if \u2191i = 0 then 0 else 3\nis false\n"
+    },
+    "controls/checkpoint/matching/reject_missing_clique_completion.lean": {
+      "sha256": "2a0e930d307b0efeeb0c1539996e4044fd81a260e3d2f08f312bbb56f9d36495",
+      "exit_code": 1,
+      "seconds": 1.662,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_matching_reject_missing_clique_completion.lean:3:68: error: Tactic `decide` proved that the proposition\n  CliqueComplete pathEdges (representative pathEdges)\nis false\n"
+    },
+    "controls/checkpoint/matching/reject_missing_ownership.lean": {
+      "sha256": "6fbdddf522932b1b8029c47019af2634b1531fc01f0ad8b03e42e75c5fe6b32d",
+      "exit_code": 1,
+      "seconds": 1.27,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_matching_reject_missing_ownership.lean:3:36: error: Tactic `decide` proved that the proposition\n  Owners sharedBlocks\nis false\n"
+    },
+    "controls/checkpoint/matching/reject_model_count_equals_selector_count.lean": {
+      "sha256": "81c7f5e10b595581e958d93433961c786bec2644f8a3d6cc130c5d5f93289569",
+      "exit_code": 1,
+      "seconds": 1.472,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_matching_reject_model_count_equals_selector_count.lean:5:49: error: Tactic `decide` proved that the proposition\n  k2Models.card = k2Selectors.card\nis false\n"
+    },
+    "controls/checkpoint/matching/reject_source_reader_drops_negative_literal.lean": {
+      "sha256": "29ba86ebc8a3d7c249b6bfdff0031f98efe4b59c4ad851c6dce0e21ea4a1c44c",
+      "exit_code": 1,
+      "seconds": 1.181,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_matching_reject_source_reader_drops_negative_literal.lean:3:86: error: Tactic `decide` proved that the proposition\n  (readSource [[Literal.pos 0, Literal.neg 1]]).isSome = true\nis false\n"
+    },
+    "controls/checkpoint/matching/reject_unchecked_certificate.lean": {
+      "sha256": "7fdf5192e2d0012ada47b509e217b4bee6837a221831dbb38258ce21688bee2d",
+      "exit_code": 1,
+      "seconds": 1.539,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_matching_reject_unchecked_certificate.lean:6:78: error: Tactic `decide` proved that the proposition\n  (readRawCertificate ColoringStall.source fun parsed => Certificate.matching (Vector.ofFn fun x => 0)) \u2260\n    Outcome.unsupported\nis false\n"
+    },
+    "controls/checkpoint/matching/reject_wrong_hall_capacity.lean": {
+      "sha256": "5f65b3a0c778e576b8839152c425899bd7a6e2f39c25db48c36e6cc0c634d335",
+      "exit_code": 1,
+      "seconds": 2.029,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_matching_reject_wrong_hall_capacity.lean:5:83: error: Tactic `decide` proved that the proposition\n  (neighbors k4Blocks (representative k4Edges) Finset.univ).card \u2265 4\nis false\n"
+    },
+    "controls/checkpoint/theory/reject_constant_padding_count.lean": {
+      "sha256": "9cf8b0f4970b5f44c623305d7acb8b4e15e456f54c0d07098e77e50143097c98",
+      "exit_code": 1,
+      "seconds": 1.32,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_theory_reject_constant_padding_count.lean:2:70: error: Tactic `decide` proved that the proposition\n  MatchingExtension.UniversalPadding.liftCount true = 2\nis false\n"
+    },
+    "controls/checkpoint/theory/reject_drop_twin_multiplicity.lean": {
+      "sha256": "a6928b2703129b0781ecd368a5cdba8ba8569021db593a0cd390e83bd4f173ba",
+      "exit_code": 1,
+      "seconds": 1.368,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_theory_reject_drop_twin_multiplicity.lean:2:71: error: Tactic `decide` proved that the proposition\n  MatchingExtension.UniversalPadding.twinWeight true = 3\nis false\n"
+    },
+    "controls/checkpoint/theory/reject_small_complete_representative_family.lean": {
+      "sha256": "de448554267b4f05ac1b5dd3146b15537ecff8f8e4c77d0fae120f32667683c4",
+      "exit_code": 1,
+      "seconds": 1.179,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_theory_reject_small_complete_representative_family.lean:2:79: error: Tactic `decide` proved that the proposition\n  (MatchingExtension.ContinuationSeparation.family 4 2).card \u2264 4\nis false\n"
+    },
+    "controls/checkpoint/theory/reject_wrong_complement_receiver.lean": {
+      "sha256": "b85b606a7d880588f8da0b94f8fa6747d759744c41788f436a29c5add59e11af",
+      "exit_code": 1,
+      "seconds": 1.344,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_checkpoint_theory_reject_wrong_complement_receiver.lean:2:106: error: Tactic `decide` proved that the proposition\n  Disjoint {0} (MatchingExtension.ContinuationSeparation.complement {1})\nis false\n"
+    },
+    "controls/current/boundary/prefix_reject_extra_outside_blocker.lean": {
+      "sha256": "7ec370765886e6ac37696cdd0442c78a6c4835d4a9db76b32dc7609f8a2f8f1d",
+      "exit_code": 1,
+      "seconds": 1.187,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_boundary_prefix_reject_extra_outside_blocker.lean:5:2: error: Tactic `decide` proved that the proposition\n  { covered := \u2205, future := \u2205, outside := \u2205 }.covered \u2286 { covered := \u2205, future := \u2205, outside := {0} }.covered \u2227\n    { covered := \u2205, future := \u2205, outside := {0} }.future \u2286 { covered := \u2205, future := \u2205, outside := \u2205 }.future \u2227\n      { covered := \u2205, future := \u2205, outside := {0} }.outside \u2286 { covered := \u2205, future := \u2205, outside := \u2205 }.outside\nis false\n"
+    },
+    "controls/current/boundary/prefix_reject_ignored_future.lean": {
+      "sha256": "4359d101900ba80fc51da309a3f1b3ef43d752a45081b4b6092a45575a010f50",
+      "exit_code": 1,
+      "seconds": 1.509,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_boundary_prefix_reject_ignored_future.lean:5:2: error: Tactic `decide` proved that the proposition\n  true = false \u2228 1 \u2209 { covered := \u2205, future := {1}, outside := \u2205 }.future\nis false\n"
+    },
+    "controls/current/boundary/prefix_reject_lost_coverage.lean": {
+      "sha256": "00557478518203b3de2a678f01c95f9504752d8f36a9ab6cdd0fed11c354700c",
+      "exit_code": 1,
+      "seconds": 1.468,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_boundary_prefix_reject_lost_coverage.lean:5:2: error: Tactic `decide` proved that the proposition\n  { covered := {0}, future := \u2205, outside := \u2205 }.covered \u2286 { covered := \u2205, future := \u2205, outside := \u2205 }.covered \u2227\n    { covered := \u2205, future := \u2205, outside := \u2205 }.future \u2286 { covered := {0}, future := \u2205, outside := \u2205 }.future \u2227\n      { covered := \u2205, future := \u2205, outside := \u2205 }.outside \u2286 { covered := {0}, future := \u2205, outside := \u2205 }.outside\nis false\n"
+    },
+    "controls/current/boundary/prefix_reject_self_loop.lean": {
+      "sha256": "27df3d9d54d3e0d2d671914f282a42946b5379327f903df449dc7702b229d1d7",
+      "exit_code": 1,
+      "seconds": 1.348,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_boundary_prefix_reject_self_loop.lean:5:2: error: Tactic `decide` proved that the proposition\n  \u2200 e \u2208 [(0, 0)], \u00ac(e.1 \u2208 {0} \u2227 e.2 \u2208 {0})\nis false\n"
+    },
+    "controls/current/boundary/reject_count_preservation.lean": {
+      "sha256": "f823b3d2decb8e6ade711dcdb15d40138680cdea3332475c22b3446f333b220d",
+      "exit_code": 1,
+      "seconds": 1.604,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_boundary_reject_count_preservation.lean:3:67: error: Tactic `decide` proved that the proposition\n  modelCount2 [[0, 1]] [] = pinnedCount2 [[0, 1]] []\nis false\n"
+    },
+    "controls/current/boundary/reject_internal_twin_weight.lean": {
+      "sha256": "3ba5567fbac38daf18b07fff4ff33a8ae4a81dfc0aded0361d41c3d8de578f84",
+      "exit_code": 1,
+      "seconds": 1.447,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_boundary_reject_internal_twin_weight.lean:3:50: error: Tactic `decide` proved that the proposition\n  modelCount2 [[0, 1]] [(0, 1)] = 3\nis false\n"
+    },
+    "controls/current/boundary/reject_missing_conflict_dominance.lean": {
+      "sha256": "9385230d80e9a4f56e66953e993e65e3d3ad53d923ef6fd2860c6311847151ad",
+      "exit_code": 1,
+      "seconds": 1.183,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_boundary_reject_missing_conflict_dominance.lean:3:87: error: Tactic `decide` proved that the proposition\n  dominanceCheck (fun x => [0, 1]) [(0, 2)] 0 1 = true\nis false\n"
+    },
+    "controls/current/boundary/reject_missing_looplessness.lean": {
+      "sha256": "90ebd32c07c78d3a2f24046aa102a8b44b2ae9106e29c9bf21bd0e0c4cd4a86f",
+      "exit_code": 1,
+      "seconds": 1.373,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_boundary_reject_missing_looplessness.lean:3:87: error: Tactic `decide` proved that the proposition\n  dominanceCheck (fun x => [0, 1]) [(0, 0)] 0 1 = true\nis false\n"
+    },
+    "controls/current/boundary/reject_missing_positive_role.lean": {
+      "sha256": "c034f39bf2aec914b8bead6e11d501fcd16bd11fad1f7049587261383396de01",
+      "exit_code": 1,
+      "seconds": 1.547,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_boundary_reject_missing_positive_role.lean:3:78: error: Tactic `decide` proved that the proposition\n  dominanceCheck (fun x => [1]) [] 0 1 = true\nis false\n"
+    },
+    "controls/current/boundary/reject_revival.lean": {
+      "sha256": "bd766609fd208ebf198f3b375b1a308485a7d6297bbfa1058b60b973564551d6",
+      "exit_code": 1,
+      "seconds": 1.274,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_boundary_reject_revival.lean:3:79: error: Tactic `decide` proved that the proposition\n  applyPlan [(0, 1), (1, 0)] (fun x => true) 1 = false\nis false\n"
+    },
+    "controls/current/boundary/reject_same_atom.lean": {
+      "sha256": "a3ad3f34bf0eedefb341ad3cb05843335b0698444892b56452e788674eccb132",
+      "exit_code": 1,
+      "seconds": 1.436,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_boundary_reject_same_atom.lean:3:81: error: Tactic `decide` proved that the proposition\n  dominanceCheck (fun x => [0, 1]) [] 0 0 = true\nis false\n"
+    },
+    "controls/current/boundary/reject_unsafe_goal.lean": {
+      "sha256": "a9536aa3a98e075410008028b0e5de50a166172f2dd80f3cf7086c6f030b9642",
+      "exit_code": 1,
+      "seconds": 1.213,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_boundary_reject_unsafe_goal.lean:3:66: error: Tactic `decide` proved that the proposition\n  repair 0 1 (state2 false true) 1 = true\nis false\n"
+    },
+    "controls/current/boundary/reject_unscanned_goal.lean": {
+      "sha256": "b7f046def9bd127da19ac9fc5c6f4a34c491caeaf1df752bda8e3b0efa147bc9",
+      "exit_code": 1,
+      "seconds": 1.2,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_boundary_reject_unscanned_goal.lean:3:78: error: Tactic `decide` proved that the proposition\n  pureCheck [[Literal.pos 0], [Literal.neg 0]] 0 true = true\nis false\n"
+    },
+    "controls/current/lean/reject_cube_negative_literal_polarity.lean": {
+      "sha256": "3457fef5a57e04e25d29b02953e2da64f4645b86ac34865f45693763df229066",
+      "exit_code": 1,
+      "seconds": 1.247,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_lean_reject_cube_negative_literal_polarity.lean:3:63: error: Tactic `decide` proved that the proposition\n  clauseValue \u2205 {1} \u2205 = false\nis false\n"
+    },
+    "controls/current/lean/reject_cube_omits_candidate_coverage.lean": {
+      "sha256": "558dd12fb5cb9e5cc29b24bfd8a33540f7845b89aa716c3bacdeae100ccc81da",
+      "exit_code": 1,
+      "seconds": 1.294,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_lean_reject_cube_omits_candidate_coverage.lean:3:72: error: Tactic `decide` proved that the proposition\n  checkCube smallBlock [] {1} id Finset.univ \u2205 {1} = true\nis false\n"
+    },
+    "controls/current/lean/reject_cube_uses_nonstrict_capacity.lean": {
+      "sha256": "3ace626ba5135a12697f9a8aab9a783c1697c9809ecc167ad8339bdc3ecc59f8",
+      "exit_code": 1,
+      "seconds": 1.323,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_lean_reject_cube_uses_nonstrict_capacity.lean:3:70: error: Tactic `decide` proved that the proposition\n  checkCube smallBlock [] \u2205 id Finset.univ {0} \u2205 = true\nis false\n"
+    },
+    "controls/current/lean/reject_cut_ignores_optional_demand.lean": {
+      "sha256": "39b3ce3094f7cf35115200391608624fb7822524ec13f1771cdb4b10857671fe",
+      "exit_code": 1,
+      "seconds": 1.337,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_lean_reject_cut_ignores_optional_demand.lean:3:82: error: Tactic `decide` proved that the proposition\n  cutValue (compile smallBlock [] {0} id) {0} Finset.univ \u2205 = false\nis false\n"
+    },
+    "controls/current/lean/reject_profile_omits_target_safety.lean": {
+      "sha256": "69218c1b3de7c0523d6d09e8a1ff57ee73125dac1367cfdaef713b299ca2f788",
+      "exit_code": 1,
+      "seconds": 1.432,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_lean_reject_profile_omits_target_safety.lean:5:2: error: Tactic `decide` proved that the proposition\n  \u00ac(0 \u2208 {0, 2} \u2227 2 \u2208 {0, 2})\nis false\n"
+    },
+    "controls/current/lean/reject_profile_omits_unowned_neighbor.lean": {
+      "sha256": "1845833d658676eb9972b039325717f5dc8bd47227b0fe3d5eef3817bd63b6c5",
+      "exit_code": 1,
+      "seconds": 1.328,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_lean_reject_profile_omits_unowned_neighbor.lean:3:90: error: Tactic `decide` proved that the proposition\n  outsideNeighbors oneEdge {0, 1} {1} = outsideNeighbors oneEdge {0, 1} {0}\nis false\n"
+    },
+    "controls/current/lean/reject_terminal_profile_ignores_future_pin_blockers.lean": {
+      "sha256": "0a57f1736deded6c563868e986b18eaf3c48ebb7625fbdf6851c814c7b6235b8",
+      "exit_code": 1,
+      "seconds": 1.335,
+      "output": "/tmp/sat-current-controls-m439lfpo/controls_current_lean_reject_terminal_profile_ignores_future_pin_blockers.lean:5:2: error: Tactic `decide` proved that the proposition\n  \u00ac(0 \u2208 {0, 2} \u2227 2 \u2208 {0, 2}) \u2194 \u00ac(0 \u2208 {1, 2} \u2227 2 \u2208 {1, 2})\nis false\n"
+    }
+  },
+  "control_count": 45,
+  "scope": "Every retained semantic false control freshly rejected against the current complete compiled source. Only import directives are replaced; propositions/proof attempts unchanged."
+}

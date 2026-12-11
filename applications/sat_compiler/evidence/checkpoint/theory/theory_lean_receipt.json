@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "modules": [
+    {
+      "module": "UniversalPadding",
+      "theorems": [
+        "MatchingExtension.UniversalPadding.fixedLift_valid",
+        "MatchingExtension.UniversalPadding.support_universal",
+        "MatchingExtension.UniversalPadding.padded_source_equivalence",
+        "MatchingExtension.UniversalPadding.false_lifts",
+        "MatchingExtension.UniversalPadding.true_lifts",
+        "MatchingExtension.UniversalPadding.exact_lift_count",
+        "MatchingExtension.UniversalPadding.local_fiber_card",
+        "MatchingExtension.UniversalPadding.simultaneous_fiber_card",
+        "MatchingExtension.UniversalPadding.false_twin_weight",
+        "MatchingExtension.UniversalPadding.true_twin_weight",
+        "MatchingExtension.UniversalPadding.exact_twin_weight",
+        "MatchingExtension.UniversalPadding.twin_support_equivalence",
+        "MatchingExtension.UniversalPadding.twin_padded_source_equivalence"
+      ],
+      "sha256": "bfbf025c9e22c5ef13449a81e3b3235601c2ac6493f9a574278857eb765c0b09"
+    },
+    {
+      "module": "TwinFactorization",
+      "theorems": [
+        "MatchingExtension.TwinFactorization.cross_factor",
+        "MatchingExtension.TwinFactorization.twin_core_iff",
+        "MatchingExtension.TwinFactorization.padded_twin_core_equivalence"
+      ],
+      "sha256": "5e5b83494d9b467cefacf4e5d215a3ccdefb327d54234fe114311c9f228a5730"
+    },
+    {
+      "module": "PaddingModulator",
+      "theorems": [
+        "MatchingExtension.PaddingModulator.each_private_path_hit",
+        "MatchingExtension.PaddingModulator.private_path_packing_lower_bound",
+        "MatchingExtension.PaddingModulator.padded_cluster_modulator_lower_bound"
+      ],
+      "sha256": "398028e5abba91d4407414b3ed4746a5e2ab14fc83e619fdb03cb65d8b99c107"
+    },
+    {
+      "module": "ContinuationSeparation",
+      "theorems": [
+        "MatchingExtension.ContinuationSeparation.mem_family",
+        "MatchingExtension.ContinuationSeparation.family_card",
+        "MatchingExtension.ContinuationSeparation.complement_card",
+        "MatchingExtension.ContinuationSeparation.disjoint_complement_iff_subset",
+        "MatchingExtension.ContinuationSeparation.isolating_completion",
+        "MatchingExtension.ContinuationSeparation.balanced_complement_member",
+        "MatchingExtension.ContinuationSeparation.every_actual_representative_required",
+        "MatchingExtension.ContinuationSeparation.actual_representative_exact_card",
+        "MatchingExtension.ContinuationSeparation.actualChoice_injective",
+        "MatchingExtension.ContinuationSeparation.actualChoice_image",
+        "MatchingExtension.ContinuationSeparation.compatibleChoices_iff_disjoint",
+        "MatchingExtension.ContinuationSeparation.actual_choices_isolate",
+        "MatchingExtension.ContinuationSeparation.compatibilityMatrix_eq_delta",
+        "MatchingExtension.ContinuationSeparation.compatibilityRows_independent",
+        "MatchingExtension.ContinuationSeparation.compatibilityMatrix_rank"
+      ],
+      "sha256": "a9271c834ffd3b38e7e7e6b1c6101a1699dfa0c79a070208b1dd4766ba005910"
+    },
+    {
+      "module": "IndependentComposition",
+      "theorems": [
+        "MatchingExtension.IndependentComposition.existence_product",
+        "MatchingExtension.IndependentComposition.independent_fiber_product",
+        "MatchingExtension.IndependentComposition.largest_width_budget",
+        "MatchingExtension.IndependentComposition.polynomial_budget_of_local_bounds"
+      ],
+      "sha256": "45be315748460c88af2d5889be7d1e744c2bd84dc4c0fd7854de36ec4d5ca7bb"
+    },
+    {
+      "module": "RepresentativeRows",
+      "theorems": [
+        "CompatibilityPush.RepresentativeRows.nonzero_on_span_has_generator",
+        "CompatibilityPush.RepresentativeRows.feasible_iff_of_span_cover",
+        "CompatibilityPush.RepresentativeRows.all_receivers_iff_of_span_cover",
+        "CompatibilityPush.RepresentativeRows.cost_dominating_actual_witness",
+        "CompatibilityPush.RepresentativeRows.feasibleAtMost_iff_of_prefixSpan",
+        "CompatibilityPush.RepresentativeRows.minimumCost_iff_of_prefixSpan",
+        "CompatibilityPush.RepresentativeRows.actual_representative_card_bound"
+      ],
+      "sha256": "b3d7d17f7634e82c9ef2548da4021c40573c9e1e06e012af93fc46cc7cf15d3a"
+    }
+  ],
+  "theorem_endpoints": 45,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "negative_controls": [
+    "reject_constant_padding_count.lean",
+    "reject_drop_twin_multiplicity.lean",
+    "reject_small_complete_representative_family.lean",
+    "reject_wrong_complement_receiver.lean"
+  ],
+  "scope": "Fresh Lean compilation and all-public-theorem axiom audit. Exact universal padding support and multiplicities; source continuation family and binomial rank; padding obstruction lower bound; recovered actual-row preservation. No universal polynomial SAT coverage theorem."
+}

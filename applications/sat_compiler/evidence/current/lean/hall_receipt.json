@@ -1,0 +1,540 @@
+{
+  "status": "PASS",
+  "modules": {
+    "SymbolicHall": {
+      "sha256": "28521ce5a062b877865d2fc97074bc788315d44b1a49cb92fe8c36c270000475",
+      "seconds": 1.717,
+      "exit_code": 0,
+      "theorems": [
+        "CompatibilityPush.SymbolicHall.mem_resources",
+        "CompatibilityPush.SymbolicHall.mem_neighbors",
+        "CompatibilityPush.SymbolicHall.matching_iff_demand_hall",
+        "CompatibilityPush.SymbolicHall.matching_card_bound",
+        "CompatibilityPush.SymbolicHall.matching_forbids_region",
+        "CompatibilityPush.SymbolicHall.matching_iff_no_hall_region",
+        "CompatibilityPush.SymbolicHall.nonmatching_iff_separator",
+        "CompatibilityPush.SymbolicHall.cutValue_exact",
+        "CompatibilityPush.SymbolicHall.cutValue_false_iff_region",
+        "CompatibilityPush.SymbolicHall.matching_satisfies_cut",
+        "CompatibilityPush.SymbolicHall.mem_allCuts",
+        "CompatibilityPush.SymbolicHall.matching_iff_all_cuts",
+        "CompatibilityPush.SymbolicHall.allCuts_card_bound",
+        "CompatibilityPush.SymbolicHall.separator_size_bound",
+        "CompatibilityPush.SymbolicHall.pinned_source_iff_all_cuts",
+        "CompatibilityPush.SymbolicHall.source_iff_exists_all_cuts",
+        "CompatibilityPush.SymbolicHall.hall_region_excludes_pinned_model",
+        "CompatibilityPush.SymbolicHall.learned_cut_preserves_goal_models"
+      ]
+    },
+    "HallCubes": {
+      "sha256": "1bb5ec920de2422c4bffbdd75140c90ed0e67aeb63e423a97e0dff3628d9b2ef",
+      "seconds": 1.46,
+      "exit_code": 0,
+      "theorems": [
+        "CompatibilityPush.HallCubes.mem_demandPins",
+        "CompatibilityPush.HallCubes.demandPins_subset",
+        "CompatibilityPush.HallCubes.checkCube_exact",
+        "CompatibilityPush.HallCubes.clauseValue_exact",
+        "CompatibilityPush.HallCubes.clauseValue_false_iff_region",
+        "CompatibilityPush.HallCubes.cube_forces_hall_region",
+        "CompatibilityPush.HallCubes.matching_satisfies_cube_clause",
+        "CompatibilityPush.HallCubes.hall_region_has_cube",
+        "CompatibilityPush.HallCubes.nonmatching_has_violated_cube",
+        "CompatibilityPush.HallCubes.rechecked_blockers_give_sound_clause",
+        "CompatibilityPush.HallCubes.mem_allSourceCubes",
+        "CompatibilityPush.HallCubes.matching_iff_all_source_cubes",
+        "CompatibilityPush.HallCubes.allSourceCubes_card_bound",
+        "CompatibilityPush.HallCubes.falsified_clause_disjoint",
+        "CompatibilityPush.HallCubes.falsified_clause_width_bound",
+        "CompatibilityPush.HallCubes.pinned_source_iff_all_cube_clauses",
+        "CompatibilityPush.HallCubes.source_iff_exists_all_cube_clauses",
+        "CompatibilityPush.HallCubes.source_model_satisfies_checked_clause",
+        "CompatibilityPush.HallCubes.cube_clause_preserves_goal_models"
+      ]
+    },
+    "HallLearning": {
+      "sha256": "2152e461fd736c6283a78dab0b0f94a59d299cbbe655886aa772d5a7fb26c51b",
+      "seconds": 1.032,
+      "exit_code": 0,
+      "theorems": [
+        "CompatibilityPush.HallLearning.checkLearned_exact",
+        "CompatibilityPush.HallLearning.learnedValue_snoc",
+        "CompatibilityPush.HallLearning.matching_satisfies_checked_learning",
+        "CompatibilityPush.HallLearning.learning_preserves_pinned_goal_models",
+        "CompatibilityPush.HallLearning.mem_candidates",
+        "CompatibilityPush.HallLearning.candidates_snoc_subset",
+        "CompatibilityPush.HallLearning.falsified_clause_removes_current",
+        "CompatibilityPush.HallLearning.learned_clause_strict_progress",
+        "CompatibilityPush.HallLearning.candidate_count_bound",
+        "CompatibilityPush.HallLearning.checked_empty_candidate_set_refutes_source"
+      ]
+    },
+    "HallControls": {
+      "sha256": "59b950a5151758cc92ca11ef1b2924aceea6cac30d0491c3fd04972ac488e865",
+      "seconds": 0.965,
+      "exit_code": 0,
+      "theorems": [
+        "CompatibilityPush.HallControls.optional_block_is_not_demanded",
+        "CompatibilityPush.HallControls.optional_block_satisfies_hall_boundary",
+        "CompatibilityPush.HallControls.optional_block_has_pinned_model",
+        "CompatibilityPush.HallControls.uncovered_candidate_counterexample",
+        "CompatibilityPush.HallControls.equal_capacity_is_not_a_deficiency",
+        "CompatibilityPush.HallControls.blocker_literal_has_negative_polarity",
+        "CompatibilityPush.HallControls.one_checked_clause_covers_two_assignments",
+        "CompatibilityPush.HallControls.generalized_clause_keeps_the_satisfying_parameters"
+      ]
+    },
+    "PinProfile": {
+      "sha256": "3039e0d61afc3f8681b37e4baf7d3a7690f0aafae1081c2c0c3530b790052919",
+      "seconds": 1.473,
+      "exit_code": 0,
+      "theorems": [
+        "CompatibilityPush.PinProfile.mem_coveredBlocks",
+        "CompatibilityPush.PinProfile.mem_outsideNeighbors",
+        "CompatibilityPush.PinProfile.equal_profile_dominates",
+        "CompatibilityPush.PinProfile.overwrite_inside",
+        "CompatibilityPush.PinProfile.overwrite_outside",
+        "CompatibilityPush.PinProfile.overwrite_pins",
+        "CompatibilityPush.PinProfile.overwrite_eq_self",
+        "CompatibilityPush.PinProfile.overwrite_overwrite",
+        "CompatibilityPush.PinProfile.source_model_forbids_outside_neighbors",
+        "CompatibilityPush.PinProfile.dominant_pins_transport_model",
+        "CompatibilityPush.PinProfile.overwrite_preserves_exterior_goal",
+        "CompatibilityPush.PinProfile.dominant_pins_transport_goal_model",
+        "CompatibilityPush.PinProfile.transportFiber_injective",
+        "CompatibilityPush.PinProfile.dominant_fiber_count_le",
+        "CompatibilityPush.PinProfile.equal_profile_conditional_counts",
+        "CompatibilityPush.PinProfile.equal_profile_pinned_existence"
+      ]
+    },
+    "PinProfileControls": {
+      "sha256": "9c9e43d47a3fce6d116f07e0024561ffd4ad993644f2ebe16866c26233fdde64",
+      "seconds": 1.171,
+      "exit_code": 0,
+      "theorems": [
+        "CompatibilityPush.PinProfileControls.terminal_profiles_do_not_record_future_pin_conflicts",
+        "CompatibilityPush.PinProfileControls.target_safety_is_not_implied_by_equal_profiles",
+        "CompatibilityPush.PinProfileControls.unowned_outside_neighbor_is_semantically_visible",
+        "CompatibilityPush.PinProfileControls.a_goal_on_pins_is_not_exterior_invariant"
+      ]
+    }
+  },
+  "controls": {
+    "reject_cube_negative_literal_polarity": {
+      "sha256": "3457fef5a57e04e25d29b02953e2da64f4645b86ac34865f45693763df229066",
+      "seconds": 0.935,
+      "exit_code": 1
+    },
+    "reject_cube_omits_candidate_coverage": {
+      "sha256": "558dd12fb5cb9e5cc29b24bfd8a33540f7845b89aa716c3bacdeae100ccc81da",
+      "seconds": 0.942,
+      "exit_code": 1
+    },
+    "reject_cube_uses_nonstrict_capacity": {
+      "sha256": "3ace626ba5135a12697f9a8aab9a783c1697c9809ecc167ad8339bdc3ecc59f8",
+      "seconds": 0.938,
+      "exit_code": 1
+    },
+    "reject_cut_ignores_optional_demand": {
+      "sha256": "39b3ce3094f7cf35115200391608624fb7822524ec13f1771cdb4b10857671fe",
+      "seconds": 1.302,
+      "exit_code": 1
+    },
+    "reject_profile_omits_target_safety": {
+      "sha256": "69218c1b3de7c0523d6d09e8a1ff57ee73125dac1367cfdaef713b299ca2f788",
+      "seconds": 0.973,
+      "exit_code": 1
+    },
+    "reject_profile_omits_unowned_neighbor": {
+      "sha256": "1845833d658676eb9972b039325717f5dc8bd47227b0fe3d5eef3817bd63b6c5",
+      "seconds": 0.933,
+      "exit_code": 1
+    },
+    "reject_terminal_profile_ignores_future_pin_blockers": {
+      "sha256": "0a57f1736deded6c563868e986b18eaf3c48ebb7625fbdf6851c814c7b6235b8",
+      "seconds": 1.032,
+      "exit_code": 1
+    }
+  },
+  "axioms": {
+    "CompatibilityPush.SymbolicHall.mem_resources": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.mem_neighbors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.matching_iff_demand_hall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.matching_card_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.matching_forbids_region": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.matching_iff_no_hall_region": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.nonmatching_iff_separator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.cutValue_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.cutValue_false_iff_region": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.matching_satisfies_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.mem_allCuts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.matching_iff_all_cuts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.allCuts_card_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.separator_size_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.pinned_source_iff_all_cuts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.source_iff_exists_all_cuts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.hall_region_excludes_pinned_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.SymbolicHall.learned_cut_preserves_goal_models": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.mem_demandPins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.demandPins_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.checkCube_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.clauseValue_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.clauseValue_false_iff_region": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.cube_forces_hall_region": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.matching_satisfies_cube_clause": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.hall_region_has_cube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.nonmatching_has_violated_cube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.rechecked_blockers_give_sound_clause": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.mem_allSourceCubes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.matching_iff_all_source_cubes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.allSourceCubes_card_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.falsified_clause_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.falsified_clause_width_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.pinned_source_iff_all_cube_clauses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.source_iff_exists_all_cube_clauses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.source_model_satisfies_checked_clause": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallCubes.cube_clause_preserves_goal_models": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallLearning.checkLearned_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallLearning.learnedValue_snoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallLearning.matching_satisfies_checked_learning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallLearning.learning_preserves_pinned_goal_models": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallLearning.mem_candidates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallLearning.candidates_snoc_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallLearning.falsified_clause_removes_current": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallLearning.learned_clause_strict_progress": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallLearning.candidate_count_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallLearning.checked_empty_candidate_set_refutes_source": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallControls.optional_block_is_not_demanded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallControls.optional_block_satisfies_hall_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallControls.optional_block_has_pinned_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallControls.uncovered_candidate_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallControls.equal_capacity_is_not_a_deficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallControls.blocker_literal_has_negative_polarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallControls.one_checked_clause_covers_two_assignments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.HallControls.generalized_clause_keeps_the_satisfying_parameters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.mem_coveredBlocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.mem_outsideNeighbors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.equal_profile_dominates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.overwrite_inside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.overwrite_outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.overwrite_pins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.overwrite_eq_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.overwrite_overwrite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.source_model_forbids_outside_neighbors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.dominant_pins_transport_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.overwrite_preserves_exterior_goal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.dominant_pins_transport_goal_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.transportFiber_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.dominant_fiber_count_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.equal_profile_conditional_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfile.equal_profile_pinned_existence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfileControls.terminal_profiles_do_not_record_future_pin_conflicts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfileControls.target_safety_is_not_implied_by_equal_profiles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfileControls.unowned_outside_neighbor_is_semantically_visible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.PinProfileControls.a_goal_on_pins_is_not_exterior_invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "theorem_count": 75,
+  "control_count": 7,
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "scope": "Exact optional-demand Hall separation; Boolean cut regions; finite full-cut equivalence; source-checked blocker-cube clauses; every failed parameter has a falsified checked clause; exact full clause-family equivalence; arbitrary-goal preservation; sound learned-clause accumulation and explicit global coverage/refutation; strict finite candidate progress; terminal pin-profile dominance transports every model, injects conditional fibers, and equal safe profiles give a conditional-count bijection while preserving exterior goals. Safety, all outside atoms, and future-pin blockers remain explicit. Cut/learning/profile counts have no uniform polynomial bound."
+}

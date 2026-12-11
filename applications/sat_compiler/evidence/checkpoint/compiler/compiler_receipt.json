@@ -1,0 +1,165 @@
+{
+  "status": "PASS",
+  "modules": {
+    "ExtensionCompiler": {
+      "sha256": "3bc6d5ecab523f4a45d952d45a9b134739cfdac4ddf1b10c8049ba848ea89919",
+      "seconds": 4.383,
+      "exit_code": 0,
+      "theorems": [
+        "CompatibilityPush.ExtensionCompiler.protected_models",
+        "CompatibilityPush.ExtensionCompiler.fallback_witness_sound",
+        "CompatibilityPush.ExtensionCompiler.fallback_unsat_sound",
+        "CompatibilityPush.ExtensionCompiler.solve_witness_sound",
+        "CompatibilityPush.ExtensionCompiler.solve_unsat_sound",
+        "CompatibilityPush.ExtensionCompiler.supported_old_answer_preserved",
+        "CompatibilityPush.ExtensionCompiler.unsupported_of_tag",
+        "CompatibilityPush.ExtensionCompiler.former_sat_fixed_point_now_decided",
+        "CompatibilityPush.ExtensionCompiler.former_unsat_fixed_point_now_decided"
+      ]
+    },
+    "EncodedExtension": {
+      "sha256": "fc20d67447fd873dfe557033e98b5361402a89095a35253ea5330b65f54156af",
+      "seconds": 1.045,
+      "exit_code": 0,
+      "theorems": [
+        "CompatibilityPush.EncodedExtension.solveFormula_witness",
+        "CompatibilityPush.EncodedExtension.solveFormula_unsat",
+        "CompatibilityPush.EncodedExtension.solveWord_encode",
+        "CompatibilityPush.EncodedExtension.solveWord_invalid",
+        "CompatibilityPush.EncodedExtension.solveWord_witness",
+        "CompatibilityPush.EncodedExtension.solveWord_accepts_CNFSAT",
+        "CompatibilityPush.EncodedExtension.solveWord_unsat"
+      ]
+    },
+    "BoundaryReader": {
+      "sha256": "812a631cdf29ca48c6235da8451196ddb70a5f23d061aa564d554221b25ca0db",
+      "seconds": 1.171,
+      "exit_code": 0,
+      "theorems": [
+        "CompatibilityPush.BoundaryReader.sameClauses_models",
+        "CompatibilityPush.BoundaryReader.acquired_boundary_exact",
+        "CompatibilityPush.BoundaryReader.acquired_node_bound"
+      ]
+    }
+  },
+  "controls": {
+    "reject_bad_hall_certificate_as_answer": {
+      "sha256": "bbabe5c7294870a79229f322d46336af00c3c40b4da19473ec469f7965f255ab",
+      "seconds": 1.016,
+      "exit_code": 1
+    },
+    "reject_boundary_gate_drops_hidden_constraint": {
+      "sha256": "3fed2d532c0e23fabaede7386809e0e5a6ecefe06038faabf4324d4368922a46",
+      "seconds": 1.419,
+      "exit_code": 1
+    },
+    "reject_malformed_word_as_witness": {
+      "sha256": "4b2a2feabda788346a99e6d3154cc134a2bbb5c3f5da0e9f9e22743728e99800",
+      "seconds": 1.058,
+      "exit_code": 1
+    },
+    "reject_protected_goal_erased": {
+      "sha256": "8dfde6e6da5d1e0a7617a87093546859ea16736b797bd66e424eac2b25aefc89",
+      "seconds": 0.967,
+      "exit_code": 1
+    }
+  },
+  "axioms": {
+    "CompatibilityPush.ExtensionCompiler.protected_models": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.ExtensionCompiler.fallback_witness_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.ExtensionCompiler.fallback_unsat_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.ExtensionCompiler.solve_witness_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.ExtensionCompiler.solve_unsat_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.ExtensionCompiler.supported_old_answer_preserved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.ExtensionCompiler.unsupported_of_tag": [
+      "propext"
+    ],
+    "CompatibilityPush.ExtensionCompiler.former_sat_fixed_point_now_decided": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.ExtensionCompiler.former_unsat_fixed_point_now_decided": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.EncodedExtension.solveFormula_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.EncodedExtension.solveFormula_unsat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.EncodedExtension.solveWord_encode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.EncodedExtension.solveWord_invalid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.EncodedExtension.solveWord_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.EncodedExtension.solveWord_accepts_CNFSAT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.EncodedExtension.solveWord_unsat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.BoundaryReader.sameClauses_models": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.BoundaryReader.acquired_boundary_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompatibilityPush.BoundaryReader.acquired_node_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "theorem_count": 19,
+  "control_count": 4,
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "scope": "Sound extension of the preceding compiler with checked matching certificates and protected literal goals; both former fixed points resolved; actual encoded CNFSAT witness/nonmembership endpoints; finite raw-source boundary gate and exact typed projection/node bound. Supplied certificate production and boundary proposal production remain separate from these checked readers. Unsupported remains possible; no universal polynomial SAT theorem is asserted."
+}

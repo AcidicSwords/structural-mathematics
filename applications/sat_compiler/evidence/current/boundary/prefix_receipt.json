@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "module": {
+    "sha256": "5fd7bbb6a41a25aefbfd354e4c9188abffd84c6e54dee294a287b7be9da4e45a",
+    "seconds": 1.929,
+    "exit_code": 0
+  },
+  "theorems": [
+    "HallPush.PrefixProfile.mem_blockedIn",
+    "HallPush.PrefixProfile.covered_insert",
+    "HallPush.PrefixProfile.outside_insert",
+    "HallPush.PrefixProfile.blocked_insert",
+    "HallPush.PrefixProfile.blocked_erase_remaining",
+    "HallPush.PrefixProfile.source_transition_exact",
+    "HallPush.PrefixProfile.safe_insert_iff_unblocked",
+    "HallPush.PrefixProfile.allowed_source_exact",
+    "HallPush.PrefixProfile.equal_prefix_key_allowed",
+    "HallPush.PrefixProfile.equal_prefix_key_successors",
+    "HallPush.PrefixProfile.simulates_refl",
+    "HallPush.PrefixProfile.simulates_trans",
+    "HallPush.PrefixProfile.simulates_allowed",
+    "HallPush.PrefixProfile.erase_subset_erase",
+    "HallPush.PrefixProfile.simulates_advance",
+    "HallPush.PrefixProfile.simulation_composes",
+    "HallPush.PrefixProfile.terminal_future_empty",
+    "HallPush.PrefixProfile.terminal_simulation_is_dominance",
+    "HallPush.PrefixProfile.terminal_simulation_transports_goal"
+  ],
+  "controls": {
+    "prefix_reject_extra_outside_blocker": {
+      "sha256": "7ec370765886e6ac37696cdd0442c78a6c4835d4a9db76b32dc7609f8a2f8f1d",
+      "seconds": 0.907,
+      "exit_code": 1
+    },
+    "prefix_reject_ignored_future": {
+      "sha256": "4359d101900ba80fc51da309a3f1b3ef43d752a45081b4b6092a45575a010f50",
+      "seconds": 0.914,
+      "exit_code": 1
+    },
+    "prefix_reject_lost_coverage": {
+      "sha256": "00557478518203b3de2a678f01c95f9504752d8f36a9ab6cdd0fed11c354700c",
+      "seconds": 0.85,
+      "exit_code": 1
+    },
+    "prefix_reject_self_loop": {
+      "sha256": "27df3d9d54d3e0d2d671914f282a42946b5379327f903df449dc7702b229d1d7",
+      "seconds": 0.951,
+      "exit_code": 1
+    }
+  },
+  "axioms": {
+    "HallPush.PrefixProfile.mem_blockedIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.covered_insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.outside_insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.blocked_insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.blocked_erase_remaining": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.source_transition_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.safe_insert_iff_unblocked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.allowed_source_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.equal_prefix_key_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.equal_prefix_key_successors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.simulates_refl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.simulates_trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.simulates_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.erase_subset_erase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.simulates_advance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.simulation_composes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.terminal_future_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.terminal_simulation_is_dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PrefixProfile.terminal_simulation_transports_goal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "theorem_count": 19,
+  "control_count": 4,
+  "scope": "Exact source prefix-key transitions; safety/legality equivalence with looplessness; equality congruence; coverage/future/outside dominance simulation for every legal continuation; explicit final witness transport preserving exterior-invariant goals. No raw-count preservation under dominance and no polynomial frontier-width bound."
+}

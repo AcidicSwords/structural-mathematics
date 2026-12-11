@@ -1,0 +1,12 @@
+name = "sat_compiler"
+version = "0.1.0"
+defaultTargets = ["SATCompiler"]
+
+[[require]]
+name = "PvsNP"
+git = "https://github.com/dean-jordan/p-vs-np.git"
+rev = "49e7ba37f3762d835585a0624c788021cf3d3259"
+
+[[lean_lib]]
+name = "SATCompiler"
+roots = ["SATFormal", "CombinedAxiomAudit", "HallFinite"]

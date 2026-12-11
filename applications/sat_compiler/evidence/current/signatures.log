@@ -1,0 +1,872 @@
+@CompatibilityPush.SymbolicHall.mem_resources : ∀ {n b : ℕ} (q : CompatibilityPush.SymbolicMatching.Interface n b)
+  (selected : Finset (Fin n)) (i : Fin b) (j : Fin n),
+  j ∈ CompatibilityPush.SymbolicHall.resources q selected i ↔
+    CompatibilityPush.SymbolicMatching.incidenceValue q selected i j = true
+@CompatibilityPush.SymbolicHall.mem_neighbors : ∀ {n b : ℕ} (q : CompatibilityPush.SymbolicMatching.Interface n b)
+  (selected : Finset (Fin n)) (rows : Finset (Fin b)) (j : Fin n),
+  j ∈ CompatibilityPush.SymbolicHall.neighbors q selected rows ↔
+    ∃ i ∈ rows, CompatibilityPush.SymbolicMatching.incidenceValue q selected i j = true
+@CompatibilityPush.SymbolicHall.matching_iff_demand_hall : ∀ {n b : ℕ}
+  (q : CompatibilityPush.SymbolicMatching.Interface n b) (selected : Finset (Fin n)),
+  CompatibilityPush.SymbolicMatching.NetworkMatchingAt q selected ↔
+    ∀ (s : Finset (CompatibilityPush.SymbolicMatching.DemandIndex q selected)),
+      s.card ≤ (s.biUnion fun i => CompatibilityPush.SymbolicHall.resources q selected ↑i).card
+@CompatibilityPush.SymbolicHall.matching_card_bound : ∀ {n b : ℕ} (q : CompatibilityPush.SymbolicMatching.Interface n b)
+  (selected : Finset (Fin n)) (rows : Finset (Fin b)) (reserve : Finset (Fin n)),
+  CompatibilityPush.SymbolicMatching.NetworkMatchingAt q selected →
+    CompatibilityPush.SymbolicHall.AllDemanded q selected rows →
+      CompatibilityPush.SymbolicHall.neighbors q selected rows ⊆ reserve → rows.card ≤ reserve.card
+@CompatibilityPush.SymbolicHall.matching_forbids_region : ∀ {n b : ℕ}
+  (q : CompatibilityPush.SymbolicMatching.Interface n b) (selected : Finset (Fin n)) (rows : Finset (Fin b))
+  (reserve : Finset (Fin n)),
+  CompatibilityPush.SymbolicMatching.NetworkMatchingAt q selected →
+    ¬CompatibilityPush.SymbolicHall.HallRegion q selected rows reserve
+@CompatibilityPush.SymbolicHall.matching_iff_no_hall_region : ∀ {n b : ℕ}
+  (q : CompatibilityPush.SymbolicMatching.Interface n b) (selected : Finset (Fin n)),
+  CompatibilityPush.SymbolicMatching.NetworkMatchingAt q selected ↔
+    ∀ (rows : Finset (Fin b)) (reserve : Finset (Fin n)),
+      ¬CompatibilityPush.SymbolicHall.HallRegion q selected rows reserve
+@CompatibilityPush.SymbolicHall.nonmatching_iff_separator : ∀ {n b : ℕ}
+  (q : CompatibilityPush.SymbolicMatching.Interface n b) (selected : Finset (Fin n)),
+  ¬CompatibilityPush.SymbolicMatching.NetworkMatchingAt q selected ↔
+    ∃ rows reserve, CompatibilityPush.SymbolicHall.HallRegion q selected rows reserve
+@CompatibilityPush.SymbolicHall.cutValue_exact : ∀ {n b : ℕ} (q : CompatibilityPush.SymbolicMatching.Interface n b)
+  (selected : Finset (Fin n)) (rows : Finset (Fin b)) (reserve : Finset (Fin n)),
+  CompatibilityPush.SymbolicHall.cutValue q selected rows reserve = true ↔
+    (∃ i ∈ rows, CompatibilityPush.SymbolicMatching.demandValue q selected i = false) ∨
+      ∃ i ∈ rows, ∃ j ∉ reserve, CompatibilityPush.SymbolicMatching.incidenceValue q selected i j = true
+@CompatibilityPush.SymbolicHall.cutValue_false_iff_region : ∀ {n b : ℕ}
+  (q : CompatibilityPush.SymbolicMatching.Interface n b) (selected : Finset (Fin n)) (rows : Finset (Fin b))
+  (reserve : Finset (Fin n)),
+  reserve.card < rows.card →
+    (CompatibilityPush.SymbolicHall.cutValue q selected rows reserve = false ↔
+      CompatibilityPush.SymbolicHall.HallRegion q selected rows reserve)
+@CompatibilityPush.SymbolicHall.matching_satisfies_cut : ∀ {n b : ℕ}
+  (q : CompatibilityPush.SymbolicMatching.Interface n b) (selected : Finset (Fin n)) (rows : Finset (Fin b))
+  (reserve : Finset (Fin n)),
+  reserve.card < rows.card →
+    CompatibilityPush.SymbolicMatching.NetworkMatchingAt q selected →
+      CompatibilityPush.SymbolicHall.cutValue q selected rows reserve = true
+@CompatibilityPush.SymbolicHall.mem_allCuts : ∀ {n b : ℕ} (rows : Finset (Fin b)) (reserve : Finset (Fin n)),
+  (rows, reserve) ∈ CompatibilityPush.SymbolicHall.allCuts n b ↔ reserve.card < rows.card
+@CompatibilityPush.SymbolicHall.matching_iff_all_cuts : ∀ {n b : ℕ}
+  (q : CompatibilityPush.SymbolicMatching.Interface n b) (selected : Finset (Fin n)),
+  CompatibilityPush.SymbolicMatching.NetworkMatchingAt q selected ↔
+    CompatibilityPush.SymbolicHall.SatisfiesAllCuts q selected
+@CompatibilityPush.SymbolicHall.allCuts_card_bound : ∀ {n b : ℕ},
+  (CompatibilityPush.SymbolicHall.allCuts n b).card ≤ 2 ^ (b + n)
+@CompatibilityPush.SymbolicHall.separator_size_bound : ∀ {n b : ℕ} (rows : Finset (Fin b)) (reserve : Finset (Fin n)),
+  rows.card + reserve.card ≤ b + n
+@CompatibilityPush.SymbolicHall.pinned_source_iff_all_cuts : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)) (label : Fin n → Fin n),
+  selected ⊆ deleted →
+    CompatibilityPush.ClusterMatching.Owners blocks →
+      UniversalPush.TransversalBlocking.Loopless edges →
+        CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
+          ((∃ w,
+              PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                CompatibilityPush.ConditionedMatching.Pins deleted selected w) ↔
+            CompatibilityPush.SymbolicMatching.safeValue
+                  (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected =
+                true ∧
+              CompatibilityPush.SymbolicHall.SatisfiesAllCuts
+                (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected)
+@CompatibilityPush.SymbolicHall.source_iff_exists_all_cuts : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n),
+  CompatibilityPush.ClusterMatching.Owners blocks →
+    UniversalPush.TransversalBlocking.Loopless edges →
+      CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
+        (PvsNP.CNF.Satisfiable (CompatibilityPush.ClusterMatching.source blocks edges) ↔
+          ∃ selected ⊆ deleted,
+            CompatibilityPush.SymbolicMatching.safeValue
+                  (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected =
+                true ∧
+              CompatibilityPush.SymbolicHall.SatisfiesAllCuts
+                (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected)
+@CompatibilityPush.SymbolicHall.hall_region_excludes_pinned_model : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)) (label : Fin n → Fin n),
+  selected ⊆ deleted →
+    CompatibilityPush.ClusterMatching.Owners blocks →
+      UniversalPush.TransversalBlocking.Loopless edges →
+        CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
+          ∀ (rows : Finset (Fin b)) (reserve : Finset (Fin n)),
+            CompatibilityPush.SymbolicHall.HallRegion
+                (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected rows reserve →
+              ¬∃ w,
+                  PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                    CompatibilityPush.ConditionedMatching.Pins deleted selected w
+@CompatibilityPush.SymbolicHall.learned_cut_preserves_goal_models : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)) (label : Fin n → Fin n),
+  selected ⊆ deleted →
+    CompatibilityPush.ClusterMatching.Owners blocks →
+      UniversalPush.TransversalBlocking.Loopless edges →
+        CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
+          ∀ (rows : Finset (Fin b)) (reserve : Finset (Fin n)),
+            reserve.card < rows.card →
+              ∀ (goal : (Fin n → Bool) → Prop) (w : Fin n → Bool),
+                PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                    CompatibilityPush.ConditionedMatching.Pins deleted selected w ∧ goal w ↔
+                  PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                    CompatibilityPush.ConditionedMatching.Pins deleted selected w ∧
+                      goal w ∧
+                        CompatibilityPush.SymbolicHall.cutValue
+                            (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected rows
+                            reserve =
+                          true
+@CompatibilityPush.HallCubes.mem_demandPins : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n)) (deleted : Finset (Fin n))
+  (rows : Finset (Fin b)) (v : Fin n),
+  v ∈ CompatibilityPush.HallCubes.demandPins blocks deleted rows ↔ ∃ i ∈ rows, v ∈ blocks i ∧ v ∈ deleted
+@CompatibilityPush.HallCubes.demandPins_subset : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n)) (deleted : Finset (Fin n))
+  (rows : Finset (Fin b)), CompatibilityPush.HallCubes.demandPins blocks deleted rows ⊆ deleted
+@CompatibilityPush.HallCubes.checkCube_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n) (rows : Finset (Fin b))
+  (reserve blocking : Finset (Fin n)),
+  CompatibilityPush.HallCubes.checkCube blocks edges deleted label rows reserve blocking = true ↔
+    CompatibilityPush.HallCubes.CubeCertificate blocks edges deleted label rows reserve blocking
+@CompatibilityPush.HallCubes.clauseValue_exact : ∀ {n : ℕ} (positive blocking selected : Finset (Fin n)),
+  CompatibilityPush.HallCubes.clauseValue positive blocking selected = true ↔
+    (∃ v ∈ positive, v ∈ selected) ∨ ∃ v ∈ blocking, v ∉ selected
+@CompatibilityPush.HallCubes.clauseValue_false_iff_region : ∀ {n : ℕ} (positive blocking selected : Finset (Fin n)),
+  CompatibilityPush.HallCubes.clauseValue positive blocking selected = false ↔
+    CompatibilityPush.HallCubes.CubeRegion positive blocking selected
+@CompatibilityPush.HallCubes.cube_forces_hall_region : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)) (label : Fin n → Fin n),
+  selected ⊆ deleted →
+    ∀ (rows : Finset (Fin b)) (reserve blocking : Finset (Fin n)),
+      CompatibilityPush.HallCubes.CubeCertificate blocks edges deleted label rows reserve blocking →
+        CompatibilityPush.HallCubes.CubeRegion (CompatibilityPush.HallCubes.demandPins blocks deleted rows) blocking
+            selected →
+          CompatibilityPush.SymbolicHall.HallRegion
+            (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected rows reserve
+@CompatibilityPush.HallCubes.matching_satisfies_cube_clause : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)) (label : Fin n → Fin n),
+  selected ⊆ deleted →
+    ∀ (rows : Finset (Fin b)) (reserve blocking : Finset (Fin n)),
+      CompatibilityPush.HallCubes.CubeCertificate blocks edges deleted label rows reserve blocking →
+        CompatibilityPush.SymbolicMatching.NetworkMatchingAt
+            (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected →
+          CompatibilityPush.HallCubes.clauseValue (CompatibilityPush.HallCubes.demandPins blocks deleted rows) blocking
+              selected =
+            true
+@CompatibilityPush.HallCubes.hall_region_has_cube : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)) (label : Fin n → Fin n),
+  selected ⊆ deleted →
+    ∀ (rows : Finset (Fin b)) (reserve : Finset (Fin n)),
+      CompatibilityPush.SymbolicHall.HallRegion (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label)
+          selected rows reserve →
+        CompatibilityPush.HallCubes.CubeCertificate blocks edges deleted label rows reserve selected ∧
+          CompatibilityPush.HallCubes.clauseValue (CompatibilityPush.HallCubes.demandPins blocks deleted rows) selected
+              selected =
+            false
+@CompatibilityPush.HallCubes.nonmatching_has_violated_cube : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)) (label : Fin n → Fin n),
+  selected ⊆ deleted →
+    ¬CompatibilityPush.SymbolicMatching.NetworkMatchingAt
+          (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected →
+      ∃ rows reserve blocking,
+        CompatibilityPush.HallCubes.CubeCertificate blocks edges deleted label rows reserve blocking ∧
+          CompatibilityPush.HallCubes.clauseValue (CompatibilityPush.HallCubes.demandPins blocks deleted rows) blocking
+              selected =
+            false
+@CompatibilityPush.HallCubes.rechecked_blockers_give_sound_clause : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)) (label : Fin n → Fin n),
+  selected ⊆ deleted →
+    ∀ (rows : Finset (Fin b)) (reserve blocking : Finset (Fin n)),
+      reserve.card < rows.card →
+        blocking ⊆ deleted →
+          CompatibilityPush.HallCubes.CoversOutside blocks edges deleted label rows reserve blocking →
+            CompatibilityPush.SymbolicMatching.NetworkMatchingAt
+                (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected →
+              CompatibilityPush.HallCubes.clauseValue (CompatibilityPush.HallCubes.demandPins blocks deleted rows)
+                  blocking selected =
+                true
+@CompatibilityPush.HallCubes.mem_allSourceCubes : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n) (rows : Finset (Fin b))
+  (reserve blocking : Finset (Fin n)),
+  (rows, reserve, blocking) ∈ CompatibilityPush.HallCubes.allSourceCubes blocks edges deleted label ↔
+    CompatibilityPush.HallCubes.CubeCertificate blocks edges deleted label rows reserve blocking
+@CompatibilityPush.HallCubes.matching_iff_all_source_cubes : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)) (label : Fin n → Fin n),
+  selected ⊆ deleted →
+    (CompatibilityPush.SymbolicMatching.NetworkMatchingAt
+        (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected ↔
+      CompatibilityPush.HallCubes.SatisfiesSourceCubes blocks edges deleted selected label)
+@CompatibilityPush.HallCubes.allSourceCubes_card_bound : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n),
+  (CompatibilityPush.HallCubes.allSourceCubes blocks edges deleted label).card ≤ 2 ^ (b + 2 * n)
+@CompatibilityPush.HallCubes.falsified_clause_disjoint : ∀ {n : ℕ} (positive blocking selected : Finset (Fin n)),
+  CompatibilityPush.HallCubes.clauseValue positive blocking selected = false → Disjoint positive blocking
+@CompatibilityPush.HallCubes.falsified_clause_width_bound : ∀ {n : ℕ}
+  (positive blocking selected deleted : Finset (Fin n)),
+  positive ⊆ deleted →
+    blocking ⊆ deleted →
+      CompatibilityPush.HallCubes.clauseValue positive blocking selected = false →
+        positive.card + blocking.card ≤ deleted.card
+@CompatibilityPush.HallCubes.pinned_source_iff_all_cube_clauses : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)) (label : Fin n → Fin n),
+  selected ⊆ deleted →
+    CompatibilityPush.ClusterMatching.Owners blocks →
+      UniversalPush.TransversalBlocking.Loopless edges →
+        CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
+          ((∃ w,
+              PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                CompatibilityPush.ConditionedMatching.Pins deleted selected w) ↔
+            CompatibilityPush.SymbolicMatching.safeValue
+                  (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected =
+                true ∧
+              CompatibilityPush.HallCubes.SatisfiesSourceCubes blocks edges deleted selected label)
+@CompatibilityPush.HallCubes.source_iff_exists_all_cube_clauses : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n),
+  CompatibilityPush.ClusterMatching.Owners blocks →
+    UniversalPush.TransversalBlocking.Loopless edges →
+      CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
+        (PvsNP.CNF.Satisfiable (CompatibilityPush.ClusterMatching.source blocks edges) ↔
+          ∃ selected ⊆ deleted,
+            CompatibilityPush.SymbolicMatching.safeValue
+                  (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected =
+                true ∧
+              CompatibilityPush.HallCubes.SatisfiesSourceCubes blocks edges deleted selected label)
+@CompatibilityPush.HallCubes.source_model_satisfies_checked_clause : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n),
+  CompatibilityPush.ClusterMatching.Owners blocks →
+    UniversalPush.TransversalBlocking.Loopless edges →
+      CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
+        ∀ (rows : Finset (Fin b)) (reserve blocking : Finset (Fin n)),
+          CompatibilityPush.HallCubes.checkCube blocks edges deleted label rows reserve blocking = true →
+            ∀ (w : Fin n → Bool),
+              PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) →
+                CompatibilityPush.HallCubes.clauseValue (CompatibilityPush.HallCubes.demandPins blocks deleted rows)
+                    blocking (CompatibilityPush.ConditionedMatching.selectedOf deleted w) =
+                  true
+@CompatibilityPush.HallCubes.cube_clause_preserves_goal_models : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)) (label : Fin n → Fin n),
+  selected ⊆ deleted →
+    CompatibilityPush.ClusterMatching.Owners blocks →
+      UniversalPush.TransversalBlocking.Loopless edges →
+        CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
+          ∀ (rows : Finset (Fin b)) (reserve blocking : Finset (Fin n)),
+            CompatibilityPush.HallCubes.CubeCertificate blocks edges deleted label rows reserve blocking →
+              ∀ (goal : (Fin n → Bool) → Prop) (w : Fin n → Bool),
+                PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                    CompatibilityPush.ConditionedMatching.Pins deleted selected w ∧ goal w ↔
+                  PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                    CompatibilityPush.ConditionedMatching.Pins deleted selected w ∧
+                      goal w ∧
+                        CompatibilityPush.HallCubes.clauseValue
+                            (CompatibilityPush.HallCubes.demandPins blocks deleted rows) blocking selected =
+                          true
+@CompatibilityPush.HallLearning.checkLearned_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n)
+  (learned : List (CompatibilityPush.HallLearning.ClauseData n b)),
+  CompatibilityPush.HallLearning.checkLearned blocks edges deleted label learned = true ↔
+    ∀ c ∈ learned, CompatibilityPush.HallCubes.CubeCertificate blocks edges deleted label c.1 c.2.1 c.2.2
+@CompatibilityPush.HallLearning.learnedValue_snoc : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (deleted : Finset (Fin n)) (learned : List (CompatibilityPush.HallLearning.ClauseData n b))
+  (c : CompatibilityPush.HallLearning.ClauseData n b) (selected : Finset (Fin n)),
+  CompatibilityPush.HallLearning.learnedValue blocks deleted (learned ++ [c]) selected =
+    (CompatibilityPush.HallLearning.learnedValue blocks deleted learned selected &&
+      CompatibilityPush.HallCubes.clauseValue (CompatibilityPush.HallCubes.demandPins blocks deleted c.1) c.2.2
+        selected)
+@CompatibilityPush.HallLearning.matching_satisfies_checked_learning : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)) (label : Fin n → Fin n),
+  selected ⊆ deleted →
+    ∀ (learned : List (CompatibilityPush.HallLearning.ClauseData n b)),
+      CompatibilityPush.HallLearning.checkLearned blocks edges deleted label learned = true →
+        CompatibilityPush.SymbolicMatching.NetworkMatchingAt
+            (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected →
+          CompatibilityPush.HallLearning.learnedValue blocks deleted learned selected = true
+@CompatibilityPush.HallLearning.learning_preserves_pinned_goal_models : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)) (label : Fin n → Fin n),
+  selected ⊆ deleted →
+    CompatibilityPush.ClusterMatching.Owners blocks →
+      UniversalPush.TransversalBlocking.Loopless edges →
+        CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
+          ∀ (learned : List (CompatibilityPush.HallLearning.ClauseData n b)),
+            CompatibilityPush.HallLearning.checkLearned blocks edges deleted label learned = true →
+              ∀ (goal : (Fin n → Bool) → Prop) (w : Fin n → Bool),
+                PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                    CompatibilityPush.ConditionedMatching.Pins deleted selected w ∧ goal w ↔
+                  PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                    CompatibilityPush.ConditionedMatching.Pins deleted selected w ∧
+                      goal w ∧ CompatibilityPush.HallLearning.learnedValue blocks deleted learned selected = true
+@CompatibilityPush.HallLearning.mem_candidates : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n)
+  (learned : List (CompatibilityPush.HallLearning.ClauseData n b)) (selected : Finset (Fin n)),
+  selected ∈ CompatibilityPush.HallLearning.candidates blocks edges deleted label learned ↔
+    selected ⊆ deleted ∧
+      CompatibilityPush.SymbolicMatching.safeValue
+            (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected =
+          true ∧
+        CompatibilityPush.HallLearning.learnedValue blocks deleted learned selected = true
+@CompatibilityPush.HallLearning.candidates_snoc_subset : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n)
+  (learned : List (CompatibilityPush.HallLearning.ClauseData n b)) (c : CompatibilityPush.HallLearning.ClauseData n b),
+  CompatibilityPush.HallLearning.candidates blocks edges deleted label (learned ++ [c]) ⊆
+    CompatibilityPush.HallLearning.candidates blocks edges deleted label learned
+@CompatibilityPush.HallLearning.falsified_clause_removes_current : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n)
+  (learned : List (CompatibilityPush.HallLearning.ClauseData n b)) (c : CompatibilityPush.HallLearning.ClauseData n b)
+  (selected : Finset (Fin n)),
+  CompatibilityPush.HallCubes.clauseValue (CompatibilityPush.HallCubes.demandPins blocks deleted c.1) c.2.2 selected =
+      false →
+    selected ∉ CompatibilityPush.HallLearning.candidates blocks edges deleted label (learned ++ [c])
+@CompatibilityPush.HallLearning.learned_clause_strict_progress : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n)
+  (learned : List (CompatibilityPush.HallLearning.ClauseData n b)) (c : CompatibilityPush.HallLearning.ClauseData n b),
+  ∀ selected ∈ CompatibilityPush.HallLearning.candidates blocks edges deleted label learned,
+    CompatibilityPush.HallCubes.clauseValue (CompatibilityPush.HallCubes.demandPins blocks deleted c.1) c.2.2 selected =
+        false →
+      (CompatibilityPush.HallLearning.candidates blocks edges deleted label (learned ++ [c])).card <
+        (CompatibilityPush.HallLearning.candidates blocks edges deleted label learned).card
+@CompatibilityPush.HallLearning.candidate_count_bound : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n)
+  (learned : List (CompatibilityPush.HallLearning.ClauseData n b)),
+  (CompatibilityPush.HallLearning.candidates blocks edges deleted label learned).card ≤ 2 ^ deleted.card
+@CompatibilityPush.HallLearning.checked_empty_candidate_set_refutes_source : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n),
+  CompatibilityPush.ClusterMatching.Owners blocks →
+    UniversalPush.TransversalBlocking.Loopless edges →
+      CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
+        ∀ (learned : List (CompatibilityPush.HallLearning.ClauseData n b)),
+          CompatibilityPush.HallLearning.checkLearned blocks edges deleted label learned = true →
+            CompatibilityPush.HallLearning.candidates blocks edges deleted label learned = ∅ →
+              ¬PvsNP.CNF.Satisfiable (CompatibilityPush.ClusterMatching.source blocks edges)
+CompatibilityPush.HallControls.optional_block_is_not_demanded : CompatibilityPush.SymbolicMatching.demandValue
+    (CompatibilityPush.SymbolicMatching.compile CompatibilityPush.HallControls.smallBlock [] {0} id) {0} 0 =
+  false
+CompatibilityPush.HallControls.optional_block_satisfies_hall_boundary : CompatibilityPush.SymbolicHall.cutValue
+    (CompatibilityPush.SymbolicMatching.compile CompatibilityPush.HallControls.smallBlock [] {0} id) {0} Finset.univ ∅ =
+  true
+CompatibilityPush.HallControls.optional_block_has_pinned_model : PvsNP.CNF.Sat (fun v => decide (v = 0))
+    (CompatibilityPush.ClusterMatching.source CompatibilityPush.HallControls.smallBlock []) ∧
+  CompatibilityPush.ConditionedMatching.Pins {0} {0} fun v => decide (v = 0)
+CompatibilityPush.HallControls.uncovered_candidate_counterexample : CompatibilityPush.HallCubes.checkCube
+      CompatibilityPush.HallControls.smallBlock [] {1} id Finset.univ ∅ {1} =
+    false ∧
+  CompatibilityPush.HallCubes.clauseValue
+        (CompatibilityPush.HallCubes.demandPins CompatibilityPush.HallControls.smallBlock {1} Finset.univ) {1} {1} =
+      false ∧
+    PvsNP.CNF.Sat (fun x => true)
+        (CompatibilityPush.ClusterMatching.source CompatibilityPush.HallControls.smallBlock []) ∧
+      CompatibilityPush.ConditionedMatching.Pins {1} {1} fun x => true
+CompatibilityPush.HallControls.equal_capacity_is_not_a_deficiency : CompatibilityPush.HallCubes.checkCube
+    CompatibilityPush.HallControls.smallBlock [] ∅ id Finset.univ {0} ∅ =
+  false
+CompatibilityPush.HallControls.blocker_literal_has_negative_polarity : CompatibilityPush.HallCubes.clauseValue ∅ {1} ∅ =
+  true
+CompatibilityPush.HallControls.one_checked_clause_covers_two_assignments : CompatibilityPush.HallCubes.checkCube
+      CompatibilityPush.HallControls.generalizedBlock CompatibilityPush.HallControls.generalizedEdges {1, 2} id
+      Finset.univ ∅ {1} =
+    true ∧
+  CompatibilityPush.HallCubes.clauseValue
+        (CompatibilityPush.HallCubes.demandPins CompatibilityPush.HallControls.generalizedBlock {1, 2} Finset.univ) {1}
+        {1} =
+      false ∧
+    CompatibilityPush.HallCubes.clauseValue
+        (CompatibilityPush.HallCubes.demandPins CompatibilityPush.HallControls.generalizedBlock {1, 2} Finset.univ) {1}
+        {1, 2} =
+      false
+CompatibilityPush.HallControls.generalized_clause_keeps_the_satisfying_parameters : CompatibilityPush.HallCubes.clauseValue
+      (CompatibilityPush.HallCubes.demandPins CompatibilityPush.HallControls.generalizedBlock {1, 2} Finset.univ) {1}
+      ∅ =
+    true ∧
+  CompatibilityPush.HallCubes.clauseValue
+      (CompatibilityPush.HallCubes.demandPins CompatibilityPush.HallControls.generalizedBlock {1, 2} Finset.univ) {1}
+      {2} =
+    true
+@CompatibilityPush.PinProfile.mem_coveredBlocks : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (selected : Finset (Fin n)) (i : Fin b),
+  i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks selected ↔ ∃ v ∈ blocks i, v ∈ selected
+@CompatibilityPush.PinProfile.mem_outsideNeighbors : ∀ {n : ℕ} (edges : List (Fin n × Fin n))
+  (deleted selected : Finset (Fin n)) (v : Fin n),
+  v ∈ CompatibilityPush.PinProfile.outsideNeighbors edges deleted selected ↔
+    v ∉ deleted ∧ ∃ u ∈ selected, CompatibilityPush.ClusterMatching.Adjacent edges u v
+@CompatibilityPush.PinProfile.equal_profile_dominates : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted first second : Finset (Fin n)),
+  CompatibilityPush.PinProfile.profile blocks edges deleted first =
+      CompatibilityPush.PinProfile.profile blocks edges deleted second →
+    CompatibilityPush.PinProfile.Dominates blocks edges deleted first second
+@CompatibilityPush.PinProfile.overwrite_inside : ∀ {n : ℕ} (deleted selected : Finset (Fin n)) (w : Fin n → Bool),
+  ∀ v ∈ deleted, CompatibilityPush.PinProfile.overwrite deleted selected w v = decide (v ∈ selected)
+@CompatibilityPush.PinProfile.overwrite_outside : ∀ {n : ℕ} (deleted selected : Finset (Fin n)) (w : Fin n → Bool),
+  ∀ v ∉ deleted, CompatibilityPush.PinProfile.overwrite deleted selected w v = w v
+@CompatibilityPush.PinProfile.overwrite_pins : ∀ {n : ℕ} (deleted selected : Finset (Fin n)) (w : Fin n → Bool),
+  CompatibilityPush.ConditionedMatching.Pins deleted selected
+    (CompatibilityPush.PinProfile.overwrite deleted selected w)
+@CompatibilityPush.PinProfile.overwrite_eq_self : ∀ {n : ℕ} (deleted selected : Finset (Fin n)) (w : Fin n → Bool),
+  CompatibilityPush.ConditionedMatching.Pins deleted selected w →
+    CompatibilityPush.PinProfile.overwrite deleted selected w = w
+@CompatibilityPush.PinProfile.overwrite_overwrite : ∀ {n : ℕ} (deleted first second : Finset (Fin n))
+  (w : Fin n → Bool),
+  CompatibilityPush.PinProfile.overwrite deleted first (CompatibilityPush.PinProfile.overwrite deleted second w) =
+    CompatibilityPush.PinProfile.overwrite deleted first w
+@CompatibilityPush.PinProfile.source_model_forbids_outside_neighbors : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)),
+  selected ⊆ deleted →
+    ∀ (w : Fin n → Bool),
+      PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) →
+        CompatibilityPush.ConditionedMatching.Pins deleted selected w →
+          ∀ v ∈ CompatibilityPush.PinProfile.outsideNeighbors edges deleted selected, w v = false
+@CompatibilityPush.PinProfile.dominant_pins_transport_model : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted first second : Finset (Fin n)),
+  first ⊆ deleted →
+    second ⊆ deleted →
+      CompatibilityPush.ConditionedMatching.SafePins edges second →
+        CompatibilityPush.PinProfile.Dominates blocks edges deleted first second →
+          ∀ (w : Fin n → Bool),
+            PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) →
+              CompatibilityPush.ConditionedMatching.Pins deleted first w →
+                PvsNP.CNF.Sat (CompatibilityPush.PinProfile.overwrite deleted second w)
+                    (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                  CompatibilityPush.ConditionedMatching.Pins deleted second
+                    (CompatibilityPush.PinProfile.overwrite deleted second w)
+@CompatibilityPush.PinProfile.overwrite_preserves_exterior_goal : ∀ {n : ℕ} (deleted selected : Finset (Fin n))
+  (goal : (Fin n → Bool) → Prop),
+  CompatibilityPush.PinProfile.ExteriorInvariant deleted goal →
+    ∀ (w : Fin n → Bool), goal (CompatibilityPush.PinProfile.overwrite deleted selected w) ↔ goal w
+@CompatibilityPush.PinProfile.dominant_pins_transport_goal_model : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted first second : Finset (Fin n)),
+  first ⊆ deleted →
+    second ⊆ deleted →
+      CompatibilityPush.ConditionedMatching.SafePins edges second →
+        CompatibilityPush.PinProfile.Dominates blocks edges deleted first second →
+          ∀ (goal : (Fin n → Bool) → Prop),
+            CompatibilityPush.PinProfile.ExteriorInvariant deleted goal →
+              ∀ (w : Fin n → Bool),
+                PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) →
+                  CompatibilityPush.ConditionedMatching.Pins deleted first w →
+                    goal w →
+                      PvsNP.CNF.Sat (CompatibilityPush.PinProfile.overwrite deleted second w)
+                          (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                        CompatibilityPush.ConditionedMatching.Pins deleted second
+                            (CompatibilityPush.PinProfile.overwrite deleted second w) ∧
+                          goal (CompatibilityPush.PinProfile.overwrite deleted second w)
+@CompatibilityPush.PinProfile.transportFiber_injective : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted first second : Finset (Fin n)) (ht1 : first ⊆ deleted)
+  (ht2 : second ⊆ deleted) (hs2 : CompatibilityPush.ConditionedMatching.SafePins edges second)
+  (hd : CompatibilityPush.PinProfile.Dominates blocks edges deleted first second) (goal : (Fin n → Bool) → Prop)
+  (hg : CompatibilityPush.PinProfile.ExteriorInvariant deleted goal),
+  Function.Injective
+    (CompatibilityPush.PinProfile.transportFiber blocks edges deleted first second ht1 ht2 hs2 hd goal hg)
+@CompatibilityPush.PinProfile.dominant_fiber_count_le : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted first second : Finset (Fin n)),
+  first ⊆ deleted →
+    second ⊆ deleted →
+      CompatibilityPush.ConditionedMatching.SafePins edges second →
+        CompatibilityPush.PinProfile.Dominates blocks edges deleted first second →
+          ∀ (goal : (Fin n → Bool) → Prop),
+            CompatibilityPush.PinProfile.ExteriorInvariant deleted goal →
+              Nat.card (CompatibilityPush.PinProfile.Fiber blocks edges deleted first goal) ≤
+                Nat.card (CompatibilityPush.PinProfile.Fiber blocks edges deleted second goal)
+@CompatibilityPush.PinProfile.equal_profile_conditional_counts : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted first second : Finset (Fin n)),
+  first ⊆ deleted →
+    second ⊆ deleted →
+      CompatibilityPush.ConditionedMatching.SafePins edges first →
+        CompatibilityPush.ConditionedMatching.SafePins edges second →
+          CompatibilityPush.PinProfile.profile blocks edges deleted first =
+              CompatibilityPush.PinProfile.profile blocks edges deleted second →
+            ∀ (goal : (Fin n → Bool) → Prop),
+              CompatibilityPush.PinProfile.ExteriorInvariant deleted goal →
+                Nat.card (CompatibilityPush.PinProfile.Fiber blocks edges deleted first goal) =
+                  Nat.card (CompatibilityPush.PinProfile.Fiber blocks edges deleted second goal)
+@CompatibilityPush.PinProfile.equal_profile_pinned_existence : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted first second : Finset (Fin n)),
+  first ⊆ deleted →
+    second ⊆ deleted →
+      CompatibilityPush.ConditionedMatching.SafePins edges first →
+        CompatibilityPush.ConditionedMatching.SafePins edges second →
+          CompatibilityPush.PinProfile.profile blocks edges deleted first =
+              CompatibilityPush.PinProfile.profile blocks edges deleted second →
+            ((∃ w,
+                PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                  CompatibilityPush.ConditionedMatching.Pins deleted first w) ↔
+              ∃ w,
+                PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                  CompatibilityPush.ConditionedMatching.Pins deleted second w)
+CompatibilityPush.PinProfileControls.terminal_profiles_do_not_record_future_pin_conflicts : CompatibilityPush.PinProfile.profile
+      CompatibilityPush.PinProfileControls.noBlocks CompatibilityPush.PinProfileControls.oneEdge Finset.univ {0} =
+    CompatibilityPush.PinProfile.profile CompatibilityPush.PinProfileControls.noBlocks
+      CompatibilityPush.PinProfileControls.oneEdge Finset.univ {1} ∧
+  CompatibilityPush.ConditionedMatching.SafePins CompatibilityPush.PinProfileControls.oneEdge {0} ∧
+    CompatibilityPush.ConditionedMatching.SafePins CompatibilityPush.PinProfileControls.oneEdge {1} ∧
+      ¬CompatibilityPush.ConditionedMatching.SafePins CompatibilityPush.PinProfileControls.oneEdge {0, 2} ∧
+        CompatibilityPush.ConditionedMatching.SafePins CompatibilityPush.PinProfileControls.oneEdge {1, 2}
+CompatibilityPush.PinProfileControls.target_safety_is_not_implied_by_equal_profiles : CompatibilityPush.PinProfile.profile
+      CompatibilityPush.PinProfileControls.noBlocks CompatibilityPush.PinProfileControls.oneEdge Finset.univ {0} =
+    CompatibilityPush.PinProfile.profile CompatibilityPush.PinProfileControls.noBlocks
+      CompatibilityPush.PinProfileControls.oneEdge Finset.univ {0, 2} ∧
+  CompatibilityPush.ConditionedMatching.SafePins CompatibilityPush.PinProfileControls.oneEdge {0} ∧
+    ¬CompatibilityPush.ConditionedMatching.SafePins CompatibilityPush.PinProfileControls.oneEdge {0, 2}
+CompatibilityPush.PinProfileControls.unowned_outside_neighbor_is_semantically_visible : CompatibilityPush.PinProfile.outsideNeighbors
+      CompatibilityPush.PinProfileControls.oneEdge {0, 1} {1} =
+    ∅ ∧
+  CompatibilityPush.PinProfile.outsideNeighbors CompatibilityPush.PinProfileControls.oneEdge {0, 1} {0} = {2} ∧
+    PvsNP.CNF.Sat CompatibilityPush.PinProfileControls.unownedTrueWitness
+        (CompatibilityPush.ClusterMatching.source CompatibilityPush.PinProfileControls.noBlocks
+          CompatibilityPush.PinProfileControls.oneEdge) ∧
+      ¬PvsNP.CNF.Sat
+          (CompatibilityPush.PinProfile.overwrite {0, 1} {0} CompatibilityPush.PinProfileControls.unownedTrueWitness)
+          (CompatibilityPush.ClusterMatching.source CompatibilityPush.PinProfileControls.noBlocks
+            CompatibilityPush.PinProfileControls.oneEdge)
+CompatibilityPush.PinProfileControls.a_goal_on_pins_is_not_exterior_invariant : ¬CompatibilityPush.PinProfile.ExteriorInvariant
+    Finset.univ fun w => w 0 = false
+@HallPush.SourceDominance.dominanceCheck_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (keep drop : Fin n),
+  HallPush.SourceDominance.dominanceCheck blocks edges keep drop = true ↔
+    HallPush.SourceDominance.Dominates blocks edges keep drop
+@HallPush.SourceDominance.repair_drop : ∀ {n : ℕ} (keep drop : Fin n) (w : Fin n → Bool),
+  HallPush.SourceDominance.repair keep drop w drop = false
+@HallPush.SourceDominance.repair_keep : ∀ {n : ℕ} (keep drop : Fin n),
+  keep ≠ drop → ∀ (w : Fin n → Bool), HallPush.SourceDominance.repair keep drop w keep = (w keep || w drop)
+@HallPush.SourceDominance.repair_outside : ∀ {n : ℕ} (keep drop z : Fin n),
+  z ≠ keep → z ≠ drop → ∀ (w : Fin n → Bool), HallPush.SourceDominance.repair keep drop w z = w z
+@HallPush.SourceDominance.repair_fixed : ∀ {n : ℕ} (keep drop : Fin n) (w : Fin n → Bool),
+  w drop = false → HallPush.SourceDominance.repair keep drop w = w
+@HallPush.SourceDominance.repair_idempotent : ∀ {n : ℕ} (keep drop : Fin n) (w : Fin n → Bool),
+  HallPush.SourceDominance.repair keep drop (HallPush.SourceDominance.repair keep drop w) =
+    HallPush.SourceDominance.repair keep drop w
+@HallPush.SourceDominance.repair_true_iff : ∀ {n : ℕ} (keep drop z : Fin n),
+  keep ≠ drop →
+    ∀ (w : Fin n → Bool),
+      HallPush.SourceDominance.repair keep drop w z = true ↔ z ≠ drop ∧ (w z = true ∨ z = keep ∧ w drop = true)
+@HallPush.SourceDominance.repair_preserves_source : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (keep drop : Fin n),
+  HallPush.SourceDominance.Dominates blocks edges keep drop →
+    ∀ (w : Fin n → Bool),
+      PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) →
+        PvsNP.CNF.Sat (HallPush.SourceDominance.repair keep drop w)
+          (CompatibilityPush.ClusterMatching.source blocks edges)
+@HallPush.SourceDominance.source_iff_drop_false : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (keep drop : Fin n),
+  HallPush.SourceDominance.Dominates blocks edges keep drop →
+    (PvsNP.CNF.Satisfiable (CompatibilityPush.ClusterMatching.source blocks edges) ↔
+      ∃ w, PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧ w drop = false)
+@HallPush.SourceDominance.source_receiver_iff_drop_false : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (keep drop : Fin n),
+  HallPush.SourceDominance.Dominates blocks edges keep drop →
+    ∀ (receiver : (Fin n → Bool) → Prop),
+      HallPush.SourceDominance.RepairClosed keep drop receiver →
+        ((∃ w, PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧ receiver w) ↔
+          ∃ w, PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧ receiver w ∧ w drop = false)
+@HallPush.SourceDominance.safe_literal_preserved : ∀ {n : ℕ} (keep drop : Fin n),
+  keep ≠ drop →
+    ∀ (w : Fin n → Bool) (l : PvsNP.CNF.Literal (Fin n)),
+      HallPush.SourceDominance.SafeLiteral keep drop l →
+        PvsNP.CNF.Literal.Sat w l → PvsNP.CNF.Literal.Sat (HallPush.SourceDominance.repair keep drop w) l
+@HallPush.SourceDominance.safe_goals_repair_closed : ∀ {n : ℕ} (keep drop : Fin n),
+  keep ≠ drop →
+    ∀ (goals : List (PvsNP.CNF.Literal (Fin n))),
+      (∀ l ∈ goals, HallPush.SourceDominance.SafeLiteral keep drop l) →
+        HallPush.SourceDominance.RepairClosed keep drop fun w => ∀ l ∈ goals, PvsNP.CNF.Literal.Sat w l
+@HallPush.SourceDominance.safe_cnf_repair_closed : ∀ {n : ℕ} (keep drop : Fin n),
+  keep ≠ drop →
+    ∀ (continuation : PvsNP.CNF.Formula (Fin n)),
+      (∀ c ∈ continuation, ∀ l ∈ c, HallPush.SourceDominance.SafeLiteral keep drop l) →
+        HallPush.SourceDominance.RepairClosed keep drop fun w => PvsNP.CNF.Sat w continuation
+@HallPush.SourceDominance.outside_receiver_repair_closed : ∀ {n : ℕ} (keep drop : Fin n)
+  (receiver : (Fin n → Bool) → Prop),
+  (∀ (w w' : Fin n → Bool), (∀ (z : Fin n), z ≠ keep → z ≠ drop → w z = w' z) → receiver w → receiver w') →
+    HallPush.SourceDominance.RepairClosed keep drop receiver
+@HallPush.SourceDominance.source_projection_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (keep drop : Fin n),
+  HallPush.SourceDominance.Dominates blocks edges keep drop →
+    ∀ (boundary : Fin n → Bool),
+      (∃ w,
+          PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+            ∀ (z : Fin n), z ≠ keep → z ≠ drop → w z = boundary z) ↔
+        ∃ w,
+          PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+            (∀ (z : Fin n), z ≠ keep → z ≠ drop → w z = boundary z) ∧ w drop = false
+@HallPush.SourceDominance.symbolic_parameter_drop_false : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted : Finset (Fin n)) (label : Fin n → Fin n) (keep drop : Fin n),
+  HallPush.SourceDominance.Dominates blocks edges keep drop →
+    drop ∈ deleted →
+      CompatibilityPush.ClusterMatching.Owners blocks →
+        CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
+          (PvsNP.CNF.Satisfiable (CompatibilityPush.ClusterMatching.source blocks edges) ↔
+            ∃ selected ⊆ deleted,
+              drop ∉ selected ∧
+                CompatibilityPush.SymbolicMatching.safeValue
+                      (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected =
+                    true ∧
+                  CompatibilityPush.SymbolicMatching.NetworkMatchingAt
+                    (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected)
+@HallPush.PureParameters.pureCheck_exact : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (v : Fin n) (value : Bool),
+  HallPush.PureParameters.pureCheck F v value = true ↔ HallPush.PureParameters.PureAt F v value
+@HallPush.PureParameters.pin_at : ∀ {n : ℕ} (v : Fin n) (value : Bool) (w : Fin n → Bool),
+  HallPush.PureParameters.pin v value w v = value
+@HallPush.PureParameters.pin_outside : ∀ {n : ℕ} (v z : Fin n) (value : Bool) (w : Fin n → Bool),
+  z ≠ v → HallPush.PureParameters.pin v value w z = w z
+@HallPush.PureParameters.pin_fixed : ∀ {n : ℕ} (v : Fin n) (value : Bool) (w : Fin n → Bool),
+  w v = value → HallPush.PureParameters.pin v value w = w
+@HallPush.PureParameters.pin_overwrite : ∀ {n : ℕ} (v : Fin n) (a c : Bool) (w : Fin n → Bool),
+  HallPush.PureParameters.pin v a (HallPush.PureParameters.pin v c w) = HallPush.PureParameters.pin v a w
+@HallPush.PureParameters.compatible_literal_preserved : ∀ {n : ℕ} (v : Fin n) (value : Bool) (w : Fin n → Bool)
+  (l : PvsNP.CNF.Literal (Fin n)),
+  HallPush.PureParameters.CompatibleLiteral v value l →
+    PvsNP.CNF.Literal.Sat w l → PvsNP.CNF.Literal.Sat (HallPush.PureParameters.pin v value w) l
+@HallPush.PureParameters.pure_pin_preserves : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (v : Fin n) (value : Bool),
+  HallPush.PureParameters.PureAt F v value →
+    ∀ (w : Fin n → Bool), PvsNP.CNF.Sat w F → PvsNP.CNF.Sat (HallPush.PureParameters.pin v value w) F
+@HallPush.PureParameters.pure_elimination_exact : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (v : Fin n) (value : Bool),
+  HallPush.PureParameters.PureAt F v value → (PvsNP.CNF.Satisfiable F ↔ ∃ w, PvsNP.CNF.Sat w F ∧ w v = value)
+@HallPush.PureParameters.pure_projection_exact : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (v : Fin n) (value : Bool),
+  HallPush.PureParameters.PureAt F v value →
+    ∀ (boundary : Fin n → Bool),
+      (∃ w, PvsNP.CNF.Sat w F ∧ ∀ (z : Fin n), z ≠ v → w z = boundary z) ↔
+        PvsNP.CNF.Sat (HallPush.PureParameters.pin v value boundary) F
+@HallPush.PureParameters.pure_append_iff : ∀ {n : ℕ} (F G : PvsNP.CNF.Formula (Fin n)) (v : Fin n) (value : Bool),
+  HallPush.PureParameters.PureAt (F ++ G) v value ↔
+    HallPush.PureParameters.PureAt F v value ∧ HallPush.PureParameters.PureAt G v value
+@HallPush.PureParameters.no_exclusions_pure_true : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (v : Fin n),
+  (∀ e ∈ edges, e.1 ≠ v ∧ e.2 ≠ v) →
+    HallPush.PureParameters.PureAt (CompatibilityPush.ClusterMatching.source blocks edges) v true
+@HallPush.PureParameters.no_demands_pure_false : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (v : Fin n),
+  (∀ (i : Fin b), v ∉ blocks i) →
+    HallPush.PureParameters.PureAt (CompatibilityPush.ClusterMatching.source blocks edges) v false
+@HallPush.TwinQuotient.twins_exact_repair : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+  (keep drop : Fin n),
+  HallPush.TwinQuotient.Twins blocks edges keep drop →
+    ∀ (w : Fin n → Bool),
+      PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ↔
+        PvsNP.CNF.Sat (HallPush.SourceDominance.repair keep drop w)
+            (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+          (CompatibilityPush.ClusterMatching.Adjacent edges keep drop → ¬(w keep = true ∧ w drop = true))
+@HallPush.TwinQuotient.pairState_keep : ∀ {n : ℕ} (keep drop : Fin n) (outside : Fin n → Bool) (a c : Bool),
+  HallPush.TwinQuotient.pairState keep drop outside a c keep = a
+@HallPush.TwinQuotient.pairState_drop : ∀ {n : ℕ} (keep drop : Fin n),
+  keep ≠ drop → ∀ (outside : Fin n → Bool) (a c : Bool), HallPush.TwinQuotient.pairState keep drop outside a c drop = c
+@HallPush.TwinQuotient.repair_pairState : ∀ {n : ℕ} (keep drop : Fin n),
+  keep ≠ drop →
+    ∀ (outside : Fin n → Bool) (a c : Bool),
+      HallPush.SourceDominance.repair keep drop (HallPush.TwinQuotient.pairState keep drop outside a c) =
+        HallPush.TwinQuotient.pairState keep drop outside (a || c) false
+@HallPush.TwinQuotient.pair_state_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+  (keep drop : Fin n),
+  HallPush.TwinQuotient.Twins blocks edges keep drop →
+    ∀ (outside : Fin n → Bool) (a c : Bool),
+      PvsNP.CNF.Sat (HallPush.TwinQuotient.pairState keep drop outside a c)
+          (CompatibilityPush.ClusterMatching.source blocks edges) ↔
+        PvsNP.CNF.Sat (HallPush.TwinQuotient.pairState keep drop outside (a || c) false)
+            (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+          (CompatibilityPush.ClusterMatching.Adjacent edges keep drop → ¬(a = true ∧ c = true))
+HallPush.TwinQuotient.indicator_true : HallPush.TwinQuotient.indicator True = 1
+HallPush.TwinQuotient.indicator_false : HallPush.TwinQuotient.indicator False = 0
+@HallPush.TwinQuotient.twin_fiber_count : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+  (keep drop : Fin n),
+  HallPush.TwinQuotient.Twins blocks edges keep drop →
+    ∀ (outside : Fin n → Bool) (t : Bool),
+      HallPush.TwinQuotient.fiberCount blocks edges keep drop outside t =
+        HallPush.TwinQuotient.indicator
+            (PvsNP.CNF.Sat (HallPush.TwinQuotient.pairState keep drop outside t false)
+              (CompatibilityPush.ClusterMatching.source blocks edges)) *
+          if t = true then if CompatibilityPush.ClusterMatching.Adjacent edges keep drop then 2 else 3 else 1
+@HallPush.DominanceSequence.planCheck_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges steps : List (Fin n × Fin n)),
+  HallPush.DominanceSequence.planCheck blocks edges steps = true ↔
+    HallPush.DominanceSequence.CheckedPlan blocks edges steps
+@HallPush.DominanceSequence.applyPlan_preserves_source : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges steps : List (Fin n × Fin n)),
+  (∀ p ∈ steps, HallPush.SourceDominance.Dominates blocks edges p.1 p.2) →
+    ∀ (w : Fin n → Bool),
+      PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) →
+        PvsNP.CNF.Sat (HallPush.DominanceSequence.applyPlan steps w)
+          (CompatibilityPush.ClusterMatching.source blocks edges)
+@HallPush.DominanceSequence.repair_preserves_false : ∀ {n : ℕ} (keep drop z : Fin n) (w : Fin n → Bool),
+  z ≠ keep → w z = false → HallPush.SourceDominance.repair keep drop w z = false
+@HallPush.DominanceSequence.applyPlan_preserves_false : ∀ {n : ℕ} (steps : List (Fin n × Fin n)) (z : Fin n),
+  (∀ p ∈ steps, z ≠ p.1) → ∀ (w : Fin n → Bool), w z = false → HallPush.DominanceSequence.applyPlan steps w z = false
+@HallPush.DominanceSequence.applyPlan_clears : ∀ {n : ℕ} (steps : List (Fin n × Fin n)),
+  (∀ p ∈ steps, ∀ q ∈ steps, p.1 ≠ q.2) →
+    ∀ (w : Fin n → Bool), ∀ q ∈ steps, HallPush.DominanceSequence.applyPlan steps w q.2 = false
+@HallPush.DominanceSequence.applyPlan_preserves_receiver : ∀ {n : ℕ} (steps : List (Fin n × Fin n))
+  (receiver : (Fin n → Bool) → Prop),
+  (∀ p ∈ steps, HallPush.SourceDominance.RepairClosed p.1 p.2 receiver) →
+    ∀ (w : Fin n → Bool), receiver w → receiver (HallPush.DominanceSequence.applyPlan steps w)
+@HallPush.DominanceSequence.checked_plan_receiver_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges steps : List (Fin n × Fin n)),
+  HallPush.DominanceSequence.CheckedPlan blocks edges steps →
+    ∀ (receiver : (Fin n → Bool) → Prop),
+      (∀ p ∈ steps, HallPush.SourceDominance.RepairClosed p.1 p.2 receiver) →
+        ((∃ w, PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧ receiver w) ↔
+          ∃ w,
+            PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+              receiver w ∧ ∀ p ∈ steps, w p.2 = false)
+@HallPush.DominanceSequence.mem_dropped : ∀ {n : ℕ} (steps : List (Fin n × Fin n)) (z : Fin n),
+  z ∈ HallPush.DominanceSequence.dropped steps ↔ ∃ p ∈ steps, p.2 = z
+@HallPush.DominanceSequence.checked_plan_symbolic_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges steps : List (Fin n × Fin n)),
+  HallPush.DominanceSequence.CheckedPlan blocks edges steps →
+    ∀ (deleted : Finset (Fin n)),
+      HallPush.DominanceSequence.dropped steps ⊆ deleted →
+        ∀ (label : Fin n → Fin n),
+          CompatibilityPush.ClusterMatching.Owners blocks →
+            UniversalPush.TransversalBlocking.Loopless edges →
+              CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
+                (PvsNP.CNF.Satisfiable (CompatibilityPush.ClusterMatching.source blocks edges) ↔
+                  ∃ selected ⊆ deleted \ HallPush.DominanceSequence.dropped steps,
+                    CompatibilityPush.SymbolicMatching.safeValue
+                          (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected =
+                        true ∧
+                      CompatibilityPush.SymbolicMatching.NetworkMatchingAt
+                        (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) selected)
+@HallPush.DominanceSequence.remaining_parameter_count : ∀ {n : ℕ} (deleted : Finset (Fin n))
+  (steps : List (Fin n × Fin n)),
+  (deleted \ HallPush.DominanceSequence.dropped steps).powerset.card =
+    2 ^ (deleted \ HallPush.DominanceSequence.dropped steps).card
+@HallPush.DominanceSequence.remaining_parameter_count_of_subset : ∀ {n : ℕ} (deleted : Finset (Fin n))
+  (steps : List (Fin n × Fin n)),
+  HallPush.DominanceSequence.dropped steps ⊆ deleted →
+    (deleted \ HallPush.DominanceSequence.dropped steps).powerset.card =
+      2 ^ (deleted.card - (HallPush.DominanceSequence.dropped steps).card)
+@HallPush.PureRestriction.literal_pin_at : ∀ {n : ℕ} (v : Fin n) (value : Bool) (w : Fin n → Bool)
+  (l : PvsNP.CNF.Literal (Fin n)),
+  HallPush.PureRestriction.atom l = v →
+    (PvsNP.CNF.Literal.Sat (HallPush.PureParameters.pin v value w) l ↔ PvsNP.CNF.Literal.Sat (fun x => value) l)
+@HallPush.PureRestriction.literal_pin_other : ∀ {n : ℕ} (v : Fin n) (value : Bool) (w : Fin n → Bool)
+  (l : PvsNP.CNF.Literal (Fin n)),
+  HallPush.PureRestriction.atom l ≠ v →
+    (PvsNP.CNF.Literal.Sat (HallPush.PureParameters.pin v value w) l ↔ PvsNP.CNF.Literal.Sat w l)
+@HallPush.PureRestriction.restriction_exact : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (v : Fin n) (value : Bool)
+  (w : Fin n → Bool),
+  PvsNP.CNF.Sat w (HallPush.PureRestriction.restrict F v value) ↔
+    PvsNP.CNF.Sat (HallPush.PureParameters.pin v value w) F
+@HallPush.PureRestriction.pure_restriction_exact : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (v : Fin n) (value : Bool),
+  HallPush.PureParameters.PureAt F v value →
+    (PvsNP.CNF.Satisfiable F ↔ PvsNP.CNF.Satisfiable (HallPush.PureRestriction.restrict F v value))
+@HallPush.PureRestriction.trace_lift_sound : ∀ {n : ℕ} (steps : List (Fin n × Bool)) (F : PvsNP.CNF.Formula (Fin n))
+  (w : Fin n → Bool),
+  PvsNP.CNF.Sat w (HallPush.PureRestriction.reduceTrace steps F) →
+    PvsNP.CNF.Sat (HallPush.PureRestriction.liftTrace steps w) F
+@HallPush.PureRestriction.lawful_trace_exact : ∀ {n : ℕ} (steps : List (Fin n × Bool)) (F : PvsNP.CNF.Formula (Fin n)),
+  HallPush.PureRestriction.LawfulTrace steps F →
+    (PvsNP.CNF.Satisfiable F ↔ PvsNP.CNF.Satisfiable (HallPush.PureRestriction.reduceTrace steps F))
+@HallPush.PureRestriction.erase_length_le : ∀ {n : ℕ} (v : Fin n) (c : PvsNP.CNF.Clause (Fin n)),
+  List.length (HallPush.PureRestriction.erase v c) ≤ List.length c
+@HallPush.PureRestriction.restrict_length_le : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (v : Fin n) (value : Bool),
+  List.length (HallPush.PureRestriction.restrict F v value) ≤ List.length F
+@HallPush.PureRestriction.restrict_literalSize_le : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (v : Fin n)
+  (value : Bool),
+  HallPush.PureRestriction.literalSize (HallPush.PureRestriction.restrict F v value) ≤
+    HallPush.PureRestriction.literalSize F
+@HallPush.PureRestriction.restrict_scanSize_le : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (v : Fin n) (value : Bool),
+  HallPush.PureRestriction.scanSize (HallPush.PureRestriction.restrict F v value) ≤ HallPush.PureRestriction.scanSize F
+@HallPush.PureRestriction.trace_scan_polynomial_bound : ∀ {n : ℕ} (steps : List (Fin n × Bool))
+  (F : PvsNP.CNF.Formula (Fin n)),
+  HallPush.PureRestriction.traceScanCost steps F ≤ steps.length * HallPush.PureRestriction.scanSize F
+HallPush.DominanceControls.nonadjacent_twins_three_models : HallPush.DominanceControls.modelCount2 [[0, 1]] [] = 3
+HallPush.DominanceControls.adjacent_twins_two_models : HallPush.DominanceControls.modelCount2 [[0, 1]] [(0, 1)] = 2
+HallPush.DominanceControls.pinned_twins_one_model : HallPush.DominanceControls.pinnedCount2 [[0, 1]] [] = 1
+HallPush.DominanceControls.twins_pass_checker : HallPush.SourceDominance.dominanceCheck (fun x => [0, 1]) [] 0 1 = true
+HallPush.DominanceControls.safe_repair_goals : HallPush.SourceDominance.SafeLiteral 0 1 (PvsNP.CNF.Literal.pos 0) ∧
+  HallPush.SourceDominance.SafeLiteral 0 1 (PvsNP.CNF.Literal.neg 1)
+@HallPush.PrefixProfile.mem_blockedIn : ∀ {n : ℕ} (edges : List (Fin n × Fin n)) (remaining selected : Finset (Fin n))
+  (v : Fin n),
+  v ∈ HallPush.PrefixProfile.blockedIn edges remaining selected ↔
+    v ∈ remaining ∧ ∃ u ∈ selected, CompatibilityPush.ClusterMatching.Adjacent edges u v
+@HallPush.PrefixProfile.covered_insert : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n)) (selected : Finset (Fin n))
+  (pin : Fin n),
+  CompatibilityPush.PinProfile.coveredBlocks blocks (insert pin selected) =
+    CompatibilityPush.PinProfile.coveredBlocks blocks selected ∪ CompatibilityPush.PinProfile.coveredBlocks blocks {pin}
+@HallPush.PrefixProfile.outside_insert : ∀ {n : ℕ} (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n))
+  (pin : Fin n),
+  CompatibilityPush.PinProfile.outsideNeighbors edges deleted (insert pin selected) =
+    CompatibilityPush.PinProfile.outsideNeighbors edges deleted selected ∪
+      CompatibilityPush.PinProfile.outsideNeighbors edges deleted {pin}
+@HallPush.PrefixProfile.blocked_insert : ∀ {n : ℕ} (edges : List (Fin n × Fin n)) (remaining selected : Finset (Fin n))
+  (pin : Fin n),
+  HallPush.PrefixProfile.blockedIn edges remaining (insert pin selected) =
+    HallPush.PrefixProfile.blockedIn edges remaining selected ∪ HallPush.PrefixProfile.blockedIn edges remaining {pin}
+@HallPush.PrefixProfile.blocked_erase_remaining : ∀ {n : ℕ} (edges : List (Fin n × Fin n))
+  (remaining selected : Finset (Fin n)) (pin : Fin n),
+  HallPush.PrefixProfile.blockedIn edges (remaining.erase pin) selected =
+    (HallPush.PrefixProfile.blockedIn edges remaining selected).erase pin
+@HallPush.PrefixProfile.source_transition_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n)) (pin : Fin n) (take : Bool),
+  HallPush.PrefixProfile.sourceKey blocks edges deleted (remaining.erase pin)
+      (HallPush.PrefixProfile.extend selected pin take) =
+    HallPush.PrefixProfile.advance pin take (HallPush.PrefixProfile.sourceKey blocks edges deleted remaining {pin})
+      (HallPush.PrefixProfile.sourceKey blocks edges deleted remaining selected)
+@HallPush.PrefixProfile.safe_insert_iff_unblocked : ∀ {n : ℕ} (edges : List (Fin n × Fin n))
+  (remaining selected : Finset (Fin n)) (pin : Fin n),
+  UniversalPush.TransversalBlocking.Loopless edges →
+    CompatibilityPush.ConditionedMatching.SafePins edges selected →
+      pin ∈ remaining →
+        (CompatibilityPush.ConditionedMatching.SafePins edges (insert pin selected) ↔
+          pin ∉ HallPush.PrefixProfile.blockedIn edges remaining selected)
+@HallPush.PrefixProfile.allowed_source_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n)) (pin : Fin n) (take : Bool),
+  UniversalPush.TransversalBlocking.Loopless edges →
+    CompatibilityPush.ConditionedMatching.SafePins edges selected →
+      pin ∈ remaining →
+        (HallPush.PrefixProfile.Allowed (HallPush.PrefixProfile.sourceKey blocks edges deleted remaining selected) pin
+            take ↔
+          CompatibilityPush.ConditionedMatching.SafePins edges (HallPush.PrefixProfile.extend selected pin take))
+@HallPush.PrefixProfile.equal_prefix_key_allowed : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted remaining first second : Finset (Fin n)),
+  HallPush.PrefixProfile.sourceKey blocks edges deleted remaining first =
+      HallPush.PrefixProfile.sourceKey blocks edges deleted remaining second →
+    ∀ (pin : Fin n) (take : Bool),
+      HallPush.PrefixProfile.Allowed (HallPush.PrefixProfile.sourceKey blocks edges deleted remaining first) pin take ↔
+        HallPush.PrefixProfile.Allowed (HallPush.PrefixProfile.sourceKey blocks edges deleted remaining second) pin take
+@HallPush.PrefixProfile.equal_prefix_key_successors : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted remaining first second : Finset (Fin n)),
+  HallPush.PrefixProfile.sourceKey blocks edges deleted remaining first =
+      HallPush.PrefixProfile.sourceKey blocks edges deleted remaining second →
+    ∀ (pin : Fin n) (take : Bool),
+      HallPush.PrefixProfile.sourceKey blocks edges deleted (remaining.erase pin)
+          (HallPush.PrefixProfile.extend first pin take) =
+        HallPush.PrefixProfile.sourceKey blocks edges deleted (remaining.erase pin)
+          (HallPush.PrefixProfile.extend second pin take)
+@HallPush.PrefixProfile.simulates_refl : ∀ {n b : ℕ} (q : HallPush.PrefixProfile.Key n b),
+  HallPush.PrefixProfile.Simulates q q
+@HallPush.PrefixProfile.simulates_trans : ∀ {n b : ℕ} (first second third : HallPush.PrefixProfile.Key n b),
+  HallPush.PrefixProfile.Simulates first second →
+    HallPush.PrefixProfile.Simulates second third → HallPush.PrefixProfile.Simulates first third
+@HallPush.PrefixProfile.simulates_allowed : ∀ {n b : ℕ} (easier harder : HallPush.PrefixProfile.Key n b),
+  HallPush.PrefixProfile.Simulates easier harder →
+    ∀ (pin : Fin n) (take : Bool),
+      HallPush.PrefixProfile.Allowed harder pin take → HallPush.PrefixProfile.Allowed easier pin take
+@HallPush.PrefixProfile.erase_subset_erase : ∀ {n : ℕ} (first second : Finset (Fin n)),
+  first ⊆ second → ∀ (pin : Fin n), first.erase pin ⊆ second.erase pin
+@HallPush.PrefixProfile.simulates_advance : ∀ {n b : ℕ} (easier harder : HallPush.PrefixProfile.Key n b),
+  HallPush.PrefixProfile.Simulates easier harder →
+    ∀ (pin : Fin n) (take : Bool) (delta : HallPush.PrefixProfile.Key n b),
+      HallPush.PrefixProfile.Simulates (HallPush.PrefixProfile.advance pin take delta easier)
+        (HallPush.PrefixProfile.advance pin take delta harder)
+@HallPush.PrefixProfile.simulation_composes : ∀ {n b : ℕ} (actions : List (HallPush.PrefixProfile.Action n b))
+  (easier harder : HallPush.PrefixProfile.Key n b),
+  HallPush.PrefixProfile.Simulates easier harder →
+    HallPush.PrefixProfile.LegalRun actions harder →
+      HallPush.PrefixProfile.LegalRun actions easier ∧
+        HallPush.PrefixProfile.Simulates (HallPush.PrefixProfile.run actions easier)
+          (HallPush.PrefixProfile.run actions harder)
+@HallPush.PrefixProfile.terminal_future_empty : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted selected : Finset (Fin n)),
+  (HallPush.PrefixProfile.sourceKey blocks edges deleted ∅ selected).future = ∅
+@HallPush.PrefixProfile.terminal_simulation_is_dominance : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted first second : Finset (Fin n)),
+  HallPush.PrefixProfile.Simulates (HallPush.PrefixProfile.sourceKey blocks edges deleted ∅ second)
+      (HallPush.PrefixProfile.sourceKey blocks edges deleted ∅ first) →
+    CompatibilityPush.PinProfile.Dominates blocks edges deleted first second
+@HallPush.PrefixProfile.terminal_simulation_transports_goal : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
+  (edges : List (Fin n × Fin n)) (deleted first second : Finset (Fin n)),
+  first ⊆ deleted →
+    second ⊆ deleted →
+      CompatibilityPush.ConditionedMatching.SafePins edges second →
+        HallPush.PrefixProfile.Simulates (HallPush.PrefixProfile.sourceKey blocks edges deleted ∅ second)
+            (HallPush.PrefixProfile.sourceKey blocks edges deleted ∅ first) →
+          ∀ (goal : (Fin n → Bool) → Prop),
+            CompatibilityPush.PinProfile.ExteriorInvariant deleted goal →
+              ∀ (w : Fin n → Bool),
+                PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) →
+                  CompatibilityPush.ConditionedMatching.Pins deleted first w →
+                    goal w →
+                      PvsNP.CNF.Sat (CompatibilityPush.PinProfile.overwrite deleted second w)
+                          (CompatibilityPush.ClusterMatching.source blocks edges) ∧
+                        CompatibilityPush.ConditionedMatching.Pins deleted second
+                            (CompatibilityPush.PinProfile.overwrite deleted second w) ∧
+                          goal (CompatibilityPush.PinProfile.overwrite deleted second w)

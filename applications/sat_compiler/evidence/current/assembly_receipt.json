@@ -1,0 +1,274 @@
+{
+  "status": "ASSEMBLED",
+  "previous_sha256": "8552ae744ac27ba1502f71838d1485b56e9ddb637f484ee937f920566bf372e3",
+  "source_sha256": "1becb61a4af8dd76ff659a4e6e85cd072d631dba2ead722067f5b6d298dc1774",
+  "previous_endpoints": 3053,
+  "new_modules": [
+    {
+      "area": "lean",
+      "module": "SymbolicHall",
+      "sha256": "28521ce5a062b877865d2fc97074bc788315d44b1a49cb92fe8c36c270000475",
+      "theorems": [
+        "CompatibilityPush.SymbolicHall.mem_resources",
+        "CompatibilityPush.SymbolicHall.mem_neighbors",
+        "CompatibilityPush.SymbolicHall.matching_iff_demand_hall",
+        "CompatibilityPush.SymbolicHall.matching_card_bound",
+        "CompatibilityPush.SymbolicHall.matching_forbids_region",
+        "CompatibilityPush.SymbolicHall.matching_iff_no_hall_region",
+        "CompatibilityPush.SymbolicHall.nonmatching_iff_separator",
+        "CompatibilityPush.SymbolicHall.cutValue_exact",
+        "CompatibilityPush.SymbolicHall.cutValue_false_iff_region",
+        "CompatibilityPush.SymbolicHall.matching_satisfies_cut",
+        "CompatibilityPush.SymbolicHall.mem_allCuts",
+        "CompatibilityPush.SymbolicHall.matching_iff_all_cuts",
+        "CompatibilityPush.SymbolicHall.allCuts_card_bound",
+        "CompatibilityPush.SymbolicHall.separator_size_bound",
+        "CompatibilityPush.SymbolicHall.pinned_source_iff_all_cuts",
+        "CompatibilityPush.SymbolicHall.source_iff_exists_all_cuts",
+        "CompatibilityPush.SymbolicHall.hall_region_excludes_pinned_model",
+        "CompatibilityPush.SymbolicHall.learned_cut_preserves_goal_models"
+      ],
+      "theorem_count": 18
+    },
+    {
+      "area": "lean",
+      "module": "HallCubes",
+      "sha256": "1bb5ec920de2422c4bffbdd75140c90ed0e67aeb63e423a97e0dff3628d9b2ef",
+      "theorems": [
+        "CompatibilityPush.HallCubes.mem_demandPins",
+        "CompatibilityPush.HallCubes.demandPins_subset",
+        "CompatibilityPush.HallCubes.checkCube_exact",
+        "CompatibilityPush.HallCubes.clauseValue_exact",
+        "CompatibilityPush.HallCubes.clauseValue_false_iff_region",
+        "CompatibilityPush.HallCubes.cube_forces_hall_region",
+        "CompatibilityPush.HallCubes.matching_satisfies_cube_clause",
+        "CompatibilityPush.HallCubes.hall_region_has_cube",
+        "CompatibilityPush.HallCubes.nonmatching_has_violated_cube",
+        "CompatibilityPush.HallCubes.rechecked_blockers_give_sound_clause",
+        "CompatibilityPush.HallCubes.mem_allSourceCubes",
+        "CompatibilityPush.HallCubes.matching_iff_all_source_cubes",
+        "CompatibilityPush.HallCubes.allSourceCubes_card_bound",
+        "CompatibilityPush.HallCubes.falsified_clause_disjoint",
+        "CompatibilityPush.HallCubes.falsified_clause_width_bound",
+        "CompatibilityPush.HallCubes.pinned_source_iff_all_cube_clauses",
+        "CompatibilityPush.HallCubes.source_iff_exists_all_cube_clauses",
+        "CompatibilityPush.HallCubes.source_model_satisfies_checked_clause",
+        "CompatibilityPush.HallCubes.cube_clause_preserves_goal_models"
+      ],
+      "theorem_count": 19
+    },
+    {
+      "area": "lean",
+      "module": "HallLearning",
+      "sha256": "2152e461fd736c6283a78dab0b0f94a59d299cbbe655886aa772d5a7fb26c51b",
+      "theorems": [
+        "CompatibilityPush.HallLearning.checkLearned_exact",
+        "CompatibilityPush.HallLearning.learnedValue_snoc",
+        "CompatibilityPush.HallLearning.matching_satisfies_checked_learning",
+        "CompatibilityPush.HallLearning.learning_preserves_pinned_goal_models",
+        "CompatibilityPush.HallLearning.mem_candidates",
+        "CompatibilityPush.HallLearning.candidates_snoc_subset",
+        "CompatibilityPush.HallLearning.falsified_clause_removes_current",
+        "CompatibilityPush.HallLearning.learned_clause_strict_progress",
+        "CompatibilityPush.HallLearning.candidate_count_bound",
+        "CompatibilityPush.HallLearning.checked_empty_candidate_set_refutes_source"
+      ],
+      "theorem_count": 10
+    },
+    {
+      "area": "lean",
+      "module": "HallControls",
+      "sha256": "59b950a5151758cc92ca11ef1b2924aceea6cac30d0491c3fd04972ac488e865",
+      "theorems": [
+        "CompatibilityPush.HallControls.optional_block_is_not_demanded",
+        "CompatibilityPush.HallControls.optional_block_satisfies_hall_boundary",
+        "CompatibilityPush.HallControls.optional_block_has_pinned_model",
+        "CompatibilityPush.HallControls.uncovered_candidate_counterexample",
+        "CompatibilityPush.HallControls.equal_capacity_is_not_a_deficiency",
+        "CompatibilityPush.HallControls.blocker_literal_has_negative_polarity",
+        "CompatibilityPush.HallControls.one_checked_clause_covers_two_assignments",
+        "CompatibilityPush.HallControls.generalized_clause_keeps_the_satisfying_parameters"
+      ],
+      "theorem_count": 8
+    },
+    {
+      "area": "lean",
+      "module": "PinProfile",
+      "sha256": "3039e0d61afc3f8681b37e4baf7d3a7690f0aafae1081c2c0c3530b790052919",
+      "theorems": [
+        "CompatibilityPush.PinProfile.mem_coveredBlocks",
+        "CompatibilityPush.PinProfile.mem_outsideNeighbors",
+        "CompatibilityPush.PinProfile.equal_profile_dominates",
+        "CompatibilityPush.PinProfile.overwrite_inside",
+        "CompatibilityPush.PinProfile.overwrite_outside",
+        "CompatibilityPush.PinProfile.overwrite_pins",
+        "CompatibilityPush.PinProfile.overwrite_eq_self",
+        "CompatibilityPush.PinProfile.overwrite_overwrite",
+        "CompatibilityPush.PinProfile.source_model_forbids_outside_neighbors",
+        "CompatibilityPush.PinProfile.dominant_pins_transport_model",
+        "CompatibilityPush.PinProfile.overwrite_preserves_exterior_goal",
+        "CompatibilityPush.PinProfile.dominant_pins_transport_goal_model",
+        "CompatibilityPush.PinProfile.transportFiber_injective",
+        "CompatibilityPush.PinProfile.dominant_fiber_count_le",
+        "CompatibilityPush.PinProfile.equal_profile_conditional_counts",
+        "CompatibilityPush.PinProfile.equal_profile_pinned_existence"
+      ],
+      "theorem_count": 16
+    },
+    {
+      "area": "lean",
+      "module": "PinProfileControls",
+      "sha256": "9c9e43d47a3fce6d116f07e0024561ffd4ad993644f2ebe16866c26233fdde64",
+      "theorems": [
+        "CompatibilityPush.PinProfileControls.terminal_profiles_do_not_record_future_pin_conflicts",
+        "CompatibilityPush.PinProfileControls.target_safety_is_not_implied_by_equal_profiles",
+        "CompatibilityPush.PinProfileControls.unowned_outside_neighbor_is_semantically_visible",
+        "CompatibilityPush.PinProfileControls.a_goal_on_pins_is_not_exterior_invariant"
+      ],
+      "theorem_count": 4
+    },
+    {
+      "area": "boundary",
+      "module": "SourceDominance",
+      "sha256": "3ea650626b921ed8e8344273eb54b5bbdd43c871c73d83e0707e9f42b8cf0276",
+      "theorems": [
+        "HallPush.SourceDominance.dominanceCheck_exact",
+        "HallPush.SourceDominance.repair_drop",
+        "HallPush.SourceDominance.repair_keep",
+        "HallPush.SourceDominance.repair_outside",
+        "HallPush.SourceDominance.repair_fixed",
+        "HallPush.SourceDominance.repair_idempotent",
+        "HallPush.SourceDominance.repair_true_iff",
+        "HallPush.SourceDominance.repair_preserves_source",
+        "HallPush.SourceDominance.source_iff_drop_false",
+        "HallPush.SourceDominance.source_receiver_iff_drop_false",
+        "HallPush.SourceDominance.safe_literal_preserved",
+        "HallPush.SourceDominance.safe_goals_repair_closed",
+        "HallPush.SourceDominance.safe_cnf_repair_closed",
+        "HallPush.SourceDominance.outside_receiver_repair_closed",
+        "HallPush.SourceDominance.source_projection_exact",
+        "HallPush.SourceDominance.symbolic_parameter_drop_false"
+      ],
+      "theorem_count": 16
+    },
+    {
+      "area": "boundary",
+      "module": "PureParameters",
+      "sha256": "9224ba9279d59dbf523a752599dd749a4b587872732e4e6e838056a535438664",
+      "theorems": [
+        "HallPush.PureParameters.pureCheck_exact",
+        "HallPush.PureParameters.pin_at",
+        "HallPush.PureParameters.pin_outside",
+        "HallPush.PureParameters.pin_fixed",
+        "HallPush.PureParameters.pin_overwrite",
+        "HallPush.PureParameters.compatible_literal_preserved",
+        "HallPush.PureParameters.pure_pin_preserves",
+        "HallPush.PureParameters.pure_elimination_exact",
+        "HallPush.PureParameters.pure_projection_exact",
+        "HallPush.PureParameters.pure_append_iff",
+        "HallPush.PureParameters.no_exclusions_pure_true",
+        "HallPush.PureParameters.no_demands_pure_false"
+      ],
+      "theorem_count": 12
+    },
+    {
+      "area": "boundary",
+      "module": "TwinQuotient",
+      "sha256": "d3794390ec77be96baaeca7c93bac6e845ff4da403af00c4fc139e45d7a9a420",
+      "theorems": [
+        "HallPush.TwinQuotient.twins_exact_repair",
+        "HallPush.TwinQuotient.pairState_keep",
+        "HallPush.TwinQuotient.pairState_drop",
+        "HallPush.TwinQuotient.repair_pairState",
+        "HallPush.TwinQuotient.pair_state_exact",
+        "HallPush.TwinQuotient.indicator_true",
+        "HallPush.TwinQuotient.indicator_false",
+        "HallPush.TwinQuotient.twin_fiber_count"
+      ],
+      "theorem_count": 8
+    },
+    {
+      "area": "boundary",
+      "module": "DominanceSequence",
+      "sha256": "9ca1171fb9f63c8ebbda300961dfbd394c875819221e8a61b9ebeaf37b797494",
+      "theorems": [
+        "HallPush.DominanceSequence.planCheck_exact",
+        "HallPush.DominanceSequence.applyPlan_preserves_source",
+        "HallPush.DominanceSequence.repair_preserves_false",
+        "HallPush.DominanceSequence.applyPlan_preserves_false",
+        "HallPush.DominanceSequence.applyPlan_clears",
+        "HallPush.DominanceSequence.applyPlan_preserves_receiver",
+        "HallPush.DominanceSequence.checked_plan_receiver_exact",
+        "HallPush.DominanceSequence.mem_dropped",
+        "HallPush.DominanceSequence.checked_plan_symbolic_exact",
+        "HallPush.DominanceSequence.remaining_parameter_count",
+        "HallPush.DominanceSequence.remaining_parameter_count_of_subset"
+      ],
+      "theorem_count": 11
+    },
+    {
+      "area": "boundary",
+      "module": "PureRestriction",
+      "sha256": "c12efd44cfbdb6e0ac9fe8688232d39a4ec6ddb832c6641737cff26030f7fa56",
+      "theorems": [
+        "HallPush.PureRestriction.literal_pin_at",
+        "HallPush.PureRestriction.literal_pin_other",
+        "HallPush.PureRestriction.restriction_exact",
+        "HallPush.PureRestriction.pure_restriction_exact",
+        "HallPush.PureRestriction.trace_lift_sound",
+        "HallPush.PureRestriction.lawful_trace_exact",
+        "HallPush.PureRestriction.erase_length_le",
+        "HallPush.PureRestriction.restrict_length_le",
+        "HallPush.PureRestriction.restrict_literalSize_le",
+        "HallPush.PureRestriction.restrict_scanSize_le",
+        "HallPush.PureRestriction.trace_scan_polynomial_bound"
+      ],
+      "theorem_count": 11
+    },
+    {
+      "area": "boundary",
+      "module": "DominanceControls",
+      "sha256": "767496a5326dda0b799915594faf4b4324936d99ad11427face37206fd68cd65",
+      "theorems": [
+        "HallPush.DominanceControls.nonadjacent_twins_three_models",
+        "HallPush.DominanceControls.adjacent_twins_two_models",
+        "HallPush.DominanceControls.pinned_twins_one_model",
+        "HallPush.DominanceControls.twins_pass_checker",
+        "HallPush.DominanceControls.safe_repair_goals"
+      ],
+      "theorem_count": 5
+    },
+    {
+      "area": "boundary",
+      "module": "PrefixProfile",
+      "sha256": "5fd7bbb6a41a25aefbfd354e4c9188abffd84c6e54dee294a287b7be9da4e45a",
+      "theorems": [
+        "HallPush.PrefixProfile.mem_blockedIn",
+        "HallPush.PrefixProfile.covered_insert",
+        "HallPush.PrefixProfile.outside_insert",
+        "HallPush.PrefixProfile.blocked_insert",
+        "HallPush.PrefixProfile.blocked_erase_remaining",
+        "HallPush.PrefixProfile.source_transition_exact",
+        "HallPush.PrefixProfile.safe_insert_iff_unblocked",
+        "HallPush.PrefixProfile.allowed_source_exact",
+        "HallPush.PrefixProfile.equal_prefix_key_allowed",
+        "HallPush.PrefixProfile.equal_prefix_key_successors",
+        "HallPush.PrefixProfile.simulates_refl",
+        "HallPush.PrefixProfile.simulates_trans",
+        "HallPush.PrefixProfile.simulates_allowed",
+        "HallPush.PrefixProfile.erase_subset_erase",
+        "HallPush.PrefixProfile.simulates_advance",
+        "HallPush.PrefixProfile.simulation_composes",
+        "HallPush.PrefixProfile.terminal_future_empty",
+        "HallPush.PrefixProfile.terminal_simulation_is_dominance",
+        "HallPush.PrefixProfile.terminal_simulation_transports_goal"
+      ],
+      "theorem_count": 19
+    }
+  ],
+  "new_imports": [
+    "Mathlib.SetTheory.Cardinal.Finite"
+  ],
+  "new_endpoint_count": 157,
+  "endpoint_count": 3210
+}

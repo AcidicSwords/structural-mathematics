@@ -1,0 +1,400 @@
+{
+  "status": "PASS",
+  "modules": {
+    "SourceDominance": {
+      "sha256": "3ea650626b921ed8e8344273eb54b5bbdd43c871c73d83e0707e9f42b8cf0276",
+      "seconds": 1.44,
+      "exit_code": 0,
+      "theorems": [
+        "HallPush.SourceDominance.dominanceCheck_exact",
+        "HallPush.SourceDominance.repair_drop",
+        "HallPush.SourceDominance.repair_keep",
+        "HallPush.SourceDominance.repair_outside",
+        "HallPush.SourceDominance.repair_fixed",
+        "HallPush.SourceDominance.repair_idempotent",
+        "HallPush.SourceDominance.repair_true_iff",
+        "HallPush.SourceDominance.repair_preserves_source",
+        "HallPush.SourceDominance.source_iff_drop_false",
+        "HallPush.SourceDominance.source_receiver_iff_drop_false",
+        "HallPush.SourceDominance.safe_literal_preserved",
+        "HallPush.SourceDominance.safe_goals_repair_closed",
+        "HallPush.SourceDominance.safe_cnf_repair_closed",
+        "HallPush.SourceDominance.outside_receiver_repair_closed",
+        "HallPush.SourceDominance.source_projection_exact",
+        "HallPush.SourceDominance.symbolic_parameter_drop_false"
+      ]
+    },
+    "PureParameters": {
+      "sha256": "9224ba9279d59dbf523a752599dd749a4b587872732e4e6e838056a535438664",
+      "seconds": 1.606,
+      "exit_code": 0,
+      "theorems": [
+        "HallPush.PureParameters.pureCheck_exact",
+        "HallPush.PureParameters.pin_at",
+        "HallPush.PureParameters.pin_outside",
+        "HallPush.PureParameters.pin_fixed",
+        "HallPush.PureParameters.pin_overwrite",
+        "HallPush.PureParameters.compatible_literal_preserved",
+        "HallPush.PureParameters.pure_pin_preserves",
+        "HallPush.PureParameters.pure_elimination_exact",
+        "HallPush.PureParameters.pure_projection_exact",
+        "HallPush.PureParameters.pure_append_iff",
+        "HallPush.PureParameters.no_exclusions_pure_true",
+        "HallPush.PureParameters.no_demands_pure_false"
+      ]
+    },
+    "TwinQuotient": {
+      "sha256": "d3794390ec77be96baaeca7c93bac6e845ff4da403af00c4fc139e45d7a9a420",
+      "seconds": 1.254,
+      "exit_code": 0,
+      "theorems": [
+        "HallPush.TwinQuotient.twins_exact_repair",
+        "HallPush.TwinQuotient.pairState_keep",
+        "HallPush.TwinQuotient.pairState_drop",
+        "HallPush.TwinQuotient.repair_pairState",
+        "HallPush.TwinQuotient.pair_state_exact",
+        "HallPush.TwinQuotient.indicator_true",
+        "HallPush.TwinQuotient.indicator_false",
+        "HallPush.TwinQuotient.twin_fiber_count"
+      ]
+    },
+    "DominanceSequence": {
+      "sha256": "9ca1171fb9f63c8ebbda300961dfbd394c875819221e8a61b9ebeaf37b797494",
+      "seconds": 1.273,
+      "exit_code": 0,
+      "theorems": [
+        "HallPush.DominanceSequence.planCheck_exact",
+        "HallPush.DominanceSequence.applyPlan_preserves_source",
+        "HallPush.DominanceSequence.repair_preserves_false",
+        "HallPush.DominanceSequence.applyPlan_preserves_false",
+        "HallPush.DominanceSequence.applyPlan_clears",
+        "HallPush.DominanceSequence.applyPlan_preserves_receiver",
+        "HallPush.DominanceSequence.checked_plan_receiver_exact",
+        "HallPush.DominanceSequence.mem_dropped",
+        "HallPush.DominanceSequence.checked_plan_symbolic_exact",
+        "HallPush.DominanceSequence.remaining_parameter_count",
+        "HallPush.DominanceSequence.remaining_parameter_count_of_subset"
+      ]
+    },
+    "PureRestriction": {
+      "sha256": "c12efd44cfbdb6e0ac9fe8688232d39a4ec6ddb832c6641737cff26030f7fa56",
+      "seconds": 1.332,
+      "exit_code": 0,
+      "theorems": [
+        "HallPush.PureRestriction.literal_pin_at",
+        "HallPush.PureRestriction.literal_pin_other",
+        "HallPush.PureRestriction.restriction_exact",
+        "HallPush.PureRestriction.pure_restriction_exact",
+        "HallPush.PureRestriction.trace_lift_sound",
+        "HallPush.PureRestriction.lawful_trace_exact",
+        "HallPush.PureRestriction.erase_length_le",
+        "HallPush.PureRestriction.restrict_length_le",
+        "HallPush.PureRestriction.restrict_literalSize_le",
+        "HallPush.PureRestriction.restrict_scanSize_le",
+        "HallPush.PureRestriction.trace_scan_polynomial_bound"
+      ]
+    },
+    "DominanceControls": {
+      "sha256": "767496a5326dda0b799915594faf4b4324936d99ad11427face37206fd68cd65",
+      "seconds": 1.252,
+      "exit_code": 0,
+      "theorems": [
+        "HallPush.DominanceControls.nonadjacent_twins_three_models",
+        "HallPush.DominanceControls.adjacent_twins_two_models",
+        "HallPush.DominanceControls.pinned_twins_one_model",
+        "HallPush.DominanceControls.twins_pass_checker",
+        "HallPush.DominanceControls.safe_repair_goals"
+      ]
+    }
+  },
+  "controls": {
+    "reject_count_preservation": {
+      "sha256": "f823b3d2decb8e6ade711dcdb15d40138680cdea3332475c22b3446f333b220d",
+      "seconds": 0.903,
+      "exit_code": 1
+    },
+    "reject_internal_twin_weight": {
+      "sha256": "3ba5567fbac38daf18b07fff4ff33a8ae4a81dfc0aded0361d41c3d8de578f84",
+      "seconds": 0.848,
+      "exit_code": 1
+    },
+    "reject_missing_conflict_dominance": {
+      "sha256": "9385230d80e9a4f56e66953e993e65e3d3ad53d923ef6fd2860c6311847151ad",
+      "seconds": 1.716,
+      "exit_code": 1
+    },
+    "reject_missing_looplessness": {
+      "sha256": "90ebd32c07c78d3a2f24046aa102a8b44b2ae9106e29c9bf21bd0e0c4cd4a86f",
+      "seconds": 1.018,
+      "exit_code": 1
+    },
+    "reject_missing_positive_role": {
+      "sha256": "c034f39bf2aec914b8bead6e11d501fcd16bd11fad1f7049587261383396de01",
+      "seconds": 1.028,
+      "exit_code": 1
+    },
+    "reject_revival": {
+      "sha256": "bd766609fd208ebf198f3b375b1a308485a7d6297bbfa1058b60b973564551d6",
+      "seconds": 0.93,
+      "exit_code": 1
+    },
+    "reject_same_atom": {
+      "sha256": "a3ad3f34bf0eedefb341ad3cb05843335b0698444892b56452e788674eccb132",
+      "seconds": 1.038,
+      "exit_code": 1
+    },
+    "reject_unsafe_goal": {
+      "sha256": "a9536aa3a98e075410008028b0e5de50a166172f2dd80f3cf7086c6f030b9642",
+      "seconds": 1.437,
+      "exit_code": 1
+    },
+    "reject_unscanned_goal": {
+      "sha256": "b7f046def9bd127da19ac9fc5c6f4a34c491caeaf1df752bda8e3b0efa147bc9",
+      "seconds": 0.984,
+      "exit_code": 1
+    }
+  },
+  "axioms": {
+    "HallPush.SourceDominance.dominanceCheck_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.SourceDominance.repair_drop": [
+      "propext"
+    ],
+    "HallPush.SourceDominance.repair_keep": [
+      "propext"
+    ],
+    "HallPush.SourceDominance.repair_outside": [
+      "propext"
+    ],
+    "HallPush.SourceDominance.repair_fixed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.SourceDominance.repair_idempotent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.SourceDominance.repair_true_iff": [
+      "propext"
+    ],
+    "HallPush.SourceDominance.repair_preserves_source": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.SourceDominance.source_iff_drop_false": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.SourceDominance.source_receiver_iff_drop_false": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.SourceDominance.safe_literal_preserved": [
+      "propext"
+    ],
+    "HallPush.SourceDominance.safe_goals_repair_closed": [
+      "propext"
+    ],
+    "HallPush.SourceDominance.safe_cnf_repair_closed": [
+      "propext"
+    ],
+    "HallPush.SourceDominance.outside_receiver_repair_closed": [
+      "propext"
+    ],
+    "HallPush.SourceDominance.source_projection_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.SourceDominance.symbolic_parameter_drop_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PureParameters.pureCheck_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.PureParameters.pin_at": [
+      "propext"
+    ],
+    "HallPush.PureParameters.pin_outside": [
+      "propext"
+    ],
+    "HallPush.PureParameters.pin_fixed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.PureParameters.pin_overwrite": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.PureParameters.compatible_literal_preserved": [
+      "propext"
+    ],
+    "HallPush.PureParameters.pure_pin_preserves": [
+      "propext"
+    ],
+    "HallPush.PureParameters.pure_elimination_exact": [
+      "propext"
+    ],
+    "HallPush.PureParameters.pure_projection_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.PureParameters.pure_append_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.PureParameters.no_exclusions_pure_true": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.PureParameters.no_demands_pure_false": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.TwinQuotient.twins_exact_repair": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.TwinQuotient.pairState_keep": [
+      "propext"
+    ],
+    "HallPush.TwinQuotient.pairState_drop": [
+      "propext"
+    ],
+    "HallPush.TwinQuotient.repair_pairState": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.TwinQuotient.pair_state_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.TwinQuotient.indicator_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.TwinQuotient.indicator_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.TwinQuotient.twin_fiber_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.DominanceSequence.planCheck_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.DominanceSequence.applyPlan_preserves_source": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.DominanceSequence.repair_preserves_false": [
+      "propext"
+    ],
+    "HallPush.DominanceSequence.applyPlan_preserves_false": [
+      "propext"
+    ],
+    "HallPush.DominanceSequence.applyPlan_clears": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.DominanceSequence.applyPlan_preserves_receiver": [
+      "propext"
+    ],
+    "HallPush.DominanceSequence.checked_plan_receiver_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.DominanceSequence.mem_dropped": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.DominanceSequence.checked_plan_symbolic_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.DominanceSequence.remaining_parameter_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.DominanceSequence.remaining_parameter_count_of_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.PureRestriction.literal_pin_at": [
+      "propext"
+    ],
+    "HallPush.PureRestriction.literal_pin_other": [
+      "propext"
+    ],
+    "HallPush.PureRestriction.restriction_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.PureRestriction.pure_restriction_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.PureRestriction.trace_lift_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.PureRestriction.lawful_trace_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.PureRestriction.erase_length_le": [
+      "propext"
+    ],
+    "HallPush.PureRestriction.restrict_length_le": [
+      "propext"
+    ],
+    "HallPush.PureRestriction.restrict_literalSize_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.PureRestriction.restrict_scanSize_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.PureRestriction.trace_scan_polynomial_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HallPush.DominanceControls.nonadjacent_twins_three_models": [
+      "propext"
+    ],
+    "HallPush.DominanceControls.adjacent_twins_two_models": [
+      "propext"
+    ],
+    "HallPush.DominanceControls.pinned_twins_one_model": [
+      "propext"
+    ],
+    "HallPush.DominanceControls.twins_pass_checker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HallPush.DominanceControls.safe_repair_goals": [
+      "propext"
+    ]
+  },
+  "theorem_count": 63,
+  "control_count": 9,
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "scope": "Source-acquired exchange dominance; exact existential boundary projection and explicit repair; lawful protected continuations; restricted symbolic matching parameter readout with retained ownership and outside partition; no-revival composition; exact remaining 2^k parameter bound; mutual-dominance twin weights 1/2/3; signed pure source scan; actual CNF substitution and composed witness lifting; nonincreasing residual size and polynomial scan budget. No universal polynomial SAT readout or unweighted model-count preservation is asserted."
+}

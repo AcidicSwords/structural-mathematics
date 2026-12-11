@@ -1,5 +1,17 @@
 # Sufficient interfaces: proofs, acquisition, and completion
 
+## Current SAT compiler continuation
+
+The next source-acquired SAT development is in
+[applications/sat_compiler](../sat_compiler/README.md). Its current whole-source
+Lean 4.36 audit covers 3,210 endpoints, including the recovered matching/boundary
+checkpoint and 157 new Hall, elimination, profile and composition endpoints.
+The [current report](../sat_compiler/CURRENT_RESEARCH.md) and
+[scoped contract index](../../docs/SAT_COMPILER.md) retain all matching and
+receiver hypotheses, distinguish existence from counting, and charge the entire
+acquisition/search trace. No universal polynomial total SAT bound is claimed.
+The Lean 4.19 results and counts below describe their own retained editions.
+
 The application connects the repository's contextual quotient, FI.02 return acquisition, nonlinear observers, quartic boundary calculus, arithmetic precision, and shared-witness requirements. It contains executable source certificates, not a general-purpose solver for the open problems.
 
 ## SAT decision and the cost of an affine representation
