@@ -1,683 +1,420 @@
-# Matching structure, signed representation, and the exact P versus NP target
+# Exact decision interfaces and the unresolved P versus NP theorem
 
-This continuation starts at commit `cdb2f48db7b469bddf8395da69b83b1a780d8151`.
-Its preceding complete-source hash is
-`602b84b541d94879420c426dfb644428a80007a9b7ff314d838163b0997fbd74`.
-The preceding [uniform composition and machine-quantifier checkpoint](CHECKPOINT_UNIFORM_COMPOSITION.md)
-is preserved with its own [evidence](evidence/resolution_checkpoint/consolidation_receipt.json).
+This continuation starts from repository commit
+`41418a612b5f456bd7cdba8ee95c4930878acb09` and complete formal-source SHA-256
+`7a45f18ec5754fd2c296fa1d1259512f44ab372aa0f05738eec21cf72252979f`.
+The previous [signed-representation checkpoint](CHECKPOINT_SIGNED_REPRESENTATION.md)
+and its [source-bound evidence](evidence/forcing_checkpoint/consolidation_receipt.json)
+remain preserved. The new modules extend the existing source semantics; they
+do not replace CNFSAT with a newly convenient decision predicate.
 
-## Result and unresolved claim
+## Result and exact status
 
-The central positive result is an explicit six-vertex rational weighted matching
-gadget whose boundary partition is exactly four-way Boolean equality. It crosses
-a boundary that is proved impossible for ordinary perfect-matching existence.
-The accompanying dictionary realizes equality wires, negation wires, and clauses
-of width one, two, and three. A full-port construction then covers every finite
-CNF, and a proved source adapter covers every binary word with linear structural
-bounds. Exact graph composition through cyclic interfaces is proved separately.
+**No proof of P = NP or P ≠ NP has been obtained.** The current contribution
+is a set of executed Lean proofs that makes the remaining decision question
+more exact and discharges several representation obligations:
 
-**This work does not prove P = NP or P ≠ NP.** No theorem in this continuation
-supplies a uniform polynomial readout for every translated signed representation,
-or an unrestricted lower bound against every polynomial-time Turing machine.
-The distinction matters even after a representation is exact and small.
+1. An actual Turing-machine construction gives an equivalent signed SAT
+   decision target over every finite alphabet with at least two symbols. It
+   preserves every physical transition, including the uniform clock.
+2. A genuine finite graph allocator realizes typed networks of the verified
+   matching dictionary. Global graph partition equals the complete Boolean
+   wire contraction. Open-boundary deletion and closing free ports are exact.
+3. The lawful decision quotient depends on the permitted continuations:
+   nonnegative continuations preserve support equivalence, while arbitrary
+   signed continuations preserve projective equivalence. Small matching
+   continuations distinguish unlawful identifications.
+4. An explicit modulus of at most `N+5` bits preserves the zero of every
+   binary source value of length `N`. Integer denominator clearing connects
+   modular evaluation to the actual matching recurrence without assuming an
+   impossible field homomorphism from the rationals to a finite ring.
+5. A constructive padding operation preserves the satisfiability of any CNF
+   while forcing its count to be zero modulo any fixed positive modulus.
+   Its extra variable and literal counts are bounded by that modulus's bit
+   length and its square.
 
-The complete replay, theorem inventory, source digest and semantic negative
-controls are in [the current receipt](evidence/current/consolidation_receipt.json),
-[the signatures](evidence/current/signatures.log), and
-[the theorem index](THEOREM_INDEX.json). Those records establish exactly the
-formal declarations they name; their size is not evidence for a P versus NP
-resolution.
+The current [receipt](evidence/current/consolidation_receipt.json),
+[exact theorem index](THEOREM_INDEX.json), [signatures](evidence/current/signatures.log),
+and [independent statement review](decision_push/INDEPENDENT_FIDELITY_REVIEW.md)
+record the executed proof scope. The theorem count is an audit inventory, not
+evidence that the unresolved complexity theorem has been proved.
 
-## 1. What would actually resolve the stated problem
+## 1. The theorem that would resolve the problem
 
-Let `SAT(w)` reject malformed CNF encodings and decide satisfiability on valid
-ones. The already verified binary Cook-machine target is
+The problem uses a single deterministic polynomial-time machine for each
+language and polynomially bounded checking relations. The repository retains
+the pinned binary Cook-machine definition and Cook–Levin theorem. In
+particular, a checker and its witness exponent are fixed before the input;
+the witness bound is exactly `|y| ≤ |w|^k`. See the preserved
+[relation and machine quantifier theorem](resolution_push/lean/MachineQuantifiers.lean)
+and [Cook's official formulation](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf).
+
+The new [AlphabetProjection module](decision_push/lean/AlphabetProjection.lean)
+constructs the relevant machine translation. Given a finite source alphabet
+`A`, a letter map `f : A → B`, and a machine `M` over `B`, its lifted machine
+stores raw input letters and work symbols in the disjoint tape alphabet
+`A ⊕ M.Symbol`. A raw letter is read through `f`; a work symbol is read
+directly. The lifted machine writes a tagged work symbol and makes exactly
+the same move as `M`. Its input embedding is injective even when `f` is not.
+
+The tape projection commutes with every tick and every finite run:
 
 \[
-\exists M\;\exists d\;\forall w,
-\quad M\text{ halts with answer }\operatorname{SAT}(w)
-\text{ within }|w|^d+d\text{ physical transitions}.
+\pi(\operatorname{run}_{\widehat M}(t,\operatorname{start}(w)))
+=\operatorname{run}_M(t,\operatorname{start}(\operatorname{map}(f,w))).
 \]
 
-Its exact negation requires
+No preprocessing-time oracle or assumed alphabet-conversion algorithm occurs
+in this theorem. If `f` has a section, the construction works in both
+directions for inverse-image language membership in `POver`.
+
+Choose distinct letters `a₀,a₁` in a finite alphabet `A`. Map `a₁` to true
+and every other letter to false, and use `a₀,a₁` as the section. Define
 
 \[
-\forall M\;\forall d\;\exists w,
-\quad M\text{ fails to halt with the correct answer by }|w|^d+d.
+Z_A(w)=\operatorname{wordNetwork}(\operatorname{map}(f,w)).
 \]
 
-The upstream Cook–Levin development connects the former to binary `P = NP`.
-The checking-relation formulation in
-[MachineQuantifiers.lean](resolution_push/lean/MachineQuantifiers.lean) also
-retains a fixed polynomial checker and the exact witness bound `|y| ≤ |w|^k`.
-For separation, that one checker and one witness exponent precede the universal
-machine and clock quantifiers. Choosing a different verifier after each machine
-would change the target.
-
-The input alphabet is binary in this formal development. Cook's official
-statement explains the standard efficient coding between any fixed finite
-alphabet of size at least two and binary words. This application has **not**
-added a kernel-checked arbitrary-alphabet block simulation theorem. It therefore
-does not silently label the binary formalization as such a theorem. See
-[Cook, *The P versus NP Problem*, §1](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf).
-
-One machine and one exponent must work for all inputs. The existing
-`pointwise_SAT_clocks` control proves that choosing a one-tick constant machine
-*after* each input makes the reversed quantifiers true without a uniform solver.
-Similarly, a unique correct answer, a finite description of it, or an exact
-existential characterization does not establish the required uniform cost.
-
-For a representation route, a sufficient actual construction must include:
-
-1. A uniform deterministic source translation with a polynomial physical cost.
-2. Exact semantic preservation on every source instance, including degenerate
-   and malformed cases at the language boundary.
-3. All intermediate representations and arithmetic words within a proved
-   polynomial bound.
-4. Exact operations and an exact existence readout, each realized with the
-   required physical running time.
-5. A polynomial sum of all source, composition, readout, verification and
-   reconstruction costs. No semantic oracle or input-specific advice is free.
-
-The preceding balanced-composition theorem proves a cost implication under its
-explicit hypotheses. The new work tests concrete proposed instantiations of
-those hypotheses.
-
-## 2. Ordinary matching cannot provide the proposed unrestricted fanout
-
-### Exact graph semantics
-
-For a symmetric relation `E` on a vertex type, `Matchable E S` is generated by
-removing distinct adjacent pairs from a finite vertex set until nothing remains.
-It is an actual finite edge-pairing predicate. In
-[MatchingFanoutGraph.lean](forcing_push/lean/MatchingFanoutGraph.lean) we prove
+The exact proved criterion is
 
 \[
-\operatorname{Matchable}(G.\mathrm{Adj},S)
-\iff
-\exists M\subseteq G,
-\quad V(M)=S\ \land\ M\text{ is a matching},
-\]
-
-using Mathlib's graph subgraphs and `IsMatching`. Every retained vertex is
-matched. Internal vertices cannot be ignored merely because they are not ports.
-
-### Exchange is derived from matchings
-
-[MatchingFanout.lean](forcing_push/lean/MatchingFanout.lean) proves the simultaneous
-symmetric exchange theorem. If `A` and `B` are matchable and `a ∈ A △ B`, then
-there is a distinct `b ∈ A △ B` such that both
-
-\[
-A\triangle\{a,b\}\quad\text{and}\quad B\triangle\{a,b\}
-\]
-
-are matchable. The proof follows actual alternating matching edges and inducts
-on a decreasing finite support. Exchange is a conclusion, not an assumed
-property of the proposed representation.
-
-Let `S` contain the entire finite gadget and let `T ⊆ S` be the terminals.
-A boundary state `D ⊆ T` deletes exactly `D`; feasibility means that `S \\ D`
-is matchable. For `P ⊆ T` and `|T| > 2`, it is impossible that
-
-\[
-\forall D\subseteq T,
-\quad S\setminus D\text{ is matchable}
-\iff D=P\ \lor\ D=T\setminus P.
-\]
-
-Indeed, exchange between the two antipodal feasible states forces another
-feasible state obtained by toggling exactly two terminals. It is neither
-antipode when more than two terminals are present.
-
-For four terminals and `P = ∅`, this excludes exact `EQ4`: only `0000` and `1111`
-feasible. Both permitted states have even parity, so parity alone would miss
-this obstruction. Arbitrarily many finite internal vertices, nonplanarity, and
-independently complementing terminal bits do not evade the theorem.
-
-This is an obstruction to local, directly identified deletion-boundary matching
-**existence**. It is not an unrestricted SAT lower bound. It does not prohibit
-signed weighted sums, nonlocal encodings, or a different algorithmic carrier.
-A single ordinary edge realizes two-bit equality, which is a checked positive
-control for the strict `|T| > 2` hypothesis.
-
-The underlying matching delta-matroid exchange law is classical; see
-[*Delta-matroids for graph theorists*, Theorem 11.2](https://pure.royalholloway.ac.uk/files/34389673/bcc_v3.pdf#page=50).
-The work here provides the checked finite proof, the Mathlib connection, and
-the precise consequence for the compiler's proposed boundary representation.
-
-## 3. A lawful signed escape: exact EQ4 on six vertices
-
-### The partition being computed
-
-For a rational symmetric weight function `w` and a duplicate-free vertex list,
-let `Z_w(V)` be the weighted perfect-matching sum. The formal definition is the
-head-partner recurrence
-
-\[
-Z_w([])=1,\qquad
-Z_w(a::R)=\sum_{b\in R}w(a,b)Z_w(R\setminus\{b\}).
-\]
-
-A matching has one unique partner for the first vertex; deleting that pair
-leaves a matching of the remaining vertices. This is the standard inductive
-bijection justifying the recurrence. The source formally checks distinctness
-of all gadget input lists. It does not separately define and prove a generic
-weighted bijection to a finset of Mathlib matching subgraphs. Its formal
-connection to actual matching feasibility is proved by the support theorems
-below, rather than represented as a stronger enumeration theorem.
-
-### Raw gadget
-
-Use boundary vertices `0,1,2,3` and internal vertices `4,5`. Every distinct pair
-is an edge. Give an edge between two boundary vertices weight `−2`, and every
-other edge weight `1`. Self weights are zero. A true boundary bit deletes its
-vertex.
-
-| Deleted boundary vertices | Exact raw partition |
-|---|---:|
-| None | `−12` |
-| Any one or three | `0` |
-| Any two | `0` |
-| All four | `1` |
-
-With no deletion there are three matchings using two boundary-boundary edges
-and twelve using one such edge, giving `3·4 + 12·(−2) = −12`.
-After deleting two boundary vertices, the three remaining matching weights are
-`−2, 1, 1`, whose sum is zero. These cancellations are exact rational identities.
-
-Scale every edge incident with boundary vertex `0` by `−1/12`. Every matching
-that contains vertex `0` uses exactly one such edge. The normalized signature is
-
-\[
-\Gamma(d_0,d_1,d_2,d_3)=
+\mathrm P=\mathrm{NP}
+\iff \exists M\;\exists d\;\forall w\in A^*\;\exists b\in\{0,1\},
+\quad
 \begin{cases}
-1,&d_0=d_1=d_2=d_3,\\
-0,&\text{otherwise}.
+M\text{ is halted with answer }b\text{ at }|w|^d+d,\\
+b=1\iff Z_A(w)\ne0.
 \end{cases}
 \]
 
-[SignedMatchingEscape.lean](forcing_push/lean/SignedMatchingEscape.lean) evaluates
-all sixteen cases in Lean. This is exact `EQ4`, not just agreement of the nonzero
-support. The coefficients come from a fixed rational alphabet; the gadget size
-and coefficient lengths are constants.
-
-### Exactly where existence and counting diverge
-
-[SignedMatchingSoundness.lean](forcing_push/lean/SignedMatchingSoundness.lean)
-proves, for duplicate-free lists,
+The exact separation criterion negates that statement:
 
 \[
-Z_w(V)\ne0\ \Longrightarrow\
-(V,\{ab:w(a,b)\ne0\})\text{ has a perfect matching}.
+\mathrm P\ne\mathrm{NP}
+\iff\forall M\;\forall d\;\exists w,
+\quad M\text{ does not give the correct halted answer by that clock}.
 \]
 
-For **symmetric nonnegative** rational weights it proves the converse, in the
-stronger positive form:
+The machine and exponent precede every input. The negative statement ranges
+over every deterministic machine and every polynomial clock. A different
+machine chosen after seeing each input, a bound for one contraction method,
+or an arithmetic-circuit lower bound does not fill those quantifiers.
+
+The P and NP sets in these equivalences remain the pinned binary sets. The
+new theorem supplies an equivalent physical-machine target on each finite
+alphabet; it does not claim a separate complete formalization of every
+alphabet's checking-relation class and its block recoding theorem.
+
+## 2. Actual finite graphs, including open boundaries
+
+The earlier source theorem already proves, for every binary word,
 
 \[
-\text{perfect matching exists}\iff Z_w(V)>0\iff Z_w(V)\ne0.
+Z(w)\ne0\iff w\in\mathrm{CNFSAT},
 \]
 
-The proof obtains an actual first partner, recursively obtains a positive
-remainder, and uses nonnegativity to prevent the other terms from canceling it.
+with `31N+1` local cells and `122N+2` local vertices as structural budgets.
+It includes malformed inputs and arbitrary clause widths. Those facts are
+retained; they are not newly assumed or reduced to a paired-state promise.
 
-At the signed gadget's boundary retaining `[2,3,4,5]`, Lean constructs the actual
-matching `{(2,3),(4,5)}` and proves the partition is zero. An ordinary matching
-algorithm would report feasibility there. It would therefore be an incorrect
-replacement for this gadget's signed readout.
+The [new allocator](decision_push/lean/AllocatedGraphNetwork.lean) starts from
+a finite list of concrete cells and typed physical wires. It gives every
+local vertex a tagged natural-number address. Injectivity, disjoint blocks,
+symmetric weights, zero cross-block base weights, local-signature renaming,
+and presence of every wire endpoint are proved from the construction.
 
-This is a successful representation change with a precisely changed receiver.
-It does not turn weighted-sum evaluation into matching existence.
-
-## 4. Exact clause and wire dictionary
-
-[SignedClauseGadgets.lean](forcing_push/lean/SignedClauseGadgets.lean) supplies the
-following finite identities.
-
-| Relation | Weighted graph | Exact domain and value |
-|---|---|---|
-| `EQ2(x,y)` | One edge of weight `1` | `1` exactly when `x=y` |
-| `NEQ2(x,y)` | Two boundary leaves and one internal center, path edges `1` | `1` exactly when `x≠y` |
-| `OR1(x)` | Two isolated boundary vertices | Paired deletion: `1` exactly when `x` |
-| `OR2(x,y)` | Signed four-cycle | Paired deletion: `1` exactly when `x∨y` |
-| `OR3(x,y,z)` | Signed six-cycle | Paired deletion: `1` exactly when `x∨y∨z` |
-
-For the OR gadgets, **each logical input is represented by two physical ports**.
-True deletes both; false retains both. The pair edges have weight `1`; the
-alternating cycle edges all have weight `1` except one of weight `−1`. At the
-all-false input, the two cycle matchings cancel. Any nonempty paired deletion
-leaves paths with a unique matching of weight `1`; deleting all vertices has
-partition `1`.
-
-The local OR theorems quantify over valid paired states. The full tensor
-construction in Section 6 now proves that the copy and transport layers
-eliminate unpaired states before these identities are used. Restricting the
-summation domain to paired states would have been insufficient. What remains
-separate is the allocation and identification of one concrete source-dependent
-graph with that complete tensor construction.
-
-## 5. Common changes of basis retain their gluing obligations
-
-For
+The interface hypothesis is that each socket appears at most once in the
+entire wire-endpoint list. It is carried in the `Program` data. With `W` its
+wire list, the exact statement is
 
 \[
-B=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
-C=\operatorname{adj}(B)^T,
+Z_{G(P)}=
+\sum_{a\in\{0,1\}^{|W|}}
+\left(\prod_{e:a_e=1}c_e\right)
+\prod_j Z_{G_j}(D_j(a)).
 \]
 
-[PinnedBasisObstruction.lean](forcing_push/lean/PinnedBasisObstruction.lean)
-proves
+The Boolean-assignment/sublist correspondence is proved with multiplicities.
+Cycles, disconnected components, within-cell closing, and an already present
+base edge between wire endpoints are permitted. Adding a wire adds its
+weight; it does not overwrite the base edge.
+
+The [open-network extension](decision_push/lean/OpenGraphNetwork.lean) retains
+free sockets disjoint from internal wire endpoints. For each external deletion
+assignment it proves the corresponding graph signature equals the complete
+internal wire contraction. Closing two distinct free sockets `u,v` that are
+both retained under `D` is exactly
 
 \[
-\langle Cx,By\rangle=\det(B)\langle x,y\rangle.
+Z_{\mathrm{closed}}(D)
+=Z_{\mathrm{open}}(D)+c\,Z_{\mathrm{open}}(D\cup\{u,v\}).
 \]
 
-Thus paired sides use a dual transformation, including its scalar correction.
-Applying the same matrix indiscriminately to both sides is not an invariant
-contraction rule.
+For a unit wire this is the sum over the shared Boolean wire state. The free
+socket and disjointness hypotheses are essential; internal wires cannot
+silently be reused as new free ports.
 
-If `det(B) ≠ 0` and **both unary pins remain parity-pure under this same basis**,
-the columns force `B` to be diagonal or antidiagonal, with the relevant entries
-nonzero. Such a common basis preserves the dual `EQ4` signature's exact two-point
-support: its weight-zero and weight-four entries are nonzero and all middle
-entries are zero. The exact field and nonvanishing hypotheses are retained.
+For `m` cells from the finite matching dictionary, the allocator proves:
 
-Hadamard provides a checked discriminator: it changes EQ4 to the even-weight
-signature `(2,0,2,0,2)`, but it sends each unary pin to a vector with both parity
-entries nonzero. This is a genuine change in one constraint and a failure to
-preserve another, not a proof that all possible changes of representation fail.
-The theorem concerns one common basis and an independently composable pin
-dictionary. Per-occurrence or nonlocal changes require their own proof.
+| Output property | Bound or exact restriction |
+|---|---|
+| Actual vertices | at most `6m` |
+| Physical wires | at most `3m` |
+| Numeric socket addresses | less than `(m+7)²` |
+| Entries in a full directed adjacency table | at most `36m²` |
+| Twelve times each edge coefficient, when wires have weight one | one of `−24, −12, −1, 0, 2, 11, 12, 14, 24` |
 
-### A stronger result for the actual dictionary, without pins
+The unit-wire premise supplies a constant coefficient alphabet. Arbitrary
+rational wire weights require their bit lengths to be counted separately.
+The structural bounds do not assert a Turing-machine runtime for constructing
+or evaluating the table.
 
-[SignedReadoutDiscriminator.lean](forcing_push/lean/SignedReadoutDiscriminator.lean)
-proves a classification of common rational physical-wire bases. For the dual
-EQ4 entries `f0,f2,f4`, it first proves
+Concrete [kernel-checked examples](decision_push/lean/AllocatedGraphExamples.lean)
+give value two for a closed EQ2 free-variable cell and for a self-closed EQ4
+cell. Reusing a socket gives an actual graph value zero while the naive
+independent-wire contraction gives one; the false equality is rejected.
+
+### The precise remaining source representation interface
+
+There are now two proved universal constructions: the complete source tensor
+and the typed graph-program allocator, including open signatures. The current
+development has not yet reified every source CNF as one of these typed
+programs and proved that its `Program.tensor` is the existing `wordNetwork`.
+That requires an actual incidence map and a bijection between the nested
+copy/occurrence/carry indices and the physical wires, including empty clauses
+and unused variables. The open composition API is a proved building block for
+that work. The existing Python allocator and its finite checks have their own
+scope; they are not relabeled as the missing universal Lean bridge.
+
+## 3. Which information must a decision interface retain?
+
+Let `f,g` be finite boundary signatures and let a continuation `c` close the
+boundary by
 
 \[
-f_0f_4-f_2^2=(ad-bc)^2(ad+bc)^2.
+\langle f,c\rangle=\sum_i f_i c_i.
 \]
 
-The necessary four-boundary Pfaffian quadric and invertibility force
-`ad+bc=0`. Over the rationals, the additional parity condition forces one of
+The [contextual quotient theorem](decision_push/lean/ContextualZero.lean)
+separates two different permitted operations.
+
+### Nonnegative logical continuations
+
+If `f,g,c` have nonnegative rational coordinates, then
 
 \[
-B=\begin{pmatrix}a&a\\c&-c\end{pmatrix}
-\quad\text{or}\quad
-B=\begin{pmatrix}a&-a\\c&c\end{pmatrix},
-\qquad a,c\ne0.
+\langle f,c\rangle=0
+\iff\forall i,\;f_i=0\text{ or }c_i=0.
 \]
 
-For either candidate form, the primal transform of the **full 64-state physical
-OR3 signature** has entries
+Consequently `f` and `g` give the same zero answer under every nonnegative
+continuation if and only if their supports are equal. One-coordinate pins
+prove necessity. This is the lawful decision-only compression at logical CNF
+boundaries: multiplicities can be forgotten when all allowed future
+operations remain in this nonnegative grammar.
+
+It does not provide a polynomial algorithm for acquiring or representing that
+support under all conjunctions and existential eliminations. An exponential
+support table is unnecessary for some sources; an efficient representation
+with efficient exact operations is the substantive issue.
+
+### Arbitrary signed continuations
+
+Over any field, equality of zero answers under every signed continuation is
+equivalent to
 
 \[
-(B^{\otimes6}F)(000000)=8a^6,
-\qquad
-(B^{\otimes6}F)(100000)=-8a^5c.
+\exists\lambda\ne0,\qquad g=\lambda f.
 \]
 
-Both are nonzero, so the transformed clause fails pure parity. The theorem
-`no_common_rational_eq4_or3_basis` excludes every invertible common rational
-2-by-2 basis satisfying these necessary algebraic conditions. It does not assume
-pin preservation. It does not classify complex, occurrence-dependent, larger
-paired-symbol, or nonlocal transformations. Considering only the eight paired
-OR3 inputs would have been insufficient to prove this result.
+The zero vector is its own class. Two-coordinate tests already characterize
+the relation. If a minor is nonzero, the explicit test with coefficients
+`f_j` and `−f_i` kills `f` and distinguishes `g`. A common nonzero anchor
+fixes `λ=1`, so the normalized signatures must actually agree.
 
-The same source proves the explicit six-vertex Pfaffian-minor identity over a
-commutative ring, and shows over a field that nonzero extreme minors and six
-zero middle minors cannot occur. Thus no assignment of the fifteen skew-matrix
-entries supplies the normalized EQ4 boundary table, even allowing nonzero signs
-or scales on the extreme entries. The formal result is this algebraic identity
-and its consequence. Its interpretation as a necessary planar-matchgate
-condition uses the cited Cai–Gorenstein signature theory; that entire planar
-matchgate theory has not been imported as a new Lean development here.
+The [sparse continuation construction](decision_push/lean/SparseContinuation.lean)
+realizes two selected boundary strings with supplied rational coefficients
+using a four-vertex path, EQ4 fanout, equality/negation transports and pins.
+All physical states are summed. Its local-cell count is linear in boundary
+length; the coefficient bit lengths and the cost of acquiring them remain
+separate. An independent actual-graph replay checks 61 physical boundary
+assignments, including cancellation and equal selected strings.
 
-Paired pins are also handled directly: the image of a paired column `(x,y)` has
-entries `(x²,xy,xy,y²)`. Pure parity forces `x=0` or `y=0` over a field. Both
-paired pins therefore give the same monomial restriction as the unary-pin
-argument. No nonnegative-weight or support-faithfulness hypothesis is needed
-for this algebraic statement.
+The [source-derived example](decision_push/lean/SourceProfileDistinction.lean)
+is particularly small. Hide `y` and retain `x` as boundary. The formulas
+`¬y` and `x∨y` have partial-count profiles `(1,1)` and `(1,2)`.
+Their supports agree, and every nonnegative completion gives the same
+existence answer. A concrete signed matching path with continuation `(2,−1)`
+returns respectively one and zero.
 
-## 6. Composition and readout audit
+This does not show that SAT requires counting. It shows exactly why a support
+quotient cannot be transported into a larger signed continuation grammar
+without another preservation theorem. The logical support route remains lawful.
 
-### Exact graph composition, including cycles
+### Linear dimension is still a restricted conclusion
 
-[SignedGraphGluing.lean](forcing_push/lean/SignedGraphGluing.lean) derives the
-following identities from the weighted pairing recurrence itself.
+The [zero-only linear interface theorem](decision_push/lean/ZeroOnlyLinearInterface.lean)
+strengthens the retained equality-residual example. If a linear receiver for
+each suffix is nonzero exactly on its one matching prefix, the encoded
+prefixes are linearly independent even when the nonzero magnitudes differ.
+For `n` equality bits this forces dimension at least `2^n`.
 
-If two blocks have zero cross weights, their disjoint union has partition equal
-to the product of the block partitions. If an edge of weight `c` is added between
-distinct present vertices `u,v` in a duplicate-free vertex list `V`, then
+The same equality source has a short nonlinear factored description and an
+easy decision procedure. The theorem excludes the stated linear interface;
+it is not a lower bound against every representation or Turing machine.
+
+## 4. Exact modular precision and a source-level discriminator
+
+The global signed source value is a nonnegative integer:
 
 \[
-Z_{w+cE_{uv}}(V)=Z_w(V)+cZ_w(V\setminus\{u,v\}).
+Z(w)=C(w),\qquad 0\le C(w)\le2^{N+1},\quad N=|w|.
 \]
 
-This addition law also applies within one connected component and when a base
-edge between those vertices already exists. It therefore covers cycles and
-additive parallel-edge weights, rather than only forest assembly.
-
-For a finite family `W` of wires with pairwise distinct endpoints, all present
-in `V`, repeated insertion gives
+The count is explicitly over the existing bounded variable universe
+`Fin(N+1)`. It includes its unused coordinates; malformed words receive
+zero. The [modular readout theorem](decision_push/lean/ModularReadout.lean)
+chooses the explicit modulus, which need not be prime,
 
 \[
-Z_{w+W}(V)=\sum_{J\subseteq W}
-\left(\prod_{e\in J}c_e\right)
-Z_w\bigl(V\setminus\operatorname{endpoints}(J)\bigr).
+M_N=12\cdot2^{N+1}+1.
 \]
 
-The formal sum enumerates actual wire sublists. There is no assumed gluing or
-factorization axiom. With a duplicate-free partition of `V` into base blocks
-and zero base weights across blocks, the theorem factors each residual term:
+Lean proves `gcd(12,M_N)=1`, `M_N>2^{N+1}`, and that its binary bit length is
+at most `N+5`. Therefore
 
 \[
-Z_{w+W}(V)=\sum_{J\subseteq W}
-\left(\prod_{e\in J}c_e\right)
-\prod_i Z_w\bigl(V_i\setminus\operatorname{endpoints}(J)\bigr).
+C(w)\bmod M_N\ne0\iff w\in\mathrm{CNFSAT}.
 \]
 
-This is `partition_assembled_blocks`: an exact graph-to-tensor interface theorem.
-The base weights are symmetric rationals; they may be negative. The wires may
-create cycles. Block disjointness, absence of cross-block base edges, and
-non-reuse of physical port vertices are explicit hypotheses. The displayed
-subset expansion has exponentially many terms in general. The identity does
-not assert a polynomial evaluation algorithm. A semantic false control reuses
-one vertex in two wires on a three-vertex graph: the actual partition is zero,
-but the unguarded subset expansion is one. The port-disjointness hypothesis
-cannot be discarded.
+There is no prime search, approximation tolerance or unbounded-precision
+promise in this specification. It does not evaluate the residue efficiently.
 
-### Full physical-port contraction for every finite CNF
+### Actual matching arithmetic over the finite ring
 
-[SignedTensorAssembly.lean](forcing_push/lean/SignedTensorAssembly.lean) builds
-actual EQ4 chains and proves their value on arbitrary independent occurrence
-port assignments. With an arbitrary receiver, the product of the copy chains
-is a Kronecker delta selecting the uniquely consistent copied assignment.
-It therefore kills every unpaired or inconsistent state before the receiver
-is inspected. Two actual EQ2/NEQ2 cells transport the two literal ports.
+The [coefficient-ring proof](decision_push/lean/MatchingModularArithmetic.lean)
+defines the matching recurrence over a commutative semiring and proves that
+ring homomorphisms commute with it. It also proves agreement with the
+previous rational recurrence. Scaling every edge by `d` multiplies the full
+partition by `d^(floor(|V|/2))`; odd partitions vanish, so the theorem covers
+odd lists as well.
 
-[SignedFactorNetwork.lean](forcing_push/lean/SignedFactorNetwork.lean) instantiates
-that arbitrary receiver with the raw OR1/OR2/OR3 signatures, including all
-physical states. `programNetwork_eq_modelCount` proves exact model count for
-every finite program over this concrete dictionary. Unused variables contribute
-exactly a factor of two, and empty clauses contribute zero.
-
-For arbitrary clause widths,
-[SignedCNFTensorNetwork.lean](forcing_push/lean/SignedCNFTensorNetwork.lean)
-constructs an open network for the functional gate `z=x∨y`. Its Boolean relation
-uses three clauses:
+If `W_uv=12w_uv` is integral, then
 
 \[
-(x\vee y\vee\neg z)\ \wedge\ (\neg x\vee z)\ \wedge\ (\neg y\vee z).
+Z_W=12^{\lfloor |V|/2\rfloor}Z_w.
 \]
 
-The open network vanishes when the output pair is unpaired. Summing over **all
-four independent output-pair states** therefore leaves exactly the unique
-correct output pair. Chaining these gates and a final true pin implements a
-clause of any width without introducing witness multiplicity.
+Reduce the integer weights into `ZMod M_N`. The scaling factor is a unit,
+so a graph already proved to represent the source is zero modulo `M_N`
+exactly when the source is unsatisfiable. The proof retains the exact
+graph-to-source equality. It uses the integer-to-finite-ring homomorphism;
+it never assumes a homomorphism from all rationals to `ZMod M_N`.
 
-The final theorem is
+The program bridge discharges denominator integrality for the unit-wired
+dictionary and uses the allocator's actual graph theorem. Its source
+correspondence premise remains explicit. A one-edge counterexample shows
+why dropping coprimality would be false: clearing weight one by twelve and
+then reducing modulo twelve creates zero.
+
+### Every fixed residue profile can lose the answer
+
+The [count-spectrum construction](decision_push/lean/ExactCountSpectrum.lean)
+builds an explicit CNF `T(n,q)` with exactly `q` models whenever `q≤2^n`.
+It has at most `n+1` clauses and `n(n+1)` literal occurrences. To construct
+`T(n+1,q)`, the recurrence splits on the leading bit. If `q≤2^n`, pin that bit false and use `T(n,q)`
+on the remaining coordinates. Otherwise guard `T(n,q−2^n)` by the leading
+bit: the false branch is unrestricted, and the true branch contributes the
+remaining count. The base cases include both zero and one.
+
+Prescribed-count CNFs are established mathematical tools; the purpose here
+is an explicit checked construction for the discriminator, not a claim to
+the best size bound. See
+[Chandran, Gajjala and Meel, SAT 2025](https://doi.org/10.4230/LIPIcs.SAT.2025.9).
+
+The stronger [padding theorem](decision_push/lean/ModularPadding.lean) adjoins
+`T(k,q)` on disjoint variables to any source `F`. For `k=q.size`, it proves
 
 \[
-\operatorname{fullCNFNetwork}(F)=\#\{a:\operatorname{evalCNF}(a,F)=\mathrm{true}\}.
+\#(\operatorname{pad}_q F)=q\,\#F,
+\qquad \operatorname{SAT}(\operatorname{pad}_q F)\iff\operatorname{SAT}(F)
+\quad(q>0).
 \]
 
-It also proves nonzero contraction if and only if the finite source CNF is
-satisfiable. This conclusion comes from exact cancellation and exact model
-count, not from testing whether the local underlying graphs have matchings.
+The padding adds `k` variables, at most `k+1` clauses and at most `k(k+1)`
+literal occurrences. Every padded count is zero modulo `q`, irrespective
+of the source's satisfiability. For a fixed finite list of positive moduli,
+use their product. These are source constructions; no SAT answer is computed
+while padding. They refute fixed residue-only readouts, not adaptive
+source-dependent moduli or every possible evaluator.
 
-For `n` declared variables, `L` literal occurrences and `m` clauses, the formal
-structural bounds are
+## 5. Current arithmetic results and the exact transfer obligation
 
-\[
-\mathrm{cells}\le30L+n+m,
-\qquad
-\mathrm{local\ vertices}\le120L+2n+2m.
-\]
+The literature was checked against primary sources. The current
+[OpenAI arithmetic formalization scope](https://github.com/openai/math/blob/main/lean/docs/379.md)
+reports results for exact formal polynomial circuits and distinguishes
+formalized statements from stronger paper statements. Its
+[VP/VNP comparator](https://github.com/openai/math/blob/main/lean/ComparatorChallenges/VPVNP.lean)
+defines nonuniform families of arithmetic circuits with addition, subtraction
+and multiplication. The comparator is a statement challenge, not the proof
+implementation. Those external proof libraries were not rebuilt in this audit.
 
-These are structural cell and local-vertex budgets for the nested matching-cell
-recipe. The generous local-vertex budget is not a count of an already allocated
-global graph. These functions do not bound the number of contraction operations. [SignedSourceAdapter.lean](forcing_push/lean/SignedSourceAdapter.lean) connects
-this to the actual upstream binary source, including every malformed word.
-For its total semantics `wordNetwork` it proves
+The [Anthropic primary README](https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md)
+also explicitly distinguishes its algebraic result from P versus NP. The
+revised [Raz paper of December 9, 2026](https://eccc.weizmann.ac.il/report/2026/359/)
+concerns noncommutative arithmetic circuits and functions on free
+noncommutative rings. The rational scalar weights here commute.
 
-\[
-\forall w,\qquad
-\operatorname{wordNetwork}(w)\ne0\iff w\in\mathrm{PvsNP.CNFSAT}.
-\]
+A Boolean SAT machine, even if it existed in polynomial time, would initially
+give arithmetic expressions agreeing with its Boolean answers on the Boolean
+cube. That is a different requirement from computing a specified hard formal
+polynomial. It also decides a predicate of encoded source bits, rather than
+returning the count polynomial over assignment variables.
 
-A decode failure receives the zero scalar. For a valid source of encoded length
-`N`, the existing source-bound construction produces a formula over `Fin (N+1)`
-and preserves its literal-plus-clause size. Consequently the checked bounds on
-the complete binary-word interpretation are
+The repository already has a concrete coefficient-projection breaker:
+`(x²−x)y` vanishes on the Boolean cube, while its degree-two and block-linear
+projections are `−xy`. Such projections do not descend to Boolean-value
+equivalence. A short formal multilinear representative cannot be inferred
+from a short Boolean-value representation without a further theorem.
 
-\[
-\operatorname{wordCells}(w)\le31|w|+1,
-\qquad
-\operatorname{wordLocalVertices}(w)\le122|w|+2.
-\]
+Likewise, a tensor's large dimension or geometric price before contraction
+does not force a nonzero closed scalar: a linear contraction may cancel it.
+Acquiring an exact zero/nonzero scalar invariant efficiently on every source
+would supply the missing decision algorithm; its mathematical definition or
+existence is not its efficient acquisition.
 
-This removes a promise about a separately supplied small variable universe.
-The exact count for a Nat-variable source is the count of its explicitly
-bounded `Fin (N+1)` formula. It is not a finite count over all Nat-indexed
-assignments. The latter distinction affects counts of unused variables, while
-nonzero existence still agrees exactly with the original source language.
+## 6. What is still required
 
-### What is and is not linked in the kernel
+The next representation obligation is a complete source-to-open-program
+compiler with the index/socket incidence proof and a physical construction
+cost bound. The new open composition laws make that obligation concrete.
 
-The local signatures, the full-CNF physical-port tensor contraction, and the
-generic graph gluing law are proved. A concrete tensor diagram can be realized
-by taking disjoint copies of its graph gadgets and connecting the corresponding
-ports; the displayed gluing law is the mathematical justification. This
-continuation does **not** claim a single kernel theorem identifying the concrete
-Python vertex allocation with the full-CNF tensor term. In particular, vertex
-renaming and the generated port incidence must not be silently assumed. A
-complete concrete instantiation must construct disjoint gadget copies, prove
-signature preservation under renaming, build and verify all intended wires,
-and identify wire sublists with the nested tensor indices without changing
-multiplicities. These are separate from the later runtime/readout obligations.
+The resolving obligation remains one of the following actual theorems:
 
-The executable implementation retains its actual base graph, vertex blocks,
-port lists and wires, and checks the graph-gluing hypotheses directly. The
-implementation proof below and its finite checks are separate from a kernel
-proof of that Python program.
+- A uniform polynomial-time algorithm for zero on all translated sources,
+  with every construction, arithmetic, control and readout cost charged.
+  The modular theorem supplies an exact finite-bit target; the nonnegative
+  theorem supplies an exact decision-only quotient where that grammar applies.
+- An unrestricted proof that every deterministic machine and every
+  polynomial clock fails on some encoded source, with the fixed source
+  checking relation retained.
 
-### Concrete source-to-graph construction and cost
+Neither theorem is present. The new support/projective distinction prevents
+an unnecessary demand for full counting, and the finite-ring construction
+removes an unspecified precision issue. They identify lawful operations and
+the remaining computation precisely; they do not make that computation free.
 
-[signed_graph.py](forcing_push/signed_graph.py) implements a complete finite-CNF
-translation. Its functional OR reduction preserves each source assignment's
-number of auxiliary extensions: one if accepted, zero otherwise. Each variable
-uses an EQ4 chain, an EQ2 end wire and an edge closing the two anchor ports.
-Closing an unused variable's EQ2 adds to its existing edge, giving weight `2`
-and preserving its two assignments. Positive occurrences connect directly;
-negative occurrences use a NEQ2 path on each copied port.
+## Verification and provenance
 
-The zero-clause gadget is an isolated internal vertex. The empty formula over
-an empty domain gives the empty graph, whose partition is `1`. These cases do
-not rely on an informal nonempty-input convention.
+The complete application source, all named theorem endpoints, and all
+semantic false controls were freshly checked with the pinned Lean 4.36.0
+runtime. No custom axiom, admitted proof, or native oracle was introduced.
+The transitive axiom union is recorded in the receipt. The upstream PvsNP and
+Mathlib dependency closure is pinned and retained; this continuation does not
+describe it as newly rebuilt.
 
-For the Python construction, let `n` be the declared finite domain, `L` the
-source literal count and `m` the source clause count. After reducing wide
-clauses, let `n′, L′, N′, m₀` be the variable count, literal count, negative
-literal count, and empty-clause count. The construction gives
-
-\[
-n'\le n+L,\qquad L'\le7L,\qquad N'\le L',\qquad m_0\le m.
-\]
-
-The actual local graph counts satisfy
-
-\[
-|V|=2n'+8L'+6N'+m_0,
-\qquad |E|\le2n'+20L'+6N'.
-\]
-
-Consequently
-
-\[
-|V|\le2n+100L+m,
-\qquad |E|\le2n+184L.
-\]
-
-These written bounds concern the Python compiler, whose optimized direct small
-clauses differ from the nested Lean tensor construction. Its nonzero weights
-belong to the fixed alphabet `{-2,-1,-1/12,1/6,1,2}`. Numbered edge lists
-therefore have polynomial bit length: each endpoint needs logarithmically many
-bits and each weight needs a constant number.
-
-The `compile_formula` entry point renames only actually occurring variable
-names. A large numeric name does not allocate all intervening variable numbers.
-For a source word of length `N`, the number of clauses, occurrences and distinct
-names is bounded by `N`; sorting, renaming and emitting the graph use polynomial
-bit work. The separate `compile_cnf(n,...)` API intentionally counts all `n`
-declared variables, including unused ones. Its bound includes `n`; it is not
-claimed polynomial in the binary length of a potentially huge arity number.
-
-This is a constructive written representation proof and an implemented
-translation with exact finite checks. No theorem of physical Turing-machine
-running time for the Python interpreter, generic signed-sum readout, or total
-polynomial SAT solution is inferred from it.
-
-The executable tests compare actual weighted graph sums with independent source
-truth-table counts, including cyclic incidence, negation, repeated literals,
-contradictory units, empty clauses, unused variables and sparse names. The
-interface checker rejects reused ports, incomplete block/port lists, and altered
-assembled weights. A separate 266-vertex example reached the reference evaluator's
-250,000-state cap: no partition value is claimed for that attempt. Its retained
-[probe record](evidence/current/reference_cap_probe.json) is a resource result,
-not a mathematical lower bound.
-
-A general exact counting reduction is stronger than needed for deciding SAT.
-If the final representation has value `#SAT(F)`, then deciding whether that value
-is zero is enough. A polynomial zero test **on the actual translated image**
-would be sufficient, even without an algorithm computing every weighted count
-on every graph. Conversely, generic counting hardness does not prove that this
-image-specific zero test lacks a polynomial algorithm.
-
-The six-vertex EQ4 graph is `K6`, so the construction does not preserve planarity.
-A raw perfect-matching sum on a general weighted graph is not automatically a
-Pfaffian. Cai and Gorenstein distinguish planar matching signatures from
-characters of general matchgates, and give the identities that planar signatures
-must satisfy. Their polynomial planar evaluator requires its graph and boundary
-hypotheses. See [*Matchgates Revisited*](https://theoryofcomputing.org/articles/v010a007/v010a007.pdf).
-
-Valiant's [permanent theorem](https://www.math.cmu.edu/users/af1p/Teaching/MCC17/Papers/permanent.pdf)
-provides the classical counting baseline. It is not an unconditional proof of
-P ≠ NP, and it is not a reason to demand full counting if only zero detection
-is necessary.
-
-## 7. A compact supplied history can still contain the original universal question
-
-[SuccinctTraceValidity.lean](forcing_push/lean/SuccinctTraceValidity.lean)
-constructs an actual Boolean circuit from `c` using one extra AND gate:
-
-\[
-q(b,x)=b\wedge c(x).
-\]
-
-With false-first truth-table order, its generated row list is
-
-\[
-0^{2^n}\;\Vert\;\operatorname{truthTable}(c),
-\qquad \text{length }2^{n+1}.
-\]
-
-The first row is false. Every consecutive row agrees with the preceding row,
-starting from false, **if and only if** `c` has no satisfying assignment.
-
-This is also expressed with actual machine configurations. A fixed machine
-rejects after one physical tick. The proposed rows retain its tape and label
-the halted state with the generated Boolean bit. Halted configurations freeze
-under the machine's transition. Therefore the supplied run satisfies **every
-actual transition** if and only if `c` has no accepting input. A satisfying input
-produces an explicit first false-to-true adjacent pair whose transition is wrong.
-
-The machine already has a trivial valid all-false history. The statement is
-about validating the **supplied generator**, not about the existence of some
-valid succinct history for the machine. Replacing the supplied generator with a
-different correct one would discard the verification problem being asked.
-
-The construction is lifted to the current binary CNF source. If
-`L = |CNFCode.encode F|`, the generated circuit has arity `L+2` and at most
-`2L+2` gates. Its fully framed binary description has length at most
-
-\[
-12L^2+47L+42.
-\]
-
-The description includes self-delimiting arity and budget headers, and the
-proved decoder recovers the actual circuit from the word alone. The final
-checked equivalence is
-
-\[
-\operatorname{FramedHistoryValid}(\operatorname{framedSourceCode}(F))
-\iff\neg\operatorname{Satisfiable}(F).
-\]
-
-The length theorem and decoding theorem do not claim a newly constructed
-physical polynomial-time transducer for the code or a complexity-class
-completeness theorem. They establish a concrete semantic reduction with a
-polynomial description bound. This is enough to expose the hidden universal
-verification obligation in the proposed compression mechanism.
-
-## 8. Verification and statement fidelity
-
-The frozen complete application source was freshly compiled with Lean 4.36.0
-(commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), with warnings treated as errors.
-The full build checked all preceding proof bodies plus **161 new public
-endpoints in 13 modules**, for **3,639 audited named endpoints** in total.
-Every endpoint's transitive axiom report contains only `propext`,
-`Classical.choice`, and `Quot.sound` (or a subset of them). No `sorry`, `admit`,
-`native_decide`, `sorryAx`, or new custom axiom occurs in the scanned proof source.
-
-All **70 semantic false controls** were freshly replayed against the
-new consolidated module. Each failed because `decide` established that the
-asserted proposition is false. Missing imports, unknown declarations and failed
-instance synthesis were explicitly excluded as successful negative checks.
-The four new controls test signed-support confusion, omitted basis/pin
-conditions, initial-row versus global-history validity, and reused physical
-ports in the graph subset expansion.
-
-Complete source SHA-256:
-
-```text
-7a45f18ec5754fd2c296fa1d1259512f44ab372aa0f05738eec21cf72252979f
-```
-
-The dependencies remain pinned to PvsNP revision
-`49e7ba37f3762d835585a0624c788021cf3d3259` and Mathlib revision
-`fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (v4.36.0). They were built/acquired in
-the preceding checkpoint; this continuation freshly checks the application
-source and does not claim to have rebuilt every upstream Mathlib proof.
-
-The new executable suite checks all 16 EQ4 states, all 14 paired OR1/2/3 states,
-an actual matching at a zero signed partition, eleven global source/graph count
-comparisons, sixteen wide-clause unique-extension cases, sparse-name handling,
-three malformed-source controls and four malformed-interface controls. A second
-independent code review checked the exact graph-size formulas and additional
-unique-extension and invalid-interface cases. See
-[the executed suite](evidence/current/signed_graph_replay.json),
-[the independent code review](forcing_push/SIGNED_COMPILER_REVIEW.md), and
-[its check record](evidence/current/compiler_review_checks.json).
-
-The earlier compiler and its 17 executable suites are unchanged; their source
-bindings and preceding execution evidence are retained. They are not described
-as freshly reexecuted in this continuation. The new suite and its source hashes
-have separate evidence. The source/statement review is preserved in
-[FINAL_FIDELITY_REVIEW.md](forcing_push/FINAL_FIDELITY_REVIEW.md), including the
-remaining concrete graph-allocation and physical-runtime distinctions.
-
-A successful kernel replay verifies the displayed formal statements under the
-listed foundations. It does not identify an unproved graph allocator with a
-semantic tensor definition, turn a structural budget into a runtime bound, or
-supply a missing polynomial zero test.
-
-
-The ordinary matching exchange law, its signed escape, and the succinct-history
-construction answer concrete discriminating questions. They do not exhaust all
-representations or algorithms. A candidate negative proof must still reach
-**every** machine and polynomial clock. A candidate positive proof must still
-supply an actual uniform, total polynomial computation. Those are the exact
-remaining mathematical claims; no local signature identity substitutes for them.
+The prior Python compiler and its eighteen suites are retained byte for byte.
+The new selector graph suite has separate finite exact evidence. Formal
+definitions, executable checks, actual runtime bounds, and the external
+literature are reported at their own scopes. Historical failed/capped probes
+remain available in the preceding checkpoint.

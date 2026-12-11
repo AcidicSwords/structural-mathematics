@@ -24,7 +24,6 @@ source hashes and module dependencies are in
 | SAT.15 | Exact binary Cook-machine/checking-relation clocks; solver quantifiers precede all inputs; one-tick pointwise control | MachineQuantifiers and machine audit |
 | SAT.16 | Specifically requested transport exists iff source SAT; finite output code and exact binary output length | WitnessTransportAcquisition |
 | SAT.17 | Exact shared-assignment conjunction, separate existence readout, additive growth and explicit total charge; true-padded schedule covers every CNF | BalancedClosureGrowth, BalancedCNFComposition |
-
 | SAT.18 | Simultaneous symmetric exchange from actual finite matchings; arbitrary antipodal boundary obstruction above two terminals; Mathlib matching equivalence | MatchingFanout, MatchingFanoutGraph |
 | SAT.19 | Correct dual contraction; common invertible basis preserving both pins is monomial; exact hypotheses retained | PinnedBasisObstruction |
 | SAT.20 | Exact signed EQ4/OR/wire gadgets; nonzero sum implies matching; nonnegative symmetric support equivalence; actual cancellation witness | SignedMatchingEscape, SignedClauseGadgets, SignedMatchingSoundness |
@@ -32,45 +31,53 @@ source hashes and module dependencies are in
 | SAT.22 | Actual weighted pairing recurrence gives insertion, arbitrary cyclic wire expansion, and disjoint-block signature contraction; all endpoint/weight hypotheses explicit | SignedGraphGluing |
 | SAT.23 | Concrete copy/negation layers eliminate all unpaired states; exact full-port model-count contraction for every finite CNF; linear structural bounds | SignedTensorAssembly, SignedFactorNetwork, SignedCNFTensorNetwork |
 | SAT.24 | Pfaffian minor identity and exact EQ4 obstruction; paired pin refinement; no common invertible rational basis meets EQ4/OR3 parity/quadric requirements | SignedReadoutDiscriminator |
-| SAT.25 | Every binary word has exact nonzero iff existing CNFSAT semantics, malformed rejection, and bounds31N+1 cells /122N+2 local vertices | SignedSourceAdapter |
+| SAT.25 | Every binary word has exact nonzero iff existing CNFSAT semantics, malformed rejection, and bounds 31N+1 cells / 122N+2 local vertices | SignedSourceAdapter |
+| SAT.26 | Original exact-tick alphabet lift and retraction; finite alphabet with two distinct letters has signed-clock criterion iff pinned binary P=NP | AlphabetProjection |
+| SAT.27 | Actual typed graph allocation, full wire-state contraction, open deletion signatures and free-port closing; single use/disjointness; concrete data bounds and unit-wire coefficient alphabet | AllocatedGraphNetwork, AllocatedGraphExamples, OpenGraphNetwork, OpenGraphExamples |
+| SAT.28 | Support quotient for nonnegative continuations; projective quotient for signed continuations; compact full-port selector, actual source profiles and zero-only linear dimension bound | ContextualZero, SparseContinuation, SourceProfileDistinction, ZeroOnlyLinearInterface |
+| SAT.29 | All-word finite count bound and explicit linear-bit modulus; constructive prescribed count CNF and disjoint satisfiability-preserving fixed-modulus padding | ExactCountSpectrum, ModularReadout, ModularPadding |
+| SAT.30 | Matching recurrence ring transfer and denominator clearing, coprime modular zero law, actual allocated-program denominator discharge; source-tensor correspondence explicit | MatchingModularArithmetic, MatchingWordReadout, AllocatedModularReadout |
 
-The complete source has **3,639 audited endpoints**, adding
-161 in 13 modules, and 70 semantic false controls.
-The preceding 3,478-endpoint uniform-composition checkpoint is preserved. See the
-[executed receipt](../applications/sat_compiler/evidence/current/consolidation_receipt.json),
-[exact signatures](../applications/sat_compiler/evidence/current/signatures.log),
-[independent fidelity review](../applications/sat_compiler/forcing_push/FINAL_FIDELITY_REVIEW.md),
-and [current report](../applications/sat_compiler/CURRENT_RESEARCH.md).
+The complete source has **3,819 audited endpoints**, adding
+180 in 15 modules, and 76 semantic false controls.
+The preceding 3,639-endpoint signed-representation checkpoint is preserved.
+See [the executed receipt](../applications/sat_compiler/evidence/current/consolidation_receipt.json),
+[the exact signatures](../applications/sat_compiler/evidence/current/signatures.log),
+[the independent fidelity review](../applications/sat_compiler/decision_push/INDEPENDENT_FIDELITY_REVIEW.md),
+and [the current report](../applications/sat_compiler/CURRENT_RESEARCH.md).
 
-SAT.18 is specific to ordinary matching existence at deletion boundaries.
-SAT.20 crosses that boundary using exact signed sums, whose nonzero readout
-cannot be replaced by matching feasibility. SAT.22 proves generic graph
-composition; SAT.23 proves the complete physical-port tensor construction.
-A concrete global graph allocation and its identification with that tensor
-are a separate formal interface. The Python compiler supplies an implemented
-allocation, a written correctness/size proof, checked interface data and finite
-exact tests; it is not a Lean-verified Python program.
+SAT.26 constructs actual machines and preserves physical ticks. Its P and NP
+classes remain pinned binary definitions; it supplies an equivalent target
+over every finite alphabet of the required cardinality, without asserting a
+separate general NPOver block-recoding development.
 
-SAT.25 closes the semantic and structural input-size bridge for every binary
-word. These are description bounds, not bounds for evaluating the resulting
-contraction. SAT.24 excludes the stated common rational physical-wire basis
-mechanism, not complex bases, arbitrary larger encodings, or every algorithm.
-SAT.21 exposes the universal verification obligation in a supplied compact
-history; it is not an unrestricted time lower bound.
+SAT.27 removes the generic graph allocation/renaming and open-signature gap.
+A source-to-typed-program construction with complete incidence and summation
+correspondence to wordNetwork remains separate. Open union/product and the
+recursive reification of the existing tensor construction are not inferred
+from the closing law alone. Unit wires are required for the fixed output
+coefficient alphabet; arbitrary rational inputs have their own bit sizes.
 
-SAT.13 and SAT.15 retain actual deterministic machines, all polynomial clocks,
-and the uniform quantifier order. SAT.17 remains the preceding conditional
-charged-composition theorem. No uniform polynomial nonzero evaluator for the
-translated signed family, arbitrary-alphabet machine simulation, or resolution
-of P versus NP is asserted.
+SAT.28 distinguishes the actual continuation grammar. It permits decision-only
+support compression at nonnegative logical boundaries. It does not impose the
+signed projective requirement there, and its linear dimension theorem is not
+an unrestricted time lower bound.
 
-Dependencies: SI.27 -> SAT.01, SAT.11, SAT.13; SAT.01 -> SAT.02, SAT.04,
-SAT.05, SAT.09; SAT.02 -> SAT.03; SAT.05 -> SAT.06; SAT.06 -> SAT.07;
-SAT.01, SAT.04, SAT.07 -> SAT.08; SAT.09 -> SAT.10; SAT.10 -> SAT.12;
-SAT.01, SAT.04, SAT.08, SAT.09, SAT.10, SAT.11 -> SAT.14;
-SI.27, SAT.13 -> SAT.15; SI.27 -> SAT.16, SAT.17;
-SAT.01 -> SAT.18; SAT.18 -> SAT.19, SAT.20;
-SI.27, SAT.15 -> SAT.21; SAT.20 -> SAT.22, SAT.23;
-SAT.19, SAT.20 -> SAT.24; SI.27, SAT.23 -> SAT.25.
+SAT.29 fixes an exact finite-bit residue specification without providing an
+efficient residue evaluator. Its fixed-modulus padding does not refute adaptive
+source-dependent moduli. SAT.30 clears through integers before finite-ring
+reduction and retains coprimality, count bounds and source correspondence.
+It assumes no map from all rationals into a finite ring.
 
-The earlier source contracts remain in [the historical index](CONTRACTS.md).
+No uniform polynomial zero evaluator, unrestricted all-machine separation,
+physical polynomial-cost source-to-graph theorem, or P-versus-NP resolution is
+asserted. The earlier conditional charged-composition theorem remains scoped
+by its original total-cost and closure hypotheses.
+
+New dependencies: SAT.15,SAT.25 -> SAT.26;
+SAT.20,SAT.22 -> SAT.27;
+SAT.20,SAT.23 -> SAT.28;
+SAT.23,SAT.25 -> SAT.29;
+SAT.25,SAT.27,SAT.29 -> SAT.30.
+The complete dependency map and retained prior contracts are in the application
+index; the original source contracts remain in [the historical index](CONTRACTS.md).

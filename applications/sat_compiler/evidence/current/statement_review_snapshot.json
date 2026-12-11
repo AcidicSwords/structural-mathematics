@@ -1,13 +1,55 @@
 {
-  "review": "FINAL_FIDELITY_REVIEW.md",
-  "sources": {
-    "matching/SignedGraphGluing.lean": "169305b914199c77d5ff6d422d2a667b709a23f2592d55ddcf908bdffa3cebdd",
-    "lean/SignedTensorAssembly.lean": "5ac851725d3ba7fab75633350849d9bfc7a35525dbc46671b762b287dad88729",
-    "lean/SignedFactorNetwork.lean": "e39ed2a1d383e821c41e35ec36dcac2087ef7b917dabdf1b2b5e33c988014e05",
-    "lean/SignedCNFTensorNetwork.lean": "31f699853f213262ab662f62e84121f89a218f4b9ffae82df9fc23635aa420ca",
-    "lean/SignedSourceAdapter.lean": "9c2759536322454496dce40915898558273953def8e3ecb4c6a6e2cebdbda781",
-    "lower/SignedReadoutDiscriminator.lean": "36baacc4db433ccdf854d26567319dea219a8b4464683986d773890b46b2be4c",
-    "CURRENT_RESEARCH_DRAFT.md": "47177b98b5f717a8335f28c751090c119b435b7b12eb2f095d32014e28e43e6a"
+  "status": "PASS_WITH_EXPLICIT_SCOPE",
+  "review": "Independent statement and dependency fidelity; not a substitute for kernel replay",
+  "source_count": 15,
+  "source_sha256": {
+    "graph/AllocatedGraphExamples.lean": "402c047c7f2a5876a0d627d4ee6269d88d219d9645594f4f1d9a085089b3fbb8",
+    "graph/AllocatedGraphNetwork.lean": "d26a768f62277839125eb0aef58069e19ea8d8dc23e8d7412a65287f4f84dcf8",
+    "graph/OpenGraphExamples.lean": "ca27a4316d288e8b09de52ef09720ebc4e324be82bc83083fe29b7d6afd73158",
+    "graph/OpenGraphNetwork.lean": "4374e45925a843c07f74f2953a9e24e77708ea6aeedd33cb035cbd95f76314ca",
+    "machine/AlphabetProjection.lean": "4ed214292ea320afdb6f63413ec9e7987edc0ce6b58b40a9fd8b207c534152b7",
+    "readout/AllocatedModularReadout.lean": "a2a91d71cdb96a37eef20ef72dca528556f1df4f39e0d34461d1738f1750bb4b",
+    "readout/ContextualZero.lean": "3ef5005a9f40e9830ca254e14c08d402547d1c49c24aa63a785f442b5f076067",
+    "readout/MatchingModularArithmetic.lean": "e453c632be345f74504948d8b0cb2ea1555e810cbccb79bf621e8ba7ae3233cf",
+    "readout/MatchingWordReadout.lean": "ff33e9f13ca7d31139d517d6b126b8c3e3c0c966bd9c3f1bff945af372fa8f7e",
+    "readout/SourceProfileDistinction.lean": "11ed8f0bc12a8eaf1b2d99ca12d81c1cee836ae771abbd3c112d464d3de87c93",
+    "readout/SparseContinuation.lean": "d7dd6fbd43d38ba77ee7f4b0140e0bf054761eefef6d35cbd985d75e7b0a1088",
+    "readout/ZeroOnlyLinearInterface.lean": "dc4a7abc0877852f7e7b15866a54a5dbb93823bb8d4532cb4ed97356be31a3b3",
+    "root/ExactCountSpectrum.lean": "cb2e83060e0ec8a989bfc20e30802aa781bb99fff6d443abef37d5dd9416a6db",
+    "root/ModularPadding.lean": "5b3bda3c58c5e2651231e7df05f3031bf797c9cee575ffac192e6de670d5a87f",
+    "root/ModularReadout.lean": "09d09425ae7d77c776aa64daff3a919d0f49d982c1e03d7990659bb9974e654e"
   },
-  "type": "Independent statement and mathematical-scope review; module compilations audited separately."
+  "author_receipt_hash_comparison": {
+    "graph/verification_receipt.json": true,
+    "graph/open_verification_receipt.json": true,
+    "readout/receipt.json": true,
+    "machine/alphabet_verification.json": true
+  },
+  "review_sha256": "e175a5a4b02edd1014768502f5b4b4b5a4413a1a01af87603d9cad248751a080",
+  "pending": [],
+  "no_PNP_resolution": true,
+  "scope_constraints": [
+    "Graph allocation and exact open deletion/closing are proved for typed single-use programs; source-to-program reification remains explicit.",
+    "Description, arithmetic operation and bit bounds are not a physical polynomial-time contraction evaluator.",
+    "Support suffices for nonnegative continuations; projective classification requires all signed continuations.",
+    "Integer denominator clearing and finite-ring zero readout retain the explicit source correspondence; no rational-to-finite-ring homomorphism is assumed.",
+    "Alphabet target uses exact physical clocks and is equivalent to pinned binary P=NP; a separate general NPOver checker-class theorem is not claimed.",
+    "External arithmetic results were scope-read, not imported or replayed as proof authority."
+  ],
+  "excluded_experiment": "AlphabetPairs.lean is not part of this contribution and must remain scratch-only.",
+  "report_correction": {
+    "status": "APPLIED_AND_VERIFIED",
+    "issue": "M_N is an explicit modulus, not necessarily composite; N=2 gives 97.",
+    "report_verified": "CURRENT_RESEARCH_DRAFT.md",
+    "source_change": {
+      "path": "readout/MatchingWordReadout.lean",
+      "previous": "1a0e8ee8d049087dde50624e440e6c9583322e0b897d71473cae07f3e6fad4ca",
+      "current": "ff33e9f13ca7d31139d517d6b126b8c3e3c0c966bd9c3f1bff945af372fa8f7e",
+      "old_comment": "the source word. The composite modulus and all denominators are explicit.",
+      "new_comment": "the source word. The modulus need not be prime, and all denominators are explicit.",
+      "previous_source_reconstructed_hash_matches": true,
+      "proof_bodies_unchanged": true
+    },
+    "other_reviewed_sources_unchanged": 14
+  }
 }

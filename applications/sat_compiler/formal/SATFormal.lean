@@ -1,3 +1,7 @@
+import Mathlib.Data.Nat.Pairing
+import Mathlib.Data.List.Nodup
+import Mathlib.Data.Nat.Size
+import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Data.Finset.SymmDiff
 import Mathlib.Tactic
 import Mathlib.Algebra.Field.Rat
@@ -46621,4 +46625,2345 @@ theorem word_local_vertex_bound (w : PvsNP.BinaryWord) :
       exact source_local_vertex_bound f
 
 end SignedSourceAdapter
+end
+
+
+/- decision_push/lean/ExactCountSpectrum.lean -/
+section
+set_option linter.unusedSectionVars false
+/-!
+# Compact CNFs realize every bounded model count
+
+The construction is a binary threshold decision chain, expanded into CNF.
+It uses at most n+1 clauses and n(n+1) literal occurrences for any count
+between zero and 2^n.  Its purpose is an exact discriminator for modular
+readouts, not an algorithm for counting arbitrary CNFs.
+-/
+
+namespace ResolutionNext.ExactCountSpectrum
+
+set_option linter.unusedSimpArgs false
+
+open SignedTensorAssembly
+open SignedCNFTensorNetwork
+open scoped BigOperators
+
+def shiftLiteral {n : Nat} (l : Literal n) : Literal (n + 1) :=
+  ⟨l.var.succ, l.negated⟩
+
+def shift {n : Nat} (f : CNF n) : CNF (n + 1) :=
+  f.map (List.map shiftLiteral)
+
+def pinFalse {n : Nat} (f : CNF n) : CNF (n + 1) :=
+  [⟨0, true⟩] :: shift f
+
+def guardTrue {n : Nat} (f : CNF n) : CNF (n + 1) :=
+  (shift f).map (fun c => ⟨0, true⟩ :: c)
+
+def threshold : (n : Nat) → Nat → CNF n
+  | 0, m => if m = 0 then [[]] else []
+  | n + 1, m =>
+      if m ≤ 2 ^ n then pinFalse (threshold n m)
+      else guardTrue (threshold n (m - 2 ^ n))
+
+theorem shift_eval {n : Nat} (f : CNF n) (b : Bool) (a : Assignment n) :
+    evalCNF (Fin.cons b a) (shift f) = evalCNF a f := by
+  simp only [evalCNF, shift, List.all_map, Function.comp_def]
+  congr 1
+  funext c
+  simp [evalClause, evalLiteral, shiftLiteral, List.map_map, Function.comp_def]
+  rfl
+
+theorem pinFalse_eval {n : Nat} (f : CNF n) (b : Bool) (a : Assignment n) :
+    evalCNF (Fin.cons b a) (pinFalse f) = (!b && evalCNF a f) := by
+  change (evalClause (Fin.cons b a) [⟨0, true⟩] &&
+    evalCNF (Fin.cons b a) (shift f)) = _
+  rw [shift_eval]
+  simp [evalClause, evalLiteral, literalValue]
+
+theorem guardTrue_eval {n : Nat} (f : CNF n) (b : Bool) (a : Assignment n) :
+    evalCNF (Fin.cons b a) (guardTrue f) = (!b || evalCNF a f) := by
+  have hc (c : Clause (n + 1)) :
+      evalClause (Fin.cons b a) (⟨0, true⟩ :: c) =
+        (!b || evalClause (Fin.cons b a) c) := by
+    simp [evalClause, evalLiteral, literalValue]
+  change ((shift f).map (fun c => ⟨0, true⟩ :: c)).all
+    (evalClause (Fin.cons b a)) = _
+  simp only [List.all_map, Function.comp_def, hc]
+  cases b
+  · simp
+  · simpa [evalCNF] using shift_eval f true a
+
+def headTailEquiv (n : Nat) : (Bool × Assignment n) ≃ Assignment (n + 1) where
+  toFun p := Fin.cons p.1 p.2
+  invFun a := (a 0, Fin.tail a)
+  left_inv p := by cases p; simp
+  right_inv a := Fin.cons_self_tail a
+
+theorem modelCount_sum {n : Nat} (f : CNF n) :
+    modelCount f = ∑ a : Assignment n, if evalCNF a f then 1 else 0 := by
+  simp [modelCount]
+
+theorem modelCount_head {n : Nat} (f : CNF (n + 1)) :
+    modelCount f =
+      (∑ a : Assignment n, if evalCNF (Fin.cons false a) f then 1 else 0) +
+      (∑ a : Assignment n, if evalCNF (Fin.cons true a) f then 1 else 0) := by
+  rw [modelCount_sum, ← (headTailEquiv n).sum_comp]
+  rw [Fintype.sum_prod_type, Fintype.sum_bool]
+  simp only [headTailEquiv, Equiv.coe_fn_mk]
+  exact Nat.add_comm _ _
+
+theorem pinFalse_count {n : Nat} (f : CNF n) :
+    modelCount (pinFalse f) = modelCount f := by
+  rw [modelCount_head, modelCount_sum]
+  simp [pinFalse_eval]
+
+theorem guardTrue_count {n : Nat} (f : CNF n) :
+    modelCount (guardTrue f) = 2 ^ n + modelCount f := by
+  rw [modelCount_head, modelCount_sum]
+  simp [guardTrue_eval, Assignment, Fintype.card_fun]
+
+/-- Every integer between zero and 2^n is a model count of the explicit CNF. -/
+theorem threshold_count (n m : Nat) (hm : m ≤ 2 ^ n) :
+    modelCount (threshold n m) = m := by
+  induction n generalizing m with
+  | zero =>
+      have : m = 0 ∨ m = 1 := by norm_num at hm; omega
+      rcases this with rfl | rfl <;> simp [threshold, modelCount, evalCNF, evalClause]
+  | succ n ih =>
+      by_cases h : m ≤ 2 ^ n
+      · simp only [threshold, ite_eq_left h, pinFalse_count, ih m h]
+      · simp only [threshold, ite_eq_right h, guardTrue_count]
+        have hm' : m - 2 ^ n ≤ 2 ^ n := by
+          rw [pow_succ] at hm
+          omega
+        rw [ih _ hm']
+        omega
+
+theorem shift_length {n : Nat} (f : CNF n) : (shift f).length = f.length := by
+  simp [shift]
+
+theorem shift_occurrences {n : Nat} (f : CNF n) :
+    literalOccurrences (shift f) = literalOccurrences f := by
+  simp [literalOccurrences, shift, List.map_map, Function.comp_def]
+
+theorem guardTrue_occurrences {n : Nat} (f : CNF n) :
+    literalOccurrences (guardTrue f) = literalOccurrences f + f.length := by
+  simp only [literalOccurrences, guardTrue, List.map_map,
+    Function.comp_def, List.length_cons]
+  induction f with
+  | nil => simp [shift]
+  | cons c rest ih =>
+      simp only [shift, List.map_cons, List.sum_cons, List.length_map,
+        List.length_cons] at *
+      omega
+
+theorem threshold_clause_bound (n m : Nat) : (threshold n m).length ≤ n + 1 := by
+  induction n generalizing m with
+  | zero => by_cases h : m = 0 <;> simp [threshold, h]
+  | succ n ih =>
+      by_cases h : m ≤ 2 ^ n
+      · simpa [threshold, h, pinFalse, shift] using Nat.add_le_add_right (ih m) 1
+      · simpa [threshold, h, guardTrue, shift] using
+          (Nat.le_trans (ih (m - 2 ^ n)) (by omega : n + 1 ≤ n + 1 + 1))
+
+theorem threshold_literal_bound (n m : Nat) :
+    literalOccurrences (threshold n m) ≤ n * (n + 1) := by
+  induction n generalizing m with
+  | zero => by_cases h : m = 0 <;> simp [threshold, h, literalOccurrences]
+  | succ n ih =>
+      by_cases h : m ≤ 2 ^ n
+      · simp only [threshold, ite_eq_left h, pinFalse, literalOccurrences,
+          List.map_cons, List.length_cons, List.length_nil, List.sum_cons]
+        change 1 + literalOccurrences (shift (threshold n m)) ≤ _
+        rw [shift_occurrences]
+        have := ih m
+        nlinarith
+      · simp only [threshold, ite_eq_right h, guardTrue_occurrences]
+        have := ih (m - 2 ^ n)
+        have := threshold_clause_bound n (m - 2 ^ n)
+        nlinarith
+
+theorem threshold_network (n m : Nat) (hm : m ≤ 2 ^ n) :
+    fullCNFNetwork (threshold n m) = (m : ℚ) := by
+  rw [fullCNFNetwork_eq_modelCount, threshold_count n m hm]
+
+/-- A fixed modular zero test misses a positive translated instance.
+The counterexample has the displayed quadratic source-size bound. -/
+theorem fixed_modulus_counterexample (n q : Nat) (hq : 0 < q) (hn : q ≤ 2 ^ n) :
+    ∃ f : CNF n,
+      f.length ≤ n + 1 ∧ literalOccurrences f ≤ n * (n + 1) ∧
+      fullCNFNetwork f ≠ 0 ∧ modelCount f % q = 0 := by
+  refine ⟨threshold n q, threshold_clause_bound n q,
+    threshold_literal_bound n q, ?_, ?_⟩
+  · rw [threshold_network n q hn]
+    exact_mod_cast (Nat.ne_of_gt hq)
+  · rw [threshold_count n q hn, Nat.mod_self]
+
+end ResolutionNext.ExactCountSpectrum
+end
+
+
+/- decision_push/lean/AllocatedGraphNetwork.lean -/
+section
+set_option linter.unusedSectionVars false
+/-!
+# Actual disjoint allocation of arbitrary finite signed matching networks
+
+The allocator tags each local vertex by its cell index, constructs its global
+weight table and adds typed wires.  Disjointness, source-weight transport and
+vertex presence are proved from that construction.  The only interface premise
+is that a local socket is used at most once.  No graph-partition equality is
+assumed.  These are finite construction and semantic theorems, not runtime
+bounds for evaluating a signed partition.
+-/
+namespace AllocatedGraphNetwork
+
+open SignedMatchingEscape SignedGraphGluing
+
+structure Gadget where
+  size : Nat
+  weight : Nat → Nat → ℚ
+  symmetric : ∀ a b, weight a b = weight b a
+
+def tag (cell vertex : Nat) : Nat := Nat.pair cell vertex
+
+theorem tag_injective (cell : Nat) : Function.Injective (tag cell) := by
+  intro a b h
+  exact (Nat.pair_eq_pair.mp h).2
+
+theorem tags_distinct {i j a b : Nat} (h : i ≠ j) : tag i a ≠ tag j b := by
+  intro heq
+  exact h (Nat.pair_eq_pair.mp heq).1
+
+private theorem erase_map_injective (f : Nat → Nat) (hf : Function.Injective f)
+    (rest : List Nat) (b : Nat) :
+    (rest.map f).erase (f b) = (rest.erase b).map f := by
+  induction rest with
+  | nil => simp
+  | cons x xs ih =>
+      by_cases hxb : x = b
+      · subst x; simp
+      · have hfx : f x ≠ f b := fun h => hxb (hf h)
+        simp [hxb, hfx, ih]
+
+/-- Relabeling is proved directly from the matching recurrence, including all
+partner choices and their multiplicities. -/
+theorem partition_rename (w w' : Nat → Nat → ℚ) (f : Nat → Nat)
+    (hf : Function.Injective f) (V : List Nat)
+    (hw : ∀ a ∈ V, ∀ b ∈ V, w' (f a) (f b) = w a b) :
+    partition w' (V.map f) = partition w V := by
+  induction V using WellFounded.induction (measure List.length).wf with
+  | h V ih =>
+      cases V with
+      | nil => simp [partition]
+      | cons a rest =>
+          simp only [List.map_cons, partition, List.map_map, Function.comp_def]
+          congr 1
+          apply List.map_congr_left
+          intro b hb
+          rw [hw a (by simp) b (by simp [hb])]
+          have herase := erase_map_injective f hf rest b
+          rw [herase]
+          congr 1
+          apply ih (rest.erase b) (Nat.lt_succ_of_le List.length_erase_le)
+          intro x hx y hy
+          exact hw x (by simp [List.mem_of_mem_erase hx]) y
+            (by simp [List.mem_of_mem_erase hy])
+
+def block (C : Nat → Gadget) (i : Nat) : List Nat :=
+  (List.range (C i).size).map (tag i)
+
+def blocks (C : Nat → Gadget) (n : Nat) : List (List Nat) :=
+  (List.range n).map (block C)
+
+def vertices (C : Nat → Gadget) (n : Nat) : List Nat := (blocks C n).flatten
+
+def baseWeight (C : Nat → Gadget) (a b : Nat) : ℚ :=
+  if (Nat.unpair a).1 = (Nat.unpair b).1 then
+    (C (Nat.unpair a).1).weight (Nat.unpair a).2 (Nat.unpair b).2 else 0
+
+@[simp] theorem baseWeight_same (C : Nat → Gadget) (i a b : Nat) :
+    baseWeight C (tag i a) (tag i b) = (C i).weight a b := by
+  simp [baseWeight, tag, Nat.unpair_pair]
+
+@[simp] theorem baseWeight_other (C : Nat → Gadget) (i j a b : Nat) (h : i ≠ j) :
+    baseWeight C (tag i a) (tag j b) = 0 := by
+  simp [baseWeight, tag, Nat.unpair_pair, h]
+
+theorem baseWeight_symmetric (C : Nat → Gadget) (a b : Nat) :
+    baseWeight C a b = baseWeight C b a := by
+  unfold baseWeight
+  by_cases h : (Nat.unpair a).1 = (Nat.unpair b).1
+  · simp only [h, ↓reduceIte]
+    exact (C (Nat.unpair b).1).symmetric _ _
+  · simp [h, Ne.symm h]
+
+theorem block_nodup (C : Nat → Gadget) (i : Nat) : (block C i).Nodup := by
+  exact (List.nodup_range (n := (C i).size)).map (tag_injective i)
+
+theorem blocks_cross_zero (C : Nat → Gadget) (n : Nat) :
+    (blocks C n).Pairwise (fun A B => ∀ a ∈ A, ∀ b ∈ B, baseWeight C a b = 0) := by
+  apply List.pairwise_map.mpr
+  apply (List.nodup_range (n := n)).imp
+  intro i j hij a ha b hb
+  obtain ⟨x, hx, rfl⟩ := List.mem_map.mp ha
+  obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hb
+  exact baseWeight_other C i j x y hij
+
+theorem vertices_nodup (C : Nat → Gadget) (n : Nat) : (vertices C n).Nodup := by
+  unfold vertices
+  rw [List.nodup_iff_pairwise_ne, List.pairwise_flatten]
+  constructor
+  · intro A hA
+    obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hA
+    exact block_nodup C i
+  · apply List.pairwise_map.mpr
+    apply (List.nodup_range (n := n)).imp
+    intro i j hij a ha b hb
+    obtain ⟨x, hx, rfl⟩ := List.mem_map.mp ha
+    obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hb
+    exact tags_distinct hij
+
+/-- The allocated graph has exactly the sum of the local vertex counts. -/
+theorem vertex_count (C : Nat → Gadget) (n : Nat) :
+    (vertices C n).length = ((List.range n).map fun i => (C i).size).sum := by
+  simp [vertices, blocks, block, List.length_flatten, List.map_map, Function.comp_def]
+
+/-- Every local deletion signature is preserved by the actual allocation. -/
+theorem block_signature (C : Nat → Gadget) (i : Nat) (deleted : Nat → Bool) :
+    partition (baseWeight C) ((block C i).filter fun v => !deleted v) =
+      partition (C i).weight
+        ((List.range (C i).size).filter fun v => !deleted (tag i v)) := by
+  rw [block, List.filter_map]
+  apply partition_rename _ _ _ (tag_injective i)
+  intro a ha b hb
+  exact baseWeight_same C i a b
+
+abbrev Socket (C : Nat → Gadget) (n : Nat) := Σ i : Fin n, Fin (C i.val).size
+
+def address {C : Nat → Gadget} {n : Nat} (p : Socket C n) : Nat := tag p.1.val p.2.val
+
+theorem address_injective (C : Nat → Gadget) (n : Nat) :
+    Function.Injective (@address C n) := by
+  intro a b hab
+  obtain ⟨i, x⟩ := a
+  obtain ⟨j, y⟩ := b
+  have h := Nat.pair_eq_pair.mp hab
+  have hij : i = j := Fin.ext h.1
+  subst j
+  have hxy : x = y := Fin.ext h.2
+  subst y
+  rfl
+
+theorem address_present {C : Nat → Gadget} {n : Nat} (p : Socket C n) :
+    address p ∈ vertices C n := by
+  apply List.mem_flatten.mpr
+  refine ⟨block C p.1.val, ?_, ?_⟩
+  · exact List.mem_map.mpr ⟨p.1.val, List.mem_range.mpr p.1.isLt, rfl⟩
+  · exact List.mem_map.mpr ⟨p.2.val, List.mem_range.mpr p.2.isLt, rfl⟩
+
+structure LocalWire (C : Nat → Gadget) (n : Nat) where
+  left : Socket C n
+  right : Socket C n
+  coefficient : ℚ
+  deriving DecidableEq
+
+def localPorts {C : Nat → Gadget} {n : Nat} (W : List (LocalWire C n)) : List (Socket C n) :=
+  W.flatMap fun e => [e.left, e.right]
+
+def allocatedWire {C : Nat → Gadget} {n : Nat} (e : LocalWire C n) : Wire :=
+  ⟨address e.left, address e.right, e.coefficient⟩
+
+def allocatedWires {C : Nat → Gadget} {n : Nat} (W : List (LocalWire C n)) : List Wire :=
+  W.map allocatedWire
+
+theorem allocated_ports {C : Nat → Gadget} {n : Nat} (W : List (LocalWire C n)) :
+    ports (allocatedWires W) = (localPorts W).map address := by
+  induction W with
+  | nil => rfl
+  | cons e W ih =>
+      change address e.left :: address e.right :: ports (allocatedWires W) =
+        address e.left :: address e.right :: (localPorts W).map address
+      rw [ih]
+
+theorem allocated_ports_nodup {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) (h : (localPorts W).Nodup) :
+    (ports (allocatedWires W)).Nodup := by
+  rw [allocated_ports]
+  exact h.map (address_injective C n)
+
+theorem allocated_ports_present {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) :
+    ∀ x ∈ ports (allocatedWires W), x ∈ vertices C n := by
+  intro x hx
+  rw [allocated_ports] at hx
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hx
+  exact address_present p
+
+/-- Actual graph construction: disjoint allocated local weight tables plus
+exactly the supplied wire edges.  Existing edges have their weights added. -/
+def graphWeight {C : Nat → Gadget} {n : Nat} (W : List (LocalWire C n)) : Nat → Nat → ℚ :=
+  applyWires (baseWeight C) (allocatedWires W)
+
+/-- A universal finite graph representation theorem.  The right side uses
+only original local weight tables and the selected local sockets.  All global
+allocation/gluing hypotheses are theorems of the construction; the hypothesis
+left to the caller is exactly single use of each local port. -/
+theorem allocated_graph_partition {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) (hports : (localPorts W).Nodup) :
+    partition (graphWeight W) (vertices C n) =
+      ((allocatedWires W).sublists'.map fun J =>
+        (J.map Wire.coefficient).prod *
+          ((List.range n).map fun i => partition (C i).weight
+            ((List.range (C i).size).filter fun x => tag i x ∉ ports J)).prod).sum := by
+  rw [graphWeight, vertices,
+    partition_assembled_blocks (baseWeight C) (baseWeight_symmetric C)
+      (blocks C n) (allocatedWires W) (vertices_nodup C n) (blocks_cross_zero C n)
+      (allocated_ports_nodup W hports) (allocated_ports_present W)]
+  congr 1
+  apply List.map_congr_left
+  intro J hJ
+  congr 1
+  simp only [blocks, List.map_map]
+  congr 1
+  apply List.map_congr_left
+  intro i hi
+  simpa using block_signature C i (fun x => decide (x ∈ ports J))
+
+/-- Choose a sublist using one independent Boolean for each wire position.
+The construction preserves list order and selection multiplicity. -/
+def select {α : Type*} : (W : List α) → (Fin W.length → Bool) → List α
+  | [], _ => []
+  | e :: W, a => if a 0 then e :: select W (fun i => a i.succ)
+      else select W (fun i => a i.succ)
+
+/-- Full Boolean assignment enumeration equals the sublist enumeration,
+including multiplicities; this needs no distinctness assumption on the list. -/
+theorem sum_select {α : Type*} (W : List α) (F : List α → ℚ) :
+    (∑ a : Fin W.length → Bool, F (select W a)) =
+      (W.sublists'.map F).sum := by
+  induction W generalizing F with
+  | nil => simp [select]
+  | cons e W ih =>
+      change (∑ a : Fin (W.length + 1) → Bool, F (select (e :: W) a)) = _
+      rw [← (Fin.consEquiv (fun _ : Fin (W.length + 1) => Bool)).sum_comp
+        (fun a => F (select (e :: W) a))]
+      rw [Fintype.sum_prod_type, Fintype.sum_bool]
+      simp only [Fin.consEquiv_apply, select, Fin.cons_zero, Fin.cons_succ,
+        ↓reduceIte, Bool.false_eq_true]
+      rw [ih (fun J => F (e :: J)), ih F]
+      simp [List.sublists'_cons, List.map_map, Function.comp_def, add_comm]
+
+/-- Local full-port tensor contraction.  Each wire position supplies an
+independent Boolean deletion decision, with no paired-domain restriction. -/
+def tensorTerm {C : Nat → Gadget} {n : Nat} (J : List (LocalWire C n)) : ℚ :=
+  (J.map LocalWire.coefficient).prod *
+    ((List.range n).map fun i => partition (C i).weight
+      ((List.range (C i).size).filter fun x =>
+        tag i x ∉ (localPorts J).map address)).prod
+
+noncomputable def fullTensor {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) : ℚ :=
+  ∑ a : Fin W.length → Bool, tensorTerm (select W a)
+
+/-- Exact allocated graph = full Boolean-wire tensor theorem.  This theorem
+constructs and proves the global graph side, rather than assuming an equality
+between a graph and a tensor.  Cycles, disconnected blocks, signed weights,
+unused local vertices, and a pre-existing edge between wire endpoints are all
+permitted.  Every selected physical wire is counted exactly once. -/
+theorem allocated_graph_eq_fullTensor {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) (hports : (localPorts W).Nodup) :
+    partition (graphWeight W) (vertices C n) = fullTensor W := by
+  rw [fullTensor, sum_select, allocated_graph_partition W hports]
+  simp only [allocatedWires, List.sublists'_map, List.map_map, Function.comp_def]
+  congr 1
+  apply List.map_congr_left
+  intro J hJ
+  change (J.map LocalWire.coefficient).prod * _ = tensorTerm J
+  unfold tensorTerm
+  have hp := allocated_ports J
+  dsimp [allocatedWires] at hp
+  rw [hp]
+
+/-- The Boolean contraction has exactly 2^w summands.  This is a size
+identity, not an assertion that those summands must be enumerated by every
+possible evaluator. -/
+theorem fullTensor_state_count {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) :
+    Fintype.card (Fin W.length → Bool) = 2 ^ W.length := by
+  simp
+
+
+/-- A uniform local vertex bound gives a bound on the actual allocated vertex
+list, not merely an unrelated accounting function. -/
+theorem vertex_count_bound (C : Nat → Gadget) (n B : Nat)
+    (hB : ∀ i < n, (C i).size ≤ B) : (vertices C n).length ≤ n * B := by
+  rw [vertex_count]
+  calc
+    _ ≤ ((List.range n).map fun _ => B).sum :=
+      List.sum_le_sum (fun i hi => hB i (List.mem_range.mp hi))
+    _ = n * B := by simp
+
+theorem local_ports_length {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) : (localPorts W).length = 2 * W.length := by
+  induction W with
+  | nil => rfl
+  | cons e W ih =>
+      simp only [localPorts, List.flatMap_cons, List.cons_append, List.nil_append,
+        List.length_cons] at *
+      omega
+
+/-- Single socket use bounds the number of wires by half the actual vertex
+count.  No assumptions on connectedness or the absence of cycles are used. -/
+theorem wire_count_bound {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) (hports : (localPorts W).Nodup) :
+    2 * W.length ≤ (vertices C n).length := by
+  have h := (allocated_ports_nodup W hports).length_le_of_subset
+    (allocated_ports_present W)
+  simpa only [allocated_ports, List.length_map, local_ports_length] using h
+
+/-- The explicit numeric addresses have polynomial magnitude under a bound
+on local sizes.  Encoding those addresses does not require exponentially many
+bits.  This does not bound the matching-partition evaluation cost. -/
+theorem address_bound {C : Nat → Gadget} {n : Nat}
+    (B : Nat) (hB : ∀ i < n, (C i).size ≤ B) (p : Socket C n) :
+    address p < (n + B + 1) ^ 2 := by
+  have hi := p.1.isLt
+  have hx := p.2.isLt
+  have hs := hB p.1.val hi
+  dsimp [address, tag, Nat.pair]
+  split_ifs <;> nlinarith [Nat.zero_le p.1.val, Nat.zero_le p.2.val,
+    Nat.mul_self_le_mul_self (show p.1.val ≤ n by omega),
+    Nat.mul_self_le_mul_self (show p.2.val ≤ B by omega)]
+
+open SignedClauseGadgets
+
+/-- A finite source language of exactly the concrete signed matching gadgets
+already verified in the SAT dictionary. -/
+inductive Primitive where
+  | zero | eq2 | neq2 | eq4 | or1 | or2 | or3
+  deriving DecidableEq
+
+def Primitive.gadget : Primitive → Gadget
+  | .zero => ⟨1, fun _ _ => 0, fun _ _ => rfl⟩
+  | .eq2 => ⟨2, edge 0 1 1, edge_symmetric 0 1 1⟩
+  | .neq2 => ⟨3, neq2Weight, fun a b => by
+      simp only [neq2Weight, edge_symmetric]⟩
+  | .eq4 => ⟨6, normalizedWeight, normalizedWeight_symmetric⟩
+  | .or1 => ⟨2, or1Weight, fun _ _ => rfl⟩
+  | .or2 => ⟨4, or2Weight, or2Weight_symmetric⟩
+  | .or3 => ⟨6, or3Weight, or3Weight_symmetric⟩
+
+theorem Primitive.size_bound (g : Primitive) : g.gadget.size ≤ 6 := by
+  cases g <;> decide
+
+def dictionaryFamily (cells : List Primitive) (i : Nat) : Gadget :=
+  (cells.getD i .zero).gadget
+
+/-- A finite, typed network syntax.  Socket addresses are derived from the
+source cell list; proofs guarantee that no socket is consumed by two wires.
+Different sockets on the same cell may be connected, so cycles and self-gluing
+are available.  No desired partition or Boolean answer appears in this syntax. -/
+structure Program where
+  cells : List Primitive
+  wires : List (LocalWire (dictionaryFamily cells) cells.length)
+  singleUse : (localPorts wires).Nodup
+
+def Program.vertexList (p : Program) : List Nat :=
+  vertices (dictionaryFamily p.cells) p.cells.length
+
+def Program.weight (p : Program) : Nat → Nat → ℚ := graphWeight p.wires
+
+noncomputable def Program.tensor (p : Program) : ℚ := fullTensor p.wires
+
+/-- Actual finite program compilation is exact on all independent physical
+wire states.  The source-to-program translation is a separate obligation. -/
+theorem Program.compile_correct (p : Program) :
+    partition p.weight p.vertexList = p.tensor :=
+  allocated_graph_eq_fullTensor p.wires p.singleUse
+
+theorem Program.vertex_bound (p : Program) : p.vertexList.length ≤ 6 * p.cells.length := by
+  simpa [Program.vertexList, Nat.mul_comm] using
+    vertex_count_bound (dictionaryFamily p.cells) p.cells.length 6
+      (fun _ _ => Primitive.size_bound _)
+
+theorem Program.wire_bound (p : Program) : 2 * p.wires.length ≤ 6 * p.cells.length := by
+  exact (wire_count_bound p.wires p.singleUse).trans p.vertex_bound
+
+theorem Program.address_bound (p : Program)
+    (s : Socket (dictionaryFamily p.cells) p.cells.length) :
+    address s < (p.cells.length + 7) ^ 2 := by
+  have h := AllocatedGraphNetwork.address_bound (C := dictionaryFamily p.cells)
+    (n := p.cells.length) 6 (fun _ _ => Primitive.size_bound _) s
+  convert h using 1
+
+
+/-- An explicit finite table of all directed adjacency entries, including
+zeros.  Its number of entries is polynomial in the number of cells.  General rational
+wire coefficient bit sizes are separate source parameters; no matching value
+is computed during construction. -/
+def Program.edgeTable (p : Program) : List (Nat × Nat × ℚ) :=
+  p.vertexList.flatMap fun a => p.vertexList.map fun b => (a, b, p.weight a b)
+
+theorem Program.edgeTable_entry (p : Program) (a b : Nat) (q : ℚ) :
+    (a, b, q) ∈ p.edgeTable ↔ a ∈ p.vertexList ∧ b ∈ p.vertexList ∧ q = p.weight a b := by
+  simp only [Program.edgeTable, List.mem_flatMap, List.mem_map, Prod.mk.injEq]
+  constructor
+  · rintro ⟨x, hx, y, hy, h⟩
+    rcases h with ⟨rfl, rfl, rfl⟩
+    exact ⟨hx, hy, rfl⟩
+  · rintro ⟨ha, hb, rfl⟩
+    exact ⟨a, ha, b, hb, rfl, rfl, rfl⟩
+
+theorem Program.edgeTable_length (p : Program) :
+    p.edgeTable.length = p.vertexList.length ^ 2 := by
+  simp [Program.edgeTable, List.length_flatMap, Nat.pow_two]
+
+/-- The explicit adjacency representation has at most 36m² entries for m
+local dictionary cells.  Rational coefficient bit sizes are separate input
+parameters; this is not a physical Turing-machine runtime theorem. -/
+theorem Program.edgeTable_bound (p : Program) :
+    p.edgeTable.length ≤ 36 * p.cells.length ^ 2 := by
+  rw [Program.edgeTable_length]
+  have h := Nat.mul_self_le_mul_self p.vertex_bound
+  nlinarith
+
+
+/-- If a vertex is unused by every wire, its row of edge weights is unchanged. -/
+theorem applyWires_at_unused (w : Nat → Nat → ℚ) (W : List Wire) (a b : Nat)
+    (ha : a ∉ ports W) : applyWires w W a b = w a b := by
+  induction W with
+  | nil => rfl
+  | cons e W ih =>
+      have hleft : a ≠ e.left := by intro h; apply ha; simp [ports, h]
+      have hright : a ≠ e.right := by intro h; apply ha; simp [ports, h]
+      have htail : a ∉ ports W := by
+        intro h
+        apply ha
+        change a ∈ e.left :: e.right :: ports W
+        simp [h]
+      simp [applyWires, addEdge, hleft, hright, ih htail]
+
+/-- Unit wires at a single-use interface add either zero or one to each
+undirected edge.  In particular no large coefficient is hidden by the edge
+count bound.  Existing base edges and within-cell wires are included. -/
+theorem unitWires_weight_cases (w : Nat → Nat → ℚ) (W : List Wire)
+    (hports : (ports W).Nodup) (hunit : ∀ e ∈ W, e.coefficient = 1) (a b : Nat) :
+    applyWires w W a b = w a b ∨ applyWires w W a b = w a b + 1 := by
+  induction W with
+  | nil => exact Or.inl rfl
+  | cons e W ih =>
+      change (e.left :: e.right :: ports W).Nodup at hports
+      have hl := (List.nodup_cons.mp hports).1
+      have hr := List.nodup_cons.mp (List.nodup_cons.mp hports).2
+      have hu := hunit e (by simp)
+      have hut : ∀ e' ∈ W, e'.coefficient = 1 :=
+        fun e' he' => hunit e' (by simp [he'])
+      by_cases hedge : (a = e.left ∧ b = e.right) ∨ (a = e.right ∧ b = e.left)
+      · have ha : a ∉ ports W := by
+          rcases hedge with h | h
+          · rw [h.1]
+            intro hm
+            exact hl (by simp [hm])
+          · rw [h.1]
+            exact hr.1
+        right
+        simp [applyWires, addEdge, hedge, hu, applyWires_at_unused w W a b ha]
+      · simpa [applyWires, addEdge, hedge] using ih hr.2 hut
+
+def Program.UnitWires (p : Program) : Prop := ∀ e ∈ p.wires, e.coefficient = 1
+
+theorem Program.unit_weight_cases (p : Program) (hunit : p.UnitWires) (a b : Nat) :
+    p.weight a b = baseWeight (dictionaryFamily p.cells) a b ∨
+      p.weight a b = baseWeight (dictionaryFamily p.cells) a b + 1 := by
+  apply unitWires_weight_cases _ _ (allocated_ports_nodup p.wires p.singleUse)
+  intro e he
+  obtain ⟨e', he', rfl⟩ := List.mem_map.mp he
+  exact hunit e' he'
+
+/-- Multiplying a dictionary edge weight by twelve gives one of these six
+fixed integers.  This is a finite exact coefficient-bit statement. -/
+def basePalette : Finset ℚ := {-24, -12, -1, 0, 2, 12}
+
+theorem Primitive.scaled_weight_palette (g : Primitive)
+    (a b : Fin g.gadget.size) : 12 * g.gadget.weight a.val b.val ∈ basePalette := by
+  cases g <;> fin_cases a <;> fin_cases b <;>
+    norm_num [Primitive.gadget, basePalette, SignedClauseGadgets.edge,
+      SignedClauseGadgets.or1Weight, SignedClauseGadgets.or2Weight,
+      SignedClauseGadgets.or3Weight, SignedClauseGadgets.neq2Weight,
+      SignedMatchingEscape.normalizedWeight, SignedMatchingEscape.weight]
+
+/-- The fixed integer alphabet for twelve times an assembled edge with unit
+wires.  A rational output weight is exactly one listed integer divided by 12. -/
+def assembledPalette : Finset ℚ := basePalette ∪ (basePalette.image fun q => q + 12)
+
+theorem Program.base_weight_palette (p : Program) (a b : Nat)
+    (ha : a ∈ p.vertexList) (hb : b ∈ p.vertexList) :
+    12 * baseWeight (dictionaryFamily p.cells) a b ∈ basePalette := by
+  obtain ⟨A, hA, ha⟩ := List.mem_flatten.mp ha
+  obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hA
+  obtain ⟨x, hx, rfl⟩ := List.mem_map.mp ha
+  obtain ⟨B, hB, hb⟩ := List.mem_flatten.mp hb
+  obtain ⟨j, hj, rfl⟩ := List.mem_map.mp hB
+  obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hb
+  by_cases hij : i = j
+  · subst j
+    rw [baseWeight_same]
+    exact Primitive.scaled_weight_palette (p.cells.getD i .zero)
+      ⟨x, List.mem_range.mp hx⟩ ⟨y, List.mem_range.mp hy⟩
+  · rw [baseWeight_other _ _ _ _ _ hij]
+    norm_num [basePalette]
+
+/-- Together with the vertex, address and explicit-table bounds, unit wires
+give a true polynomial description-size bound for the finite dictionary: the
+edge coefficients belong to a fixed finite rational alphabet.  This statement
+does not assert a physical runtime bound or efficient partition evaluation. -/
+theorem Program.unit_weight_palette (p : Program) (hunit : p.UnitWires)
+    (a b : Nat) (ha : a ∈ p.vertexList) (hb : b ∈ p.vertexList) :
+    12 * p.weight a b ∈ assembledPalette := by
+  have hbase := p.base_weight_palette a b ha hb
+  rcases p.unit_weight_cases hunit a b with heq | heq
+  · rw [heq]
+    exact Finset.mem_union_left _ hbase
+  · rw [heq, mul_add, mul_one]
+    exact Finset.mem_union_right _ (Finset.mem_image.mpr ⟨_, hbase, rfl⟩)
+
+theorem Program.unit_edgeTable_palette (p : Program) (hunit : p.UnitWires)
+    (a b : Nat) (q : ℚ) (hentry : (a, b, q) ∈ p.edgeTable) :
+    12 * q ∈ assembledPalette := by
+  obtain ⟨ha, hb, rfl⟩ := (p.edgeTable_entry a b q).mp hentry
+  exact p.unit_weight_palette hunit a b ha hb
+
+
+/-- Explicit fixed output alphabet for twelve times a unit-wired edge. -/
+theorem assembledPalette_exact :
+    assembledPalette = {-24, -12, -1, 0, 2, 11, 12, 14, 24} := by
+  norm_num [assembledPalette, basePalette, Finset.image_insert, Finset.image_singleton]
+  ext x
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  tauto
+
+
+end AllocatedGraphNetwork
+end
+
+
+/- decision_push/lean/ContextualZero.lean -/
+section
+set_option linter.unusedSectionVars false
+/-!
+Exact contextual zero equivalence for signed boundary signatures.
+No polynomial acquisition or P-versus-NP claim is made.
+-/
+namespace ResolutionNext.ContextualZero
+
+open scoped BigOperators
+
+variable {I K : Type*} [Fintype I] [DecidableEq I] [Field K]
+
+def pairing (f c : I → K) : K := ∑ i, f i * c i
+
+def point (i : I) (a : K) : I → K := fun j => if j = i then a else 0
+
+def pairProbe (i j : I) (a b : K) : I → K := fun k => point i a k + point j b k
+
+@[simp] theorem pairing_point (f : I → K) (i : I) (a : K) :
+    pairing f (point i a) = f i * a := by
+  classical
+  simp [pairing, point, mul_ite]
+
+@[simp] theorem pairing_pairProbe (f : I → K) (i j : I) (a b : K) :
+    pairing f (pairProbe i j a b) = f i * a + f j * b := by
+  simp only [pairing, pairProbe, mul_add, Finset.sum_add_distrib]
+  exact congrArg₂ (· + ·) (pairing_point f i a) (pairing_point f j b)
+
+/-- The preserved answer is just zero/nonzero, but every signed continuation
+is permitted. -/
+def SignedZeroEquivalent (f g : I → K) : Prop :=
+  ∀ c, pairing f c = 0 ↔ pairing g c = 0
+
+/-- These sparse contexts already characterize the full relation. -/
+def PairZeroEquivalent (f g : I → K) : Prop :=
+  ∀ i j a b, pairing f (pairProbe i j a b) = 0 ↔
+    pairing g (pairProbe i j a b) = 0
+
+/-- Nonzero scalar multiples are exactly the projective classes, with zero
+included as its own class. -/
+def ProjectivelyEqual (f g : I → K) : Prop :=
+  ∃ a : K, a ≠ 0 ∧ ∀ i, g i = a * f i
+
+theorem projective_preserves_signed_zero {f g : I → K}
+    (h : ProjectivelyEqual f g) : SignedZeroEquivalent f g := by
+  obtain ⟨a, ha, hfg⟩ := h
+  intro c
+  have he : pairing g c = a * pairing f c := by
+    simp only [pairing, hfg, mul_assoc, Finset.mul_sum]
+  rw [he]
+  simp [ha]
+
+theorem paired_tests_force_projective {f g : I → K}
+    (h : PairZeroEquivalent f g) : ProjectivelyEqual f g := by
+  classical
+  by_cases hf : ∀ i, f i = 0
+  · refine ⟨1, one_ne_zero, ?_⟩
+    intro i
+    have hg := (h i i 1 0).mp (by simp [hf])
+    simpa [hf] using hg
+  · obtain ⟨j, hj⟩ := not_forall.mp hf
+    have hgj : g j ≠ 0 := by
+      intro hg
+      have hz := (h j j 1 0).mpr (by simp [hg])
+      exact hj (by simpa using hz)
+    refine ⟨g j / f j, div_ne_zero hgj hj, ?_⟩
+    intro i
+    have hc : pairing f (pairProbe i j (f j) (-f i)) = 0 := by
+      simp only [pairing_pairProbe]
+      ring
+    have hg := (h i j (f j) (-f i)).mp hc
+    simp only [pairing_pairProbe] at hg
+    apply mul_right_cancel₀ hj
+    calc
+      g i * f j = g j * f i := by linear_combination hg
+      _ = g j / f j * f i * f j := by field_simp
+
+/-- The exact quotient is projective; forgetting only coordinate zeros is
+not generally a congruence for signed continuation. -/
+theorem signed_zero_iff_projective (f g : I → K) :
+    SignedZeroEquivalent f g ↔ ProjectivelyEqual f g := by
+  constructor
+  · intro h
+    apply paired_tests_force_projective
+    intro i j a b
+    exact h _
+  · exact projective_preserves_signed_zero
+
+theorem sparse_tests_complete (f g : I → K) :
+    PairZeroEquivalent f g ↔ SignedZeroEquivalent f g := by
+  constructor
+  · exact fun h => projective_preserves_signed_zero (paired_tests_force_projective h)
+  · exact fun h i j a b => h _
+
+/-- An explicit two-coordinate cancellation test, whenever the indicated
+2-by-2 minor is nonzero. -/
+theorem minor_separator (f g : I → K) (i j : I)
+    (h : g i * f j - g j * f i ≠ 0) :
+    pairing f (pairProbe i j (f j) (-f i)) = 0 ∧
+      pairing g (pairProbe i j (f j) (-f i)) ≠ 0 := by
+  constructor
+  · simp only [pairing_pairProbe]
+    ring
+  · simpa [pairing_pairProbe, sub_eq_add_neg] using h
+
+/-- Every failed projective identification has a sparse distinguishing
+continuation. This is an existence statement, not an acquisition cost. -/
+theorem exists_sparse_separator {f g : I → K}
+    (h : ¬ ProjectivelyEqual f g) :
+    ∃ i j a b, ¬ (pairing f (pairProbe i j a b) = 0 ↔
+      pairing g (pairProbe i j a b) = 0) := by
+  by_contra hn
+  apply h
+  apply paired_tests_force_projective
+  simpa [PairZeroEquivalent] using hn
+
+/-- A shared nonzero anchor fixes the otherwise invisible scalar. -/
+theorem anchored_signed_zero_iff_equal (f g : I → K) (j : I)
+    (hf : f j ≠ 0) (hanchor : g j = f j) :
+    SignedZeroEquivalent f g ↔ f = g := by
+  constructor
+  · intro h
+    obtain ⟨a, ha, hfg⟩ := (signed_zero_iff_projective f g).mp h
+    have has : a = 1 := by
+      have he : a * f j = 1 * f j := by rw [← hfg j, hanchor, one_mul]
+      exact mul_right_cancel₀ hf he
+    funext i
+    rw [hfg i, has, one_mul]
+  · rintro rfl c
+    rfl
+
+section Nonnegative
+
+variable {J : Type*} [Fintype J] [DecidableEq J]
+
+def NonnegativeZeroEquivalent (f g : J → ℚ) : Prop :=
+  ∀ c : J → ℚ, (∀ i, 0 ≤ c i) → (pairing f c = 0 ↔ pairing g c = 0)
+
+def SameSupport (f g : J → ℚ) : Prop := ∀ i, f i = 0 ↔ g i = 0
+
+theorem nonnegative_pairing_zero_iff (f c : J → ℚ)
+    (hf : ∀ i, 0 ≤ f i) (hc : ∀ i, 0 ≤ c i) :
+    pairing f c = 0 ↔ ∀ i, f i = 0 ∨ c i = 0 := by
+  unfold pairing
+  rw [Finset.sum_eq_zero_iff_of_nonneg (fun i _ => mul_nonneg (hf i) (hc i))]
+  simp
+
+/-- Positivity is a lawful alternative grammar: within it, support really is
+the sufficient quotient. The signed theorem cannot drop this distinction. -/
+theorem nonnegative_zero_iff_support (f g : J → ℚ)
+    (hf : ∀ i, 0 ≤ f i) (hg : ∀ i, 0 ≤ g i) :
+    NonnegativeZeroEquivalent f g ↔ SameSupport f g := by
+  constructor
+  · intro h i
+    have hc : ∀ j, 0 ≤ point i (1 : ℚ) j := by
+      intro j
+      simp only [point]
+      split <;> norm_num
+    simpa using h (point i 1) hc
+  · intro h c hc
+    rw [nonnegative_pairing_zero_iff f c hf hc,
+      nonnegative_pairing_zero_iff g c hg hc]
+    exact forall_congr' (fun i => or_congr (h i) Iff.rfl)
+
+end Nonnegative
+end ResolutionNext.ContextualZero
+end
+
+
+/- decision_push/lean/AlphabetProjection.lean -/
+section
+set_option linter.unusedSectionVars false
+/-!
+# Exact physical simulation under a finite letter map
+
+A source alphabet is stored as tagged raw symbols. A transition reads a raw
+symbol through the supplied letter map, or reads an already written work
+symbol directly. It writes one work symbol and makes exactly the simulated
+head move. This permits arbitrary, including noninjective, letter maps without
+violating the machine's injective input-alphabet requirement.
+
+This is an original construction from the imported Cook machine/tape APIs.
+It supplies an exact finite-alphabet target for the binary CNFSAT language.
+It does not define or identify a separate full NP class over every alphabet.
+-/
+
+namespace NextResolution.AlphabetProjection
+
+open PvsNP Turing
+
+variable {α β : Type} [Finite α]
+
+def read (M : Machine β) (f : α → β) : α ⊕ M.Symbol → M.Symbol
+  | .inl a => M.input (f a)
+  | .inr s => s
+
+@[reducible] def lift (M : Machine β) (f : α → β) : Machine α := by
+  letI : Finite M.Symbol := M.symbolFinite
+  exact {
+    State := M.State
+    Symbol := α ⊕ M.Symbol
+    stateFinite := M.stateFinite
+    symbolFinite := inferInstance
+    initial := M.initial
+    blank := .inr M.blank
+    input := ⟨Sum.inl, Sum.inl_injective⟩
+    input_ne_blank := by intro a; exact Sum.inl_ne_inr
+    transition := fun q s =>
+      let out := M.transition q (read M f s)
+      (out.1, .inr out.2.1, out.2.2) }
+
+def readPointed (M : Machine β) (f : α → β) :
+    @PointedMap (lift M f).Symbol M.Symbol (lift M f).tapeInhabited M.tapeInhabited :=
+  @PointedMap.mk _ _ (lift M f).tapeInhabited M.tapeInhabited (read M f) rfl
+
+def project (M : Machine β) (f : α → β) (c : (lift M f).Config) : M.Config :=
+  ⟨c.state, @Tape.map _ _ (lift M f).tapeInhabited M.tapeInhabited (readPointed M f) c.tape⟩
+
+theorem project_tick (M : Machine β) (f : α → β) (c : (lift M f).Config) :
+    project M f ((lift M f).tick c) = M.tick (project M f c) := by
+  cases c with
+  | mk state tape =>
+    cases state with
+    | inr b => rfl
+    | inl q =>
+      let _ := (lift M f).tapeInhabited
+      let _ := M.tapeInhabited
+      simp only [project, Machine.tick, lift]
+      rw [Tape.map_move, Tape.map_write]
+      rfl
+
+theorem project_run (M : Machine β) (f : α → β) (t : Nat) (c : (lift M f).Config) :
+    project M f ((lift M f).run t c) = M.run t (project M f c) := by
+  induction t generalizing c with
+  | zero => rfl
+  | succ t ih => rw [Machine.run_succ, ih, project_tick, Machine.run_succ]
+
+theorem project_start (M : Machine β) (f : α → β) (w : List α) :
+    project M f ((lift M f).start w) = M.start (w.map f) := by
+  simp only [project, Machine.start, Tape.map_mk₁, List.map_map]
+  rfl
+
+/-- The answer state is preserved at every exact physical tick. -/
+theorem run_state (M : Machine β) (f : α → β) (w : List α) (t : Nat) :
+    ((lift M f).run t ((lift M f).start w)).state =
+      (M.run t (M.start (w.map f))).state := by
+  have h := congrArg Machine.Config.state (project_run M f t ((lift M f).start w))
+  rw [project_start] at h
+  exact h
+
+theorem accepts (M : Machine β) (f : α → β) (w : List α) :
+    (lift M f).Accepts w ↔ M.Accepts (w.map f) := by
+  simp only [Machine.Accepts, run_state]
+
+theorem haltsWithin (M : Machine β) (f : α → β) (w : List α) (t : Nat) :
+    (lift M f).HaltsWithin w t ↔ M.HaltsWithin (w.map f) t := by
+  simp only [Machine.HaltsWithin, run_state]
+
+theorem polyTime (M : Machine β) (f : α → β) (h : M.PolyTime) :
+    (lift M f).PolyTime := by
+  obtain ⟨d, hd⟩ := h
+  refine ⟨d, fun w => ?_⟩
+  rw [haltsWithin]
+  simpa only [List.length_map] using hd (w.map f)
+
+/-- Letterwise inverse images preserve P, with no increase in physical ticks. -/
+theorem preimage_mem_POver (f : α → β) (L : Set (List β))
+    (h : L ∈ POver β) : {w : List α | w.map f ∈ L} ∈ POver α := by
+  obtain ⟨M, htime, hdec⟩ := h
+  exact ⟨lift M f, polyTime M f htime, fun w => (hdec (w.map f)).trans (accepts M f w).symm⟩
+
+/-- A section gives the reverse physical simulation as well. -/
+theorem retract_mem_POver_iff [Finite β] (f : α → β) (e : β → α)
+    (he : Function.LeftInverse f e) (L : Set (List β)) :
+    {w : List α | w.map f ∈ L} ∈ POver α ↔ L ∈ POver β := by
+  constructor
+  · intro h
+    have back := preimage_mem_POver e _ h
+    have eq : {w : List β | (w.map e).map f ∈ L} = L := by
+      ext w
+      have he' : f ∘ e = id := funext he
+      simp only [List.map_map, he', List.map_id, Set.mem_ofPred_eq]
+    exact eq ▸ back
+  · exact preimage_mem_POver f L
+
+/-- Fix two different letters: all other source letters map to the first bit. -/
+def bitProjection (_a₀ a₁ : α) [DecidableEq α] : α → Bool :=
+  fun a => decide (a = a₁)
+
+def bitSection (a₀ a₁ : α) : Bool → α := fun b => if b then a₁ else a₀
+
+omit [Finite α] in
+theorem bit_retraction [DecidableEq α] (a₀ a₁ : α) (hne : a₀ ≠ a₁) :
+    Function.LeftInverse (bitProjection a₀ a₁) (bitSection a₀ a₁) := by
+  intro b
+  cases b <;> simp [bitProjection, bitSection, hne]
+
+def projectedCNFSAT (a₀ a₁ : α) [DecidableEq α] : Set (List α) :=
+  {w | w.map (bitProjection a₀ a₁) ∈ PvsNP.CNFSAT}
+
+/-- A finite alphabet with two different letters has an exact physical SAT
+representative equivalent to the binary P-versus-NP target. -/
+theorem projectedCNFSAT_mem_P_iff [DecidableEq α] (a₀ a₁ : α) (hne : a₀ ≠ a₁) :
+    projectedCNFSAT a₀ a₁ ∈ POver α ↔ PvsNP.P = PvsNP.NP := by
+  rw [projectedCNFSAT, retract_mem_POver_iff (bitProjection a₀ a₁)
+    (bitSection a₀ a₁) (bit_retraction a₀ a₁ hne)]
+  exact PvsNP.SATAssignment.p_eq_np_iff_CNFSAT_mem_P_verified.symm
+
+
+/-- The actual signed scalar, read on projected source words. -/
+noncomputable def signedValue [DecidableEq α] (a₀ a₁ : α) (w : List α) : ℚ :=
+  SignedSourceAdapter.wordNetwork (w.map (bitProjection a₀ a₁))
+
+omit [Finite α] in
+theorem signedValue_nonzero_iff [DecidableEq α] (a₀ a₁ : α) (w : List α) :
+    signedValue a₀ a₁ w ≠ 0 ↔ w ∈ projectedCNFSAT a₀ a₁ :=
+  SignedSourceAdapter.word_nonzero_iff_CNFSAT _
+
+omit [Finite α] in
+/-- The structural description budgets survive this length-preserving change
+of finite input alphabet. This is not a partition-evaluation runtime bound. -/
+theorem signed_description_bounds [DecidableEq α] (a₀ a₁ : α) (w : List α) :
+    SignedSourceAdapter.wordCells (w.map (bitProjection a₀ a₁)) ≤ 31 * w.length + 1 ∧
+    SignedSourceAdapter.wordLocalVertices (w.map (bitProjection a₀ a₁)) ≤ 122 * w.length + 2 := by
+  constructor
+  · simpa only [List.length_map] using
+      SignedSourceAdapter.word_cell_bound (w.map (bitProjection a₀ a₁))
+  · simpa only [List.length_map] using
+      SignedSourceAdapter.word_local_vertex_bound (w.map (bitProjection a₀ a₁))
+
+/-- This is a necessary and sufficient physical-machine criterion over the
+chosen finite alphabet. The machine and exponent precede every input word. -/
+theorem equality_iff_signed_clock [DecidableEq α] (a₀ a₁ : α) (hne : a₀ ≠ a₁) :
+    PvsNP.P = PvsNP.NP ↔
+      ∃ (M : Machine α) (d : Nat), ∀ w : List α, ∃ b : Bool,
+        (M.run (w.length ^ d + d) (M.start w)).state = .inr b ∧
+        (b = true ↔ signedValue a₀ a₁ w ≠ 0) := by
+  rw [← projectedCNFSAT_mem_P_iff a₀ a₁ hne,
+    Resolution.MachineQuantifiers.mem_POver_iff_exactClock]
+  simp only [Resolution.MachineQuantifiers.ExactClock, signedValue_nonzero_iff]
+
+/-- The exact negation defeats every physical machine and every polynomial
+clock; a lower bound for one tensor contraction scheme does not fill it. -/
+theorem separation_iff_signed_obstruction [DecidableEq α]
+    (a₀ a₁ : α) (hne : a₀ ≠ a₁) :
+    PvsNP.P ≠ PvsNP.NP ↔
+      ∀ (M : Machine α) (d : Nat), ∃ w : List α,
+        ¬ ∃ b : Bool,
+          (M.run (w.length ^ d + d) (M.start w)).state = .inr b ∧
+          (b = true ↔ signedValue a₀ a₁ w ≠ 0) := by
+  classical
+  simpa only [not_exists, not_forall] using
+    not_congr (equality_iff_signed_clock a₀ a₁ hne)
+
+/-- Every finite alphabet of the stated minimum size admits the target. -/
+theorem every_finite_alphabet_target [Fintype α] [DecidableEq α]
+    (hcard : 2 ≤ Fintype.card α) :
+    ∃ a₀ a₁ : α, a₀ ≠ a₁ ∧
+      (PvsNP.P = PvsNP.NP ↔
+        ∃ (M : Machine α) (d : Nat), ∀ w : List α, ∃ b : Bool,
+          (M.run (w.length ^ d + d) (M.start w)).state = .inr b ∧
+          (b = true ↔ signedValue a₀ a₁ w ≠ 0)) := by
+  obtain ⟨a₀, a₁, hne⟩ := Fintype.one_lt_card_iff.mp (by omega : 1 < Fintype.card α)
+  exact ⟨a₀, a₁, hne, equality_iff_signed_clock a₀ a₁ hne⟩
+
+end NextResolution.AlphabetProjection
+end
+
+
+/- decision_push/lean/ModularReadout.lean -/
+section
+set_option linter.unusedSectionVars false
+/-!
+# An exact finite-bit modular readout specification
+
+The global signed contraction is already a natural-number model count.  Its
+bit length is linear in the actual source word length.  Consequently an
+explicit modulus, coprime to every local denominator, preserves zero exactly.
+This is a semantic reduction, not a fast evaluator of the residue.
+
+Fixed residue profiles fail even on compact, genuinely translated CNFs.
+The failure does not apply to source-dependent moduli with enough range.
+-/
+
+namespace ResolutionNext.ModularReadout
+
+open SignedTensorAssembly SignedCNFTensorNetwork SignedSourceAdapter
+open ResolutionNext.ExactCountSpectrum
+open scoped BigOperators
+
+set_option linter.unusedSimpArgs false
+
+theorem modelCount_bound {n : Nat} (f : CNF n) : modelCount f ≤ 2 ^ n := by
+  calc
+    _ ≤ (Finset.univ : Finset (Assignment n)).card :=
+      Finset.card_le_card (Finset.filter_subset _ _)
+    _ = _ := by simp [Assignment]
+
+theorem finiteModelCount_bound {n : Nat} (f : PvsNP.CNF.Formula (Fin n)) :
+    finiteModelCount f ≤ 2 ^ n := by
+  rw [← modelCount_preserved]
+  exact modelCount_bound _
+
+noncomputable def wordCount (w : PvsNP.BinaryWord) : Nat :=
+  match PvsNP.CNFCode.decode w with
+  | none => 0
+  | some f => finiteModelCount (GlobalPush.QuadraticCircuit.boundedFormula f)
+
+theorem wordNetwork_eq_count (w : PvsNP.BinaryWord) :
+    wordNetwork w = (wordCount w : ℚ) := by
+  cases h : PvsNP.CNFCode.decode w with
+  | none => simp [wordNetwork, wordCount, h]
+  | some f => simp [wordNetwork, wordCount, h, source_count_exact]
+
+theorem wordCount_bound (w : PvsNP.BinaryWord) : wordCount w ≤ 2 ^ (w.length + 1) := by
+  cases h : PvsNP.CNFCode.decode w with
+  | none => simp [wordCount, h]
+  | some f =>
+      simp only [wordCount, h]
+      rw [PvsNP.CNFCode.decode_eq_some_iff.mp h]
+      exact finiteModelCount_bound _
+
+/-- The modulus is given explicitly; no prime search is assumed. -/
+def readModulus (N : Nat) : Nat := 12 * 2 ^ (N + 1) + 1
+
+theorem readModulus_large (N : Nat) : 2 ^ (N + 1) < readModulus N := by
+  unfold readModulus
+  omega
+
+theorem readModulus_coprime (N : Nat) : Nat.Coprime 12 (readModulus N) := by
+  unfold readModulus
+  rw [Nat.add_comm, Nat.coprime_add_mul_left_right]
+  simp
+
+/-- The numeric modulus is exponential, but its binary description is linear. -/
+theorem readModulus_bits (N : Nat) : (readModulus N).size ≤ N + 5 := by
+  apply Nat.size_le.mpr
+  have hp : 0 < 2 ^ (N + 1) := pow_pos (by decide) _
+  have he : N + 5 = (N + 1) + 4 := by omega
+  rw [he, pow_add]
+  norm_num
+  unfold readModulus
+  nlinarith
+
+theorem count_mod_readModulus (w : PvsNP.BinaryWord) :
+    wordCount w % readModulus w.length = wordCount w :=
+  Nat.mod_eq_of_lt (lt_of_le_of_lt (wordCount_bound w) (readModulus_large w.length))
+
+/-- An exact residue at this source-dependent modulus suffices for SAT.
+No algorithm for computing that residue is asserted by this theorem. -/
+theorem word_residue_nonzero_iff_CNFSAT (w : PvsNP.BinaryWord) :
+    wordCount w % readModulus w.length ≠ 0 ↔ w ∈ PvsNP.CNFSAT := by
+  rw [count_mod_readModulus]
+  have h := word_nonzero_iff_CNFSAT w
+  rw [wordNetwork_eq_count] at h
+  exact_mod_cast h
+
+theorem word_residue_zero_iff_unsat (w : PvsNP.BinaryWord) :
+    wordCount w % readModulus w.length = 0 ↔ w ∉ PvsNP.CNFSAT := by
+  simpa only [not_not] using not_congr (word_residue_nonzero_iff_CNFSAT w)
+
+/-- Every fixed finite family of positive moduli is simultaneously fooled
+by one satisfiable compact CNF: choose its exact count to be their product. -/
+theorem fixed_moduli_counterexample (S : Finset Nat) (hS : ∀ q ∈ S, 0 < q)
+    (n : Nat) (hn : (∏ q ∈ S, q) ≤ 2 ^ n) :
+    ∃ f : CNF n,
+      f.length ≤ n + 1 ∧ literalOccurrences f ≤ n * (n + 1) ∧
+      fullCNFNetwork f ≠ 0 ∧ ∀ q ∈ S, modelCount f % q = 0 := by
+  let Q := ∏ q ∈ S, q
+  have hQ : 0 < Q := Finset.prod_pos hS
+  refine ⟨threshold n Q, threshold_clause_bound n Q,
+    threshold_literal_bound n Q, ?_, ?_⟩
+  · rw [threshold_network n Q hn]
+    exact_mod_cast (Nat.ne_of_gt hQ)
+  · intro q hq
+    rw [threshold_count n Q hn]
+    exact Nat.mod_eq_zero_of_dvd (Finset.dvd_prod_of_mem id hq)
+
+end ResolutionNext.ModularReadout
+end
+
+
+/- decision_push/lean/AllocatedGraphExamples.lean -/
+section
+set_option linter.unusedSectionVars false
+namespace AllocatedGraphExamples
+
+open AllocatedGraphNetwork SignedMatchingEscape
+
+private def freeCells : List Primitive := [.eq2]
+private def freeSocket (i : Fin 2) : Socket (dictionaryFamily freeCells) 1 :=
+  ⟨0, i⟩
+private def freeWire : LocalWire (dictionaryFamily freeCells) 1 :=
+  ⟨freeSocket 0, freeSocket 1, 1⟩
+
+def freeVariable : Program :=
+  ⟨freeCells, [freeWire], by decide⟩
+
+theorem freeVariable_unitWires : freeVariable.UnitWires := by
+  change ∀ e ∈ [freeWire], e.coefficient = 1
+  intro e he
+  rw [List.mem_singleton] at he
+  subst e
+  rfl
+
+/-- Closing both ports of one equality edge adds to its existing edge.  The
+actual graph has partition two, accounting for both values of a free variable. -/
+theorem freeVariable_partition :
+    partition freeVariable.weight freeVariable.vertexList = 2 := by
+  change partition (graphWeight [freeWire]) (vertices (dictionaryFamily freeCells) 1) = 2
+  norm_num [freeVariable, freeCells, freeWire, freeSocket, Program.weight,
+    Program.vertexList, graphWeight, vertices, blocks, block, dictionaryFamily,
+    Primitive.gadget, baseWeight, allocatedWires, allocatedWire, address, tag,
+    SignedGraphGluing.applyWires, SignedGraphGluing.addEdge,
+    SignedClauseGadgets.edge, partition, List.erase, Nat.pair, Nat.unpair, List.range_succ]
+
+theorem freeVariable_tensor : freeVariable.tensor = 2 := by
+  rw [← Program.compile_correct, freeVariable_partition]
+
+private def copyCells : List Primitive := [.eq4]
+private def copySocket (i : Fin 6) : Socket (dictionaryFamily copyCells) 1 :=
+  ⟨0, i⟩
+private def copyWires : List (LocalWire (dictionaryFamily copyCells) 1) :=
+  [⟨copySocket 0, copySocket 1, 1⟩, ⟨copySocket 2, copySocket 3, 1⟩]
+
+def closedEquality : Program :=
+  ⟨copyCells, copyWires, by decide⟩
+
+theorem closedEquality_unitWires : closedEquality.UnitWires := by
+  change ∀ e ∈ copyWires, e.coefficient = 1
+  intro e he
+  simp only [copyWires, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl <;> rfl
+
+/-- A signed EQ4 cell closed by two within-cell wires evaluates exactly to
+2.  It retains the internal cancellation mechanism of the actual six-vertex
+matching graph while correctly counting the two consistent wire states. -/
+theorem closedEquality_partition :
+    partition closedEquality.weight closedEquality.vertexList = 2 := by
+  change partition (graphWeight copyWires) (vertices (dictionaryFamily copyCells) 1) = 2
+  norm_num [closedEquality, copyCells, copyWires, copySocket, Program.weight,
+    Program.vertexList, graphWeight, vertices, blocks, block, dictionaryFamily,
+    Primitive.gadget, baseWeight, allocatedWires, allocatedWire, address, tag,
+    SignedGraphGluing.applyWires, SignedGraphGluing.addEdge,
+    normalizedWeight, weight, partition, List.erase, Nat.pair, Nat.unpair, List.range_succ]
+
+theorem closedEquality_tensor : closedEquality.tensor = 2 := by
+  rw [← Program.compile_correct, closedEquality_partition]
+
+/-- A concrete invalid interface used only to test the single-use hypothesis.
+The center socket is consumed twice.  It cannot inhabit Program.singleUse. -/
+def badFamily (_i : Nat) : Gadget := ⟨3, fun _ _ => 0, fun _ _ => rfl⟩
+def badSocket (i : Fin 3) : Socket badFamily 1 := ⟨0, i⟩
+def badWires : List (LocalWire badFamily 1) :=
+  [⟨badSocket 0, badSocket 1, 1⟩, ⟨badSocket 0, badSocket 2, 1⟩]
+
+theorem reused_socket_not_singleUse : ¬ (localPorts badWires).Nodup := by decide
+
+theorem reused_socket_actual_partition :
+    partition (graphWeight badWires) (vertices badFamily 1) = 0 := by
+  norm_num [badWires, badSocket, badFamily, graphWeight, vertices, blocks,
+    block, baseWeight, allocatedWires, allocatedWire, address, tag,
+    SignedGraphGluing.applyWires, SignedGraphGluing.addEdge,
+    partition, List.erase, Nat.pair, Nat.unpair, List.range_succ]
+
+theorem reused_socket_naive_tensor : fullTensor badWires = 1 := by
+  rw [fullTensor, sum_select]
+  norm_num [badWires, badSocket, badFamily, tensorTerm, localPorts,
+    address, tag, SignedGraphGluing.ports, partition, List.erase,
+    Nat.pair, Nat.unpair, List.range_succ, List.sublists'_cons]
+
+
+end AllocatedGraphExamples
+end
+
+
+/- decision_push/lean/OpenGraphNetwork.lean -/
+section
+set_option linter.unusedSectionVars false
+/-!
+# Exact open boundaries for the allocated signed graph compiler
+
+Open deletion patterns are arbitrary on vertices that are not used by an
+internal wire. The actual graph boundary signature equals the full contraction
+of the correspondingly deleted local signatures. Nothing is assumed about
+positivity, connectivity, planarity, or the values of those signatures.
+-/
+namespace OpenGraphNetwork
+
+open AllocatedGraphNetwork SignedMatchingEscape SignedGraphGluing
+
+/-- The actual retained graph vertices for an externally supplied deletion
+pattern. A true bit deletes that vertex. -/
+def remaining (C : Nat → Gadget) (n : Nat) (D : Nat → Bool) : List Nat :=
+  (vertices C n).filter fun x => !D x
+
+def openBlocks (C : Nat → Gadget) (n : Nat) (D : Nat → Bool) : List (List Nat) :=
+  (blocks C n).map fun A => A.filter fun x => !D x
+
+theorem openBlocks_flatten (C : Nat → Gadget) (n : Nat) (D : Nat → Bool) :
+    (openBlocks C n D).flatten = remaining C n D := by
+  simp only [openBlocks, remaining, vertices, List.filter_flatten]
+
+theorem remaining_nodup (C : Nat → Gadget) (n : Nat) (D : Nat → Bool) :
+    (remaining C n D).Nodup := (vertices_nodup C n).filter _
+
+theorem openBlocks_cross_zero (C : Nat → Gadget) (n : Nat) (D : Nat → Bool) :
+    (openBlocks C n D).Pairwise
+      (fun A B => ∀ a ∈ A, ∀ b ∈ B, baseWeight C a b = 0) := by
+  apply List.pairwise_map.mpr
+  apply (blocks_cross_zero C n).imp
+  intro A B hAB a ha b hb
+  exact hAB a (List.mem_of_mem_filter ha) b (List.mem_of_mem_filter hb)
+
+/-- Every old wire endpoint remains present after an external deletion that
+is disjoint from the internal wiring. -/
+theorem wires_present_after_deletion {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) (D : Nat → Bool)
+    (hD : ∀ p ∈ localPorts W, D (address p) = false) :
+    ∀ x ∈ ports (allocatedWires W), x ∈ remaining C n D := by
+  intro x hx
+  rw [allocated_ports] at hx
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hx
+  exact List.mem_filter.mpr ⟨address_present p, by simp [hD p hp]⟩
+
+def openTerm {C : Nat → Gadget} {n : Nat} (D : Nat → Bool)
+    (J : List (LocalWire C n)) : ℚ :=
+  (J.map LocalWire.coefficient).prod *
+    ((List.range n).map fun i => partition (C i).weight
+      ((List.range (C i).size).filter fun x =>
+        !D (tag i x) && decide (tag i x ∉ (localPorts J).map address))).prod
+
+noncomputable def openTensor {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) (D : Nat → Bool) : ℚ :=
+  ∑ a : Fin W.length → Bool, openTerm D (select W a)
+
+/-- An open deletion minor of every actual allocated graph equals the full
+Boolean-wire contraction of its original local signatures after deletion.
+Disjointness from the wire endpoints is retained as an explicit hypothesis. -/
+theorem allocated_open_graph_eq_tensor {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) (hports : (localPorts W).Nodup)
+    (D : Nat → Bool) (hD : ∀ p ∈ localPorts W, D (address p) = false) :
+    partition (graphWeight W) (remaining C n D) = openTensor W D := by
+  rw [← openBlocks_flatten]
+  rw [graphWeight, partition_assembled_blocks (baseWeight C) (baseWeight_symmetric C)
+    (openBlocks C n D) (allocatedWires W)
+    (by rw [openBlocks_flatten]; exact remaining_nodup C n D)
+    (openBlocks_cross_zero C n D) (allocated_ports_nodup W hports)
+    (by rw [openBlocks_flatten]; exact wires_present_after_deletion W D hD)]
+  rw [openTensor, sum_select]
+  simp only [allocatedWires, List.sublists'_map, List.map_map, Function.comp_def]
+  congr 1
+  apply List.map_congr_left
+  intro J hJ
+  change (J.map LocalWire.coefficient).prod * _ = openTerm D J
+  unfold openTerm
+  congr 1
+  simp only [openBlocks, blocks, List.map_map, Function.comp_def]
+  congr 1
+  apply List.map_congr_left
+  intro i hi
+  have hp := allocated_ports J
+  dsimp [allocatedWires] at hp
+  rw [hp, block, List.filter_filter, List.filter_map]
+  simp only [Function.comp_def, Bool.and_comm]
+  apply partition_rename _ _ _ (tag_injective i)
+  intro a ha b hb
+  exact baseWeight_same C i a b
+
+/-- Selecting a sublist never introduces a socket absent from the external
+boundary declaration. -/
+theorem select_subset {α : Type*} (E : List α) (a : Fin E.length → Bool) :
+    select E a ⊆ E := by
+  induction E with
+  | nil => simp [select]
+  | cons e E ih =>
+      intro x hx
+      simp only [select] at hx
+      split_ifs at hx with he
+      · rcases List.mem_cons.mp hx with rfl | hx
+        · exact List.mem_cons_self
+        · exact List.mem_cons_of_mem e (ih _ hx)
+      · exact List.mem_cons_of_mem e (ih _ hx)
+
+/-- A concrete open network: a finite dictionary program together with a
+list of distinct unused sockets. Each external boundary assignment deletes
+exactly the sockets whose associated bits are true. -/
+structure Program where
+  closed : AllocatedGraphNetwork.Program
+  boundary : List (Socket (dictionaryFamily closed.cells) closed.cells.length)
+  distinct : boundary.Nodup
+  free : List.Disjoint boundary (localPorts closed.wires)
+
+def Program.deletion (p : Program) (a : Fin p.boundary.length → Bool) (x : Nat) : Bool :=
+  decide (x ∈ (select p.boundary a).map address)
+
+def Program.signature (p : Program) (a : Fin p.boundary.length → Bool) : ℚ :=
+  partition p.closed.weight
+    (remaining (dictionaryFamily p.closed.cells) p.closed.cells.length (p.deletion a))
+
+theorem Program.deletion_avoids_wires (p : Program) (a : Fin p.boundary.length → Bool) :
+    ∀ q ∈ localPorts p.closed.wires, p.deletion a (address q) = false := by
+  intro q hq
+  apply decide_eq_false
+  intro hx
+  obtain ⟨r, hr, heq⟩ := List.mem_map.mp hx
+  have hrq : r = q := address_injective _ _ heq
+  subst r
+  exact p.free (select_subset p.boundary a hr) hq
+
+/-- Exact compilation of every open source program, on every external
+Boolean boundary assignment. All internal wire states are still summed. -/
+theorem Program.compile_signature (p : Program) (a : Fin p.boundary.length → Bool) :
+    p.signature a = openTensor p.closed.wires (p.deletion a) :=
+  allocated_open_graph_eq_tensor p.closed.wires p.closed.singleUse _
+    (p.deletion_avoids_wires a)
+
+/-- Closing two distinct free sockets preserves the legal single-use
+interface. The endpoints may be on the same cell. -/
+theorem close_singleUse {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) (hports : (localPorts W).Nodup)
+    (e : LocalWire C n) (hne : e.left ≠ e.right)
+    (hl : e.left ∉ localPorts W) (hr : e.right ∉ localPorts W) :
+    (localPorts (e :: W)).Nodup := by
+  change (e.left :: e.right :: localPorts W).Nodup
+  simp [hne, hl, hr, hports]
+
+def deleteTwo (D : Nat → Bool) (a b : Nat) (x : Nat) : Bool :=
+  D x || decide (x = a) || decide (x = b)
+
+theorem remaining_deleteTwo (C : Nat → Gadget) (n : Nat) (D : Nat → Bool) (a b : Nat) :
+    remaining C n (deleteTwo D a b) = ((remaining C n D).erase a).erase b := by
+  rw [((remaining_nodup C n D).erase a).erase_eq_filter,
+    (remaining_nodup C n D).erase_eq_filter]
+  unfold remaining
+  rw [List.filter_filter, List.filter_filter]
+  apply List.filter_congr
+  intro x hx
+  cases hDx : D x <;> by_cases hxa : x = a <;> by_cases hxb : x = b <;>
+    simp [deleteTwo, hDx, hxa, hxb]
+
+theorem deleteTwo_avoids_wires {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) (D : Nat → Bool)
+    (hD : ∀ p ∈ localPorts W, D (address p) = false)
+    (e : LocalWire C n) (hl : e.left ∉ localPorts W) (hr : e.right ∉ localPorts W) :
+    ∀ p ∈ localPorts W,
+      deleteTwo D (address e.left) (address e.right) (address p) = false := by
+  intro p hp
+  have hpl : address p ≠ address e.left := by
+    intro h
+    have he := address_injective C n h
+    subst p
+    exact hl hp
+  have hpr : address p ≠ address e.right := by
+    intro h
+    have he := address_injective C n h
+    subst p
+    exact hr hp
+  simp [deleteTwo, hD p hp, hpl, hpr]
+
+/-- Closing two genuinely free ports is exactly the binary deletion trace.
+The left side is the actual graph after adding its new wire. The two terms
+on the right are the fully contracted old open network with neither endpoint
+or both endpoints deleted. Signed coefficients and within-cell closing are
+permitted. No acyclicity hypothesis is used. -/
+theorem close_two_ports {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) (hports : (localPorts W).Nodup)
+    (e : LocalWire C n) (hne : e.left ≠ e.right)
+    (hl : e.left ∉ localPorts W) (hr : e.right ∉ localPorts W)
+    (D : Nat → Bool) (hD : ∀ p ∈ localPorts W, D (address p) = false)
+    (hDl : D (address e.left) = false) (hDr : D (address e.right) = false) :
+    partition (graphWeight (e :: W)) (remaining C n D) =
+      openTensor W D + e.coefficient *
+        openTensor W (deleteTwo D (address e.left) (address e.right)) := by
+  have han : address e.left ≠ address e.right := by
+    intro h
+    exact hne (address_injective C n h)
+  have hleft : address e.left ∈ remaining C n D :=
+    List.mem_filter.mpr ⟨address_present e.left, by simp [hDl]⟩
+  have hright : address e.right ∈ remaining C n D :=
+    List.mem_filter.mpr ⟨address_present e.right, by simp [hDr]⟩
+  change partition (addEdge (graphWeight W) (address e.left) (address e.right)
+    e.coefficient) (remaining C n D) = _
+  rw [partition_addEdge (graphWeight W)
+    (applyWires_symmetric (baseWeight C) (baseWeight_symmetric C) (allocatedWires W))
+    (address e.left) (address e.right) e.coefficient (remaining C n D)
+    han (remaining_nodup C n D) hleft hright]
+  rw [← remaining_deleteTwo]
+  rw [allocated_open_graph_eq_tensor W hports D hD,
+    allocated_open_graph_eq_tensor W hports _ (deleteTwo_avoids_wires W D hD e hl hr)]
+
+/-- A unit closing wire performs exactly a sum over its one shared Boolean
+index, rather than two independently selectable endpoint bits. -/
+theorem close_two_unit_trace {C : Nat → Gadget} {n : Nat}
+    (W : List (LocalWire C n)) (hports : (localPorts W).Nodup)
+    (e : LocalWire C n) (hne : e.left ≠ e.right)
+    (hl : e.left ∉ localPorts W) (hr : e.right ∉ localPorts W)
+    (hc : e.coefficient = 1)
+    (D : Nat → Bool) (hD : ∀ p ∈ localPorts W, D (address p) = false)
+    (hDl : D (address e.left) = false) (hDr : D (address e.right) = false) :
+    partition (graphWeight (e :: W)) (remaining C n D) =
+      ∑ b : Bool, openTensor W
+        (if b then deleteTwo D (address e.left) (address e.right) else D) := by
+  rw [close_two_ports W hports e hne hl hr D hD hDl hDr, hc, one_mul,
+    Fintype.sum_bool]
+  simp [add_comm]
+
+
+end OpenGraphNetwork
+end
+
+
+/- decision_push/lean/SparseContinuation.lean -/
+section
+set_option linter.unusedSectionVars false
+/-!
+Sparse distinguishing continuations are not merely arbitrary dense dual tables.
+This construction uses one arbitrary weighted four-vertex path, an EQ4 fanout,
+and at most two pin/transport cells per boundary bit. Every internal physical
+pair is summed independently. Graph allocation remains separate from this
+explicit tensor construction, as in the existing source network.
+-/
+namespace ResolutionNext.SparseContinuation
+
+open SignedMatchingEscape (partition)
+open SignedClauseGadgets
+open SignedTensorAssembly
+open scoped BigOperators
+
+def unaryWeight (a b : ℚ) (u v : Nat) : ℚ :=
+  edge 0 2 a u v + edge 2 3 b u v + edge 3 1 1 u v
+
+theorem unaryWeight_symmetric (a b : ℚ) (u v : Nat) :
+    unaryWeight a b u v = unaryWeight a b v u := by
+  simp only [unaryWeight, edge_symmetric]
+
+/-- Two boundary vertices 0,1 and internal vertices 2,3. The graph is a
+four-vertex path (zero weighted edges may be absent). -/
+def unarySignature (a b : ℚ) (u v : Bool) : ℚ :=
+  partition (unaryWeight a b) (port 0 u ++ port 1 v ++ [2, 3])
+
+theorem unary_signature_exact (a b : ℚ) (u v : Bool) :
+    unarySignature a b u v = if u = v then (if u then b else a) else 0 := by
+  cases u <;> cases v <;>
+    simp [unarySignature, port, partition, unaryWeight, edge, List.erase]
+
+theorem unary_vertices_nodup (u v : Bool) :
+    (port 0 u ++ port 1 v ++ [2,3]).Nodup := by
+  cases u <;> cases v <;> decide
+
+def pin (s : Bool) (u v : Bool) : ℚ :=
+  unarySignature (if s then 0 else 1) (if s then 1 else 0) u v
+
+theorem pin_exact (s u v : Bool) :
+    pin s u v = if (u,v) = (s,s) then 1 else 0 := by
+  cases s <;> cases u <;> cases v <;> simp [pin, unary_signature_exact]
+
+/-- When both desired outputs agree, close the unused copy pair by EQ2 and
+attach a pin; otherwise transport each physical port by EQ2 or NEQ2. -/
+def selectorCell (s t : Bool) (w x : Bool × Bool) : ℚ :=
+  if s = t then eq2Signature w.1 w.2 * pin s x.1 x.2
+  else literalWire s w.1 x.1 * literalWire s w.2 x.2
+
+theorem selectorCell_paired (s t q : Bool) (x : Bool × Bool) :
+    selectorCell s t (q,q) x =
+      if x = (if q then (t,t) else (s,s)) then 1 else 0 := by
+  rcases x with ⟨u,v⟩
+  cases s <;> cases t <;> cases q <;> cases u <;> cases v <;>
+    simp [selectorCell, literalWire, eq2_exact, neq2_exact, pin_exact]
+
+variable {I : Type*} [Fintype I] [DecidableEq I]
+
+def paired (s : I → Bool) : I → Bool × Bool := fun i => (s i, s i)
+
+theorem paired_injective : Function.Injective (paired (I := I)) := by
+  intro s t h
+  funext i
+  exact congrArg Prod.fst (congrFun h i)
+
+noncomputable def selectorReceiver (s t : I → Bool)
+    (x w : I → Bool × Bool) : ℚ := ∏ i, selectorCell (s i) (t i) (w i) (x i)
+
+theorem selectorReceiver_paired (s t : I → Bool) (x : I → Bool × Bool) (q : Bool) :
+    selectorReceiver s t x (fun _ => (q,q)) =
+      if x = (if q then paired t else paired s) then 1 else 0 := by
+  classical
+  unfold selectorReceiver
+  simp only [selectorCell_paired]
+  by_cases h : x = (if q then paired t else paired s)
+  · rw [ite_eq_left h]
+    apply Finset.prod_eq_one
+    intro i hi
+    apply ite_eq_left
+    rw [h]
+    cases q <;> rfl
+  · rw [ite_eq_right h]
+    have hi : ∃ i, x i ≠ (if q then (t i,t i) else (s i,s i)) := by
+      by_contra hh
+      apply h
+      funext i
+      have h' := not_exists.mp hh i
+      cases q <;> simpa [paired] using h'
+    obtain ⟨i, hi⟩ := hi
+    apply Finset.prod_eq_zero (Finset.mem_univ i)
+    exact ite_eq_right hi
+
+theorem fanout_all_eliminate (q : Bool) (r : (I → Bool × Bool) → ℚ) :
+    (∑ w : I → Bool × Bool,
+      fanout q q (Finset.univ.toList.map w) * r w) = r (fun _ => (q,q)) := by
+  classical
+  simp only [fanout_on_set, Finset.mem_univ, forall_const]
+  have hh (w : I → Bool × Bool) : (∀ i, w i = (q,q)) ↔ w = (fun _ => (q,q)) :=
+    funext_iff.symm
+  simp only [hh]
+  simp
+
+/-- All selector anchor and fanout ports are independent physical bits. -/
+noncomputable def selectorNetwork (s t : I → Bool) (a b : ℚ)
+    (x : I → Bool × Bool) : ℚ :=
+  ∑ u : Bool, ∑ v : Bool, unarySignature a b u v *
+    (∑ w : I → Bool × Bool,
+      fanout u v (Finset.univ.toList.map w) * selectorReceiver s t x w)
+
+/-- Compact physical-port realization of a two-point signed continuation,
+including the coincident-point and empty-boundary cases. -/
+theorem selectorNetwork_exact (s t : I → Bool) (a b : ℚ)
+    (x : I → Bool × Bool) :
+    selectorNetwork s t a b x =
+      (if x = paired s then a else 0) + (if x = paired t then b else 0) := by
+  classical
+  simp only [selectorNetwork, Fintype.sum_bool, unary_signature_exact]
+  norm_num only [Bool.false_eq_true, Bool.true_eq_false, ite_false, ite_true, zero_mul,
+    add_zero, zero_add]
+  rw [fanout_all_eliminate, fanout_all_eliminate]
+  simp only [selectorReceiver_paired, Bool.false_eq_true, ite_false, ite_true]
+  split_ifs <;> ring
+
+/-- On logical boundary assignments, this is exactly the sparse test used
+in the projective classification theorem. -/
+theorem selectorNetwork_is_pairProbe (s t x : I → Bool) (a b : ℚ) :
+    selectorNetwork s t a b (paired x) =
+      ContextualZero.pairProbe s t a b x := by
+  rw [selectorNetwork_exact]
+  simp only [ContextualZero.pairProbe, ContextualZero.point,
+    (paired_injective (I := I)).eq_iff]
+
+/-- Requiring correct zero answers for this concrete selector family already
+forces projective equality of complete logical signatures. -/
+theorem selector_contexts_force_projective (f g : (I → Bool) → ℚ)
+    (h : ∀ s t a b,
+      (∑ x, f x * selectorNetwork s t a b (paired x)) = 0 ↔
+      (∑ x, g x * selectorNetwork s t a b (paired x)) = 0) :
+    ContextualZero.ProjectivelyEqual f g := by
+  apply ContextualZero.paired_tests_force_projective
+  intro s t a b
+  simpa only [selectorNetwork_is_pairProbe, ContextualZero.pairing] using h s t a b
+
+/-- Structural budget: one EQ4 per copied bit, one EQ2 chain end, one weighted
+unary cell, and two pin/transport cells per bit. No contraction-time claim. -/
+def selectorCells (n : Nat) : Nat := n + 1 + 1 + 2*n
+
+theorem selector_cell_budget (n : Nat) : selectorCells n = 3*n + 2 := by
+  unfold selectorCells
+  omega
+
+end ResolutionNext.SparseContinuation
+end
+
+
+/- decision_push/lean/ModularPadding.lean -/
+section
+set_option linter.unusedSectionVars false
+/-!
+# A satisfiability-preserving source padding defeats any fixed modulus
+
+The construction adjoins a disjoint threshold CNF with exactly q models.
+It multiplies the exact translated partition by q while preserving nonzero
+for q>0.  Thus even all SAT instances embed into the residue-zero family.
+No claim is made about source-dependent moduli or general SAT algorithms.
+-/
+
+namespace ResolutionNext.ModularPadding
+
+open SignedTensorAssembly SignedCNFTensorNetwork
+open ResolutionNext.ExactCountSpectrum ResolutionNext.ModularReadout
+open scoped BigOperators
+
+set_option linter.unusedSimpArgs false
+
+def renameLiteral {n m : Nat} (r : Fin n → Fin m) (l : Literal n) : Literal m :=
+  ⟨r l.var, l.negated⟩
+
+def rename {n m : Nat} (r : Fin n → Fin m) (f : CNF n) : CNF m :=
+  f.map (List.map (renameLiteral r))
+
+theorem rename_eval {n m : Nat} (r : Fin n → Fin m) (f : CNF n) (a : Assignment m) :
+    evalCNF a (rename r f) = evalCNF (a ∘ r) f := by
+  simp only [rename, evalCNF, List.all_map, Function.comp_def]
+  congr 1
+  funext c
+  simp [evalClause, evalLiteral, renameLiteral, Function.comp_def]
+  rfl
+
+def join {n m : Nat} (f : CNF n) (g : CNF m) : CNF (n + m) :=
+  rename (Fin.castAdd m) f ++ rename (Fin.natAdd n) g
+
+theorem join_eval {n m : Nat} (f : CNF n) (g : CNF m)
+    (a : Assignment n) (b : Assignment m) :
+    evalCNF (Fin.append a b) (join f g) = (evalCNF a f && evalCNF b g) := by
+  change List.all (rename (Fin.castAdd m) f ++ rename (Fin.natAdd n) g)
+    (evalClause (Fin.append a b)) = _
+  rw [List.all_append]
+  change (evalCNF (Fin.append a b) (rename (Fin.castAdd m) f) &&
+    evalCNF (Fin.append a b) (rename (Fin.natAdd n) g)) = _
+  rw [rename_eval, rename_eval]
+  simp [Function.comp_def]
+
+def splitEquiv (n m : Nat) : (Assignment n × Assignment m) ≃ Assignment (n + m) where
+  toFun p := Fin.append p.1 p.2
+  invFun a := (fun i => a (Fin.castAdd m i), fun i => a (Fin.natAdd n i))
+  left_inv p := by cases p; simp
+  right_inv a := by
+    funext i
+    refine Fin.addCases (fun j => ?_) (fun j => ?_) i <;> simp
+
+theorem join_count {n m : Nat} (f : CNF n) (g : CNF m) :
+    modelCount (join f g) = modelCount f * modelCount g := by
+  rw [modelCount_sum, ← (splitEquiv n m).sum_comp]
+  rw [Fintype.sum_prod_type, modelCount_sum, modelCount_sum, Finset.sum_mul_sum]
+  apply Finset.sum_congr rfl
+  intro a ha
+  apply Finset.sum_congr rfl
+  intro b hb
+  change (if evalCNF (Fin.append a b) (join f g) then 1 else 0) = _
+  rw [join_eval]
+  cases evalCNF a f <;> cases evalCNF b g <;> rfl
+
+theorem join_length {n m : Nat} (f : CNF n) (g : CNF m) :
+    (join f g).length = f.length + g.length := by
+  simp [join, rename]
+
+theorem join_occurrences {n m : Nat} (f : CNF n) (g : CNF m) :
+    literalOccurrences (join f g) = literalOccurrences f + literalOccurrences g := by
+  simp [join, rename, literalOccurrences, List.map_map, Function.comp_def]
+
+def pad {n : Nat} (f : CNF n) (k q : Nat) : CNF (n + k) := join f (threshold k q)
+
+theorem pad_count {n : Nat} (f : CNF n) (k q : Nat) (hq : q ≤ 2 ^ k) :
+    modelCount (pad f k q) = modelCount f * q := by
+  rw [pad, join_count, threshold_count k q hq]
+
+theorem pad_network {n : Nat} (f : CNF n) (k q : Nat) (hq : q ≤ 2 ^ k) :
+    fullCNFNetwork (pad f k q) = fullCNFNetwork f * (q : ℚ) := by
+  rw [fullCNFNetwork_eq_modelCount, fullCNFNetwork_eq_modelCount, pad_count f k q hq]
+  simp
+
+/-- Every source embeds in the same residue-zero family while preserving its
+answer. The source is retained directly, without computing its answer. -/
+theorem pad_preserves_nonzero {n : Nat} (f : CNF n) (k q : Nat)
+    (hq : 0 < q) (hk : q ≤ 2 ^ k) :
+    fullCNFNetwork (pad f k q) ≠ 0 ↔ fullCNFNetwork f ≠ 0 := by
+  rw [pad_network f k q hk]
+  have hq' : (q : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hq)
+  simp [hq']
+
+theorem pad_residue_zero {n : Nat} (f : CNF n) (k q : Nat) (hk : q ≤ 2 ^ k) :
+    modelCount (pad f k q) % q = 0 := by
+  rw [pad_count f k q hk]
+  simp
+
+theorem pad_clause_bound {n : Nat} (f : CNF n) (k q : Nat) :
+    (pad f k q).length ≤ f.length + k + 1 := by
+  rw [pad, join_length]
+  have := threshold_clause_bound k q
+  omega
+
+theorem pad_literal_bound {n : Nat} (f : CNF n) (k q : Nat) :
+    literalOccurrences (pad f k q) ≤ literalOccurrences f + k * (k + 1) := by
+  rw [pad, join_occurrences]
+  exact Nat.add_le_add_left (threshold_literal_bound k q) _
+
+/-- Canonical choice: the number of extra variables is the binary bit length
+of q, so the source-size overhead is explicit, not an external size promise. -/
+def binaryPad {n : Nat} (f : CNF n) (q : Nat) : CNF (n + q.size) :=
+  pad f q.size q
+
+theorem binaryPad_count {n : Nat} (f : CNF n) (q : Nat) :
+    modelCount (binaryPad f q) = modelCount f * q :=
+  pad_count f q.size q (Nat.le_of_lt (Nat.lt_size_self q))
+
+theorem binaryPad_correct {n : Nat} (f : CNF n) (q : Nat) (hq : 0 < q) :
+    (∃ a : Assignment (n + q.size), evalCNF a (binaryPad f q) = true) ↔
+      ∃ a : Assignment n, evalCNF a f = true := by
+  rw [← fullCNFNetwork_nonzero_iff, ← fullCNFNetwork_nonzero_iff]
+  exact pad_preserves_nonzero f q.size q hq (Nat.le_of_lt (Nat.lt_size_self q))
+
+theorem binaryPad_zero_residue {n : Nat} (f : CNF n) (q : Nat) :
+    modelCount (binaryPad f q) % q = 0 := by
+  rw [binaryPad_count]
+  simp
+
+theorem binaryPad_size {n : Nat} (f : CNF n) (q : Nat) :
+    (binaryPad f q).length ≤ f.length + q.size + 1 ∧
+    literalOccurrences (binaryPad f q) ≤ literalOccurrences f + q.size * (q.size + 1) :=
+  ⟨pad_clause_bound f q.size q, pad_literal_bound f q.size q⟩
+
+end ResolutionNext.ModularPadding
+end
+
+
+/- decision_push/lean/OpenGraphExamples.lean -/
+section
+set_option linter.unusedSectionVars false
+namespace OpenGraphExamples
+open AllocatedGraphNetwork SignedMatchingEscape
+
+private def cells : List Primitive := [.eq2]
+private def socket (i : Fin 2) : Socket (dictionaryFamily cells) 1 := ⟨0, i⟩
+private def base : AllocatedGraphNetwork.Program := ⟨cells, [], by decide⟩
+
+def openEquality : OpenGraphNetwork.Program :=
+  ⟨base, [socket 0, socket 1], by decide, by simp [base, localPorts]⟩
+
+/-- The explicitly allocated open graph retains the entire EQ2 boundary
+signature, not only its closed scalar partition. -/
+theorem openEquality_signature (x y : Bool) :
+    openEquality.signature ![x, y] = if x == y then 1 else 0 := by
+  change partition (graphWeight ([] : List (LocalWire (dictionaryFamily cells) 1)))
+    (OpenGraphNetwork.remaining (dictionaryFamily cells) 1
+      (fun v => decide (v ∈ (select [socket 0, socket 1] ![x, y]).map address))) = _
+  cases x <;> cases y <;>
+    norm_num [OpenGraphNetwork.Program.signature, OpenGraphNetwork.Program.deletion,
+      openEquality, base, cells, socket, OpenGraphNetwork.remaining,
+      AllocatedGraphNetwork.Program.weight, graphWeight, vertices, blocks, block,
+      dictionaryFamily, Primitive.gadget, baseWeight, allocatedWires, allocatedWire,
+      address, tag, select, SignedGraphGluing.applyWires, SignedGraphGluing.addEdge,
+      SignedClauseGadgets.edge, partition, List.erase, Nat.pair, Nat.unpair,
+      List.range_succ]
+
+/-- A deliberately invalid deletion pattern: both endpoints of an internal
+wire are declared externally deleted. This is excluded by Program.free. -/
+def badFamily (_ : Nat) : Gadget := ⟨2, fun _ _ => 0, fun _ _ => rfl⟩
+def badSocket (i : Fin 2) : Socket badFamily 1 := ⟨0, i⟩
+def badWires : List (LocalWire badFamily 1) := [⟨badSocket 0, badSocket 1, 1⟩]
+def badDeletion (_ : Nat) : Bool := true
+
+theorem deleted_wire_actual_partition :
+    partition (graphWeight badWires) (OpenGraphNetwork.remaining badFamily 1 badDeletion) = 1 := by
+  simp [OpenGraphNetwork.remaining, badDeletion, partition]
+
+theorem deleted_wire_naive_tensor : OpenGraphNetwork.openTensor badWires badDeletion = 2 := by
+  rw [OpenGraphNetwork.openTensor, sum_select]
+  norm_num [badWires, badSocket, badFamily, badDeletion, OpenGraphNetwork.openTerm,
+    localPorts, address, tag, partition, List.range_succ, List.sublists'_cons]
+
+end OpenGraphExamples
+end
+
+
+/- decision_push/lean/SourceProfileDistinction.lean -/
+section
+set_option linter.unusedSectionVars false
+/-! A source-derived breaker for dropping multiplicity under signed gluing.
+Two actual one-clause Boolean programs have open profiles (1,1) and (1,2).
+Their supports agree, and all nonnegative continuations preserve zero equally.
+An explicit four-vertex signed matching path distinguishes them.
+-/
+namespace ResolutionNext.SourceProfileDistinction
+
+open SignedTensorAssembly
+open SignedFactorNetwork
+open SignedCNFTensorNetwork
+open ResolutionNext.ContextualZero
+open ResolutionNext.SparseContinuation
+open scoped BigOperators
+
+def fixedHidden : Program 2 1 := ![.one ⟨1,true⟩]
+def disjunction : Program 2 1 := ![.two ⟨0,false⟩ ⟨1,false⟩]
+
+/-- x stays on the boundary; the hidden y and every internal physical port
+of the existing concrete-matching dictionary are contracted. -/
+noncomputable def profile (p : Program 2 1) (x : Bool) : ℚ :=
+  ∑ y : Bool, openProgram p (fun i => ((![x,y]) i, (![x,y]) i))
+
+theorem fixedHidden_profile (x : Bool) : profile fixedHidden x = 1 := by
+  simp only [profile, openProgram_paired, Fintype.sum_bool]
+  cases x <;> norm_num [programEval, fixedHidden, Cell.eval, evalLiteral,
+    literalValue, List.ofFn_succ]
+
+theorem disjunction_profile (x : Bool) : profile disjunction x = if x then 2 else 1 := by
+  simp only [profile, openProgram_paired, Fintype.sum_bool]
+  cases x <;> norm_num [programEval, disjunction, Cell.eval, evalLiteral,
+    literalValue, List.ofFn_succ]
+
+theorem source_profiles_same_support : SameSupport (profile fixedHidden) (profile disjunction) := by
+  intro x
+  cases x <;> norm_num [fixedHidden_profile, disjunction_profile]
+
+theorem source_profiles_nonnegative :
+    (∀ x, 0 ≤ profile fixedHidden x) ∧ (∀ x, 0 ≤ profile disjunction x) := by
+  constructor <;> intro x <;> cases x <;>
+    norm_num [fixedHidden_profile, disjunction_profile]
+
+/-- This is the lawful zero-only quotient when all permitted completions
+are nonnegative. It deliberately does not demand equality of model counts. -/
+theorem all_nonnegative_completions_agree :
+    NonnegativeZeroEquivalent (profile fixedHidden) (profile disjunction) :=
+  (nonnegative_zero_iff_support _ _ source_profiles_nonnegative.1
+    source_profiles_nonnegative.2).mpr source_profiles_same_support
+
+/-- A concrete matching continuation, on two physical ports. -/
+def signedCompletion (x : Bool) : ℚ := unarySignature 2 (-1) x x
+
+theorem actual_signed_completion_separates :
+    pairing (profile fixedHidden) signedCompletion = 1 ∧
+    pairing (profile disjunction) signedCompletion = 0 := by
+  norm_num [pairing, Fintype.sum_bool, fixedHidden_profile, disjunction_profile,
+    signedCompletion, unary_signature_exact]
+
+theorem source_profiles_not_projective :
+    ¬ ProjectivelyEqual (profile fixedHidden) (profile disjunction) := by
+  intro h
+  have hs := projective_preserves_signed_zero h signedCompletion
+  rw [actual_signed_completion_separates.1, actual_signed_completion_separates.2] at hs
+  norm_num at hs
+
+theorem source_profiles_not_signed_equivalent :
+    ¬ SignedZeroEquivalent (profile fixedHidden) (profile disjunction) := by
+  rw [signed_zero_iff_projective]
+  exact source_profiles_not_projective
+
+/-- Closed decision gives the same answer, while exact counts differ. -/
+theorem closed_source_counts :
+    (∑ x : Bool, profile fixedHidden x) = 2 ∧
+    (∑ x : Bool, profile disjunction x) = 3 := by
+  norm_num [Fintype.sum_bool, fixedHidden_profile, disjunction_profile]
+
+end ResolutionNext.SourceProfileDistinction
+end
+
+
+/- decision_push/lean/ZeroOnlyLinearInterface.lean -/
+section
+set_option linter.unusedSectionVars false
+/-! Restricting exact linear interface answers to zero/nonzero does not remove
+the dimension forced by an isolating continuation family. This is deliberately
+a linear-interface theorem, not a lower bound on arbitrary algorithms. -/
+namespace ResolutionNext.ZeroOnlyLinearInterface
+
+open scoped BigOperators
+
+universe u v w
+variable {K : Type u} [Field K]
+variable {A : Type v} [Fintype A] [DecidableEq A]
+variable {M : Type w} [AddCommGroup M] [Module K M]
+
+/-- A support diagonal can be normalized without changing the represented
+states, proving independence even if nonzero response magnitudes vary. -/
+theorem independent_of_zero_only_readout (encode : A → M) (read : A → M →ₗ[K] K)
+    (hread : ∀ a b, read b (encode a) = 0 ↔ a ≠ b) :
+    LinearIndependent K encode := by
+  classical
+  let normalized (b : A) : M →ₗ[K] K := (read b (encode b))⁻¹ • read b
+  apply ZeroPush.EqualityResidual.independent_of_delta_readout encode normalized
+  intro a b
+  by_cases hab : a = b
+  · subst b
+    have hn : read a (encode a) ≠ 0 := by
+      intro hz
+      exact ((hread a a).mp hz) rfl
+    simp [normalized, hn]
+  · have hz : read b (encode a) = 0 := (hread a b).mpr hab
+    simp [normalized, hab, hz]
+
+theorem dimension_of_zero_only_readout [Module.Finite K M]
+    (encode : A → M) (read : A → M →ₗ[K] K)
+    (hread : ∀ a b, read b (encode a) = 0 ↔ a ≠ b) :
+    Fintype.card A ≤ Module.finrank K M :=
+  (independent_of_zero_only_readout encode read hread).fintype_card_le_finrank
+
+/-- The repository's actual equality source has 2^n isolated residuals. Even
+zero-only linear replies to every fixed suffix require dimension at least 2^n.
+The same source still has the previously proved n-factor nonlinear description. -/
+theorem equality_zero_only_dimension [Module.Finite K M] (n : Nat)
+    (encode : ZeroPush.EqualityResidual.Bits n → M)
+    (read : ZeroPush.EqualityResidual.Bits n → M →ₗ[K] K)
+    (hread : ∀ s t, read t (encode s) ≠ 0 ↔
+      ZeroPush.EqualityResidual.Satisfies n (s,t)) :
+    2^n ≤ Module.finrank K M := by
+  have hzero : ∀ s t, read t (encode s) = 0 ↔ s ≠ t := by
+    intro s t
+    have h := hread s t
+    rw [ZeroPush.EqualityResidual.satisfies_iff_equal] at h
+    simpa only [not_not] using not_congr h
+  have hd := dimension_of_zero_only_readout encode read hzero
+  simpa [ZeroPush.EqualityResidual.Bits, Fintype.card_fun] using hd
+
+end ResolutionNext.ZeroOnlyLinearInterface
+end
+
+
+/- decision_push/lean/MatchingModularArithmetic.lean -/
+section
+set_option linter.unusedSectionVars false
+/-!
+Exact coefficient-ring transfer for the actual matching recurrence. Integer
+clearing and modular evaluation do not shorten the recurrence or establish
+polynomial time. The final theorem retains a proved graph-to-count equality
+and invertibility of the common denominator modulo the selected modulus.
+-/
+namespace ResolutionNext.MatchingModularArithmetic
+
+variable {R S : Type*} [CommSemiring R] [CommSemiring S]
+
+def partitionR (weight : Nat → Nat → R) (vertices : List Nat) : R :=
+  match vertices with
+  | [] => 1
+  | a :: rest =>
+      (rest.map fun b => weight a b * partitionR weight (rest.erase b)).sum
+termination_by vertices.length
+decreasing_by exact Nat.lt_succ_of_le List.length_erase_le
+
+/-- Every coefficient-ring homomorphism commutes with the full recurrence. -/
+theorem map_partition (φ : R →+* S) (w : Nat → Nat → R) (V : List Nat) :
+    φ (partitionR w V) = partitionR (fun a b => φ (w a b)) V := by
+  induction V using WellFounded.induction (measure List.length).wf with
+  | h V ih =>
+    cases V with
+    | nil => simp [partitionR]
+    | cons a rest =>
+      simp only [partitionR, map_list_sum, List.map_map, Function.comp_def, map_mul]
+      congr 1
+      apply List.map_congr_left
+      intro b hb
+      rw [ih (rest.erase b) (Nat.lt_succ_of_le List.length_erase_le)]
+
+/-- The generic recurrence agrees with the existing rational partition;
+this bridge is proved, rather than replacing the previous definition. -/
+theorem rational_partition_agrees (w : Nat → Nat → ℚ) (V : List Nat) :
+    partitionR w V = SignedMatchingEscape.partition w V := by
+  induction V using WellFounded.induction (measure List.length).wf with
+  | h V ih =>
+    cases V with
+    | nil => simp [partitionR, SignedMatchingEscape.partition]
+    | cons a rest =>
+      rw [partitionR, SignedMatchingEscape.partition]
+      congr 1
+      apply List.map_congr_left
+      intro b hb
+      rw [ih (rest.erase b) (Nat.lt_succ_of_le List.length_erase_le)]
+
+/-- Scaling every edge multiplies every full matching by one scale factor
+per pair. Odd vertex lists automatically have zero partition; no even-length
+or nonzero-scale assumption is needed for this identity. -/
+theorem partition_scale (c : R) (w : Nat → Nat → R) (V : List Nat) :
+    partitionR (fun a b => c * w a b) V =
+      c ^ (V.length / 2) * partitionR w V := by
+  induction V using WellFounded.induction (measure List.length).wf with
+  | h V ih =>
+    cases V with
+    | nil => simp [partitionR]
+    | cons a rest =>
+      rw [partitionR, partitionR]
+      calc
+        _ = (rest.map fun b => c ^ ((a :: rest).length / 2) *
+            (w a b * partitionR w (rest.erase b))).sum := by
+          congr 1
+          apply List.map_congr_left
+          intro b hb
+          rw [ih (rest.erase b) (Nat.lt_succ_of_le List.length_erase_le)]
+          have hl := List.length_erase_add_one hb
+          have he : (a :: rest).length / 2 = (rest.erase b).length / 2 + 1 := by
+            simp only [List.length_cons]
+            omega
+          rw [he, pow_succ]
+          ring
+        _ = _ := List.sum_map_mul_left _ _ _
+
+/-- A supplied common denominator is cleared uniformly, including signs. -/
+theorem integer_clear (d : Nat) (W : Nat → Nat → ℤ) (w : Nat → Nat → ℚ)
+    (hclear : ∀ a b, (W a b : ℚ) = (d : ℚ) * w a b) (V : List Nat) :
+    ((partitionR W V : ℤ) : ℚ) = (d : ℚ) ^ (V.length / 2) *
+      SignedMatchingEscape.partition w V := by
+  have hm := map_partition (Int.castRingHom ℚ) W V
+  change ((partitionR W V : ℤ) : ℚ) = partitionR (fun a b => (W a b : ℚ)) V at hm
+  rw [hm]
+  simp only [hclear]
+  rw [partition_scale, rational_partition_agrees]
+
+/-- Reducing integer edge weights before evaluation is exactly reducing the
+integer matching partition afterwards. -/
+theorem integer_modular_evaluation (M : Nat) (W : Nat → Nat → ℤ) (V : List Nat) :
+    partitionR (fun a b => (W a b : ZMod M)) V = ((partitionR W V : ℤ) : ZMod M) := by
+  exact (map_partition (Int.castRingHom (ZMod M)) W V).symm
+
+/-- If the rational graph partition is the natural count N, the integer
+partition is exactly the stated scaled integer, with no rounding. -/
+theorem cleared_partition_eq_count (d : Nat) (W : Nat → Nat → ℤ)
+    (w : Nat → Nat → ℚ) (hclear : ∀ a b, (W a b : ℚ) = (d : ℚ) * w a b)
+    (V : List Nat) (N : Nat) (hcount : SignedMatchingEscape.partition w V = (N : ℚ)) :
+    partitionR W V = (d : ℤ) ^ (V.length / 2) * (N : ℤ) := by
+  have h := integer_clear d W w hclear V
+  rw [hcount] at h
+  exact_mod_cast h
+
+/-- The common-denominator factor cannot create a modular zero if it is a
+unit. The modulus may be composite; no prime-field hypothesis is hidden. -/
+theorem modular_zero_iff_count_dvd (d M : Nat) (hcoprime : d.Coprime M)
+    (W : Nat → Nat → ℤ) (w : Nat → Nat → ℚ)
+    (hclear : ∀ a b, (W a b : ℚ) = (d : ℚ) * w a b)
+    (V : List Nat) (N : Nat) (hcount : SignedMatchingEscape.partition w V = (N : ℚ)) :
+    partitionR (fun a b => (W a b : ZMod M)) V = 0 ↔ M ∣ N := by
+  rw [integer_modular_evaluation, cleared_partition_eq_count d W w hclear V N hcount]
+  have hu : IsUnit ((d : ZMod M) ^ (V.length / 2)) :=
+    ((ZMod.isUnit_iff_coprime d M).mpr hcoprime).pow _
+  simp only [Int.cast_mul, Int.cast_pow, Int.cast_natCast]
+  rw [hu.mul_right_eq_zero, ZMod.natCast_eq_zero_iff]
+
+/-- With a modulus exceeding the count, modular graph evaluation preserves
+exact zero. Evaluation complexity is not asserted. -/
+theorem modular_zero_iff_count_zero (d M : Nat) (hcoprime : d.Coprime M)
+    (W : Nat → Nat → ℤ) (w : Nat → Nat → ℚ)
+    (hclear : ∀ a b, (W a b : ℚ) = (d : ℚ) * w a b)
+    (V : List Nat) (N : Nat) (hcount : SignedMatchingEscape.partition w V = (N : ℚ))
+    (hbound : N < M) :
+    partitionR (fun a b => (W a b : ZMod M)) V = 0 ↔ N = 0 := by
+  rw [modular_zero_iff_count_dvd d M hcoprime W w hclear V N hcount]
+  exact Nat.dvd_iff_mod_eq_zero.trans (by rw [Nat.mod_eq_of_lt hbound])
+
+/-- A constructive common-denominator condition, stable under wire addition. -/
+def Integral12 (q : ℚ) : Prop := ∃ z : ℤ, (z : ℚ) = 12 * q
+
+def scaledInteger (q : ℚ) : ℤ := (12 * q).num
+
+theorem scaledInteger_correct (q : ℚ) (h : Integral12 q) :
+    (scaledInteger q : ℚ) = 12 * q := by
+  obtain ⟨z, hz⟩ := h
+  unfold scaledInteger
+  rw [← hz]
+  simp
+
+theorem integral12_integer (z : ℤ) : Integral12 (z : ℚ) := by
+  refine ⟨12*z, ?_⟩
+  push_cast
+  rfl
+
+theorem integral12_add (a b : ℚ) (ha : Integral12 a) (hb : Integral12 b) :
+    Integral12 (a+b) := by
+  obtain ⟨u, hu⟩ := ha
+  obtain ⟨v, hv⟩ := hb
+  refine ⟨u+v, ?_⟩
+  push_cast
+  rw [hu, hv]
+  ring
+
+theorem integral12_edge (u v : Nat) (q : ℚ) (hq : Integral12 q) (a b : Nat) :
+    Integral12 (SignedClauseGadgets.edge u v q a b) := by
+  unfold SignedClauseGadgets.edge
+  split
+  · exact hq
+  · exact integral12_integer 0
+
+theorem normalized_eq4_integral12 (a b : Nat) :
+    Integral12 (SignedMatchingEscape.normalizedWeight a b) := by
+  have h : (scaledInteger (SignedMatchingEscape.normalizedWeight a b) : ℚ) =
+      12 * SignedMatchingEscape.normalizedWeight a b := by
+    unfold SignedMatchingEscape.normalizedWeight SignedMatchingEscape.weight
+    split_ifs <;> norm_num [scaledInteger]
+  exact ⟨_, h⟩
+
+theorem or2_integral12 (a b : Nat) : Integral12 (SignedClauseGadgets.or2Weight a b) := by
+  unfold SignedClauseGadgets.or2Weight
+  repeat' first | apply integral12_add | apply integral12_edge
+  all_goals first | exact integral12_integer 1 | exact integral12_integer (-1)
+
+theorem or3_integral12 (a b : Nat) : Integral12 (SignedClauseGadgets.or3Weight a b) := by
+  unfold SignedClauseGadgets.or3Weight
+  repeat' first | apply integral12_add | apply integral12_edge
+  all_goals first | exact integral12_integer 1 | exact integral12_integer (-1)
+
+/-- The actual compiled rational dictionary can be evaluated after integer
+clearing and modular reduction, with a composite modulus coprime to 12.
+The graph-to-count equality and count bound remain explicit hypotheses. -/
+theorem dictionary_modular_zero_iff (M : Nat) (hcoprime : Nat.Coprime 12 M)
+    (w : Nat → Nat → ℚ) (hw : ∀ a b, Integral12 (w a b))
+    (V : List Nat) (N : Nat) (hcount : SignedMatchingEscape.partition w V = (N : ℚ))
+    (hbound : N < M) :
+    partitionR (fun a b => (scaledInteger (w a b) : ZMod M)) V = 0 ↔ N = 0 := by
+  exact modular_zero_iff_count_zero 12 M hcoprime (fun a b => scaledInteger (w a b))
+    w (fun a b => scaledInteger_correct (w a b) (hw a b)) V N hcount hbound
+
+/-- Dropping invertibility is invalid even for a single matching edge:
+clearing a rational weight 1 by 12 gives a zero edge modulo 12. -/
+theorem noncoprime_clearing_alias :
+    partitionR (fun _ _ => (12 : ZMod 12)) [0,1] = 0 ∧
+    SignedMatchingEscape.partition (fun _ _ => (1 : ℚ)) [0,1] = 1 := by
+  norm_num [partitionR, SignedMatchingEscape.partition, List.erase]
+  decide
+
+end ResolutionNext.MatchingModularArithmetic
+end
+
+
+/- decision_push/lean/MatchingWordReadout.lean -/
+section
+set_option linter.unusedSectionVars false
+/-! Actual graph arithmetic at the explicit linear-bit word modulus. This
+bridge requires the graph-to-wordNetwork correspondence; it does not assume
+that a yet-unconstructed universal graph allocator has that property. -/
+namespace ResolutionNext.MatchingWordReadout
+
+open ResolutionNext.MatchingModularArithmetic
+open ResolutionNext.ModularReadout
+
+/-- Exact modular graph readout for any graph already proved to represent
+the source word. The modulus need not be prime, and all denominators are explicit. -/
+theorem graph_residue_nonzero_iff_CNFSAT (source : PvsNP.BinaryWord)
+    (w : Nat → Nat → ℚ) (V : List Nat)
+    (hweights : ∀ a b, Integral12 (w a b))
+    (hrepresentation : SignedMatchingEscape.partition w V = SignedSourceAdapter.wordNetwork source) :
+    partitionR (fun a b => (scaledInteger (w a b) : ZMod (readModulus source.length))) V ≠ 0 ↔
+      source ∈ PvsNP.CNFSAT := by
+  have hcount : SignedMatchingEscape.partition w V = (wordCount source : ℚ) :=
+    hrepresentation.trans (wordNetwork_eq_count source)
+  have hbound : wordCount source < readModulus source.length :=
+    lt_of_le_of_lt (wordCount_bound source) (readModulus_large source.length)
+  have hzero := dictionary_modular_zero_iff (readModulus source.length)
+    (readModulus_coprime source.length) w hweights V (wordCount source) hcount hbound
+  have hn : wordCount source ≠ 0 ↔ source ∈ PvsNP.CNFSAT := by
+    simpa only [count_mod_readModulus] using word_residue_nonzero_iff_CNFSAT source
+  exact (not_congr hzero).trans hn
+
+end ResolutionNext.MatchingWordReadout
+end
+
+
+/- decision_push/lean/AllocatedModularReadout.lean -/
+section
+set_option linter.unusedSectionVars false
+/-! Canonical denominator discharge for actual allocated unit-wire programs.
+The source-to-program tensor correspondence and efficient residue evaluation
+remain separate; graph correctness and all denominator premises are proved
+from the actual program's finite dictionary and wire conditions. -/
+namespace ResolutionNext.AllocatedModularReadout
+
+open AllocatedGraphNetwork
+open SignedGraphGluing SignedClauseGadgets
+open ResolutionNext.MatchingModularArithmetic
+open ResolutionNext.ModularReadout
+
+/-- The dictionary has denominator dividing twelve at all Nat addresses,
+including addresses outside its declared local vertex list. -/
+theorem primitive_integral12 (g : Primitive) (a b : Nat) :
+    Integral12 (g.gadget.weight a b) := by
+  cases g with
+  | zero => exact integral12_integer 0
+  | eq2 => exact integral12_edge 0 1 1 (integral12_integer 1) a b
+  | neq2 =>
+      exact integral12_add _ _ (integral12_edge 0 2 1 (integral12_integer 1) a b)
+        (integral12_edge 1 2 1 (integral12_integer 1) a b)
+  | eq4 => exact normalized_eq4_integral12 a b
+  | or1 => exact integral12_integer 0
+  | or2 => exact or2_integral12 a b
+  | or3 => exact or3_integral12 a b
+
+theorem baseWeight_integral12 (C : Nat → Gadget)
+    (hC : ∀ i a b, Integral12 ((C i).weight a b)) (a b : Nat) :
+    Integral12 (baseWeight C a b) := by
+  unfold baseWeight
+  split
+  · exact hC _ _ _
+  · exact integral12_integer 0
+
+theorem applyWires_integral12 (w : Nat → Nat → ℚ) (W : List Wire)
+    (hw : ∀ a b, Integral12 (w a b))
+    (hW : ∀ e ∈ W, Integral12 e.coefficient) (a b : Nat) :
+    Integral12 (applyWires w W a b) := by
+  induction W with
+  | nil => exact hw a b
+  | cons e W ih =>
+      change Integral12 (applyWires w W a b +
+        if (a = e.left ∧ b = e.right) ∨ (a = e.right ∧ b = e.left) then e.coefficient else 0)
+      apply integral12_add
+      · exact ih (fun e' he' => hW e' (by simp [he']))
+      · split
+        · exact hW e (by simp)
+        · exact integral12_integer 0
+
+/-- A unit-wire program automatically satisfies every local coefficient
+hypothesis needed for modular graph evaluation. No source semantics is used. -/
+theorem program_unit_integral12 (p : Program) (hunit : p.UnitWires) (a b : Nat) :
+    Integral12 (p.weight a b) := by
+  apply applyWires_integral12
+  · intro u v
+    apply baseWeight_integral12
+    intro i x y
+    exact primitive_integral12 _ x y
+  · intro e he
+    obtain ⟨e', he', rfl⟩ := List.mem_map.mp he
+    change Integral12 e'.coefficient
+    rw [hunit e' he']
+    exact integral12_integer 1
+
+/-- Exact modular readout of an actual allocated program representing a source
+word. The only semantic correspondence premise is the explicitly stated
+source-to-program equality. Allocation and denominator clearing are derived. -/
+theorem program_residue_nonzero_iff_CNFSAT (source : PvsNP.BinaryWord)
+    (p : Program) (hunit : p.UnitWires)
+    (hsource : p.tensor = SignedSourceAdapter.wordNetwork source) :
+    partitionR (fun a b => (scaledInteger (p.weight a b) : ZMod (readModulus source.length)))
+      p.vertexList ≠ 0 ↔ source ∈ PvsNP.CNFSAT := by
+  apply MatchingWordReadout.graph_residue_nonzero_iff_CNFSAT
+  · exact program_unit_integral12 p hunit
+  · exact p.compile_correct.trans hsource
+
+end ResolutionNext.AllocatedModularReadout
 end

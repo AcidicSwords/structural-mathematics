@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "initial_assembled_source_sha256": "ed985db01ebd70f3190a3bccbbbe27301fc37b2d7ab1669c5b37c6d491a72bcf",
+  "failure_kind": "Warnings treated as errors: inherited unusedSectionVars style linter",
+  "affected_endpoints": [
+    "ResolutionNext.ContextualZero.projective_preserves_signed_zero",
+    "ResolutionNext.ContextualZero.nonnegative_pairing_zero_iff",
+    "ResolutionNext.SparseContinuation.paired_injective",
+    "ResolutionNext.SparseContinuation.selectorReceiver_paired",
+    "ResolutionNext.ZeroOnlyLinearInterface.independent_of_zero_only_readout"
+  ],
+  "repair": "Set linter.unusedSectionVars false only inside each newly assembled module section, matching standalone elaboration. No proof body, theorem proposition, or hypothesis was removed.",
+  "separate_comment_correction": "MatchingWordReadout says the chosen modulus need not be prime; no compositeness claim.",
+  "verification": "The repaired complete source, all endpoint axioms and all semantic false controls were freshly replayed successfully. The initial failure was the inherited style linter only.",
+  "final_source_sha256": "532e386e66af5157b7b378ee0b3b5bc625c7c15aadebd439c66da31c2fba8ea6"
+}

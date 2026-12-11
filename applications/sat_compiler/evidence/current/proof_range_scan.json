@@ -1,0 +1,2117 @@
+{
+  "status": "PASS_CURRENT_SOURCES",
+  "scope": "Inspection of the indexer first-blank-line extraction; not a Lean parser or kernel check. Complete range inventory retained for statement inspection.",
+  "suspects": [],
+  "modules": {
+    "ExactCountSpectrum": {
+      "path": "root/ExactCountSpectrum.lean",
+      "sha256": "cb2e83060e0ec8a989bfc20e30802aa781bb99fff6d443abef37d5dd9416a6db",
+      "theorem_count": 15,
+      "ranges": [
+        {
+          "name": "shift_eval",
+          "proof_range": [
+            38,
+            44
+          ],
+          "next_nonblank_line": 46,
+          "next_nonblank_text": "theorem pinFalse_eval {n : Nat} (f : CNF n) (b : Bool) (a : Assignment n) :",
+          "next_code_line": 46,
+          "next_code_text": "theorem pinFalse_eval {n : Nat} (f : CNF n) (b : Bool) (a : Assignment n) :"
+        },
+        {
+          "name": "pinFalse_eval",
+          "proof_range": [
+            46,
+            51
+          ],
+          "next_nonblank_line": 53,
+          "next_nonblank_text": "theorem guardTrue_eval {n : Nat} (f : CNF n) (b : Bool) (a : Assignment n) :",
+          "next_code_line": 53,
+          "next_code_text": "theorem guardTrue_eval {n : Nat} (f : CNF n) (b : Bool) (a : Assignment n) :"
+        },
+        {
+          "name": "guardTrue_eval",
+          "proof_range": [
+            53,
+            64
+          ],
+          "next_nonblank_line": 66,
+          "next_nonblank_text": "def headTailEquiv (n : Nat) : (Bool \u00d7 Assignment n) \u2243 Assignment (n + 1) where",
+          "next_code_line": 66,
+          "next_code_text": "def headTailEquiv (n : Nat) : (Bool \u00d7 Assignment n) \u2243 Assignment (n + 1) where"
+        },
+        {
+          "name": "modelCount_sum",
+          "proof_range": [
+            72,
+            74
+          ],
+          "next_nonblank_line": 76,
+          "next_nonblank_text": "theorem modelCount_head {n : Nat} (f : CNF (n + 1)) :",
+          "next_code_line": 76,
+          "next_code_text": "theorem modelCount_head {n : Nat} (f : CNF (n + 1)) :"
+        },
+        {
+          "name": "modelCount_head",
+          "proof_range": [
+            76,
+            83
+          ],
+          "next_nonblank_line": 85,
+          "next_nonblank_text": "theorem pinFalse_count {n : Nat} (f : CNF n) :",
+          "next_code_line": 85,
+          "next_code_text": "theorem pinFalse_count {n : Nat} (f : CNF n) :"
+        },
+        {
+          "name": "pinFalse_count",
+          "proof_range": [
+            85,
+            88
+          ],
+          "next_nonblank_line": 90,
+          "next_nonblank_text": "theorem guardTrue_count {n : Nat} (f : CNF n) :",
+          "next_code_line": 90,
+          "next_code_text": "theorem guardTrue_count {n : Nat} (f : CNF n) :"
+        },
+        {
+          "name": "guardTrue_count",
+          "proof_range": [
+            90,
+            93
+          ],
+          "next_nonblank_line": 95,
+          "next_nonblank_text": "/-- Every integer between zero and 2^n is a model count of the explicit CNF. -/",
+          "next_code_line": 96,
+          "next_code_text": "theorem threshold_count (n m : Nat) (hm : m \u2264 2 ^ n) :"
+        },
+        {
+          "name": "threshold_count",
+          "proof_range": [
+            96,
+            110
+          ],
+          "next_nonblank_line": 112,
+          "next_nonblank_text": "theorem shift_length {n : Nat} (f : CNF n) : (shift f).length = f.length := by",
+          "next_code_line": 112,
+          "next_code_text": "theorem shift_length {n : Nat} (f : CNF n) : (shift f).length = f.length := by"
+        },
+        {
+          "name": "shift_length",
+          "proof_range": [
+            112,
+            113
+          ],
+          "next_nonblank_line": 115,
+          "next_nonblank_text": "theorem shift_occurrences {n : Nat} (f : CNF n) :",
+          "next_code_line": 115,
+          "next_code_text": "theorem shift_occurrences {n : Nat} (f : CNF n) :"
+        },
+        {
+          "name": "shift_occurrences",
+          "proof_range": [
+            115,
+            117
+          ],
+          "next_nonblank_line": 119,
+          "next_nonblank_text": "theorem guardTrue_occurrences {n : Nat} (f : CNF n) :",
+          "next_code_line": 119,
+          "next_code_text": "theorem guardTrue_occurrences {n : Nat} (f : CNF n) :"
+        },
+        {
+          "name": "guardTrue_occurrences",
+          "proof_range": [
+            119,
+            128
+          ],
+          "next_nonblank_line": 130,
+          "next_nonblank_text": "theorem threshold_clause_bound (n m : Nat) : (threshold n m).length \u2264 n + 1 := by",
+          "next_code_line": 130,
+          "next_code_text": "theorem threshold_clause_bound (n m : Nat) : (threshold n m).length \u2264 n + 1 := by"
+        },
+        {
+          "name": "threshold_clause_bound",
+          "proof_range": [
+            130,
+            137
+          ],
+          "next_nonblank_line": 139,
+          "next_nonblank_text": "theorem threshold_literal_bound (n m : Nat) :",
+          "next_code_line": 139,
+          "next_code_text": "theorem threshold_literal_bound (n m : Nat) :"
+        },
+        {
+          "name": "threshold_literal_bound",
+          "proof_range": [
+            139,
+            154
+          ],
+          "next_nonblank_line": 156,
+          "next_nonblank_text": "theorem threshold_network (n m : Nat) (hm : m \u2264 2 ^ n) :",
+          "next_code_line": 156,
+          "next_code_text": "theorem threshold_network (n m : Nat) (hm : m \u2264 2 ^ n) :"
+        },
+        {
+          "name": "threshold_network",
+          "proof_range": [
+            156,
+            158
+          ],
+          "next_nonblank_line": 160,
+          "next_nonblank_text": "/-- A fixed modular zero test misses a positive translated instance.",
+          "next_code_line": 162,
+          "next_code_text": "theorem fixed_modulus_counterexample (n q : Nat) (hq : 0 < q) (hn : q \u2264 2 ^ n) :"
+        },
+        {
+          "name": "fixed_modulus_counterexample",
+          "proof_range": [
+            162,
+            170
+          ],
+          "next_nonblank_line": 172,
+          "next_nonblank_text": "end ResolutionNext.ExactCountSpectrum",
+          "next_code_line": 172,
+          "next_code_text": "end ResolutionNext.ExactCountSpectrum"
+        }
+      ]
+    },
+    "ModularReadout": {
+      "path": "root/ModularReadout.lean",
+      "sha256": "09d09425ae7d77c776aa64daff3a919d0f49d982c1e03d7990659bb9974e654e",
+      "theorem_count": 11,
+      "ranges": [
+        {
+          "name": "modelCount_bound",
+          "proof_range": [
+            26,
+            30
+          ],
+          "next_nonblank_line": 32,
+          "next_nonblank_text": "theorem finiteModelCount_bound {n : Nat} (f : PvsNP.CNF.Formula (Fin n)) :",
+          "next_code_line": 32,
+          "next_code_text": "theorem finiteModelCount_bound {n : Nat} (f : PvsNP.CNF.Formula (Fin n)) :"
+        },
+        {
+          "name": "finiteModelCount_bound",
+          "proof_range": [
+            32,
+            35
+          ],
+          "next_nonblank_line": 37,
+          "next_nonblank_text": "noncomputable def wordCount (w : PvsNP.BinaryWord) : Nat :=",
+          "next_code_line": 37,
+          "next_code_text": "noncomputable def wordCount (w : PvsNP.BinaryWord) : Nat :="
+        },
+        {
+          "name": "wordNetwork_eq_count",
+          "proof_range": [
+            42,
+            46
+          ],
+          "next_nonblank_line": 48,
+          "next_nonblank_text": "theorem wordCount_bound (w : PvsNP.BinaryWord) : wordCount w \u2264 2 ^ (w.length + 1) := by",
+          "next_code_line": 48,
+          "next_code_text": "theorem wordCount_bound (w : PvsNP.BinaryWord) : wordCount w \u2264 2 ^ (w.length + 1) := by"
+        },
+        {
+          "name": "wordCount_bound",
+          "proof_range": [
+            48,
+            54
+          ],
+          "next_nonblank_line": 56,
+          "next_nonblank_text": "/-- The modulus is given explicitly; no prime search is assumed. -/",
+          "next_code_line": 57,
+          "next_code_text": "def readModulus (N : Nat) : Nat := 12 * 2 ^ (N + 1) + 1"
+        },
+        {
+          "name": "readModulus_large",
+          "proof_range": [
+            59,
+            61
+          ],
+          "next_nonblank_line": 63,
+          "next_nonblank_text": "theorem readModulus_coprime (N : Nat) : Nat.Coprime 12 (readModulus N) := by",
+          "next_code_line": 63,
+          "next_code_text": "theorem readModulus_coprime (N : Nat) : Nat.Coprime 12 (readModulus N) := by"
+        },
+        {
+          "name": "readModulus_coprime",
+          "proof_range": [
+            63,
+            66
+          ],
+          "next_nonblank_line": 68,
+          "next_nonblank_text": "/-- The numeric modulus is exponential, but its binary description is linear. -/",
+          "next_code_line": 69,
+          "next_code_text": "theorem readModulus_bits (N : Nat) : (readModulus N).size \u2264 N + 5 := by"
+        },
+        {
+          "name": "readModulus_bits",
+          "proof_range": [
+            69,
+            76
+          ],
+          "next_nonblank_line": 78,
+          "next_nonblank_text": "theorem count_mod_readModulus (w : PvsNP.BinaryWord) :",
+          "next_code_line": 78,
+          "next_code_text": "theorem count_mod_readModulus (w : PvsNP.BinaryWord) :"
+        },
+        {
+          "name": "count_mod_readModulus",
+          "proof_range": [
+            78,
+            80
+          ],
+          "next_nonblank_line": 82,
+          "next_nonblank_text": "/-- An exact residue at this source-dependent modulus suffices for SAT.",
+          "next_code_line": 84,
+          "next_code_text": "theorem word_residue_nonzero_iff_CNFSAT (w : PvsNP.BinaryWord) :"
+        },
+        {
+          "name": "word_residue_nonzero_iff_CNFSAT",
+          "proof_range": [
+            84,
+            89
+          ],
+          "next_nonblank_line": 91,
+          "next_nonblank_text": "theorem word_residue_zero_iff_unsat (w : PvsNP.BinaryWord) :",
+          "next_code_line": 91,
+          "next_code_text": "theorem word_residue_zero_iff_unsat (w : PvsNP.BinaryWord) :"
+        },
+        {
+          "name": "word_residue_zero_iff_unsat",
+          "proof_range": [
+            91,
+            93
+          ],
+          "next_nonblank_line": 95,
+          "next_nonblank_text": "/-- Every fixed finite family of positive moduli is simultaneously fooled",
+          "next_code_line": 97,
+          "next_code_text": "theorem fixed_moduli_counterexample (S : Finset Nat) (hS : \u2200 q \u2208 S, 0 < q)"
+        },
+        {
+          "name": "fixed_moduli_counterexample",
+          "proof_range": [
+            97,
+            110
+          ],
+          "next_nonblank_line": 112,
+          "next_nonblank_text": "end ResolutionNext.ModularReadout",
+          "next_code_line": 112,
+          "next_code_text": "end ResolutionNext.ModularReadout"
+        }
+      ]
+    },
+    "ModularPadding": {
+      "path": "root/ModularPadding.lean",
+      "sha256": "5b3bda3c58c5e2651231e7df05f3031bf797c9cee575ffac192e6de670d5a87f",
+      "theorem_count": 15,
+      "ranges": [
+        {
+          "name": "rename_eval",
+          "proof_range": [
+            26,
+            32
+          ],
+          "next_nonblank_line": 34,
+          "next_nonblank_text": "def join {n m : Nat} (f : CNF n) (g : CNF m) : CNF (n + m) :=",
+          "next_code_line": 34,
+          "next_code_text": "def join {n m : Nat} (f : CNF n) (g : CNF m) : CNF (n + m) :="
+        },
+        {
+          "name": "join_eval",
+          "proof_range": [
+            37,
+            46
+          ],
+          "next_nonblank_line": 48,
+          "next_nonblank_text": "def splitEquiv (n m : Nat) : (Assignment n \u00d7 Assignment m) \u2243 Assignment (n + m) where",
+          "next_code_line": 48,
+          "next_code_text": "def splitEquiv (n m : Nat) : (Assignment n \u00d7 Assignment m) \u2243 Assignment (n + m) where"
+        },
+        {
+          "name": "join_count",
+          "proof_range": [
+            56,
+            66
+          ],
+          "next_nonblank_line": 68,
+          "next_nonblank_text": "theorem join_length {n m : Nat} (f : CNF n) (g : CNF m) :",
+          "next_code_line": 68,
+          "next_code_text": "theorem join_length {n m : Nat} (f : CNF n) (g : CNF m) :"
+        },
+        {
+          "name": "join_length",
+          "proof_range": [
+            68,
+            70
+          ],
+          "next_nonblank_line": 72,
+          "next_nonblank_text": "theorem join_occurrences {n m : Nat} (f : CNF n) (g : CNF m) :",
+          "next_code_line": 72,
+          "next_code_text": "theorem join_occurrences {n m : Nat} (f : CNF n) (g : CNF m) :"
+        },
+        {
+          "name": "join_occurrences",
+          "proof_range": [
+            72,
+            74
+          ],
+          "next_nonblank_line": 76,
+          "next_nonblank_text": "def pad {n : Nat} (f : CNF n) (k q : Nat) : CNF (n + k) := join f (threshold k q)",
+          "next_code_line": 76,
+          "next_code_text": "def pad {n : Nat} (f : CNF n) (k q : Nat) : CNF (n + k) := join f (threshold k q)"
+        },
+        {
+          "name": "pad_count",
+          "proof_range": [
+            78,
+            80
+          ],
+          "next_nonblank_line": 82,
+          "next_nonblank_text": "theorem pad_network {n : Nat} (f : CNF n) (k q : Nat) (hq : q \u2264 2 ^ k) :",
+          "next_code_line": 82,
+          "next_code_text": "theorem pad_network {n : Nat} (f : CNF n) (k q : Nat) (hq : q \u2264 2 ^ k) :"
+        },
+        {
+          "name": "pad_network",
+          "proof_range": [
+            82,
+            85
+          ],
+          "next_nonblank_line": 87,
+          "next_nonblank_text": "/-- Every source embeds in the same residue-zero family while preserving its",
+          "next_code_line": 89,
+          "next_code_text": "theorem pad_preserves_nonzero {n : Nat} (f : CNF n) (k q : Nat)"
+        },
+        {
+          "name": "pad_preserves_nonzero",
+          "proof_range": [
+            89,
+            94
+          ],
+          "next_nonblank_line": 96,
+          "next_nonblank_text": "theorem pad_residue_zero {n : Nat} (f : CNF n) (k q : Nat) (hk : q \u2264 2 ^ k) :",
+          "next_code_line": 96,
+          "next_code_text": "theorem pad_residue_zero {n : Nat} (f : CNF n) (k q : Nat) (hk : q \u2264 2 ^ k) :"
+        },
+        {
+          "name": "pad_residue_zero",
+          "proof_range": [
+            96,
+            99
+          ],
+          "next_nonblank_line": 101,
+          "next_nonblank_text": "theorem pad_clause_bound {n : Nat} (f : CNF n) (k q : Nat) :",
+          "next_code_line": 101,
+          "next_code_text": "theorem pad_clause_bound {n : Nat} (f : CNF n) (k q : Nat) :"
+        },
+        {
+          "name": "pad_clause_bound",
+          "proof_range": [
+            101,
+            105
+          ],
+          "next_nonblank_line": 107,
+          "next_nonblank_text": "theorem pad_literal_bound {n : Nat} (f : CNF n) (k q : Nat) :",
+          "next_code_line": 107,
+          "next_code_text": "theorem pad_literal_bound {n : Nat} (f : CNF n) (k q : Nat) :"
+        },
+        {
+          "name": "pad_literal_bound",
+          "proof_range": [
+            107,
+            110
+          ],
+          "next_nonblank_line": 112,
+          "next_nonblank_text": "/-- Canonical choice: the number of extra variables is the binary bit length",
+          "next_code_line": 114,
+          "next_code_text": "def binaryPad {n : Nat} (f : CNF n) (q : Nat) : CNF (n + q.size) :="
+        },
+        {
+          "name": "binaryPad_count",
+          "proof_range": [
+            117,
+            119
+          ],
+          "next_nonblank_line": 121,
+          "next_nonblank_text": "theorem binaryPad_correct {n : Nat} (f : CNF n) (q : Nat) (hq : 0 < q) :",
+          "next_code_line": 121,
+          "next_code_text": "theorem binaryPad_correct {n : Nat} (f : CNF n) (q : Nat) (hq : 0 < q) :"
+        },
+        {
+          "name": "binaryPad_correct",
+          "proof_range": [
+            121,
+            125
+          ],
+          "next_nonblank_line": 127,
+          "next_nonblank_text": "theorem binaryPad_zero_residue {n : Nat} (f : CNF n) (q : Nat) :",
+          "next_code_line": 127,
+          "next_code_text": "theorem binaryPad_zero_residue {n : Nat} (f : CNF n) (q : Nat) :"
+        },
+        {
+          "name": "binaryPad_zero_residue",
+          "proof_range": [
+            127,
+            130
+          ],
+          "next_nonblank_line": 132,
+          "next_nonblank_text": "theorem binaryPad_size {n : Nat} (f : CNF n) (q : Nat) :",
+          "next_code_line": 132,
+          "next_code_text": "theorem binaryPad_size {n : Nat} (f : CNF n) (q : Nat) :"
+        },
+        {
+          "name": "binaryPad_size",
+          "proof_range": [
+            132,
+            135
+          ],
+          "next_nonblank_line": 137,
+          "next_nonblank_text": "end ResolutionNext.ModularPadding",
+          "next_code_line": 137,
+          "next_code_text": "end ResolutionNext.ModularPadding"
+        }
+      ]
+    },
+    "AllocatedGraphNetwork": {
+      "path": "graph/AllocatedGraphNetwork.lean",
+      "sha256": "d26a768f62277839125eb0aef58069e19ea8d8dc23e8d7412a65287f4f84dcf8",
+      "theorem_count": 40,
+      "ranges": [
+        {
+          "name": "tag_injective",
+          "proof_range": [
+            26,
+            28
+          ],
+          "next_nonblank_line": 30,
+          "next_nonblank_text": "theorem tags_distinct {i j a b : Nat} (h : i \u2260 j) : tag i a \u2260 tag j b := by",
+          "next_code_line": 30,
+          "next_code_text": "theorem tags_distinct {i j a b : Nat} (h : i \u2260 j) : tag i a \u2260 tag j b := by"
+        },
+        {
+          "name": "tags_distinct",
+          "proof_range": [
+            30,
+            32
+          ],
+          "next_nonblank_line": 34,
+          "next_nonblank_text": "private theorem erase_map_injective (f : Nat \u2192 Nat) (hf : Function.Injective f)",
+          "next_code_line": 34,
+          "next_code_text": "private theorem erase_map_injective (f : Nat \u2192 Nat) (hf : Function.Injective f)"
+        },
+        {
+          "name": "partition_rename",
+          "proof_range": [
+            47,
+            67
+          ],
+          "next_nonblank_line": 69,
+          "next_nonblank_text": "def block (C : Nat \u2192 Gadget) (i : Nat) : List Nat :=",
+          "next_code_line": 69,
+          "next_code_text": "def block (C : Nat \u2192 Gadget) (i : Nat) : List Nat :="
+        },
+        {
+          "name": "baseWeight_same",
+          "proof_range": [
+            81,
+            83
+          ],
+          "next_nonblank_line": 85,
+          "next_nonblank_text": "@[simp] theorem baseWeight_other (C : Nat \u2192 Gadget) (i j a b : Nat) (h : i \u2260 j) :",
+          "next_code_line": 85,
+          "next_code_text": "@[simp] theorem baseWeight_other (C : Nat \u2192 Gadget) (i j a b : Nat) (h : i \u2260 j) :"
+        },
+        {
+          "name": "baseWeight_other",
+          "proof_range": [
+            85,
+            87
+          ],
+          "next_nonblank_line": 89,
+          "next_nonblank_text": "theorem baseWeight_symmetric (C : Nat \u2192 Gadget) (a b : Nat) :",
+          "next_code_line": 89,
+          "next_code_text": "theorem baseWeight_symmetric (C : Nat \u2192 Gadget) (a b : Nat) :"
+        },
+        {
+          "name": "baseWeight_symmetric",
+          "proof_range": [
+            89,
+            95
+          ],
+          "next_nonblank_line": 97,
+          "next_nonblank_text": "theorem block_nodup (C : Nat \u2192 Gadget) (i : Nat) : (block C i).Nodup := by",
+          "next_code_line": 97,
+          "next_code_text": "theorem block_nodup (C : Nat \u2192 Gadget) (i : Nat) : (block C i).Nodup := by"
+        },
+        {
+          "name": "block_nodup",
+          "proof_range": [
+            97,
+            98
+          ],
+          "next_nonblank_line": 100,
+          "next_nonblank_text": "theorem blocks_cross_zero (C : Nat \u2192 Gadget) (n : Nat) :",
+          "next_code_line": 100,
+          "next_code_text": "theorem blocks_cross_zero (C : Nat \u2192 Gadget) (n : Nat) :"
+        },
+        {
+          "name": "blocks_cross_zero",
+          "proof_range": [
+            100,
+            107
+          ],
+          "next_nonblank_line": 109,
+          "next_nonblank_text": "theorem vertices_nodup (C : Nat \u2192 Gadget) (n : Nat) : (vertices C n).Nodup := by",
+          "next_code_line": 109,
+          "next_code_text": "theorem vertices_nodup (C : Nat \u2192 Gadget) (n : Nat) : (vertices C n).Nodup := by"
+        },
+        {
+          "name": "vertices_nodup",
+          "proof_range": [
+            109,
+            121
+          ],
+          "next_nonblank_line": 123,
+          "next_nonblank_text": "/-- The allocated graph has exactly the sum of the local vertex counts. -/",
+          "next_code_line": 124,
+          "next_code_text": "theorem vertex_count (C : Nat \u2192 Gadget) (n : Nat) :"
+        },
+        {
+          "name": "vertex_count",
+          "proof_range": [
+            124,
+            126
+          ],
+          "next_nonblank_line": 128,
+          "next_nonblank_text": "/-- Every local deletion signature is preserved by the actual allocation. -/",
+          "next_code_line": 129,
+          "next_code_text": "theorem block_signature (C : Nat \u2192 Gadget) (i : Nat) (deleted : Nat \u2192 Bool) :"
+        },
+        {
+          "name": "block_signature",
+          "proof_range": [
+            129,
+            136
+          ],
+          "next_nonblank_line": 138,
+          "next_nonblank_text": "abbrev Socket (C : Nat \u2192 Gadget) (n : Nat) := \u03a3 i : Fin n, Fin (C i.val).size",
+          "next_code_line": 138,
+          "next_code_text": "abbrev Socket (C : Nat \u2192 Gadget) (n : Nat) := \u03a3 i : Fin n, Fin (C i.val).size"
+        },
+        {
+          "name": "address_injective",
+          "proof_range": [
+            142,
+            152
+          ],
+          "next_nonblank_line": 154,
+          "next_nonblank_text": "theorem address_present {C : Nat \u2192 Gadget} {n : Nat} (p : Socket C n) :",
+          "next_code_line": 154,
+          "next_code_text": "theorem address_present {C : Nat \u2192 Gadget} {n : Nat} (p : Socket C n) :"
+        },
+        {
+          "name": "address_present",
+          "proof_range": [
+            154,
+            159
+          ],
+          "next_nonblank_line": 161,
+          "next_nonblank_text": "structure LocalWire (C : Nat \u2192 Gadget) (n : Nat) where",
+          "next_code_line": 161,
+          "next_code_text": "structure LocalWire (C : Nat \u2192 Gadget) (n : Nat) where"
+        },
+        {
+          "name": "allocated_ports",
+          "proof_range": [
+            176,
+            183
+          ],
+          "next_nonblank_line": 185,
+          "next_nonblank_text": "theorem allocated_ports_nodup {C : Nat \u2192 Gadget} {n : Nat}",
+          "next_code_line": 185,
+          "next_code_text": "theorem allocated_ports_nodup {C : Nat \u2192 Gadget} {n : Nat}"
+        },
+        {
+          "name": "allocated_ports_nodup",
+          "proof_range": [
+            185,
+            189
+          ],
+          "next_nonblank_line": 191,
+          "next_nonblank_text": "theorem allocated_ports_present {C : Nat \u2192 Gadget} {n : Nat}",
+          "next_code_line": 191,
+          "next_code_text": "theorem allocated_ports_present {C : Nat \u2192 Gadget} {n : Nat}"
+        },
+        {
+          "name": "allocated_ports_present",
+          "proof_range": [
+            191,
+            197
+          ],
+          "next_nonblank_line": 199,
+          "next_nonblank_text": "/-- Actual graph construction: disjoint allocated local weight tables plus",
+          "next_code_line": 201,
+          "next_code_text": "def graphWeight {C : Nat \u2192 Gadget} {n : Nat} (W : List (LocalWire C n)) : Nat \u2192 Nat \u2192 \u211a :="
+        },
+        {
+          "name": "allocated_graph_partition",
+          "proof_range": [
+            208,
+            227
+          ],
+          "next_nonblank_line": 229,
+          "next_nonblank_text": "/-- Choose a sublist using one independent Boolean for each wire position.",
+          "next_code_line": 231,
+          "next_code_text": "def select {\u03b1 : Type*} : (W : List \u03b1) \u2192 (Fin W.length \u2192 Bool) \u2192 List \u03b1"
+        },
+        {
+          "name": "sum_select",
+          "proof_range": [
+            238,
+            251
+          ],
+          "next_nonblank_line": 253,
+          "next_nonblank_text": "/-- Local full-port tensor contraction.  Each wire position supplies an",
+          "next_code_line": 255,
+          "next_code_text": "def tensorTerm {C : Nat \u2192 Gadget} {n : Nat} (J : List (LocalWire C n)) : \u211a :="
+        },
+        {
+          "name": "allocated_graph_eq_fullTensor",
+          "proof_range": [
+            270,
+            282
+          ],
+          "next_nonblank_line": 284,
+          "next_nonblank_text": "/-- The Boolean contraction has exactly 2^w summands.  This is a size",
+          "next_code_line": 287,
+          "next_code_text": "theorem fullTensor_state_count {C : Nat \u2192 Gadget} {n : Nat}"
+        },
+        {
+          "name": "fullTensor_state_count",
+          "proof_range": [
+            287,
+            290
+          ],
+          "next_nonblank_line": 293,
+          "next_nonblank_text": "/-- A uniform local vertex bound gives a bound on the actual allocated vertex",
+          "next_code_line": 295,
+          "next_code_text": "theorem vertex_count_bound (C : Nat \u2192 Gadget) (n B : Nat)"
+        },
+        {
+          "name": "vertex_count_bound",
+          "proof_range": [
+            295,
+            301
+          ],
+          "next_nonblank_line": 303,
+          "next_nonblank_text": "theorem local_ports_length {C : Nat \u2192 Gadget} {n : Nat}",
+          "next_code_line": 303,
+          "next_code_text": "theorem local_ports_length {C : Nat \u2192 Gadget} {n : Nat}"
+        },
+        {
+          "name": "local_ports_length",
+          "proof_range": [
+            303,
+            310
+          ],
+          "next_nonblank_line": 312,
+          "next_nonblank_text": "/-- Single socket use bounds the number of wires by half the actual vertex",
+          "next_code_line": 314,
+          "next_code_text": "theorem wire_count_bound {C : Nat \u2192 Gadget} {n : Nat}"
+        },
+        {
+          "name": "wire_count_bound",
+          "proof_range": [
+            314,
+            319
+          ],
+          "next_nonblank_line": 321,
+          "next_nonblank_text": "/-- The explicit numeric addresses have polynomial magnitude under a bound",
+          "next_code_line": 324,
+          "next_code_text": "theorem address_bound {C : Nat \u2192 Gadget} {n : Nat}"
+        },
+        {
+          "name": "address_bound",
+          "proof_range": [
+            324,
+            333
+          ],
+          "next_nonblank_line": 335,
+          "next_nonblank_text": "open SignedClauseGadgets",
+          "next_code_line": 335,
+          "next_code_text": "open SignedClauseGadgets"
+        },
+        {
+          "name": "Primitive.size_bound",
+          "proof_range": [
+            353,
+            354
+          ],
+          "next_nonblank_line": 356,
+          "next_nonblank_text": "def dictionaryFamily (cells : List Primitive) (i : Nat) : Gadget :=",
+          "next_code_line": 356,
+          "next_code_text": "def dictionaryFamily (cells : List Primitive) (i : Nat) : Gadget :="
+        },
+        {
+          "name": "Program.compile_correct",
+          "proof_range": [
+            377,
+            379
+          ],
+          "next_nonblank_line": 381,
+          "next_nonblank_text": "theorem Program.vertex_bound (p : Program) : p.vertexList.length \u2264 6 * p.cells.length := by",
+          "next_code_line": 381,
+          "next_code_text": "theorem Program.vertex_bound (p : Program) : p.vertexList.length \u2264 6 * p.cells.length := by"
+        },
+        {
+          "name": "Program.vertex_bound",
+          "proof_range": [
+            381,
+            384
+          ],
+          "next_nonblank_line": 386,
+          "next_nonblank_text": "theorem Program.wire_bound (p : Program) : 2 * p.wires.length \u2264 6 * p.cells.length := by",
+          "next_code_line": 386,
+          "next_code_text": "theorem Program.wire_bound (p : Program) : 2 * p.wires.length \u2264 6 * p.cells.length := by"
+        },
+        {
+          "name": "Program.wire_bound",
+          "proof_range": [
+            386,
+            387
+          ],
+          "next_nonblank_line": 389,
+          "next_nonblank_text": "theorem Program.address_bound (p : Program)",
+          "next_code_line": 389,
+          "next_code_text": "theorem Program.address_bound (p : Program)"
+        },
+        {
+          "name": "Program.address_bound",
+          "proof_range": [
+            389,
+            394
+          ],
+          "next_nonblank_line": 397,
+          "next_nonblank_text": "/-- An explicit finite table of all directed adjacency entries, including",
+          "next_code_line": 401,
+          "next_code_text": "def Program.edgeTable (p : Program) : List (Nat \u00d7 Nat \u00d7 \u211a) :="
+        },
+        {
+          "name": "Program.edgeTable_entry",
+          "proof_range": [
+            404,
+            412
+          ],
+          "next_nonblank_line": 414,
+          "next_nonblank_text": "theorem Program.edgeTable_length (p : Program) :",
+          "next_code_line": 414,
+          "next_code_text": "theorem Program.edgeTable_length (p : Program) :"
+        },
+        {
+          "name": "Program.edgeTable_length",
+          "proof_range": [
+            414,
+            416
+          ],
+          "next_nonblank_line": 418,
+          "next_nonblank_text": "/-- The explicit adjacency representation has at most 36m\u00b2 entries for m",
+          "next_code_line": 421,
+          "next_code_text": "theorem Program.edgeTable_bound (p : Program) :"
+        },
+        {
+          "name": "Program.edgeTable_bound",
+          "proof_range": [
+            421,
+            425
+          ],
+          "next_nonblank_line": 428,
+          "next_nonblank_text": "/-- If a vertex is unused by every wire, its row of edge weights is unchanged. -/",
+          "next_code_line": 429,
+          "next_code_text": "theorem applyWires_at_unused (w : Nat \u2192 Nat \u2192 \u211a) (W : List Wire) (a b : Nat)"
+        },
+        {
+          "name": "applyWires_at_unused",
+          "proof_range": [
+            429,
+            441
+          ],
+          "next_nonblank_line": 443,
+          "next_nonblank_text": "/-- Unit wires at a single-use interface add either zero or one to each",
+          "next_code_line": 446,
+          "next_code_text": "theorem unitWires_weight_cases (w : Nat \u2192 Nat \u2192 \u211a) (W : List Wire)"
+        },
+        {
+          "name": "unitWires_weight_cases",
+          "proof_range": [
+            446,
+            468
+          ],
+          "next_nonblank_line": 470,
+          "next_nonblank_text": "def Program.UnitWires (p : Program) : Prop := \u2200 e \u2208 p.wires, e.coefficient = 1",
+          "next_code_line": 470,
+          "next_code_text": "def Program.UnitWires (p : Program) : Prop := \u2200 e \u2208 p.wires, e.coefficient = 1"
+        },
+        {
+          "name": "Program.unit_weight_cases",
+          "proof_range": [
+            472,
+            478
+          ],
+          "next_nonblank_line": 480,
+          "next_nonblank_text": "/-- Multiplying a dictionary edge weight by twelve gives one of these six",
+          "next_code_line": 482,
+          "next_code_text": "def basePalette : Finset \u211a := {-24, -12, -1, 0, 2, 12}"
+        },
+        {
+          "name": "Primitive.scaled_weight_palette",
+          "proof_range": [
+            484,
+            490
+          ],
+          "next_nonblank_line": 492,
+          "next_nonblank_text": "/-- The fixed integer alphabet for twelve times an assembled edge with unit",
+          "next_code_line": 494,
+          "next_code_text": "def assembledPalette : Finset \u211a := basePalette \u222a (basePalette.image fun q => q + 12)"
+        },
+        {
+          "name": "Program.base_weight_palette",
+          "proof_range": [
+            496,
+            511
+          ],
+          "next_nonblank_line": 513,
+          "next_nonblank_text": "/-- Together with the vertex, address and explicit-table bounds, unit wires",
+          "next_code_line": 517,
+          "next_code_text": "theorem Program.unit_weight_palette (p : Program) (hunit : p.UnitWires)"
+        },
+        {
+          "name": "Program.unit_weight_palette",
+          "proof_range": [
+            517,
+            525
+          ],
+          "next_nonblank_line": 527,
+          "next_nonblank_text": "theorem Program.unit_edgeTable_palette (p : Program) (hunit : p.UnitWires)",
+          "next_code_line": 527,
+          "next_code_text": "theorem Program.unit_edgeTable_palette (p : Program) (hunit : p.UnitWires)"
+        },
+        {
+          "name": "Program.unit_edgeTable_palette",
+          "proof_range": [
+            527,
+            531
+          ],
+          "next_nonblank_line": 534,
+          "next_nonblank_text": "/-- Explicit fixed output alphabet for twelve times a unit-wired edge. -/",
+          "next_code_line": 535,
+          "next_code_text": "theorem assembledPalette_exact :"
+        },
+        {
+          "name": "assembledPalette_exact",
+          "proof_range": [
+            535,
+            540
+          ],
+          "next_nonblank_line": 543,
+          "next_nonblank_text": "end AllocatedGraphNetwork",
+          "next_code_line": 543,
+          "next_code_text": "end AllocatedGraphNetwork"
+        }
+      ]
+    },
+    "AllocatedGraphExamples": {
+      "path": "graph/AllocatedGraphExamples.lean",
+      "sha256": "402c047c7f2a5876a0d627d4ee6269d88d219d9645594f4f1d9a085089b3fbb8",
+      "theorem_count": 9,
+      "ranges": [
+        {
+          "name": "freeVariable_unitWires",
+          "proof_range": [
+            16,
+            21
+          ],
+          "next_nonblank_line": 23,
+          "next_nonblank_text": "/-- Closing both ports of one equality edge adds to its existing edge.  The",
+          "next_code_line": 25,
+          "next_code_text": "theorem freeVariable_partition :"
+        },
+        {
+          "name": "freeVariable_partition",
+          "proof_range": [
+            25,
+            32
+          ],
+          "next_nonblank_line": 34,
+          "next_nonblank_text": "theorem freeVariable_tensor : freeVariable.tensor = 2 := by",
+          "next_code_line": 34,
+          "next_code_text": "theorem freeVariable_tensor : freeVariable.tensor = 2 := by"
+        },
+        {
+          "name": "freeVariable_tensor",
+          "proof_range": [
+            34,
+            35
+          ],
+          "next_nonblank_line": 37,
+          "next_nonblank_text": "private def copyCells : List Primitive := [.eq4]",
+          "next_code_line": 37,
+          "next_code_text": "private def copyCells : List Primitive := [.eq4]"
+        },
+        {
+          "name": "closedEquality_unitWires",
+          "proof_range": [
+            46,
+            50
+          ],
+          "next_nonblank_line": 52,
+          "next_nonblank_text": "/-- A signed EQ4 cell closed by two within-cell wires evaluates exactly to",
+          "next_code_line": 55,
+          "next_code_text": "theorem closedEquality_partition :"
+        },
+        {
+          "name": "closedEquality_partition",
+          "proof_range": [
+            55,
+            62
+          ],
+          "next_nonblank_line": 64,
+          "next_nonblank_text": "theorem closedEquality_tensor : closedEquality.tensor = 2 := by",
+          "next_code_line": 64,
+          "next_code_text": "theorem closedEquality_tensor : closedEquality.tensor = 2 := by"
+        },
+        {
+          "name": "closedEquality_tensor",
+          "proof_range": [
+            64,
+            65
+          ],
+          "next_nonblank_line": 67,
+          "next_nonblank_text": "/-- A concrete invalid interface used only to test the single-use hypothesis.",
+          "next_code_line": 69,
+          "next_code_text": "def badFamily (_i : Nat) : Gadget := \u27e83, fun _ _ => 0, fun _ _ => rfl\u27e9"
+        },
+        {
+          "name": "reused_socket_not_singleUse",
+          "proof_range": [
+            74,
+            74
+          ],
+          "next_nonblank_line": 76,
+          "next_nonblank_text": "theorem reused_socket_actual_partition :",
+          "next_code_line": 76,
+          "next_code_text": "theorem reused_socket_actual_partition :"
+        },
+        {
+          "name": "reused_socket_actual_partition",
+          "proof_range": [
+            76,
+            81
+          ],
+          "next_nonblank_line": 83,
+          "next_nonblank_text": "theorem reused_socket_naive_tensor : fullTensor badWires = 1 := by",
+          "next_code_line": 83,
+          "next_code_text": "theorem reused_socket_naive_tensor : fullTensor badWires = 1 := by"
+        },
+        {
+          "name": "reused_socket_naive_tensor",
+          "proof_range": [
+            83,
+            87
+          ],
+          "next_nonblank_line": 90,
+          "next_nonblank_text": "end AllocatedGraphExamples",
+          "next_code_line": 90,
+          "next_code_text": "end AllocatedGraphExamples"
+        }
+      ]
+    },
+    "OpenGraphNetwork": {
+      "path": "graph/OpenGraphNetwork.lean",
+      "sha256": "4374e45925a843c07f74f2953a9e24e77708ea6aeedd33cb035cbd95f76314ca",
+      "theorem_count": 13,
+      "ranges": [
+        {
+          "name": "openBlocks_flatten",
+          "proof_range": [
+            23,
+            25
+          ],
+          "next_nonblank_line": 27,
+          "next_nonblank_text": "theorem remaining_nodup (C : Nat \u2192 Gadget) (n : Nat) (D : Nat \u2192 Bool) :",
+          "next_code_line": 27,
+          "next_code_text": "theorem remaining_nodup (C : Nat \u2192 Gadget) (n : Nat) (D : Nat \u2192 Bool) :"
+        },
+        {
+          "name": "remaining_nodup",
+          "proof_range": [
+            27,
+            28
+          ],
+          "next_nonblank_line": 30,
+          "next_nonblank_text": "theorem openBlocks_cross_zero (C : Nat \u2192 Gadget) (n : Nat) (D : Nat \u2192 Bool) :",
+          "next_code_line": 30,
+          "next_code_text": "theorem openBlocks_cross_zero (C : Nat \u2192 Gadget) (n : Nat) (D : Nat \u2192 Bool) :"
+        },
+        {
+          "name": "openBlocks_cross_zero",
+          "proof_range": [
+            30,
+            36
+          ],
+          "next_nonblank_line": 38,
+          "next_nonblank_text": "/-- Every old wire endpoint remains present after an external deletion that",
+          "next_code_line": 40,
+          "next_code_text": "theorem wires_present_after_deletion {C : Nat \u2192 Gadget} {n : Nat}"
+        },
+        {
+          "name": "wires_present_after_deletion",
+          "proof_range": [
+            40,
+            47
+          ],
+          "next_nonblank_line": 49,
+          "next_nonblank_text": "def openTerm {C : Nat \u2192 Gadget} {n : Nat} (D : Nat \u2192 Bool)",
+          "next_code_line": 49,
+          "next_code_text": "def openTerm {C : Nat \u2192 Gadget} {n : Nat} (D : Nat \u2192 Bool)"
+        },
+        {
+          "name": "allocated_open_graph_eq_tensor",
+          "proof_range": [
+            63,
+            91
+          ],
+          "next_nonblank_line": 93,
+          "next_nonblank_text": "/-- Selecting a sublist never introduces a socket absent from the external",
+          "next_code_line": 95,
+          "next_code_text": "theorem select_subset {\u03b1 : Type*} (E : List \u03b1) (a : Fin E.length \u2192 Bool) :"
+        },
+        {
+          "name": "select_subset",
+          "proof_range": [
+            95,
+            106
+          ],
+          "next_nonblank_line": 108,
+          "next_nonblank_text": "/-- A concrete open network: a finite dictionary program together with a",
+          "next_code_line": 111,
+          "next_code_text": "structure Program where"
+        },
+        {
+          "name": "Program.deletion_avoids_wires",
+          "proof_range": [
+            124,
+            132
+          ],
+          "next_nonblank_line": 134,
+          "next_nonblank_text": "/-- Exact compilation of every open source program, on every external",
+          "next_code_line": 136,
+          "next_code_text": "theorem Program.compile_signature (p : Program) (a : Fin p.boundary.length \u2192 Bool) :"
+        },
+        {
+          "name": "Program.compile_signature",
+          "proof_range": [
+            136,
+            139
+          ],
+          "next_nonblank_line": 141,
+          "next_nonblank_text": "/-- Closing two distinct free sockets preserves the legal single-use",
+          "next_code_line": 143,
+          "next_code_text": "theorem close_singleUse {C : Nat \u2192 Gadget} {n : Nat}"
+        },
+        {
+          "name": "close_singleUse",
+          "proof_range": [
+            143,
+            149
+          ],
+          "next_nonblank_line": 151,
+          "next_nonblank_text": "def deleteTwo (D : Nat \u2192 Bool) (a b : Nat) (x : Nat) : Bool :=",
+          "next_code_line": 151,
+          "next_code_text": "def deleteTwo (D : Nat \u2192 Bool) (a b : Nat) (x : Nat) : Bool :="
+        },
+        {
+          "name": "remaining_deleteTwo",
+          "proof_range": [
+            154,
+            163
+          ],
+          "next_nonblank_line": 165,
+          "next_nonblank_text": "theorem deleteTwo_avoids_wires {C : Nat \u2192 Gadget} {n : Nat}",
+          "next_code_line": 165,
+          "next_code_text": "theorem deleteTwo_avoids_wires {C : Nat \u2192 Gadget} {n : Nat}"
+        },
+        {
+          "name": "deleteTwo_avoids_wires",
+          "proof_range": [
+            165,
+            182
+          ],
+          "next_nonblank_line": 184,
+          "next_nonblank_text": "/-- Closing two genuinely free ports is exactly the binary deletion trace.",
+          "next_code_line": 189,
+          "next_code_text": "theorem close_two_ports {C : Nat \u2192 Gadget} {n : Nat}"
+        },
+        {
+          "name": "close_two_ports",
+          "proof_range": [
+            189,
+            213
+          ],
+          "next_nonblank_line": 215,
+          "next_nonblank_text": "/-- A unit closing wire performs exactly a sum over its one shared Boolean",
+          "next_code_line": 217,
+          "next_code_text": "theorem close_two_unit_trace {C : Nat \u2192 Gadget} {n : Nat}"
+        },
+        {
+          "name": "close_two_unit_trace",
+          "proof_range": [
+            217,
+            229
+          ],
+          "next_nonblank_line": 232,
+          "next_nonblank_text": "end OpenGraphNetwork",
+          "next_code_line": 232,
+          "next_code_text": "end OpenGraphNetwork"
+        }
+      ]
+    },
+    "OpenGraphExamples": {
+      "path": "graph/OpenGraphExamples.lean",
+      "sha256": "ca27a4316d288e8b09de52ef09720ebc4e324be82bc83083fe29b7d6afd73158",
+      "theorem_count": 3,
+      "ranges": [
+        {
+          "name": "openEquality_signature",
+          "proof_range": [
+            15,
+            27
+          ],
+          "next_nonblank_line": 29,
+          "next_nonblank_text": "/-- A deliberately invalid deletion pattern: both endpoints of an internal",
+          "next_code_line": 31,
+          "next_code_text": "def badFamily (_ : Nat) : Gadget := \u27e82, fun _ _ => 0, fun _ _ => rfl\u27e9"
+        },
+        {
+          "name": "deleted_wire_actual_partition",
+          "proof_range": [
+            36,
+            38
+          ],
+          "next_nonblank_line": 40,
+          "next_nonblank_text": "theorem deleted_wire_naive_tensor : OpenGraphNetwork.openTensor badWires badDeletion = 2 := by",
+          "next_code_line": 40,
+          "next_code_text": "theorem deleted_wire_naive_tensor : OpenGraphNetwork.openTensor badWires badDeletion = 2 := by"
+        },
+        {
+          "name": "deleted_wire_naive_tensor",
+          "proof_range": [
+            40,
+            43
+          ],
+          "next_nonblank_line": 45,
+          "next_nonblank_text": "end OpenGraphExamples",
+          "next_code_line": 45,
+          "next_code_text": "end OpenGraphExamples"
+        }
+      ]
+    },
+    "ContextualZero": {
+      "path": "readout/ContextualZero.lean",
+      "sha256": "3ef5005a9f40e9830ca254e14c08d402547d1c49c24aa63a785f442b5f076067",
+      "theorem_count": 11,
+      "ranges": [
+        {
+          "name": "pairing_point",
+          "proof_range": [
+            19,
+            22
+          ],
+          "next_nonblank_line": 24,
+          "next_nonblank_text": "@[simp] theorem pairing_pairProbe (f : I \u2192 K) (i j : I) (a b : K) :",
+          "next_code_line": 24,
+          "next_code_text": "@[simp] theorem pairing_pairProbe (f : I \u2192 K) (i j : I) (a b : K) :"
+        },
+        {
+          "name": "pairing_pairProbe",
+          "proof_range": [
+            24,
+            27
+          ],
+          "next_nonblank_line": 29,
+          "next_nonblank_text": "/-- The preserved answer is just zero/nonzero, but every signed continuation",
+          "next_code_line": 31,
+          "next_code_text": "def SignedZeroEquivalent (f g : I \u2192 K) : Prop :="
+        },
+        {
+          "name": "projective_preserves_signed_zero",
+          "proof_range": [
+            44,
+            51
+          ],
+          "next_nonblank_line": 53,
+          "next_nonblank_text": "theorem paired_tests_force_projective {f g : I \u2192 K}",
+          "next_code_line": 53,
+          "next_code_text": "theorem paired_tests_force_projective {f g : I \u2192 K}"
+        },
+        {
+          "name": "paired_tests_force_projective",
+          "proof_range": [
+            53,
+            76
+          ],
+          "next_nonblank_line": 78,
+          "next_nonblank_text": "/-- The exact quotient is projective; forgetting only coordinate zeros is",
+          "next_code_line": 80,
+          "next_code_text": "theorem signed_zero_iff_projective (f g : I \u2192 K) :"
+        },
+        {
+          "name": "signed_zero_iff_projective",
+          "proof_range": [
+            80,
+            87
+          ],
+          "next_nonblank_line": 89,
+          "next_nonblank_text": "theorem sparse_tests_complete (f g : I \u2192 K) :",
+          "next_code_line": 89,
+          "next_code_text": "theorem sparse_tests_complete (f g : I \u2192 K) :"
+        },
+        {
+          "name": "sparse_tests_complete",
+          "proof_range": [
+            89,
+            93
+          ],
+          "next_nonblank_line": 95,
+          "next_nonblank_text": "/-- An explicit two-coordinate cancellation test, whenever the indicated",
+          "next_code_line": 97,
+          "next_code_text": "theorem minor_separator (f g : I \u2192 K) (i j : I)"
+        },
+        {
+          "name": "minor_separator",
+          "proof_range": [
+            97,
+            104
+          ],
+          "next_nonblank_line": 106,
+          "next_nonblank_text": "/-- Every failed projective identification has a sparse distinguishing",
+          "next_code_line": 108,
+          "next_code_text": "theorem exists_sparse_separator {f g : I \u2192 K}"
+        },
+        {
+          "name": "exists_sparse_separator",
+          "proof_range": [
+            108,
+            115
+          ],
+          "next_nonblank_line": 117,
+          "next_nonblank_text": "/-- A shared nonzero anchor fixes the otherwise invisible scalar. -/",
+          "next_code_line": 118,
+          "next_code_text": "theorem anchored_signed_zero_iff_equal (f g : I \u2192 K) (j : I)"
+        },
+        {
+          "name": "anchored_signed_zero_iff_equal",
+          "proof_range": [
+            118,
+            130
+          ],
+          "next_nonblank_line": 132,
+          "next_nonblank_text": "section Nonnegative",
+          "next_code_line": 132,
+          "next_code_text": "section Nonnegative"
+        },
+        {
+          "name": "nonnegative_pairing_zero_iff",
+          "proof_range": [
+            141,
+            146
+          ],
+          "next_nonblank_line": 148,
+          "next_nonblank_text": "/-- Positivity is a lawful alternative grammar: within it, support really is",
+          "next_code_line": 150,
+          "next_code_text": "theorem nonnegative_zero_iff_support (f g : J \u2192 \u211a)"
+        },
+        {
+          "name": "nonnegative_zero_iff_support",
+          "proof_range": [
+            150,
+            163
+          ],
+          "next_nonblank_line": 165,
+          "next_nonblank_text": "end Nonnegative",
+          "next_code_line": 165,
+          "next_code_text": "end Nonnegative"
+        }
+      ]
+    },
+    "SparseContinuation": {
+      "path": "readout/SparseContinuation.lean",
+      "sha256": "d7dd6fbd43d38ba77ee7f4b0140e0bf054761eefef6d35cbd985d75e7b0a1088",
+      "theorem_count": 12,
+      "ranges": [
+        {
+          "name": "unaryWeight_symmetric",
+          "proof_range": [
+            20,
+            22
+          ],
+          "next_nonblank_line": 24,
+          "next_nonblank_text": "/-- Two boundary vertices 0,1 and internal vertices 2,3. The graph is a",
+          "next_code_line": 26,
+          "next_code_text": "def unarySignature (a b : \u211a) (u v : Bool) : \u211a :="
+        },
+        {
+          "name": "unary_signature_exact",
+          "proof_range": [
+            29,
+            32
+          ],
+          "next_nonblank_line": 34,
+          "next_nonblank_text": "theorem unary_vertices_nodup (u v : Bool) :",
+          "next_code_line": 34,
+          "next_code_text": "theorem unary_vertices_nodup (u v : Bool) :"
+        },
+        {
+          "name": "unary_vertices_nodup",
+          "proof_range": [
+            34,
+            36
+          ],
+          "next_nonblank_line": 38,
+          "next_nonblank_text": "def pin (s : Bool) (u v : Bool) : \u211a :=",
+          "next_code_line": 38,
+          "next_code_text": "def pin (s : Bool) (u v : Bool) : \u211a :="
+        },
+        {
+          "name": "pin_exact",
+          "proof_range": [
+            41,
+            43
+          ],
+          "next_nonblank_line": 45,
+          "next_nonblank_text": "/-- When both desired outputs agree, close the unused copy pair by EQ2 and",
+          "next_code_line": 47,
+          "next_code_text": "def selectorCell (s t : Bool) (w x : Bool \u00d7 Bool) : \u211a :="
+        },
+        {
+          "name": "selectorCell_paired",
+          "proof_range": [
+            51,
+            56
+          ],
+          "next_nonblank_line": 58,
+          "next_nonblank_text": "variable {I : Type*} [Fintype I] [DecidableEq I]",
+          "next_code_line": 58,
+          "next_code_text": "variable {I : Type*} [Fintype I] [DecidableEq I]"
+        },
+        {
+          "name": "paired_injective",
+          "proof_range": [
+            62,
+            65
+          ],
+          "next_nonblank_line": 67,
+          "next_nonblank_text": "noncomputable def selectorReceiver (s t : I \u2192 Bool)",
+          "next_code_line": 67,
+          "next_code_text": "noncomputable def selectorReceiver (s t : I \u2192 Bool)"
+        },
+        {
+          "name": "selectorReceiver_paired",
+          "proof_range": [
+            70,
+            92
+          ],
+          "next_nonblank_line": 94,
+          "next_nonblank_text": "theorem fanout_all_eliminate (q : Bool) (r : (I \u2192 Bool \u00d7 Bool) \u2192 \u211a) :",
+          "next_code_line": 94,
+          "next_code_text": "theorem fanout_all_eliminate (q : Bool) (r : (I \u2192 Bool \u00d7 Bool) \u2192 \u211a) :"
+        },
+        {
+          "name": "fanout_all_eliminate",
+          "proof_range": [
+            94,
+            102
+          ],
+          "next_nonblank_line": 104,
+          "next_nonblank_text": "/-- All selector anchor and fanout ports are independent physical bits. -/",
+          "next_code_line": 105,
+          "next_code_text": "noncomputable def selectorNetwork (s t : I \u2192 Bool) (a b : \u211a)"
+        },
+        {
+          "name": "selectorNetwork_exact",
+          "proof_range": [
+            113,
+            123
+          ],
+          "next_nonblank_line": 125,
+          "next_nonblank_text": "/-- On logical boundary assignments, this is exactly the sparse test used",
+          "next_code_line": 127,
+          "next_code_text": "theorem selectorNetwork_is_pairProbe (s t x : I \u2192 Bool) (a b : \u211a) :"
+        },
+        {
+          "name": "selectorNetwork_is_pairProbe",
+          "proof_range": [
+            127,
+            132
+          ],
+          "next_nonblank_line": 134,
+          "next_nonblank_text": "/-- Requiring correct zero answers for this concrete selector family already",
+          "next_code_line": 136,
+          "next_code_text": "theorem selector_contexts_force_projective (f g : (I \u2192 Bool) \u2192 \u211a)"
+        },
+        {
+          "name": "selector_contexts_force_projective",
+          "proof_range": [
+            136,
+            143
+          ],
+          "next_nonblank_line": 145,
+          "next_nonblank_text": "/-- Structural budget: one EQ4 per copied bit, one EQ2 chain end, one weighted",
+          "next_code_line": 147,
+          "next_code_text": "def selectorCells (n : Nat) : Nat := n + 1 + 1 + 2*n"
+        },
+        {
+          "name": "selector_cell_budget",
+          "proof_range": [
+            149,
+            151
+          ],
+          "next_nonblank_line": 153,
+          "next_nonblank_text": "end ResolutionNext.SparseContinuation",
+          "next_code_line": 153,
+          "next_code_text": "end ResolutionNext.SparseContinuation"
+        }
+      ]
+    },
+    "SourceProfileDistinction": {
+      "path": "readout/SourceProfileDistinction.lean",
+      "sha256": "11ed8f0bc12a8eaf1b2d99ca12d81c1cee836ae771abbd3c112d464d3de87c93",
+      "theorem_count": 9,
+      "ranges": [
+        {
+          "name": "fixedHidden_profile",
+          "proof_range": [
+            25,
+            28
+          ],
+          "next_nonblank_line": 30,
+          "next_nonblank_text": "theorem disjunction_profile (x : Bool) : profile disjunction x = if x then 2 else 1 := by",
+          "next_code_line": 30,
+          "next_code_text": "theorem disjunction_profile (x : Bool) : profile disjunction x = if x then 2 else 1 := by"
+        },
+        {
+          "name": "disjunction_profile",
+          "proof_range": [
+            30,
+            33
+          ],
+          "next_nonblank_line": 35,
+          "next_nonblank_text": "theorem source_profiles_same_support : SameSupport (profile fixedHidden) (profile disjunction) := by",
+          "next_code_line": 35,
+          "next_code_text": "theorem source_profiles_same_support : SameSupport (profile fixedHidden) (profile disjunction) := by"
+        },
+        {
+          "name": "source_profiles_same_support",
+          "proof_range": [
+            35,
+            37
+          ],
+          "next_nonblank_line": 39,
+          "next_nonblank_text": "theorem source_profiles_nonnegative :",
+          "next_code_line": 39,
+          "next_code_text": "theorem source_profiles_nonnegative :"
+        },
+        {
+          "name": "source_profiles_nonnegative",
+          "proof_range": [
+            39,
+            42
+          ],
+          "next_nonblank_line": 44,
+          "next_nonblank_text": "/-- This is the lawful zero-only quotient when all permitted completions",
+          "next_code_line": 46,
+          "next_code_text": "theorem all_nonnegative_completions_agree :"
+        },
+        {
+          "name": "all_nonnegative_completions_agree",
+          "proof_range": [
+            46,
+            49
+          ],
+          "next_nonblank_line": 51,
+          "next_nonblank_text": "/-- A concrete matching continuation, on two physical ports. -/",
+          "next_code_line": 52,
+          "next_code_text": "def signedCompletion (x : Bool) : \u211a := unarySignature 2 (-1) x x"
+        },
+        {
+          "name": "actual_signed_completion_separates",
+          "proof_range": [
+            54,
+            58
+          ],
+          "next_nonblank_line": 60,
+          "next_nonblank_text": "theorem source_profiles_not_projective :",
+          "next_code_line": 60,
+          "next_code_text": "theorem source_profiles_not_projective :"
+        },
+        {
+          "name": "source_profiles_not_projective",
+          "proof_range": [
+            60,
+            65
+          ],
+          "next_nonblank_line": 67,
+          "next_nonblank_text": "theorem source_profiles_not_signed_equivalent :",
+          "next_code_line": 67,
+          "next_code_text": "theorem source_profiles_not_signed_equivalent :"
+        },
+        {
+          "name": "source_profiles_not_signed_equivalent",
+          "proof_range": [
+            67,
+            70
+          ],
+          "next_nonblank_line": 72,
+          "next_nonblank_text": "/-- Closed decision gives the same answer, while exact counts differ. -/",
+          "next_code_line": 73,
+          "next_code_text": "theorem closed_source_counts :"
+        },
+        {
+          "name": "closed_source_counts",
+          "proof_range": [
+            73,
+            76
+          ],
+          "next_nonblank_line": 78,
+          "next_nonblank_text": "end ResolutionNext.SourceProfileDistinction",
+          "next_code_line": 78,
+          "next_code_text": "end ResolutionNext.SourceProfileDistinction"
+        }
+      ]
+    },
+    "ZeroOnlyLinearInterface": {
+      "path": "readout/ZeroOnlyLinearInterface.lean",
+      "sha256": "dc4a7abc0877852f7e7b15866a54a5dbb93823bb8d4532cb4ed97356be31a3b3",
+      "theorem_count": 3,
+      "ranges": [
+        {
+          "name": "independent_of_zero_only_readout",
+          "proof_range": [
+            17,
+            31
+          ],
+          "next_nonblank_line": 33,
+          "next_nonblank_text": "theorem dimension_of_zero_only_readout [Module.Finite K M]",
+          "next_code_line": 33,
+          "next_code_text": "theorem dimension_of_zero_only_readout [Module.Finite K M]"
+        },
+        {
+          "name": "dimension_of_zero_only_readout",
+          "proof_range": [
+            33,
+            37
+          ],
+          "next_nonblank_line": 39,
+          "next_nonblank_text": "/-- The repository's actual equality source has 2^n isolated residuals. Even",
+          "next_code_line": 42,
+          "next_code_text": "theorem equality_zero_only_dimension [Module.Finite K M] (n : Nat)"
+        },
+        {
+          "name": "equality_zero_only_dimension",
+          "proof_range": [
+            42,
+            54
+          ],
+          "next_nonblank_line": 56,
+          "next_nonblank_text": "end ResolutionNext.ZeroOnlyLinearInterface",
+          "next_code_line": 56,
+          "next_code_text": "end ResolutionNext.ZeroOnlyLinearInterface"
+        }
+      ]
+    },
+    "MatchingModularArithmetic": {
+      "path": "readout/MatchingModularArithmetic.lean",
+      "sha256": "e453c632be345f74504948d8b0cb2ea1555e810cbccb79bf621e8ba7ae3233cf",
+      "theorem_count": 17,
+      "ranges": [
+        {
+          "name": "map_partition",
+          "proof_range": [
+            23,
+            34
+          ],
+          "next_nonblank_line": 36,
+          "next_nonblank_text": "/-- The generic recurrence agrees with the existing rational partition;",
+          "next_code_line": 38,
+          "next_code_text": "theorem rational_partition_agrees (w : Nat \u2192 Nat \u2192 \u211a) (V : List Nat) :"
+        },
+        {
+          "name": "rational_partition_agrees",
+          "proof_range": [
+            38,
+            49
+          ],
+          "next_nonblank_line": 51,
+          "next_nonblank_text": "/-- Scaling every edge multiplies every full matching by one scale factor",
+          "next_code_line": 54,
+          "next_code_text": "theorem partition_scale (c : R) (w : Nat \u2192 Nat \u2192 R) (V : List Nat) :"
+        },
+        {
+          "name": "partition_scale",
+          "proof_range": [
+            54,
+            76
+          ],
+          "next_nonblank_line": 78,
+          "next_nonblank_text": "/-- A supplied common denominator is cleared uniformly, including signs. -/",
+          "next_code_line": 79,
+          "next_code_text": "theorem integer_clear (d : Nat) (W : Nat \u2192 Nat \u2192 \u2124) (w : Nat \u2192 Nat \u2192 \u211a)"
+        },
+        {
+          "name": "integer_clear",
+          "proof_range": [
+            79,
+            87
+          ],
+          "next_nonblank_line": 89,
+          "next_nonblank_text": "/-- Reducing integer edge weights before evaluation is exactly reducing the",
+          "next_code_line": 91,
+          "next_code_text": "theorem integer_modular_evaluation (M : Nat) (W : Nat \u2192 Nat \u2192 \u2124) (V : List Nat) :"
+        },
+        {
+          "name": "integer_modular_evaluation",
+          "proof_range": [
+            91,
+            93
+          ],
+          "next_nonblank_line": 95,
+          "next_nonblank_text": "/-- If the rational graph partition is the natural count N, the integer",
+          "next_code_line": 97,
+          "next_code_text": "theorem cleared_partition_eq_count (d : Nat) (W : Nat \u2192 Nat \u2192 \u2124)"
+        },
+        {
+          "name": "cleared_partition_eq_count",
+          "proof_range": [
+            97,
+            103
+          ],
+          "next_nonblank_line": 105,
+          "next_nonblank_text": "/-- The common-denominator factor cannot create a modular zero if it is a",
+          "next_code_line": 107,
+          "next_code_text": "theorem modular_zero_iff_count_dvd (d M : Nat) (hcoprime : d.Coprime M)"
+        },
+        {
+          "name": "modular_zero_iff_count_dvd",
+          "proof_range": [
+            107,
+            116
+          ],
+          "next_nonblank_line": 118,
+          "next_nonblank_text": "/-- With a modulus exceeding the count, modular graph evaluation preserves",
+          "next_code_line": 120,
+          "next_code_text": "theorem modular_zero_iff_count_zero (d M : Nat) (hcoprime : d.Coprime M)"
+        },
+        {
+          "name": "modular_zero_iff_count_zero",
+          "proof_range": [
+            120,
+            127
+          ],
+          "next_nonblank_line": 129,
+          "next_nonblank_text": "/-- A constructive common-denominator condition, stable under wire addition. -/",
+          "next_code_line": 130,
+          "next_code_text": "def Integral12 (q : \u211a) : Prop := \u2203 z : \u2124, (z : \u211a) = 12 * q"
+        },
+        {
+          "name": "scaledInteger_correct",
+          "proof_range": [
+            134,
+            139
+          ],
+          "next_nonblank_line": 141,
+          "next_nonblank_text": "theorem integral12_integer (z : \u2124) : Integral12 (z : \u211a) := by",
+          "next_code_line": 141,
+          "next_code_text": "theorem integral12_integer (z : \u2124) : Integral12 (z : \u211a) := by"
+        },
+        {
+          "name": "integral12_integer",
+          "proof_range": [
+            141,
+            144
+          ],
+          "next_nonblank_line": 146,
+          "next_nonblank_text": "theorem integral12_add (a b : \u211a) (ha : Integral12 a) (hb : Integral12 b) :",
+          "next_code_line": 146,
+          "next_code_text": "theorem integral12_add (a b : \u211a) (ha : Integral12 a) (hb : Integral12 b) :"
+        },
+        {
+          "name": "integral12_add",
+          "proof_range": [
+            146,
+            153
+          ],
+          "next_nonblank_line": 155,
+          "next_nonblank_text": "theorem integral12_edge (u v : Nat) (q : \u211a) (hq : Integral12 q) (a b : Nat) :",
+          "next_code_line": 155,
+          "next_code_text": "theorem integral12_edge (u v : Nat) (q : \u211a) (hq : Integral12 q) (a b : Nat) :"
+        },
+        {
+          "name": "integral12_edge",
+          "proof_range": [
+            155,
+            160
+          ],
+          "next_nonblank_line": 162,
+          "next_nonblank_text": "theorem normalized_eq4_integral12 (a b : Nat) :",
+          "next_code_line": 162,
+          "next_code_text": "theorem normalized_eq4_integral12 (a b : Nat) :"
+        },
+        {
+          "name": "normalized_eq4_integral12",
+          "proof_range": [
+            162,
+            168
+          ],
+          "next_nonblank_line": 170,
+          "next_nonblank_text": "theorem or2_integral12 (a b : Nat) : Integral12 (SignedClauseGadgets.or2Weight a b) := by",
+          "next_code_line": 170,
+          "next_code_text": "theorem or2_integral12 (a b : Nat) : Integral12 (SignedClauseGadgets.or2Weight a b) := by"
+        },
+        {
+          "name": "or2_integral12",
+          "proof_range": [
+            170,
+            173
+          ],
+          "next_nonblank_line": 175,
+          "next_nonblank_text": "theorem or3_integral12 (a b : Nat) : Integral12 (SignedClauseGadgets.or3Weight a b) := by",
+          "next_code_line": 175,
+          "next_code_text": "theorem or3_integral12 (a b : Nat) : Integral12 (SignedClauseGadgets.or3Weight a b) := by"
+        },
+        {
+          "name": "or3_integral12",
+          "proof_range": [
+            175,
+            178
+          ],
+          "next_nonblank_line": 180,
+          "next_nonblank_text": "/-- The actual compiled rational dictionary can be evaluated after integer",
+          "next_code_line": 183,
+          "next_code_text": "theorem dictionary_modular_zero_iff (M : Nat) (hcoprime : Nat.Coprime 12 M)"
+        },
+        {
+          "name": "dictionary_modular_zero_iff",
+          "proof_range": [
+            183,
+            189
+          ],
+          "next_nonblank_line": 191,
+          "next_nonblank_text": "/-- Dropping invertibility is invalid even for a single matching edge:",
+          "next_code_line": 193,
+          "next_code_text": "theorem noncoprime_clearing_alias :"
+        },
+        {
+          "name": "noncoprime_clearing_alias",
+          "proof_range": [
+            193,
+            197
+          ],
+          "next_nonblank_line": 199,
+          "next_nonblank_text": "end ResolutionNext.MatchingModularArithmetic",
+          "next_code_line": 199,
+          "next_code_text": "end ResolutionNext.MatchingModularArithmetic"
+        }
+      ]
+    },
+    "MatchingWordReadout": {
+      "path": "readout/MatchingWordReadout.lean",
+      "sha256": "ff33e9f13ca7d31139d517d6b126b8c3e3c0c966bd9c3f1bff945af372fa8f7e",
+      "theorem_count": 1,
+      "ranges": [
+        {
+          "name": "graph_residue_nonzero_iff_CNFSAT",
+          "proof_range": [
+            14,
+            28
+          ],
+          "next_nonblank_line": 30,
+          "next_nonblank_text": "end ResolutionNext.MatchingWordReadout",
+          "next_code_line": 30,
+          "next_code_text": "end ResolutionNext.MatchingWordReadout"
+        }
+      ]
+    },
+    "AllocatedModularReadout": {
+      "path": "readout/AllocatedModularReadout.lean",
+      "sha256": "a2a91d71cdb96a37eef20ef72dca528556f1df4f39e0d34461d1738f1750bb4b",
+      "theorem_count": 5,
+      "ranges": [
+        {
+          "name": "primitive_integral12",
+          "proof_range": [
+            17,
+            28
+          ],
+          "next_nonblank_line": 30,
+          "next_nonblank_text": "theorem baseWeight_integral12 (C : Nat \u2192 Gadget)",
+          "next_code_line": 30,
+          "next_code_text": "theorem baseWeight_integral12 (C : Nat \u2192 Gadget)"
+        },
+        {
+          "name": "baseWeight_integral12",
+          "proof_range": [
+            30,
+            36
+          ],
+          "next_nonblank_line": 38,
+          "next_nonblank_text": "theorem applyWires_integral12 (w : Nat \u2192 Nat \u2192 \u211a) (W : List Wire)",
+          "next_code_line": 38,
+          "next_code_text": "theorem applyWires_integral12 (w : Nat \u2192 Nat \u2192 \u211a) (W : List Wire)"
+        },
+        {
+          "name": "applyWires_integral12",
+          "proof_range": [
+            38,
+            51
+          ],
+          "next_nonblank_line": 53,
+          "next_nonblank_text": "/-- A unit-wire program automatically satisfies every local coefficient",
+          "next_code_line": 55,
+          "next_code_text": "theorem program_unit_integral12 (p : Program) (hunit : p.UnitWires) (a b : Nat) :"
+        },
+        {
+          "name": "program_unit_integral12",
+          "proof_range": [
+            55,
+            66
+          ],
+          "next_nonblank_line": 68,
+          "next_nonblank_text": "/-- Exact modular readout of an actual allocated program representing a source",
+          "next_code_line": 71,
+          "next_code_text": "theorem program_residue_nonzero_iff_CNFSAT (source : PvsNP.BinaryWord)"
+        },
+        {
+          "name": "program_residue_nonzero_iff_CNFSAT",
+          "proof_range": [
+            71,
+            78
+          ],
+          "next_nonblank_line": 80,
+          "next_nonblank_text": "end ResolutionNext.AllocatedModularReadout",
+          "next_code_line": 80,
+          "next_code_text": "end ResolutionNext.AllocatedModularReadout"
+        }
+      ]
+    },
+    "AlphabetProjection": {
+      "path": "machine/AlphabetProjection.lean",
+      "sha256": "4ed214292ea320afdb6f63413ec9e7987edc0ce6b58b40a9fd8b207c534152b7",
+      "theorem_count": 16,
+      "ranges": [
+        {
+          "name": "project_tick",
+          "proof_range": [
+            49,
+            60
+          ],
+          "next_nonblank_line": 62,
+          "next_nonblank_text": "theorem project_run (M : Machine \u03b2) (f : \u03b1 \u2192 \u03b2) (t : Nat) (c : (lift M f).Config) :",
+          "next_code_line": 62,
+          "next_code_text": "theorem project_run (M : Machine \u03b2) (f : \u03b1 \u2192 \u03b2) (t : Nat) (c : (lift M f).Config) :"
+        },
+        {
+          "name": "project_run",
+          "proof_range": [
+            62,
+            66
+          ],
+          "next_nonblank_line": 68,
+          "next_nonblank_text": "theorem project_start (M : Machine \u03b2) (f : \u03b1 \u2192 \u03b2) (w : List \u03b1) :",
+          "next_code_line": 68,
+          "next_code_text": "theorem project_start (M : Machine \u03b2) (f : \u03b1 \u2192 \u03b2) (w : List \u03b1) :"
+        },
+        {
+          "name": "project_start",
+          "proof_range": [
+            68,
+            71
+          ],
+          "next_nonblank_line": 73,
+          "next_nonblank_text": "/-- The answer state is preserved at every exact physical tick. -/",
+          "next_code_line": 74,
+          "next_code_text": "theorem run_state (M : Machine \u03b2) (f : \u03b1 \u2192 \u03b2) (w : List \u03b1) (t : Nat) :"
+        },
+        {
+          "name": "run_state",
+          "proof_range": [
+            74,
+            79
+          ],
+          "next_nonblank_line": 81,
+          "next_nonblank_text": "theorem accepts (M : Machine \u03b2) (f : \u03b1 \u2192 \u03b2) (w : List \u03b1) :",
+          "next_code_line": 81,
+          "next_code_text": "theorem accepts (M : Machine \u03b2) (f : \u03b1 \u2192 \u03b2) (w : List \u03b1) :"
+        },
+        {
+          "name": "accepts",
+          "proof_range": [
+            81,
+            83
+          ],
+          "next_nonblank_line": 85,
+          "next_nonblank_text": "theorem haltsWithin (M : Machine \u03b2) (f : \u03b1 \u2192 \u03b2) (w : List \u03b1) (t : Nat) :",
+          "next_code_line": 85,
+          "next_code_text": "theorem haltsWithin (M : Machine \u03b2) (f : \u03b1 \u2192 \u03b2) (w : List \u03b1) (t : Nat) :"
+        },
+        {
+          "name": "haltsWithin",
+          "proof_range": [
+            85,
+            87
+          ],
+          "next_nonblank_line": 89,
+          "next_nonblank_text": "theorem polyTime (M : Machine \u03b2) (f : \u03b1 \u2192 \u03b2) (h : M.PolyTime) :",
+          "next_code_line": 89,
+          "next_code_text": "theorem polyTime (M : Machine \u03b2) (f : \u03b1 \u2192 \u03b2) (h : M.PolyTime) :"
+        },
+        {
+          "name": "polyTime",
+          "proof_range": [
+            89,
+            94
+          ],
+          "next_nonblank_line": 96,
+          "next_nonblank_text": "/-- Letterwise inverse images preserve P, with no increase in physical ticks. -/",
+          "next_code_line": 97,
+          "next_code_text": "theorem preimage_mem_POver (f : \u03b1 \u2192 \u03b2) (L : Set (List \u03b2))"
+        },
+        {
+          "name": "preimage_mem_POver",
+          "proof_range": [
+            97,
+            100
+          ],
+          "next_nonblank_line": 102,
+          "next_nonblank_text": "/-- A section gives the reverse physical simulation as well. -/",
+          "next_code_line": 103,
+          "next_code_text": "theorem retract_mem_POver_iff [Finite \u03b2] (f : \u03b1 \u2192 \u03b2) (e : \u03b2 \u2192 \u03b1)"
+        },
+        {
+          "name": "retract_mem_POver_iff",
+          "proof_range": [
+            103,
+            114
+          ],
+          "next_nonblank_line": 116,
+          "next_nonblank_text": "/-- Fix two different letters: all other source letters map to the first bit. -/",
+          "next_code_line": 117,
+          "next_code_text": "def bitProjection (_a\u2080 a\u2081 : \u03b1) [DecidableEq \u03b1] : \u03b1 \u2192 Bool :="
+        },
+        {
+          "name": "bit_retraction",
+          "proof_range": [
+            123,
+            126
+          ],
+          "next_nonblank_line": 128,
+          "next_nonblank_text": "def projectedCNFSAT (a\u2080 a\u2081 : \u03b1) [DecidableEq \u03b1] : Set (List \u03b1) :=",
+          "next_code_line": 128,
+          "next_code_text": "def projectedCNFSAT (a\u2080 a\u2081 : \u03b1) [DecidableEq \u03b1] : Set (List \u03b1) :="
+        },
+        {
+          "name": "projectedCNFSAT_mem_P_iff",
+          "proof_range": [
+            133,
+            137
+          ],
+          "next_nonblank_line": 140,
+          "next_nonblank_text": "/-- The actual signed scalar, read on projected source words. -/",
+          "next_code_line": 141,
+          "next_code_text": "noncomputable def signedValue [DecidableEq \u03b1] (a\u2080 a\u2081 : \u03b1) (w : List \u03b1) : \u211a :="
+        },
+        {
+          "name": "signedValue_nonzero_iff",
+          "proof_range": [
+            145,
+            147
+          ],
+          "next_nonblank_line": 149,
+          "next_nonblank_text": "omit [Finite \u03b1] in",
+          "next_code_line": 149,
+          "next_code_text": "omit [Finite \u03b1] in"
+        },
+        {
+          "name": "signed_description_bounds",
+          "proof_range": [
+            152,
+            159
+          ],
+          "next_nonblank_line": 161,
+          "next_nonblank_text": "/-- This is a necessary and sufficient physical-machine criterion over the",
+          "next_code_line": 163,
+          "next_code_text": "theorem equality_iff_signed_clock [DecidableEq \u03b1] (a\u2080 a\u2081 : \u03b1) (hne : a\u2080 \u2260 a\u2081) :"
+        },
+        {
+          "name": "equality_iff_signed_clock",
+          "proof_range": [
+            163,
+            170
+          ],
+          "next_nonblank_line": 172,
+          "next_nonblank_text": "/-- The exact negation defeats every physical machine and every polynomial",
+          "next_code_line": 174,
+          "next_code_text": "theorem separation_iff_signed_obstruction [DecidableEq \u03b1]"
+        },
+        {
+          "name": "separation_iff_signed_obstruction",
+          "proof_range": [
+            174,
+            183
+          ],
+          "next_nonblank_line": 185,
+          "next_nonblank_text": "/-- Every finite alphabet of the stated minimum size admits the target. -/",
+          "next_code_line": 186,
+          "next_code_text": "theorem every_finite_alphabet_target [Fintype \u03b1] [DecidableEq \u03b1]"
+        },
+        {
+          "name": "every_finite_alphabet_target",
+          "proof_range": [
+            186,
+            194
+          ],
+          "next_nonblank_line": 196,
+          "next_nonblank_text": "end NextResolution.AlphabetProjection",
+          "next_code_line": 196,
+          "next_code_text": "end NextResolution.AlphabetProjection"
+        }
+      ]
+    }
+  },
+  "comment_aware_scan": {
+    "next_code_heads": {
+      "theorem": 122,
+      "def": 28,
+      "end": 15,
+      "noncomputable": 4,
+      "private": 2,
+      "@[simp]": 2,
+      "abbrev": 1,
+      "structure": 2,
+      "open": 1,
+      "section": 1,
+      "variable": 1,
+      "omit": 1
+    },
+    "unexpected_continuations": [],
+    "manual_classification": "The one initially unlisted head, abbrev Socket, is a complete top-level Lean abbreviation declaration and not a proof continuation."
+  },
+  "conclusion": "Across all 180 theorem declarations in all 15 modules, every extracted first-blank-line boundary is followed by a top-level command after comments are removed. No theorem proof contains an internal blank line that truncates its recorded range. The extraction remains convention-dependent for future edits.",
+  "finite_alphabet_display_review": {
+    "status": "PASS",
+    "positive_statement": "Matches equality_iff_signed_clock: existential machine and Nat exponent precede every input, exact physical clock n^d+d, Boolean halted answer iff signedValue nonzero.",
+    "negative_statement": "Matches separation_iff_signed_obstruction. The displayed by-clock wording is equivalent to the exact-clock state because halted states are absorbing.",
+    "scope": "Distinct fixed letters, finite alphabet, and pinned binary P/NP interpretation are retained explicitly in the draft; a separate NPOver checker-class equivalence is not claimed."
+  }
+}

@@ -1,309 +1,344 @@
 {
   "status": "PASS",
-  "base_commit": "cdb2f48db7b469bddf8395da69b83b1a780d8151",
-  "previous_sha256": "602b84b541d94879420c426dfb644428a80007a9b7ff314d838163b0997fbd74",
-  "previous_endpoints": 3478,
+  "base_commit": "41418a612b5f456bd7cdba8ee95c4930878acb09",
+  "previous_sha256": "7a45f18ec5754fd2c296fa1d1259512f44ab372aa0f05738eec21cf72252979f",
+  "previous_endpoints": 3639,
   "new_modules": [
     {
-      "module": "MatchingFanout",
-      "source": "forcing_push/lean/MatchingFanout.lean",
-      "assembly_input": "matching/MatchingFanout.lean",
-      "sha256": "74eaf9a5d6e650aca1549bd6ee1d78f359682928ebf94af3e048b9163d6a8eaa",
+      "module": "ExactCountSpectrum",
+      "source": "decision_push/lean/ExactCountSpectrum.lean",
+      "assembly_input": "root/ExactCountSpectrum.lean",
+      "sha256": "cb2e83060e0ec8a989bfc20e30802aa781bb99fff6d443abef37d5dd9416a6db",
       "theorems": [
-        "MatchingFanout.Matchable.partner",
-        "MatchingFanout.Matchable.nested_boundary_exchange",
-        "MatchingFanout.Matchable.two_port_deletion",
-        "MatchingFanout.no_equality_boundary_of_two_lt_card",
-        "MatchingFanout.no_four_port_equality_boundary",
-        "MatchingFanout.Matchable.symmetric_exchange",
-        "MatchingFanout.boundary_symmetric_exchange",
-        "MatchingFanout.no_antipodal_boundary_of_two_lt_card"
+        "ResolutionNext.ExactCountSpectrum.shift_eval",
+        "ResolutionNext.ExactCountSpectrum.pinFalse_eval",
+        "ResolutionNext.ExactCountSpectrum.guardTrue_eval",
+        "ResolutionNext.ExactCountSpectrum.modelCount_sum",
+        "ResolutionNext.ExactCountSpectrum.modelCount_head",
+        "ResolutionNext.ExactCountSpectrum.pinFalse_count",
+        "ResolutionNext.ExactCountSpectrum.guardTrue_count",
+        "ResolutionNext.ExactCountSpectrum.threshold_count",
+        "ResolutionNext.ExactCountSpectrum.shift_length",
+        "ResolutionNext.ExactCountSpectrum.shift_occurrences",
+        "ResolutionNext.ExactCountSpectrum.guardTrue_occurrences",
+        "ResolutionNext.ExactCountSpectrum.threshold_clause_bound",
+        "ResolutionNext.ExactCountSpectrum.threshold_literal_bound",
+        "ResolutionNext.ExactCountSpectrum.threshold_network",
+        "ResolutionNext.ExactCountSpectrum.fixed_modulus_counterexample"
       ],
-      "theorem_count": 8
+      "theorem_count": 15
     },
     {
-      "module": "PinnedBasisObstruction",
-      "source": "forcing_push/lean/PinnedBasisObstruction.lean",
-      "assembly_input": "lean/PinnedBasisObstruction.lean",
-      "sha256": "2752e3e3c1b609b7b629dae56e804baee719afcd37a081dbcbf46dc192a30776",
+      "module": "AllocatedGraphNetwork",
+      "source": "decision_push/lean/AllocatedGraphNetwork.lean",
+      "assembly_input": "graph/AllocatedGraphNetwork.lean",
+      "sha256": "d26a768f62277839125eb0aef58069e19ea8d8dc23e8d7412a65287f4f84dcf8",
       "theorems": [
-        "PinnedBasisObstruction.pins_force_monomial",
-        "PinnedBasisObstruction.dual_contraction",
-        "PinnedBasisObstruction.pins_preserve_dual_eq4_support",
-        "PinnedBasisObstruction.hadamard_invertible",
-        "PinnedBasisObstruction.hadamard_eq4_is_even",
-        "PinnedBasisObstruction.hadamard_pins_have_mixed_parity"
+        "AllocatedGraphNetwork.tag_injective",
+        "AllocatedGraphNetwork.tags_distinct",
+        "AllocatedGraphNetwork.partition_rename",
+        "AllocatedGraphNetwork.baseWeight_same",
+        "AllocatedGraphNetwork.baseWeight_other",
+        "AllocatedGraphNetwork.baseWeight_symmetric",
+        "AllocatedGraphNetwork.block_nodup",
+        "AllocatedGraphNetwork.blocks_cross_zero",
+        "AllocatedGraphNetwork.vertices_nodup",
+        "AllocatedGraphNetwork.vertex_count",
+        "AllocatedGraphNetwork.block_signature",
+        "AllocatedGraphNetwork.address_injective",
+        "AllocatedGraphNetwork.address_present",
+        "AllocatedGraphNetwork.allocated_ports",
+        "AllocatedGraphNetwork.allocated_ports_nodup",
+        "AllocatedGraphNetwork.allocated_ports_present",
+        "AllocatedGraphNetwork.allocated_graph_partition",
+        "AllocatedGraphNetwork.sum_select",
+        "AllocatedGraphNetwork.allocated_graph_eq_fullTensor",
+        "AllocatedGraphNetwork.fullTensor_state_count",
+        "AllocatedGraphNetwork.vertex_count_bound",
+        "AllocatedGraphNetwork.local_ports_length",
+        "AllocatedGraphNetwork.wire_count_bound",
+        "AllocatedGraphNetwork.address_bound",
+        "AllocatedGraphNetwork.Primitive.size_bound",
+        "AllocatedGraphNetwork.Program.compile_correct",
+        "AllocatedGraphNetwork.Program.vertex_bound",
+        "AllocatedGraphNetwork.Program.wire_bound",
+        "AllocatedGraphNetwork.Program.address_bound",
+        "AllocatedGraphNetwork.Program.edgeTable_entry",
+        "AllocatedGraphNetwork.Program.edgeTable_length",
+        "AllocatedGraphNetwork.Program.edgeTable_bound",
+        "AllocatedGraphNetwork.applyWires_at_unused",
+        "AllocatedGraphNetwork.unitWires_weight_cases",
+        "AllocatedGraphNetwork.Program.unit_weight_cases",
+        "AllocatedGraphNetwork.Primitive.scaled_weight_palette",
+        "AllocatedGraphNetwork.Program.base_weight_palette",
+        "AllocatedGraphNetwork.Program.unit_weight_palette",
+        "AllocatedGraphNetwork.Program.unit_edgeTable_palette",
+        "AllocatedGraphNetwork.assembledPalette_exact"
       ],
-      "theorem_count": 6
+      "theorem_count": 40
     },
     {
-      "module": "SignedMatchingEscape",
-      "source": "forcing_push/lean/SignedMatchingEscape.lean",
-      "assembly_input": "lean/SignedMatchingEscape.lean",
-      "sha256": "ab5297ad2b9814b5ed49561d93843b46a5903be9af7489ed2fcde919c2245419",
+      "module": "ContextualZero",
+      "source": "decision_push/lean/ContextualZero.lean",
+      "assembly_input": "readout/ContextualZero.lean",
+      "sha256": "3ef5005a9f40e9830ca254e14c08d402547d1c49c24aa63a785f442b5f076067",
       "theorems": [
-        "SignedMatchingEscape.weight_symmetric",
-        "SignedMatchingEscape.remaining_nodup",
-        "SignedMatchingEscape.signature_table",
-        "SignedMatchingEscape.signed_support_is_eq4",
-        "SignedMatchingEscape.cancellation_despite_nonzero_matching",
-        "SignedMatchingEscape.normalizedWeight_symmetric",
-        "SignedMatchingEscape.normalized_signature_is_eq4"
-      ],
-      "theorem_count": 7
-    },
-    {
-      "module": "SuccinctTraceValidity",
-      "source": "forcing_push/lean/SuccinctTraceValidity.lean",
-      "assembly_input": "lower/SuccinctTraceValidity.lean",
-      "sha256": "ef6b8387e59f8344ae2670d7df52a281ac8ab5b9df01c98ceeebbd46c38b2788",
-      "theorems": [
-        "ForcingPush.SuccinctTraceValidity.idleRows_iff",
-        "ForcingPush.SuccinctTraceValidity.halted_injective",
-        "ForcingPush.SuccinctTraceValidity.physical_halted_iff_idle",
-        "ForcingPush.SuccinctTraceValidity.rowCircuit_eval",
-        "ForcingPush.SuccinctTraceValidity.rowCircuit_size",
-        "ForcingPush.SuccinctTraceValidity.rows_length",
-        "ForcingPush.SuccinctTraceValidity.rows_split",
-        "ForcingPush.SuccinctTraceValidity.rows_initial_false",
-        "ForcingPush.SuccinctTraceValidity.idle_truthTable_iff",
-        "ForcingPush.SuccinctTraceValidity.idle_rows_iff_no_accept",
-        "ForcingPush.SuccinctTraceValidity.first_true_split",
-        "ForcingPush.SuccinctTraceValidity.rows_first_violation_of_accept",
-        "ForcingPush.SuccinctTraceValidity.afterFirstTick_eq_halted",
-        "ForcingPush.SuccinctTraceValidity.physical_claimedRun_iff_no_accept",
-        "ForcingPush.SuccinctTraceValidity.constant_false_claimedRun_valid",
-        "ForcingPush.SuccinctTraceValidity.constant_true_claimedRun_invalid",
-        "ForcingPush.SuccinctTraceValidity.physical_first_violation_of_accept",
-        "ForcingPush.SuccinctTraceValidity.source_claimedRun_iff_unsat",
-        "ForcingPush.SuccinctTraceValidity.source_physical_violation_of_sat",
-        "ForcingPush.SuccinctTraceValidity.sourceCircuit_size",
-        "ForcingPush.SuccinctTraceValidity.decode_sourceCode",
-        "ForcingPush.SuccinctTraceValidity.sourceCode_length_le",
-        "ForcingPush.SuccinctTraceValidity.decode_framedSourceCode",
-        "ForcingPush.SuccinctTraceValidity.framedSourceCode_valid_iff_unsat",
-        "ForcingPush.SuccinctTraceValidity.framedSourceCode_length_le"
-      ],
-      "theorem_count": 25
-    },
-    {
-      "module": "MatchingFanoutGraph",
-      "source": "forcing_push/lean/MatchingFanoutGraph.lean",
-      "assembly_input": "matching/MatchingFanoutGraph.lean",
-      "sha256": "d5fb49caf71ff17fe2b47c861698bbc283c4cdf91caae3c638c309a6b5c6ff22",
-      "theorems": [
-        "MatchingFanout.Matchable.to_subgraph_matching",
-        "MatchingFanout.matchable_of_subgraph_matching",
-        "MatchingFanout.matchable_iff_subgraph_matching",
-        "MatchingFanout.no_graph_antipodal_boundary"
-      ],
-      "theorem_count": 4
-    },
-    {
-      "module": "SignedClauseGadgets",
-      "source": "forcing_push/lean/SignedClauseGadgets.lean",
-      "assembly_input": "lean/SignedClauseGadgets.lean",
-      "sha256": "1db08f8388c5c707d4cc3f432e16d09d19cf014f7fcebb94faa1078ff808e768",
-      "theorems": [
-        "SignedClauseGadgets.edge_symmetric",
-        "SignedClauseGadgets.or3Weight_symmetric",
-        "SignedClauseGadgets.or2Weight_symmetric",
-        "SignedClauseGadgets.or3_inputs_nodup",
-        "SignedClauseGadgets.or2_inputs_nodup",
-        "SignedClauseGadgets.or1_inputs_nodup",
-        "SignedClauseGadgets.or3_exact",
-        "SignedClauseGadgets.or2_exact",
-        "SignedClauseGadgets.or1_exact",
-        "SignedClauseGadgets.eq2_exact",
-        "SignedClauseGadgets.neq2_exact"
+        "ResolutionNext.ContextualZero.pairing_point",
+        "ResolutionNext.ContextualZero.pairing_pairProbe",
+        "ResolutionNext.ContextualZero.projective_preserves_signed_zero",
+        "ResolutionNext.ContextualZero.paired_tests_force_projective",
+        "ResolutionNext.ContextualZero.signed_zero_iff_projective",
+        "ResolutionNext.ContextualZero.sparse_tests_complete",
+        "ResolutionNext.ContextualZero.minor_separator",
+        "ResolutionNext.ContextualZero.exists_sparse_separator",
+        "ResolutionNext.ContextualZero.anchored_signed_zero_iff_equal",
+        "ResolutionNext.ContextualZero.nonnegative_pairing_zero_iff",
+        "ResolutionNext.ContextualZero.nonnegative_zero_iff_support"
       ],
       "theorem_count": 11
     },
     {
-      "module": "SignedMatchingSoundness",
-      "source": "forcing_push/lean/SignedMatchingSoundness.lean",
-      "assembly_input": "lower/SignedMatchingSoundness.lean",
-      "sha256": "a08d6e6b128f940d7515e9cd048ac491829fea5c2d0ed87dd6b72ce9d96d4b60",
+      "module": "AlphabetProjection",
+      "source": "decision_push/lean/AlphabetProjection.lean",
+      "assembly_input": "machine/AlphabetProjection.lean",
+      "sha256": "4ed214292ea320afdb6f63413ec9e7987edc0ce6b58b40a9fd8b207c534152b7",
       "theorems": [
-        "SignedMatchingSoundness.nonzero_partition_has_matching",
-        "SignedMatchingSoundness.partition_nonnegative",
-        "SignedMatchingSoundness.matching_has_positive_partition",
-        "SignedMatchingSoundness.nonnegative_support_faithful",
-        "SignedMatchingSoundness.cancellation_has_actual_matching"
+        "NextResolution.AlphabetProjection.project_tick",
+        "NextResolution.AlphabetProjection.project_run",
+        "NextResolution.AlphabetProjection.project_start",
+        "NextResolution.AlphabetProjection.run_state",
+        "NextResolution.AlphabetProjection.accepts",
+        "NextResolution.AlphabetProjection.haltsWithin",
+        "NextResolution.AlphabetProjection.polyTime",
+        "NextResolution.AlphabetProjection.preimage_mem_POver",
+        "NextResolution.AlphabetProjection.retract_mem_POver_iff",
+        "NextResolution.AlphabetProjection.bit_retraction",
+        "NextResolution.AlphabetProjection.projectedCNFSAT_mem_P_iff",
+        "NextResolution.AlphabetProjection.signedValue_nonzero_iff",
+        "NextResolution.AlphabetProjection.signed_description_bounds",
+        "NextResolution.AlphabetProjection.equality_iff_signed_clock",
+        "NextResolution.AlphabetProjection.separation_iff_signed_obstruction",
+        "NextResolution.AlphabetProjection.every_finite_alphabet_target"
       ],
-      "theorem_count": 5
+      "theorem_count": 16
     },
     {
-      "module": "SignedGraphGluing",
-      "source": "forcing_push/lean/SignedGraphGluing.lean",
-      "assembly_input": "matching/SignedGraphGluing.lean",
-      "sha256": "169305b914199c77d5ff6d422d2a667b709a23f2592d55ddcf908bdffa3cebdd",
+      "module": "ModularReadout",
+      "source": "decision_push/lean/ModularReadout.lean",
+      "assembly_input": "root/ModularReadout.lean",
+      "sha256": "09d09425ae7d77c776aa64daff3a919d0f49d982c1e03d7990659bb9974e654e",
       "theorems": [
-        "SignedGraphGluing.partition_append_of_no_cross",
-        "SignedGraphGluing.partition_one_bridge_head",
-        "SignedGraphGluing.deletionMinor_cons",
-        "SignedGraphGluing.partition_congr_on",
-        "SignedGraphGluing.addEdge_symmetric",
-        "SignedGraphGluing.partition_addEdge_of_missing",
-        "SignedGraphGluing.deletionMinor_pair",
-        "SignedGraphGluing.partition_addEdge_minor",
-        "SignedGraphGluing.partition_addEdge",
-        "SignedGraphGluing.addEdge_add",
-        "SignedGraphGluing.partition_one_bridge",
-        "SignedGraphGluing.boundaryExpansion_cons",
-        "SignedGraphGluing.applyWires_symmetric",
-        "SignedGraphGluing.partition_applyWires",
-        "SignedGraphGluing.partition_flatten_of_no_cross",
-        "SignedGraphGluing.deleteWires_eq_filter",
-        "SignedGraphGluing.partition_deleted_blocks",
-        "SignedGraphGluing.partition_assembled_blocks"
+        "ResolutionNext.ModularReadout.modelCount_bound",
+        "ResolutionNext.ModularReadout.finiteModelCount_bound",
+        "ResolutionNext.ModularReadout.wordNetwork_eq_count",
+        "ResolutionNext.ModularReadout.wordCount_bound",
+        "ResolutionNext.ModularReadout.readModulus_large",
+        "ResolutionNext.ModularReadout.readModulus_coprime",
+        "ResolutionNext.ModularReadout.readModulus_bits",
+        "ResolutionNext.ModularReadout.count_mod_readModulus",
+        "ResolutionNext.ModularReadout.word_residue_nonzero_iff_CNFSAT",
+        "ResolutionNext.ModularReadout.word_residue_zero_iff_unsat",
+        "ResolutionNext.ModularReadout.fixed_moduli_counterexample"
       ],
-      "theorem_count": 18
+      "theorem_count": 11
     },
     {
-      "module": "SignedReadoutDiscriminator",
-      "source": "forcing_push/lean/SignedReadoutDiscriminator.lean",
-      "assembly_input": "lower/SignedReadoutDiscriminator.lean",
-      "sha256": "36baacc4db433ccdf854d26567319dea219a8b4464683986d773890b46b2be4c",
+      "module": "AllocatedGraphExamples",
+      "source": "decision_push/lean/AllocatedGraphExamples.lean",
+      "assembly_input": "graph/AllocatedGraphExamples.lean",
+      "sha256": "402c047c7f2a5876a0d627d4ee6269d88d219d9645594f4f1d9a085089b3fbb8",
       "theorems": [
-        "SignedReadoutDiscriminator.six_vertex_pfaffian_identity",
-        "SignedReadoutDiscriminator.no_six_vertex_pfaffian_eq4_support",
-        "SignedReadoutDiscriminator.normalized_eq4_violates_quadric",
-        "SignedReadoutDiscriminator.normalizedWeight_nonzero_iff_distinct",
-        "SignedReadoutDiscriminator.no_bipartite_orientation_signing",
-        "SignedReadoutDiscriminator.pairedPinParity_iff_pinParity",
-        "SignedReadoutDiscriminator.paired_pins_force_monomial",
-        "SignedReadoutDiscriminator.paired_pins_obstruct_dual_eq4_quadric",
-        "SignedReadoutDiscriminator.dual_eq4_quadric_factorization",
-        "SignedReadoutDiscriminator.invertible_eq4_quadric_forces_sum_zero",
-        "SignedReadoutDiscriminator.hadamard_or3_mixed_parity_values",
-        "SignedReadoutDiscriminator.rational_invertible_eq4_parity_is_even",
-        "SignedReadoutDiscriminator.rational_eq4_common_basis_classification",
-        "SignedReadoutDiscriminator.scaled_hadamard_or3_values",
-        "SignedReadoutDiscriminator.no_common_rational_eq4_or3_basis"
+        "AllocatedGraphExamples.freeVariable_unitWires",
+        "AllocatedGraphExamples.freeVariable_partition",
+        "AllocatedGraphExamples.freeVariable_tensor",
+        "AllocatedGraphExamples.closedEquality_unitWires",
+        "AllocatedGraphExamples.closedEquality_partition",
+        "AllocatedGraphExamples.closedEquality_tensor",
+        "AllocatedGraphExamples.reused_socket_not_singleUse",
+        "AllocatedGraphExamples.reused_socket_actual_partition",
+        "AllocatedGraphExamples.reused_socket_naive_tensor"
+      ],
+      "theorem_count": 9
+    },
+    {
+      "module": "OpenGraphNetwork",
+      "source": "decision_push/lean/OpenGraphNetwork.lean",
+      "assembly_input": "graph/OpenGraphNetwork.lean",
+      "sha256": "4374e45925a843c07f74f2953a9e24e77708ea6aeedd33cb035cbd95f76314ca",
+      "theorems": [
+        "OpenGraphNetwork.openBlocks_flatten",
+        "OpenGraphNetwork.remaining_nodup",
+        "OpenGraphNetwork.openBlocks_cross_zero",
+        "OpenGraphNetwork.wires_present_after_deletion",
+        "OpenGraphNetwork.allocated_open_graph_eq_tensor",
+        "OpenGraphNetwork.select_subset",
+        "OpenGraphNetwork.Program.deletion_avoids_wires",
+        "OpenGraphNetwork.Program.compile_signature",
+        "OpenGraphNetwork.close_singleUse",
+        "OpenGraphNetwork.remaining_deleteTwo",
+        "OpenGraphNetwork.deleteTwo_avoids_wires",
+        "OpenGraphNetwork.close_two_ports",
+        "OpenGraphNetwork.close_two_unit_trace"
+      ],
+      "theorem_count": 13
+    },
+    {
+      "module": "SparseContinuation",
+      "source": "decision_push/lean/SparseContinuation.lean",
+      "assembly_input": "readout/SparseContinuation.lean",
+      "sha256": "d7dd6fbd43d38ba77ee7f4b0140e0bf054761eefef6d35cbd985d75e7b0a1088",
+      "theorems": [
+        "ResolutionNext.SparseContinuation.unaryWeight_symmetric",
+        "ResolutionNext.SparseContinuation.unary_signature_exact",
+        "ResolutionNext.SparseContinuation.unary_vertices_nodup",
+        "ResolutionNext.SparseContinuation.pin_exact",
+        "ResolutionNext.SparseContinuation.selectorCell_paired",
+        "ResolutionNext.SparseContinuation.paired_injective",
+        "ResolutionNext.SparseContinuation.selectorReceiver_paired",
+        "ResolutionNext.SparseContinuation.fanout_all_eliminate",
+        "ResolutionNext.SparseContinuation.selectorNetwork_exact",
+        "ResolutionNext.SparseContinuation.selectorNetwork_is_pairProbe",
+        "ResolutionNext.SparseContinuation.selector_contexts_force_projective",
+        "ResolutionNext.SparseContinuation.selector_cell_budget"
+      ],
+      "theorem_count": 12
+    },
+    {
+      "module": "ModularPadding",
+      "source": "decision_push/lean/ModularPadding.lean",
+      "assembly_input": "root/ModularPadding.lean",
+      "sha256": "5b3bda3c58c5e2651231e7df05f3031bf797c9cee575ffac192e6de670d5a87f",
+      "theorems": [
+        "ResolutionNext.ModularPadding.rename_eval",
+        "ResolutionNext.ModularPadding.join_eval",
+        "ResolutionNext.ModularPadding.join_count",
+        "ResolutionNext.ModularPadding.join_length",
+        "ResolutionNext.ModularPadding.join_occurrences",
+        "ResolutionNext.ModularPadding.pad_count",
+        "ResolutionNext.ModularPadding.pad_network",
+        "ResolutionNext.ModularPadding.pad_preserves_nonzero",
+        "ResolutionNext.ModularPadding.pad_residue_zero",
+        "ResolutionNext.ModularPadding.pad_clause_bound",
+        "ResolutionNext.ModularPadding.pad_literal_bound",
+        "ResolutionNext.ModularPadding.binaryPad_count",
+        "ResolutionNext.ModularPadding.binaryPad_correct",
+        "ResolutionNext.ModularPadding.binaryPad_zero_residue",
+        "ResolutionNext.ModularPadding.binaryPad_size"
       ],
       "theorem_count": 15
     },
     {
-      "module": "SignedTensorAssembly",
-      "source": "forcing_push/lean/SignedTensorAssembly.lean",
-      "assembly_input": "lean/SignedTensorAssembly.lean",
-      "sha256": "5ac851725d3ba7fab75633350849d9bfc7a35525dbc46671b762b287dad88729",
+      "module": "OpenGraphExamples",
+      "source": "decision_push/lean/OpenGraphExamples.lean",
+      "assembly_input": "graph/OpenGraphExamples.lean",
+      "sha256": "ca27a4316d288e8b09de52ef09720ebc4e324be82bc83083fe29b7d6afd73158",
       "theorems": [
-        "SignedTensorAssembly.fanout_exact",
-        "SignedTensorAssembly.fanout_on_set",
-        "SignedTensorAssembly.copyLayer_exact",
-        "SignedTensorAssembly.copyLayer_eliminate",
-        "SignedTensorAssembly.physicalCopyContraction_exact",
-        "SignedTensorAssembly.copyLayer_eq4_count",
-        "SignedTensorAssembly.orGate_exact",
-        "SignedTensorAssembly.orGate_eliminate",
-        "SignedTensorAssembly.paired_literal_eliminate",
-        "SignedTensorAssembly.clauseTail_exact",
-        "SignedTensorAssembly.clauseTensor_exact",
-        "SignedTensorAssembly.sourceTensor_exact",
-        "SignedTensorAssembly.contraction_eq_modelCount",
-        "SignedTensorAssembly.source_cell_bound",
-        "SignedTensorAssembly.source_internal_wire_bound"
+        "OpenGraphExamples.openEquality_signature",
+        "OpenGraphExamples.deleted_wire_actual_partition",
+        "OpenGraphExamples.deleted_wire_naive_tensor"
       ],
-      "theorem_count": 15
+      "theorem_count": 3
     },
     {
-      "module": "SignedFactorNetwork",
-      "source": "forcing_push/lean/SignedFactorNetwork.lean",
-      "assembly_input": "lean/SignedFactorNetwork.lean",
-      "sha256": "e39ed2a1d383e821c41e35ec36dcac2087ef7b917dabdf1b2b5e33c988014e05",
+      "module": "SourceProfileDistinction",
+      "source": "decision_push/lean/SourceProfileDistinction.lean",
+      "assembly_input": "readout/SourceProfileDistinction.lean",
+      "sha256": "11ed8f0bc12a8eaf1b2d99ca12d81c1cee836ae771abbd3c112d464d3de87c93",
       "theorems": [
-        "SignedFactorNetwork.literalWire_exact",
-        "SignedFactorNetwork.wireLayer_exact",
-        "SignedFactorNetwork.wireLayer_eliminate",
-        "SignedFactorNetwork.network_exact",
-        "SignedFactorNetwork.rawOr1_paired",
-        "SignedFactorNetwork.rawOr2_paired",
-        "SignedFactorNetwork.rawOr3_paired",
-        "SignedFactorNetwork.Cell.raw_paired",
-        "SignedFactorNetwork.receiver_copied",
-        "SignedFactorNetwork.programNetwork_eq_modelCount",
-        "SignedFactorNetwork.occurrence_count",
-        "SignedFactorNetwork.occurrence_bound",
-        "SignedFactorNetwork.network_cell_bound",
-        "SignedFactorNetwork.local_vertex_bound"
+        "ResolutionNext.SourceProfileDistinction.fixedHidden_profile",
+        "ResolutionNext.SourceProfileDistinction.disjunction_profile",
+        "ResolutionNext.SourceProfileDistinction.source_profiles_same_support",
+        "ResolutionNext.SourceProfileDistinction.source_profiles_nonnegative",
+        "ResolutionNext.SourceProfileDistinction.all_nonnegative_completions_agree",
+        "ResolutionNext.SourceProfileDistinction.actual_signed_completion_separates",
+        "ResolutionNext.SourceProfileDistinction.source_profiles_not_projective",
+        "ResolutionNext.SourceProfileDistinction.source_profiles_not_signed_equivalent",
+        "ResolutionNext.SourceProfileDistinction.closed_source_counts"
       ],
-      "theorem_count": 14
+      "theorem_count": 9
     },
     {
-      "module": "SignedCNFTensorNetwork",
-      "source": "forcing_push/lean/SignedCNFTensorNetwork.lean",
-      "assembly_input": "lean/SignedCNFTensorNetwork.lean",
-      "sha256": "31f699853f213262ab662f62e84121f89a218f4b9ffae82df9fc23635aa420ca",
+      "module": "ZeroOnlyLinearInterface",
+      "source": "decision_push/lean/ZeroOnlyLinearInterface.lean",
+      "assembly_input": "readout/ZeroOnlyLinearInterface.lean",
+      "sha256": "dc4a7abc0877852f7e7b15866a54a5dbb93823bb8d4532cb4ed97356be31a3b3",
       "theorems": [
-        "SignedCNFTensorNetwork.openCopyLayer_zero",
-        "SignedCNFTensorNetwork.openProgram_paired",
-        "SignedCNFTensorNetwork.openProgram_zero",
-        "SignedCNFTensorNetwork.rawOrGate_paired",
-        "SignedCNFTensorNetwork.rawOrGate_unpaired_output",
-        "SignedCNFTensorNetwork.rawOrGate_eliminate",
-        "SignedCNFTensorNetwork.rawClauseTail_paired",
-        "SignedCNFTensorNetwork.rawClause_paired",
-        "SignedCNFTensorNetwork.sourceReceiver_paired",
-        "SignedCNFTensorNetwork.fullCNFNetwork_eq_modelCount",
-        "SignedCNFTensorNetwork.fullCNFNetwork_nonzero_iff",
-        "SignedCNFTensorNetwork.source_occurrence_count",
-        "SignedCNFTensorNetwork.orProgram_occurrences",
-        "SignedCNFTensorNetwork.orProgram_cells",
-        "SignedCNFTensorNetwork.orProgram_vertices",
-        "SignedCNFTensorNetwork.full_cell_bound",
-        "SignedCNFTensorNetwork.full_local_vertex_bound"
+        "ResolutionNext.ZeroOnlyLinearInterface.independent_of_zero_only_readout",
+        "ResolutionNext.ZeroOnlyLinearInterface.dimension_of_zero_only_readout",
+        "ResolutionNext.ZeroOnlyLinearInterface.equality_zero_only_dimension"
+      ],
+      "theorem_count": 3
+    },
+    {
+      "module": "MatchingModularArithmetic",
+      "source": "decision_push/lean/MatchingModularArithmetic.lean",
+      "assembly_input": "readout/MatchingModularArithmetic.lean",
+      "sha256": "e453c632be345f74504948d8b0cb2ea1555e810cbccb79bf621e8ba7ae3233cf",
+      "theorems": [
+        "ResolutionNext.MatchingModularArithmetic.map_partition",
+        "ResolutionNext.MatchingModularArithmetic.rational_partition_agrees",
+        "ResolutionNext.MatchingModularArithmetic.partition_scale",
+        "ResolutionNext.MatchingModularArithmetic.integer_clear",
+        "ResolutionNext.MatchingModularArithmetic.integer_modular_evaluation",
+        "ResolutionNext.MatchingModularArithmetic.cleared_partition_eq_count",
+        "ResolutionNext.MatchingModularArithmetic.modular_zero_iff_count_dvd",
+        "ResolutionNext.MatchingModularArithmetic.modular_zero_iff_count_zero",
+        "ResolutionNext.MatchingModularArithmetic.scaledInteger_correct",
+        "ResolutionNext.MatchingModularArithmetic.integral12_integer",
+        "ResolutionNext.MatchingModularArithmetic.integral12_add",
+        "ResolutionNext.MatchingModularArithmetic.integral12_edge",
+        "ResolutionNext.MatchingModularArithmetic.normalized_eq4_integral12",
+        "ResolutionNext.MatchingModularArithmetic.or2_integral12",
+        "ResolutionNext.MatchingModularArithmetic.or3_integral12",
+        "ResolutionNext.MatchingModularArithmetic.dictionary_modular_zero_iff",
+        "ResolutionNext.MatchingModularArithmetic.noncoprime_clearing_alias"
       ],
       "theorem_count": 17
     },
     {
-      "module": "SignedSourceAdapter",
-      "source": "forcing_push/lean/SignedSourceAdapter.lean",
-      "assembly_input": "lean/SignedSourceAdapter.lean",
-      "sha256": "9c2759536322454496dce40915898558273953def8e3ecb4c6a6e2cebdbda781",
+      "module": "MatchingWordReadout",
+      "source": "decision_push/lean/MatchingWordReadout.lean",
+      "assembly_input": "readout/MatchingWordReadout.lean",
+      "sha256": "ff33e9f13ca7d31139d517d6b126b8c3e3c0c966bd9c3f1bff945af372fa8f7e",
       "theorems": [
-        "SignedSourceAdapter.literal_correct",
-        "SignedSourceAdapter.clause_correct",
-        "SignedSourceAdapter.formula_correct",
-        "SignedSourceAdapter.satisfiable_preserved",
-        "SignedSourceAdapter.modelCount_preserved",
-        "SignedSourceAdapter.finite_network_nonzero_iff",
-        "SignedSourceAdapter.translate_size",
-        "SignedSourceAdapter.source_nonzero_iff_satisfiable",
-        "SignedSourceAdapter.source_nonzero_iff_encoded_CNFSAT",
-        "SignedSourceAdapter.source_count_exact",
-        "SignedSourceAdapter.source_size_bound",
-        "SignedSourceAdapter.source_cell_bound",
-        "SignedSourceAdapter.source_local_vertex_bound",
-        "SignedSourceAdapter.word_nonzero_iff_CNFSAT",
-        "SignedSourceAdapter.word_cell_bound",
-        "SignedSourceAdapter.word_local_vertex_bound"
+        "ResolutionNext.MatchingWordReadout.graph_residue_nonzero_iff_CNFSAT"
       ],
-      "theorem_count": 16
+      "theorem_count": 1
+    },
+    {
+      "module": "AllocatedModularReadout",
+      "source": "decision_push/lean/AllocatedModularReadout.lean",
+      "assembly_input": "readout/AllocatedModularReadout.lean",
+      "sha256": "a2a91d71cdb96a37eef20ef72dca528556f1df4f39e0d34461d1738f1750bb4b",
+      "theorems": [
+        "ResolutionNext.AllocatedModularReadout.primitive_integral12",
+        "ResolutionNext.AllocatedModularReadout.baseWeight_integral12",
+        "ResolutionNext.AllocatedModularReadout.applyWires_integral12",
+        "ResolutionNext.AllocatedModularReadout.program_unit_integral12",
+        "ResolutionNext.AllocatedModularReadout.program_residue_nonzero_iff_CNFSAT"
+      ],
+      "theorem_count": 5
     }
   ],
-  "new_endpoint_count": 161,
-  "endpoint_count": 3639,
-  "source_sha256": "7a45f18ec5754fd2c296fa1d1259512f44ab372aa0f05738eec21cf72252979f",
+  "new_endpoint_count": 180,
+  "endpoint_count": 3819,
+  "source_sha256": "532e386e66af5157b7b378ee0b3b5bc625c7c15aadebd439c66da31c2fba8ea6",
   "new_imports": [
-    "Mathlib.Data.Finset.SymmDiff",
-    "Mathlib.Tactic",
-    "Mathlib.Algebra.Field.Rat",
-    "Mathlib.Combinatorics.SimpleGraph.Matching",
-    "Mathlib.Algebra.BigOperators.Ring.List",
-    "Mathlib.Data.List.Sublists"
+    "Mathlib.Data.Nat.Pairing",
+    "Mathlib.Data.List.Nodup",
+    "Mathlib.Data.Nat.Size",
+    "Mathlib.Data.Nat.GCD.Basic"
   ],
   "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "lean_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
   "pvsnp_revision": "49e7ba37f3762d835585a0624c788021cf3d3259",
   "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
-  "assembly_transform": "Remove local import directives and print/check commands; append complete module bodies in separate sections, with namespaces retained.",
+  "assembly_transform": "Remove local import directives and print/check commands; append complete module bodies in separate sections, with namespaces retained. Disable only the inherited unusedSectionVars style linter in new sections, matching standalone module elaboration; theorem statements and proof bodies are retained.",
   "scope": "Fresh compilation of the complete application proof source and exact transitive axiom audit of every listed endpoint. The signed representation results do not establish a polynomial readout or resolve P versus NP.",
-  "HallFinite_seconds": 1.974,
-  "SATFormal_seconds": 384.144,
-  "CombinedAxiomAudit_seconds": 12.06,
-  "CurrentSignatures_seconds": 2.571,
+  "HallFinite_seconds": 1.816,
+  "SATFormal_seconds": 381.765,
+  "CombinedAxiomAudit_seconds": 11.025,
+  "CurrentSignatures_seconds": 2.898,
   "axioms": {
     "PvsNP.SATAssignment.npComplete_CNFSAT": [
       "propext",
@@ -16610,6 +16645,865 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.shift_eval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.pinFalse_eval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.guardTrue_eval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.modelCount_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.modelCount_head": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.pinFalse_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.guardTrue_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.threshold_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.shift_length": [
+      "propext"
+    ],
+    "ResolutionNext.ExactCountSpectrum.shift_occurrences": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.guardTrue_occurrences": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.threshold_clause_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.threshold_literal_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.threshold_network": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ExactCountSpectrum.fixed_modulus_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.tag_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.tags_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.partition_rename": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.baseWeight_same": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.baseWeight_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.baseWeight_symmetric": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.block_nodup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.blocks_cross_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.vertices_nodup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.vertex_count": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.block_signature": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.address_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.address_present": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.allocated_ports": [],
+    "AllocatedGraphNetwork.allocated_ports_nodup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.allocated_ports_present": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.allocated_graph_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.sum_select": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.allocated_graph_eq_fullTensor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.fullTensor_state_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.vertex_count_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.local_ports_length": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.wire_count_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.address_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.Primitive.size_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.Program.compile_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.Program.vertex_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.Program.wire_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.Program.address_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.Program.edgeTable_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.Program.edgeTable_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.Program.edgeTable_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.applyWires_at_unused": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.unitWires_weight_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.Program.unit_weight_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.Primitive.scaled_weight_palette": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.Program.base_weight_palette": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.Program.unit_weight_palette": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.Program.unit_edgeTable_palette": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphNetwork.assembledPalette_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ContextualZero.pairing_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ContextualZero.pairing_pairProbe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ContextualZero.projective_preserves_signed_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ContextualZero.paired_tests_force_projective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ContextualZero.signed_zero_iff_projective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ContextualZero.sparse_tests_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ContextualZero.minor_separator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ContextualZero.exists_sparse_separator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ContextualZero.anchored_signed_zero_iff_equal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ContextualZero.nonnegative_pairing_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ContextualZero.nonnegative_zero_iff_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.project_tick": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.project_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.project_start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.run_state": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.accepts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.haltsWithin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.polyTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.preimage_mem_POver": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.retract_mem_POver_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.bit_retraction": [
+      "propext"
+    ],
+    "NextResolution.AlphabetProjection.projectedCNFSAT_mem_P_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.signedValue_nonzero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.signed_description_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.equality_iff_signed_clock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.separation_iff_signed_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NextResolution.AlphabetProjection.every_finite_alphabet_target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularReadout.modelCount_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularReadout.finiteModelCount_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularReadout.wordNetwork_eq_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularReadout.wordCount_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularReadout.readModulus_large": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularReadout.readModulus_coprime": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularReadout.readModulus_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularReadout.count_mod_readModulus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularReadout.word_residue_nonzero_iff_CNFSAT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularReadout.word_residue_zero_iff_unsat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularReadout.fixed_moduli_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphExamples.freeVariable_unitWires": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphExamples.freeVariable_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphExamples.freeVariable_tensor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphExamples.closedEquality_unitWires": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphExamples.closedEquality_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphExamples.closedEquality_tensor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphExamples.reused_socket_not_singleUse": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AllocatedGraphExamples.reused_socket_actual_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AllocatedGraphExamples.reused_socket_naive_tensor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenGraphNetwork.openBlocks_flatten": [
+      "propext"
+    ],
+    "OpenGraphNetwork.remaining_nodup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenGraphNetwork.openBlocks_cross_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenGraphNetwork.wires_present_after_deletion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OpenGraphNetwork.allocated_open_graph_eq_tensor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenGraphNetwork.select_subset": [
+      "propext"
+    ],
+    "OpenGraphNetwork.Program.deletion_avoids_wires": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenGraphNetwork.Program.compile_signature": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenGraphNetwork.close_singleUse": [
+      "propext"
+    ],
+    "OpenGraphNetwork.remaining_deleteTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenGraphNetwork.deleteTwo_avoids_wires": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenGraphNetwork.close_two_ports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenGraphNetwork.close_two_unit_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SparseContinuation.unaryWeight_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SparseContinuation.unary_signature_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SparseContinuation.unary_vertices_nodup": [],
+    "ResolutionNext.SparseContinuation.pin_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SparseContinuation.selectorCell_paired": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SparseContinuation.paired_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SparseContinuation.selectorReceiver_paired": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SparseContinuation.fanout_all_eliminate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SparseContinuation.selectorNetwork_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SparseContinuation.selectorNetwork_is_pairProbe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SparseContinuation.selector_contexts_force_projective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SparseContinuation.selector_cell_budget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.rename_eval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.join_eval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.join_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.join_length": [
+      "propext"
+    ],
+    "ResolutionNext.ModularPadding.join_occurrences": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.pad_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.pad_network": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.pad_preserves_nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.pad_residue_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.pad_clause_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.pad_literal_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.binaryPad_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.binaryPad_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.binaryPad_zero_residue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ModularPadding.binaryPad_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenGraphExamples.openEquality_signature": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenGraphExamples.deleted_wire_actual_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenGraphExamples.deleted_wire_naive_tensor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SourceProfileDistinction.fixedHidden_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SourceProfileDistinction.disjunction_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SourceProfileDistinction.source_profiles_same_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SourceProfileDistinction.source_profiles_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SourceProfileDistinction.all_nonnegative_completions_agree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SourceProfileDistinction.actual_signed_completion_separates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SourceProfileDistinction.source_profiles_not_projective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SourceProfileDistinction.source_profiles_not_signed_equivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.SourceProfileDistinction.closed_source_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ZeroOnlyLinearInterface.independent_of_zero_only_readout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ZeroOnlyLinearInterface.dimension_of_zero_only_readout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.ZeroOnlyLinearInterface.equality_zero_only_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.map_partition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.rational_partition_agrees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.partition_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.integer_clear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.integer_modular_evaluation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.cleared_partition_eq_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.modular_zero_iff_count_dvd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.modular_zero_iff_count_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.scaledInteger_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.integral12_integer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.integral12_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.integral12_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.normalized_eq4_integral12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.or2_integral12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.or3_integral12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.dictionary_modular_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingModularArithmetic.noncoprime_clearing_alias": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.MatchingWordReadout.graph_residue_nonzero_iff_CNFSAT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.AllocatedModularReadout.primitive_integral12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.AllocatedModularReadout.baseWeight_integral12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.AllocatedModularReadout.applyWires_integral12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.AllocatedModularReadout.program_unit_integral12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ResolutionNext.AllocatedModularReadout.program_residue_nonzero_iff_CNFSAT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "axiom_union": [
@@ -16617,5 +17511,5 @@
     "Quot.sound",
     "propext"
   ],
-  "compiled_sha256": "503086521d933681707ec3078140bb3f48d53c9daa54de391cef773cc8950476"
+  "compiled_sha256": "4b860e1668d07f9c7ba63ef7cbba5c69d8597614db0eee0c05987c6d3b046fcb"
 }

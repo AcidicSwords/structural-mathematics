@@ -1,7 +1,7 @@
 """Index the completed full-source audit; this program is not a proof checker.
 
 Sources must match the executed receipt before any new manifest is written.
-The previous uniform-composition checkpoint remains immutable in its own directory.
+The previous signed-representation checkpoint remains immutable in its own directory.
 """
 from pathlib import Path
 import hashlib
@@ -9,23 +9,9 @@ import json
 import re
 
 APP = Path(__file__).resolve().parent
-PREVIOUS_INDEX = 'THEOREM_INDEX_RESOLUTION.json'
-PREVIOUS_EVIDENCE = 'evidence/resolution_checkpoint'
-CONTRACTS = {
-    'MatchingFanout': 'SAT.18',
-    'MatchingFanoutGraph': 'SAT.18',
-    'PinnedBasisObstruction': 'SAT.19',
-    'SignedMatchingEscape': 'SAT.20',
-    'SignedClauseGadgets': 'SAT.20',
-    'SignedMatchingSoundness': 'SAT.20',
-    'SuccinctTraceValidity': 'SAT.21',
-    'SignedGraphGluing': 'SAT.22',
-    'SignedTensorAssembly': 'SAT.23',
-    'SignedFactorNetwork': 'SAT.23',
-    'SignedCNFTensorNetwork': 'SAT.23',
-    'SignedSourceAdapter': 'SAT.25',
-    'SignedReadoutDiscriminator': 'SAT.24',
-}
+PREVIOUS_INDEX = 'THEOREM_INDEX_FORCING.json'
+PREVIOUS_EVIDENCE = 'evidence/forcing_checkpoint'
+CONTRACTS = {'ExactCountSpectrum': 'SAT.29', 'ModularReadout': 'SAT.29', 'ModularPadding': 'SAT.29', 'AllocatedGraphNetwork': 'SAT.27', 'AllocatedGraphExamples': 'SAT.27', 'OpenGraphNetwork': 'SAT.27', 'OpenGraphExamples': 'SAT.27', 'ContextualZero': 'SAT.28', 'SparseContinuation': 'SAT.28', 'SourceProfileDistinction': 'SAT.28', 'ZeroOnlyLinearInterface': 'SAT.28', 'MatchingModularArithmetic': 'SAT.30', 'MatchingWordReadout': 'SAT.30', 'AllocatedModularReadout': 'SAT.30', 'AlphabetProjection': 'SAT.26'}
 
 
 def sha(path):
@@ -70,14 +56,7 @@ def main():
             'verification_checkpoint': 'evidence/current/consolidation_receipt.json',
         })
     dependencies = dict(old['dependency_graph'])
-    dependencies.update({'SAT.18': ['SAT.01'],
-                         'SAT.19': ['SAT.18'],
-                         'SAT.20': ['SAT.18'],
-                         'SAT.21': ['SI.27', 'SAT.15'],
-                         'SAT.22': ['SAT.20'],
-                         'SAT.23': ['SAT.20'],
-                         'SAT.24': ['SAT.19', 'SAT.20'],
-                         'SAT.25': ['SI.27', 'SAT.23']})
+    dependencies.update({'SAT.26':['SAT.15','SAT.25'], 'SAT.27':['SAT.20','SAT.22'], 'SAT.28':['SAT.20','SAT.23'], 'SAT.29':['SAT.23','SAT.25'], 'SAT.30':['SAT.25','SAT.27','SAT.29']})
     index = {
         'schema': 3, 'source_contracts': 'docs/SAT_COMPILER.md (repository root)',
         'written_proofs': 'CURRENT_RESEARCH.md', 'preceding_index': PREVIOUS_INDEX,
@@ -87,19 +66,12 @@ def main():
         'complete_source_sha256': receipt['source_sha256'],
         'axiom_union': receipt['axiom_union'], 'records': records,
         'dependency_graph': dependencies,
-        'scope': 'Exact Lean declarations, retained hypotheses, source bindings and standard '
-                 'axioms. Every complete-source proof body was compiled. The receipt and '
-                 'manifest contain the complete endpoint inventory; records provide modular '
-                 'navigation, not a full elaborated-term dependency graph. The new graph '
-                 'support obstruction is specific to ordinary matching deletion semantics. '
-                 'Signed rational gadgets escape it. The report distinguishes local tables, '
-                 'graph composition, tensor contraction, finite descriptions, and physical '
-                 'polynomial runtime. No P-versus-NP resolution is asserted.'
+        'scope': 'Exact Lean declarations, retained hypotheses and source bindings. The complete application source was compiled and every endpoint audited. The current continuation proves actual graph allocation and open boundaries, continuation-relative zero quotients, exact modular readout laws and finite-alphabet physical-machine targets. Source-to-program incidence and total polynomial evaluation remain separate obligations. No P-versus-NP resolution is asserted.'
 
     }
     (APP / 'THEOREM_INDEX.json').write_text(json.dumps(index, indent=2) + '\n')
     old_manifest = json.loads((APP / PREVIOUS_EVIDENCE / 'source_manifest.json').read_text())
-    suites = list(old_manifest['python_suites']) + ['forcing_push/test_signed_graph.py']
+    suites = list(old_manifest['python_suites']) + ['decision_push/test_selector_graph.py']
     assert len(suites) == len(set(suites))
     controls = sorted(str(p.relative_to(APP)) for p in (APP / 'controls').rglob('*.lean'))
     semantic = json.loads((APP / 'evidence/current/semantic_replay.json').read_text())

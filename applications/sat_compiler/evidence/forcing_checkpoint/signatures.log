@@ -1,0 +1,559 @@
+@MatchingFanout.Matchable.partner : ∀ {V : Type u_1} [inst : DecidableEq V] {E : V → V → Prop},
+  (∀ {a b : V}, E a b → E b a) →
+    ∀ {S : Finset V},
+      MatchingFanout.Matchable E S →
+        ∀ {a : V}, a ∈ S → ∃ b ∈ S, a ≠ b ∧ E a b ∧ MatchingFanout.Matchable E ((S.erase a).erase b)
+@MatchingFanout.Matchable.nested_boundary_exchange : ∀ {V : Type u_1} [inst : DecidableEq V] {E : V → V → Prop},
+  (∀ {a b : V}, E a b → E b a) →
+    ∀ {S T : Finset V},
+      T ⊆ S →
+        MatchingFanout.Matchable E S →
+          MatchingFanout.Matchable E (S \ T) →
+            ∀ {a : V}, a ∈ T → ∃ b ∈ T, a ≠ b ∧ MatchingFanout.Matchable E ((S.erase a).erase b)
+@MatchingFanout.Matchable.two_port_deletion : ∀ {V : Type u_1} [inst : DecidableEq V] {E : V → V → Prop},
+  (∀ {a b : V}, E a b → E b a) →
+    ∀ {S T : Finset V},
+      T ⊆ S →
+        MatchingFanout.Matchable E S →
+          MatchingFanout.Matchable E (S \ T) → 2 < T.card → ∃ D ⊆ T, D.card = 2 ∧ MatchingFanout.Matchable E (S \ D)
+@MatchingFanout.no_equality_boundary_of_two_lt_card : ∀ {V : Type u_1} [inst : DecidableEq V] {E : V → V → Prop},
+  (∀ {a b : V}, E a b → E b a) → ∀ {S T : Finset V}, T ⊆ S → 2 < T.card → ¬MatchingFanout.EqualityBoundary E S T
+@MatchingFanout.no_four_port_equality_boundary : ∀ {V : Type u_1} [inst : DecidableEq V] {E : V → V → Prop},
+  (∀ {a b : V}, E a b → E b a) → ∀ {S T : Finset V}, T ⊆ S → T.card = 4 → ¬MatchingFanout.EqualityBoundary E S T
+@MatchingFanout.Matchable.symmetric_exchange : ∀ {V : Type u_1} [inst : DecidableEq V] {E : V → V → Prop},
+  (∀ {a b : V}, E a b → E b a) →
+    ∀ {A B : Finset V},
+      MatchingFanout.Matchable E A →
+        MatchingFanout.Matchable E B →
+          ∀ {a : V},
+            a ∈ symmDiff A B →
+              ∃ b ∈ symmDiff A B,
+                a ≠ b ∧ MatchingFanout.Matchable E (symmDiff A {a, b}) ∧ MatchingFanout.Matchable E (symmDiff B {a, b})
+@MatchingFanout.boundary_symmetric_exchange : ∀ {V : Type u_1} [inst : DecidableEq V] {E : V → V → Prop},
+  (∀ {a b : V}, E a b → E b a) →
+    ∀ {S D₁ D₂ : Finset V},
+      D₁ ⊆ S →
+        D₂ ⊆ S →
+          MatchingFanout.Matchable E (S \ D₁) →
+            MatchingFanout.Matchable E (S \ D₂) →
+              ∀ {a : V},
+                a ∈ symmDiff D₁ D₂ →
+                  ∃ b ∈ symmDiff D₁ D₂,
+                    a ≠ b ∧
+                      MatchingFanout.Matchable E (S \ symmDiff D₁ {a, b}) ∧
+                        MatchingFanout.Matchable E (S \ symmDiff D₂ {a, b})
+@MatchingFanout.no_antipodal_boundary_of_two_lt_card : ∀ {V : Type u_1} [inst : DecidableEq V] {E : V → V → Prop},
+  (∀ {a b : V}, E a b → E b a) →
+    ∀ {S T P : Finset V}, T ⊆ S → P ⊆ T → 2 < T.card → ¬MatchingFanout.AntipodalBoundary E S T P
+@PinnedBasisObstruction.pins_force_monomial : ∀ {K : Type u_1} [inst : Field K] (a b c d : K),
+  PinnedBasisObstruction.det2 a b c d ≠ 0 →
+    PinnedBasisObstruction.pinParity a c →
+      PinnedBasisObstruction.pinParity b d → b = 0 ∧ c = 0 ∧ a ≠ 0 ∧ d ≠ 0 ∨ a = 0 ∧ d = 0 ∧ b ≠ 0 ∧ c ≠ 0
+@PinnedBasisObstruction.dual_contraction : ∀ {K : Type u_1} [inst : Field K] (a b c d x₀ x₁ y₀ y₁ : K),
+  (d * x₀ - c * x₁) * (a * y₀ + b * y₁) + (-b * x₀ + a * x₁) * (c * y₀ + d * y₁) =
+    PinnedBasisObstruction.det2 a b c d * (x₀ * y₀ + x₁ * y₁)
+@PinnedBasisObstruction.pins_preserve_dual_eq4_support : ∀ {K : Type u_1} [inst : Field K] (a b c d : K),
+  PinnedBasisObstruction.det2 a b c d ≠ 0 →
+    PinnedBasisObstruction.pinParity a c →
+      PinnedBasisObstruction.pinParity b d →
+        PinnedBasisObstruction.dualEq4 a b c d 0 ≠ 0 ∧
+          PinnedBasisObstruction.dualEq4 a b c d 1 = 0 ∧
+            PinnedBasisObstruction.dualEq4 a b c d 2 = 0 ∧
+              PinnedBasisObstruction.dualEq4 a b c d 3 = 0 ∧ PinnedBasisObstruction.dualEq4 a b c d 4 ≠ 0
+PinnedBasisObstruction.hadamard_invertible : PinnedBasisObstruction.det2 1 1 1 (-1) ≠ 0
+PinnedBasisObstruction.hadamard_eq4_is_even : PinnedBasisObstruction.dualEq4 1 1 1 (-1) 0 = 2 ∧
+  PinnedBasisObstruction.dualEq4 1 1 1 (-1) 1 = 0 ∧
+    PinnedBasisObstruction.dualEq4 1 1 1 (-1) 2 = 2 ∧
+      PinnedBasisObstruction.dualEq4 1 1 1 (-1) 3 = 0 ∧ PinnedBasisObstruction.dualEq4 1 1 1 (-1) 4 = 2
+PinnedBasisObstruction.hadamard_pins_have_mixed_parity : ¬PinnedBasisObstruction.pinParity 1 1 ∧
+  ¬PinnedBasisObstruction.pinParity 1 (-1)
+SignedMatchingEscape.weight_symmetric : ∀ (a b : ℕ), SignedMatchingEscape.weight a b = SignedMatchingEscape.weight b a
+SignedMatchingEscape.remaining_nodup : ∀ (d₀ d₁ d₂ d₃ : Bool), (SignedMatchingEscape.remaining d₀ d₁ d₂ d₃).Nodup
+SignedMatchingEscape.signature_table : ∀ (d₀ d₁ d₂ d₃ : Bool),
+  SignedMatchingEscape.signature d₀ d₁ d₂ d₃ =
+    if (d₀ && d₁ && d₂ && d₃) = true then 1 else if (!d₀ && !d₁ && !d₂ && !d₃) = true then -12 else 0
+SignedMatchingEscape.signed_support_is_eq4 : ∀ (d₀ d₁ d₂ d₃ : Bool),
+  SignedMatchingEscape.signature d₀ d₁ d₂ d₃ ≠ 0 ↔
+    d₀ = false ∧ d₁ = false ∧ d₂ = false ∧ d₃ = false ∨ d₀ = true ∧ d₁ = true ∧ d₂ = true ∧ d₃ = true
+SignedMatchingEscape.cancellation_despite_nonzero_matching : SignedMatchingEscape.signature true true false false = 0 ∧
+  SignedMatchingEscape.weight 2 3 * SignedMatchingEscape.weight 4 5 ≠ 0
+SignedMatchingEscape.normalizedWeight_symmetric : ∀ (a b : ℕ),
+  SignedMatchingEscape.normalizedWeight a b = SignedMatchingEscape.normalizedWeight b a
+SignedMatchingEscape.normalized_signature_is_eq4 : ∀ (d₀ d₁ d₂ d₃ : Bool),
+  SignedMatchingEscape.normalizedSignature d₀ d₁ d₂ d₃ = if (d₀ == d₁ && d₁ == d₂ && d₂ == d₃) = true then 1 else 0
+ForcingPush.SuccinctTraceValidity.idleRows_iff : ∀ (initial : Bool) (rows : List Bool),
+  ForcingPush.SuccinctTraceValidity.IdleRows initial rows ↔ ∀ value ∈ rows, value = initial
+ForcingPush.SuccinctTraceValidity.halted_injective : ∀ (M : PvsNP.Machine Bool) (tape : M.Tape),
+  Function.Injective (ForcingPush.SuccinctTraceValidity.halted M tape)
+ForcingPush.SuccinctTraceValidity.physical_halted_iff_idle : ∀ (M : PvsNP.Machine Bool) (tape : M.Tape) (initial : Bool)
+  (rows : List Bool),
+  ForcingPush.SuccinctTraceValidity.PhysicalRows M (ForcingPush.SuccinctTraceValidity.halted M tape initial)
+      (List.map (ForcingPush.SuccinctTraceValidity.halted M tape) rows) ↔
+    ForcingPush.SuccinctTraceValidity.IdleRows initial rows
+@ForcingPush.SuccinctTraceValidity.rowCircuit_eval : ∀ {n : ℕ} (c : PvsNP.Circuits.BooleanCircuit n)
+  (x : Fin (n + 1) → Bool), (ForcingPush.SuccinctTraceValidity.rowCircuit c).eval x = (x 0 && c.eval (x ∘ Fin.succ))
+@ForcingPush.SuccinctTraceValidity.rowCircuit_size : ∀ {n : ℕ} (c : PvsNP.Circuits.BooleanCircuit n),
+  (ForcingPush.SuccinctTraceValidity.rowCircuit c).size = c.size + 1
+@ForcingPush.SuccinctTraceValidity.rows_length : ∀ {n : ℕ} (c : PvsNP.Circuits.BooleanCircuit n),
+  (ForcingPush.SuccinctTraceValidity.rows c).length = 2 ^ (n + 1)
+@ForcingPush.SuccinctTraceValidity.rows_split : ∀ {n : ℕ} (c : PvsNP.Circuits.BooleanCircuit n),
+  ForcingPush.SuccinctTraceValidity.rows c = List.replicate (2 ^ n) false ++ PvsNP.Circuits.truthTable n c.eval
+@ForcingPush.SuccinctTraceValidity.rows_initial_false : ∀ {n : ℕ} (c : PvsNP.Circuits.BooleanCircuit n),
+  (ForcingPush.SuccinctTraceValidity.rows c).head? = some false
+ForcingPush.SuccinctTraceValidity.idle_truthTable_iff : ∀ (n : ℕ) (f : (Fin n → Bool) → Bool),
+  ForcingPush.SuccinctTraceValidity.IdleRows false (PvsNP.Circuits.truthTable n f) ↔ ∀ (x : Fin n → Bool), f x = false
+@ForcingPush.SuccinctTraceValidity.idle_rows_iff_no_accept : ∀ {n : ℕ} (c : PvsNP.Circuits.BooleanCircuit n),
+  ForcingPush.SuccinctTraceValidity.IdleRows false (ForcingPush.SuccinctTraceValidity.rows c) ↔ ¬∃ x, c.eval x = true
+ForcingPush.SuccinctTraceValidity.first_true_split : ∀ (xs : List Bool),
+  true ∈ xs → ∃ k rest, xs = List.replicate k false ++ true :: rest
+@ForcingPush.SuccinctTraceValidity.rows_first_violation_of_accept : ∀ {n : ℕ} (c : PvsNP.Circuits.BooleanCircuit n)
+  (x : Fin n → Bool),
+  c.eval x = true → ∃ k rest, ForcingPush.SuccinctTraceValidity.rows c = List.replicate (k + 1) false ++ true :: rest
+ForcingPush.SuccinctTraceValidity.afterFirstTick_eq_halted : ForcingPush.SuccinctTraceValidity.afterFirstTick =
+  ForcingPush.SuccinctTraceValidity.halted ForcingPush.SuccinctTraceValidity.rejector
+    ForcingPush.SuccinctTraceValidity.afterFirstTick.tape false
+@ForcingPush.SuccinctTraceValidity.physical_claimedRun_iff_no_accept : ∀ {n : ℕ} (c : PvsNP.Circuits.BooleanCircuit n),
+  ForcingPush.SuccinctTraceValidity.PhysicalRows ForcingPush.SuccinctTraceValidity.rejector
+      (ForcingPush.SuccinctTraceValidity.rejector.start []) (ForcingPush.SuccinctTraceValidity.claimedRun c) ↔
+    ¬∃ x, c.eval x = true
+ForcingPush.SuccinctTraceValidity.constant_false_claimedRun_valid : ∀ (n : ℕ),
+  ForcingPush.SuccinctTraceValidity.PhysicalRows ForcingPush.SuccinctTraceValidity.rejector
+    (ForcingPush.SuccinctTraceValidity.rejector.start [])
+    (ForcingPush.SuccinctTraceValidity.claimedRun (PvsNP.Circuits.BooleanCircuit.const n false))
+ForcingPush.SuccinctTraceValidity.constant_true_claimedRun_invalid : ∀ (n : ℕ),
+  ¬ForcingPush.SuccinctTraceValidity.PhysicalRows ForcingPush.SuccinctTraceValidity.rejector
+      (ForcingPush.SuccinctTraceValidity.rejector.start [])
+      (ForcingPush.SuccinctTraceValidity.claimedRun (PvsNP.Circuits.BooleanCircuit.const n true))
+@ForcingPush.SuccinctTraceValidity.physical_first_violation_of_accept : ∀ {n : ℕ} (c : PvsNP.Circuits.BooleanCircuit n)
+  (x : Fin n → Bool),
+  c.eval x = true →
+    ∃ before after,
+      ForcingPush.SuccinctTraceValidity.claimedRun c =
+          before ++
+            ForcingPush.SuccinctTraceValidity.halted ForcingPush.SuccinctTraceValidity.rejector
+                ForcingPush.SuccinctTraceValidity.afterFirstTick.tape false ::
+              ForcingPush.SuccinctTraceValidity.halted ForcingPush.SuccinctTraceValidity.rejector
+                  ForcingPush.SuccinctTraceValidity.afterFirstTick.tape true ::
+                after ∧
+        ForcingPush.SuccinctTraceValidity.rejector.tick
+            (ForcingPush.SuccinctTraceValidity.halted ForcingPush.SuccinctTraceValidity.rejector
+              ForcingPush.SuccinctTraceValidity.afterFirstTick.tape false) ≠
+          ForcingPush.SuccinctTraceValidity.halted ForcingPush.SuccinctTraceValidity.rejector
+            ForcingPush.SuccinctTraceValidity.afterFirstTick.tape true
+ForcingPush.SuccinctTraceValidity.source_claimedRun_iff_unsat : ∀ (F : PvsNP.CNF.Formula ℕ),
+  ForcingPush.SuccinctTraceValidity.PhysicalRows ForcingPush.SuccinctTraceValidity.rejector
+      (ForcingPush.SuccinctTraceValidity.rejector.start [])
+      (ForcingPush.SuccinctTraceValidity.claimedRun (GlobalPush.QuadraticCircuit.encodedFormulaCircuit F)) ↔
+    ¬PvsNP.CNF.Satisfiable F
+ForcingPush.SuccinctTraceValidity.source_physical_violation_of_sat : ∀ (F : PvsNP.CNF.Formula ℕ),
+  PvsNP.CNF.Satisfiable F →
+    ∃ before after,
+      ForcingPush.SuccinctTraceValidity.claimedRun (GlobalPush.QuadraticCircuit.encodedFormulaCircuit F) =
+          before ++
+            ForcingPush.SuccinctTraceValidity.halted ForcingPush.SuccinctTraceValidity.rejector
+                ForcingPush.SuccinctTraceValidity.afterFirstTick.tape false ::
+              ForcingPush.SuccinctTraceValidity.halted ForcingPush.SuccinctTraceValidity.rejector
+                  ForcingPush.SuccinctTraceValidity.afterFirstTick.tape true ::
+                after ∧
+        ForcingPush.SuccinctTraceValidity.rejector.tick
+            (ForcingPush.SuccinctTraceValidity.halted ForcingPush.SuccinctTraceValidity.rejector
+              ForcingPush.SuccinctTraceValidity.afterFirstTick.tape false) ≠
+          ForcingPush.SuccinctTraceValidity.halted ForcingPush.SuccinctTraceValidity.rejector
+            ForcingPush.SuccinctTraceValidity.afterFirstTick.tape true
+ForcingPush.SuccinctTraceValidity.sourceCircuit_size : ∀ (F : PvsNP.CNF.Formula ℕ),
+  (ForcingPush.SuccinctTraceValidity.sourceCircuit F).size ≤ 2 * (PvsNP.CNFCode.encode F).length + 2
+ForcingPush.SuccinctTraceValidity.decode_sourceCode : ∀ (F : PvsNP.CNF.Formula ℕ),
+  PvsNP.Circuits.decodeCircuit ((PvsNP.CNFCode.encode F).length + 2) (2 * (PvsNP.CNFCode.encode F).length + 2)
+      (ForcingPush.SuccinctTraceValidity.sourceCode F) =
+    some (ForcingPush.SuccinctTraceValidity.sourceCircuit F)
+ForcingPush.SuccinctTraceValidity.sourceCode_length_le : ∀ (F : PvsNP.CNF.Formula ℕ),
+  (ForcingPush.SuccinctTraceValidity.sourceCode F).length ≤
+    12 * (PvsNP.CNFCode.encode F).length ^ 2 + 44 * (PvsNP.CNFCode.encode F).length + 36
+ForcingPush.SuccinctTraceValidity.decode_framedSourceCode : ∀ (F : PvsNP.CNF.Formula ℕ),
+  ForcingPush.SuccinctTraceValidity.decodeFramedSourceCode (ForcingPush.SuccinctTraceValidity.framedSourceCode F) =
+    some
+      ⟨(PvsNP.CNFCode.encode F).length + 2,
+        (2 * (PvsNP.CNFCode.encode F).length + 2, ForcingPush.SuccinctTraceValidity.sourceCircuit F)⟩
+ForcingPush.SuccinctTraceValidity.framedSourceCode_valid_iff_unsat : ∀ (F : PvsNP.CNF.Formula ℕ),
+  ForcingPush.SuccinctTraceValidity.FramedHistoryValid (ForcingPush.SuccinctTraceValidity.framedSourceCode F) ↔
+    ¬PvsNP.CNF.Satisfiable F
+ForcingPush.SuccinctTraceValidity.framedSourceCode_length_le : ∀ (F : PvsNP.CNF.Formula ℕ),
+  (ForcingPush.SuccinctTraceValidity.framedSourceCode F).length ≤
+    12 * (PvsNP.CNFCode.encode F).length ^ 2 + 47 * (PvsNP.CNFCode.encode F).length + 42
+@MatchingFanout.Matchable.to_subgraph_matching : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V}
+  {S : Finset V}, MatchingFanout.Matchable G.Adj S → ∃ M, M.verts = ↑S ∧ M.IsMatching
+@MatchingFanout.matchable_of_subgraph_matching : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V}
+  {S : Finset V} {M : G.Subgraph}, M.verts = ↑S → M.IsMatching → MatchingFanout.Matchable G.Adj S
+@MatchingFanout.matchable_iff_subgraph_matching : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V}
+  {S : Finset V}, MatchingFanout.Matchable G.Adj S ↔ ∃ M, M.verts = ↑S ∧ M.IsMatching
+@MatchingFanout.no_graph_antipodal_boundary : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V}
+  {S T P : Finset V},
+  T ⊆ S → P ⊆ T → 2 < T.card → ¬∀ D ⊆ T, (∃ M, M.verts = ↑(S \ D) ∧ M.IsMatching) ↔ D = P ∨ D = T \ P
+SignedClauseGadgets.edge_symmetric : ∀ (u v : ℕ) (q : ℚ) (a b : ℕ),
+  SignedClauseGadgets.edge u v q a b = SignedClauseGadgets.edge u v q b a
+SignedClauseGadgets.or3Weight_symmetric : ∀ (a b : ℕ),
+  SignedClauseGadgets.or3Weight a b = SignedClauseGadgets.or3Weight b a
+SignedClauseGadgets.or2Weight_symmetric : ∀ (a b : ℕ),
+  SignedClauseGadgets.or2Weight a b = SignedClauseGadgets.or2Weight b a
+SignedClauseGadgets.or3_inputs_nodup : ∀ (x y z : Bool),
+  (SignedClauseGadgets.inputPair 0 x ++ SignedClauseGadgets.inputPair 1 y ++ SignedClauseGadgets.inputPair 2 z).Nodup
+SignedClauseGadgets.or2_inputs_nodup : ∀ (x y : Bool),
+  (SignedClauseGadgets.inputPair 0 x ++ SignedClauseGadgets.inputPair 1 y).Nodup
+SignedClauseGadgets.or1_inputs_nodup : ∀ (x : Bool), (SignedClauseGadgets.inputPair 0 x).Nodup
+SignedClauseGadgets.or3_exact : ∀ (x y z : Bool),
+  SignedClauseGadgets.or3Signature x y z = if (x || y || z) = true then 1 else 0
+SignedClauseGadgets.or2_exact : ∀ (x y : Bool), SignedClauseGadgets.or2Signature x y = if (x || y) = true then 1 else 0
+SignedClauseGadgets.or1_exact : ∀ (x : Bool), SignedClauseGadgets.or1Signature x = if x = true then 1 else 0
+SignedClauseGadgets.eq2_exact : ∀ (x y : Bool), SignedClauseGadgets.eq2Signature x y = if (x == y) = true then 1 else 0
+SignedClauseGadgets.neq2_exact : ∀ (x y : Bool),
+  SignedClauseGadgets.neq2Signature x y = if (x != y) = true then 1 else 0
+SignedMatchingSoundness.nonzero_partition_has_matching : ∀ (weight : ℕ → ℕ → ℚ) (vertices : List ℕ),
+  vertices.Nodup →
+    SignedMatchingEscape.partition weight vertices ≠ 0 →
+      MatchingFanout.Matchable (fun a b => weight a b ≠ 0) vertices.toFinset
+SignedMatchingSoundness.partition_nonnegative : ∀ (weight : ℕ → ℕ → ℚ),
+  (∀ (a b : ℕ), 0 ≤ weight a b) → ∀ (vertices : List ℕ), 0 ≤ SignedMatchingEscape.partition weight vertices
+SignedMatchingSoundness.matching_has_positive_partition : ∀ (weight : ℕ → ℕ → ℚ),
+  (∀ (a b : ℕ), 0 ≤ weight a b) →
+    (∀ (a b : ℕ), weight a b = weight b a) →
+      ∀ (vertices : List ℕ),
+        vertices.Nodup →
+          MatchingFanout.Matchable (fun a b => weight a b ≠ 0) vertices.toFinset →
+            0 < SignedMatchingEscape.partition weight vertices
+SignedMatchingSoundness.nonnegative_support_faithful : ∀ (weight : ℕ → ℕ → ℚ),
+  (∀ (a b : ℕ), 0 ≤ weight a b) →
+    (∀ (a b : ℕ), weight a b = weight b a) →
+      ∀ (vertices : List ℕ),
+        vertices.Nodup →
+          (SignedMatchingEscape.partition weight vertices ≠ 0 ↔
+            MatchingFanout.Matchable (fun a b => weight a b ≠ 0) vertices.toFinset)
+SignedMatchingSoundness.cancellation_has_actual_matching : SignedMatchingEscape.partition SignedMatchingEscape.weight
+      [2, 3, 4, 5] =
+    0 ∧
+  MatchingFanout.Matchable (fun a b => SignedMatchingEscape.weight a b ≠ 0) {2, 3, 4, 5}
+SignedGraphGluing.partition_append_of_no_cross : ∀ (w : ℕ → ℕ → ℚ) (A B : List ℕ),
+  (∀ a ∈ A, ∀ b ∈ B, w a b = 0) →
+    SignedMatchingEscape.partition w (A ++ B) = SignedMatchingEscape.partition w A * SignedMatchingEscape.partition w B
+SignedGraphGluing.partition_one_bridge_head : ∀ (w : ℕ → ℕ → ℚ),
+  (∀ (a b : ℕ), w a b = w b a) →
+    ∀ (u v : ℕ) (A B : List ℕ) (c : ℚ),
+      (u :: A).Nodup →
+        (v :: B).Nodup →
+          (u :: A).Disjoint (v :: B) →
+            (∀ a ∈ u :: A, ∀ b ∈ v :: B, w a b = if a = u ∧ b = v then c else 0) →
+              SignedMatchingEscape.partition w (u :: A ++ v :: B) =
+                SignedMatchingEscape.partition w (u :: A) * SignedMatchingEscape.partition w (v :: B) +
+                  c * SignedMatchingEscape.partition w A * SignedMatchingEscape.partition w B
+SignedGraphGluing.deletionMinor_cons : ∀ (w : ℕ → ℕ → ℚ) (D : Finset ℕ) (a : ℕ) (rest : List ℕ),
+  rest.Nodup →
+    a ∉ D →
+      SignedGraphGluing.deletionMinor w D (a :: rest) =
+        (List.map (fun b => w a b * SignedGraphGluing.deletionMinor w D (rest.erase b)) rest).sum
+SignedGraphGluing.partition_congr_on : ∀ (w w' : ℕ → ℕ → ℚ) (V : List ℕ),
+  (∀ a ∈ V, ∀ b ∈ V, w a b = w' a b) → SignedMatchingEscape.partition w V = SignedMatchingEscape.partition w' V
+SignedGraphGluing.addEdge_symmetric : ∀ (w : ℕ → ℕ → ℚ),
+  (∀ (a b : ℕ), w a b = w b a) →
+    ∀ (u v : ℕ) (c : ℚ) (a b : ℕ), SignedGraphGluing.addEdge w u v c a b = SignedGraphGluing.addEdge w u v c b a
+SignedGraphGluing.partition_addEdge_of_missing : ∀ (w : ℕ → ℕ → ℚ) (u v : ℕ) (c : ℚ) (V : List ℕ),
+  u ∉ V ∨ v ∉ V →
+    SignedMatchingEscape.partition (SignedGraphGluing.addEdge w u v c) V = SignedMatchingEscape.partition w V
+SignedGraphGluing.deletionMinor_pair : ∀ (w : ℕ → ℕ → ℚ) (u v : ℕ) (V : List ℕ),
+  V.Nodup →
+    u ∈ V → v ∈ V → SignedGraphGluing.deletionMinor w {u, v} V = SignedMatchingEscape.partition w ((V.erase u).erase v)
+SignedGraphGluing.partition_addEdge_minor : ∀ (w : ℕ → ℕ → ℚ) (u v : ℕ) (c : ℚ) (V : List ℕ),
+  u ≠ v →
+    V.Nodup →
+      SignedMatchingEscape.partition (SignedGraphGluing.addEdge w u v c) V =
+        SignedMatchingEscape.partition w V + c * SignedGraphGluing.deletionMinor w {u, v} V
+SignedGraphGluing.partition_addEdge : ∀ (w : ℕ → ℕ → ℚ),
+  (∀ (a b : ℕ), w a b = w b a) →
+    ∀ (u v : ℕ) (c : ℚ) (V : List ℕ),
+      u ≠ v →
+        V.Nodup →
+          u ∈ V →
+            v ∈ V →
+              SignedMatchingEscape.partition (SignedGraphGluing.addEdge w u v c) V =
+                SignedMatchingEscape.partition w V + c * SignedMatchingEscape.partition w ((V.erase u).erase v)
+SignedGraphGluing.addEdge_add : ∀ (w : ℕ → ℕ → ℚ) (u v : ℕ) (c d : ℚ),
+  SignedGraphGluing.addEdge (SignedGraphGluing.addEdge w u v c) u v d = SignedGraphGluing.addEdge w u v (c + d)
+SignedGraphGluing.partition_one_bridge : ∀ (w : ℕ → ℕ → ℚ),
+  (∀ (a b : ℕ), w a b = w b a) →
+    ∀ (u v : ℕ) (A B : List ℕ) (c : ℚ),
+      A.Nodup →
+        B.Nodup →
+          A.Disjoint B →
+            u ∈ A →
+              v ∈ B →
+                (∀ a ∈ A, ∀ b ∈ B, w a b = if a = u ∧ b = v then c else 0) →
+                  SignedMatchingEscape.partition w (A ++ B) =
+                    SignedMatchingEscape.partition w A * SignedMatchingEscape.partition w B +
+                      c * SignedMatchingEscape.partition w (A.erase u) * SignedMatchingEscape.partition w (B.erase v)
+SignedGraphGluing.boundaryExpansion_cons : ∀ (w : ℕ → ℕ → ℚ) (V : List ℕ) (e : SignedGraphGluing.Wire)
+  (W : List SignedGraphGluing.Wire),
+  SignedGraphGluing.boundaryExpansion w V (e :: W) =
+    SignedGraphGluing.boundaryExpansion w V W +
+      e.coefficient * SignedGraphGluing.boundaryExpansion w ((V.erase e.left).erase e.right) W
+SignedGraphGluing.applyWires_symmetric : ∀ (w : ℕ → ℕ → ℚ),
+  (∀ (a b : ℕ), w a b = w b a) →
+    ∀ (W : List SignedGraphGluing.Wire) (a b : ℕ),
+      SignedGraphGluing.applyWires w W a b = SignedGraphGluing.applyWires w W b a
+SignedGraphGluing.partition_applyWires : ∀ (w : ℕ → ℕ → ℚ),
+  (∀ (a b : ℕ), w a b = w b a) →
+    ∀ (V : List ℕ) (W : List SignedGraphGluing.Wire),
+      V.Nodup →
+        (SignedGraphGluing.ports W).Nodup →
+          (∀ x ∈ SignedGraphGluing.ports W, x ∈ V) →
+            SignedMatchingEscape.partition (SignedGraphGluing.applyWires w W) V =
+              SignedGraphGluing.boundaryExpansion w V W
+SignedGraphGluing.partition_flatten_of_no_cross : ∀ (w : ℕ → ℕ → ℚ) (blocks : List (List ℕ)),
+  List.Pairwise (fun A B => ∀ a ∈ A, ∀ b ∈ B, w a b = 0) blocks →
+    SignedMatchingEscape.partition w blocks.flatten = (List.map (SignedMatchingEscape.partition w) blocks).prod
+SignedGraphGluing.deleteWires_eq_filter : ∀ (V : List ℕ) (W : List SignedGraphGluing.Wire),
+  V.Nodup → SignedGraphGluing.deleteWires V W = List.filter (fun x => decide (x ∉ SignedGraphGluing.ports W)) V
+SignedGraphGluing.partition_deleted_blocks : ∀ (w : ℕ → ℕ → ℚ) (blocks : List (List ℕ))
+  (J : List SignedGraphGluing.Wire),
+  blocks.flatten.Nodup →
+    List.Pairwise (fun A B => ∀ a ∈ A, ∀ b ∈ B, w a b = 0) blocks →
+      SignedMatchingEscape.partition w (SignedGraphGluing.deleteWires blocks.flatten J) =
+        (List.map
+            (fun A =>
+              SignedMatchingEscape.partition w (List.filter (fun x => decide (x ∉ SignedGraphGluing.ports J)) A))
+            blocks).prod
+SignedGraphGluing.partition_assembled_blocks : ∀ (w : ℕ → ℕ → ℚ),
+  (∀ (a b : ℕ), w a b = w b a) →
+    ∀ (blocks : List (List ℕ)) (W : List SignedGraphGluing.Wire),
+      blocks.flatten.Nodup →
+        List.Pairwise (fun A B => ∀ a ∈ A, ∀ b ∈ B, w a b = 0) blocks →
+          (SignedGraphGluing.ports W).Nodup →
+            (∀ x ∈ SignedGraphGluing.ports W, x ∈ blocks.flatten) →
+              SignedMatchingEscape.partition (SignedGraphGluing.applyWires w W) blocks.flatten =
+                (List.map
+                    (fun J =>
+                      (List.map SignedGraphGluing.Wire.coefficient J).prod *
+                        (List.map
+                            (fun A =>
+                              SignedMatchingEscape.partition w
+                                (List.filter (fun x => decide (x ∉ SignedGraphGluing.ports J)) A))
+                            blocks).prod)
+                    W.sublists').sum
+@SignedReadoutDiscriminator.six_vertex_pfaffian_identity : ∀ {K : Type u_1} [inst : CommRing K]
+  (a01 a02 a03 a04 a05 a12 a13 a14 a15 a23 a24 a25 a34 a35 a45 : K),
+  SignedReadoutDiscriminator.pf6 a01 a02 a03 a04 a05 a12 a13 a14 a15 a23 a24 a25 a34 a35 a45 * a45 =
+    SignedReadoutDiscriminator.pf4 a23 a24 a25 a34 a35 a45 * SignedReadoutDiscriminator.pf4 a01 a04 a05 a14 a15 a45 -
+        SignedReadoutDiscriminator.pf4 a13 a14 a15 a34 a35 a45 *
+          SignedReadoutDiscriminator.pf4 a02 a04 a05 a24 a25 a45 +
+      SignedReadoutDiscriminator.pf4 a12 a14 a15 a24 a25 a45 * SignedReadoutDiscriminator.pf4 a03 a04 a05 a34 a35 a45
+@SignedReadoutDiscriminator.no_six_vertex_pfaffian_eq4_support : ∀ {K : Type u_1} [inst : Field K]
+  (a01 a02 a03 a04 a05 a12 a13 a14 a15 a23 a24 a25 a34 a35 a45 : K),
+  SignedReadoutDiscriminator.pf6 a01 a02 a03 a04 a05 a12 a13 a14 a15 a23 a24 a25 a34 a35 a45 ≠ 0 →
+    a45 ≠ 0 →
+      SignedReadoutDiscriminator.pf4 a01 a04 a05 a14 a15 a45 = 0 →
+        SignedReadoutDiscriminator.pf4 a02 a04 a05 a24 a25 a45 = 0 →
+          SignedReadoutDiscriminator.pf4 a03 a04 a05 a34 a35 a45 = 0 →
+            SignedReadoutDiscriminator.pf4 a12 a14 a15 a24 a25 a45 = 0 →
+              SignedReadoutDiscriminator.pf4 a13 a14 a15 a34 a35 a45 = 0 →
+                SignedReadoutDiscriminator.pf4 a23 a24 a25 a34 a35 a45 = 0 → False
+SignedReadoutDiscriminator.normalized_eq4_violates_quadric : ¬SignedReadoutDiscriminator.Quadric4
+    SignedMatchingEscape.normalizedSignature
+SignedReadoutDiscriminator.normalizedWeight_nonzero_iff_distinct : ∀ (a b : ℕ),
+  SignedMatchingEscape.normalizedWeight a b ≠ 0 ↔ a ≠ b
+SignedReadoutDiscriminator.no_bipartite_orientation_signing : ∀ (a00 a01 a02 a10 a11 a12 a20 a21 a22 : Bool),
+  ¬SignedReadoutDiscriminator.BipartiteOrientationCoherent a00 a01 a02 a10 a11 a12 a20 a21 a22
+@SignedReadoutDiscriminator.pairedPinParity_iff_pinParity : ∀ {K : Type u_1} [inst : Field K] (x y : K),
+  SignedReadoutDiscriminator.pairedPinParity x y ↔ PinnedBasisObstruction.pinParity x y
+@SignedReadoutDiscriminator.paired_pins_force_monomial : ∀ {K : Type u_1} [inst : Field K] (a b c d : K),
+  PinnedBasisObstruction.det2 a b c d ≠ 0 →
+    SignedReadoutDiscriminator.pairedPinParity a c →
+      SignedReadoutDiscriminator.pairedPinParity b d → b = 0 ∧ c = 0 ∧ a ≠ 0 ∧ d ≠ 0 ∨ a = 0 ∧ d = 0 ∧ b ≠ 0 ∧ c ≠ 0
+@SignedReadoutDiscriminator.paired_pins_obstruct_dual_eq4_quadric : ∀ {K : Type u_1} [inst : Field K] (a b c d : K),
+  PinnedBasisObstruction.det2 a b c d ≠ 0 →
+    SignedReadoutDiscriminator.pairedPinParity a c →
+      SignedReadoutDiscriminator.pairedPinParity b d →
+        ¬SignedReadoutDiscriminator.SymmetricEvenQuadric (PinnedBasisObstruction.dualEq4 a b c d 0)
+            (PinnedBasisObstruction.dualEq4 a b c d 2) (PinnedBasisObstruction.dualEq4 a b c d 4)
+@SignedReadoutDiscriminator.dual_eq4_quadric_factorization : ∀ {K : Type u_1} [inst : Field K] (a b c d : K),
+  PinnedBasisObstruction.dualEq4 a b c d 0 * PinnedBasisObstruction.dualEq4 a b c d 4 -
+      PinnedBasisObstruction.dualEq4 a b c d 2 ^ 2 =
+    PinnedBasisObstruction.det2 a b c d ^ 2 * (a * d + b * c) ^ 2
+@SignedReadoutDiscriminator.invertible_eq4_quadric_forces_sum_zero : ∀ {K : Type u_1} [inst : Field K] (a b c d : K),
+  PinnedBasisObstruction.det2 a b c d ≠ 0 →
+    SignedReadoutDiscriminator.SymmetricEvenQuadric (PinnedBasisObstruction.dualEq4 a b c d 0)
+        (PinnedBasisObstruction.dualEq4 a b c d 2) (PinnedBasisObstruction.dualEq4 a b c d 4) →
+      a * d + b * c = 0
+SignedReadoutDiscriminator.hadamard_or3_mixed_parity_values : SignedReadoutDiscriminator.transformedOr3 1 1 1 (-1) false
+      false false false false false =
+    8 ∧
+  SignedReadoutDiscriminator.transformedOr3 1 1 1 (-1) true false false false false false = -8
+SignedReadoutDiscriminator.rational_invertible_eq4_parity_is_even : ∀ (a b c d : ℚ),
+  PinnedBasisObstruction.det2 a b c d ≠ 0 →
+    SignedReadoutDiscriminator.Eq4Parity a b c d →
+      PinnedBasisObstruction.dualEq4 a b c d 1 = 0 ∧ PinnedBasisObstruction.dualEq4 a b c d 3 = 0
+SignedReadoutDiscriminator.rational_eq4_common_basis_classification : ∀ (a b c d : ℚ),
+  PinnedBasisObstruction.det2 a b c d ≠ 0 →
+    PinnedBasisObstruction.dualEq4 a b c d 1 = 0 →
+      SignedReadoutDiscriminator.SymmetricEvenQuadric (PinnedBasisObstruction.dualEq4 a b c d 0)
+          (PinnedBasisObstruction.dualEq4 a b c d 2) (PinnedBasisObstruction.dualEq4 a b c d 4) →
+        a ≠ 0 ∧ c ≠ 0 ∧ (b = a ∧ d = -c ∨ b = -a ∧ d = c)
+SignedReadoutDiscriminator.scaled_hadamard_or3_values : ∀ (a c : ℚ),
+  SignedReadoutDiscriminator.transformedOr3 a a c (-c) false false false false false false = 8 * a ^ 6 ∧
+    SignedReadoutDiscriminator.transformedOr3 a a c (-c) true false false false false false = -8 * a ^ 5 * c ∧
+      SignedReadoutDiscriminator.transformedOr3 a (-a) c c false false false false false false = 8 * a ^ 6 ∧
+        SignedReadoutDiscriminator.transformedOr3 a (-a) c c true false false false false false = -8 * a ^ 5 * c
+SignedReadoutDiscriminator.no_common_rational_eq4_or3_basis : ∀ (a b c d : ℚ),
+  PinnedBasisObstruction.det2 a b c d ≠ 0 →
+    SignedReadoutDiscriminator.Eq4Parity a b c d →
+      SignedReadoutDiscriminator.SymmetricEvenQuadric (PinnedBasisObstruction.dualEq4 a b c d 0)
+          (PinnedBasisObstruction.dualEq4 a b c d 2) (PinnedBasisObstruction.dualEq4 a b c d 4) →
+        ¬SignedReadoutDiscriminator.Or3ParityProbe a b c d
+SignedTensorAssembly.fanout_exact : ∀ (a b : Bool) (pairs : List (Bool × Bool)),
+  SignedTensorAssembly.fanout a b pairs = if (a == b && pairs.all fun p => p.1 == a && p.2 == a) = true then 1 else 0
+@SignedTensorAssembly.fanout_on_set : ∀ {O : Type u_1} [DecidableEq O] (s : Finset O) (w : O → Bool × Bool) (a : Bool),
+  SignedTensorAssembly.fanout a a (List.map w s.toList) = if ∀ o ∈ s, w o = (a, a) then 1 else 0
+@SignedTensorAssembly.copyLayer_exact : ∀ {O : Type u_1} [inst : Fintype O] [inst_1 : DecidableEq O] {n : ℕ}
+  (owner : O → Fin n) (a : Fin n → Bool) (w : O → Bool × Bool),
+  SignedTensorAssembly.copyLayer owner a w = if w = SignedTensorAssembly.copiedState owner a then 1 else 0
+@SignedTensorAssembly.copyLayer_eliminate : ∀ {O : Type u_1} [inst : Fintype O] [inst_1 : DecidableEq O] {n : ℕ}
+  (owner : O → Fin n) (a : Fin n → Bool) (receiver : (O → Bool × Bool) → ℚ),
+  ∑ w, SignedTensorAssembly.copyLayer owner a w * receiver w = receiver (SignedTensorAssembly.copiedState owner a)
+@SignedTensorAssembly.physicalCopyContraction_exact : ∀ {O : Type u_1} [inst : Fintype O] [inst_1 : DecidableEq O]
+  {n : ℕ} (owner : O → Fin n) (receiver : (O → Bool × Bool) → ℚ),
+  SignedTensorAssembly.physicalCopyContraction owner receiver = ∑ a, receiver (SignedTensorAssembly.copiedState owner a)
+@SignedTensorAssembly.copyLayer_eq4_count : ∀ {O : Type u_1} [inst : Fintype O] [DecidableEq O] {n : ℕ}
+  (owner : O → Fin n), ∑ i, {o | owner o = i}.card = Fintype.card O
+SignedTensorAssembly.orGate_exact : ∀ (x y z : Bool),
+  SignedTensorAssembly.orGate x y z = if (z == (x || y)) = true then 1 else 0
+SignedTensorAssembly.orGate_eliminate : ∀ (x y : Bool) (receiver : Bool → ℚ),
+  ∑ z, SignedTensorAssembly.orGate x y z * receiver z = receiver (x || y)
+SignedTensorAssembly.paired_literal_eliminate : ∀ (negated x : Bool) (receiver : Bool → Bool → ℚ),
+  ∑ u, ∑ v, SignedTensorAssembly.literalWire negated x u * SignedTensorAssembly.literalWire negated x v * receiver u v =
+    receiver (SignedTensorAssembly.literalValue negated x) (SignedTensorAssembly.literalValue negated x)
+SignedTensorAssembly.clauseTail_exact : ∀ (carry : Bool) (values : List Bool),
+  SignedTensorAssembly.clauseTail carry values = if (carry || values.any id) = true then 1 else 0
+SignedTensorAssembly.clauseTensor_exact : ∀ (values : List Bool),
+  SignedTensorAssembly.clauseTensor values = if values.any id = true then 1 else 0
+@SignedTensorAssembly.sourceTensor_exact : ∀ {n : ℕ} (f : SignedTensorAssembly.CNF n)
+  (a : SignedTensorAssembly.Assignment n),
+  SignedTensorAssembly.sourceTensor f a = if SignedTensorAssembly.evalCNF a f = true then 1 else 0
+@SignedTensorAssembly.contraction_eq_modelCount : ∀ {n : ℕ} (f : SignedTensorAssembly.CNF n),
+  SignedTensorAssembly.contraction f = ↑(SignedTensorAssembly.modelCount f)
+@SignedTensorAssembly.source_cell_bound : ∀ {n : ℕ} (f : SignedTensorAssembly.CNF n),
+  SignedTensorAssembly.sourceCells f ≤ 3 * SignedTensorAssembly.literalOccurrences f
+@SignedTensorAssembly.source_internal_wire_bound : ∀ {n : ℕ} (f : SignedTensorAssembly.CNF n),
+  SignedTensorAssembly.sourceInternalWires f ≤ SignedTensorAssembly.literalOccurrences f
+SignedFactorNetwork.literalWire_exact : ∀ (negated x y : Bool),
+  SignedTensorAssembly.literalWire negated x y = if y = SignedTensorAssembly.literalValue negated x then 1 else 0
+@SignedFactorNetwork.wireLayer_exact : ∀ {O : Type u_1} [inst : Fintype O] (negated : O → Bool) (w v : O → Bool × Bool),
+  SignedFactorNetwork.wireLayer negated w v = if v = SignedFactorNetwork.signedPorts negated w then 1 else 0
+@SignedFactorNetwork.wireLayer_eliminate : ∀ {O : Type u_1} [inst : Fintype O] [inst_1 : DecidableEq O]
+  (negated : O → Bool) (w : O → Bool × Bool) (receiver : (O → Bool × Bool) → ℚ),
+  ∑ v, SignedFactorNetwork.wireLayer negated w v * receiver v = receiver (SignedFactorNetwork.signedPorts negated w)
+@SignedFactorNetwork.network_exact : ∀ {O : Type u_1} [inst : Fintype O] [inst_1 : DecidableEq O] {n : ℕ}
+  (owner : O → Fin n) (negated : O → Bool) (receiver : (O → Bool × Bool) → ℚ),
+  SignedFactorNetwork.network owner negated receiver =
+    ∑ a, receiver (SignedFactorNetwork.signedPorts negated (SignedTensorAssembly.copiedState owner a))
+SignedFactorNetwork.rawOr1_paired : ∀ (x : Bool), SignedFactorNetwork.rawOr1 (x, x) = SignedClauseGadgets.or1Signature x
+SignedFactorNetwork.rawOr2_paired : ∀ (x y : Bool),
+  SignedFactorNetwork.rawOr2 (x, x) (y, y) = SignedClauseGadgets.or2Signature x y
+SignedFactorNetwork.rawOr3_paired : ∀ (x y z : Bool),
+  SignedFactorNetwork.rawOr3 (x, x) (y, y) (z, z) = SignedClauseGadgets.or3Signature x y z
+@SignedFactorNetwork.Cell.raw_paired : ∀ {n : ℕ} (c : SignedFactorNetwork.Cell n)
+  (a : SignedTensorAssembly.Assignment n),
+  (c.raw fun i => (SignedTensorAssembly.evalLiteral a (c.slot i), SignedTensorAssembly.evalLiteral a (c.slot i))) =
+    if SignedFactorNetwork.Cell.eval a c = true then 1 else 0
+@SignedFactorNetwork.receiver_copied : ∀ {n m : ℕ} (p : SignedFactorNetwork.Program n m)
+  (a : SignedTensorAssembly.Assignment n),
+  SignedFactorNetwork.receiver p
+      (SignedFactorNetwork.signedPorts (SignedFactorNetwork.negated p)
+        (SignedTensorAssembly.copiedState (SignedFactorNetwork.owner p) a)) =
+    if SignedFactorNetwork.programEval p a = true then 1 else 0
+@SignedFactorNetwork.programNetwork_eq_modelCount : ∀ {n m : ℕ} (p : SignedFactorNetwork.Program n m),
+  SignedFactorNetwork.programNetwork p = ↑(SignedFactorNetwork.programModelCount p)
+@SignedFactorNetwork.occurrence_count : ∀ {n m : ℕ} (p : SignedFactorNetwork.Program n m),
+  Fintype.card (SignedFactorNetwork.Occurrence p) = ∑ j, (p j).arity
+@SignedFactorNetwork.occurrence_bound : ∀ {n m : ℕ} (p : SignedFactorNetwork.Program n m),
+  Fintype.card (SignedFactorNetwork.Occurrence p) ≤ 3 * m
+@SignedFactorNetwork.network_cell_bound : ∀ {n m : ℕ} (p : SignedFactorNetwork.Program n m),
+  SignedFactorNetwork.networkCells p ≤ 10 * m + n
+@SignedFactorNetwork.local_vertex_bound : ∀ {n m : ℕ} (p : SignedFactorNetwork.Program n m),
+  SignedFactorNetwork.localVertices p ≤ 42 * m + 2 * n
+@SignedCNFTensorNetwork.openCopyLayer_zero : ∀ {O : Type u_1} [inst : Fintype O] [inst_1 : DecidableEq O] {n : ℕ}
+  (owner : O → Fin n) (ports : Fin n → Bool × Bool) (w : O → Bool × Bool) (i : Fin n),
+  (ports i).1 ≠ (ports i).2 → SignedCNFTensorNetwork.openCopyLayer owner ports w = 0
+@SignedCNFTensorNetwork.openProgram_paired : ∀ {n m : ℕ} (p : SignedFactorNetwork.Program n m)
+  (a : SignedTensorAssembly.Assignment n),
+  (SignedCNFTensorNetwork.openProgram p fun i => (a i, a i)) =
+    if SignedFactorNetwork.programEval p a = true then 1 else 0
+@SignedCNFTensorNetwork.openProgram_zero : ∀ {n m : ℕ} (p : SignedFactorNetwork.Program n m)
+  (ports : Fin n → Bool × Bool) (i : Fin n), (ports i).1 ≠ (ports i).2 → SignedCNFTensorNetwork.openProgram p ports = 0
+SignedCNFTensorNetwork.rawOrGate_paired : ∀ (x y z : Bool),
+  SignedCNFTensorNetwork.rawOrGate (x, x) (y, y) (z, z) = SignedTensorAssembly.orGate x y z
+SignedCNFTensorNetwork.rawOrGate_unpaired_output : ∀ (x y : Bool × Bool) (u v : Bool),
+  u ≠ v → SignedCNFTensorNetwork.rawOrGate x y (u, v) = 0
+SignedCNFTensorNetwork.rawOrGate_eliminate : ∀ (x y : Bool) (next : Bool × Bool → ℚ),
+  ∑ z, SignedCNFTensorNetwork.rawOrGate (x, x) (y, y) z * next z = next (x || y, x || y)
+SignedCNFTensorNetwork.rawClauseTail_paired : ∀ (carry : Bool) (values : List Bool),
+  SignedCNFTensorNetwork.rawClauseTail (carry, carry) (List.map (fun x => (x, x)) values) =
+    if (carry || values.any id) = true then 1 else 0
+SignedCNFTensorNetwork.rawClause_paired : ∀ (values : List Bool),
+  SignedCNFTensorNetwork.rawClause (List.map (fun x => (x, x)) values) = if values.any id = true then 1 else 0
+@SignedCNFTensorNetwork.sourceReceiver_paired : ∀ {n : ℕ} (f : SignedTensorAssembly.CNF n)
+  (a : SignedTensorAssembly.Assignment n),
+  SignedCNFTensorNetwork.sourceReceiver f
+      (SignedFactorNetwork.signedPorts (SignedCNFTensorNetwork.sourceNegated f)
+        (SignedTensorAssembly.copiedState (SignedCNFTensorNetwork.sourceOwner f) a)) =
+    if SignedTensorAssembly.evalCNF a f = true then 1 else 0
+@SignedCNFTensorNetwork.fullCNFNetwork_eq_modelCount : ∀ {n : ℕ} (f : SignedTensorAssembly.CNF n),
+  SignedCNFTensorNetwork.fullCNFNetwork f = ↑(SignedTensorAssembly.modelCount f)
+@SignedCNFTensorNetwork.fullCNFNetwork_nonzero_iff : ∀ {n : ℕ} (f : SignedTensorAssembly.CNF n),
+  SignedCNFTensorNetwork.fullCNFNetwork f ≠ 0 ↔ ∃ a, SignedTensorAssembly.evalCNF a f = true
+@SignedCNFTensorNetwork.source_occurrence_count : ∀ {n : ℕ} (f : SignedTensorAssembly.CNF n),
+  Fintype.card (SignedCNFTensorNetwork.SourceOccurrence f) = SignedTensorAssembly.literalOccurrences f
+SignedCNFTensorNetwork.orProgram_occurrences : Fintype.card
+    (SignedFactorNetwork.Occurrence SignedCNFTensorNetwork.orProgram) =
+  7
+SignedCNFTensorNetwork.orProgram_cells : SignedFactorNetwork.networkCells SignedCNFTensorNetwork.orProgram = 27
+SignedCNFTensorNetwork.orProgram_vertices : SignedFactorNetwork.localVertices SignedCNFTensorNetwork.orProgram = 108
+@SignedCNFTensorNetwork.full_cell_bound : ∀ {n : ℕ} (f : SignedTensorAssembly.CNF n),
+  SignedCNFTensorNetwork.fullCells f ≤ 30 * SignedTensorAssembly.literalOccurrences f + n + List.length f
+@SignedCNFTensorNetwork.full_local_vertex_bound : ∀ {n : ℕ} (f : SignedTensorAssembly.CNF n),
+  SignedCNFTensorNetwork.fullLocalVertices f ≤
+    120 * SignedTensorAssembly.literalOccurrences f + 2 * n + 2 * List.length f
+@SignedSourceAdapter.literal_correct : ∀ {n : ℕ} (a : SignedTensorAssembly.Assignment n)
+  (l : PvsNP.CNF.Literal (Fin n)),
+  SignedTensorAssembly.evalLiteral a (SignedSourceAdapter.translateLiteral l) = true ↔ PvsNP.CNF.Literal.Sat a l
+@SignedSourceAdapter.clause_correct : ∀ {n : ℕ} (a : SignedTensorAssembly.Assignment n) (c : PvsNP.CNF.Clause (Fin n)),
+  SignedTensorAssembly.evalClause a (SignedSourceAdapter.translateClause c) = true ↔ PvsNP.CNF.Clause.Sat a c
+@SignedSourceAdapter.formula_correct : ∀ {n : ℕ} (a : SignedTensorAssembly.Assignment n)
+  (f : PvsNP.CNF.Formula (Fin n)),
+  SignedTensorAssembly.evalCNF a (SignedSourceAdapter.translateFormula f) = true ↔ PvsNP.CNF.Sat a f
+@SignedSourceAdapter.satisfiable_preserved : ∀ {n : ℕ} (f : PvsNP.CNF.Formula (Fin n)),
+  (∃ a, SignedTensorAssembly.evalCNF a (SignedSourceAdapter.translateFormula f) = true) ↔ PvsNP.CNF.Satisfiable f
+@SignedSourceAdapter.modelCount_preserved : ∀ {n : ℕ} (f : PvsNP.CNF.Formula (Fin n)),
+  SignedTensorAssembly.modelCount (SignedSourceAdapter.translateFormula f) = SignedSourceAdapter.finiteModelCount f
+@SignedSourceAdapter.finite_network_nonzero_iff : ∀ {n : ℕ} (f : PvsNP.CNF.Formula (Fin n)),
+  SignedCNFTensorNetwork.fullCNFNetwork (SignedSourceAdapter.translateFormula f) ≠ 0 ↔ PvsNP.CNF.Satisfiable f
+@SignedSourceAdapter.translate_size : ∀ {n : ℕ} (f : PvsNP.CNF.Formula (Fin n)),
+  SignedTensorAssembly.literalOccurrences (SignedSourceAdapter.translateFormula f) +
+      List.length (SignedSourceAdapter.translateFormula f) =
+    PvsNP.CNF.size f
+SignedSourceAdapter.source_nonzero_iff_satisfiable : ∀ (f : PvsNP.CNF.Formula ℕ),
+  SignedSourceAdapter.sourceNetwork f ≠ 0 ↔ PvsNP.CNF.Satisfiable f
+SignedSourceAdapter.source_nonzero_iff_encoded_CNFSAT : ∀ (f : PvsNP.CNF.Formula ℕ),
+  SignedSourceAdapter.sourceNetwork f ≠ 0 ↔ PvsNP.CNFCode.encode f ∈ PvsNP.CNFSAT
+SignedSourceAdapter.source_count_exact : ∀ (f : PvsNP.CNF.Formula ℕ),
+  SignedSourceAdapter.sourceNetwork f =
+    ↑(SignedSourceAdapter.finiteModelCount (GlobalPush.QuadraticCircuit.boundedFormula f))
+SignedSourceAdapter.source_size_bound : ∀ (f : PvsNP.CNF.Formula ℕ),
+  SignedTensorAssembly.literalOccurrences (SignedSourceAdapter.translatedSource f) +
+      List.length (SignedSourceAdapter.translatedSource f) ≤
+    (PvsNP.CNFCode.encode f).length
+SignedSourceAdapter.source_cell_bound : ∀ (f : PvsNP.CNF.Formula ℕ),
+  SignedCNFTensorNetwork.fullCells (SignedSourceAdapter.translatedSource f) ≤ 31 * (PvsNP.CNFCode.encode f).length + 1
+SignedSourceAdapter.source_local_vertex_bound : ∀ (f : PvsNP.CNF.Formula ℕ),
+  SignedCNFTensorNetwork.fullLocalVertices (SignedSourceAdapter.translatedSource f) ≤
+    122 * (PvsNP.CNFCode.encode f).length + 2
+SignedSourceAdapter.word_nonzero_iff_CNFSAT : ∀ (w : PvsNP.BinaryWord),
+  SignedSourceAdapter.wordNetwork w ≠ 0 ↔ w ∈ PvsNP.CNFSAT
+SignedSourceAdapter.word_cell_bound : ∀ (w : PvsNP.BinaryWord), SignedSourceAdapter.wordCells w ≤ 31 * List.length w + 1
+SignedSourceAdapter.word_local_vertex_bound : ∀ (w : PvsNP.BinaryWord),
+  SignedSourceAdapter.wordLocalVertices w ≤ 122 * List.length w + 2

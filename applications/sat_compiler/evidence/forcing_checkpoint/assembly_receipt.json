@@ -1,0 +1,303 @@
+{
+  "status": "RUNNING",
+  "base_commit": "cdb2f48db7b469bddf8395da69b83b1a780d8151",
+  "previous_sha256": "602b84b541d94879420c426dfb644428a80007a9b7ff314d838163b0997fbd74",
+  "previous_endpoints": 3478,
+  "new_modules": [
+    {
+      "module": "MatchingFanout",
+      "source": "forcing_push/lean/MatchingFanout.lean",
+      "assembly_input": "matching/MatchingFanout.lean",
+      "sha256": "74eaf9a5d6e650aca1549bd6ee1d78f359682928ebf94af3e048b9163d6a8eaa",
+      "theorems": [
+        "MatchingFanout.Matchable.partner",
+        "MatchingFanout.Matchable.nested_boundary_exchange",
+        "MatchingFanout.Matchable.two_port_deletion",
+        "MatchingFanout.no_equality_boundary_of_two_lt_card",
+        "MatchingFanout.no_four_port_equality_boundary",
+        "MatchingFanout.Matchable.symmetric_exchange",
+        "MatchingFanout.boundary_symmetric_exchange",
+        "MatchingFanout.no_antipodal_boundary_of_two_lt_card"
+      ],
+      "theorem_count": 8
+    },
+    {
+      "module": "PinnedBasisObstruction",
+      "source": "forcing_push/lean/PinnedBasisObstruction.lean",
+      "assembly_input": "lean/PinnedBasisObstruction.lean",
+      "sha256": "2752e3e3c1b609b7b629dae56e804baee719afcd37a081dbcbf46dc192a30776",
+      "theorems": [
+        "PinnedBasisObstruction.pins_force_monomial",
+        "PinnedBasisObstruction.dual_contraction",
+        "PinnedBasisObstruction.pins_preserve_dual_eq4_support",
+        "PinnedBasisObstruction.hadamard_invertible",
+        "PinnedBasisObstruction.hadamard_eq4_is_even",
+        "PinnedBasisObstruction.hadamard_pins_have_mixed_parity"
+      ],
+      "theorem_count": 6
+    },
+    {
+      "module": "SignedMatchingEscape",
+      "source": "forcing_push/lean/SignedMatchingEscape.lean",
+      "assembly_input": "lean/SignedMatchingEscape.lean",
+      "sha256": "ab5297ad2b9814b5ed49561d93843b46a5903be9af7489ed2fcde919c2245419",
+      "theorems": [
+        "SignedMatchingEscape.weight_symmetric",
+        "SignedMatchingEscape.remaining_nodup",
+        "SignedMatchingEscape.signature_table",
+        "SignedMatchingEscape.signed_support_is_eq4",
+        "SignedMatchingEscape.cancellation_despite_nonzero_matching",
+        "SignedMatchingEscape.normalizedWeight_symmetric",
+        "SignedMatchingEscape.normalized_signature_is_eq4"
+      ],
+      "theorem_count": 7
+    },
+    {
+      "module": "SuccinctTraceValidity",
+      "source": "forcing_push/lean/SuccinctTraceValidity.lean",
+      "assembly_input": "lower/SuccinctTraceValidity.lean",
+      "sha256": "ef6b8387e59f8344ae2670d7df52a281ac8ab5b9df01c98ceeebbd46c38b2788",
+      "theorems": [
+        "ForcingPush.SuccinctTraceValidity.idleRows_iff",
+        "ForcingPush.SuccinctTraceValidity.halted_injective",
+        "ForcingPush.SuccinctTraceValidity.physical_halted_iff_idle",
+        "ForcingPush.SuccinctTraceValidity.rowCircuit_eval",
+        "ForcingPush.SuccinctTraceValidity.rowCircuit_size",
+        "ForcingPush.SuccinctTraceValidity.rows_length",
+        "ForcingPush.SuccinctTraceValidity.rows_split",
+        "ForcingPush.SuccinctTraceValidity.rows_initial_false",
+        "ForcingPush.SuccinctTraceValidity.idle_truthTable_iff",
+        "ForcingPush.SuccinctTraceValidity.idle_rows_iff_no_accept",
+        "ForcingPush.SuccinctTraceValidity.first_true_split",
+        "ForcingPush.SuccinctTraceValidity.rows_first_violation_of_accept",
+        "ForcingPush.SuccinctTraceValidity.afterFirstTick_eq_halted",
+        "ForcingPush.SuccinctTraceValidity.physical_claimedRun_iff_no_accept",
+        "ForcingPush.SuccinctTraceValidity.constant_false_claimedRun_valid",
+        "ForcingPush.SuccinctTraceValidity.constant_true_claimedRun_invalid",
+        "ForcingPush.SuccinctTraceValidity.physical_first_violation_of_accept",
+        "ForcingPush.SuccinctTraceValidity.source_claimedRun_iff_unsat",
+        "ForcingPush.SuccinctTraceValidity.source_physical_violation_of_sat",
+        "ForcingPush.SuccinctTraceValidity.sourceCircuit_size",
+        "ForcingPush.SuccinctTraceValidity.decode_sourceCode",
+        "ForcingPush.SuccinctTraceValidity.sourceCode_length_le",
+        "ForcingPush.SuccinctTraceValidity.decode_framedSourceCode",
+        "ForcingPush.SuccinctTraceValidity.framedSourceCode_valid_iff_unsat",
+        "ForcingPush.SuccinctTraceValidity.framedSourceCode_length_le"
+      ],
+      "theorem_count": 25
+    },
+    {
+      "module": "MatchingFanoutGraph",
+      "source": "forcing_push/lean/MatchingFanoutGraph.lean",
+      "assembly_input": "matching/MatchingFanoutGraph.lean",
+      "sha256": "d5fb49caf71ff17fe2b47c861698bbc283c4cdf91caae3c638c309a6b5c6ff22",
+      "theorems": [
+        "MatchingFanout.Matchable.to_subgraph_matching",
+        "MatchingFanout.matchable_of_subgraph_matching",
+        "MatchingFanout.matchable_iff_subgraph_matching",
+        "MatchingFanout.no_graph_antipodal_boundary"
+      ],
+      "theorem_count": 4
+    },
+    {
+      "module": "SignedClauseGadgets",
+      "source": "forcing_push/lean/SignedClauseGadgets.lean",
+      "assembly_input": "lean/SignedClauseGadgets.lean",
+      "sha256": "1db08f8388c5c707d4cc3f432e16d09d19cf014f7fcebb94faa1078ff808e768",
+      "theorems": [
+        "SignedClauseGadgets.edge_symmetric",
+        "SignedClauseGadgets.or3Weight_symmetric",
+        "SignedClauseGadgets.or2Weight_symmetric",
+        "SignedClauseGadgets.or3_inputs_nodup",
+        "SignedClauseGadgets.or2_inputs_nodup",
+        "SignedClauseGadgets.or1_inputs_nodup",
+        "SignedClauseGadgets.or3_exact",
+        "SignedClauseGadgets.or2_exact",
+        "SignedClauseGadgets.or1_exact",
+        "SignedClauseGadgets.eq2_exact",
+        "SignedClauseGadgets.neq2_exact"
+      ],
+      "theorem_count": 11
+    },
+    {
+      "module": "SignedMatchingSoundness",
+      "source": "forcing_push/lean/SignedMatchingSoundness.lean",
+      "assembly_input": "lower/SignedMatchingSoundness.lean",
+      "sha256": "a08d6e6b128f940d7515e9cd048ac491829fea5c2d0ed87dd6b72ce9d96d4b60",
+      "theorems": [
+        "SignedMatchingSoundness.nonzero_partition_has_matching",
+        "SignedMatchingSoundness.partition_nonnegative",
+        "SignedMatchingSoundness.matching_has_positive_partition",
+        "SignedMatchingSoundness.nonnegative_support_faithful",
+        "SignedMatchingSoundness.cancellation_has_actual_matching"
+      ],
+      "theorem_count": 5
+    },
+    {
+      "module": "SignedGraphGluing",
+      "source": "forcing_push/lean/SignedGraphGluing.lean",
+      "assembly_input": "matching/SignedGraphGluing.lean",
+      "sha256": "169305b914199c77d5ff6d422d2a667b709a23f2592d55ddcf908bdffa3cebdd",
+      "theorems": [
+        "SignedGraphGluing.partition_append_of_no_cross",
+        "SignedGraphGluing.partition_one_bridge_head",
+        "SignedGraphGluing.deletionMinor_cons",
+        "SignedGraphGluing.partition_congr_on",
+        "SignedGraphGluing.addEdge_symmetric",
+        "SignedGraphGluing.partition_addEdge_of_missing",
+        "SignedGraphGluing.deletionMinor_pair",
+        "SignedGraphGluing.partition_addEdge_minor",
+        "SignedGraphGluing.partition_addEdge",
+        "SignedGraphGluing.addEdge_add",
+        "SignedGraphGluing.partition_one_bridge",
+        "SignedGraphGluing.boundaryExpansion_cons",
+        "SignedGraphGluing.applyWires_symmetric",
+        "SignedGraphGluing.partition_applyWires",
+        "SignedGraphGluing.partition_flatten_of_no_cross",
+        "SignedGraphGluing.deleteWires_eq_filter",
+        "SignedGraphGluing.partition_deleted_blocks",
+        "SignedGraphGluing.partition_assembled_blocks"
+      ],
+      "theorem_count": 18
+    },
+    {
+      "module": "SignedReadoutDiscriminator",
+      "source": "forcing_push/lean/SignedReadoutDiscriminator.lean",
+      "assembly_input": "lower/SignedReadoutDiscriminator.lean",
+      "sha256": "36baacc4db433ccdf854d26567319dea219a8b4464683986d773890b46b2be4c",
+      "theorems": [
+        "SignedReadoutDiscriminator.six_vertex_pfaffian_identity",
+        "SignedReadoutDiscriminator.no_six_vertex_pfaffian_eq4_support",
+        "SignedReadoutDiscriminator.normalized_eq4_violates_quadric",
+        "SignedReadoutDiscriminator.normalizedWeight_nonzero_iff_distinct",
+        "SignedReadoutDiscriminator.no_bipartite_orientation_signing",
+        "SignedReadoutDiscriminator.pairedPinParity_iff_pinParity",
+        "SignedReadoutDiscriminator.paired_pins_force_monomial",
+        "SignedReadoutDiscriminator.paired_pins_obstruct_dual_eq4_quadric",
+        "SignedReadoutDiscriminator.dual_eq4_quadric_factorization",
+        "SignedReadoutDiscriminator.invertible_eq4_quadric_forces_sum_zero",
+        "SignedReadoutDiscriminator.hadamard_or3_mixed_parity_values",
+        "SignedReadoutDiscriminator.rational_invertible_eq4_parity_is_even",
+        "SignedReadoutDiscriminator.rational_eq4_common_basis_classification",
+        "SignedReadoutDiscriminator.scaled_hadamard_or3_values",
+        "SignedReadoutDiscriminator.no_common_rational_eq4_or3_basis"
+      ],
+      "theorem_count": 15
+    },
+    {
+      "module": "SignedTensorAssembly",
+      "source": "forcing_push/lean/SignedTensorAssembly.lean",
+      "assembly_input": "lean/SignedTensorAssembly.lean",
+      "sha256": "5ac851725d3ba7fab75633350849d9bfc7a35525dbc46671b762b287dad88729",
+      "theorems": [
+        "SignedTensorAssembly.fanout_exact",
+        "SignedTensorAssembly.fanout_on_set",
+        "SignedTensorAssembly.copyLayer_exact",
+        "SignedTensorAssembly.copyLayer_eliminate",
+        "SignedTensorAssembly.physicalCopyContraction_exact",
+        "SignedTensorAssembly.copyLayer_eq4_count",
+        "SignedTensorAssembly.orGate_exact",
+        "SignedTensorAssembly.orGate_eliminate",
+        "SignedTensorAssembly.paired_literal_eliminate",
+        "SignedTensorAssembly.clauseTail_exact",
+        "SignedTensorAssembly.clauseTensor_exact",
+        "SignedTensorAssembly.sourceTensor_exact",
+        "SignedTensorAssembly.contraction_eq_modelCount",
+        "SignedTensorAssembly.source_cell_bound",
+        "SignedTensorAssembly.source_internal_wire_bound"
+      ],
+      "theorem_count": 15
+    },
+    {
+      "module": "SignedFactorNetwork",
+      "source": "forcing_push/lean/SignedFactorNetwork.lean",
+      "assembly_input": "lean/SignedFactorNetwork.lean",
+      "sha256": "e39ed2a1d383e821c41e35ec36dcac2087ef7b917dabdf1b2b5e33c988014e05",
+      "theorems": [
+        "SignedFactorNetwork.literalWire_exact",
+        "SignedFactorNetwork.wireLayer_exact",
+        "SignedFactorNetwork.wireLayer_eliminate",
+        "SignedFactorNetwork.network_exact",
+        "SignedFactorNetwork.rawOr1_paired",
+        "SignedFactorNetwork.rawOr2_paired",
+        "SignedFactorNetwork.rawOr3_paired",
+        "SignedFactorNetwork.Cell.raw_paired",
+        "SignedFactorNetwork.receiver_copied",
+        "SignedFactorNetwork.programNetwork_eq_modelCount",
+        "SignedFactorNetwork.occurrence_count",
+        "SignedFactorNetwork.occurrence_bound",
+        "SignedFactorNetwork.network_cell_bound",
+        "SignedFactorNetwork.local_vertex_bound"
+      ],
+      "theorem_count": 14
+    },
+    {
+      "module": "SignedCNFTensorNetwork",
+      "source": "forcing_push/lean/SignedCNFTensorNetwork.lean",
+      "assembly_input": "lean/SignedCNFTensorNetwork.lean",
+      "sha256": "31f699853f213262ab662f62e84121f89a218f4b9ffae82df9fc23635aa420ca",
+      "theorems": [
+        "SignedCNFTensorNetwork.openCopyLayer_zero",
+        "SignedCNFTensorNetwork.openProgram_paired",
+        "SignedCNFTensorNetwork.openProgram_zero",
+        "SignedCNFTensorNetwork.rawOrGate_paired",
+        "SignedCNFTensorNetwork.rawOrGate_unpaired_output",
+        "SignedCNFTensorNetwork.rawOrGate_eliminate",
+        "SignedCNFTensorNetwork.rawClauseTail_paired",
+        "SignedCNFTensorNetwork.rawClause_paired",
+        "SignedCNFTensorNetwork.sourceReceiver_paired",
+        "SignedCNFTensorNetwork.fullCNFNetwork_eq_modelCount",
+        "SignedCNFTensorNetwork.fullCNFNetwork_nonzero_iff",
+        "SignedCNFTensorNetwork.source_occurrence_count",
+        "SignedCNFTensorNetwork.orProgram_occurrences",
+        "SignedCNFTensorNetwork.orProgram_cells",
+        "SignedCNFTensorNetwork.orProgram_vertices",
+        "SignedCNFTensorNetwork.full_cell_bound",
+        "SignedCNFTensorNetwork.full_local_vertex_bound"
+      ],
+      "theorem_count": 17
+    },
+    {
+      "module": "SignedSourceAdapter",
+      "source": "forcing_push/lean/SignedSourceAdapter.lean",
+      "assembly_input": "lean/SignedSourceAdapter.lean",
+      "sha256": "9c2759536322454496dce40915898558273953def8e3ecb4c6a6e2cebdbda781",
+      "theorems": [
+        "SignedSourceAdapter.literal_correct",
+        "SignedSourceAdapter.clause_correct",
+        "SignedSourceAdapter.formula_correct",
+        "SignedSourceAdapter.satisfiable_preserved",
+        "SignedSourceAdapter.modelCount_preserved",
+        "SignedSourceAdapter.finite_network_nonzero_iff",
+        "SignedSourceAdapter.translate_size",
+        "SignedSourceAdapter.source_nonzero_iff_satisfiable",
+        "SignedSourceAdapter.source_nonzero_iff_encoded_CNFSAT",
+        "SignedSourceAdapter.source_count_exact",
+        "SignedSourceAdapter.source_size_bound",
+        "SignedSourceAdapter.source_cell_bound",
+        "SignedSourceAdapter.source_local_vertex_bound",
+        "SignedSourceAdapter.word_nonzero_iff_CNFSAT",
+        "SignedSourceAdapter.word_cell_bound",
+        "SignedSourceAdapter.word_local_vertex_bound"
+      ],
+      "theorem_count": 16
+    }
+  ],
+  "new_endpoint_count": 161,
+  "endpoint_count": 3639,
+  "source_sha256": "7a45f18ec5754fd2c296fa1d1259512f44ab372aa0f05738eec21cf72252979f",
+  "new_imports": [
+    "Mathlib.Data.Finset.SymmDiff",
+    "Mathlib.Tactic",
+    "Mathlib.Algebra.Field.Rat",
+    "Mathlib.Combinatorics.SimpleGraph.Matching",
+    "Mathlib.Algebra.BigOperators.Ring.List",
+    "Mathlib.Data.List.Sublists"
+  ],
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "pvsnp_revision": "49e7ba37f3762d835585a0624c788021cf3d3259",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "assembly_transform": "Remove local import directives and print/check commands; append complete module bodies in separate sections, with namespaces retained.",
+  "scope": "Fresh compilation of the complete application proof source and exact transitive axiom audit of every listed endpoint. The signed representation results do not establish a polynomial readout or resolve P versus NP."
+}

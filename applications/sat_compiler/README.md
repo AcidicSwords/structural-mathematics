@@ -6,55 +6,63 @@ retain their original source-bound evidence.
 
 ## Current result
 
-The signed matching continuation proves a concrete representation for **every
-binary CNFSAT input word**:
+**No proof of P = NP or P ≠ NP is asserted.** The new continuation proves
+exact decision interfaces and actual finite graph allocation, while retaining
+the unresolved uniform polynomial readout.
+
+- An original finite-alphabet machine construction preserves every physical
+tick. For each finite alphabet with at least two symbols, it proves the exact
+uniform signed-zero clock criterion equivalent to the pinned binary P=NP
+target, and its unrestricted machine/clock negation.
+- Typed finite programs built from the signed matching dictionary compile to
+actual graphs. Their graph partitions equal their full Boolean wire
+contractions. Open boundary signatures and legal closing of two free ports
+are proved, including cycles and pre-existing edges.
+- Nonnegative continuation preserves zero exactly through support. Arbitrary
+signed continuation instead determines a projective signature. Compact
+matching selectors and source-derived counterexamples verify the distinction.
+- The source-dependent modulus `12*2^(N+1)+1` has at most `N+5` bits and
+preserves source zero exactly. Integer denominator clearing gives a lawful
+finite-ring matching evaluation bridge; no fast evaluator is assumed.
+- A constructive CNF padding multiplies every source count by a chosen
+positive modulus while preserving SAT. The added literal count is at most
+quadratic in that modulus's bit length. Fixed residue-only readouts therefore fail.
+
+The previous all-input theorem remains:
 
 \[
 \operatorname{wordNetwork}(w)\ne0\iff w\in\mathrm{PvsNP.CNFSAT},
 \]
 
-with structural budgets `31|w|+1` local matching cells and `122|w|+2` local
-gadget vertices.
-Malformed words receive zero. The tensor contraction includes all physical port
-states; inconsistent states are eliminated by proved copy and transport laws.
-For finite CNF it preserves the exact number of models.
+with structural budgets `31|w|+1` cells and `122|w|+2` local vertices.
+Malformed words receive zero. Exact finite model counts include the declared
+unused variables; all physical port assignments are included.
 
-The construction follows a checked distinction:
+The complete source now has **3,819 audited named endpoints**, including
+**180 new endpoints in 15 modules**, with **76 semantic false controls**.
+Every complete-source proof body was freshly compiled using the pinned
+Lean 4.36.0 dependency closure. See [the receipt](evidence/current/consolidation_receipt.json),
+[the independent review](decision_push/INDEPENDENT_FIDELITY_REVIEW.md), and
+[the full report](CURRENT_RESEARCH.md).
 
-- Ordinary matching existence cannot realize exactly two antipodal boundary
-  states on more than two ports. The exchange law is derived from matchings and
-  connected to Mathlib's actual graph definition.
-- An explicit six-vertex signed rational matching sum realizes exact EQ4.
-  Equality, negation and clause gadgets then assemble into the complete tensor
-  construction. A signed sum can be zero while ordinary matchings exist.
-- Exact graph gluing is proved through arbitrary cyclic, port-disjoint
-  interfaces. The proof retains the graph partition, cross-edge and wire
-  hypotheses. Its subset expansion is not an efficient evaluator.
-- No common invertible rational 2-by-2 basis makes both the dual EQ4 and the
-  actual full OR3 signature satisfy the required matchgate conditions.
-- A compact supplied machine-history generator can still carry the original
-  unsatisfiability question in its global transition-validity obligation.
-
-**No proof of P = NP or P ≠ NP is asserted.** A uniform polynomial nonzero
-readout for the translated family remains unproved. The formal tensor counts
-are structural description bounds, not physical runtime bounds. Generic graph
-gluing and complete tensor semantics are proved layers; a single kernel theorem
-identifying the concrete Python vertex allocator with that tensor construction
-has not been supplied.
-
-The complete Lean 4.36 source has **3,639 audited named endpoints**,
-including **161 new endpoints in 13 modules**, and
-**70 semantic false controls**. Every complete-source proof body was
-freshly compiled; every listed endpoint's transitive axioms were audited. See
-[the executed receipt](evidence/current/consolidation_receipt.json),
-[the independent fidelity review](forcing_push/FINAL_FIDELITY_REVIEW.md),
-[the source compiler review](forcing_push/SIGNED_COMPILER_REVIEW.md), and
-[the current report](CURRENT_RESEARCH.md).
+The remaining source representation obligation is a source-CNF-to-typed-program
+constructor and its incidence/summation correspondence to `wordNetwork`,
+followed by a physical construction cost proof. The universal polynomial zero
+evaluator or unrestricted all-machine separation is also unproved. No graph,
+linear-interface, counting, or arithmetic-circuit restriction is substituted
+for that target.
 
 ## Entry points
 
 | Purpose | File |
 |---|---|
+| Exact finite-alphabet physical machine target | [AlphabetProjection.lean](decision_push/lean/AlphabetProjection.lean) |
+| Actual typed graph allocation and data bounds | [AllocatedGraphNetwork.lean](decision_push/lean/AllocatedGraphNetwork.lean) |
+| Open signatures and exact free-port closing | [OpenGraphNetwork.lean](decision_push/lean/OpenGraphNetwork.lean) |
+| Exact support and projective continuation quotients | [ContextualZero.lean](decision_push/lean/ContextualZero.lean) |
+| Compact matching discriminators and source profiles | [SparseContinuation.lean](decision_push/lean/SparseContinuation.lean), [SourceProfileDistinction.lean](decision_push/lean/SourceProfileDistinction.lean) |
+| Explicit modular precision and count-spectrum padding | [ModularReadout.lean](decision_push/lean/ModularReadout.lean), [ExactCountSpectrum.lean](decision_push/lean/ExactCountSpectrum.lean), [ModularPadding.lean](decision_push/lean/ModularPadding.lean) |
+| Integer clearing and actual allocated-program residue semantics | [MatchingModularArithmetic.lean](decision_push/lean/MatchingModularArithmetic.lean), [AllocatedModularReadout.lean](decision_push/lean/AllocatedModularReadout.lean) |
 | Exact binary source semantics and linear description bounds | [SignedSourceAdapter.lean](forcing_push/lean/SignedSourceAdapter.lean) |
 | Full physical-port network for every finite CNF | [SignedCNFTensorNetwork.lean](forcing_push/lean/SignedCNFTensorNetwork.lean) |
 | Copy, transport and finite clause programs | [SignedTensorAssembly.lean](forcing_push/lean/SignedTensorAssembly.lean), [SignedFactorNetwork.lean](forcing_push/lean/SignedFactorNetwork.lean) |
@@ -98,8 +106,9 @@ the written Python correctness/size proof are separate from the Lean theorems.
 
 ## Retained compiler and checkpoints
 
-The existing source-acquired solver and its 17 executable suites are unchanged.
-The successor adds a separate signed graph compiler and its own suite. The
+The preceding compiler and its 18 executable suites are unchanged. The new
+continuation adds a separate selector-graph replay. The
+[signed-representation checkpoint](CHECKPOINT_SIGNED_REPRESENTATION.md),
 [uniform-composition checkpoint](CHECKPOINT_UNIFORM_COMPOSITION.md),
 [resource/guard checkpoint](CHECKPOINT_RESOURCE_GUARDS.md),
 [Hall/profile checkpoint](CHECKPOINT_HALL_PROFILE.md), and
