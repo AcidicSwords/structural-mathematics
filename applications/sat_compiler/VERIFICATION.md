@@ -1,51 +1,80 @@
 # Verification of the current SAT continuation
 
-## Executed result
+## Executed formal result
 
-- The complete `formal/SATFormal.lean` compiled with Lean 4.36.0 and warnings
-  treated as errors. Its SHA-256 is
-  `1becb61a4af8dd76ff659a4e6e85cd072d631dba2ead722067f5b6d298dc1774`.
-- All **3,210 named theorem endpoints** passed the exact endpoint/axiom audit.
-  The union is `propext`, `Classical.choice`, and `Quot.sound`. The source scan
-  rejects admissions, custom axioms and `native_decide` in project proof code.
-- The **157 new endpoints in 13 modules** also have fresh individual-module
-  receipts and a retained exact-signature audit.
-- All **45 semantic false controls** were freshly rejected against the complete
-  current compiled module for the intended false-proposition reason.
-- All **12 executable suites** passed from a temporary copy of the repository
-  staging tree. Their exact code hashes and outputs are in the Python receipt.
-- The repository's immutable release, catalog bindings and exact certificate
-  preflight passed. Its historical Lean 4.19 project was not rebuilt by this
-  isolated Lean 4.36 continuation.
+- The complete formal/SATFormal.lean compiled freshly with Lean 4.36.0, one
+  worker, and warnings treated as errors. Source SHA-256:
+  **9a01af4d84b5d098f1b45bea3e2416086088dd99c963c0b015537d4f7d165834**.
+- All **3,424 named theorem endpoints** passed the exact endpoint/axiom audit.
+  The union is propext, Classical.choice and Quot.sound. Project proof sources
+  contain no admissions, custom axioms or native proof oracles.
+- The **214 new endpoints in nine modules** compiled independently and in the
+  complete source, with exact signatures retained.
+- All **62 semantic false controls** rejected against the freshly compiled
+  module for the intended false-proposition reason. Missing setup, unknown
+  names or missing decision instances do not count as semantic rejections.
+- The immutable release and repository preflight are checked separately. The
+  historical Lean 4.19 project is not rebuilt by this isolated Lean 4.36
+  continuation; its previous evidence retains its own scope.
+
+## Executable scope
+
+All twelve inherited suites passed unchanged from complete temporary copies.
+The current manifest adds the resource frontier, binary source, bounded
+experiments, independent review and source-encoding regression, for **seventeen
+executable suite entry points**. The final replay runs them in an isolated
+complete application copy.
+
+The suites include exhaustive finite source/frame/prefix checks, direct suffix
+semantics, binary positive/negative/empty/unit/duplicate/tautological sources,
+and original-CNF comparisons covering both source dispatches. Mutations test
+binding, candidate completeness, direct pruning, full negative coverage and
+unrequested goals. The 20,001-bit variable-label regression checks exact
+source binding without changing the interpreter-wide decimal limit.
+
+Raw frontier acquisition in the regular adverse-family experiment stops at
+m=2. The earlier m=3 diagnostic remains separate and is not silently rerun or
+relabeled as a current-version runtime measurement.
 
 ## Evidence
 
-| Evidence | Contents |
+| Evidence | Scope |
 |---|---|
-| `evidence/current/consolidation_receipt.json` | Current complete source/compiled hashes, all endpoint axioms and scope |
-| `evidence/current/signatures.log` | Exact types of all new named endpoints |
-| `evidence/current/semantic_replay.json` | Fresh rejection output and source hash for every one of the 45 controls |
-| `evidence/current/python_replay.json` | Fresh results from all 12 executable suites and binding of their Python sources |
-| `evidence/current/lean/hall_receipt.json` | 75 Hall/learning/completed-profile endpoints and seven false controls |
-| `evidence/current/boundary/dominance_receipt.json` | 63 repair, twin, pure-substitution and sequence endpoints; nine controls |
-| `evidence/current/boundary/prefix_receipt.json` | 19 prefix-transition/simulation endpoints; four controls |
-| `evidence/current/theory/frontier_review_checks.json` | Raw frontier counterexample, actual occurrence-core coordinates and lawful preprocessing |
-| `MANIFEST.json` | Exact current source/evidence inventory used by the portable verifier |
+| evidence/current/consolidation_receipt.json | Complete source/compiled hashes and every endpoint axiom set |
+| evidence/current/build.log | Actual full-source build output; clean success is empty |
+| evidence/current/signatures.log | Exact types of all 214 new endpoints |
+| evidence/current/semantic_replay.json | Intended rejection of all 62 controls |
+| evidence/current/module logs and scoped receipts | Standalone proof checks |
+| evidence/current/python_replay.json | Final seventeen-suite replay from a temporary copy |
+| evidence/current/python_input_manifest.json | Exact manifest used for that replay, before recording its outputs |
+| resource_push/evidence/*checks.json | New executable cases, source bindings and mutations |
+| resource_push/evidence/inherited_python_replay.json | Earlier twelve-suite snapshot with its actual source hashes |
+| resource_push/evidence/resource_experiments.json | Private-family collapse and occurrence-adversary coordinates |
+| resource_push/evidence/equality_chain_m3_diagnostic.json | Earlier single larger diagnostic, separately scoped |
+| resource_push/INDEPENDENT_REVIEW.md | Source, direct-pruning and actual-machine ledger review |
+| resource_push/COST_REVIEW.md | Bit-cost review including worst-case hash collisions |
+| evidence/hall_checkpoint/ | Preceding 3,210-endpoint checkpoint |
+| MANIFEST.json | Current source/evidence digests and portable replay inventory |
 
-During consolidation, an implicit bounded-list decision-procedure search failed
-in the combined environment although its standalone module compiled. It was
-replaced by explicit composition of the same constructive finite decisions.
-No proposition, receiver condition or theorem hypothesis changed. The original
-failure and its successful integration regression are retained separately.
-The current audit prioritizes the current compiled directory, preventing an
-older module with the same name from satisfying an import.
+## Trust and complexity boundary
 
-The complete proof body was freshly compiled before the final local-path audit.
-Its receipt leaves the build-duration field unset because that audit reused the
-just-completed compiled object after correcting the import path; this is not a
-claim of an unexecuted build. The source and compiled-object hashes are bound.
+The materialized Warshall construction and its exact source theorem are
+kernel-checked. Its m²+m³ table-cell schedule is proved; that schedule is not
+identified with Python or Turing-machine time. The Python BFS producer and
+independent Warshall reader are separately tested programs, not claimed to
+be extracted from Lean.
 
-The formal layer establishes the mathematical semantic laws. The Python
-producers/readers and their complete bit costs have separate finite tests and
-written arguments. No universal polynomial acquisition bound or P versus NP
-resolution is certified by these receipts.
+The actual-machine ledger theorem requires real execution segments and one
+polynomial bound on initial potential plus all credits, for every encoded
+source word. It is an exact P-versus-NP reformulation with an uninstantiated
+global budget. Event counters cannot discharge those hypotheses.
+
+The current code's conservative worst-case bound includes layer-local hash
+collisions: O(N^6 (1 + sum_i C_i^4 + T)). Quadratic pair-acquisition counts
+are not reported as unconditional quadratic dictionary runtime. No universal
+polynomial frontier bound or P-versus-NP resolution has been established.
+
+Dependency sources are pinned in PROVENANCE.json and formal/lakefile.toml.
+This complete build reuses that pinned compiled closure; it does not claim a
+fresh network rebuild of every upstream library. The fresh current audit
+directory is first on its import path.

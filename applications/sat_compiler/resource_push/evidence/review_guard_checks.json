@@ -1,0 +1,293 @@
+{
+  "status": "PASS",
+  "checks": {
+    "actual_nontransitive_pruning": {
+      "source": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -1,
+          -6
+        ],
+        [
+          -5,
+          -6
+        ],
+        [
+          -4,
+          -3
+        ]
+      ],
+      "pins": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "cut": 3,
+      "prefixes": {
+        "A": 4,
+        "B": 1,
+        "C": 2
+      },
+      "A_to_B": true,
+      "B_to_C": true,
+      "A_to_C": false,
+      "C_to_B": false,
+      "frame": {
+        "blocks": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "edges": [
+          [
+            1,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "atoms": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pins": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "resources": [
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "pin_coverage": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "pin_neighbors": [
+          8,
+          0,
+          8,
+          5
+        ],
+        "complete_candidates": [
+          [
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ]
+        ]
+      },
+      "actual_prefixes": {
+        "A": {
+          "state": {
+            "covered": 0,
+            "future_blocked": 8,
+            "cells": [
+              [
+                0,
+                0,
+                [
+                  0
+                ]
+              ],
+              [
+                0,
+                1,
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "witness": {
+            "selected": 4,
+            "candidates": [
+              [
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                3,
+                0
+              ]
+            ]
+          }
+        },
+        "B": {
+          "state": {
+            "covered": 1,
+            "future_blocked": 8,
+            "cells": []
+          },
+          "witness": {
+            "selected": 1,
+            "candidates": []
+          }
+        },
+        "C": {
+          "state": {
+            "covered": 0,
+            "future_blocked": 0,
+            "cells": [
+              [
+                0,
+                0,
+                [
+                  0
+                ]
+              ]
+            ]
+          },
+          "witness": {
+            "selected": 2,
+            "candidates": [
+              [
+                0,
+                0,
+                2,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "A_to_B_certificate": {
+        "target": {
+          "covered": 1,
+          "future_blocked": 8,
+          "cells": []
+        },
+        "matching": []
+      },
+      "B_to_C_certificate": {
+        "target": {
+          "covered": 0,
+          "future_blocked": 0,
+          "cells": [
+            [
+              0,
+              0,
+              [
+                0
+              ]
+            ]
+          ]
+        },
+        "matching": [
+          {
+            "kind": "reservation",
+            "left": 0,
+            "right": 0,
+            "guards": [],
+            "reservation_atom": 2
+          }
+        ]
+      },
+      "A_to_C_compatibility_hall_witness": {
+        "demand": [
+          [
+            "resource",
+            0
+          ],
+          [
+            "resource",
+            1
+          ]
+        ],
+        "neighbors": [
+          0
+        ],
+        "all_compatibility_rows": [
+          [
+            [
+              "resource",
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          [
+            [
+              "resource",
+              1
+            ],
+            [
+              0
+            ]
+          ]
+        ],
+        "demand_cardinality": 2,
+        "neighbor_cardinality": 1
+      },
+      "kept_prefixes": [
+        1,
+        2
+      ],
+      "forged_transitive_replacement_rejected": true,
+      "full_reader_rejected_transitive_map_forgery": true,
+      "full_reader_rejected_omitted_candidate_map": true
+    },
+    "future_immune_reservation_required": true,
+    "remapping_reservation_collision_rejected": true,
+    "redundant_actual_candidate_cannot_be_omitted": true,
+    "same_key_counts_and_atom_goals_differ": {
+      "fiber_sizes": [
+        2,
+        1
+      ],
+      "goal_atom": 2
+    },
+    "binary_signed_source_cases": 7,
+    "nonbinary_original_source_composition_cases": 3,
+    "adverse_binary_family_bypasses_frontier": {
+      "m": 16,
+      "source_binary_calls": 1,
+      "retained_states": 0
+    }
+  },
+  "source_sha256": {
+    "resource_push/guard_frontier.py": "6947098dc600691de1a0546548f0c94fadeb191cb00228983c04b86169b2cd46",
+    "resource_push/binary_source.py": "eef133809fc1964512a9502a90dfcaf29880e23a3362eb03386967d764c3f6eb",
+    "resource_push/source_binding.py": "256420e1f179577255b92d7e9dedf4b9072707c78aa13f173628a8a11e202c14",
+    "resource_push/review_guard_checks.py": "15ad17e1c538e84d50892842cfec530b530d4f05e166fb4525e3e0189360a184",
+    "hall_push/compiler_frontier.py": "f9f794eaa8dabd16fe4918677529e948c0eb51c9c8d3bdd5acda43d695cea3b3",
+    "resource_push/lean/AcquisitionBudget.lean": "c69c97168c2b6e4e60df0a81abc79dc2e395d1869108af79a15aa40a6f728482"
+  },
+  "scope": "Targeted independent semantic and mutation review; not machine extraction or a universal cost bound."
+}

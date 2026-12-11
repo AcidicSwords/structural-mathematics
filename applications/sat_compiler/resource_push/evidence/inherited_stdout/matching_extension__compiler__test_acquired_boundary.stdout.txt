@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "source_formulas": 2088,
+  "acquired_sources": 1553,
+  "boundary_assignments": 5485,
+  "brute_source_lifts": 5277,
+  "duplicate_and_order_variants": 85,
+  "unsupported_sources": 535,
+  "normalization_model_checks": 6504,
+  "unaccounted_occurrences_rejected": 6,
+  "malformed_decompositions_rejected": 15,
+  "duplicate_incidence_readouts": 4,
+  "hidden_goal_candidates_rejected": 3,
+  "omitted_outside_goals_rejected": 1,
+  "malformed_exteriors_rejected": 3,
+  "malformed_sources_rejected": 3,
+  "large_compact_boundary": {
+    "hidden_variables": 256,
+    "outside_variables": 256,
+    "clauses": 513,
+    "raw_count_bits": 256,
+    "acquisition_operations": {
+      "reader_source_literal_reads": 1280,
+      "reader_rebuilt_literal_reads": 1280,
+      "neighborhood_incidence_visits": 131072,
+      "neighborhood_payload_entries": 512,
+      "compiled_tree_nodes": 2050,
+      "hidden_variables": 256,
+      "outside_variables": 256,
+      "source_symbol_size": 1793,
+      "normalization_literal_reads": 1280,
+      "candidate_blocks_considered": 1,
+      "candidate_clause_visits": 513,
+      "candidate_literal_visits": 1280
+    },
+    "readout_operations": {
+      "arithmetic_node_evaluations": 2050,
+      "neighborhood_literal_reads": 512,
+      "outside_clause_literal_reads": 0,
+      "source_witness_literal_reads": 1280,
+      "witness_coordinate_writes": 512
+    }
+  },
+  "seconds": 0.361,
+  "implementation_sha256": "4c74888a2991c90b4a7637c381d6fa1654afd76ca79f624dc3446dd9190cb41d",
+  "scope": "Finite exhaustive semantic tests of raw integer-CNF acquisition, canonical literal/duplicate normalization, independent decomposition validation, compact boundary readout, counts and witnesses. Typed reconstruction is proved separately in Lean; this Python implementation is not itself Lean-verified and no universal polynomial SAT claim is made."
+}

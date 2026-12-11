@@ -1,0 +1,191 @@
+{
+  "status": "PASS",
+  "exhaustive": {
+    "sources": 1006,
+    "frames": 13509,
+    "actual_prefixes": 112949,
+    "availability_checks": 462723,
+    "local_transition_checks": 99440,
+    "acquired_simulations": 249096,
+    "suffix_simulation_checks": 419043,
+    "frontier_suffix_checks": 136991,
+    "source_decisions": 1006,
+    "sat": 585,
+    "unsat": 421
+  },
+  "structural_examples": {
+    "c4_source": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        -1,
+        -2
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        -1,
+        -3
+      ],
+      [
+        -2,
+        -4
+      ]
+    ],
+    "c4_pins": [
+      1,
+      2
+    ],
+    "raw_models": 2,
+    "retained_terminal_states": 1,
+    "old_outside_masks": [
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ],
+    "exterior_goal_lost": 4,
+    "resource_swap_source": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        -1,
+        -2
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        -5,
+        -6
+      ],
+      [
+        -1,
+        -3
+      ],
+      [
+        -1,
+        -6
+      ],
+      [
+        -2,
+        -4
+      ],
+      [
+        -2,
+        -5
+      ]
+    ],
+    "resource_swap": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "reservation_source": [
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "reservation_collision_rejected": true,
+    "nontransitive_source": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        -1,
+        -6
+      ],
+      [
+        -5,
+        -6
+      ],
+      [
+        -4,
+        -3
+      ]
+    ],
+    "nontransitive_pins": [
+      1,
+      4,
+      5,
+      6
+    ],
+    "nontransitive_cut": 3,
+    "nontransitive_prefix_masks": [
+      4,
+      1,
+      2
+    ],
+    "direct_group_removal_control": true,
+    "unowned_and_empty_source_controls": 4
+  },
+  "rejected_mutations": [
+    "changed-source-hash",
+    "hidden-source-edge",
+    "missing-source-candidate",
+    "missing-layer",
+    "missing-generated-transition",
+    "missing-candidate-domination",
+    "empty-retained-layer",
+    "false-prefix-representative",
+    "incomplete-live-guard-candidates",
+    "missing-left-domain-resource",
+    "noninjective-resource-map",
+    "omitted-common-row-guard-obligation",
+    "invented-source-guard-witness",
+    "wrong-reservation-atom",
+    "incomplete-terminal-rejection-cover",
+    "false-Hall-deficit",
+    "unknown-frontier-certificate-mode",
+    "positive-probe-used-as-negative-certificate"
+  ],
+  "universal_CNF": {
+    "sources": 395,
+    "sat": 312,
+    "unsat": 83,
+    "profile_agreements": 395,
+    "backend_mutations_rejected": 3,
+    "binary_source_dispatches": 232,
+    "occurrence_dispatches": 163
+  },
+  "seconds": 28.315,
+  "source_sha256": {
+    "guard_frontier.py": "6947098dc600691de1a0546548f0c94fadeb191cb00228983c04b86169b2cd46",
+    "source_binding.py": "256420e1f179577255b92d7e9dedf4b9072707c78aa13f173628a8a11e202c14",
+    "test_resource_frontier.py": "40848a82c3d8d0cc6041739fd35f1b6a39804a74b1807a07c05ae25b97c1ca6d"
+  },
+  "compiler_sha256": "f9f794eaa8dabd16fe4918677529e948c0eb51c9c8d3bdd5acda43d695cea3b3",
+  "scope": "Exhaustive graph/positive-block partitions on 0..4 atoms and every valid deletion frame; direct Boolean-model suffix references, guard availability, local recurrence, acquired injections, source-bound complete negative receipts, and arbitrary-CNF constructor/reduction/pure/lift composition. Finite tests supplement the general proofs; they do not establish universal polynomial cost."
+}

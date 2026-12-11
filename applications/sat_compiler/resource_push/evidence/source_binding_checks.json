@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "label_bit_length": 20001,
+  "decimal_conversion_limit_before": 4300,
+  "decimal_conversion_limit_after": 4300,
+  "encoding_roundtrip_and_distinctness_cases": 10,
+  "exact_cases": [
+    {
+      "case": "binary-sat",
+      "status": "sat",
+      "source_sha256": "7ebb1f7b042b279596d7bf0a16d70ad0ea5855ba374c404d2090e0fb090d12bd"
+    },
+    {
+      "case": "binary-unsat",
+      "status": "unsat",
+      "source_sha256": "c74c3de0db9b8cdf5fe4c220ab789e3cc4a34d2607c72f47556e330ef36c7a31"
+    },
+    {
+      "case": "binary-negative-label",
+      "status": "sat",
+      "source_sha256": "70d126d31841cb4384b95cbef4f628cdb9b8cf1d73856975289fca7c481d960e"
+    },
+    {
+      "case": "nonbinary-sat",
+      "status": "sat",
+      "source_sha256": "08ffadf6a241b1eaeeecc96833757c7273a03c7330ef92064da642b9c37f0298"
+    },
+    {
+      "case": "nonbinary-unsat",
+      "status": "unsat",
+      "source_sha256": "6cefc6bd1c7418e7150503a5526102c486d2bbf092affa3bf0478faaf90e22c2"
+    },
+    {
+      "case": "frame-sat",
+      "status": "sat",
+      "source_sha256": "b02d9879842da78e546c0985a8587773ef06b218ef3887353828fc679094e7c5"
+    },
+    {
+      "case": "frame-unsat",
+      "status": "unsat",
+      "source_sha256": "1a7da1bfc4cacb1b40ce338e373bad2eda0116a0b1d0219e251e702c0cac0c65"
+    },
+    {
+      "case": "frame-nonbinary",
+      "status": "sat",
+      "source_sha256": "c02ec38bb5e6c4d417469152537f02853ffd24262410f2c664794bc9cf6687a5"
+    }
+  ],
+  "source_identity_mutations_rejected": 2,
+  "seconds": 0.01,
+  "source_sha256": {
+    "source_binding.py": "256420e1f179577255b92d7e9dedf4b9072707c78aa13f173628a8a11e202c14",
+    "binary_source.py": "eef133809fc1964512a9502a90dfcaf29880e23a3362eb03386967d764c3f6eb",
+    "guard_frontier.py": "6947098dc600691de1a0546548f0c94fadeb191cb00228983c04b86169b2cd46",
+    "test_source_binding.py": "4d29193802efdc79bccad950a70384f28605416318f901d19bfc862b2302dde6"
+  },
+  "compiler_sha256": "f9f794eaa8dabd16fe4918677529e948c0eb51c9c8d3bdd5acda43d695cea3b3",
+  "scope": "Complete signed hexadecimal source binding, retaining clause boundaries, signs, order and repetitions. Labels 1<<20000 and adjacent/sign-changed labels exercise binary and nonbinary compiler decisions and readers, direct source frames, SAT and UNSAT, with and without the initial probe. No interpreter-wide conversion setting or immutable constructor changed."
+}

@@ -39850,3 +39850,2731 @@ theorem terminal_simulation_transports_goal (blocks : Fin b → List (Fin n))
 
 end HallPush.PrefixProfile
 end
+
+
+/- resource_push/lean/GuardAlgebra.lean -/
+section
+namespace ResourcePush.Guards
+
+abbrev Family (n : Nat) := Finset (Finset (Fin n))
+
+variable {n : Nat}
+
+def normalize (G : Family n) : Family n :=
+  G.filter (fun g => ∀ h ∈ G, h ⊆ g → g ⊆ h)
+
+def Available (G : Family n) (S : Finset (Fin n)) : Prop :=
+  ∃ g ∈ G, Disjoint g S
+
+def Refines (B A : Family n) : Prop :=
+  ∀ g ∈ A, ∃ h ∈ B, h ⊆ g
+
+instance (G : Family n) (S : Finset (Fin n)) : Decidable (Available G S) :=
+  inferInstanceAs (Decidable (∃ g ∈ G, Disjoint g S))
+
+instance (B A : Family n) : Decidable (Refines B A) :=
+  inferInstanceAs (Decidable (∀ g ∈ A, ∃ h ∈ B, h ⊆ g))
+
+def skip (G : Family n) (p : Fin n) : Family n :=
+  G.image (fun g => g.erase p)
+
+def take (G : Family n) (p : Fin n) : Family n :=
+  (G.filter (fun g => p ∉ g)).image (fun g => g.erase p)
+
+theorem mem_normalize (G : Family n) (g : Finset (Fin n)) :
+    g ∈ normalize G ↔ g ∈ G ∧ ∀ h ∈ G, h ⊆ g → g ⊆ h := by
+  simp [normalize]
+
+theorem normalize_subset (G : Family n) : normalize G ⊆ G :=
+  Finset.filter_subset _ _
+
+/-- Every original guard has a retained source guard contained in it. -/
+theorem normalize_covers (G : Family n) :
+    ∀ g ∈ G, ∃ h ∈ normalize G, h ⊆ g := by
+  intro g
+  refine Finset.strongInductionOn g ?_
+  intro g ih hg
+  by_cases hm : ∀ h ∈ G, h ⊆ g → g ⊆ h
+  · exact ⟨g, (mem_normalize G g).mpr ⟨hg, hm⟩, Finset.Subset.refl _⟩
+  · push Not at hm
+    obtain ⟨h, hh, hsub, hnot⟩ := hm
+    have hstrict : h ⊂ g := Finset.ssubset_iff_subset_ne.mpr
+      ⟨hsub, fun he => hnot (he ▸ Finset.Subset.refl _)⟩
+    obtain ⟨k, hk, hkh⟩ := ih h hstrict hh
+    exact ⟨k, hk, hkh.trans hsub⟩
+
+theorem normalize_antichain (G : Family n) (g h : Finset (Fin n))
+    (hg : g ∈ normalize G) (hh : h ∈ normalize G) (hsub : g ⊆ h) : g = h :=
+  Finset.Subset.antisymm hsub (((mem_normalize G h).mp hh).2 g
+    (normalize_subset G hg) hsub)
+
+theorem refines_refl (G : Family n) : Refines G G := by
+  intro g hg
+  exact ⟨g, hg, Finset.Subset.refl _⟩
+
+theorem refines_trans (C B A : Family n) (hCB : Refines C B) (hBA : Refines B A) :
+    Refines C A := by
+  intro g hg
+  obtain ⟨h, hh, hhg⟩ := hBA g hg
+  obtain ⟨k, hk, hkh⟩ := hCB h hh
+  exact ⟨k, hk, hkh.trans hhg⟩
+
+theorem normalize_refines (G : Family n) : Refines (normalize G) G :=
+  normalize_covers G
+
+theorem refines_normalize (G : Family n) : Refines G (normalize G) := by
+  intro g hg
+  exact ⟨g, normalize_subset G hg, Finset.Subset.refl _⟩
+
+theorem refines_available (B A : Family n) (h : Refines B A) (S : Finset (Fin n)) :
+    Available A S → Available B S := by
+  rintro ⟨g, hg, hdis⟩
+  obtain ⟨k, hk, hkg⟩ := h g hg
+  exact ⟨k, hk, Finset.disjoint_left.mpr (fun _ hv hs =>
+    (Finset.disjoint_left.mp hdis) (hkg hv) hs)⟩
+
+theorem available_normalize (G : Family n) (S : Finset (Fin n)) :
+    Available (normalize G) S ↔ Available G S :=
+  ⟨refines_available G (normalize G) (refines_normalize G) S,
+    refines_available (normalize G) G (normalize_refines G) S⟩
+
+/-- The containment test is the exact local simulation for every suffix. -/
+theorem refines_iff_available (B A : Family n) :
+    Refines B A ↔ ∀ S, Available A S → Available B S := by
+  constructor
+  · exact fun h S => refines_available B A h S
+  · intro h g hg
+    let S := Finset.univ \ g
+    have hdis : Disjoint g S := Finset.disjoint_left.mpr (by
+      intro x hx hs
+      exact (Finset.mem_sdiff.mp hs).2 hx)
+    obtain ⟨k, hk, hkd⟩ := h S ⟨g, hg, hdis⟩
+    refine ⟨k, hk, ?_⟩
+    intro x hx
+    by_contra hxg
+    exact (Finset.disjoint_left.mp hkd) hx
+      (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hxg⟩)
+
+theorem refines_iff_available_within (B A : Family n) (remaining : Finset (Fin n))
+    (hB : ∀ h ∈ B, h ⊆ remaining) :
+    Refines B A ↔ ∀ S ⊆ remaining, Available A S → Available B S := by
+  constructor
+  · intro h S _
+    exact refines_available B A h S
+  · intro h g hg
+    let S := remaining \ g
+    have hdis : Disjoint g S := Finset.disjoint_left.mpr (by
+      intro x hx hs
+      exact (Finset.mem_sdiff.mp hs).2 hx)
+    obtain ⟨k, hk, hkd⟩ := h S Finset.sdiff_subset ⟨g, hg, hdis⟩
+    refine ⟨k, hk, ?_⟩
+    intro x hx
+    by_contra hxg
+    exact (Finset.disjoint_left.mp hkd) hx
+      (Finset.mem_sdiff.mpr ⟨hB k hk hx, hxg⟩)
+
+theorem normalize_subset_of_mutual_refines (A B : Family n)
+    (hAB : Refines A B) (hBA : Refines B A) : normalize A ⊆ normalize B := by
+  intro g hg
+  obtain ⟨hgA, hmin⟩ := (mem_normalize A g).mp hg
+  obtain ⟨h, hh, hhg⟩ := hBA g hgA
+  obtain ⟨k, hk, hkh⟩ := hAB h hh
+  have hgh : g ⊆ h := (hmin k hk (hkh.trans hhg)).trans hkh
+  have heq : g = h := Finset.Subset.antisymm hgh hhg
+  apply (mem_normalize B g).mpr
+  refine ⟨heq.symm ▸ hh, ?_⟩
+  intro l hl hlg
+  obtain ⟨m, hm, hml⟩ := hAB l hl
+  exact (hmin m hm (hml.trans hlg)).trans hml
+
+theorem normalize_eq_of_mutual_refines (A B : Family n)
+    (hAB : Refines A B) (hBA : Refines B A) : normalize A = normalize B :=
+  Finset.Subset.antisymm (normalize_subset_of_mutual_refines A B hAB hBA)
+    (normalize_subset_of_mutual_refines B A hBA hAB)
+
+theorem normalize_idempotent (G : Family n) : normalize (normalize G) = normalize G :=
+  normalize_eq_of_mutual_refines (normalize G) G (normalize_refines G) (refines_normalize G)
+
+theorem normalize_eq_iff_available (A B : Family n) :
+    normalize A = normalize B ↔ ∀ S, Available A S ↔ Available B S := by
+  constructor
+  · intro h S
+    rw [← available_normalize A S, ← available_normalize B S, h]
+  · intro h
+    exact normalize_eq_of_mutual_refines A B
+      ((refines_iff_available A B).mpr (fun S => (h S).mpr))
+      ((refines_iff_available B A).mpr (fun S => (h S).mp))
+
+theorem refines_skip (B A : Family n) (h : Refines B A) (p : Fin n) :
+    Refines (skip B p) (skip A p) := by
+  intro g hg
+  obtain ⟨g₀, hg₀, rfl⟩ := Finset.mem_image.mp hg
+  obtain ⟨k, hk, hkg⟩ := h g₀ hg₀
+  exact ⟨k.erase p, Finset.mem_image.mpr ⟨k, hk, rfl⟩,
+    Finset.erase_subset_erase p hkg⟩
+
+theorem refines_take (B A : Family n) (h : Refines B A) (p : Fin n) :
+    Refines (take B p) (take A p) := by
+  intro g hg
+  obtain ⟨g₀, hg₀, rfl⟩ := Finset.mem_image.mp hg
+  obtain ⟨hgA, hpg⟩ := Finset.mem_filter.mp hg₀
+  obtain ⟨k, hk, hkg⟩ := h g₀ hgA
+  refine ⟨k.erase p, Finset.mem_image.mpr ⟨k, ?_, rfl⟩,
+    Finset.erase_subset_erase p hkg⟩
+  exact Finset.mem_filter.mpr ⟨hk, fun hp => hpg (hkg hp)⟩
+
+theorem normalize_skip (G : Family n) (p : Fin n) :
+    normalize (skip (normalize G) p) = normalize (skip G p) :=
+  normalize_eq_of_mutual_refines _ _
+    (refines_skip _ _ (normalize_refines G) p)
+    (refines_skip _ _ (refines_normalize G) p)
+
+theorem normalize_take (G : Family n) (p : Fin n) :
+    normalize (take (normalize G) p) = normalize (take G p) :=
+  normalize_eq_of_mutual_refines _ _
+    (refines_take _ _ (normalize_refines G) p)
+    (refines_take _ _ (refines_normalize G) p)
+
+def advance (G : Family n) (p : Fin n) (selected : Bool) : Family n :=
+  normalize (if selected then take G p else skip G p)
+
+theorem refines_normalized (B A : Family n) (h : Refines B A) :
+    Refines (normalize B) (normalize A) :=
+  refines_trans _ _ _ (normalize_refines B)
+    (refines_trans _ _ _ h (refines_normalize A))
+
+theorem refines_advance (B A : Family n) (h : Refines B A) (p : Fin n) (selected : Bool) :
+    Refines (advance B p selected) (advance A p selected) := by
+  cases selected
+  · exact refines_normalized _ _ (refines_skip B A h p)
+  · exact refines_normalized _ _ (refines_take B A h p)
+
+def run : List (Fin n × Bool) → Family n → Family n
+  | [], G => G
+  | (p, selected) :: rest, G => run rest (advance G p selected)
+
+theorem refines_run (actions : List (Fin n × Bool)) (B A : Family n) (h : Refines B A) :
+    Refines (run actions B) (run actions A) := by
+  induction actions generalizing A B with
+  | nil => exact h
+  | cons action rest ih => exact ih _ _ (refines_advance B A h action.1 action.2)
+
+theorem run_available (actions : List (Fin n × Bool)) (B A : Family n) (h : Refines B A)
+    (S : Finset (Fin n)) : Available (run actions A) S → Available (run actions B) S :=
+  refines_available _ _ (refines_run actions B A h) S
+
+namespace Controls
+
+theorem current_availability_loses_future_guard :
+    Available ({({0} : Finset (Fin 2))} : Family 2) ∅ ∧
+    Available ({({1} : Finset (Fin 2))} : Family 2) ∅ ∧
+    ¬ Available ({({0} : Finset (Fin 2))} : Family 2) {0} ∧
+    Available ({({1} : Finset (Fin 2))} : Family 2) {0} := by decide
+
+theorem containment_direction_is_strict :
+    Refines ({({0} : Finset (Fin 2))} : Family 2) {({0, 1} : Finset (Fin 2))} ∧
+    ¬ Refines ({({0, 1} : Finset (Fin 2))} : Family 2) {({0} : Finset (Fin 2))} := by decide
+
+theorem omitted_candidate_loses_continuation :
+    Available ({({0} : Finset (Fin 2)), {1}} : Family 2) {0} ∧
+    ¬ Available ({({0} : Finset (Fin 2))} : Family 2) {0} := by decide
+
+theorem normalization_strictly_compresses :
+    normalize ({(∅ : Finset (Fin 2)), {0}, {0, 1}} : Family 2) = {∅} := by decide
+
+end Controls
+
+end ResourcePush.Guards
+end
+
+
+/- resource_push/lean/AcquisitionBudget.lean -/
+section
+/-!
+# Charged acquisition and an actual-machine P versus NP interface
+
+The ledger theorem accounts for every listed cost, including failed acquisition
+and certificate checking.  The machine theorem additionally requires that every
+ledger segment be an actual run of one fixed Cook machine.  Neither a small
+abstract counter nor a short externally supplied proof can replace that premise.
+No universal polynomial budget for the resource compiler is asserted here.
+-/
+
+namespace ResourcePush.Budget
+
+open PvsNP
+open Joint.Exec.BinaryBridge
+
+def total (steps : Nat) (cost : Nat → Nat) : Nat :=
+  (Finset.range steps).sum cost
+
+theorem total_zero (cost : Nat → Nat) : total 0 cost = 0 := by
+  simp [total]
+
+theorem total_succ (steps : Nat) (cost : Nat → Nat) :
+    total (steps + 1) cost = total steps cost + cost steps := by
+  simp [total, Finset.sum_range_succ]
+
+/-- Telescoping retains the final nonnegative potential rather than using
+truncated natural subtraction. Credits are counted globally, not per stage. -/
+theorem amortized_telescope (steps : Nat) (cost potential credit : Nat → Nat)
+    (stepBudget : ∀ i < steps, cost i + potential (i + 1) ≤ potential i + credit i) :
+    total steps cost + potential steps ≤ potential 0 + total steps credit := by
+  induction steps with
+  | zero => simp [total]
+  | succ steps ih =>
+      have before := ih (fun i hi => stepBudget i (Nat.lt_trans hi (Nat.lt_succ_self _)))
+      have now := stepBudget steps (Nat.lt_succ_self _)
+      rw [total_succ, total_succ]
+      omega
+
+theorem amortized_total_bound (steps : Nat) (cost potential credit : Nat → Nat)
+    (stepBudget : ∀ i < steps, cost i + potential (i + 1) ≤ potential i + credit i) :
+    total steps cost ≤ potential 0 + total steps credit := by
+  have h := amortized_telescope steps cost potential credit stepBudget
+  omega
+
+theorem amortized_budget (steps : Nat) (cost potential credit : Nat → Nat)
+    (stepBudget : ∀ i < steps, cost i + potential (i + 1) ≤ potential i + credit i)
+    (initialBudget creditBudget : Nat)
+    (initial : potential 0 ≤ initialBudget)
+    (credits : total steps credit ≤ creditBudget) :
+    total steps cost ≤ initialBudget + creditBudget :=
+  (amortized_total_bound steps cost potential credit stepBudget).trans
+    (Nat.add_le_add initial credits)
+
+/-- Actual machine intervals compose in the same order as the charged ledger. -/
+theorem machine_segments (M : Machine Bool) (states : Nat → M.Config)
+    (cost : Nat → Nat) (steps : Nat)
+    (segment : ∀ i < steps, M.run (cost i) (states i) = states (i + 1)) :
+    M.run (total steps cost) (states 0) = states steps := by
+  induction steps with
+  | zero => simp [total]
+  | succ steps ih =>
+      rw [total_succ, M.run_add,
+        ih (fun i hi => segment i (Nat.lt_trans hi (Nat.lt_succ_self _)))]
+      exact segment steps (Nat.lt_succ_self _)
+
+/-- A source certificate is anchored to all physical ticks of a fixed machine.
+The producer of this proof object is not used as an uncharged SAT oracle. -/
+structure SourceTrace (M : Machine Bool) (word : List Bool) where
+  steps : Nat
+  states : Nat → M.Config
+  cost : Nat → Nat
+  potential : Nat → Nat
+  credit : Nat → Nat
+  initial : states 0 = M.start word
+  segment : ∀ i < steps, M.run (cost i) (states i) = states (i + 1)
+  terminal : (states steps).state = .inr (solveWord word).isSome
+  localBudget : ∀ i < steps,
+    cost i + potential (i + 1) ≤ potential i + credit i
+
+theorem sourceTrace_execution {M : Machine Bool} {word : List Bool}
+    (trace : SourceTrace M word) :
+    (M.run (total trace.steps trace.cost) (M.start word)).state =
+      .inr (solveWord word).isSome := by
+  rw [← trace.initial, machine_segments M trace.states trace.cost trace.steps trace.segment]
+  exact trace.terminal
+
+/-- An answer cannot be certified with zero machine work by attaching an
+externally chosen answer bit: the actual initial state is running. -/
+theorem sourceTrace_positive_work {M : Machine Bool} {word : List Bool}
+    (trace : SourceTrace M word) : 0 < total trace.steps trace.cost := by
+  have execution := sourceTrace_execution trace
+  by_contra notPositive
+  have zero : total trace.steps trace.cost = 0 := by omega
+  rw [zero, M.run_zero] at execution
+  change Sum.inl M.initial = Sum.inr (solveWord word).isSome at execution
+  cases execution
+
+theorem sourceTrace_clock {M : Machine Bool} {word : List Bool}
+    (trace : SourceTrace M word) (k : Nat)
+    (budget : trace.potential 0 + total trace.steps trace.credit ≤ word.length ^ k + k) :
+    AtClock M k word := by
+  have work := (amortized_total_bound trace.steps trace.cost trace.potential trace.credit
+    trace.localBudget).trans budget
+  have stopped := sourceTrace_execution trace
+  unfold AtClock
+  rw [M.run_eq_of_halted_le (M.start word) work stopped]
+  exact stopped
+
+/-- This is a conditional endpoint: the fixed machine, actual segment equations,
+and one polynomial global credit budget all remain explicit hypotheses. -/
+theorem polynomial_source_traces_imply_equality
+    (M : Machine Bool) (traces : ∀ word : List Bool, SourceTrace M word)
+    (initialBound creditBound : Nat → Nat)
+    (initialPoly : PolynomiallyBounded initialBound)
+    (creditPoly : PolynomiallyBounded creditBound)
+    (initial : ∀ word, (traces word).potential 0 ≤ initialBound word.length)
+    (credits : ∀ word,
+      total (traces word).steps (traces word).credit ≤ creditBound word.length) :
+    PvsNP.P = PvsNP.NP := by
+  obtain ⟨k, bound⟩ := (polynomiallyBounded_iff_cook _).mp (initialPoly.add creditPoly)
+  apply equality_iff_clock.mpr
+  refine ⟨M, k, fun word => ?_⟩
+  apply sourceTrace_clock (traces word) k
+  exact (Nat.add_le_add (initial word) (credits word)).trans (bound word.length)
+
+/-- A one-segment trace records a known correct run without erasing its ticks. -/
+def singleTrace (M : Machine Bool) (word : List Bool) (ticks : Nat)
+    (correct : (M.run ticks (M.start word)).state = .inr (solveWord word).isSome) :
+    SourceTrace M word where
+  steps := 1
+  states := fun i => if i = 0 then M.start word else M.run ticks (M.start word)
+  cost := fun _ => ticks
+  potential := fun _ => 0
+  credit := fun _ => ticks
+  initial := by simp
+  segment := by
+    intro i hi
+    have : i = 0 := by omega
+    subst i
+    simp
+  terminal := by simpa using correct
+  localBudget := by intro i hi; simp
+
+/-- Exact P-versus-NP reformulation. The traces certify a single real machine;
+their mere existence as short abstract proofs is not the quantified condition. -/
+theorem equality_iff_polynomial_source_traces :
+    PvsNP.P = PvsNP.NP ↔
+      ∃ (M : Machine Bool) (traces : ∀ word : List Bool, SourceTrace M word)
+        (initialBound creditBound : Nat → Nat),
+        PolynomiallyBounded initialBound ∧ PolynomiallyBounded creditBound ∧
+        (∀ word, (traces word).potential 0 ≤ initialBound word.length) ∧
+        (∀ word, total (traces word).steps (traces word).credit ≤ creditBound word.length) := by
+  constructor
+  · intro eq
+    obtain ⟨M, k, correct⟩ := equality_iff_clock.mp eq
+    refine ⟨M, fun word => singleTrace M word (word.length ^ k + k) (correct word),
+      fun _ => 0, fun n => n ^ k + k, PolynomiallyBounded.const 0,
+      (polynomiallyBounded_iff_cook _).mpr ⟨k, fun _ => Nat.le_refl _⟩, ?_, ?_⟩
+    · intro word
+      simp [singleTrace]
+    · intro word
+      simp [singleTrace, total]
+  · rintro ⟨M, traces, initialBound, creditBound, initialPoly, creditPoly, initial, credits⟩
+    exact polynomial_source_traces_imply_equality M traces initialBound creditBound
+      initialPoly creditPoly initial credits
+
+/-- The exact dual retains quantification over every machine and every complete
+actual execution family, not just one profile policy. -/
+theorem separation_iff_no_polynomial_source_traces :
+    PvsNP.P ≠ PvsNP.NP ↔
+      ¬ ∃ (M : Machine Bool) (traces : ∀ word : List Bool, SourceTrace M word)
+        (initialBound creditBound : Nat → Nat),
+        PolynomiallyBounded initialBound ∧ PolynomiallyBounded creditBound ∧
+        (∀ word, (traces word).potential 0 ≤ initialBound word.length) ∧
+        (∀ word, total (traces word).steps (traces word).credit ≤ creditBound word.length) := by
+  exact not_congr equality_iff_polynomial_source_traces
+
+theorem constant_cost_total (steps : Nat) : total steps (fun _ => 1) = steps := by
+  simp [total]
+
+/-- Constant cost for each step and finite termination do not give a polynomial
+total bound when exponentially many steps are permitted. -/
+theorem finite_constant_steps_can_be_exponential :
+    ¬ PolynomiallyBounded (fun n => total (2 ^ n) (fun _ => 1)) := by
+  simpa only [constant_cost_total] using pow_two_not_polynomiallyBounded
+
+end ResourcePush.Budget
+end
+
+
+/- resource_push/lean/ContinuationSignatures.lean -/
+section
+/-!
+# A precise lower bound for preserving the same future choices
+
+This is a representation-specific theorem. Distinct complementary future-pin
+signatures cannot be merged by any complete-row replacement whose future
+forbidden set must be a subset. It says nothing about all SAT algorithms.
+-/
+
+namespace ResourcePush.ContinuationSignatures
+
+variable {m : Nat}
+
+def signature (bits : Fin m → Bool) : Finset (Fin m × Bool) :=
+  Finset.univ.image (fun i => (i, bits i))
+
+theorem mem_signature (bits : Fin m → Bool) (i : Fin m) (value : Bool) :
+    (i, value) ∈ signature bits ↔ value = bits i := by
+  simp [signature, Prod.mk.injEq, eq_comm]
+
+theorem signature_subset_iff (first second : Fin m → Bool) :
+    signature first ⊆ signature second ↔ first = second := by
+  constructor
+  · intro h
+    funext i
+    apply (mem_signature second i (first i)).mp
+    exact h ((mem_signature first i (first i)).mpr rfl)
+  · rintro rfl
+    exact Finset.Subset.refl _
+
+theorem signature_injective : Function.Injective (@signature m) := by
+  intro first second eq
+  exact (signature_subset_iff first second).mp (eq ▸ Finset.Subset.refl _)
+
+/-- A replacement that must retain at least one future literal from every pair
+cannot fit below two distinct signatures. -/
+theorem complete_subset_two_signatures
+    (future : Finset (Fin m × Bool)) (first second : Fin m → Bool)
+    (complete : ∀ i : Fin m, ∃ value, (i, value) ∈ future)
+    (left : future ⊆ signature first) (right : future ⊆ signature second) :
+    first = second := by
+  funext i
+  obtain ⟨value, member⟩ := complete i
+  exact ((mem_signature first i value).mp (left member)).symm.trans
+    ((mem_signature second i value).mp (right member))
+
+/-- Any finite retained family covering all these signatures has at least 2^m
+states. Completeness and the direction of future inclusion are explicit. -/
+theorem retained_card_lower_bound {State : Type*} [DecidableEq State]
+    (kept : Finset State) (future : State → Finset (Fin m × Bool))
+    (complete : ∀ state ∈ kept, ∀ i : Fin m, ∃ value, (i, value) ∈ future state)
+    (covers : ∀ bits : Fin m → Bool, ∃ state ∈ kept, future state ⊆ signature bits) :
+    2 ^ m ≤ kept.card := by
+  classical
+  choose pick membership subset using covers
+  let into : (Fin m → Bool) → {state // state ∈ kept} :=
+    fun bits => ⟨pick bits, membership bits⟩
+  have injective : Function.Injective into := by
+    intro first second eq
+    have same : pick first = pick second := congrArg Subtype.val eq
+    apply complete_subset_two_signatures (future (pick first)) first second
+      (complete _ (membership first)) (subset first)
+    rw [same]
+    exact subset second
+  have bound := Fintype.card_le_of_injective into injective
+  simpa using bound
+
+/-- Exact continuation languages can already have 2^m incomparable members
+while the underlying equality relation has a linear description. -/
+def accepts (earlier suffix : Fin m → Bool) : Prop := suffix = earlier
+
+theorem same_suffix_simulation_iff (first second : Fin m → Bool) :
+    (∀ suffix, accepts first suffix → accepts second suffix) ↔ first = second := by
+  constructor
+  · intro h
+    exact h first rfl
+  · rintro rfl
+    exact fun _ h => h
+
+theorem equality_relation_has_explicit_witness (earlier : Fin m → Bool) :
+    accepts earlier earlier := rfl
+
+/-- Swapping to a different continuation is a distinct, strictly broader
+contract; a same-suffix lower bound does not rule it out. -/
+theorem transported_suffix_always_exists (first second : Fin m → Bool) :
+    ∀ suffix, accepts first suffix → ∃ other, accepts second other := by
+  intro _ _
+  exact ⟨second, rfl⟩
+
+theorem one_bit_signatures_are_incomparable :
+    ¬ signature (fun _ : Fin 1 => false) ⊆ signature (fun _ : Fin 1 => true) := by
+  decide
+
+end ResourcePush.ContinuationSignatures
+end
+
+
+/- resource_push/lean/BinaryImplication.lean -/
+section
+/-!
+# Canonical finite implication witnesses
+
+The ranking is acquired from the actual finite closure relation: predecessor
+cardinality is the primary key, and the minimum literal index in the strongly
+connected component is the secondary key.  No externally supplied topological
+ordering or existence of a satisfying assignment is a premise.
+-/
+
+namespace ResourcePush.BinaryImplication
+
+variable {m : Nat}
+
+def predecessors (R : Fin m → Fin m → Prop) [DecidableRel R] (a : Fin m) :
+    Finset (Fin m) := Finset.univ.filter (fun u => R u a)
+
+def component (R : Fin m → Fin m → Prop) [DecidableRel R] (a : Fin m) :
+    Finset (Fin m) := Finset.univ.filter (fun u => R u a ∧ R a u)
+
+theorem mem_predecessors (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (a u : Fin m) : u ∈ predecessors R a ↔ R u a := by
+  simp [predecessors]
+
+theorem mem_component (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (a u : Fin m) : u ∈ component R a ↔ R u a ∧ R a u := by
+  simp [component]
+
+theorem component_nonempty (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a) (a : Fin m) : (component R a).Nonempty :=
+  ⟨a, (mem_component R a a).mpr ⟨reflexive a, reflexive a⟩⟩
+
+def representative (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a) (a : Fin m) : Fin m :=
+  (component R a).min' (component_nonempty R reflexive a)
+
+theorem representative_mem (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a) (a : Fin m) :
+    R (representative R reflexive a) a ∧ R a (representative R reflexive a) :=
+  (mem_component R a _).mp (Finset.min'_mem _ _)
+
+theorem component_eq_of_mutual (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (transitive : ∀ a b c, R a b → R b c → R a c)
+    {a b : Fin m} (hab : R a b) (hba : R b a) : component R a = component R b := by
+  ext u
+  simp only [mem_component]
+  constructor
+  · rintro ⟨hua, hau⟩
+    exact ⟨transitive u a b hua hab, transitive b a u hba hau⟩
+  · rintro ⟨hub, hbu⟩
+    exact ⟨transitive u b a hub hba, transitive a b u hab hbu⟩
+
+theorem representative_eq_of_mutual (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a)
+    (transitive : ∀ a b c, R a b → R b c → R a c)
+    {a b : Fin m} (hab : R a b) (hba : R b a) :
+    representative R reflexive a = representative R reflexive b := by
+  unfold representative
+  congr 1
+  exact component_eq_of_mutual R transitive hab hba
+
+theorem mutual_of_representative_eq (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a)
+    (transitive : ∀ a b c, R a b → R b c → R a c)
+    {a b : Fin m} (h : representative R reflexive a = representative R reflexive b) :
+    R a b ∧ R b a := by
+  have ha := representative_mem R reflexive a
+  have hb := representative_mem R reflexive b
+  rw [h] at ha
+  exact ⟨transitive _ _ _ ha.2 hb.1, transitive _ _ _ hb.2 ha.1⟩
+
+theorem predecessors_subset (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (transitive : ∀ a b c, R a b → R b c → R a c)
+    {a b : Fin m} (hab : R a b) : predecessors R a ⊆ predecessors R b := by
+  intro u hu
+  exact (mem_predecessors R b u).mpr
+    (transitive u a b ((mem_predecessors R a u).mp hu) hab)
+
+theorem reverse_of_predecessor_card_eq (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a)
+    (transitive : ∀ a b c, R a b → R b c → R a c)
+    {a b : Fin m} (hab : R a b)
+    (hcard : (predecessors R a).card = (predecessors R b).card) : R b a := by
+  have hset : predecessors R a = predecessors R b :=
+    Finset.eq_of_subset_of_card_le (predecessors_subset R transitive hab) hcard.ge
+  apply (mem_predecessors R a b).mp
+  rw [hset]
+  exact (mem_predecessors R b b).mpr (reflexive b)
+
+def rank (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a) (a : Fin m) : Nat :=
+  (predecessors R a).card * m + (representative R reflexive a).val
+
+theorem rank_mono (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a)
+    (transitive : ∀ a b c, R a b → R b c → R a c)
+    {a b : Fin m} (hab : R a b) : rank R reflexive a ≤ rank R reflexive b := by
+  have hcard : (predecessors R a).card ≤ (predecessors R b).card :=
+    Finset.card_le_card (predecessors_subset R transitive hab)
+  by_cases heq : (predecessors R a).card = (predecessors R b).card
+  · have hrep := representative_eq_of_mutual R reflexive transitive hab
+      (reverse_of_predecessor_card_eq R reflexive transitive hab heq)
+    simp [rank, heq, hrep]
+  · have hlt : (predecessors R a).card < (predecessors R b).card :=
+      lt_of_le_of_ne hcard heq
+    apply Nat.le_of_lt
+    calc
+      rank R reflexive a < (predecessors R a).card * m + m :=
+        Nat.add_lt_add_left (representative R reflexive a).isLt _
+      _ = ((predecessors R a).card + 1) * m := by rw [Nat.add_mul]; simp
+      _ ≤ (predecessors R b).card * m :=
+        Nat.mul_le_mul_right m (Nat.succ_le_of_lt hlt)
+      _ ≤ rank R reflexive b := Nat.le_add_right _ _
+
+theorem rank_mod (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a) (a : Fin m) :
+    rank R reflexive a % m = (representative R reflexive a).val := by
+  simp [rank, Nat.add_mod, Nat.mod_eq_of_lt (representative R reflexive a).isLt]
+
+theorem mutual_of_rank_eq (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a)
+    (transitive : ∀ a b c, R a b → R b c → R a c)
+    {a b : Fin m} (h : rank R reflexive a = rank R reflexive b) : R a b ∧ R b a := by
+  apply mutual_of_representative_eq R reflexive transitive
+  apply Fin.ext
+  have hmod := congrArg (fun x => x % m) h
+  simpa only [rank_mod] using hmod
+
+theorem rank_bound (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a) (a : Fin m) : rank R reflexive a < (m + 1) * m := by
+  have hcard : (predecessors R a).card ≤ m := by
+    exact (Finset.card_le_card (Finset.subset_univ _)).trans_eq (Finset.card_fin m)
+  calc
+    rank R reflexive a < (predecessors R a).card * m + m :=
+      Nat.add_lt_add_left (representative R reflexive a).isLt _
+    _ = ((predecessors R a).card + 1) * m := by rw [Nat.add_mul]; simp
+    _ ≤ (m + 1) * m := Nat.mul_le_mul_right m (Nat.add_le_add_right hcard 1)
+
+def NoContradiction (R : Fin m → Fin m → Prop) (opposite : Fin m → Fin m) : Prop :=
+  ∀ a, ¬ (R a (opposite a) ∧ R (opposite a) a)
+
+instance (R : Fin m → Fin m → Prop) [DecidableRel R] (opposite : Fin m → Fin m) :
+    Decidable (NoContradiction R opposite) :=
+  inferInstanceAs (Decidable (∀ a, ¬ (R a (opposite a) ∧ R (opposite a) a)))
+
+def Chosen (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a) (opposite : Fin m → Fin m) (a : Fin m) : Prop :=
+  rank R reflexive (opposite a) < rank R reflexive a
+
+instance (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a) (opposite : Fin m → Fin m) (a : Fin m) :
+    Decidable (Chosen R reflexive opposite a) :=
+  inferInstanceAs (Decidable (rank R reflexive (opposite a) < rank R reflexive a))
+
+theorem chosen_closed (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a)
+    (transitive : ∀ a b c, R a b → R b c → R a c)
+    (opposite : Fin m → Fin m)
+    (reverse : ∀ a b, R a b → R (opposite b) (opposite a))
+    {a b : Fin m} (hab : R a b) :
+    Chosen R reflexive opposite a → Chosen R reflexive opposite b := by
+  intro h
+  exact lt_of_le_of_lt (rank_mono R reflexive transitive (reverse a b hab))
+    (lt_of_lt_of_le h (rank_mono R reflexive transitive hab))
+
+theorem chosen_opposite (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a)
+    (transitive : ∀ a b c, R a b → R b c → R a c)
+    (opposite : Fin m → Fin m) (involution : Function.Involutive opposite)
+    (consistent : NoContradiction R opposite) (a : Fin m) :
+    Chosen R reflexive opposite (opposite a) ↔ ¬ Chosen R reflexive opposite a := by
+  have hne : rank R reflexive a ≠ rank R reflexive (opposite a) := by
+    intro h
+    exact consistent a (mutual_of_rank_eq R reflexive transitive h)
+  simp only [Chosen, involution a]
+  omega
+
+def canonicalTruth (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a) (opposite : Fin m → Fin m) (a : Fin m) : Bool :=
+  decide (Chosen R reflexive opposite a)
+
+theorem canonicalTruth_opposite (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a)
+    (transitive : ∀ a b c, R a b → R b c → R a c)
+    (opposite : Fin m → Fin m) (involution : Function.Involutive opposite)
+    (consistent : NoContradiction R opposite) (a : Fin m) :
+    canonicalTruth R reflexive opposite (opposite a) =
+      !(canonicalTruth R reflexive opposite a) := by
+  simp only [canonicalTruth, chosen_opposite R reflexive transitive opposite involution consistent]
+  simp
+
+theorem canonicalTruth_closed (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a)
+    (transitive : ∀ a b c, R a b → R b c → R a c)
+    (opposite : Fin m → Fin m)
+    (reverse : ∀ a b, R a b → R (opposite b) (opposite a))
+    {a b : Fin m} (hab : R a b) :
+    canonicalTruth R reflexive opposite a = true →
+      canonicalTruth R reflexive opposite b = true := by
+  simp only [canonicalTruth, decide_eq_true_eq]
+  exact chosen_closed R reflexive transitive opposite reverse hab
+
+theorem noContradiction_iff_truth (R : Fin m → Fin m → Prop) [DecidableRel R]
+    (reflexive : ∀ a, R a a)
+    (transitive : ∀ a b c, R a b → R b c → R a c)
+    (opposite : Fin m → Fin m) (involution : Function.Involutive opposite)
+    (reverse : ∀ a b, R a b → R (opposite b) (opposite a)) :
+    NoContradiction R opposite ↔ ∃ truth : Fin m → Bool,
+      (∀ a, truth (opposite a) = !(truth a)) ∧
+      (∀ a b, R a b → truth a = true → truth b = true) := by
+  constructor
+  · intro consistent
+    exact ⟨canonicalTruth R reflexive opposite,
+      canonicalTruth_opposite R reflexive transitive opposite involution consistent,
+      fun _ _ h => canonicalTruth_closed R reflexive transitive opposite reverse h⟩
+  · rintro ⟨truth, hneg, hclosed⟩ a ⟨ha, hb⟩
+    cases h : truth a
+    · have hn : truth (opposite a) = true := by simpa [h] using hneg a
+      have hx := hclosed (opposite a) a hb hn
+      simp [h] at hx
+    · have hn := hclosed a (opposite a) ha h
+      have hx := hneg a
+      simp [h, hn] at hx
+
+open PvsNP.CNF
+
+variable {n : Nat}
+
+/-- Positive literals use indices [0,n); negative literals use [n,2n). -/
+def literalCode : Literal (Fin n) → Fin (2 * n)
+  | .pos v => ⟨v.val, by omega⟩
+  | .neg v => ⟨n + v.val, by omega⟩
+
+def decodeLiteral (a : Fin (2 * n)) : Literal (Fin n) :=
+  if h : a.val < n then .pos ⟨a.val, h⟩ else .neg ⟨a.val - n, by omega⟩
+
+theorem decode_literalCode (l : Literal (Fin n)) : decodeLiteral (literalCode l) = l := by
+  cases l with
+  | pos v => simp [decodeLiteral, literalCode, v.isLt]
+  | neg v => simp [decodeLiteral, literalCode, show ¬ n + v.val < n by omega]
+
+theorem literalCode_decode (a : Fin (2 * n)) : literalCode (decodeLiteral a) = a := by
+  unfold decodeLiteral
+  split_ifs with h
+  · rfl
+  · apply Fin.ext
+    simp only [literalCode]
+    omega
+
+def literalOpposite (a : Fin (2 * n)) : Fin (2 * n) :=
+  literalCode (decodeLiteral a).complement
+
+theorem literalOpposite_code (l : Literal (Fin n)) :
+    literalOpposite (literalCode l) = literalCode l.complement := by
+  simp [literalOpposite, decode_literalCode]
+
+theorem complement_involution (l : Literal (Fin n)) : l.complement.complement = l := by
+  cases l <;> rfl
+
+theorem literalOpposite_involution : Function.Involutive (@literalOpposite n) := by
+  intro a
+  simp [literalOpposite, decode_literalCode, complement_involution, literalCode_decode]
+
+def literalValue (assignment : Fin n → Bool) : Literal (Fin n) → Bool
+  | .pos v => assignment v
+  | .neg v => !(assignment v)
+
+theorem literalValue_true (assignment : Fin n → Bool) (l : Literal (Fin n)) :
+    literalValue assignment l = true ↔ l.Sat assignment := by
+  cases l <;> simp [literalValue, Literal.Sat]
+
+theorem literalValue_complement (assignment : Fin n → Bool) (l : Literal (Fin n)) :
+    literalValue assignment l.complement = !(literalValue assignment l) := by
+  cases l <;> simp [literalValue, Literal.complement]
+
+def truthFromAssignment (assignment : Fin n → Bool) (a : Fin (2 * n)) : Bool :=
+  literalValue assignment (decodeLiteral a)
+
+theorem truthFromAssignment_opposite (assignment : Fin n → Bool) (a : Fin (2 * n)) :
+    truthFromAssignment assignment (literalOpposite a) =
+      !(truthFromAssignment assignment a) := by
+  simp [truthFromAssignment, literalOpposite, decode_literalCode, literalValue_complement]
+
+def assignmentFromTruth (truth : Fin (2 * n) → Bool) (v : Fin n) : Bool :=
+  truth (literalCode (.pos v))
+
+theorem truth_literal_iff (truth : Fin (2 * n) → Bool)
+    (opposites : ∀ a, truth (literalOpposite a) = !(truth a))
+    (l : Literal (Fin n)) :
+    truth (literalCode l) = true ↔ l.Sat (assignmentFromTruth truth) := by
+  cases l with
+  | pos v => rfl
+  | neg v =>
+    have h := opposites (literalCode (.pos v))
+    rw [literalOpposite_code] at h
+    change truth (literalCode (.neg v)) = !(truth (literalCode (.pos v))) at h
+    change truth (literalCode (.neg v)) = true ↔ truth (literalCode (.pos v)) = false
+    rw [h]
+    cases truth (literalCode (.pos v)) <;> decide
+
+/-- Actual implication edges are materialized from source clauses.  A unit is
+the implication from its complement to itself.  Longer clauses yield no edges
+and are rejected separately by the binary acquisition condition. -/
+def clauseEdges : Clause (Fin n) → List (Fin (2 * n) × Fin (2 * n))
+  | [l] => [(literalCode l.complement, literalCode l)]
+  | [l, k] => [(literalCode l.complement, literalCode k),
+      (literalCode k.complement, literalCode l)]
+  | _ => []
+
+def sourceEdges (F : Formula (Fin n)) : List (Fin (2 * n) × Fin (2 * n)) :=
+  F.flatMap clauseEdges
+
+def Edge (F : Formula (Fin n)) (a b : Fin (2 * n)) : Prop := (a, b) ∈ sourceEdges F
+
+instance (F : Formula (Fin n)) : DecidableRel (Edge F) :=
+  fun a b => inferInstanceAs (Decidable ((a, b) ∈ sourceEdges F))
+
+def Binary (F : Formula (Fin n)) : Prop := ∀ c ∈ F, c.length ≤ 2
+
+def binaryCheck (F : Formula (Fin n)) : Bool := F.all (fun c => decide (c.length ≤ 2))
+
+theorem binaryCheck_spec (F : Formula (Fin n)) : binaryCheck F = true ↔ Binary F := by
+  simp [binaryCheck, Binary, List.all_eq_true]
+
+theorem unit_edge (F : Formula (Fin n)) (l : Literal (Fin n)) (h : [l] ∈ F) :
+    Edge F (literalCode l.complement) (literalCode l) :=
+  List.mem_flatMap.mpr ⟨[l], h, by simp [clauseEdges]⟩
+
+theorem binary_edge_left (F : Formula (Fin n)) (l k : Literal (Fin n))
+    (h : [l, k] ∈ F) : Edge F (literalCode l.complement) (literalCode k) :=
+  List.mem_flatMap.mpr ⟨[l, k], h, by simp [clauseEdges]⟩
+
+theorem binary_edge_right (F : Formula (Fin n)) (l k : Literal (Fin n))
+    (h : [l, k] ∈ F) : Edge F (literalCode k.complement) (literalCode l) :=
+  List.mem_flatMap.mpr ⟨[l, k], h, by simp [clauseEdges]⟩
+
+theorem edge_reverse (F : Formula (Fin n)) {a b : Fin (2 * n)} (h : Edge F a b) :
+    Edge F (literalOpposite b) (literalOpposite a) := by
+  obtain ⟨c, hc, he⟩ := List.mem_flatMap.mp h
+  refine List.mem_flatMap.mpr ⟨c, hc, ?_⟩
+  rcases c with _ | ⟨l, c⟩
+  · simp [clauseEdges] at he
+  rcases c with _ | ⟨k, c⟩
+  · simp only [clauseEdges, List.mem_singleton, Prod.mk.injEq] at he
+    rcases he with ⟨rfl, rfl⟩
+    simp [clauseEdges, literalOpposite_code, complement_involution]
+  rcases c with _ | ⟨t, c⟩
+  · simp only [clauseEdges, List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at he
+    rcases he with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+      simp [clauseEdges, literalOpposite_code, complement_involution]
+  · simp [clauseEdges] at he
+
+theorem edge_truth (F : Formula (Fin n)) (assignment : Fin n → Bool)
+    (sat : Sat assignment F) {a b : Fin (2 * n)} (h : Edge F a b) :
+    (decodeLiteral a).Sat assignment → (decodeLiteral b).Sat assignment := by
+  obtain ⟨c, hc, he⟩ := List.mem_flatMap.mp h
+  have hs := sat c hc
+  rcases c with _ | ⟨l, c⟩
+  · simp [clauseEdges] at he
+  rcases c with _ | ⟨k, c⟩
+  · simp only [clauseEdges, List.mem_singleton, Prod.mk.injEq] at he
+    rcases he with ⟨rfl, rfl⟩
+    intro _
+    simpa [decode_literalCode] using (Clause.sat_singleton assignment l).mp hs
+  rcases c with _ | ⟨t, c⟩
+  · simp only [clauseEdges, List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at he
+    have hs' : l.Sat assignment ∨ k.Sat assignment := by simpa using hs
+    rcases he with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · simpa [decode_literalCode, Literal.sat_complement] using hs'.resolve_left
+    · simpa [decode_literalCode, Literal.sat_complement] using hs'.resolve_right
+  · simp [clauseEdges] at he
+
+theorem path_reverse (F : Formula (Fin n)) {a b : Fin (2 * n)}
+    (h : Relation.ReflTransGen (Edge F) a b) :
+    Relation.ReflTransGen (Edge F) (literalOpposite b) (literalOpposite a) := by
+  induction h with
+  | refl => exact .refl
+  | tail _ edge ih => exact ih.head (edge_reverse F edge)
+
+theorem path_truth (F : Formula (Fin n)) (assignment : Fin n → Bool)
+    (sat : Sat assignment F) {a b : Fin (2 * n)}
+    (h : Relation.ReflTransGen (Edge F) a b) :
+    (decodeLiteral a).Sat assignment → (decodeLiteral b).Sat assignment := by
+  induction h with
+  | refl => exact id
+  | tail _ edge ih => exact fun ha => edge_truth F assignment sat edge (ih ha)
+
+/-- A finite table is certified from the actual source graph.  The path field
+rules out added oracle edges; reflexivity/transitivity/edge inclusion force all
+actual reachability to be present.  Thus this is exactly source reachability. -/
+structure ClosureCertificate (F : Formula (Fin n)) (R : Fin (2 * n) → Fin (2 * n) → Prop)
+    : Prop where
+  reflexive : ∀ a, R a a
+  transitive : ∀ a b c, R a b → R b c → R a c
+  contains : ∀ a b, Edge F a b → R a b
+  sound : ∀ a b, R a b → Relation.ReflTransGen (Edge F) a b
+
+theorem ClosureCertificate.complete {F : Formula (Fin n)}
+    {R : Fin (2 * n) → Fin (2 * n) → Prop} (certificate : ClosureCertificate F R)
+    {a b : Fin (2 * n)} (path : Relation.ReflTransGen (Edge F) a b) : R a b := by
+  induction path with
+  | refl => exact certificate.reflexive _
+  | tail _ edge ih => exact certificate.transitive _ _ _ ih (certificate.contains _ _ edge)
+
+theorem ClosureCertificate.exact {F : Formula (Fin n)}
+    {R : Fin (2 * n) → Fin (2 * n) → Prop} (certificate : ClosureCertificate F R)
+    (a b : Fin (2 * n)) : R a b ↔ Relation.ReflTransGen (Edge F) a b :=
+  ⟨certificate.sound a b, certificate.complete⟩
+
+theorem ClosureCertificate.reverse {F : Formula (Fin n)}
+    {R : Fin (2 * n) → Fin (2 * n) → Prop} (certificate : ClosureCertificate F R)
+    (a b : Fin (2 * n)) (h : R a b) : R (literalOpposite b) (literalOpposite a) :=
+  certificate.complete (path_reverse F (certificate.sound a b h))
+
+theorem satisfies_of_closedTruth (F : Formula (Fin n))
+    (binary : Binary F) (noempty : [] ∉ F) (truth : Fin (2 * n) → Bool)
+    (opposites : ∀ a, truth (literalOpposite a) = !(truth a))
+    (closed : ∀ a b, Edge F a b → truth a = true → truth b = true) :
+    Sat (assignmentFromTruth truth) F := by
+  intro c hc
+  have hlen := binary c hc
+  rcases c with _ | ⟨l, c⟩
+  · exact False.elim (noempty hc)
+  rcases c with _ | ⟨k, c⟩
+  · apply (Clause.sat_singleton _ _).mpr
+    by_contra hl
+    have hcopp := (Literal.sat_complement _ l).mpr hl
+    have htopp := (truth_literal_iff truth opposites l.complement).mpr hcopp
+    exact hl ((truth_literal_iff truth opposites l).mp
+      (closed _ _ (unit_edge F l hc) htopp))
+  rcases c with _ | ⟨t, c⟩
+  · by_cases hl : l.Sat (assignmentFromTruth truth)
+    · exact ⟨l, by simp, hl⟩
+    · have hcopp := (Literal.sat_complement _ l).mpr hl
+      have htopp := (truth_literal_iff truth opposites l.complement).mpr hcopp
+      exact ⟨k, by simp, (truth_literal_iff truth opposites k).mp
+        (closed _ _ (binary_edge_left F l k hc) htopp)⟩
+  · simp at hlen
+
+def canonicalAssignment (F : Formula (Fin n))
+    (R : Fin (2 * n) → Fin (2 * n) → Prop) [DecidableRel R]
+    (certificate : ClosureCertificate F R) : Fin n → Bool :=
+  assignmentFromTruth (canonicalTruth R certificate.reflexive literalOpposite)
+
+theorem canonicalAssignment_satisfies (F : Formula (Fin n))
+    (R : Fin (2 * n) → Fin (2 * n) → Prop) [DecidableRel R]
+    (certificate : ClosureCertificate F R) (binary : Binary F)
+    (noempty : [] ∉ F) (consistent : NoContradiction R literalOpposite) :
+    Sat (canonicalAssignment F R certificate) F := by
+  apply satisfies_of_closedTruth F binary noempty
+  · exact canonicalTruth_opposite R certificate.reflexive certificate.transitive
+      literalOpposite literalOpposite_involution consistent
+  · intro a b h
+    exact canonicalTruth_closed R certificate.reflexive certificate.transitive
+      literalOpposite certificate.reverse (certificate.contains a b h)
+
+theorem source_model_noContradiction (F : Formula (Fin n))
+    (R : Fin (2 * n) → Fin (2 * n) → Prop) [DecidableRel R]
+    (certificate : ClosureCertificate F R) (assignment : Fin n → Bool)
+    (sat : Sat assignment F) : NoContradiction R literalOpposite := by
+  apply (noContradiction_iff_truth R certificate.reflexive certificate.transitive
+    literalOpposite literalOpposite_involution certificate.reverse).mpr
+  refine ⟨truthFromAssignment assignment, truthFromAssignment_opposite assignment, ?_⟩
+  intro a b hab htrue
+  apply (literalValue_true assignment (decodeLiteral b)).mpr
+  exact path_truth F assignment sat (certificate.sound a b hab)
+    ((literalValue_true assignment (decodeLiteral a)).mp htrue)
+
+theorem source_sat_iff (F : Formula (Fin n))
+    (R : Fin (2 * n) → Fin (2 * n) → Prop) [DecidableRel R]
+    (certificate : ClosureCertificate F R) (binary : Binary F) :
+    Satisfiable F ↔ [] ∉ F ∧ NoContradiction R literalOpposite := by
+  constructor
+  · rintro ⟨assignment, sat⟩
+    refine ⟨?_, source_model_noContradiction F R certificate assignment sat⟩
+    intro hempty
+    exact Clause.sat_nil assignment (sat [] hempty)
+  · rintro ⟨noempty, consistent⟩
+    exact ⟨canonicalAssignment F R certificate,
+      canonicalAssignment_satisfies F R certificate binary noempty consistent⟩
+
+/-- Explicit path data: the list contains successive vertices after the start;
+the empty path is valid exactly when start equals finish. -/
+def PathValid (F : Formula (Fin n)) (a : Fin (2 * n))
+    (steps : List (Fin (2 * n))) (b : Fin (2 * n)) : Prop :=
+  match steps with
+  | [] => a = b
+  | v :: rest => Edge F a v ∧ PathValid F v rest b
+
+def pathCheck (F : Formula (Fin n)) (a : Fin (2 * n))
+    (steps : List (Fin (2 * n))) (b : Fin (2 * n)) : Bool :=
+  match steps with
+  | [] => decide (a = b)
+  | v :: rest => decide (Edge F a v) && pathCheck F v rest b
+
+theorem pathCheck_spec (F : Formula (Fin n)) (a : Fin (2 * n))
+    (steps : List (Fin (2 * n))) (b : Fin (2 * n)) :
+    pathCheck F a steps b = true ↔ PathValid F a steps b := by
+  induction steps generalizing a with
+  | nil => simp [pathCheck, PathValid]
+  | cons v rest ih => simp [pathCheck, PathValid, ih]
+
+theorem pathValid_reach (F : Formula (Fin n)) (a : Fin (2 * n))
+    (steps : List (Fin (2 * n))) (b : Fin (2 * n))
+    (valid : PathValid F a steps b) : Relation.ReflTransGen (Edge F) a b := by
+  induction steps generalizing a with
+  | nil => exact valid ▸ Relation.ReflTransGen.refl
+  | cons v rest ih => exact (ih v valid.2).head valid.1
+
+/-- This finite reader inspects source-derived edges and explicit bounded paths.
+It is independent of the procedure that proposes the closure table. -/
+def tableCheck (F : Formula (Fin n))
+    (table : Fin (2 * n) → Fin (2 * n) → Bool)
+    (paths : Fin (2 * n) → Fin (2 * n) → List (Fin (2 * n))) : Bool :=
+  decide ((∀ a, table a a = true) ∧
+    (∀ a b c, table a b = true → table b c = true → table a c = true) ∧
+    (∀ a b, Edge F a b → table a b = true) ∧
+    (∀ a b, table a b = true → pathCheck F a (paths a b) b = true) ∧
+    (∀ a b, (paths a b).length ≤ 2 * n))
+
+theorem tableCheck_sound (F : Formula (Fin n))
+    (table : Fin (2 * n) → Fin (2 * n) → Bool)
+    (paths : Fin (2 * n) → Fin (2 * n) → List (Fin (2 * n)))
+    (accepted : tableCheck F table paths = true) :
+    ClosureCertificate F (fun a b => table a b = true) ∧
+      ∀ a b, (paths a b).length ≤ 2 * n := by
+  have h := of_decide_eq_true accepted
+  refine ⟨⟨h.1, h.2.1, h.2.2.1, ?_⟩, h.2.2.2.2⟩
+  intro a b hab
+  exact pathValid_reach F a (paths a b) b
+    ((pathCheck_spec F a (paths a b) b).mp (h.2.2.2.1 a b hab))
+
+theorem checked_source_sat_iff (F : Formula (Fin n))
+    (table : Fin (2 * n) → Fin (2 * n) → Bool)
+    (paths : Fin (2 * n) → Fin (2 * n) → List (Fin (2 * n)))
+    (binary : binaryCheck F = true) (accepted : tableCheck F table paths = true) :
+    Satisfiable F ↔ [] ∉ F ∧
+      NoContradiction (fun a b => table a b = true) literalOpposite :=
+  source_sat_iff F _ (tableCheck_sound F table paths accepted).1
+    ((binaryCheck_spec F).mp binary)
+
+theorem checked_canonical_model (F : Formula (Fin n))
+    (table : Fin (2 * n) → Fin (2 * n) → Bool)
+    (paths : Fin (2 * n) → Fin (2 * n) → List (Fin (2 * n)))
+    (binary : binaryCheck F = true) (accepted : tableCheck F table paths = true)
+    (noempty : [] ∉ F)
+    (consistent : NoContradiction (fun a b => table a b = true) literalOpposite) :
+    Sat (canonicalAssignment F _ (tableCheck_sound F table paths accepted).1) F :=
+  canonicalAssignment_satisfies F _ (tableCheck_sound F table paths accepted).1
+    ((binaryCheck_spec F).mp binary) noempty consistent
+
+open scoped BigOperators
+
+def totalPathVertices (paths : Fin m → Fin m → List (Fin m)) : Nat :=
+  ∑ a, ∑ b, (paths a b).length
+
+/-- The explicit path-length gate bounds all materialized path vertices by m³.
+This is a size theorem for accepted certificates, not an unchecked assumption
+that arbitrary proposed proof data are small. -/
+theorem totalPathVertices_bound (paths : Fin m → Fin m → List (Fin m))
+    (bounded : ∀ a b, (paths a b).length ≤ m) :
+    totalPathVertices paths ≤ m * m * m := by
+  calc
+    totalPathVertices paths ≤ ∑ _a : Fin m, ∑ _b : Fin m, m :=
+      Finset.sum_le_sum (fun a _ => Finset.sum_le_sum (fun b _ => bounded a b))
+    _ = m * m * m := by simp [Nat.mul_assoc]
+
+theorem checked_paths_size (F : Formula (Fin n))
+    (table : Fin (2 * n) → Fin (2 * n) → Bool)
+    (paths : Fin (2 * n) → Fin (2 * n) → List (Fin (2 * n)))
+    (accepted : tableCheck F table paths = true) :
+    totalPathVertices paths ≤ (2 * n) * (2 * n) * (2 * n) :=
+  totalPathVertices_bound paths (tableCheck_sound F table paths accepted).2
+
+/-- A declared finite inspection schedule charges all transitivity triples,
+all vertex pairs, and a linear source-edge scan for each pair and path step. -/
+def inspectionWork (vertices edges pathVertices : Nat) : Nat :=
+  vertices * vertices * vertices + vertices * vertices +
+    (vertices * vertices + pathVertices) * (edges + 1)
+
+theorem inspectionWork_bound (vertices edges pathVertices : Nat)
+    (bounded : pathVertices ≤ vertices * vertices * vertices) :
+    inspectionWork vertices edges pathVertices ≤
+      vertices * vertices * vertices + vertices * vertices +
+        (vertices * vertices + vertices * vertices * vertices) * (edges + 1) := by
+  exact Nat.add_le_add_left
+    (Nat.mul_le_mul_right (edges + 1) (Nat.add_le_add_left bounded (vertices * vertices))) _
+
+end ResourcePush.BinaryImplication
+end
+
+
+/- resource_push/lean/ResourceRemapping.lean -/
+section
+/-!
+# Injective resource remapping with disjoint demand reservations
+
+The generic construction below works for arbitrary row and resource types.  A
+finite certificate is a matching on the *tagged disjoint union* of every useful
+source resource and every row whose old coverage is lost.  Restricting a source
+matching, composing its resources with that matching, and inserting reservations
+constructs the target matching.  No target matching is a premise.
+-/
+
+namespace ResourcePush.Remapping
+
+universe u v w
+
+variable {Row : Type u} {Resource : Type v}
+
+/-- A row-to-resource matching, with a domain containing exactly the demanded rows. -/
+structure Matching (demanded : Row → Prop) (incidence : Row → Resource → Prop) where
+  pick : {b // demanded b} → Resource
+  injective : Function.Injective pick
+  valid : ∀ b, incidence b.val (pick b)
+
+def HasMatching (demanded : Row → Prop) (incidence : Row → Resource → Prop) : Prop :=
+  Nonempty (Matching demanded incidence)
+
+/-- Prefix coverage and future coverage can independently remove a row. -/
+def Demand (covered future : Row → Prop) (b : Row) : Prop :=
+  ¬ covered b ∧ ¬ future b
+
+def Common (coveredA coveredB : Row → Prop) (b : Row) : Prop :=
+  ¬ coveredA b ∧ ¬ coveredB b
+
+def Lost (coveredA coveredB : Row → Prop) (b : Row) : Prop :=
+  coveredA b ∧ ¬ coveredB b
+
+/-- The two tags share one injective allocation: reservation/remapping collisions
+are excluded by the same condition as resource/resource collisions. -/
+structure AllocationCertificate (useful : Resource → Prop) (lost : Row → Prop)
+    (compatible : Resource → Resource → Prop) (reserved : Row → Resource → Prop) where
+  allocate : Sum {q // useful q} {b // lost b} → Resource
+  injective : Function.Injective allocate
+  compatible : ∀ q, compatible q.val (allocate (Sum.inl q))
+  reserved : ∀ b, reserved b.val (allocate (Sum.inr b))
+
+/-- Generic incidence-level matching transfer.  The common rows use source
+resources; lost-coverage rows use the other, disjoint tag of the allocation. -/
+noncomputable def remapMatching
+    (coveredA coveredB future : Row → Prop)
+    (incidenceA incidenceB : Row → Resource → Prop)
+    (useful : Resource → Prop)
+    (compatible : Resource → Resource → Prop)
+    (reserved : Row → Resource → Prop)
+    (certificate : AllocationCertificate useful (Lost coveredA coveredB) compatible reserved)
+    (used_is_useful : ∀ b, Common coveredA coveredB b → ∀ q,
+      incidenceA b q → useful q)
+    (edge_transport : ∀ b, Common coveredA coveredB b → ∀ q r,
+      compatible q r → incidenceA b q → incidenceB b r)
+    (reservation_valid : ∀ b, Lost coveredA coveredB b → ∀ r,
+      reserved b r → incidenceB b r)
+    (source : Matching (Demand coveredA future) incidenceA) :
+    Matching (Demand coveredB future) incidenceB := by
+  classical
+  let tag : {b // Demand coveredB future b} →
+      Sum {q // useful q} {b // Lost coveredA coveredB b} := fun b =>
+    if ha : coveredA b.val then
+      Sum.inr ⟨b.val, ha, b.property.1⟩
+    else
+      let old : {b // Demand coveredA future b} := ⟨b.val, ha, b.property.2⟩
+      Sum.inl ⟨source.pick old,
+        used_is_useful b.val ⟨ha, b.property.1⟩ _ (source.valid old)⟩
+  have tag_injective : Function.Injective tag := by
+    intro x y h
+    by_cases hx : coveredA x.val <;> by_cases hy : coveredA y.val
+    · simp only [tag, dite_eq_left hx, dite_eq_left hy] at h
+      have hxy := Sum.inr.inj h
+      exact Subtype.ext (congrArg (fun z : {b // Lost coveredA coveredB b} => z.val) hxy)
+    · simp only [tag, dite_eq_left hx, dite_eq_right hy] at h
+      cases h
+    · simp only [tag, dite_eq_right hx, dite_eq_left hy] at h
+      cases h
+    · simp only [tag, dite_eq_right hx, dite_eq_right hy] at h
+      have hp := congrArg Subtype.val (Sum.inl.inj h)
+      exact Subtype.ext (congrArg
+        (fun z : {b // Demand coveredA future b} => z.val) (source.injective hp))
+  refine ⟨fun b => certificate.allocate (tag b),
+    certificate.injective.comp tag_injective, ?_⟩
+  intro b
+  by_cases ha : coveredA b.val
+  · simp only [tag, dite_eq_left ha]
+    exact reservation_valid b.val ⟨ha, b.property.1⟩ _
+      (certificate.reserved ⟨b.val, ha, b.property.1⟩)
+  · simp only [tag, dite_eq_right ha]
+    exact edge_transport b.val ⟨ha, b.property.1⟩ _ _
+      (certificate.compatible _) (source.valid ⟨b.val, ha, b.property.2⟩)
+
+theorem remap_hasMatching
+    (coveredA coveredB future : Row → Prop)
+    (incidenceA incidenceB : Row → Resource → Prop)
+    (useful : Resource → Prop)
+    (compatible : Resource → Resource → Prop)
+    (reserved : Row → Resource → Prop)
+    (certificate : AllocationCertificate useful (Lost coveredA coveredB) compatible reserved)
+    (used_is_useful : ∀ b, Common coveredA coveredB b → ∀ q,
+      incidenceA b q → useful q)
+    (edge_transport : ∀ b, Common coveredA coveredB b → ∀ q r,
+      compatible q r → incidenceA b q → incidenceB b r)
+    (reservation_valid : ∀ b, Lost coveredA coveredB b → ∀ r,
+      reserved b r → incidenceB b r) :
+    HasMatching (Demand coveredA future) incidenceA →
+      HasMatching (Demand coveredB future) incidenceB := by
+  rintro ⟨source⟩
+  exact ⟨remapMatching coveredA coveredB future incidenceA incidenceB useful compatible
+    reserved certificate used_is_useful edge_transport reservation_valid source⟩
+
+/-- Restriction preserves an allocation provided the new tagged domains embed
+in the old ones and each retained local edge remains valid. -/
+def restrictAllocation
+    {useful useful' : Resource → Prop} {lost lost' : Row → Prop}
+    {compatible compatible' : Resource → Resource → Prop}
+    {reserved reserved' : Row → Resource → Prop}
+    (certificate : AllocationCertificate useful lost compatible reserved)
+    (huseful : ∀ q, useful' q → useful q)
+    (hlost : ∀ b, lost' b → lost b)
+    (hcompatible : ∀ q r, useful' q → compatible q r → compatible' q r)
+    (hreserved : ∀ b r, lost' b → reserved b r → reserved' b r) :
+    AllocationCertificate useful' lost' compatible' reserved' := by
+  let embed : Sum {q // useful' q} {b // lost' b} →
+      Sum {q // useful q} {b // lost b} :=
+    Sum.map (fun q => ⟨q.val, huseful q.val q.property⟩)
+      (fun b => ⟨b.val, hlost b.val b.property⟩)
+  have hinj : Function.Injective embed := by
+    intro x y h
+    cases x with
+    | inl x =>
+      cases y with
+      | inl y =>
+        have hxy := Sum.inl.inj h
+        exact congrArg Sum.inl (Subtype.ext
+          (congrArg (fun z : {q // useful q} => z.val) hxy))
+      | inr y => cases h
+    | inr x =>
+      cases y with
+      | inl y => cases h
+      | inr y =>
+        have hxy := Sum.inr.inj h
+        exact congrArg Sum.inr (Subtype.ext
+          (congrArg (fun z : {b // lost b} => z.val) hxy))
+  refine ⟨fun x => certificate.allocate (embed x), certificate.injective.comp hinj, ?_, ?_⟩
+  · intro q
+    exact hcompatible q.val _ q.property
+      (certificate.compatible ⟨q.val, huseful q.val q.property⟩)
+  · intro b
+    exact hreserved b.val _ b.property
+      (certificate.reserved ⟨b.val, hlost b.val b.property⟩)
+
+variable {n : Nat}
+
+/-- Every resource having at least one source guard on a common residual row.
+This deliberately includes resources not used by a particular suffix matching. -/
+def Useful (coveredA coveredB : Row → Prop)
+    (guardsA : Row → Resource → Guards.Family n) (q : Resource) : Prop :=
+  ∃ b, Common coveredA coveredB b ∧ (guardsA b q).Nonempty
+
+def GuardCompatible (coveredA coveredB : Row → Prop)
+    (guardsA guardsB : Row → Resource → Guards.Family n) (q r : Resource) : Prop :=
+  ∀ b, Common coveredA coveredB b → Guards.Refines (guardsB b r) (guardsA b q)
+
+def GuardReserved (guardsB : Row → Resource → Guards.Family n)
+    (b : Row) (r : Resource) : Prop := ∅ ∈ guardsB b r
+
+abbrev GuardCertificate (coveredA coveredB : Row → Prop)
+    (guardsA guardsB : Row → Resource → Guards.Family n) :=
+  AllocationCertificate (Useful coveredA coveredB guardsA) (Lost coveredA coveredB)
+    (GuardCompatible coveredA coveredB guardsA guardsB) (GuardReserved guardsB)
+
+/-- One certificate works for every exact suffix, with arbitrary suffix coverage.
+Future-covered common and lost-coverage rows never enter the constructed domain. -/
+noncomputable def guardRemapMatching
+    (coveredA coveredB future : Row → Prop)
+    (guardsA guardsB : Row → Resource → Guards.Family n)
+    (certificate : GuardCertificate coveredA coveredB guardsA guardsB)
+    (S : Finset (Fin n))
+    (source : Matching (Demand coveredA future)
+      (fun b q => Guards.Available (guardsA b q) S)) :
+    Matching (Demand coveredB future)
+      (fun b r => Guards.Available (guardsB b r) S) := by
+  apply remapMatching coveredA coveredB future
+    (fun b q => Guards.Available (guardsA b q) S)
+    (fun b r => Guards.Available (guardsB b r) S)
+    (Useful coveredA coveredB guardsA)
+    (GuardCompatible coveredA coveredB guardsA guardsB)
+    (GuardReserved guardsB) certificate
+  · intro b hb q h
+    obtain ⟨g, hg, _⟩ := h
+    exact ⟨b, hb, g, hg⟩
+  · intro b hb q r h
+    exact Guards.refines_available _ _ (h b hb) S
+  · intro b _ r h
+    exact ⟨∅, h, by simp⟩
+  · exact source
+
+theorem guard_matching_transfer
+    (coveredA coveredB future : Row → Prop)
+    (guardsA guardsB : Row → Resource → Guards.Family n)
+    (certificate : GuardCertificate coveredA coveredB guardsA guardsB)
+    (S : Finset (Fin n)) :
+    HasMatching (Demand coveredA future) (fun b q => Guards.Available (guardsA b q) S) →
+      HasMatching (Demand coveredB future) (fun b r => Guards.Available (guardsB b r) S) := by
+  rintro ⟨source⟩
+  exact ⟨guardRemapMatching coveredA coveredB future guardsA guardsB certificate S source⟩
+
+/-- A same-cut boundary summary.  Source acquisition supplies the meaning of
+these fields, including safety of the represented prefix. -/
+structure State (Row : Type u) (Resource : Type v) (n : Nat) where
+  covered : Row → Prop
+  blocked : Finset (Fin n)
+  guards : Row → Resource → Guards.Family n
+
+/-- Source-independent suffix legality is shared at a cut.  The state-dependent
+part is precisely blocked avoidance plus its residual resource matching. -/
+def Successful (state : State Row Resource n)
+    (futureCovered : Finset (Fin n) → Row → Prop)
+    (legal : Finset (Fin n) → Prop) (S : Finset (Fin n)) : Prop :=
+  legal S ∧ Disjoint state.blocked S ∧
+    HasMatching (Demand state.covered (futureCovered S))
+      (fun b q => Guards.Available (state.guards b q) S)
+
+structure Certificate (A B : State Row Resource n) where
+  blocked_subset : B.blocked ⊆ A.blocked
+  allocation : GuardCertificate A.covered B.covered A.guards B.guards
+
+def Simulates (futureCovered : Finset (Fin n) → Row → Prop)
+    (legal : Finset (Fin n) → Prop) (A B : State Row Resource n) : Prop :=
+  ∀ S, Successful A futureCovered legal S → Successful B futureCovered legal S
+
+theorem certificate_simulates
+    {A B : State Row Resource n} (certificate : Certificate A B)
+    (futureCovered : Finset (Fin n) → Row → Prop)
+    (legal : Finset (Fin n) → Prop) : Simulates futureCovered legal A B := by
+  intro S h
+  refine ⟨h.1, ?_, guard_matching_transfer A.covered B.covered (futureCovered S)
+    A.guards B.guards certificate.allocation S h.2.2⟩
+  exact Finset.disjoint_left.mpr (fun _ hb hs =>
+    (Finset.disjoint_left.mp h.2.1) (certificate.blocked_subset hb) hs)
+
+theorem simulates_refl
+    (futureCovered : Finset (Fin n) → Row → Prop)
+    (legal : Finset (Fin n) → Prop) (A : State Row Resource n) :
+    Simulates futureCovered legal A A := fun _ h => h
+
+theorem simulates_trans
+    (futureCovered : Finset (Fin n) → Row → Prop)
+    (legal : Finset (Fin n) → Prop) {A B C : State Row Resource n}
+    (hAB : Simulates futureCovered legal A B) (hBC : Simulates futureCovered legal B C) :
+    Simulates futureCovered legal A C := fun S h => hBC S (hAB S h)
+
+/-- No transitivity property of the primitive certificate is assumed.  A checked
+chain retains each primitive witness and composes the proved semantic maps. -/
+inductive CheckedChain : State Row Resource n → State Row Resource n → Type (max u v)
+  | refl (A) : CheckedChain A A
+  | step {A B C} : Certificate A B → CheckedChain B C → CheckedChain A C
+
+theorem checkedChain_simulates
+    (futureCovered : Finset (Fin n) → Row → Prop)
+    (legal : Finset (Fin n) → Prop) {A B : State Row Resource n}
+    (chain : CheckedChain A B) : Simulates futureCovered legal A B := by
+  induction chain with
+  | refl A => exact simulates_refl futureCovered legal A
+  | step certificate _ ih =>
+    exact simulates_trans futureCovered legal
+      (certificate_simulates certificate futureCovered legal) ih
+
+noncomputable def CheckedChain.append {A B C : State Row Resource n}
+    (first : CheckedChain A B) (second : CheckedChain B C) : CheckedChain A C := by
+  induction first with
+  | refl => exact second
+  | step certificate _ ih => exact .step certificate (ih second)
+
+/-- A local operator adds the same coverage to both states, transforms each
+guard family, and applies a monotone change to the blocked set. -/
+def transformState (guardUpdate : Guards.Family n → Guards.Family n)
+    (addCovered : Row → Prop)
+    (blockUpdate : Finset (Fin n) → Finset (Fin n))
+    (A : State Row Resource n) : State Row Resource n where
+  covered := fun b => A.covered b ∨ addCovered b
+  blocked := blockUpdate A.blocked
+  guards := fun b q => guardUpdate (A.guards b q)
+
+/-- Local algebra is enough to restrict the certificate after an update.  The
+domain cannot gain useful source resources or lost-coverage rows. -/
+def transform_certificate
+    {A B : State Row Resource n} (certificate : Certificate A B)
+    (guardUpdate : Guards.Family n → Guards.Family n)
+    (addCovered : Row → Prop)
+    (blockUpdate : Finset (Fin n) → Finset (Fin n))
+    (block_monotone : ∀ X Y, X ⊆ Y → blockUpdate X ⊆ blockUpdate Y)
+    (no_birth : ∀ G, (guardUpdate G).Nonempty → G.Nonempty)
+    (refinement_preserved : ∀ G H, Guards.Refines G H →
+      Guards.Refines (guardUpdate G) (guardUpdate H))
+    (empty_preserved : ∀ G, ∅ ∈ G → ∅ ∈ guardUpdate G) :
+    Certificate (transformState guardUpdate addCovered blockUpdate A)
+      (transformState guardUpdate addCovered blockUpdate B) := by
+  refine ⟨block_monotone _ _ certificate.blocked_subset,
+    restrictAllocation certificate.allocation ?_ ?_ ?_ ?_⟩
+  · rintro q ⟨b, hb, hnonempty⟩
+    exact ⟨b, ⟨fun ha => hb.1 (Or.inl ha), fun hc => hb.2 (Or.inl hc)⟩,
+      no_birth _ hnonempty⟩
+  · rintro b ⟨ha, hb⟩
+    refine ⟨?_, fun hc => hb (Or.inl hc)⟩
+    rcases ha with ha | ha
+    · exact ha
+    · exact False.elim (hb (Or.inr ha))
+  · intro q r _ h b hb
+    exact refinement_preserved _ _
+      (h b ⟨fun ha => hb.1 (Or.inl ha), fun hc => hb.2 (Or.inl hc)⟩)
+  · intro b r _ h
+    exact empty_preserved _ h
+
+theorem advance_no_birth (G : Guards.Family n) (p : Fin n) (selected : Bool) :
+    (Guards.advance G p selected).Nonempty → G.Nonempty := by
+  cases selected
+  · rintro ⟨g, hg⟩
+    have hraw : g ∈ Guards.skip G p := Guards.normalize_subset _ hg
+    obtain ⟨h, hh, _⟩ := Finset.mem_image.mp hraw
+    exact ⟨h, hh⟩
+  · rintro ⟨g, hg⟩
+    have hraw : g ∈ Guards.take G p := Guards.normalize_subset _ hg
+    obtain ⟨h, hh, _⟩ := Finset.mem_image.mp hraw
+    exact ⟨h, (Finset.mem_filter.mp hh).1⟩
+
+theorem advance_empty (G : Guards.Family n) (p : Fin n) (selected : Bool)
+    (h : ∅ ∈ G) : ∅ ∈ Guards.advance G p selected := by
+  apply (Guards.mem_normalize _ _).mpr
+  refine ⟨?_, fun _ _ _ => Finset.empty_subset _⟩
+  cases selected
+  · exact Finset.mem_image.mpr ⟨∅, h, by simp⟩
+  · exact Finset.mem_image.mpr ⟨∅, Finset.mem_filter.mpr ⟨h, by simp⟩, by simp⟩
+
+/-- The same source decision is applied to both states.  `newBlocked` is the
+future neighbourhood of the selected source atom; `hit` is its block incidence.
+Skip supplies the empty neighbourhood and false incidence automatically. -/
+def advanceState (p : Fin n) (selected : Bool) (hit : Row → Prop)
+    (newBlocked : Finset (Fin n)) (A : State Row Resource n) : State Row Resource n :=
+  transformState (fun G => Guards.advance G p selected)
+    (fun b => selected = true ∧ hit b)
+    (fun H => (H ∪ if selected then newBlocked else ∅).erase p) A
+
+/-- Both skip and take preserve the certificate by restriction.  In particular,
+take removes newly covered rows and resources whose guard families become empty.
+The allocation itself is never repaired by assuming a new target matching. -/
+def advance_certificate
+    {A B : State Row Resource n} (certificate : Certificate A B)
+    (p : Fin n) (selected : Bool) (hit : Row → Prop)
+    (newBlocked : Finset (Fin n)) :
+    Certificate (advanceState p selected hit newBlocked A)
+      (advanceState p selected hit newBlocked B) := by
+  apply transform_certificate certificate
+  · intro X Y h
+    exact Finset.erase_subset_erase p (Finset.union_subset_union_left h)
+  · intro G h
+    exact advance_no_birth G p selected h
+  · intro G H h
+    exact Guards.refines_advance G H h p selected
+  · intro G h
+    exact advance_empty G p selected h
+
+/-- Covered rows are irrelevant to every future matching and can be omitted
+from a stored key.  This definition chooses the empty table for those rows. -/
+noncomputable def maskCovered (A : State Row Resource n) : State Row Resource n := by
+  classical
+  exact { A with guards := fun b q => if A.covered b then ∅ else A.guards b q }
+
+theorem maskCovered_successful_iff
+    (A : State Row Resource n)
+    (futureCovered : Finset (Fin n) → Row → Prop)
+    (legal : Finset (Fin n) → Prop) (S : Finset (Fin n)) :
+    Successful (maskCovered A) futureCovered legal S ↔
+      Successful A futureCovered legal S := by
+  classical
+  constructor
+  · rintro ⟨hl, hd, ⟨m⟩⟩
+    refine ⟨hl, hd, ⟨⟨m.pick, m.injective, ?_⟩⟩⟩
+    intro b
+    have hb : ¬ A.covered b.val := b.property.1
+    simpa [maskCovered, hb] using m.valid b
+  · rintro ⟨hl, hd, ⟨m⟩⟩
+    refine ⟨hl, hd, ⟨⟨m.pick, m.injective, ?_⟩⟩⟩
+    intro b
+    have hb : ¬ A.covered b.val := b.property.1
+    simpa [maskCovered, hb] using m.valid b
+
+noncomputable def maskCovered_certificate
+    {A B : State Row Resource n} (certificate : Certificate A B) :
+    Certificate (maskCovered A) (maskCovered B) := by
+  classical
+  refine ⟨certificate.blocked_subset,
+    restrictAllocation certificate.allocation ?_ ?_ ?_ ?_⟩
+  · rintro q ⟨b, hb, hnonempty⟩
+    refine ⟨b, hb, ?_⟩
+    have ha : ¬ A.covered b := hb.1
+    simpa [maskCovered, ha] using hnonempty
+  · intro b hb
+    exact hb
+  · intro q r _ h b hb
+    have ha : ¬ A.covered b := hb.1
+    have hc : ¬ B.covered b := hb.2
+    simpa [maskCovered, ha, hc] using h b hb
+  · intro b r hb h
+    have hc : ¬ B.covered b := hb.2
+    simpa [GuardReserved, maskCovered, hc] using h
+
+theorem maskCovered_advance (A : State Row Resource n)
+    (p : Fin n) (selected : Bool) (hit : Row → Prop)
+    (newBlocked : Finset (Fin n)) :
+    maskCovered (advanceState p selected hit newBlocked (maskCovered A)) =
+      maskCovered (advanceState p selected hit newBlocked A) := by
+  classical
+  simp only [maskCovered, advanceState, transformState]
+  congr 1
+  funext b q
+  by_cases hc : A.covered b
+  · simp [hc]
+  · simp [hc]
+
+end ResourcePush.Remapping
+end
+
+
+/- resource_push/lean/BinaryControls.lean -/
+section
+namespace ResourcePush.BinaryControls
+
+open PvsNP.CNF BinaryImplication
+
+def unitFormula : Formula (Fin 1) := [[.pos 0]]
+def contradictoryFormula : Formula (Fin 1) := [[.pos 0], [.neg 0]]
+def tautologyFormula : Formula (Fin 1) := [[.pos 0, .neg 0]]
+def emptyClauseFormula : Formula (Fin 0) := [[]]
+
+def identityTable (a b : Fin 2) : Bool := decide (a = b)
+def universalTable (_ _ : Fin 2) : Bool := true
+def unitTable (a b : Fin 2) : Bool := decide (a = b ∨ (a = 1 ∧ b = 0))
+def noPaths (_ _ : Fin 2) : List (Fin 2) := []
+def directPaths (a b : Fin 2) : List (Fin 2) := if a = b then [] else [b]
+
+theorem unit_table_accepted : tableCheck unitFormula unitTable directPaths = true := by decide
+
+theorem unitCertificate : ClosureCertificate unitFormula (fun a b => unitTable a b = true) :=
+  (tableCheck_sound unitFormula unitTable directPaths unit_table_accepted).1
+
+theorem unit_canonical_model :
+    Sat (canonicalAssignment unitFormula _ unitCertificate) unitFormula :=
+  checked_canonical_model unitFormula unitTable directPaths (by decide)
+    unit_table_accepted (by decide) (by decide)
+
+theorem unit_rank_orientation :
+    canonicalAssignment unitFormula _ unitCertificate 0 = true := by decide
+
+theorem contradictory_table_accepted :
+    tableCheck contradictoryFormula universalTable directPaths = true := by decide
+
+theorem contradictory_source_unsat : ¬ Satisfiable contradictoryFormula := by
+  intro h
+  have hconsistent := ((checked_source_sat_iff contradictoryFormula universalTable directPaths
+    (by decide) contradictory_table_accepted).mp h).2
+  exact hconsistent 0 ⟨rfl, rfl⟩
+
+theorem empty_clause_source_unsat : ¬ Satisfiable emptyClauseFormula := by
+  rintro ⟨w, hw⟩
+  exact Clause.sat_nil w (hw [] (by simp [emptyClauseFormula]))
+
+theorem tautology_table_accepted : tableCheck tautologyFormula identityTable noPaths = true := by
+  decide
+
+theorem tautology_source_sat : Satisfiable tautologyFormula := by
+  apply (checked_source_sat_iff tautologyFormula identityTable noPaths (by decide)
+    tautology_table_accepted).mpr
+  exact ⟨by decide, by decide⟩
+
+def coupledFormula : Formula (Fin 2) :=
+  [[.pos 0, .pos 1], [.neg 0, .pos 1], [.neg 1, .pos 0]]
+
+def coupledTable (a b : Fin 4) : Bool := decide (2 ≤ a.val ∨ b.val < 2)
+
+def coupledPaths (a b : Fin 4) : List (Fin 4) :=
+  match a.val, b.val with
+  | 0, 1 => [1]
+  | 1, 0 => [0]
+  | 2, 0 => [1, 0]
+  | 2, 1 => [1]
+  | 2, 3 => [3]
+  | 3, 0 => [0]
+  | 3, 1 => [0, 1]
+  | 3, 2 => [2]
+  | _, _ => []
+
+theorem coupled_table_accepted : tableCheck coupledFormula coupledTable coupledPaths = true := by
+  decide
+
+theorem coupledCertificate : ClosureCertificate coupledFormula (fun a b => coupledTable a b = true) :=
+  (tableCheck_sound coupledFormula coupledTable coupledPaths coupled_table_accepted).1
+
+theorem coupled_canonical_model :
+    Sat (canonicalAssignment coupledFormula _ coupledCertificate) coupledFormula :=
+  checked_canonical_model coupledFormula coupledTable coupledPaths (by decide)
+    coupled_table_accepted (by decide) (by decide)
+
+theorem coupled_assignment_explicit :
+    canonicalAssignment coupledFormula _ coupledCertificate 0 = true ∧
+      canonicalAssignment coupledFormula _ coupledCertificate 1 = true := by decide
+
+/-- Omitting source unit edges is rejected by actual source-edge inclusion. -/
+theorem omitted_unit_rejected : tableCheck unitFormula identityTable noPaths = false := by decide
+
+/-- Inventing the reverse unit path is rejected even though the proposed table
+is reflexive/transitive and contains every real source edge. -/
+theorem invented_path_rejected : tableCheck unitFormula universalTable directPaths = false := by
+  decide
+
+/-- A flipped rank comparison would assign the forced positive unit false. -/
+def wrongDirection : Fin 1 → Bool := fun v =>
+  decide (rank (fun a b => unitTable a b = true) unitCertificate.reflexive
+    (literalCode (.pos v)) <
+    rank (fun a b => unitTable a b = true) unitCertificate.reflexive
+      (literalCode (.neg v)))
+
+theorem wrong_direction_fails_unit : ¬ Sat wrongDirection unitFormula := by
+  intro h
+  have hunit := (Clause.sat_singleton wrongDirection (.pos 0)).mp
+    (h [.pos 0] (by simp [unitFormula]))
+  have hfalse : wrongDirection 0 = false := by decide
+  simp [Literal.Sat, hfalse] at hunit
+
+end ResourcePush.BinaryControls
+end
+
+
+/- resource_push/lean/BinaryAcquisition.lean -/
+section
+/-!
+# Materialized finite Warshall acquisition from the actual source graph
+
+Each update constructs a new vector of m vectors of Boolean cells.  The loop
+carries that materialized table, rather than recursively nesting relation
+functions.  The schedule theorem counts m³ update cells and m² initial cells;
+it is not a claim about Lean evaluation, Python operations, or machine ticks.
+-/
+
+namespace ResourcePush.BinaryAcquisition
+
+open UniversalPush
+
+variable {m : Nat}
+
+abbrev Table (m : Nat) := Vector (Vector Bool m) m
+
+def entry (table : Table m) (a b : Fin m) : Bool := (table.get a).get b
+
+def Reach (table : Table m) (a b : Fin m) : Prop := entry table a b = true
+
+instance (table : Table m) : DecidableRel (Reach table) :=
+  fun a b => inferInstanceAs (Decidable (entry table a b = true))
+
+def initial (edge : Fin m → Fin m → Prop) [DecidableRel edge] : Table m :=
+  Vector.ofFn (fun a => Vector.ofFn (fun b => decide (a = b) || decide (edge a b)))
+
+def update (middle : Fin m) (table : Table m) : Table m :=
+  Vector.ofFn (fun a => Vector.ofFn (fun b =>
+    entry table a b || (entry table a middle && entry table middle b)))
+
+theorem entry_initial (edge : Fin m → Fin m → Prop) [DecidableRel edge]
+    (a b : Fin m) : entry (initial edge) a b =
+      (decide (a = b) || decide (edge a b)) := by
+  simp only [entry, initial, FiniteEqualityTable.vector_ofFn_get]
+
+theorem entry_update (middle : Fin m) (table : Table m) (a b : Fin m) :
+    entry (update middle table) a b =
+      (entry table a b || (entry table a middle && entry table middle b)) := by
+  simp only [entry, update, FiniteEqualityTable.vector_ofFn_get]
+
+theorem reach_initial (edge : Fin m → Fin m → Prop) [DecidableRel edge]
+    (a b : Fin m) : Reach (initial edge) a b ↔ a = b ∨ edge a b := by
+  simp only [Reach, entry_initial, Bool.or_eq_true, decide_eq_true_eq]
+
+theorem reach_update (middle : Fin m) (table : Table m) (a b : Fin m) :
+    Reach (update middle table) a b ↔
+      Reach table a b ∨ (Reach table a middle ∧ Reach table middle b) := by
+  simp only [Reach, entry_update, Bool.or_eq_true, Bool.and_eq_true]
+
+def ClosedAt (table : Table m) (middle : Fin m) : Prop :=
+  ∀ a b, Reach table a middle → Reach table middle b → Reach table a b
+
+theorem update_preserves_reach (middle : Fin m) (table : Table m) (a b : Fin m)
+    (h : Reach table a b) : Reach (update middle table) a b :=
+  (reach_update middle table a b).mpr (Or.inl h)
+
+theorem update_closed_self (middle : Fin m) (table : Table m) :
+    ClosedAt (update middle table) middle := by
+  intro a b ha hb
+  have ha' : Reach table a middle := by
+    rcases (reach_update middle table a middle).mp ha with h | h
+    · exact h
+    · exact h.1
+  have hb' : Reach table middle b := by
+    rcases (reach_update middle table middle b).mp hb with h | h
+    · exact h
+    · exact h.2
+  exact (reach_update middle table a b).mpr (Or.inr ⟨ha', hb'⟩)
+
+/-- Every earlier middle remains closed after the next materialized update. -/
+theorem update_preserves_closed (middle old : Fin m) (table : Table m)
+    (closed : ClosedAt table old) : ClosedAt (update middle table) old := by
+  intro a b ha hb
+  rcases (reach_update middle table a old).mp ha with ha | ⟨ha, hmo⟩ <;>
+    rcases (reach_update middle table old b).mp hb with hb | ⟨hom, hb⟩
+  · exact (reach_update middle table a b).mpr (Or.inl (closed a b ha hb))
+  · exact (reach_update middle table a b).mpr (Or.inr ⟨closed a middle ha hom, hb⟩)
+  · exact (reach_update middle table a b).mpr (Or.inr ⟨ha, closed middle b hmo hb⟩)
+  · exact (reach_update middle table a b).mpr (Or.inr ⟨ha, hb⟩)
+
+def run : List (Fin m) → Table m → Table m
+  | [], table => table
+  | middle :: rest, table => run rest (update middle table)
+
+theorem run_preserves_reach (middles : List (Fin m)) (table : Table m)
+    (a b : Fin m) (h : Reach table a b) : Reach (run middles table) a b := by
+  induction middles generalizing table with
+  | nil => exact h
+  | cons middle rest ih => exact ih _ (update_preserves_reach middle table a b h)
+
+theorem run_preserves_closed (middles : List (Fin m)) (table : Table m)
+    (old : Fin m) (closed : ClosedAt table old) : ClosedAt (run middles table) old := by
+  induction middles generalizing table with
+  | nil => exact closed
+  | cons middle rest ih => exact ih _ (update_preserves_closed middle old table closed)
+
+theorem run_closed_of_mem (middles : List (Fin m)) (table : Table m)
+    (middle : Fin m) (h : middle ∈ middles) : ClosedAt (run middles table) middle := by
+  induction middles generalizing table with
+  | nil => simp at h
+  | cons first rest ih =>
+    rcases List.mem_cons.mp h with h | h
+    · subst first
+      exact run_preserves_closed rest (update middle table) middle (update_closed_self middle table)
+    · exact ih _ h
+
+theorem initial_sound (edge : Fin m → Fin m → Prop) [DecidableRel edge]
+    (a b : Fin m) (h : Reach (initial edge) a b) : Relation.ReflTransGen edge a b := by
+  rcases (reach_initial edge a b).mp h with h | h
+  · subst b
+    exact .refl
+  · exact Relation.ReflTransGen.single h
+
+theorem update_sound (edge : Fin m → Fin m → Prop)
+    (middle : Fin m) (table : Table m)
+    (sound : ∀ a b, Reach table a b → Relation.ReflTransGen edge a b)
+    (a b : Fin m) (h : Reach (update middle table) a b) :
+    Relation.ReflTransGen edge a b := by
+  rcases (reach_update middle table a b).mp h with h | ⟨ha, hb⟩
+  · exact sound a b h
+  · exact (sound a middle ha).trans (sound middle b hb)
+
+theorem run_sound (edge : Fin m → Fin m → Prop) (middles : List (Fin m))
+    (table : Table m)
+    (sound : ∀ a b, Reach table a b → Relation.ReflTransGen edge a b) :
+    ∀ a b, Reach (run middles table) a b → Relation.ReflTransGen edge a b := by
+  induction middles generalizing table with
+  | nil => exact sound
+  | cons middle rest ih => exact ih _ (update_sound edge middle table sound)
+
+def acquire (edge : Fin m → Fin m → Prop) [DecidableRel edge] : Table m :=
+  run (List.finRange m) (initial edge)
+
+theorem acquired_reflexive (edge : Fin m → Fin m → Prop) [DecidableRel edge]
+    (a : Fin m) : Reach (acquire edge) a a :=
+  run_preserves_reach _ _ a a ((reach_initial edge a a).mpr (Or.inl rfl))
+
+theorem acquired_contains (edge : Fin m → Fin m → Prop) [DecidableRel edge]
+    (a b : Fin m) (h : edge a b) : Reach (acquire edge) a b :=
+  run_preserves_reach _ _ a b ((reach_initial edge a b).mpr (Or.inr h))
+
+theorem acquired_transitive (edge : Fin m → Fin m → Prop) [DecidableRel edge]
+    (a b c : Fin m) (hab : Reach (acquire edge) a b) (hbc : Reach (acquire edge) b c) :
+    Reach (acquire edge) a c :=
+  run_closed_of_mem (List.finRange m) (initial edge) b (List.mem_finRange b) a c hab hbc
+
+theorem acquired_sound (edge : Fin m → Fin m → Prop) [DecidableRel edge]
+    (a b : Fin m) (h : Reach (acquire edge) a b) : Relation.ReflTransGen edge a b :=
+  run_sound edge (List.finRange m) (initial edge) (initial_sound edge) a b h
+
+theorem acquired_complete (edge : Fin m → Fin m → Prop) [DecidableRel edge]
+    (a b : Fin m) (h : Relation.ReflTransGen edge a b) : Reach (acquire edge) a b := by
+  induction h with
+  | refl => exact acquired_reflexive edge _
+  | tail _ hstep ih => exact acquired_transitive edge _ _ _ ih (acquired_contains edge _ _ hstep)
+
+theorem acquired_exact (edge : Fin m → Fin m → Prop) [DecidableRel edge]
+    (a b : Fin m) : Reach (acquire edge) a b ↔ Relation.ReflTransGen edge a b :=
+  ⟨acquired_sound edge a b, acquired_complete edge a b⟩
+
+open PvsNP.CNF BinaryImplication
+
+variable {n : Nat}
+
+def sourceTable (F : Formula (Fin n)) : Table (2 * n) := acquire (Edge F)
+
+/-- This is constructed from the source; an accepted external table is no
+longer a hypothesis of the binary receiver. -/
+theorem sourceCertificate (F : Formula (Fin n)) : ClosureCertificate F (Reach (sourceTable F)) where
+  reflexive := acquired_reflexive (Edge F)
+  transitive := acquired_transitive (Edge F)
+  contains := acquired_contains (Edge F)
+  sound := acquired_sound (Edge F)
+
+theorem acquired_source_sat_iff (F : Formula (Fin n)) (binary : Binary F) :
+    Satisfiable F ↔ [] ∉ F ∧ NoContradiction (Reach (sourceTable F)) literalOpposite :=
+  source_sat_iff F _ (sourceCertificate F) binary
+
+def acquiredAssignment (F : Formula (Fin n)) : Fin n → Bool :=
+  canonicalAssignment F _ (sourceCertificate F)
+
+theorem acquired_assignment_satisfies (F : Formula (Fin n)) (binary : Binary F)
+    (noempty : [] ∉ F)
+    (consistent : NoContradiction (Reach (sourceTable F)) literalOpposite) :
+    Sat (acquiredAssignment F) F :=
+  canonicalAssignment_satisfies F _ (sourceCertificate F) binary noempty consistent
+
+def cellSchedule (m : Nat) : List (Fin m × Fin m) :=
+  (List.finRange m).flatMap (fun a => (List.finRange m).map (fun b => (a, b)))
+
+def updateSchedule : List (Fin m) → List (Fin m × Fin m × Fin m)
+  | [] => []
+  | middle :: rest => (cellSchedule m).map (fun pair => (middle, pair.1, pair.2)) ++
+      updateSchedule rest
+
+theorem cellSchedule_length (m : Nat) : (cellSchedule m).length = m * m := by
+  simp [cellSchedule, List.length_flatMap]
+
+theorem updateSchedule_length (middles : List (Fin m)) :
+    (updateSchedule middles).length = middles.length * (m * m) := by
+  induction middles with
+  | nil => simp [updateSchedule]
+  | cons middle rest ih => simp [updateSchedule, ih, cellSchedule_length, Nat.add_mul, Nat.add_comm]
+
+/-- Exactly m stages, each with m² cells, in the declared materialization
+schedule. This does not identify a schedule cell with a machine tick. -/
+theorem acquired_update_cells (m : Nat) :
+    (updateSchedule (List.finRange m)).length = m ^ 3 := by
+  rw [updateSchedule_length]
+  simp [pow_succ, Nat.mul_assoc]
+
+theorem acquired_initial_and_update_cells (m : Nat) :
+    (cellSchedule m).length + (updateSchedule (List.finRange m)).length = m ^ 2 + m ^ 3 := by
+  rw [cellSchedule_length, acquired_update_cells]
+  simp [pow_two]
+
+end ResourcePush.BinaryAcquisition
+end
+
+
+/- resource_push/lean/GuardSource.lean -/
+section
+namespace ResourcePush.GuardSource
+
+open PvsNP.CNF UniversalPush.TransversalBlocking
+open CompatibilityPush.ClusterMatching CompatibilityPush.ConditionedMatching
+open scoped BigOperators
+
+variable {n b : Nat}
+
+def guard (edges : List (Fin n × Fin n)) (remaining : Finset (Fin n))
+    (v : Fin n) : Finset (Fin n) :=
+  remaining.filter (fun u => Adjacent edges u v)
+
+/-- The acquisition scans every actual available atom in this source cell. -/
+def candidates (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+    (deleted selected : Finset (Fin n)) (label : Fin n → Fin n)
+    (i : Fin b) (q : Fin n) : Finset (Fin n) :=
+  (blocks i).toFinset.filter (fun v => label v = q ∧ Available edges deleted selected v)
+
+def raw (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+    (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n)
+    (i : Fin b) (q : Fin n) : Guards.Family n :=
+  (candidates blocks edges deleted selected label i q).image (guard edges remaining)
+
+def guards (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+    (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n)
+    (i : Fin b) (q : Fin n) : Guards.Family n :=
+  Guards.normalize (raw blocks edges deleted remaining selected label i q)
+
+theorem mem_candidates (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+    (deleted selected : Finset (Fin n)) (label : Fin n → Fin n) (i : Fin b) (q v : Fin n) :
+    v ∈ candidates blocks edges deleted selected label i q ↔
+      v ∈ blocks i ∧ label v = q ∧ Available edges deleted selected v := by
+  simp [candidates]
+
+theorem mem_raw (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+    (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n)
+    (i : Fin b) (q : Fin n) (g : Finset (Fin n)) :
+    g ∈ raw blocks edges deleted remaining selected label i q ↔
+      ∃ v ∈ blocks i, label v = q ∧ Available edges deleted selected v ∧
+        guard edges remaining v = g := by
+  simp only [raw, Finset.mem_image, mem_candidates]
+  constructor
+  · rintro ⟨v, ⟨hv, hl, ha⟩, hg⟩
+    exact ⟨v, hv, hl, ha, hg⟩
+  · rintro ⟨v, hv, hl, ha, hg⟩
+    exact ⟨v, ⟨hv, hl, ha⟩, hg⟩
+
+/-- Every retained guard retains a real source witness, including its owner cell. -/
+theorem retained_guard_has_source_witness (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n))
+    (label : Fin n → Fin n) (i : Fin b) (q : Fin n) (g : Finset (Fin n))
+    (hg : g ∈ guards blocks edges deleted remaining selected label i q) :
+    ∃ v ∈ blocks i, label v = q ∧ Available edges deleted selected v ∧
+      guard edges remaining v = g :=
+  (mem_raw blocks edges deleted remaining selected label i q g).mp
+    (Guards.normalize_subset _ hg)
+
+theorem guard_disjoint_iff (edges : List (Fin n × Fin n))
+    (remaining suffix : Finset (Fin n)) (v : Fin n) (hS : suffix ⊆ remaining) :
+    Disjoint (guard edges remaining v) suffix ↔ ∀ u ∈ suffix, ¬ Adjacent edges u v := by
+  constructor
+  · intro h u hu hadj
+    exact (Finset.disjoint_left.mp h) (Finset.mem_filter.mpr ⟨hS hu, hadj⟩) hu
+  · intro h
+    apply Finset.disjoint_left.mpr
+    intro u hu hs
+    exact h u hs (Finset.mem_filter.mp hu).2
+
+theorem available_union (edges : List (Fin n × Fin n))
+    (deleted selected suffix : Finset (Fin n)) (v : Fin n) :
+    Available edges deleted (selected ∪ suffix) v ↔
+      Available edges deleted selected v ∧ ∀ u ∈ suffix, ¬ Adjacent edges u v := by
+  constructor
+  · rintro ⟨hv, ha⟩
+    exact ⟨⟨hv, fun u hu => ha u (Finset.mem_union_left _ hu)⟩,
+      fun u hu => ha u (Finset.mem_union_right _ hu)⟩
+  · rintro ⟨⟨hv, ha⟩, hs⟩
+    refine ⟨hv, ?_⟩
+    intro u hu
+    rcases Finset.mem_union.mp hu with h | h
+    · exact ha u h
+    · exact hs u h
+
+theorem raw_future_available_exact (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n))
+    (label : Fin n → Fin n) (i : Fin b) (q : Fin n) (hS : suffix ⊆ remaining) :
+    Guards.Available (raw blocks edges deleted remaining selected label i q) suffix ↔
+      ∃ v ∈ blocks i, label v = q ∧ Available edges deleted (selected ∪ suffix) v := by
+  constructor
+  · rintro ⟨g, hg, hdis⟩
+    obtain ⟨v, hv, hl, ha, rfl⟩ := (mem_raw blocks edges deleted remaining selected label i q g).mp hg
+    exact ⟨v, hv, hl, (available_union edges deleted selected suffix v).mpr
+      ⟨ha, (guard_disjoint_iff edges remaining suffix v hS).mp hdis⟩⟩
+  · rintro ⟨v, hv, hl, ha⟩
+    obtain ⟨ha, hs⟩ := (available_union edges deleted selected suffix v).mp ha
+    exact ⟨guard edges remaining v,
+      (mem_raw blocks edges deleted remaining selected label i q _).mpr ⟨v, hv, hl, ha, rfl⟩,
+      (guard_disjoint_iff edges remaining suffix v hS).mpr hs⟩
+
+/-- Exact incidence for all future selections, before any legality restriction. -/
+theorem future_available_exact (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n))
+    (label : Fin n → Fin n) (i : Fin b) (q : Fin n) (hS : suffix ⊆ remaining) :
+    Guards.Available (guards blocks edges deleted remaining selected label i q) suffix ↔
+      ∃ v ∈ blocks i, label v = q ∧ Available edges deleted (selected ∪ suffix) v := by
+  rw [guards, Guards.available_normalize]
+  exact raw_future_available_exact blocks edges deleted remaining selected suffix label i q hS
+
+theorem available_insert (edges : List (Fin n × Fin n))
+    (deleted selected : Finset (Fin n)) (p v : Fin n) :
+    Available edges deleted (insert p selected) v ↔
+      Available edges deleted selected v ∧ ¬ Adjacent edges p v := by
+  simp only [Available, Finset.mem_insert, forall_eq_or_imp]
+  tauto
+
+theorem guard_erase (edges : List (Fin n × Fin n))
+    (remaining : Finset (Fin n)) (p v : Fin n) :
+    guard edges (remaining.erase p) v = (guard edges remaining v).erase p := by
+  ext u
+  simp [guard, and_assoc]
+
+theorem raw_skip (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+    (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n)
+    (i : Fin b) (q p : Fin n) :
+    raw blocks edges deleted (remaining.erase p) selected label i q =
+      Guards.skip (raw blocks edges deleted remaining selected label i q) p := by
+  simp only [raw, Guards.skip, Finset.image_image]
+  congr 1
+  funext v
+  exact guard_erase edges remaining p v
+
+theorem raw_take (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+    (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n)
+    (i : Fin b) (q p : Fin n) (hp : p ∈ remaining) :
+    raw blocks edges deleted (remaining.erase p) (insert p selected) label i q =
+      Guards.take (raw blocks edges deleted remaining selected label i q) p := by
+  ext g
+  constructor
+  · intro hg
+    obtain ⟨v, hv, hl, ha, hgv⟩ :=
+      (mem_raw blocks edges deleted (remaining.erase p) (insert p selected) label i q g).mp hg
+    obtain ⟨ha, hpa⟩ := (available_insert edges deleted selected p v).mp ha
+    apply Finset.mem_image.mpr
+    refine ⟨guard edges remaining v, Finset.mem_filter.mpr ⟨?_, ?_⟩, ?_⟩
+    · exact (mem_raw blocks edges deleted remaining selected label i q _).mpr
+        ⟨v, hv, hl, ha, rfl⟩
+    · intro hpg
+      exact hpa (Finset.mem_filter.mp hpg).2
+    · exact (guard_erase edges remaining p v).symm.trans hgv
+  · intro hg
+    obtain ⟨g₀, hg₀, hgg⟩ := Finset.mem_image.mp hg
+    obtain ⟨hgraw, hpg⟩ := Finset.mem_filter.mp hg₀
+    obtain ⟨v, hv, hl, ha, hgv⟩ :=
+      (mem_raw blocks edges deleted remaining selected label i q g₀).mp hgraw
+    apply (mem_raw blocks edges deleted (remaining.erase p) (insert p selected) label i q g).mpr
+    refine ⟨v, hv, hl, (available_insert edges deleted selected p v).mpr ⟨ha, ?_⟩, ?_⟩
+    · intro hpa
+      apply hpg
+      rw [← hgv]
+      exact Finset.mem_filter.mpr ⟨hp, hpa⟩
+    · rw [guard_erase, hgv, hgg]
+
+theorem guards_skip (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+    (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n)
+    (i : Fin b) (q p : Fin n) :
+    guards blocks edges deleted (remaining.erase p) selected label i q =
+      Guards.advance (guards blocks edges deleted remaining selected label i q) p false := by
+  simp only [guards, Guards.advance, Bool.false_eq_true, ↓reduceIte]
+  rw [raw_skip, Guards.normalize_skip]
+
+theorem guards_take (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+    (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n)
+    (i : Fin b) (q p : Fin n) (hp : p ∈ remaining) :
+    guards blocks edges deleted (remaining.erase p) (insert p selected) label i q =
+      Guards.advance (guards blocks edges deleted remaining selected label i q) p true := by
+  simp only [guards, Guards.advance, ↓reduceIte]
+  rw [raw_take blocks edges deleted remaining selected label i q p hp, Guards.normalize_take]
+
+theorem source_transition_exact (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n))
+    (label : Fin n → Fin n) (i : Fin b) (q p : Fin n) (take : Bool) (hp : p ∈ remaining) :
+    guards blocks edges deleted (remaining.erase p) (HallPush.PrefixProfile.extend selected p take)
+      label i q = Guards.advance (guards blocks edges deleted remaining selected label i q) p take := by
+  cases take
+  · exact guards_skip blocks edges deleted remaining selected label i q p
+  · exact guards_take blocks edges deleted remaining selected label i q p hp
+
+theorem safe_union_iff (edges : List (Fin n × Fin n))
+    (remaining selected suffix : Finset (Fin n)) (hs : SafePins edges selected)
+    (hS : suffix ⊆ remaining) :
+    SafePins edges (selected ∪ suffix) ↔ SafePins edges suffix ∧
+      Disjoint (HallPush.PrefixProfile.blockedIn edges remaining selected) suffix := by
+  constructor
+  · intro h
+    constructor
+    · intro e he hb
+      exact h e he ⟨Finset.mem_union_right _ hb.1, Finset.mem_union_right _ hb.2⟩
+    · apply Finset.disjoint_left.mpr
+      intro v hv hvs
+      obtain ⟨_, u, hu, hadj⟩ :=
+        (HallPush.PrefixProfile.mem_blockedIn edges remaining selected v).mp hv
+      rcases hadj with he | he
+      · exact h (u, v) he ⟨Finset.mem_union_left _ hu, Finset.mem_union_right _ hvs⟩
+      · exact h (v, u) he ⟨Finset.mem_union_right _ hvs, Finset.mem_union_left _ hu⟩
+  · rintro ⟨hss, hdis⟩ e he ⟨hu, hv⟩
+    rcases Finset.mem_union.mp hu with hu | hu <;>
+      rcases Finset.mem_union.mp hv with hv | hv
+    · exact hs e he ⟨hu, hv⟩
+    · apply (Finset.disjoint_left.mp hdis) _ hv
+      exact (HallPush.PrefixProfile.mem_blockedIn edges remaining selected e.2).mpr
+        ⟨hS hv, e.1, hu, Or.inl he⟩
+    · apply (Finset.disjoint_left.mp hdis) _ hu
+      exact (HallPush.PrefixProfile.mem_blockedIn edges remaining selected e.1).mpr
+        ⟨hS hu, e.2, hv, Or.inr he⟩
+    · exact hss e he ⟨hu, hv⟩
+
+def CellMatching (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+    (deleted remaining selected suffix : Finset (Fin n)) (label : Fin n → Fin n) : Prop :=
+  Remapping.HasMatching (Demanded blocks (selected ∪ suffix))
+    (fun i q => Guards.Available (guards blocks edges deleted remaining selected label i q) suffix)
+
+/-- The guard network is exactly the existing checked source matching network. -/
+theorem cellMatching_iff_network (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n))
+    (label : Fin n → Fin n) (hS : suffix ⊆ remaining) (ht : selected ∪ suffix ⊆ deleted) :
+    CellMatching blocks edges deleted remaining selected suffix label ↔
+      CompatibilityPush.SymbolicMatching.NetworkMatchingAt
+        (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) (selected ∪ suffix) := by
+  let q := CompatibilityPush.SymbolicMatching.compile blocks edges deleted label
+  constructor
+  · rintro ⟨M⟩
+    let asDemand : CompatibilityPush.SymbolicMatching.DemandIndex q (selected ∪ suffix) →
+        {i // Demanded blocks (selected ∪ suffix) i} := fun i =>
+      ⟨i.val, (CompatibilityPush.SymbolicMatching.demandValue_exact
+        blocks edges deleted (selected ∪ suffix) label ht i.val).mp i.property⟩
+    refine ⟨fun i => M.pick (asDemand i), ?_, ?_⟩
+    · intro i j hij
+      exact Subtype.ext (congrArg
+        (fun x : {i // Demanded blocks (selected ∪ suffix) i} => x.val) (M.injective hij))
+    · intro i
+      apply (CompatibilityPush.SymbolicMatching.incidenceValue_exact
+        blocks edges deleted (selected ∪ suffix) label ht i.val _).mpr
+      exact (future_available_exact blocks edges deleted remaining selected suffix label i.val _ hS).mp
+        (M.valid (asDemand i))
+  · rintro ⟨route, hinj, hvalid⟩
+    let asIndex : {i // Demanded blocks (selected ∪ suffix) i} →
+        CompatibilityPush.SymbolicMatching.DemandIndex q (selected ∪ suffix) := fun i =>
+      ⟨i.val, (CompatibilityPush.SymbolicMatching.demandValue_exact
+        blocks edges deleted (selected ∪ suffix) label ht i.val).mpr i.property⟩
+    refine ⟨⟨fun i => route (asIndex i), ?_, ?_⟩⟩
+    · intro i j hij
+      exact Subtype.ext (congrArg
+        (fun x : CompatibilityPush.SymbolicMatching.DemandIndex q (selected ∪ suffix) => x.val)
+        (hinj hij))
+    · intro i
+      apply (future_available_exact blocks edges deleted remaining selected suffix label i.val _ hS).mpr
+      exact (CompatibilityPush.SymbolicMatching.incidenceValue_exact
+        blocks edges deleted (selected ∪ suffix) label ht i.val _).mp (hvalid (asIndex i))
+
+/-- Ownership and a checked exterior clique partition are retained explicitly.
+The receiver is source satisfiability, with actual fixed-pin model recovery. -/
+theorem conditioned_source_exact (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n))
+    (label : Fin n → Fin n) (hS : suffix ⊆ remaining) (ht : selected ∪ suffix ⊆ deleted)
+    (ho : Owners blocks) (hl : Loopless edges) (hc : OutsidePartition edges deleted label) :
+    (∃ w, Sat w (source blocks edges) ∧ Pins deleted (selected ∪ suffix) w) ↔
+      SafePins edges (selected ∪ suffix) ∧
+        CellMatching blocks edges deleted remaining selected suffix label := by
+  rw [CompatibilityPush.SymbolicMatching.conditioned_symbolic_exact
+    blocks edges deleted (selected ∪ suffix) label ht ho hl hc]
+  rw [CompatibilityPush.SymbolicMatching.safeValue_exact
+    blocks edges deleted (selected ∪ suffix) label ht]
+  rw [CompatibilityPush.SymbolicMatching.matching_iff_network
+    blocks edges deleted (selected ∪ suffix) label ht]
+  rw [cellMatching_iff_network blocks edges deleted remaining selected suffix label hS ht]
+
+theorem matching_recovers_source_model (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n))
+    (label : Fin n → Fin n) (hS : suffix ⊆ remaining) (ht : selected ∪ suffix ⊆ deleted)
+    (ho : Owners blocks) (hl : Loopless edges) (hc : OutsidePartition edges deleted label)
+    (hs : SafePins edges (selected ∪ suffix))
+    (hm : CellMatching blocks edges deleted remaining selected suffix label) :
+    ∃ w, Sat w (source blocks edges) ∧ Pins deleted (selected ∪ suffix) w :=
+  (conditioned_source_exact blocks edges deleted remaining selected suffix label hS ht ho hl hc).mpr
+    ⟨hs, hm⟩
+
+theorem demanded_union_iff (blocks : Fin b → List (Fin n))
+    (selected suffix : Finset (Fin n)) (i : Fin b) :
+    Demanded blocks (selected ∪ suffix) i ↔
+      Remapping.Demand
+        (fun j => j ∈ CompatibilityPush.PinProfile.coveredBlocks blocks selected)
+        (fun j => j ∈ CompatibilityPush.PinProfile.coveredBlocks blocks suffix) i := by
+  simp only [Demanded, Remapping.Demand, CompatibilityPush.PinProfile.mem_coveredBlocks]
+  constructor
+  · intro h
+    exact ⟨fun ⟨v, hv, hs⟩ => h ⟨v, hv, Finset.mem_union_left _ hs⟩,
+      fun ⟨v, hv, hs⟩ => h ⟨v, hv, Finset.mem_union_right _ hs⟩⟩
+  · rintro ⟨hsel, hsuf⟩ ⟨v, hv, hm⟩
+    rcases Finset.mem_union.mp hm with hm | hm
+    · exact hsel ⟨v, hv, hm⟩
+    · exact hsuf ⟨v, hv, hm⟩
+
+def sourceState (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+    (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) :
+    Remapping.State (Fin b) (Fin n) n where
+  covered := fun i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks selected
+  blocked := HallPush.PrefixProfile.blockedIn edges remaining selected
+  guards := guards blocks edges deleted remaining selected label
+
+theorem sourceState_transition_exact (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n))
+    (label : Fin n → Fin n) (p : Fin n) (take : Bool) (hp : p ∈ remaining) :
+    sourceState blocks edges deleted (remaining.erase p)
+      (HallPush.PrefixProfile.extend selected p take) label =
+      Remapping.advanceState p take (fun i => p ∈ blocks i)
+        (HallPush.PrefixProfile.blockedIn edges remaining {p})
+        (sourceState blocks edges deleted remaining selected label) := by
+  have hcov : (fun i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks
+      (HallPush.PrefixProfile.extend selected p take)) =
+      fun i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks selected ∨
+        take = true ∧ p ∈ blocks i := by
+    funext i
+    apply propext
+    cases take
+    · simp [HallPush.PrefixProfile.extend]
+    · rw [HallPush.PrefixProfile.extend]
+      simp [HallPush.PrefixProfile.covered_insert,
+        CompatibilityPush.PinProfile.mem_coveredBlocks]
+  have hblock : HallPush.PrefixProfile.blockedIn edges (remaining.erase p)
+      (HallPush.PrefixProfile.extend selected p take) =
+      (HallPush.PrefixProfile.blockedIn edges remaining selected ∪
+        if take then HallPush.PrefixProfile.blockedIn edges remaining {p} else ∅).erase p := by
+    cases take <;> simp [HallPush.PrefixProfile.extend,
+      HallPush.PrefixProfile.blocked_erase_remaining, HallPush.PrefixProfile.blocked_insert,
+      Finset.erase_union_distrib]
+  have hg : guards blocks edges deleted (remaining.erase p)
+      (HallPush.PrefixProfile.extend selected p take) label =
+      fun i q => Guards.advance (guards blocks edges deleted remaining selected label i q) p take := by
+    funext i q
+    exact source_transition_exact blocks edges deleted remaining selected label i q p take hp
+  simp only [sourceState, Remapping.advanceState, Remapping.transformState]
+  rw [hcov, hblock, hg]
+
+theorem successful_iff_source_model (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n))
+    (label : Fin n → Fin n) (hS : suffix ⊆ remaining) (ht : selected ∪ suffix ⊆ deleted)
+    (hs : SafePins edges selected) (ho : Owners blocks) (hl : Loopless edges)
+    (hc : OutsidePartition edges deleted label) :
+    Remapping.Successful (sourceState blocks edges deleted remaining selected label)
+      (fun S i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks S)
+      (SafePins edges) suffix ↔
+        ∃ w, Sat w (source blocks edges) ∧ Pins deleted (selected ∪ suffix) w := by
+  have hd : Remapping.Demand
+      (fun i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks selected)
+      (fun i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks suffix) =
+      Demanded blocks (selected ∪ suffix) := by
+    funext i
+    exact propext (demanded_union_iff blocks selected suffix i).symm
+  change (SafePins edges suffix ∧
+      Disjoint (HallPush.PrefixProfile.blockedIn edges remaining selected) suffix ∧
+      Remapping.HasMatching _ _) ↔ _
+  dsimp only [sourceState]
+  rw [hd, ← and_assoc, ← safe_union_iff edges remaining selected suffix hs hS]
+  exact (conditioned_source_exact blocks edges deleted remaining selected suffix label hS ht ho hl hc).symm
+
+/-- A concrete source-derived allocation transports every legal suffix model.
+No receiver inspecting atom identity or model multiplicity is asserted. -/
+theorem certificate_transports_source_model (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining first second suffix : Finset (Fin n))
+    (label : Fin n → Fin n) (hS : suffix ⊆ remaining)
+    (ht1 : first ∪ suffix ⊆ deleted) (ht2 : second ∪ suffix ⊆ deleted)
+    (hs1 : SafePins edges first) (hs2 : SafePins edges second)
+    (ho : Owners blocks) (hl : Loopless edges) (hc : OutsidePartition edges deleted label)
+    (certificate : Remapping.Certificate (sourceState blocks edges deleted remaining first label)
+      (sourceState blocks edges deleted remaining second label)) :
+    (∃ w, Sat w (source blocks edges) ∧ Pins deleted (first ∪ suffix) w) →
+      ∃ w, Sat w (source blocks edges) ∧ Pins deleted (second ∪ suffix) w := by
+  intro hm
+  apply (successful_iff_source_model blocks edges deleted remaining second suffix label
+    hS ht2 hs2 ho hl hc).mp
+  apply Remapping.certificate_simulates certificate
+    (fun S i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks S) (SafePins edges) suffix
+  exact (successful_iff_source_model blocks edges deleted remaining first suffix label
+    hS ht1 hs1 ho hl hc).mpr hm
+
+theorem guard_subset_remaining (edges : List (Fin n × Fin n))
+    (remaining : Finset (Fin n)) (v : Fin n) : guard edges remaining v ⊆ remaining :=
+  Finset.filter_subset _ _
+
+theorem retained_guard_subset_remaining (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n))
+    (label : Fin n → Fin n) (i : Fin b) (q : Fin n) (g : Finset (Fin n))
+    (hg : g ∈ guards blocks edges deleted remaining selected label i q) : g ⊆ remaining := by
+  obtain ⟨v, _, _, _, rfl⟩ := retained_guard_has_source_witness
+    blocks edges deleted remaining selected label i q g hg
+  exact guard_subset_remaining edges remaining v
+
+theorem cell_guard_count_le (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n))
+    (label : Fin n → Fin n) (i : Fin b) (q : Fin n) :
+    (guards blocks edges deleted remaining selected label i q).card ≤ (blocks i).length := by
+  calc
+    (guards blocks edges deleted remaining selected label i q).card ≤
+        (raw blocks edges deleted remaining selected label i q).card :=
+      Finset.card_le_card (Guards.normalize_subset _)
+    _ ≤ (candidates blocks edges deleted selected label i q).card := Finset.card_image_le
+    _ ≤ (blocks i).toFinset.card := Finset.card_filter_le _ _
+    _ ≤ (blocks i).length := List.toFinset_card_le _
+
+theorem total_guard_count_le (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n))
+    (label : Fin n → Fin n) :
+    (∑ i : Fin b, ∑ q : Fin n,
+      (guards blocks edges deleted remaining selected label i q).card) ≤
+      n * ∑ i : Fin b, (blocks i).length := by
+  calc
+    (∑ i : Fin b, ∑ q : Fin n,
+        (guards blocks edges deleted remaining selected label i q).card) ≤
+        ∑ i : Fin b, ∑ _q : Fin n, (blocks i).length := by
+      apply Finset.sum_le_sum
+      intro i _
+      apply Finset.sum_le_sum
+      intro q _
+      exact cell_guard_count_le blocks edges deleted remaining selected label i q
+    _ = n * ∑ i : Fin b, (blocks i).length := by simp [Finset.mul_sum]
+
+namespace Controls
+
+def blocks : Fin 1 → List (Fin 3) := fun _ => [1, 2]
+def edges : List (Fin 3 × Fin 3) := [(0, 1), (1, 2)]
+def label : Fin 3 → Fin 3 := fun _ => 0
+def deleted : Finset (Fin 3) := {0}
+
+def pinnedCount (selected : Finset (Fin 3)) : Nat :=
+  (Finset.univ.filter (fun w : Fin 3 → Bool =>
+    Sat w (source blocks edges) ∧ ∀ v ∈ deleted, w v = decide (v ∈ selected))).card
+
+theorem counter_source_owned : Owners blocks := by decide
+theorem counter_source_loopless : Loopless edges := by
+  unfold Loopless
+  decide
+theorem counter_source_clique : OutsidePartition edges deleted label := by
+  constructor
+  · intro e _ _ _
+    rfl
+  · intro u v hu hv hne _
+    fin_cases u <;> fin_cases v <;> simp_all [deleted, edges, Adjacent]
+
+theorem terminal_guards_equal :
+    guards blocks edges deleted ∅ ∅ label = guards blocks edges deleted ∅ {0} label := by decide
+
+theorem terminal_source_keys_equal :
+    sourceState blocks edges deleted ∅ ∅ label = sourceState blocks edges deleted ∅ {0} label := by
+  have hc : CompatibilityPush.PinProfile.coveredBlocks blocks ∅ =
+      CompatibilityPush.PinProfile.coveredBlocks blocks {0} := by decide
+  simp only [sourceState, hc, terminal_guards_equal, HallPush.PrefixProfile.blockedIn,
+    Finset.filter_empty]
+
+theorem equal_guard_keys_do_not_preserve_counts :
+    pinnedCount ∅ = 2 ∧ pinnedCount {0} = 1 := by decide
+
+theorem arbitrary_atom_goal_is_not_preserved :
+    (∃ w, Sat w (source blocks edges) ∧ Pins deleted ∅ w ∧ w 1 = true) ∧
+    ¬ (∃ w, Sat w (source blocks edges) ∧ Pins deleted {0} w ∧ w 1 = true) := by
+  unfold Pins
+  decide
+
+end Controls
+
+theorem chain_transports_source_model (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining first second suffix : Finset (Fin n))
+    (label : Fin n → Fin n) (hS : suffix ⊆ remaining)
+    (ht1 : first ∪ suffix ⊆ deleted) (ht2 : second ∪ suffix ⊆ deleted)
+    (hs1 : SafePins edges first) (hs2 : SafePins edges second)
+    (ho : Owners blocks) (hl : Loopless edges) (hc : OutsidePartition edges deleted label)
+    (chain : Remapping.CheckedChain (sourceState blocks edges deleted remaining first label)
+      (sourceState blocks edges deleted remaining second label)) :
+    (∃ w, Sat w (source blocks edges) ∧ Pins deleted (first ∪ suffix) w) →
+      ∃ w, Sat w (source blocks edges) ∧ Pins deleted (second ∪ suffix) w := by
+  intro hm
+  apply (successful_iff_source_model blocks edges deleted remaining second suffix label
+    hS ht2 hs2 ho hl hc).mp
+  apply Remapping.checkedChain_simulates
+    (fun S i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks S) (SafePins edges) chain suffix
+  exact (successful_iff_source_model blocks edges deleted remaining first suffix label
+    hS ht1 hs1 ho hl hc).mpr hm
+
+theorem equal_source_keys_have_equal_successors (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining first second : Finset (Fin n))
+    (label : Fin n → Fin n)
+    (h : sourceState blocks edges deleted remaining first label =
+      sourceState blocks edges deleted remaining second label)
+    (p : Fin n) (take : Bool) (hp : p ∈ remaining) :
+    sourceState blocks edges deleted (remaining.erase p)
+      (HallPush.PrefixProfile.extend first p take) label =
+    sourceState blocks edges deleted (remaining.erase p)
+      (HallPush.PrefixProfile.extend second p take) label := by
+  rw [sourceState_transition_exact blocks edges deleted remaining first label p take hp,
+    sourceState_transition_exact blocks edges deleted remaining second label p take hp, h]
+
+theorem equal_source_keys_preserve_suffix_models (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining first second suffix : Finset (Fin n))
+    (label : Fin n → Fin n) (hS : suffix ⊆ remaining)
+    (ht1 : first ∪ suffix ⊆ deleted) (ht2 : second ∪ suffix ⊆ deleted)
+    (hs1 : SafePins edges first) (hs2 : SafePins edges second)
+    (ho : Owners blocks) (hl : Loopless edges) (hc : OutsidePartition edges deleted label)
+    (h : sourceState blocks edges deleted remaining first label =
+      sourceState blocks edges deleted remaining second label) :
+    (∃ w, Sat w (source blocks edges) ∧ Pins deleted (first ∪ suffix) w) ↔
+      ∃ w, Sat w (source blocks edges) ∧ Pins deleted (second ∪ suffix) w := by
+  rw [← successful_iff_source_model blocks edges deleted remaining first suffix label
+    hS ht1 hs1 ho hl hc, ← successful_iff_source_model blocks edges deleted remaining second
+    suffix label hS ht2 hs2 ho hl hc, h]
+
+/-- The actual compact key omits every covered row.  The conditional is a
+finite membership test, so this source acquisition remains computable. -/
+def compactSourceState (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
+    (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) :
+    Remapping.State (Fin b) (Fin n) n where
+  covered := fun i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks selected
+  blocked := HallPush.PrefixProfile.blockedIn edges remaining selected
+  guards := fun i q => if i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks selected then ∅
+    else guards blocks edges deleted remaining selected label i q
+
+theorem compactSourceState_eq_mask (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n))
+    (label : Fin n → Fin n) :
+    compactSourceState blocks edges deleted remaining selected label =
+      Remapping.maskCovered (sourceState blocks edges deleted remaining selected label) := by
+  classical
+  unfold compactSourceState Remapping.maskCovered sourceState
+  congr 1
+  funext i q
+  by_cases hi : i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks selected <;> simp [hi]
+
+/-- Masking newly covered rows commutes exactly with the source transition. -/
+theorem compact_source_transition_exact (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n))
+    (label : Fin n → Fin n) (p : Fin n) (take : Bool) (hp : p ∈ remaining) :
+    compactSourceState blocks edges deleted (remaining.erase p)
+      (HallPush.PrefixProfile.extend selected p take) label =
+      Remapping.maskCovered (Remapping.advanceState p take (fun i => p ∈ blocks i)
+        (HallPush.PrefixProfile.blockedIn edges remaining {p})
+        (compactSourceState blocks edges deleted remaining selected label)) := by
+  rw [compactSourceState_eq_mask, compactSourceState_eq_mask,
+    Remapping.maskCovered_advance, sourceState_transition_exact blocks edges deleted
+      remaining selected label p take hp]
+
+theorem compact_successful_iff_source_model (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n))
+    (label : Fin n → Fin n) (hS : suffix ⊆ remaining) (ht : selected ∪ suffix ⊆ deleted)
+    (hs : SafePins edges selected) (ho : Owners blocks) (hl : Loopless edges)
+    (hc : OutsidePartition edges deleted label) :
+    Remapping.Successful (compactSourceState blocks edges deleted remaining selected label)
+      (fun S i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks S)
+      (SafePins edges) suffix ↔
+        ∃ w, Sat w (source blocks edges) ∧ Pins deleted (selected ∪ suffix) w := by
+  rw [compactSourceState_eq_mask, Remapping.maskCovered_successful_iff]
+  exact successful_iff_source_model blocks edges deleted remaining selected suffix label
+    hS ht hs ho hl hc
+
+theorem compact_certificate_transports_source_model (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining first second suffix : Finset (Fin n))
+    (label : Fin n → Fin n) (hS : suffix ⊆ remaining)
+    (ht1 : first ∪ suffix ⊆ deleted) (ht2 : second ∪ suffix ⊆ deleted)
+    (hs1 : SafePins edges first) (hs2 : SafePins edges second)
+    (ho : Owners blocks) (hl : Loopless edges) (hc : OutsidePartition edges deleted label)
+    (certificate : Remapping.Certificate (compactSourceState blocks edges deleted remaining first label)
+      (compactSourceState blocks edges deleted remaining second label)) :
+    (∃ w, Sat w (source blocks edges) ∧ Pins deleted (first ∪ suffix) w) →
+      ∃ w, Sat w (source blocks edges) ∧ Pins deleted (second ∪ suffix) w := by
+  intro hm
+  apply (compact_successful_iff_source_model blocks edges deleted remaining second suffix label
+    hS ht2 hs2 ho hl hc).mp
+  apply Remapping.certificate_simulates certificate
+    (fun S i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks S) (SafePins edges) suffix
+  exact (compact_successful_iff_source_model blocks edges deleted remaining first suffix label
+    hS ht1 hs1 ho hl hc).mpr hm
+
+theorem compact_chain_transports_source_model (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining first second suffix : Finset (Fin n))
+    (label : Fin n → Fin n) (hS : suffix ⊆ remaining)
+    (ht1 : first ∪ suffix ⊆ deleted) (ht2 : second ∪ suffix ⊆ deleted)
+    (hs1 : SafePins edges first) (hs2 : SafePins edges second)
+    (ho : Owners blocks) (hl : Loopless edges) (hc : OutsidePartition edges deleted label)
+    (chain : Remapping.CheckedChain (compactSourceState blocks edges deleted remaining first label)
+      (compactSourceState blocks edges deleted remaining second label)) :
+    (∃ w, Sat w (source blocks edges) ∧ Pins deleted (first ∪ suffix) w) →
+      ∃ w, Sat w (source blocks edges) ∧ Pins deleted (second ∪ suffix) w := by
+  intro hm
+  apply (compact_successful_iff_source_model blocks edges deleted remaining second suffix label
+    hS ht2 hs2 ho hl hc).mp
+  apply Remapping.checkedChain_simulates
+    (fun S i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks S) (SafePins edges) chain suffix
+  exact (compact_successful_iff_source_model blocks edges deleted remaining first suffix label
+    hS ht1 hs1 ho hl hc).mpr hm
+
+theorem equal_compact_keys_have_equal_successors (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining first second : Finset (Fin n))
+    (label : Fin n → Fin n)
+    (h : compactSourceState blocks edges deleted remaining first label =
+      compactSourceState blocks edges deleted remaining second label)
+    (p : Fin n) (take : Bool) (hp : p ∈ remaining) :
+    compactSourceState blocks edges deleted (remaining.erase p)
+      (HallPush.PrefixProfile.extend first p take) label =
+    compactSourceState blocks edges deleted (remaining.erase p)
+      (HallPush.PrefixProfile.extend second p take) label := by
+  rw [compact_source_transition_exact blocks edges deleted remaining first label p take hp,
+    compact_source_transition_exact blocks edges deleted remaining second label p take hp, h]
+
+def Allowed (state : Remapping.State (Fin b) (Fin n) n) (p : Fin n) (take : Bool) : Prop :=
+  take = false ∨ p ∉ state.blocked
+
+theorem compact_allowed_exact (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n))
+    (label : Fin n → Fin n) (p : Fin n) (take : Bool) (hp : p ∈ remaining)
+    (hs : SafePins edges selected) (hl : Loopless edges) :
+    Allowed (compactSourceState blocks edges deleted remaining selected label) p take ↔
+      SafePins edges (HallPush.PrefixProfile.extend selected p take) := by
+  cases take
+  · simp [Allowed, HallPush.PrefixProfile.extend, hs]
+  · simpa [Allowed, compactSourceState, HallPush.PrefixProfile.extend] using
+      (HallPush.PrefixProfile.safe_insert_iff_unblocked edges remaining selected p hl hs hp).symm
+
+theorem equal_compact_keys_have_equal_allowed (A B : Remapping.State (Fin b) (Fin n) n)
+    (h : A = B) (p : Fin n) (take : Bool) : Allowed A p take ↔ Allowed B p take := by
+  rw [h]
+
+theorem equal_compact_keys_preserve_suffix_models (blocks : Fin b → List (Fin n))
+    (edges : List (Fin n × Fin n)) (deleted remaining first second suffix : Finset (Fin n))
+    (label : Fin n → Fin n) (hS : suffix ⊆ remaining)
+    (ht1 : first ∪ suffix ⊆ deleted) (ht2 : second ∪ suffix ⊆ deleted)
+    (hs1 : SafePins edges first) (hs2 : SafePins edges second)
+    (ho : Owners blocks) (hl : Loopless edges) (hc : OutsidePartition edges deleted label)
+    (h : compactSourceState blocks edges deleted remaining first label =
+      compactSourceState blocks edges deleted remaining second label) :
+    (∃ w, Sat w (source blocks edges) ∧ Pins deleted (first ∪ suffix) w) ↔
+      ∃ w, Sat w (source blocks edges) ∧ Pins deleted (second ∪ suffix) w := by
+  rw [← compact_successful_iff_source_model blocks edges deleted remaining first suffix label
+    hS ht1 hs1 ho hl hc, ← compact_successful_iff_source_model blocks edges deleted remaining second
+    suffix label hS ht2 hs2 ho hl hc, h]
+
+namespace StrictCompression
+
+def blocks : Fin 2 → List (Fin 4) := fun i => if i = 0 then [0, 1] else [2, 3]
+def edges : List (Fin 4 × Fin 4) := [(0, 1), (0, 2), (1, 3), (2, 3)]
+def deleted : Finset (Fin 4) := {0, 1}
+def label : Fin 4 → Fin 4 := fun _ => 0
+
+theorem source_owned : Owners blocks := by decide
+theorem source_loopless : Loopless edges := by
+  unfold Loopless
+  decide
+theorem source_clique : OutsidePartition edges deleted label := by
+  constructor
+  · intro e _ _ _
+    rfl
+  · intro u v hu hv hne _
+    fin_cases u <;> fin_cases v <;> simp_all [deleted, edges, Adjacent]
+
+theorem guard_keys_merge :
+    sourceState blocks edges deleted ∅ {0} label = sourceState blocks edges deleted ∅ {1} label := by
+  have hc : CompatibilityPush.PinProfile.coveredBlocks blocks {0} =
+      CompatibilityPush.PinProfile.coveredBlocks blocks {1} := by decide
+  have hg : guards blocks edges deleted ∅ {0} label =
+      guards blocks edges deleted ∅ {1} label := by decide
+  simp only [sourceState, hc, hg, HallPush.PrefixProfile.blockedIn, Finset.filter_empty]
+
+theorem old_profiles_incomparable :
+    ¬ CompatibilityPush.PinProfile.Dominates blocks edges deleted {0} {1} ∧
+    ¬ CompatibilityPush.PinProfile.Dominates blocks edges deleted {1} {0} := by
+  unfold CompatibilityPush.PinProfile.Dominates
+  decide
+
+end StrictCompression
+
+end ResourcePush.GuardSource
+end
+
+
+/- resource_push/lean/ResourceControls.lean -/
+section
+namespace ResourcePush.Controls
+
+open Remapping
+
+def always : Guards.Family 1 := {∅}
+def futureBlocked : Guards.Family 1 := {{0}}
+
+theorem always_available (S : Finset (Fin 1)) : Guards.Available always S := by
+  exact ⟨∅, by simp [always], by simp⟩
+
+theorem futureBlocked_available_now : Guards.Available futureBlocked ∅ := by
+  exact ⟨{0}, by simp [futureBlocked], by simp⟩
+
+theorem futureBlocked_unavailable_later : ¬ Guards.Available futureBlocked {0} := by
+  simp [Guards.Available, futureBlocked]
+
+/-- Two distinct resources support a source matching. -/
+def unrestrictedMatching : Matching (fun _ : Bool => True) (fun _ _ : Bool => True) where
+  pick := fun b => b.val
+  injective := Subtype.val_injective
+  valid := fun _ => trivial
+
+/-- Collapsing both target rows onto one resource destroys matching existence. -/
+theorem two_rows_one_resource_impossible :
+    ¬ HasMatching (fun _ : Bool => True) (fun (_ : Bool) (r : Bool) => r = false) := by
+  rintro ⟨m⟩
+  have hp : m.pick ⟨false, trivial⟩ = m.pick ⟨true, trivial⟩ :=
+    (m.valid ⟨false, trivial⟩).trans (m.valid ⟨true, trivial⟩).symm
+  have hb : false = true := congrArg Subtype.val (m.injective hp)
+  cases hb
+
+/-- Every individual edge transfers under this collapsing map, but injectivity
+fails and the target matching does not exist. -/
+theorem resource_injectivity_is_necessary :
+    (∃ f : Bool → Bool, (∀ q, f q = false) ∧ ¬ Function.Injective f) ∧
+      HasMatching (fun _ : Bool => True) (fun _ _ : Bool => True) ∧
+      ¬ HasMatching (fun _ : Bool => True) (fun (_ : Bool) (r : Bool) => r = false) := by
+  refine ⟨⟨fun _ => false, fun _ => rfl, ?_⟩, ⟨unrestrictedMatching⟩,
+    two_rows_one_resource_impossible⟩
+  intro h
+  have hbad : false = true := h (show (false : Bool) = false from rfl)
+  cases hbad
+
+/-- Each tag has one member, so separate injectivity conditions say nothing
+about a collision between remapped resources and lost-row reservations. -/
+theorem cross_tag_separation_is_necessary :
+    (∃ (remap : Unit → Bool) (reserve : Unit → Bool),
+      Function.Injective remap ∧ Function.Injective reserve ∧
+      remap () = false ∧ reserve () = false ∧ remap () = reserve ()) ∧
+      ¬ HasMatching (fun _ : Bool => True) (fun (_ : Bool) (r : Bool) => r = false) := by
+  refine ⟨⟨fun _ => false, fun _ => false, ?_, ?_, rfl, rfl, rfl⟩,
+    two_rows_one_resource_impossible⟩
+  · intro x y _
+    cases x
+    cases y
+    rfl
+  · intro x y _
+    cases x
+    cases y
+    rfl
+
+/-- A currently available reservation need not survive all future suffixes. -/
+theorem reservation_future_immunity_is_necessary :
+    Guards.Available futureBlocked ∅ ∧
+      ¬ Guards.Available futureBlocked {0} ∧
+      ∅ ∉ futureBlocked := by
+  exact ⟨futureBlocked_available_now, futureBlocked_unavailable_later,
+    by simp [futureBlocked]⟩
+
+/-- A nontrivial positive example both changes the common row's resource and
+reserves the other resource for a row whose prefix coverage is lost. -/
+def remapA : State Bool Bool 1 where
+  covered := fun b => b = true
+  blocked := ∅
+  guards := fun b q => if b = false ∧ q = false then always else ∅
+
+def remapB : State Bool Bool 1 where
+  covered := fun _ => False
+  blocked := ∅
+  guards := fun b r => if r = !b then always else ∅
+
+theorem remapA_useful (q : Bool) :
+    Useful remapA.covered remapB.covered remapA.guards q ↔ q = false := by
+  cases q <;> simp [Useful, Common, remapA, remapB, always]
+
+theorem remap_lost (b : Bool) : Lost remapA.covered remapB.covered b ↔ b = true := by
+  simp [Lost, remapA, remapB]
+
+def remapCertificate : Certificate remapA remapB where
+  blocked_subset := by simp [remapA, remapB]
+  allocation := {
+    allocate := fun x => match x with
+      | Sum.inl _ => true
+      | Sum.inr _ => false
+    injective := by
+      intro x y h
+      cases x with
+      | inl x =>
+        cases y with
+        | inl y =>
+          apply congrArg Sum.inl
+          apply Subtype.ext
+          exact ((remapA_useful x.val).mp x.property).trans
+            ((remapA_useful y.val).mp y.property).symm
+        | inr y => cases h
+      | inr x =>
+        cases y with
+        | inl y => cases h
+        | inr y =>
+          apply congrArg Sum.inr
+          apply Subtype.ext
+          exact ((remap_lost x.val).mp x.property).trans
+            ((remap_lost y.val).mp y.property).symm
+    compatible := by
+      intro q b hb g _
+      have hbfalse : b = false := by
+        cases b <;> simp_all [Common, remapA, remapB]
+      refine ⟨∅, ?_, Finset.empty_subset _⟩
+      simp [remapB, hbfalse, always]
+    reserved := by
+      intro b
+      have hb := (remap_lost b.val).mp b.property
+      simp [GuardReserved, remapB, hb, always]
+  }
+
+def remapA_matching (S : Finset (Fin 1)) :
+    Matching (Demand remapA.covered (fun _ => False))
+      (fun b q => Guards.Available (remapA.guards b q) S) where
+  pick := fun _ => false
+  injective := by
+    intro x y _
+    apply Subtype.ext
+    have hx : x.val = false := by
+      have hxprop := x.property
+      cases hx : x.val <;> simp_all [Demand, remapA]
+    have hy : y.val = false := by
+      have hyprop := y.property
+      cases hy : y.val <;> simp_all [Demand, remapA]
+    exact hx.trans hy.symm
+  valid := by
+    intro b
+    have hb : b.val = false := by
+      have hbprop := b.property
+      cases hb : b.val <;> simp_all [Demand, remapA]
+    simpa [remapA, hb] using always_available S
+
+theorem remap_reservation_positive_all_suffixes (S : Finset (Fin 1)) :
+    Successful remapA (fun _ _ => False) (fun _ => True) S ∧
+      Successful remapB (fun _ _ => False) (fun _ => True) S := by
+  have hA : Successful remapA (fun _ _ => False) (fun _ => True) S :=
+    ⟨trivial, by simp [remapA], ⟨remapA_matching S⟩⟩
+  exact ⟨hA, certificate_simulates remapCertificate _ _ S hA⟩
+
+theorem positive_skip_and_take (p : Fin 1) (selected : Bool)
+    (hit : Bool → Prop) (newBlocked : Finset (Fin 1)) :
+    Nonempty (Certificate (advanceState p selected hit newBlocked remapA)
+      (advanceState p selected hit newBlocked remapB)) :=
+  ⟨advance_certificate remapCertificate p selected hit newBlocked⟩
+
+end ResourcePush.Controls
+end

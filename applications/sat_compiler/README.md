@@ -8,30 +8,40 @@ retained with its own source-bound evidence.
 
 ## Current result
 
-The compiler now supports source-checked Hall clause learning, explicit parameter
-DPLL and refutation reading, exchange/pure parameter elimination, exact weighted
-pin-profile acquisition, and an existence-preserving profile frontier whose
-simulation is closed under future pin choices. The universal CNF route acquires
-its structure from the actual translated source, composes independent full
-incidence components, and reconstructs a witness to the original CNF.
+The default compiler acquires exact minimal guards from every actual source
+candidate and checks resource remapping with reservations for lost coverage.
+Every discarded candidate has a direct certificate to a retained state. A
+complete binary-CNF source receiver runs before occurrence translation. Its
+finite implication table is constructed and proved correct in Lean.
 
-The complete Lean 4.36 source has **3,210 audited theorem endpoints**; this
-continuation adds 157 across 13 modules. Exact executed status, hashes, standard
-axioms and signatures are in [the current receipt](evidence/current/consolidation_receipt.json).
-The app includes 45 semantic false controls: 25 from the recovered checkpoint
-and 20 new controls. The immutable repository release and its Lean 4.19 project
-retain their separate evidence.
+The complete Lean 4.36 source has **3,424 audited named theorem endpoints**,
+including **214 new endpoints in nine modules**, and **62 semantic false
+controls**. Exact status, hashes and axioms are in
+[the current receipt](evidence/current/consolidation_receipt.json).
+The preceding [Hall/profile checkpoint](CHECKPOINT_HALL_PROFILE.md) and
+matching/boundary checkpoint are retained. The immutable release and its
+Lean 4.19 project retain their own evidence.
 
-There is no claimed uniform polynomial total SAT bound. The documented complete
-cost includes the acquired frontier size, candidate comparisons, all parameter
-search work, certificate readout, bit storage and reconstruction. The report
-contains both a polynomial width-two family and a counterexample to a universal
-width bound for the raw dominance order.
+The new remapping collapses the previous private-witness raw frontier to width
+one. A different no-pure occurrence family still requires exponentially many
+same-suffix representatives; the binary source receiver solves that family
+before constructing its frontier. These are separately documented results.
+
+[AcquisitionBudget.lean](resource_push/lean/AcquisitionBudget.lean) proves an
+exact P-versus-NP equivalence using one actual machine and polynomial global
+potential/credit bounds. It does not supply that budget for arbitrary CNF.
+The current Python cost is polynomial in the input and acquired trace; its
+conservative worst-case bound includes hash-collision overhead. Existence,
+counts, exterior goals, event counters and bit-machine time remain distinct.
 
 ## Entry points
 
 | Purpose | File |
 |---|---|
+| Exact source guards, remapping, direct pruning and reader | [guard_frontier.py](resource_push/guard_frontier.py) |
+| Binary-CNF source receiver and independent reader | [binary_source.py](resource_push/binary_source.py) |
+| Constructed exact source implication table | [BinaryAcquisition.lean](resource_push/lean/BinaryAcquisition.lean) |
+| Implementation and full bit-cost review | [RESOURCE_IMPLEMENTATION.md](resource_push/RESOURCE_IMPLEMENTATION.md), [COST_REVIEW.md](resource_push/COST_REVIEW.md) |
 | Complete valid-CNF route with reconstruction | [compiler_frontier.py](hall_push/compiler_frontier.py) |
 | Existence frontier and independent reader | [profile_frontier.py](hall_push/profile_frontier.py) |
 | Exact weighted profile acquisition | [profile_dp.py](hall_push/profile_dp.py) |
@@ -44,7 +54,7 @@ width bound for the raw dominance order.
 | New exact signatures | [signatures.log](evidence/current/signatures.log) |
 | Source and dependency provenance | [PROVENANCE.json](PROVENANCE.json) |
 
-The `hall_push/lean`, `hall_push/boundary`, and `formal/checkpoint_sources`
+The `resource_push/lean`, `hall_push/lean`, `hall_push/boundary`, and `formal/checkpoint_sources`
 Lean files retain the modular proof sources for navigation and provenance.
 The build target is `formal/SATFormal.lean`, which assembles their declarations
 with the complete preceding foundation and preserves the stated namespaces.
@@ -71,9 +81,9 @@ PY
 ```
 
 Input literals are nonzero signed integers. A returned SAT witness is checked
-against the original source. An UNSAT result is accepted only through the
-source-bound pure trace, component partition, profile coverage and terminal
-matching rejection certificates. Work counters name selected events; the report
+against the original source. An UNSAT result requires the source-binary
+contradiction receipt or the source-bound pure trace, component partition,
+complete frontier coverage and terminal matching rejections. Work counters name selected events; the report
 states the additional polynomial source/bit overhead.
 
 ## Replay

@@ -1,4 +1,4 @@
-"""Complete CNF composition through occurrence translation and profile pruning.
+"""Complete CNF composition through source-acquired resource simulation.
 
 Construction, acquisition, retained frontier work, matching, and verification
 are explicit. Completeness does not assert a polynomial frontier-size bound.
@@ -10,10 +10,13 @@ from typing import Any
 
 from profile_frontier import (acquire_symbolic, solve_by_frontier, verify_frontier_result)
 from universal_solver import (construct, reduce_constructed_target, lift_reduced,
-                              reconstruct, satisfies)
+                              reconstruct, satisfies, source)
 from modulator import incidence_components
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'boundary'))
 from parameter_elimination import pure_eliminate, validate_pure_trace
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'resource_push'))
+from guard_frontier import solve_by_resource_frontier, verify_resource_frontier_result
+from binary_source import solve_binary, verify_binary
 
 
 @dataclass
@@ -24,11 +27,21 @@ class CompiledResult:
     operations: dict[str, int] = field(default_factory=dict)
 
 
-def solve_reduced(formula):
+def backend_functions(kind):
+    if kind == 'resource':
+        return solve_by_resource_frontier, verify_resource_frontier_result
+    if kind == 'profile':
+        return solve_by_frontier, verify_frontier_result
+    raise ValueError('Unknown source frontier backend.')
+
+
+def solve_reduced(formula, backend='resource'):
+    solve_backend, _ = backend_functions(backend)
     trace = pure_eliminate(formula)
     components = incidence_components(trace.residual)
     if components is None:
-        return CompiledResult('unsat', certificate={'kind': 'empty-clause', 'pure_trace': trace})
+        return CompiledResult('unsat', certificate={'kind': 'empty-clause', 'pure_trace': trace,
+                                                   'backend_kind': backend})
     outcomes = []
     values = {}
     ops = {'component_count': len(components), 'retained_states': 0, 'transitions': 0,
@@ -41,25 +54,33 @@ def solve_reduced(formula):
         interface, reason = acquire_symbolic(component)
         if interface is None:
             raise ValueError('Component did not meet the source grammar: ' + reason)
-        backend = solve_by_frontier(interface)
-        outcomes.append((i, backend))
+        outcome = solve_backend(interface)
+        outcomes.append((i, outcome))
         ops['acquisition_triple_visits'] += interface.acquisition_triple_visits
-        for key in ('retained_states', 'transitions', 'candidate_states',
-                    'dominance_comparisons', 'pins', 'matching_calls'):
-            ops[key] += backend.operations[key]
-        ops['maximum_width'] = max(ops['maximum_width'], backend.operations['maximum_width'])
-        if backend.status == 'unsat':
+        for key, count in outcome.operations.items():
+            if key.startswith('maximum_'):
+                ops[key] = max(ops.get(key, 0), count)
+            else:
+                ops[key] = ops.get(key, 0) + count
+        if outcome.status == 'unsat':
             return CompiledResult('unsat', certificate={'kind': 'components', 'pure_trace': trace,
-                                  'outcomes': tuple(outcomes)}, operations=ops)
-        if set(values).intersection(backend.values):
+                                  'outcomes': tuple(outcomes), 'backend_kind': backend}, operations=ops)
+        if set(values).intersection(outcome.values):
             raise AssertionError('Full source-incidence components must have disjoint atoms.')
-        values.update(backend.values)
+        values.update(outcome.values)
     return CompiledResult('sat', trace.lift(values),
-                          {'kind': 'components', 'pure_trace': trace, 'outcomes': tuple(outcomes)}, ops)
+                          {'kind': 'components', 'pure_trace': trace, 'outcomes': tuple(outcomes),
+                           'backend_kind': backend}, ops)
 
 
 def verify_reduced(formula, result):
     try:
+        if (not isinstance(result, CompiledResult) or result.status not in ('sat', 'unsat')
+                or not isinstance(result.values, dict)
+                or any(type(value) is not bool for value in result.values.values())
+                or (result.status == 'unsat' and result.values)):
+            return False
+        _, verify_backend = backend_functions(result.certificate['backend_kind'])
         trace = result.certificate['pure_trace']
         source = tuple(tuple(clause) for clause in formula)
         if (trace.source != source or trace.effective_source != source
@@ -76,7 +97,7 @@ def verify_reduced(formula, result):
                 return False
             seen.add(i)
             interface, _ = acquire_symbolic(components[i])
-            if interface is None or not verify_frontier_result(interface, backend):
+            if interface is None or not verify_backend(interface, backend):
                 return False
             if backend.status == 'unsat':
                 return result.status == 'unsat'
@@ -89,29 +110,60 @@ def verify_reduced(formula, result):
         return False
 
 
-def solve_cnf(formula):
-    target = construct(formula)
+def solve_cnf(formula, backend='resource'):
+    backend_functions(backend)
+    f = source(formula)
+    if backend == 'resource' and all(len(clause) <= 2 for clause in f):
+        binary = solve_binary(f)
+        operations = dict(component_count=0, retained_states=0, transitions=0, candidate_states=0,
+            dominance_comparisons=0, maximum_width=0, pins=0, matching_calls=0,
+            acquisition_triple_visits=0, pure_steps=0, pure_literal_reads=0,
+            source_binary_calls=1, source_symbols=sum(len(c) + 1 for c in f),
+            translated_symbols=0, reduced_symbols=0)
+        operations.update({'binary_' + key: count for key, count in binary.operations.items()})
+        return CompiledResult(binary.status, binary.values,
+            {'kind': 'binary-source', 'source': f, 'binary': binary, 'backend_kind': backend}, operations)
+    target = construct(f)
     reduced = reduce_constructed_target(target)
-    backend = solve_reduced(reduced.formula)
-    operations = dict(backend.operations, source_symbols=sum(len(c)+1 for c in target.source),
+    outcome = solve_reduced(reduced.formula, backend=backend)
+    operations = dict(outcome.operations, source_symbols=sum(len(c)+1 for c in target.source),
                       translated_symbols=sum(len(c)+1 for c in target.cnf),
                       reduced_symbols=sum(len(c)+1 for c in reduced.formula))
-    if backend.status == 'unsat':
-        return CompiledResult('unsat', {}, {'source': target.source, 'backend': backend}, operations)
-    lifted = lift_reduced(reduced, backend.values)
+    if outcome.status == 'unsat':
+        return CompiledResult('unsat', {}, {'kind': 'occurrence-frontier', 'source': target.source, 'backend': outcome,
+                                          'backend_kind': backend}, operations)
+    lifted = lift_reduced(reduced, outcome.values)
     values = reconstruct(target, lifted)
     if not satisfies(target.source, values):
         raise AssertionError('Reconstructed assignment did not satisfy the original source.')
-    return CompiledResult('sat', values, {'source': target.source, 'backend': backend}, operations)
+    return CompiledResult('sat', values, {'kind': 'occurrence-frontier', 'source': target.source, 'backend': outcome,
+                                        'backend_kind': backend}, operations)
 
 
 def verify_result(formula, result):
     try:
-        target = construct(formula)
+        if (not isinstance(result, CompiledResult) or result.status not in ('sat', 'unsat')
+                or not isinstance(result.values, dict)
+                or any(type(value) is not bool for value in result.values.values())
+                or (result.status == 'unsat' and result.values)):
+            return False
+        f = source(formula)
+        if result.certificate['source'] != f:
+            return False
+        if result.certificate.get('kind') == 'binary-source':
+            binary = result.certificate['binary']
+            return (result.certificate['backend_kind'] == 'resource'
+                    and verify_binary(f, binary) and result.status == binary.status
+                    and result.values == binary.values)
+        if result.certificate.get('kind') != 'occurrence-frontier':
+            return False
+        target = construct(f)
         if result.certificate['source'] != target.source:
             return False
         reduced = reduce_constructed_target(target)
         backend = result.certificate['backend']
+        if result.certificate['backend_kind'] != backend.certificate.get('backend_kind'):
+            return False
         if not verify_reduced(reduced.formula, backend):
             return False
         if result.status == 'unsat':
