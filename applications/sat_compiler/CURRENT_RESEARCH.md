@@ -290,6 +290,12 @@ C(w)\bmod M_N\ne0\iff w\in\mathrm{CNFSAT}.
 There is no prime search, approximation tolerance or unbounded-precision
 promise in this specification. It does not evaluate the residue efficiently.
 
+Because `C(w)<M_N`, the complete unscaled residue is exactly `C(w)`.
+Computing that entire residue would also compute the model count. The
+resolving decision criterion asks only whether it is zero; a polynomial
+algorithm returning the full residue would be sufficient, but that stronger
+counting output is not a necessary requirement of the P-versus-NP target.
+
 ### Actual matching arithmetic over the finite ring
 
 The [coefficient-ring proof](decision_push/lean/MatchingModularArithmetic.lean)

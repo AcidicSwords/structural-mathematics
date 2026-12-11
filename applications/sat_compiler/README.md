@@ -24,6 +24,8 @@ matching selectors and source-derived counterexamples verify the distinction.
 - The source-dependent modulus `12*2^(N+1)+1` has at most `N+5` bits and
 preserves source zero exactly. Integer denominator clearing gives a lawful
 finite-ring matching evaluation bridge; no fast evaluator is assumed.
+The resolving target needs only the zero/nonzero answer, not the full residue
+that would also reveal the model count.
 - A constructive CNF padding multiplies every source count by a chosen
 positive modulus while preserving SAT. The added literal count is at most
 quadratic in that modulus's bit length. Fixed residue-only readouts therefore fail.
