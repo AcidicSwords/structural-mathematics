@@ -1,0 +1,230 @@
+@ResolutionPush.WitnessTransportAcquisition.extend_none : ∀ {V : Type} (branch : Bool) (x : V → Bool),
+  ResolutionPush.WitnessTransportAcquisition.extend branch x none = branch
+@ResolutionPush.WitnessTransportAcquisition.extend_some : ∀ {V : Type} (branch : Bool) (x : V → Bool) (v : V),
+  ResolutionPush.WitnessTransportAcquisition.extend branch x (some v) = x v
+@ResolutionPush.WitnessTransportAcquisition.guardedSource_sat : ∀ {V : Type} (F : PvsNP.CNF.Formula V) (branch : Bool)
+  (x : V → Bool),
+  PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.extend branch x)
+      (ResolutionPush.WitnessTransportAcquisition.guardedSource F) ↔
+    branch = true → PvsNP.CNF.Sat x F
+@ResolutionPush.WitnessTransportAcquisition.false_fiber_sat : ∀ {V : Type} (F : PvsNP.CNF.Formula V) (x : V → Bool),
+  PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.extend false x)
+    (ResolutionPush.WitnessTransportAcquisition.guardedSource F)
+@ResolutionPush.WitnessTransportAcquisition.true_fiber_sat_iff : ∀ {V : Type} (F : PvsNP.CNF.Formula V) (x : V → Bool),
+  PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.extend true x)
+      (ResolutionPush.WitnessTransportAcquisition.guardedSource F) ↔
+    PvsNP.CNF.Sat x F
+@ResolutionPush.WitnessTransportAcquisition.guardedSource_satisfiable : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  PvsNP.CNF.Satisfiable (ResolutionPush.WitnessTransportAcquisition.guardedSource F)
+@ResolutionPush.WitnessTransportAcquisition.transports_iff : ∀ {V : Type} (F : PvsNP.CNF.Formula V)
+  (repair : (V → Bool) → V → Bool),
+  ResolutionPush.WitnessTransportAcquisition.Transports F repair ↔ ∀ (x : V → Bool), PvsNP.CNF.Sat (repair x) F
+@ResolutionPush.WitnessTransportAcquisition.constant_transport_iff : ∀ {V : Type} (F : PvsNP.CNF.Formula V)
+  (w : V → Bool),
+  ResolutionPush.WitnessTransportAcquisition.Transports F
+      (ResolutionPush.WitnessTransportAcquisition.constantRepair w) ↔
+    PvsNP.CNF.Sat w F
+@ResolutionPush.WitnessTransportAcquisition.transport_exists_iff_sat : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  (∃ repair, ResolutionPush.WitnessTransportAcquisition.Transports F repair) ↔ PvsNP.CNF.Satisfiable F
+@ResolutionPush.WitnessTransportAcquisition.constant_transport_exists_iff_sat : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  (∃ w,
+      ResolutionPush.WitnessTransportAcquisition.Transports F
+        (ResolutionPush.WitnessTransportAcquisition.constantRepair w)) ↔
+    PvsNP.CNF.Satisfiable F
+@ResolutionPush.WitnessTransportAcquisition.guardedSource_length : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  List.length (ResolutionPush.WitnessTransportAcquisition.guardedSource F) = List.length F
+@ResolutionPush.WitnessTransportAcquisition.guardedSource_size : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  PvsNP.CNF.size (ResolutionPush.WitnessTransportAcquisition.guardedSource F) = PvsNP.CNF.size F + List.length F
+@ResolutionPush.WitnessTransportAcquisition.guardedSource_size_le : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  PvsNP.CNF.size (ResolutionPush.WitnessTransportAcquisition.guardedSource F) ≤ 2 * PvsNP.CNF.size F
+@ResolutionPush.WitnessTransportAcquisition.constantCode_length : ∀ {n : ℕ} (w : Fin n → Bool),
+  (ResolutionPush.WitnessTransportAcquisition.constantCode w).length = n
+@ResolutionPush.WitnessTransportAcquisition.decode_constantCode : ∀ {n : ℕ} (w : Fin n → Bool),
+  ResolutionPush.WitnessTransportAcquisition.decodeCode (ResolutionPush.WitnessTransportAcquisition.constantCode w) ⋯ =
+    w
+@ResolutionPush.WitnessTransportAcquisition.decoded_constant_transport_iff : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n))
+  (word : List Bool) (hLength : word.length = n),
+  ResolutionPush.WitnessTransportAcquisition.Transports F
+      (ResolutionPush.WitnessTransportAcquisition.constantRepair
+        (ResolutionPush.WitnessTransportAcquisition.decodeCode word hLength)) ↔
+    PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.decodeCode word hLength) F
+@ResolutionPush.WitnessTransportAcquisition.sat_iff_n_bit_constant_transport : ∀ {n : ℕ}
+  (F : PvsNP.CNF.Formula (Fin n)),
+  PvsNP.CNF.Satisfiable F ↔
+    ∃ w,
+      ResolutionPush.WitnessTransportAcquisition.Transports F
+          (ResolutionPush.WitnessTransportAcquisition.constantRepair w) ∧
+        (ResolutionPush.WitnessTransportAcquisition.constantCode w).length = n
+ResolutionPush.WitnessTransportAcquisition.empty_clause_has_no_transport : ¬∃ repair,
+    ResolutionPush.WitnessTransportAcquisition.Transports [[]] repair
+ResolutionPush.WitnessTransportAcquisition.Binary.source_sat : ∀ (F : PvsNP.CNF.Formula ℕ) (branch : Bool)
+  (x : ℕ → Bool),
+  PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.Binary.extendNat branch x)
+      (ResolutionPush.WitnessTransportAcquisition.Binary.source F) ↔
+    branch = true → PvsNP.CNF.Sat x F
+ResolutionPush.WitnessTransportAcquisition.Binary.source_sat_iff_guardedSource : ∀ (F : PvsNP.CNF.Formula ℕ)
+  (branch : Bool) (x : ℕ → Bool),
+  PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.Binary.extendNat branch x)
+      (ResolutionPush.WitnessTransportAcquisition.Binary.source F) ↔
+    PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.extend branch x)
+      (ResolutionPush.WitnessTransportAcquisition.guardedSource F)
+ResolutionPush.WitnessTransportAcquisition.Binary.source_transport_exists_iff_sat : ∀ (F : PvsNP.CNF.Formula ℕ),
+  (∃ repair,
+      ∀ (x : ℕ → Bool),
+        PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.Binary.extendNat false x)
+            (ResolutionPush.WitnessTransportAcquisition.Binary.source F) →
+          PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.Binary.extendNat true (repair x))
+            (ResolutionPush.WitnessTransportAcquisition.Binary.source F)) ↔
+    PvsNP.CNF.Satisfiable F
+ResolutionPush.WitnessTransportAcquisition.Binary.shifted_literal_code_length : ∀ (l : PvsNP.CNF.Literal ℕ),
+  (PvsNP.CNFCode.encodeLiteral (PvsNP.CNF.Literal.map Nat.succ l)).length = (PvsNP.CNFCode.encodeLiteral l).length + 1
+ResolutionPush.WitnessTransportAcquisition.Binary.shifted_clause_code_length : ∀ (c : PvsNP.CNF.Clause ℕ),
+  (PvsNP.CNFCode.encodeClause (List.map (PvsNP.CNF.Literal.map Nat.succ) c)).length =
+    (PvsNP.CNFCode.encodeClause c).length + List.length c
+ResolutionPush.WitnessTransportAcquisition.Binary.source_code_length : ∀ (F : PvsNP.CNF.Formula ℕ),
+  (PvsNP.CNFCode.encode (ResolutionPush.WitnessTransportAcquisition.Binary.source F)).length =
+    (PvsNP.CNFCode.encode F).length + PvsNP.CNF.size F + 2 * List.length F
+ResolutionPush.WitnessTransportAcquisition.Binary.clause_length_le_code_length : ∀ (c : PvsNP.CNF.Clause ℕ),
+  List.length c + 1 ≤ (PvsNP.CNFCode.encodeClause c).length
+ResolutionPush.WitnessTransportAcquisition.Binary.source_size_le_code_length : ∀ (F : PvsNP.CNF.Formula ℕ),
+  PvsNP.CNF.size F + 1 ≤ (PvsNP.CNFCode.encode F).length
+ResolutionPush.WitnessTransportAcquisition.Binary.source_code_length_le : ∀ (F : PvsNP.CNF.Formula ℕ),
+  (PvsNP.CNFCode.encode (ResolutionPush.WitnessTransportAcquisition.Binary.source F)).length ≤
+    4 * (PvsNP.CNFCode.encode F).length
+@ResolutionPush.BalancedClosureGrowth.compile_exact : ∀ {A R X : Type} (acquire : A → R) (join : R → R → R)
+  (source : A → X → Prop) (denote : R → X → Prop),
+  (∀ (a : A) (x : X), denote (acquire a) x ↔ source a x) →
+    (∀ (a b : R) (x : X), denote (join a b) x ↔ denote a x ∧ denote b x) →
+      ∀ {h : ℕ} (t : ResolutionPush.BalancedClosureGrowth.Tree A h) (x : X),
+        denote (ResolutionPush.BalancedClosureGrowth.compile acquire join t) x ↔
+          ResolutionPush.BalancedClosureGrowth.relation source t x
+@ResolutionPush.BalancedClosureGrowth.readout_exact : ∀ {A R X : Type} (acquire : A → R) (join : R → R → R)
+  (source : A → X → Prop) (denote : R → X → Prop) (readout : R → Bool),
+  (∀ (a : A) (x : X), denote (acquire a) x ↔ source a x) →
+    (∀ (a b : R) (x : X), denote (join a b) x ↔ denote a x ∧ denote b x) →
+      (∀ (r : R), readout r = true ↔ ∃ x, denote r x) →
+        ∀ {h : ℕ} (t : ResolutionPush.BalancedClosureGrowth.Tree A h),
+          readout (ResolutionPush.BalancedClosureGrowth.compile acquire join t) = true ↔
+            ∃ x, ResolutionPush.BalancedClosureGrowth.relation source t x
+@ResolutionPush.BalancedClosureGrowth.nodeCount_exact : ∀ {A : Type} {h : ℕ}
+  (t : ResolutionPush.BalancedClosureGrowth.Tree A h),
+  ResolutionPush.BalancedClosureGrowth.nodeCount t + 1 = 2 ^ (h + 1)
+@ResolutionPush.BalancedClosureGrowth.compile_weight : ∀ {A R : Type} (acquire : A → R) (join : R → R → R)
+  (weight : R → ℕ) (S c : ℕ),
+  (∀ (a : A), weight (acquire a) ≤ S) →
+    (∀ (a b : R), weight (join a b) ≤ c * (weight a + weight b)) →
+      ∀ {h : ℕ} (t : ResolutionPush.BalancedClosureGrowth.Tree A h),
+        weight (ResolutionPush.BalancedClosureGrowth.compile acquire join t) ≤ S * (2 * c) ^ h
+@ResolutionPush.BalancedClosureGrowth.compile_weight_polynomial : ∀ {A R : Type} (acquire : A → R) (join : R → R → R)
+  (weight : R → ℕ) (S c d : ℕ),
+  (∀ (a : A), weight (acquire a) ≤ S) →
+    (∀ (a b : R), weight (join a b) ≤ c * (weight a + weight b)) →
+      2 * c ≤ 2 ^ d →
+        ∀ {h : ℕ} (t : ResolutionPush.BalancedClosureGrowth.Tree A h),
+          weight (ResolutionPush.BalancedClosureGrowth.compile acquire join t) ≤ S * (2 ^ h) ^ d
+@ResolutionPush.BalancedClosureGrowth.work_bound : ∀ {A R : Type} (acquire : A → R) (join : R → R → R) (weight : R → ℕ)
+  (acquireCost : A → ℕ) (joinCost : R → R → ℕ) (S c d A₀ K e : ℕ),
+  (∀ (a : A), weight (acquire a) ≤ S) →
+    (∀ (a b : R), weight (join a b) ≤ c * (weight a + weight b)) →
+      2 * c ≤ 2 ^ d →
+        (∀ (a : A), acquireCost a ≤ A₀) →
+          (∀ (a b : R), joinCost a b ≤ K * (weight a + weight b) ^ e) →
+            ∀ {h : ℕ} (t : ResolutionPush.BalancedClosureGrowth.Tree A h) (H : ℕ),
+              h ≤ H →
+                ResolutionPush.BalancedClosureGrowth.work acquire join acquireCost joinCost t ≤
+                  ResolutionPush.BalancedClosureGrowth.nodeCount t * (A₀ + K * (2 * (S * (2 ^ H) ^ d)) ^ e)
+@ResolutionPush.BalancedClosureGrowth.total_work_polynomial_bound : ∀ {A R : Type} (acquire : A → R) (join : R → R → R)
+  (weight : R → ℕ) (acquireCost : A → ℕ) (joinCost : R → R → ℕ) (readoutCost : R → ℕ) (S c d A₀ K e L f : ℕ),
+  (∀ (a : A), weight (acquire a) ≤ S) →
+    (∀ (a b : R), weight (join a b) ≤ c * (weight a + weight b)) →
+      2 * c ≤ 2 ^ d →
+        (∀ (a : A), acquireCost a ≤ A₀) →
+          (∀ (a b : R), joinCost a b ≤ K * (weight a + weight b) ^ e) →
+            (∀ (r : R), readoutCost r ≤ L * weight r ^ f) →
+              ∀ {h : ℕ} (t : ResolutionPush.BalancedClosureGrowth.Tree A h),
+                ResolutionPush.BalancedClosureGrowth.work acquire join acquireCost joinCost t +
+                    readoutCost (ResolutionPush.BalancedClosureGrowth.compile acquire join t) ≤
+                  2 * 2 ^ h * (A₀ + K * (2 * (S * (2 ^ h) ^ d)) ^ e) + L * (S * (2 ^ h) ^ d) ^ f
+ResolutionPush.BalancedClosureGrowth.productGrowth_exact : ∀ (h : ℕ),
+  ResolutionPush.BalancedClosureGrowth.productGrowth h = 2 ^ 2 ^ h
+ResolutionPush.BalancedClosureGrowth.product_merge_is_locally_quadratic : ∀ (a b : ℕ), a * b ≤ (a + b) ^ 2
+ResolutionPush.BalancedClosureGrowth.productTable_length : ∀ (left right : List (List Bool)),
+  (ResolutionPush.BalancedClosureGrowth.productTable left right).length = left.length * right.length
+ResolutionPush.BalancedClosureGrowth.fullAssignmentTable_length : ∀ (h : ℕ),
+  (ResolutionPush.BalancedClosureGrowth.fullAssignmentTable h).length = 2 ^ 2 ^ h
+@ResolutionPush.BalancedClosureGrowth.fullAssignmentTable_row_length : ∀ {h : ℕ} {row : List Bool},
+  row ∈ ResolutionPush.BalancedClosureGrowth.fullAssignmentTable h → row.length = 2 ^ h
+@Resolution.MachineQuantifiers.mem_POver_iff_exactClock : ∀ {α : Type} (L : Set (List α)),
+  L ∈ PvsNP.POver α ↔ ∃ M d, Resolution.MachineQuantifiers.ExactClock M d L
+Resolution.MachineQuantifiers.boundedProjection_mem_NP : ∀ (A : PvsNP.CheckingAlphabet)
+  (R : PvsNP.BinaryWord → List A.Certificate → Prop) (k : ℕ),
+  A.checkingLanguage R ∈ PvsNP.POver A.Symbol → Resolution.MachineQuantifiers.boundedProjection A R k ∈ PvsNP.NP
+Resolution.MachineQuantifiers.equality_iff_relation_clocks : PvsNP.P = PvsNP.NP ↔
+  ∀ (A : PvsNP.CheckingAlphabet) (R : PvsNP.BinaryWord → List A.Certificate → Prop) (k : ℕ),
+    A.checkingLanguage R ∈ PvsNP.POver A.Symbol →
+      ∃ M d,
+        ∀ (word : List Bool),
+          ∃ answer,
+            (M.run (word.length ^ d + d) (M.start word)).state = Sum.inr answer ∧
+              (answer = true ↔ ∃ certificate, certificate.length ≤ word.length ^ k ∧ R word certificate)
+Resolution.MachineQuantifiers.separation_iff_relation_obstruction : PvsNP.P ≠ PvsNP.NP ↔
+  ∃ A R k,
+    A.checkingLanguage R ∈ PvsNP.POver A.Symbol ∧
+      ∀ (M : PvsNP.Machine Bool) (d : ℕ),
+        ∃ word,
+          ¬∃ answer,
+              (M.run (word.length ^ d + d) (M.start word)).state = Sum.inr answer ∧
+                (answer = true ↔ ∃ certificate, certificate.length ≤ word.length ^ k ∧ R word certificate)
+Resolution.MachineQuantifiers.constantMachine_one : ∀ (answer : Bool) (word : PvsNP.BinaryWord),
+  ((Resolution.MachineQuantifiers.constantMachine answer).run 1
+        ((Resolution.MachineQuantifiers.constantMachine answer).start word)).state =
+    Sum.inr answer
+Resolution.MachineQuantifiers.constantMachine_polyTime : ∀ (answer : Bool),
+  (Resolution.MachineQuantifiers.constantMachine answer).PolyTime
+Resolution.MachineQuantifiers.pointwise_clocks_for_every_specification : ∀ (answer : PvsNP.BinaryWord → Bool)
+  (word : List Bool), ∃ M, M.PolyTime ∧ (M.run (word.length ^ 0 + 0) (M.start word)).state = Sum.inr (answer word)
+Resolution.MachineQuantifiers.pointwise_SAT_clocks : ∀ (word : PvsNP.BinaryWord),
+  ∃ M d, Joint.Exec.BinaryBridge.AtClock M d word
+@ResolutionPush.BalancedCNFComposition.tabulate_exact : ∀ {A X : Type} (source : A → X → Prop) (h : ℕ) (lookup : ℕ → A)
+  (start : ℕ) (x : X),
+  ResolutionPush.BalancedClosureGrowth.relation source (ResolutionPush.BalancedCNFComposition.tabulate h lookup start)
+      x ↔
+    ∀ (i : ℕ), start ≤ i → i < start + 2 ^ h → source (lookup i) x
+ResolutionPush.BalancedCNFComposition.sourceHeight_covers : ∀ (m : ℕ),
+  m ≤ 2 ^ ResolutionPush.BalancedCNFComposition.sourceHeight m
+ResolutionPush.BalancedCNFComposition.sourceHeight_leaves_le : ∀ (m : ℕ),
+  2 ^ ResolutionPush.BalancedCNFComposition.sourceHeight m ≤ 2 * (m + 1)
+@ResolutionPush.BalancedCNFComposition.sourceTree_exact : ∀ {V : Type} (F : PvsNP.CNF.Formula V) (x : V → Bool),
+  ResolutionPush.BalancedClosureGrowth.relation (ResolutionPush.BalancedCNFComposition.clauseMeaning F)
+      (ResolutionPush.BalancedCNFComposition.sourceTree F) x ↔
+    PvsNP.CNF.Sat x F
+@ResolutionPush.BalancedCNFComposition.sourceTree_nodes_le : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  ResolutionPush.BalancedClosureGrowth.nodeCount (ResolutionPush.BalancedCNFComposition.sourceTree F) ≤
+    4 * (List.length F + 1)
+@ResolutionPush.BalancedCNFComposition.every_cnf_readout_exact : ∀ {R V : Type} (F : PvsNP.CNF.Formula V)
+  (acquire : Option (Fin (List.length F)) → R) (join : R → R → R) (denote : R → (V → Bool) → Prop) (readout : R → Bool),
+  (∀ (a : Option (Fin (List.length F))) (x : V → Bool),
+      denote (acquire a) x ↔ ResolutionPush.BalancedCNFComposition.clauseMeaning F a x) →
+    (∀ (a b : R) (x : V → Bool), denote (join a b) x ↔ denote a x ∧ denote b x) →
+      (∀ (r : R), readout r = true ↔ ∃ x, denote r x) →
+        (readout
+              (ResolutionPush.BalancedClosureGrowth.compile acquire join
+                (ResolutionPush.BalancedCNFComposition.sourceTree F)) =
+            true ↔
+          PvsNP.CNF.Satisfiable F)
+@ResolutionPush.BalancedCNFComposition.every_cnf_charged_work_bound : ∀ {R V : Type} (F : PvsNP.CNF.Formula V)
+  (acquire : Option (Fin (List.length F)) → R) (join : R → R → R) (weight : R → ℕ)
+  (acquireCost : Option (Fin (List.length F)) → ℕ) (joinCost : R → R → ℕ) (readoutCost : R → ℕ) (S c d A₀ K e L f : ℕ),
+  (∀ (a : Option (Fin (List.length F))), weight (acquire a) ≤ S) →
+    (∀ (a b : R), weight (join a b) ≤ c * (weight a + weight b)) →
+      2 * c ≤ 2 ^ d →
+        (∀ (a : Option (Fin (List.length F))), acquireCost a ≤ A₀) →
+          (∀ (a b : R), joinCost a b ≤ K * (weight a + weight b) ^ e) →
+            (∀ (r : R), readoutCost r ≤ L * weight r ^ f) →
+              ResolutionPush.BalancedClosureGrowth.work acquire join acquireCost joinCost
+                    (ResolutionPush.BalancedCNFComposition.sourceTree F) +
+                  readoutCost
+                    (ResolutionPush.BalancedClosureGrowth.compile acquire join
+                      (ResolutionPush.BalancedCNFComposition.sourceTree F)) ≤
+                4 * (List.length F + 1) * (A₀ + K * (2 * (S * (2 * (List.length F + 1)) ^ d)) ^ e) +
+                  L * (S * (2 * (List.length F + 1)) ^ d) ^ f

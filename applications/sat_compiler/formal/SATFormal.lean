@@ -1,3 +1,9 @@
+import Mathlib.Data.Finset.SymmDiff
+import Mathlib.Tactic
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Algebra.BigOperators.Ring.List
+import Mathlib.Data.List.Sublists
 import PvsNP.SAT.BinaryEncoding
 import Init.Data.List.OfFn
 import Init.Data.Nat.Lemmas
@@ -43378,4 +43384,3241 @@ theorem every_cnf_charged_work_bound (F : Formula V)
       hReadoutCost (sourceTree F)) (Nat.add_le_add hMain hReadCharge)
 
 end ResolutionPush.BalancedCNFComposition
+end
+
+
+/- forcing_push/lean/MatchingFanout.lean -/
+section
+/-!
+Exact obstruction to directly implementing Boolean fanout by ordinary finite matching
+gadgets.  `Matchable E S` means that the finite set `S` can be partitioned into
+disjoint pairs related by the undirected edge relation `E`.
+
+No exchange axiom is assumed: nested boundary exchange is derived from the
+edge-pairing constructors.  This is an existence theorem, not a counting theorem.
+-/
+
+namespace MatchingFanout
+
+open scoped symmDiff
+
+universe u
+
+variable {V : Type u} [DecidableEq V]
+
+inductive Matchable (E : V → V → Prop) : Finset V → Prop
+  | empty : Matchable E ∅
+  | pair {a b : V} {S : Finset V} :
+      a ≠ b → a ∉ S → b ∉ S → E a b → Matchable E S →
+      Matchable E (insert a (insert b S))
+
+variable {E : V → V → Prop}
+
+private theorem toggle_pair_present {S : Finset V} {a b : V}
+    (ha : a ∈ S) (hb : b ∈ S) : S ∆ {a, b} = (S.erase a).erase b := by
+  ext z
+  by_cases hza : z = a
+  · subst z; simp [Finset.mem_symmDiff, ha]
+  by_cases hzb : z = b
+  · subst z; simp [Finset.mem_symmDiff, hb]
+  simp [Finset.mem_symmDiff, hza, hzb]
+
+private theorem toggle_pair_absent {S : Finset V} {a b : V}
+    (ha : a ∉ S) (hb : b ∉ S) : S ∆ {a, b} = insert a (insert b S) := by
+  ext z
+  by_cases hza : z = a
+  · subst z; simp [Finset.mem_symmDiff, ha]
+  by_cases hzb : z = b
+  · subst z; simp [Finset.mem_symmDiff, hb]
+  simp [Finset.mem_symmDiff, hza, hzb]
+
+theorem Matchable.partner (symm : ∀ {a b}, E a b → E b a)
+    {S : Finset V} (h : Matchable E S) {a : V} (ha : a ∈ S) :
+    ∃ b ∈ S, a ≠ b ∧ E a b ∧ Matchable E ((S.erase a).erase b) := by
+  induction h with
+  | empty => simp at ha
+  | @pair x y S hxy hx hy hE hS ih =>
+      by_cases hax : a = x
+      · subst a
+        refine ⟨y, by simp, hxy, hE, ?_⟩
+        simpa [Finset.erase_insert, hxy, hx, hy] using hS
+      by_cases hay : a = y
+      · subst a
+        refine ⟨x, by simp, Ne.symm hxy, symm hE, ?_⟩
+        simpa [Finset.erase_insert, Finset.erase_insert_of_ne, hxy, Ne.symm hxy, hx, hy] using hS
+      have haS : a ∈ S := by simpa [hax, hay] using ha
+      obtain ⟨b, hbS, hab, habE, hrest⟩ := ih haS
+      have hbx : b ≠ x := by aesop
+      have hby : b ≠ y := by aesop
+      refine ⟨b, by simp [hbS], hab, habE, ?_⟩
+      have hpair : Matchable E (insert x (insert y ((S.erase a).erase b))) :=
+        Matchable.pair hxy (by simp [hx]) (by simp [hy]) hE hrest
+      simpa [Finset.erase_insert, Finset.erase_insert_of_ne, hax, hay, hbx, hby,
+        Ne.symm hax, Ne.symm hay, Ne.symm hbx, Ne.symm hby] using hpair
+
+/-! This is the nested case of symmetric exchange for matching boundary states.
+The proof recursively follows the alternating path from the specified boundary
+vertex, removing two vertices at each step. -/
+
+set_option maxHeartbeats 1000000 in
+theorem Matchable.nested_boundary_exchange (symm : ∀ {a b}, E a b → E b a)
+    {S T : Finset V} (hT : T ⊆ S) (hA : Matchable E S)
+    (hB : Matchable E (S \ T)) {a : V} (ha : a ∈ T) :
+    ∃ b ∈ T, a ≠ b ∧ Matchable E ((S.erase a).erase b) := by
+  induction S using Finset.strongInductionOn generalizing T a with
+  | _ S ih =>
+      obtain ⟨u, huS, hau, hauE, hA'⟩ := hA.partner symm (hT ha)
+      by_cases huT : u ∈ T
+      · exact ⟨u, huT, hau, hA'⟩
+      have huB : u ∈ S \ T := by simp [huS, huT]
+      obtain ⟨v, hvB, huv, huvE, hB'⟩ := hB.partner symm huB
+      have hvS : v ∈ S := (Finset.mem_sdiff.mp hvB).1
+      have hvT : v ∉ T := (Finset.mem_sdiff.mp hvB).2
+      have hva : v ≠ a := by aesop
+      let S' := (S.erase a).erase u
+      let T' := insert v (T.erase a)
+      have hsmall : S' ⊂ S := by
+        constructor
+        · exact (Finset.erase_subset _ _).trans (Finset.erase_subset _ _)
+        · intro h
+          have := h (hT ha)
+          simp [S'] at this
+      have hT' : T' ⊆ S' := by
+        intro z hz
+        simp only [T', Finset.mem_insert, Finset.mem_erase] at hz
+        simp only [S', Finset.mem_erase]
+        rcases hz with rfl | ⟨hza, hzT⟩
+        · exact ⟨Ne.symm huv, hva, hvS⟩
+        · exact ⟨by aesop, hza, hT hzT⟩
+      have hremaining : S' \ T' = ((S \ T).erase u).erase v := by
+        ext z
+        simp only [S', T', Finset.mem_sdiff, Finset.mem_insert, Finset.mem_erase]
+        aesop
+      have hB'' : Matchable E (S' \ T') := by rw [hremaining]; exact hB'
+      obtain ⟨b, hbT', hvb, hC⟩ := ih S' hsmall hT' hA' hB'' (a := v) (by simp [T'])
+      have hbT : b ∈ T := by
+        simp only [T', Finset.mem_insert, Finset.mem_erase] at hbT'
+        aesop
+      have hab : a ≠ b := by
+        simp only [T', Finset.mem_insert, Finset.mem_erase] at hbT'
+        aesop
+      have hub : u ≠ b := by aesop
+      have hput : Matchable E (insert u (insert v ((S'.erase v).erase b))) :=
+        Matchable.pair huv (by simp [S']) (by simp) huvE hC
+      refine ⟨b, hbT, hab, ?_⟩
+      have hfinish : insert u (insert v ((S'.erase v).erase b)) = (S.erase a).erase b := by
+        ext z
+        by_cases hzu : z = u
+        · subst z
+          simp [S', huS, Ne.symm hau, hub]
+        by_cases hzv : z = v
+        · subst z
+          simp [S', hvS, hva, hvb]
+        simp [S', hzu, hzv]
+      rw [hfinish] at hput
+      exact hput
+
+/-- Any even-or-odd boundary of more than two ports with feasible empty and full
+deletion also has a feasible strict intermediate deletion of exactly two ports. -/
+theorem Matchable.two_port_deletion (symm : ∀ {a b}, E a b → E b a)
+    {S T : Finset V} (hT : T ⊆ S) (hA : Matchable E S)
+    (hB : Matchable E (S \ T)) (hcard : 2 < T.card) :
+    ∃ D ⊆ T, D.card = 2 ∧ Matchable E (S \ D) := by
+  have hnonempty : T.Nonempty := Finset.card_pos.mp (by omega)
+  obtain ⟨a, ha⟩ := hnonempty
+  obtain ⟨b, hb, hab, hm⟩ := hA.nested_boundary_exchange symm hT hB ha
+  refine ⟨{a, b}, ?_, by simp [hab], ?_⟩
+  · intro z hz
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    rcases hz with rfl | rfl <;> assumption
+  have heq : S \ {a, b} = (S.erase a).erase b := by
+    ext z
+    simp only [Finset.mem_sdiff, Finset.mem_insert, Finset.mem_singleton,
+      Finset.mem_erase]
+    tauto
+  rwa [heq]
+
+/-- Exact Boolean equality means that precisely the empty and full terminal
+deletions are feasible.  Every internal vertex remains required. -/
+def EqualityBoundary (E : V → V → Prop) (S T : Finset V) : Prop :=
+  ∀ D ⊆ T, Matchable E (S \ D) ↔ D = ∅ ∨ D = T
+
+theorem no_equality_boundary_of_two_lt_card
+    (symm : ∀ {a b}, E a b → E b a) {S T : Finset V}
+    (hT : T ⊆ S) (hcard : 2 < T.card) : ¬ EqualityBoundary E S T := by
+  intro h
+  have hA : Matchable E S := by
+    simpa using (h ∅ (by simp)).mpr (Or.inl rfl)
+  have hB : Matchable E (S \ T) := (h T (by rfl)).mpr (Or.inr rfl)
+  obtain ⟨D, hD, hDcard, hM⟩ := hA.two_port_deletion symm hT hB hcard
+  rcases (h D hD).mp hM with hempty | hfull
+  · subst D
+    simp at hDcard
+  · subst D
+    omega
+
+/-- Four-port equality is parity-consistent but still cannot be represented by
+an ordinary matching-existence gadget, regardless of its number of vertices. -/
+theorem no_four_port_equality_boundary
+    (symm : ∀ {a b}, E a b → E b a) {S T : Finset V}
+    (hT : T ⊆ S) (hcard : T.card = 4) : ¬ EqualityBoundary E S T :=
+  no_equality_boundary_of_two_lt_card symm hT (by omega)
+
+/-! Full symmetric exchange.  The stronger conclusion updates both matchings.
+Each recursive step removes two vertices from the first matching support. -/
+
+set_option maxHeartbeats 2000000 in
+private theorem Matchable.symmetric_exchange_left
+    (symm : ∀ {a b}, E a b → E b a)
+    {A B : Finset V} (hA : Matchable E A) (hB : Matchable E B)
+    {a : V} (haA : a ∈ A) (haB : a ∉ B) :
+    ∃ b ∈ A ∆ B, a ≠ b ∧ Matchable E (A ∆ {a, b}) ∧
+      Matchable E (B ∆ {a, b}) := by
+  induction A using Finset.strongInductionOn generalizing B a with
+  | _ A ih =>
+      obtain ⟨u, huA, hau, hauE, hA'⟩ := hA.partner symm haA
+      by_cases huB : u ∈ B
+      · obtain ⟨v, hvB, huv, huvE, hB'⟩ := hB.partner symm huB
+        have hva : v ≠ a := by aesop
+        by_cases hvA : v ∈ A
+        · let A' := (A.erase a).erase u
+          let B' := (B.erase u).erase v
+          have hsmall : A' ⊂ A := by
+            constructor
+            · exact (Finset.erase_subset _ _).trans (Finset.erase_subset _ _)
+            · intro h
+              have := h haA
+              simp [A'] at this
+          have hvA' : v ∈ A' := by simp [A', hva, Ne.symm huv, hvA]
+          have hvB' : v ∉ B' := by simp [B']
+          obtain ⟨b, hb, hvb, hC, hD⟩ := ih A' hsmall hA' hB' hvA' hvB'
+          have hba : b ≠ a := by
+            intro h
+            subst b
+            simp [A', Finset.mem_symmDiff, haB] at hb
+          have hbu : b ≠ u := by
+            intro h
+            subst b
+            simp [A', Finset.mem_symmDiff] at hb
+          have hbOld : b ∈ A ∆ B := by
+            simpa [A', B', Finset.mem_symmDiff, hba, hbu, Ne.symm hvb] using hb
+          have huC : u ∉ A' ∆ {v, b} := by
+            simp [A', Finset.mem_symmDiff, huv, Ne.symm hbu]
+          have hvC : v ∉ A' ∆ {v, b} := by
+            simp [Finset.mem_symmDiff, hvA']
+          have haD : a ∉ B' ∆ {v, b} := by
+            simp [B', Finset.mem_symmDiff, haB, Ne.symm hva, Ne.symm hba]
+          have huD : u ∉ B' ∆ {v, b} := by
+            simp [B', Finset.mem_symmDiff, huv, Ne.symm hbu]
+          have hCput : Matchable E (insert u (insert v (A' ∆ {v, b}))) :=
+            Matchable.pair huv huC hvC huvE hC
+          have hDput : Matchable E (insert a (insert u (B' ∆ {v, b}))) :=
+            Matchable.pair hau haD huD hauE hD
+          have hCeq : insert u (insert v (A' ∆ {v, b})) = A ∆ {a, b} := by
+            ext z
+            by_cases hza : z = a
+            · subst z
+              simp [A', Finset.mem_symmDiff, haA, hau, Ne.symm hva, Ne.symm hba]
+            by_cases hzu : z = u
+            · subst z
+              simp [A', Finset.mem_symmDiff, huA, Ne.symm hau, Ne.symm hbu]
+            by_cases hzv : z = v
+            · subst z
+              simp [A', Finset.mem_symmDiff, hvA, hva, hvb]
+            simp [A', Finset.mem_symmDiff, hza, hzu, hzv]
+          have hDeq : insert a (insert u (B' ∆ {v, b})) = B ∆ {a, b} := by
+            ext z
+            by_cases hza : z = a
+            · subst z
+              simp [B', Finset.mem_symmDiff, haB]
+            by_cases hzu : z = u
+            · subst z
+              simp [B', Finset.mem_symmDiff, huB, Ne.symm hau, Ne.symm hbu]
+            by_cases hzv : z = v
+            · subst z
+              simp [B', Finset.mem_symmDiff, hvB, hva, Ne.symm huv, hvb]
+            simp [B', Finset.mem_symmDiff, hza, hzu, hzv]
+          rw [hCeq] at hCput
+          rw [hDeq] at hDput
+          exact ⟨b, hbOld, Ne.symm hba, hCput, hDput⟩
+        · have huA' : u ∉ (A.erase a).erase u := by simp
+          have hvA' : v ∉ (A.erase a).erase u := by simp [hvA]
+          have haB' : a ∉ (B.erase u).erase v := by simp [haB]
+          have huB' : u ∉ (B.erase u).erase v := by simp
+          have hC : Matchable E (insert u (insert v ((A.erase a).erase u))) :=
+            Matchable.pair huv huA' hvA' huvE hA'
+          have hD : Matchable E (insert a (insert u ((B.erase u).erase v))) :=
+            Matchable.pair hau haB' huB' hauE hB'
+          have hCeq : insert u (insert v ((A.erase a).erase u)) = A ∆ {a, v} := by
+            ext z
+            by_cases hza : z = a
+            · subst z
+              simp [Finset.mem_symmDiff, haA, hau, Ne.symm hva]
+            by_cases hzu : z = u
+            · subst z
+              simp [Finset.mem_symmDiff, huA, Ne.symm hau, huv]
+            by_cases hzv : z = v
+            · subst z
+              simp [Finset.mem_symmDiff, hvA]
+            simp [Finset.mem_symmDiff, hza, hzu, hzv]
+          have hDeq : insert a (insert u ((B.erase u).erase v)) = B ∆ {a, v} := by
+            ext z
+            by_cases hza : z = a
+            · subst z
+              simp [Finset.mem_symmDiff, haB]
+            by_cases hzu : z = u
+            · subst z
+              simp [Finset.mem_symmDiff, huB, Ne.symm hau, huv]
+            by_cases hzv : z = v
+            · subst z
+              simp [Finset.mem_symmDiff, hvB, hva, Ne.symm huv]
+            simp [Finset.mem_symmDiff, hza, hzu, hzv]
+          rw [hCeq] at hC
+          rw [hDeq] at hD
+          exact ⟨v, Finset.mem_symmDiff.mpr (Or.inr ⟨hvB, hvA⟩),
+            Ne.symm hva, hC, hD⟩
+      · refine ⟨u, Finset.mem_symmDiff.mpr (Or.inl ⟨huA, huB⟩), hau, ?_, ?_⟩
+        · rwa [toggle_pair_present haA huA]
+        · rw [toggle_pair_absent haB huB]
+          exact Matchable.pair hau haB huB hauE hB
+
+/-- Feasible supports of ordinary finite graph matchings satisfy simultaneous
+symmetric exchange.  Both witnesses are constructed by alternating-path flips. -/
+theorem Matchable.symmetric_exchange
+    (symm : ∀ {a b}, E a b → E b a)
+    {A B : Finset V} (hA : Matchable E A) (hB : Matchable E B)
+    {a : V} (ha : a ∈ A ∆ B) :
+    ∃ b ∈ A ∆ B, a ≠ b ∧ Matchable E (A ∆ {a, b}) ∧
+      Matchable E (B ∆ {a, b}) := by
+  rcases Finset.mem_symmDiff.mp ha with ⟨haA, haB⟩ | ⟨haB, haA⟩
+  · exact hA.symmetric_exchange_left symm hB haA haB
+  · obtain ⟨b, hb, hab, hB', hA'⟩ := hB.symmetric_exchange_left symm hA haB haA
+    exact ⟨b, by simpa [symmDiff_comm] using hb, hab, hA', hB'⟩
+
+private theorem complement_difference {S D₁ D₂ : Finset V}
+    (h₁ : D₁ ⊆ S) (h₂ : D₂ ⊆ S) :
+    (S \ D₁) ∆ (S \ D₂) = D₁ ∆ D₂ := by
+  ext z
+  by_cases hz : z ∈ S
+  · simp only [Finset.mem_symmDiff, Finset.mem_sdiff, hz, true_and]
+    tauto
+  · have hz₁ : z ∉ D₁ := fun h ↦ hz (h₁ h)
+    have hz₂ : z ∉ D₂ := fun h ↦ hz (h₂ h)
+    simp [Finset.mem_symmDiff, hz, hz₁, hz₂]
+
+private theorem complement_toggle {S D P : Finset V} (hP : P ⊆ S) :
+    (S \ D) ∆ P = S \ (D ∆ P) := by
+  ext z
+  by_cases hz : z ∈ S
+  · simp only [Finset.mem_symmDiff, Finset.mem_sdiff, hz, true_and]
+    tauto
+  · have hzP : z ∉ P := fun h ↦ hz (hP h)
+    simp [Finset.mem_symmDiff, hz, hzP]
+
+/-- Direct boundary-deletion semantics obey symmetric exchange for every pair
+of feasible boundary states, even if neither is a subset of the other. -/
+theorem boundary_symmetric_exchange
+    (symm : ∀ {a b}, E a b → E b a)
+    {S D₁ D₂ : Finset V} (h₁ : D₁ ⊆ S) (h₂ : D₂ ⊆ S)
+    (hM₁ : Matchable E (S \ D₁)) (hM₂ : Matchable E (S \ D₂))
+    {a : V} (ha : a ∈ D₁ ∆ D₂) :
+    ∃ b ∈ D₁ ∆ D₂, a ≠ b ∧
+      Matchable E (S \ (D₁ ∆ {a, b})) ∧
+      Matchable E (S \ (D₂ ∆ {a, b})) := by
+  have hdiff := complement_difference h₁ h₂
+  have ha' : a ∈ (S \ D₁) ∆ (S \ D₂) := by rwa [hdiff]
+  obtain ⟨b, hb, hab, hN₁, hN₂⟩ := hM₁.symmetric_exchange symm hM₂ ha'
+  have hb' : b ∈ D₁ ∆ D₂ := by rwa [hdiff] at hb
+  have hsub : D₁ ∆ D₂ ⊆ S := (Finset.symmDiff_subset_union).trans (Finset.union_subset h₁ h₂)
+  have hpair : ({a, b} : Finset V) ⊆ S := by
+    intro z hz
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    rcases hz with rfl | rfl
+    · exact hsub ha
+    · exact hsub hb'
+  rw [complement_toggle hpair] at hN₁ hN₂
+  exact ⟨b, hb', hab, hN₁, hN₂⟩
+
+/-- Equality after independently complementing any subset `P` of the boundary
+bits has exactly the two antipodal states `P` and `T \ P`. -/
+def AntipodalBoundary (E : V → V → Prop) (S T P : Finset V) : Prop :=
+  ∀ D ⊆ T, Matchable E (S \ D) ↔ D = P ∨ D = T \ P
+
+theorem no_antipodal_boundary_of_two_lt_card
+    (symm : ∀ {a b}, E a b → E b a) {S T P : Finset V}
+    (hT : T ⊆ S) (hP : P ⊆ T) (hcard : 2 < T.card) :
+    ¬ AntipodalBoundary E S T P := by
+  intro h
+  have hP' : P ⊆ S := hP.trans hT
+  have hC : T \ P ⊆ T := Finset.sdiff_subset
+  have hM₁ : Matchable E (S \ P) := (h P hP).mpr (Or.inl rfl)
+  have hM₂ : Matchable E (S \ (T \ P)) := (h (T \ P) hC).mpr (Or.inr rfl)
+  have hdiff : P ∆ (T \ P) = T := by
+    ext z
+    by_cases hzP : z ∈ P
+    · simp [hzP, hP hzP]
+    · simp [hzP]
+  obtain ⟨a, ha⟩ := Finset.card_pos.mp (show 0 < T.card by omega)
+  obtain ⟨b, hb, hab, hN, _⟩ := boundary_symmetric_exchange symm hP'
+    (hC.trans hT) hM₁ hM₂ (a := a) (by rwa [hdiff])
+  have hbT : b ∈ T := by rwa [hdiff] at hb
+  have hpair : ({a, b} : Finset V) ⊆ T := by
+    intro z hz
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    rcases hz with rfl | rfl <;> assumption
+  have hnew : P ∆ {a, b} ⊆ T :=
+    Finset.symmDiff_subset_union.trans (Finset.union_subset hP hpair)
+  rcases (h (P ∆ {a, b}) hnew).mp hN with heq | heq
+  · have hmem := Finset.ext_iff.mp heq a
+    simp only [Finset.mem_symmDiff, Finset.mem_insert, true_or, not_true_eq_false,
+      and_false, true_and, false_or] at hmem
+    tauto
+  · have hnotsubset : ¬ T ⊆ ({a, b} : Finset V) := by
+      intro hsub
+      have hle := Finset.card_le_card hsub
+      have hpaircard : ({a, b} : Finset V).card = 2 := by simp [hab]
+      omega
+    obtain ⟨c, hcT, hcPair⟩ := Finset.not_subset.mp hnotsubset
+    have hmem := Finset.ext_iff.mp heq c
+    simp only [Finset.mem_symmDiff, hcPair, not_false_eq_true, and_true,
+      false_and, or_false, Finset.mem_sdiff, hcT, true_and] at hmem
+    tauto
+
+end MatchingFanout
+end
+
+
+/- forcing_push/lean/PinnedBasisObstruction.lean -/
+section
+/-!
+# Unary pins constrain a common matching basis
+
+This file proves algebraic statements, not an unrestricted lower bound.
+`pinParity` is the necessary unary parity condition for a perfect-matching
+signature.  The same matrix is used on all four ports of equality.  Equality
+uses the dual matrix; `dual_contraction` records the gluing law explicitly.
+
+Connecting the nonzero support below to an unweighted matching graph requires
+support faithfulness.  In particular, that connection is not automatic for
+signed weighted gadgets: different matchings can cancel.
+-/
+
+namespace PinnedBasisObstruction
+
+variable {K : Type*} [Field K]
+
+def det2 (a b c d : K) : K := a * d - b * c
+
+/-- A unary signature has support in one parity class. -/
+def pinParity (x y : K) : Prop := x = 0 ∨ y = 0
+
+/-- Both columns of an invertible 2 by 2 matrix can be parity-pure only when
+the matrix is diagonal or antidiagonal.  All displayed nonzero entries are
+proved nonzero, rather than silently inferred from the word "basis". -/
+theorem pins_force_monomial (a b c d : K)
+    (hinv : det2 a b c d ≠ 0)
+    (hp0 : pinParity a c) (hp1 : pinParity b d) :
+    (b = 0 ∧ c = 0 ∧ a ≠ 0 ∧ d ≠ 0) ∨
+    (a = 0 ∧ d = 0 ∧ b ≠ 0 ∧ c ≠ 0) := by
+  rcases hp0 with ha | hc
+  · rcases hp1 with hb | hd
+    · exact False.elim (hinv (by simp [det2, ha, hb]))
+    · right
+      refine ⟨ha, hd, ?_, ?_⟩
+      · intro hb
+        exact hinv (by simp [det2, ha, hb])
+      · intro hc
+        exact hinv (by simp [det2, ha, hc])
+  · rcases hp1 with hb | hd
+    · left
+      refine ⟨hb, hc, ?_, ?_⟩
+      · intro ha
+        exact hinv (by simp [det2, ha, hb])
+      · intro hd
+        exact hinv (by simp [det2, hb, hd])
+    · exact False.elim (hinv (by simp [det2, hc, hd]))
+
+/-- If B = [[a,b],[c,d]], the dual, up to nonzero scalar, is
+C = adj(B)^T = [[d,-c],[-b,a]].  Applying C and B on the two sides of an
+edge multiplies its contraction by det(B).  Applying B to both sides would
+not in general preserve the contraction. -/
+theorem dual_contraction (a b c d x₀ x₁ y₀ y₁ : K) :
+    (d * x₀ - c * x₁) * (a * y₀ + b * y₁) +
+      (-b * x₀ + a * x₁) * (c * y₀ + d * y₁) =
+    det2 a b c d * (x₀ * y₀ + x₁ * y₁) := by
+  unfold det2
+  ring
+
+/-- The transformed EQ4 tensor at an output of Hamming weight k, using the
+same dual matrix C on every port.  EQ4 has precisely its all-zero and
+all-one input entries equal to one.  Only k in {0,1,2,3,4} is used below. -/
+def dualEq4 (a b c d : K) (k : Nat) : K :=
+  d ^ (4 - k) * (-b) ^ k + (-c) ^ (4 - k) * a ^ k
+
+/-- Preserving both unary pins under one invertible common basis leaves the
+dual transformed EQ4 with exactly its original two support points.  This
+is stronger than parity: its weight-two entries also vanish. -/
+theorem pins_preserve_dual_eq4_support (a b c d : K)
+    (hinv : det2 a b c d ≠ 0)
+    (hp0 : pinParity a c) (hp1 : pinParity b d) :
+    dualEq4 a b c d 0 ≠ 0 ∧
+    dualEq4 a b c d 1 = 0 ∧
+    dualEq4 a b c d 2 = 0 ∧
+    dualEq4 a b c d 3 = 0 ∧
+    dualEq4 a b c d 4 ≠ 0 := by
+  rcases pins_force_monomial a b c d hinv hp0 hp1 with
+    ⟨hb, hc, ha, hd⟩ | ⟨ha, hd, hb, hc⟩
+  · simp [dualEq4, hb, hc, ha, hd]
+  · simp [dualEq4, ha, hd, hb, hc]
+
+/-- Hadamard is invertible over the rationals. -/
+theorem hadamard_invertible : det2 (1 : ℚ) 1 1 (-1) ≠ 0 := by
+  norm_num [det2]
+
+/-- Hadamard really does escape the two-point EQ4 support: its dual transform
+has nonzero values at every even weight, including weight two. -/
+theorem hadamard_eq4_is_even :
+    dualEq4 (1 : ℚ) 1 1 (-1) 0 = 2 ∧
+    dualEq4 (1 : ℚ) 1 1 (-1) 1 = 0 ∧
+    dualEq4 (1 : ℚ) 1 1 (-1) 2 = 2 ∧
+    dualEq4 (1 : ℚ) 1 1 (-1) 3 = 0 ∧
+    dualEq4 (1 : ℚ) 1 1 (-1) 4 = 2 := by
+  norm_num [dualEq4]
+
+/-- The same Hadamard basis sends both pins to mixed-parity unary vectors.
+Thus the support escape does not preserve the unary matching requirement. -/
+theorem hadamard_pins_have_mixed_parity :
+    ¬ pinParity (1 : ℚ) 1 ∧ ¬ pinParity (1 : ℚ) (-1) := by
+  norm_num [pinParity]
+
+end PinnedBasisObstruction
+end
+
+
+/- forcing_push/lean/SignedMatchingEscape.lean -/
+section
+/-!
+# A six-vertex signed matching sum defeats support exchange
+
+This is an exact finite example.  It is not a fast algorithm for arbitrary
+weighted matching sums.  The four boundary vertices are 0,1,2,3 and the two
+internal vertices are 4,5.  Every distinct pair is an edge.  Boundary-boundary
+edges have weight -2; every other edge has weight 1.
+
+The ordinary graph has perfect matchings after every even boundary deletion.
+Its signed matching sum nevertheless vanishes after every two-point deletion.
+Thus ordinary feasibility and nonzero signed partition sum are different
+semantics, even on this constant-size graph.
+-/
+
+namespace SignedMatchingEscape
+
+/-- Enumerate weighted pairings by pairing the first vertex with each
+remaining vertex in turn.  On a list of distinct vertices, every perfect
+matching contributes once. -/
+def partition (weight : Nat → Nat → ℚ) (vertices : List Nat) : ℚ :=
+  match vertices with
+  | [] => 1
+  | a :: rest =>
+      (rest.map fun b => weight a b * partition weight (rest.erase b)).sum
+termination_by vertices.length
+decreasing_by exact Nat.lt_succ_of_le List.length_erase_le
+
+def weight (a b : Nat) : ℚ :=
+  if a = b then 0 else if a < 4 ∧ b < 4 then -2 else 1
+
+theorem weight_symmetric (a b : Nat) : weight a b = weight b a := by
+  simp [weight, eq_comm, and_comm]
+
+/-- True means that this boundary vertex is deleted. -/
+def remaining (d₀ d₁ d₂ d₃ : Bool) : List Nat :=
+  (if d₀ then [] else [0]) ++
+  (if d₁ then [] else [1]) ++
+  (if d₂ then [] else [2]) ++
+  (if d₃ then [] else [3]) ++ [4, 5]
+
+def signature (d₀ d₁ d₂ d₃ : Bool) : ℚ :=
+  partition weight (remaining d₀ d₁ d₂ d₃)
+
+theorem remaining_nodup (d₀ d₁ d₂ d₃ : Bool) :
+    (remaining d₀ d₁ d₂ d₃).Nodup := by
+  cases d₀ <;> cases d₁ <;> cases d₂ <;> cases d₃ <;> decide
+
+/-- Kernel-checked evaluation of every one of the sixteen boundary values.
+With no deletion, the sum is 3*(-2)^2 + 12*(-2) = -12.  With two deletions,
+it is -2 + 1 + 1 = 0.  With four deletions, it is 1. -/
+theorem signature_table (d₀ d₁ d₂ d₃ : Bool) :
+    signature d₀ d₁ d₂ d₃ =
+      if d₀ && d₁ && d₂ && d₃ then 1
+      else if !d₀ && !d₁ && !d₂ && !d₃ then -12 else 0 := by
+  cases d₀ <;> cases d₁ <;> cases d₂ <;> cases d₃ <;>
+    norm_num [signature, remaining, partition, weight, List.erase]
+
+/-- The nonzero signed support is exactly EQ4.  This is not the ordinary
+matching-feasibility support of the underlying complete graph. -/
+theorem signed_support_is_eq4 (d₀ d₁ d₂ d₃ : Bool) :
+    signature d₀ d₁ d₂ d₃ ≠ 0 ↔
+      (d₀ = false ∧ d₁ = false ∧ d₂ = false ∧ d₃ = false) ∨
+      (d₀ = true ∧ d₁ = true ∧ d₂ = true ∧ d₃ = true) := by
+  rw [signature_table]
+  cases d₀ <;> cases d₁ <;> cases d₂ <;> cases d₃ <;> norm_num
+
+/-- One explicit cancellation boundary still contains the actual nonzero
+matching {(2,3),(4,5)}.  The other two matchings cancel its weight. -/
+theorem cancellation_despite_nonzero_matching :
+    signature true true false false = 0 ∧ weight 2 3 * weight 4 5 ≠ 0 := by
+  norm_num [signature_table, weight]
+
+/-- Scale each edge incident with boundary vertex zero.  Every matching
+containing that vertex uses exactly one such edge.  This changes -12 to 1
+at the empty deletion and preserves every zero boundary value. -/
+def normalizedWeight (a b : Nat) : ℚ :=
+  weight a b * (if a = 0 ∨ b = 0 then -1 / 12 else 1)
+
+theorem normalizedWeight_symmetric (a b : Nat) :
+    normalizedWeight a b = normalizedWeight b a := by
+  simp [normalizedWeight, weight_symmetric a b, or_comm]
+
+def normalizedSignature (d₀ d₁ d₂ d₃ : Bool) : ℚ :=
+  partition normalizedWeight (remaining d₀ d₁ d₂ d₃)
+
+/-- A six-vertex rational signed graph realizes EQ4 exactly as a weighted
+perfect-matching sum, not merely up to its support.  This is an explicit
+escape from unweighted exchange, not a polynomial evaluator for general
+signed matching sums. -/
+theorem normalized_signature_is_eq4 (d₀ d₁ d₂ d₃ : Bool) :
+    normalizedSignature d₀ d₁ d₂ d₃ =
+      if (d₀ == d₁) && (d₁ == d₂) && (d₂ == d₃) then 1 else 0 := by
+  cases d₀ <;> cases d₁ <;> cases d₂ <;> cases d₃ <;>
+    norm_num [normalizedSignature, remaining, partition,
+      normalizedWeight, weight, List.erase]
+
+end SignedMatchingEscape
+end
+
+
+/- forcing_push/lean/SuccinctTraceValidity.lean -/
+section
+/-!
+# Succinct row lookup carries source unsatisfiability into global validity
+
+An actual circuit with one extra gate generates a Boolean row table whose
+first half is zero and whose second half is the source circuit's truth table.
+Checking every adjacent row against the identity transition is equivalent to
+the source circuit having no accepting input.
+
+The same assertion is realized by actual Cook-machine configurations after a
+one-tick rejector has halted: every later row must retain the same halted
+configuration. Thus the issue is checking an arbitrary supplied succinct
+history, even for a fixed trivial machine, not the runtime of that machine.
+
+The source-CNF construction has polynomially bounded circuit descriptions.
+No physical runtime theorem for constructing/deciding those descriptions is
+claimed, and no unrestricted complexity-class separation follows.
+-/
+
+namespace ForcingPush.SuccinctTraceValidity
+
+open PvsNP PvsNP.Circuits
+
+/-- Every supplied row must be the next identity-transition state. -/
+def IdleRows : Bool → List Bool → Prop
+  | _, [] => True
+  | previous, value :: rest => previous = value ∧ IdleRows value rest
+
+theorem idleRows_iff (initial : Bool) (rows : List Bool) :
+    IdleRows initial rows ↔ ∀ value ∈ rows, value = initial := by
+  induction rows generalizing initial with
+  | nil => simp [IdleRows]
+  | cons value rest ih =>
+    simp only [IdleRows, ih, List.mem_cons, forall_eq_or_imp]
+    constructor
+    · rintro ⟨rfl, h⟩
+      exact ⟨rfl, h⟩
+    · rintro ⟨rfl, h⟩
+      exact ⟨rfl, h⟩
+
+/-- Verify the actual transition between every consecutive supplied configuration. -/
+def PhysicalRows (M : Machine Bool) : M.Config → List M.Config → Prop
+  | _, [] => True
+  | previous, value :: rest => M.tick previous = value ∧ PhysicalRows M value rest
+
+def halted (M : Machine Bool) (tape : M.Tape) (value : Bool) : M.Config :=
+  ⟨.inr value, tape⟩
+
+theorem halted_injective (M : Machine Bool) (tape : M.Tape) :
+    Function.Injective (halted M tape) := by
+  intro a b h
+  exact Sum.inr.inj (congrArg Machine.Config.state h)
+
+theorem physical_halted_iff_idle (M : Machine Bool) (tape : M.Tape)
+    (initial : Bool) (rows : List Bool) :
+    PhysicalRows M (halted M tape initial) (rows.map (halted M tape)) ↔
+      IdleRows initial rows := by
+  induction rows generalizing initial with
+  | nil => rfl
+  | cons value rest ih =>
+    simp only [List.map_cons, PhysicalRows, IdleRows, halted, Machine.tick_halted]
+    rw [← ih]
+    constructor
+    · rintro ⟨h, hr⟩
+      exact ⟨Sum.inr.inj (congrArg Machine.Config.state h), hr⟩
+    · rintro ⟨rfl, hr⟩
+      exact ⟨rfl, hr⟩
+
+/-- First input bit selects the source truth table; a false first bit forces zero. -/
+def rowCircuit {n : Nat} (c : BooleanCircuit n) : BooleanCircuit (n + 1) :=
+  .binary .and (.input 0) (c.mapInputs Fin.succ)
+
+@[simp] theorem rowCircuit_eval {n : Nat} (c : BooleanCircuit n)
+    (x : Fin (n + 1) → Bool) :
+    (rowCircuit c).eval x = (x 0 && c.eval (x ∘ Fin.succ)) := by
+  simp [rowCircuit, BinaryOp.eval]
+
+@[simp] theorem rowCircuit_size {n : Nat} (c : BooleanCircuit n) :
+    (rowCircuit c).size = c.size + 1 := by
+  simp [rowCircuit]
+
+def rows {n : Nat} (c : BooleanCircuit n) : List Bool :=
+  truthTable (n + 1) (rowCircuit c).eval
+
+theorem rows_length {n : Nat} (c : BooleanCircuit n) :
+    (rows c).length = 2 ^ (n + 1) := length_truthTable _ _
+
+/-- The representation really has an initial zero block, followed by the truth table. -/
+theorem rows_split {n : Nat} (c : BooleanCircuit n) :
+    rows c = List.replicate (2 ^ n) false ++ truthTable n c.eval := by
+  simp only [rows, truthTable, AssignmentQueryTree.allAssignments,
+    List.map_append, List.map_map, Function.comp_def, rowCircuit_eval,
+    Fin.cases_zero, Fin.cases_succ, Bool.false_and, Bool.true_and]
+  simp [AssignmentQueryTree.length_allAssignments]
+
+theorem rows_initial_false {n : Nat} (c : BooleanCircuit n) :
+    (rows c).head? = some false := by
+  rw [rows_split, List.head?_append, List.head?_replicate]
+  simp
+
+theorem idle_truthTable_iff (n : Nat) (f : (Fin n → Bool) → Bool) :
+    IdleRows false (truthTable n f) ↔ ∀ x, f x = false := by
+  rw [idleRows_iff]
+  constructor
+  · intro h x
+    exact h _ (List.mem_map.mpr ⟨x, AssignmentQueryTree.mem_allAssignments x, rfl⟩)
+  · intro h value hv
+    obtain ⟨x, _, rfl⟩ := List.mem_map.mp hv
+    exact h x
+
+theorem idle_rows_iff_no_accept {n : Nat} (c : BooleanCircuit n) :
+    IdleRows false (rows c) ↔ ¬ ∃ x, c.eval x = true := by
+  rw [rows, idle_truthTable_iff]
+  constructor
+  · intro h ⟨x, hx⟩
+    have hz := h (Fin.cases true x)
+    simp [hx, Function.comp_def] at hz
+  · intro h x
+    have hz : c.eval (x ∘ Fin.succ) = false := by
+      cases hc : c.eval (x ∘ Fin.succ) with
+      | false => rfl
+      | true => exact (h ⟨_, hc⟩).elim
+    simp [hz]
+
+theorem first_true_split (xs : List Bool) (h : true ∈ xs) :
+    ∃ k rest, xs = List.replicate k false ++ true :: rest := by
+  induction xs with
+  | nil => simp at h
+  | cons value xs ih =>
+    cases value with
+    | false =>
+      have hx : true ∈ xs := by simpa using h
+      obtain ⟨k, rest, hk⟩ := ih hx
+      exact ⟨k + 1, rest, by simp [List.replicate_succ, hk]⟩
+    | true => exact ⟨0, xs, rfl⟩
+
+/-- A satisfying input gives a concrete first false-to-true boundary in the supplied rows. -/
+theorem rows_first_violation_of_accept {n : Nat} (c : BooleanCircuit n)
+    (x : Fin n → Bool) (hx : c.eval x = true) :
+    ∃ k rest, rows c = List.replicate (k + 1) false ++ true :: rest := by
+  have hm : true ∈ rows c := by
+    apply List.mem_map.mpr
+    exact ⟨Fin.cases true x, AssignmentQueryTree.mem_allAssignments _,
+      by simp [Function.comp_def, hx]⟩
+  obtain ⟨k, rest, hk⟩ := first_true_split (rows c) hm
+  cases k with
+  | zero =>
+    have hi := rows_initial_false c
+    simp [hk] at hi
+  | succ k => exact ⟨k, rest, hk⟩
+
+/-- The machine rejects every input after one physical transition. -/
+def rejector : Machine Bool := Resolution.MachineQuantifiers.constantMachine false
+
+def afterFirstTick : rejector.Config := rejector.tick (rejector.start [])
+
+theorem afterFirstTick_eq_halted :
+    afterFirstTick = halted rejector afterFirstTick.tape false := rfl
+
+def claimedRun {n : Nat} (c : BooleanCircuit n) : List rejector.Config :=
+  afterFirstTick :: (rows c).map (halted rejector afterFirstTick.tape)
+
+/-- An actual fixed machine and actual transition relation realize the verification reduction. -/
+theorem physical_claimedRun_iff_no_accept {n : Nat} (c : BooleanCircuit n) :
+    PhysicalRows rejector (rejector.start []) (claimedRun c) ↔
+      ¬ ∃ x, c.eval x = true := by
+  simp only [claimedRun, PhysicalRows, afterFirstTick, true_and]
+  change PhysicalRows rejector (halted rejector afterFirstTick.tape false)
+    ((rows c).map (halted rejector afterFirstTick.tape)) ↔ _
+  rw [physical_halted_iff_idle, idle_rows_iff_no_accept]
+
+/-- The fixed machine itself has a trivially valid succinct history at every arity. -/
+theorem constant_false_claimedRun_valid (n : Nat) :
+    PhysicalRows rejector (rejector.start [])
+      (claimedRun (BooleanCircuit.const n false)) := by
+  rw [physical_claimedRun_iff_no_accept]
+  simp
+
+/-- Initial validity does not validate an arbitrary different supplied generator. -/
+theorem constant_true_claimedRun_invalid (n : Nat) :
+    ¬ PhysicalRows rejector (rejector.start [])
+      (claimedRun (BooleanCircuit.const n true)) := by
+  rw [physical_claimedRun_iff_no_accept]
+  simp
+
+/-- The witnessed Boolean boundary is a violated transition of the actual Cook machine. -/
+theorem physical_first_violation_of_accept {n : Nat} (c : BooleanCircuit n)
+    (x : Fin n → Bool) (hx : c.eval x = true) :
+    ∃ before after,
+      claimedRun c = before ++ halted rejector afterFirstTick.tape false ::
+        halted rejector afterFirstTick.tape true :: after ∧
+      rejector.tick (halted rejector afterFirstTick.tape false) ≠
+        halted rejector afterFirstTick.tape true := by
+  obtain ⟨k, rest, hk⟩ := rows_first_violation_of_accept c x hx
+  refine ⟨afterFirstTick :: List.replicate k (halted rejector afterFirstTick.tape false),
+    rest.map (halted rejector afterFirstTick.tape), ?_, ?_⟩
+  · simp [claimedRun, hk, List.map_append, List.map_replicate, List.replicate_succ',
+      List.append_assoc]
+  · intro heq
+    have h := congrArg Machine.Config.state heq
+    simp [halted, Machine.tick_halted] at h
+
+open GlobalPush.QuadraticCircuit
+
+/-- The source compiler gives a finite circuit directly from the actual binary CNF. -/
+def sourceCircuit (F : CNF.Formula Nat) :
+    BooleanCircuit ((CNFCode.encode F).length + 2) :=
+  rowCircuit (encodedFormulaCircuit F)
+
+theorem source_claimedRun_iff_unsat (F : CNF.Formula Nat) :
+    PhysicalRows rejector (rejector.start []) (claimedRun (encodedFormulaCircuit F)) ↔
+      ¬ CNF.Satisfiable F := by
+  rw [physical_claimedRun_iff_no_accept]
+  apply not_congr
+  change (∃ x, (formulaCircuit (boundedFormula F)).eval x = true) ↔ _
+  simp only [formulaCircuit_correct]
+  exact boundedFormula_satisfiable_iff F
+
+theorem source_physical_violation_of_sat (F : CNF.Formula Nat) (hF : CNF.Satisfiable F) :
+    ∃ before after,
+      claimedRun (encodedFormulaCircuit F) = before ++
+        halted rejector afterFirstTick.tape false ::
+        halted rejector afterFirstTick.tape true :: after ∧
+      rejector.tick (halted rejector afterFirstTick.tape false) ≠
+        halted rejector afterFirstTick.tape true := by
+  obtain ⟨x, hx⟩ := (boundedFormula_satisfiable_iff F).mpr hF
+  apply physical_first_violation_of_accept (encodedFormulaCircuit F) x
+  exact (formulaCircuit_correct (boundedFormula F) x).mpr hx
+
+theorem sourceCircuit_size (F : CNF.Formula Nat) :
+    (sourceCircuit F).size ≤ 2 * (CNFCode.encode F).length + 2 := by
+  have h := encodedFormulaCircuit_size F
+  simp only [sourceCircuit, rowCircuit_size]
+  omega
+
+def sourceCode (F : CNF.Formula Nat) : List Bool :=
+  encodeCircuit (2 * (CNFCode.encode F).length + 2) (sourceCircuit F)
+
+theorem decode_sourceCode (F : CNF.Formula Nat) :
+    decodeCircuit ((CNFCode.encode F).length + 2)
+      (2 * (CNFCode.encode F).length + 2) (sourceCode F) = some (sourceCircuit F) :=
+  decodeCircuit_encodeCircuit _ _ (sourceCircuit_size F)
+
+/-- Concrete description length, with source-derived arity and gate budget. -/
+theorem sourceCode_length_le (F : CNF.Formula Nat) :
+    (sourceCode F).length ≤ 12 * (CNFCode.encode F).length ^ 2 +
+      44 * (CNFCode.encode F).length + 36 := by
+  let L := (CNFCode.encode F).length
+  have hw : circuitFieldWidth (L + 2) (2 * L + 2) ≤ 3 * L + 5 := by
+    have h := Nat.log2_le_self ((L + 2) + (2 * L + 2))
+    simp only [circuitFieldWidth]
+    omega
+  have hs := length_encodeCircuit_le (2 * L + 2) (sourceCircuit F) (sourceCircuit_size F)
+  have hmul := Nat.mul_le_mul_left (2 * L + 2)
+    (show 3 + 2 * circuitFieldWidth (L + 2) (2 * L + 2) ≤ 3 + 2 * (3 * L + 5) by omega)
+  change (encodeCircuit (2 * L + 2) (sourceCircuit F)).length ≤ _
+  calc
+    _ ≤ 2 * circuitFieldWidth (L + 2) (2 * L + 2) +
+        (2 * L + 2) * (3 + 2 * circuitFieldWidth (L + 2) (2 * L + 2)) := hs
+    _ ≤ 2 * (3 * L + 5) + (2 * L + 2) * (3 + 2 * (3 * L + 5)) := by omega
+    _ = 12 * L ^ 2 + 44 * L + 36 := by ring
+
+/-- Adding unary arity/budget headers still gives a polynomial finite word. -/
+def framedSourceCode (F : CNF.Formula Nat) : List Bool :=
+  CNFCode.encodeIndex ((CNFCode.encode F).length + 2) ++
+    CNFCode.encodeIndex (2 * (CNFCode.encode F).length + 2) ++ sourceCode F
+
+open private CNFCode.parseIndex CNFCode.parseIndex_encode_append from PvsNP.SAT.BinaryEncoding
+
+/-- Parse both self-delimiting headers and then the complete circuit body. -/
+def decodeFramedSourceCode (bits : List Bool) : Option (Σ n : Nat, Nat × BooleanCircuit n) := do
+  let (n, rest) ← CNFCode.parseIndex bits
+  let (s, body) ← CNFCode.parseIndex rest
+  let c ← decodeCircuit n s body
+  return ⟨n, s, c⟩
+
+theorem decode_framedSourceCode (F : CNF.Formula Nat) :
+    decodeFramedSourceCode (framedSourceCode F) =
+      some ⟨(CNFCode.encode F).length + 2,
+        2 * (CNFCode.encode F).length + 2, sourceCircuit F⟩ := by
+  simp [decodeFramedSourceCode, framedSourceCode, List.append_assoc,
+    CNFCode.parseIndex_encode_append, decode_sourceCode]
+
+/-- The complete-word property includes parsing and every actual physical transition. -/
+def FramedHistoryValid (bits : List Bool) : Prop :=
+  match decodeFramedSourceCode bits with
+  | none => False
+  | some ⟨n, _, c⟩ => PhysicalRows rejector (rejector.start [])
+      (afterFirstTick :: (truthTable n c.eval).map (halted rejector afterFirstTick.tape))
+
+theorem framedSourceCode_valid_iff_unsat (F : CNF.Formula Nat) :
+    FramedHistoryValid (framedSourceCode F) ↔ ¬ CNF.Satisfiable F := by
+  unfold FramedHistoryValid
+  rw [decode_framedSourceCode]
+  exact source_claimedRun_iff_unsat F
+
+theorem framedSourceCode_length_le (F : CNF.Formula Nat) :
+    (framedSourceCode F).length ≤ 12 * (CNFCode.encode F).length ^ 2 +
+      47 * (CNFCode.encode F).length + 42 := by
+  have h := sourceCode_length_le F
+  have lengthIndex (n : Nat) : (CNFCode.encodeIndex n).length = n + 1 := by
+    induction n with
+    | zero => rfl
+    | succ n ih => simp [CNFCode.encodeIndex, ih]
+  simp only [framedSourceCode, List.length_append, lengthIndex]
+  omega
+
+end ForcingPush.SuccinctTraceValidity
+end
+
+
+/- forcing_push/lean/MatchingFanoutGraph.lean -/
+section
+/-!
+The edge-pairing semantics in `MatchingFanout` agree exactly with Mathlib's
+ordinary finite graph matchings.  This adapter excludes a surrogate matching
+interpretation from the boundary-exchange and fanout-obstruction theorems.
+-/
+
+namespace MatchingFanout
+
+universe u
+variable {V : Type u} [DecidableEq V] {G : SimpleGraph V}
+
+theorem Matchable.to_subgraph_matching {S : Finset V} (h : Matchable G.Adj S) :
+    ∃ M : G.Subgraph, M.verts = (S : Set V) ∧ M.IsMatching := by
+  induction h with
+  | empty =>
+      refine ⟨⊥, by simp, ?_⟩
+      intro v hv
+      simp at hv
+  | @pair a b S hab ha hb hE hS ih =>
+      obtain ⟨M, hverts, hM⟩ := ih
+      let N := G.subgraphOfAdj hE
+      have hN : N.IsMatching := SimpleGraph.Subgraph.IsMatching.subgraphOfAdj hE
+      have hdisj : Disjoint N.support M.support := by
+        rw [hN.support_eq_verts, hM.support_eq_verts, hverts]
+        rw [Set.disjoint_left]
+        intro v hvN hvS
+        simp only [N, SimpleGraph.subgraphOfAdj_verts, Set.mem_insert_iff,
+          Set.mem_singleton_iff] at hvN
+        rcases hvN with rfl | rfl
+        · exact ha hvS
+        · exact hb hvS
+      refine ⟨N ⊔ M, ?_, hN.sup hM hdisj⟩
+      ext v
+      simp [N, hverts, or_assoc]
+
+set_option maxHeartbeats 1000000 in
+theorem matchable_of_subgraph_matching {S : Finset V} {M : G.Subgraph}
+    (hverts : M.verts = (S : Set V)) (hM : M.IsMatching) : Matchable G.Adj S := by
+  induction S using Finset.strongInductionOn generalizing M with
+  | _ S ih =>
+      by_cases hS : S = ∅
+      · subst S
+        exact Matchable.empty
+      obtain ⟨a, ha⟩ := Finset.nonempty_iff_ne_empty.mpr hS
+      have haM : a ∈ M.verts := by rw [hverts]; exact ha
+      obtain ⟨b, hab, huniq⟩ := hM haM
+      have hb : b ∈ S := by
+        change b ∈ (S : Set V)
+        rw [← hverts]
+        exact hab.snd_mem
+      have hne : a ≠ b := (M.adj_sub hab).ne
+      let T := (S.erase a).erase b
+      let N := M.induce (T : Set V)
+      have hN : N.IsMatching := by
+        intro x hx
+        have hxT : x ∈ T := hx
+        have hxParts : x ≠ b ∧ x ≠ a ∧ x ∈ S := by
+          simpa [T] using hxT
+        have hxM : x ∈ M.verts := by rw [hverts]; exact hxParts.2.2
+        obtain ⟨y, hxy, hxyuniq⟩ := hM hxM
+        have hyS : y ∈ S := by
+          change y ∈ (S : Set V)
+          rw [← hverts]
+          exact hxy.snd_mem
+        have hya : y ≠ a := by
+          intro heq
+          subst y
+          have hxb : b = x := hM.eq_of_adj_left hab hxy.symm
+          exact hxParts.1 hxb.symm
+        have hyb : y ≠ b := by
+          intro heq
+          subst y
+          have hxa : a = x := hM.eq_of_adj_left hab.symm hxy.symm
+          exact hxParts.2.1 hxa.symm
+        have hyT : y ∈ T := by simp [T, hya, hyb, hyS]
+        refine ⟨y, ⟨hxT, hyT, hxy⟩, ?_⟩
+        intro z hz
+        exact hxyuniq z hz.2.2
+      have hsmall : T ⊂ S := by
+        constructor
+        · exact (Finset.erase_subset _ _).trans (Finset.erase_subset _ _)
+        · intro h
+          have := h ha
+          simp [T] at this
+      have hT : Matchable G.Adj T := ih T hsmall (M := N) rfl hN
+      have hpair : Matchable G.Adj (insert a (insert b T)) :=
+        Matchable.pair hne (by simp [T]) (by simp [T]) (M.adj_sub hab) hT
+      have heq : insert a (insert b T) = S := by
+        ext z
+        by_cases hza : z = a
+        · subst z; simp [ha]
+        by_cases hzb : z = b
+        · subst z; simp [hb]
+        simp [T, hza, hzb]
+      rwa [heq] at hpair
+
+theorem matchable_iff_subgraph_matching {S : Finset V} :
+    Matchable G.Adj S ↔
+      ∃ M : G.Subgraph, M.verts = (S : Set V) ∧ M.IsMatching := by
+  constructor
+  · exact Matchable.to_subgraph_matching
+  · rintro ⟨M, hverts, hM⟩
+    exact matchable_of_subgraph_matching hverts hM
+
+/-- The obstruction stated directly with Mathlib's graph-matching definition.
+It permits arbitrary finite internal graphs and independent terminal bit flips. -/
+theorem no_graph_antipodal_boundary {S T P : Finset V}
+    (hT : T ⊆ S) (hP : P ⊆ T) (hcard : 2 < T.card) :
+    ¬ (∀ D ⊆ T,
+      (∃ M : G.Subgraph, M.verts = ((S \ D : Finset V) : Set V) ∧ M.IsMatching) ↔
+      D = P ∨ D = T \ P) := by
+  intro h
+  apply no_antipodal_boundary_of_two_lt_card (E := G.Adj) (fun h ↦ h.symm) hT hP hcard
+  intro D hD
+  rw [matchable_iff_subgraph_matching]
+  exact h D hD
+
+end MatchingFanout
+end
+
+
+/- forcing_push/lean/SignedClauseGadgets.lean -/
+section
+/-!
+# Exact signed matching gadgets for clauses of width at most three
+
+Each logical input uses two boundary vertices.  A true input deletes both
+vertices; a false input retains both.  On this explicitly stated valid-input
+encoding, the weighted matching sum is exactly the Boolean OR value.
+
+For width three the underlying graph is a six-cycle: internal pair edges have
+weight one, and the alternating cross edges have weights one, one, minus one.
+At the all-false input its two perfect matchings cancel.  Every nonempty paired
+deletion leaves a unique matching, of weight one.  Width two uses a four-cycle;
+width one uses two isolated boundary vertices.
+
+These local tables do not yet prove a global SAT-to-graph translation or a
+polynomial algorithm for reading the resulting signed matching sum.
+-/
+
+namespace SignedClauseGadgets
+
+open SignedMatchingEscape (partition)
+
+/-- The signed weight of one undirected edge, zero elsewhere. -/
+def edge (u v : Nat) (q : ℚ) (a b : Nat) : ℚ :=
+  if (a = u ∧ b = v) ∨ (a = v ∧ b = u) then q else 0
+
+theorem edge_symmetric (u v : Nat) (q : ℚ) (a b : Nat) :
+    edge u v q a b = edge u v q b a := by
+  simp [edge, and_comm, or_comm]
+
+/-- The pair for one logical input, retained exactly when that input is false. -/
+def inputPair (i : Nat) (x : Bool) : List Nat :=
+  if x then [] else [2 * i, 2 * i + 1]
+
+def or3Weight (a b : Nat) : ℚ :=
+  edge 0 1 1 a b + edge 2 3 1 a b + edge 4 5 1 a b +
+  edge 1 2 1 a b + edge 3 4 1 a b + edge 5 0 (-1) a b
+
+def or2Weight (a b : Nat) : ℚ :=
+  edge 0 1 1 a b + edge 2 3 1 a b +
+  edge 1 2 1 a b + edge 3 0 (-1) a b
+
+def or1Weight (_a _b : Nat) : ℚ := 0
+
+theorem or3Weight_symmetric (a b : Nat) : or3Weight a b = or3Weight b a := by
+  simp only [or3Weight, edge_symmetric]
+
+theorem or2Weight_symmetric (a b : Nat) : or2Weight a b = or2Weight b a := by
+  simp only [or2Weight, edge_symmetric]
+
+def or3Signature (x y z : Bool) : ℚ :=
+  partition or3Weight (inputPair 0 x ++ inputPair 1 y ++ inputPair 2 z)
+
+def or2Signature (x y : Bool) : ℚ :=
+  partition or2Weight (inputPair 0 x ++ inputPair 1 y)
+
+def or1Signature (x : Bool) : ℚ :=
+  partition or1Weight (inputPair 0 x)
+
+theorem or3_inputs_nodup (x y z : Bool) :
+    (inputPair 0 x ++ inputPair 1 y ++ inputPair 2 z).Nodup := by
+  cases x <;> cases y <;> cases z <;> decide
+
+theorem or2_inputs_nodup (x y : Bool) :
+    (inputPair 0 x ++ inputPair 1 y).Nodup := by
+  cases x <;> cases y <;> decide
+
+theorem or1_inputs_nodup (x : Bool) : (inputPair 0 x).Nodup := by
+  cases x <;> decide
+
+/-- All eight valid paired boundary states realize OR3 exactly. -/
+theorem or3_exact (x y z : Bool) :
+    or3Signature x y z = if x || y || z then 1 else 0 := by
+  cases x <;> cases y <;> cases z <;>
+    norm_num [or3Signature, inputPair, partition, or3Weight, edge, List.erase]
+
+/-- All four valid paired boundary states realize OR2 exactly. -/
+theorem or2_exact (x y : Bool) :
+    or2Signature x y = if x || y then 1 else 0 := by
+  cases x <;> cases y <;>
+    norm_num [or2Signature, inputPair, partition, or2Weight, edge, List.erase]
+
+/-- Both valid paired boundary states realize OR1 exactly. -/
+theorem or1_exact (x : Bool) :
+    or1Signature x = if x then 1 else 0 := by
+  cases x <;> norm_num [or1Signature, inputPair, partition, or1Weight, List.erase]
+
+/-- A one-port list used by the equality and negation wire gadgets. -/
+def port (i : Nat) (x : Bool) : List Nat := if x then [] else [i]
+
+def eq2Signature (x y : Bool) : ℚ :=
+  partition (edge 0 1 1) (port 0 x ++ port 1 y)
+
+def neq2Weight (a b : Nat) : ℚ := edge 0 2 1 a b + edge 1 2 1 a b
+
+def neq2Signature (x y : Bool) : ℚ :=
+  partition neq2Weight (port 0 x ++ port 1 y ++ [2])
+
+/-- An ordinary edge realizes two-way equality at its deletion boundary. -/
+theorem eq2_exact (x y : Bool) :
+    eq2Signature x y = if x == y then 1 else 0 := by
+  cases x <;> cases y <;>
+    norm_num [eq2Signature, port, partition, edge, List.erase]
+
+/-- A length-two path realizes negation between its two boundary vertices.
+Its middle vertex remains internal and must always be matched. -/
+theorem neq2_exact (x y : Bool) :
+    neq2Signature x y = if x != y then 1 else 0 := by
+  cases x <;> cases y <;>
+    norm_num [neq2Signature, port, partition, neq2Weight, edge, List.erase]
+
+end SignedClauseGadgets
+end
+
+
+/- forcing_push/lean/SignedMatchingSoundness.lean -/
+section
+/-!
+# Faithful and unfaithful weighted matching supports
+
+The signed head-partner recurrence never has nonzero output without an actual
+matching witness. The converse is proved for nonnegative symmetric rational
+weights. Signed cancellation is the exact missing hypothesis in that converse.
+These are support theorems, not an assertion about the complexity of summation.
+-/
+
+namespace SignedMatchingSoundness
+
+open MatchingFanout SignedMatchingEscape
+
+private theorem sum_ne_zero_witness (xs : List ℚ) (h : xs.sum ≠ 0) :
+    ∃ x ∈ xs, x ≠ 0 := by
+  induction xs with
+  | nil => simp at h
+  | cons x xs ih =>
+    by_cases hx : x = 0
+    · have hs : xs.sum ≠ 0 := by simpa [hx] using h
+      obtain ⟨y, hy, hny⟩ := ih hs
+      exact ⟨y, by simp [hy], hny⟩
+    · exact ⟨x, by simp, hx⟩
+
+private theorem erase_finset (vertices : List Nat) (h : vertices.Nodup) (b : Nat) :
+    (vertices.erase b).toFinset = vertices.toFinset.erase b := by
+  ext z
+  by_cases hz : z = b
+  · subst z
+    simp [List.Nodup.not_mem_erase h]
+  · simp [List.mem_erase_of_ne hz, hz]
+
+theorem nonzero_partition_has_matching (weight : Nat → Nat → ℚ)
+    (vertices : List Nat) (hNodup : vertices.Nodup)
+    (hvalue : partition weight vertices ≠ 0) :
+    Matchable (fun a b => weight a b ≠ 0) vertices.toFinset := by
+  induction vertices using WellFounded.induction (measure List.length).wf with
+  | h vertices ih =>
+    cases vertices with
+    | nil => exact Matchable.empty
+    | cons a rest =>
+      rw [partition] at hvalue
+      obtain ⟨value, hmem, hne⟩ := sum_ne_zero_witness _ hvalue
+      obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hmem
+      have hmul := mul_ne_zero_iff.mp hne
+      have htail := List.nodup_cons.mp hNodup
+      have hab : a ≠ b := by intro h; subst b; exact htail.1 hb
+      have hm := ih (rest.erase b) (Nat.lt_succ_of_le List.length_erase_le)
+        (htail.2.erase b) hmul.2
+      have ha : a ∉ (rest.erase b).toFinset := by
+        simp only [List.mem_toFinset]
+        intro h
+        exact htail.1 (List.mem_of_mem_erase h)
+      have hb' : b ∉ (rest.erase b).toFinset := by
+        simp [List.Nodup.not_mem_erase htail.2]
+      have hpair := Matchable.pair hab ha hb' hmul.1 hm
+      have hs : insert a (insert b (rest.erase b).toFinset) = (a :: rest).toFinset := by
+        rw [erase_finset rest htail.2]
+        simp [hb]
+      rwa [hs] at hpair
+
+theorem partition_nonnegative (weight : Nat → Nat → ℚ)
+    (hweight : ∀ a b, 0 ≤ weight a b) (vertices : List Nat) :
+    0 ≤ partition weight vertices := by
+  induction vertices using WellFounded.induction (measure List.length).wf with
+  | h vertices ih =>
+    cases vertices with
+    | nil => simp [partition]
+    | cons a rest =>
+      rw [partition]
+      apply List.sum_nonneg
+      intro value hv
+      obtain ⟨b, _, rfl⟩ := List.mem_map.mp hv
+      exact mul_nonneg (hweight a b)
+        (ih (rest.erase b) (Nat.lt_succ_of_le List.length_erase_le))
+
+/-- Nonnegative weights make nonzero matching support faithful. -/
+theorem matching_has_positive_partition (weight : Nat → Nat → ℚ)
+    (hweight : ∀ a b, 0 ≤ weight a b)
+    (hsymm : ∀ a b, weight a b = weight b a)
+    (vertices : List Nat) (hNodup : vertices.Nodup)
+    (hm : Matchable (fun a b => weight a b ≠ 0) vertices.toFinset) :
+    0 < partition weight vertices := by
+  induction vertices using WellFounded.induction (measure List.length).wf with
+  | h vertices ih =>
+    cases vertices with
+    | nil => simp [partition]
+    | cons a rest =>
+      have htail := List.nodup_cons.mp hNodup
+      have hedge : ∀ {a b}, weight a b ≠ 0 → weight b a ≠ 0 := by
+        intro a b h
+        rwa [← hsymm a b]
+      obtain ⟨b, hb, hab, hw, hrest⟩ := hm.partner hedge (a := a) (by simp)
+      have hbRest : b ∈ rest := by simpa [Ne.symm hab] using hb
+      have hset : (((a :: rest).toFinset.erase a).erase b) = (rest.erase b).toFinset := by
+        rw [erase_finset rest htail.2]
+        simp [htail.1]
+      rw [hset] at hrest
+      have hp := ih (rest.erase b) (Nat.lt_succ_of_le List.length_erase_le)
+        (htail.2.erase b) hrest
+      have hterm : 0 < weight a b * partition weight (rest.erase b) :=
+        mul_pos (lt_of_le_of_ne (hweight a b) (Ne.symm hw)) hp
+      rw [partition]
+      apply lt_of_lt_of_le hterm
+      apply List.single_le_sum
+      · intro value hv
+        obtain ⟨j, _, rfl⟩ := List.mem_map.mp hv
+        exact mul_nonneg (hweight a j) (partition_nonnegative weight hweight _)
+      · exact List.mem_map.mpr ⟨b, hbRest, rfl⟩
+
+theorem nonnegative_support_faithful (weight : Nat → Nat → ℚ)
+    (hweight : ∀ a b, 0 ≤ weight a b)
+    (hsymm : ∀ a b, weight a b = weight b a)
+    (vertices : List Nat) (hNodup : vertices.Nodup) :
+    partition weight vertices ≠ 0 ↔
+      Matchable (fun a b => weight a b ≠ 0) vertices.toFinset := by
+  constructor
+  · exact nonzero_partition_has_matching weight vertices hNodup
+  · intro h
+    exact ne_of_gt (matching_has_positive_partition weight hweight hsymm vertices hNodup h)
+
+/-- An actual pair-partition witness survives at the signed cancellation boundary. -/
+theorem cancellation_has_actual_matching :
+    partition weight [2, 3, 4, 5] = 0 ∧
+      Matchable (fun a b => weight a b ≠ 0) ({2, 3, 4, 5} : Finset Nat) := by
+  constructor
+  · norm_num [partition, weight, List.erase]
+  · apply Matchable.pair (a := 2) (b := 3) (S := {4, 5})
+      (by decide) (by decide) (by decide) (by norm_num [weight])
+    exact Matchable.pair (a := 4) (b := 5) (S := ∅)
+      (by decide) (by simp) (by simp) (by norm_num [weight]) Matchable.empty
+
+end SignedMatchingSoundness
+end
+
+
+/- forcing_push/lean/SignedGraphGluing.lean -/
+section
+/-!
+# Exact graph gluing for signed weighted matching sums
+
+The identities below are derived from the actual weighted pairing recurrence.
+They do not assume a factorization or a boundary-composition axiom.  The signed
+weights may cancel.  These are exact algebraic identities, not polynomial-time
+claims for evaluating arbitrary matching sums.
+-/
+
+namespace SignedGraphGluing
+
+open SignedMatchingEscape
+
+private theorem sum_map_zero (xs : List Nat) (f : Nat → ℚ)
+    (hf : ∀ x ∈ xs, f x = 0) : (xs.map f).sum = 0 := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+      simp only [List.map_cons, List.sum_cons, hf x (by simp), zero_add]
+      exact ih (fun y hy ↦ hf y (by simp [hy]))
+
+/-- With all cross weights zero, the actual pairing sum of concatenated blocks
+is the product of their pairing sums.  No positivity is required. -/
+theorem partition_append_of_no_cross (w : Nat → Nat → ℚ)
+    (A B : List Nat) (hcross : ∀ a ∈ A, ∀ b ∈ B, w a b = 0) :
+    partition w (A ++ B) = partition w A * partition w B := by
+  induction A using WellFounded.induction (measure List.length).wf with
+  | h A ih =>
+      cases A with
+      | nil => simp [partition]
+      | cons a A =>
+          have hleft :
+              (A.map fun b ↦ w a b * partition w ((A ++ B).erase b)).sum =
+              (A.map fun b ↦ w a b * partition w (A.erase b)).sum * partition w B := by
+            calc
+              _ = (A.map fun b ↦ (w a b * partition w (A.erase b)) * partition w B).sum := by
+                congr 1
+                apply List.map_congr_left
+                intro b hb
+                rw [List.erase_append_left B hb]
+                have hz : ∀ x ∈ A.erase b, ∀ y ∈ B, w x y = 0 := by
+                  intro x hx y hy
+                  exact hcross x (by simp [List.mem_of_mem_erase hx]) y hy
+                rw [ih (A.erase b) (Nat.lt_succ_of_le List.length_erase_le) hz]
+                ring
+              _ = _ := List.sum_map_mul_right _ _ _
+          have hright :
+              (B.map fun b ↦ w a b * partition w ((A ++ B).erase b)).sum = 0 := by
+            apply sum_map_zero
+            intro b hb
+            rw [hcross a (by simp) b hb, zero_mul]
+          rw [List.cons_append, partition, List.map_append, List.sum_append,
+            hleft, hright, add_zero, partition]
+
+/-- Endpoint-first exact gluing.  The only edge joining the two vertex blocks
+is `u-v`, of weight `c`.  The graph lists are required to be duplicate-free and
+disjoint, and the weight is explicitly symmetric for undirected semantics.
+
+The first product counts matchings not using the bridge.  The second product
+counts matchings using it, with both bridge endpoints removed. -/
+theorem partition_one_bridge_head
+    (w : Nat → Nat → ℚ) (_hsymm : ∀ a b, w a b = w b a)
+    (u v : Nat) (A B : List Nat) (c : ℚ)
+    (hA : (u :: A).Nodup) (hB : (v :: B).Nodup)
+    (hdisjoint : List.Disjoint (u :: A) (v :: B))
+    (hcross : ∀ a ∈ u :: A, ∀ b ∈ v :: B,
+      w a b = if a = u ∧ b = v then c else 0) :
+    partition w ((u :: A) ++ (v :: B)) =
+      partition w (u :: A) * partition w (v :: B) +
+      c * partition w A * partition w B := by
+  have huA : u ∉ A := (List.nodup_cons.mp hA).1
+  have hvB : v ∉ B := (List.nodup_cons.mp hB).1
+  have hvA : v ∉ A := by
+    intro hv
+    exact hdisjoint (show v ∈ u :: A by simp [hv]) (by simp)
+  have htailcross : ∀ a ∈ A, ∀ b ∈ v :: B, w a b = 0 := by
+    intro a ha b hb
+    have hau : a ≠ u := by intro heq; subst a; exact huA ha
+    simpa [hau] using hcross a (by simp [ha]) b hb
+  have huB : ∀ b ∈ B, w u b = 0 := by
+    intro b hb
+    have hbv : b ≠ v := by intro heq; subst b; exact hvB hb
+    simpa [hbv] using hcross u (by simp) b (by simp [hb])
+  have huv : w u v = c := by simpa using hcross u (by simp) v (by simp)
+  have hleft :
+      (A.map fun b ↦ w u b * partition w ((A ++ v :: B).erase b)).sum =
+      partition w (u :: A) * partition w (v :: B) := by
+    calc
+      _ = (A.map fun b ↦ (w u b * partition w (A.erase b)) * partition w (v :: B)).sum := by
+        congr 1
+        apply List.map_congr_left
+        intro b hb
+        rw [List.erase_append_left (v :: B) hb]
+        have hz : ∀ x ∈ A.erase b, ∀ y ∈ v :: B, w x y = 0 := by
+          intro x hx y hy
+          exact htailcross x (List.mem_of_mem_erase hx) y hy
+        rw [partition_append_of_no_cross w _ _ hz]
+        ring
+      _ = (A.map fun b ↦ w u b * partition w (A.erase b)).sum * partition w (v :: B) :=
+        List.sum_map_mul_right _ _ _
+      _ = _ := by conv_rhs => rw [partition]
+  have hright :
+      ((v :: B).map fun b ↦ w u b * partition w ((A ++ v :: B).erase b)).sum =
+      c * partition w A * partition w B := by
+    rw [List.map_cons, List.sum_cons]
+    have hzero : (B.map fun b ↦ w u b * partition w ((A ++ v :: B).erase b)).sum = 0 := by
+      apply sum_map_zero
+      intro b hb
+      rw [huB b hb, zero_mul]
+    rw [hzero, add_zero, huv, List.erase_append_right (v :: B) hvA, List.erase_cons_head]
+    have hz : ∀ x ∈ A, ∀ y ∈ B, w x y = 0 := by
+      intro x hx y hy
+      exact htailcross x hx y (by simp [hy])
+    rw [partition_append_of_no_cross w A B hz]
+    ring
+  rw [List.cons_append, partition, List.map_append, List.sum_append, hleft, hright]
+
+/-! Deletion minors are zero if a requested vertex is absent.  This convention
+makes the exact pairing recurrence uniform, including partners that consume a
+required terminal. -/
+
+def deletionMinor (w : Nat → Nat → ℚ) (D : Finset Nat) (V : List Nat) : ℚ :=
+  if D ⊆ V.toFinset then partition w (V.filter fun x ↦ x ∉ D) else 0
+
+private theorem sum_map_filter_of_zero (xs : List Nat) (p : Nat → Bool)
+    (f : Nat → ℚ) (hz : ∀ x ∈ xs, p x = false → f x = 0) :
+    ((xs.filter p).map f).sum = (xs.map f).sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+      have htail : ∀ y ∈ xs, p y = false → f y = 0 :=
+        fun y hy ↦ hz y (by simp [hy])
+      by_cases hp : p x = true
+      · simp [hp, ih htail]
+      · have hp' : p x = false := Bool.eq_false_iff.mpr hp
+        simp [hp', hz x (by simp) hp', ih htail]
+
+/-- The ordinary head-partner expansion remains exact after deleting a fixed
+set of required terminals, as long as the head itself is not deleted. -/
+theorem deletionMinor_cons (w : Nat → Nat → ℚ) (D : Finset Nat)
+    (a : Nat) (rest : List Nat) (hNodup : rest.Nodup) (ha : a ∉ D) :
+    deletionMinor w D (a :: rest) =
+      (rest.map fun b ↦ w a b * deletionMinor w D (rest.erase b)).sum := by
+  have hcover : D ⊆ (a :: rest).toFinset ↔ D ⊆ rest.toFinset := by
+    constructor
+    · intro h z hz
+      have hmem := h hz
+      simp only [List.mem_toFinset, List.mem_cons] at hmem ⊢
+      rcases hmem with rfl | hmem
+      · exact (ha hz).elim
+      · exact hmem
+    · intro h z hz
+      simpa only [List.mem_toFinset, List.mem_cons] using Or.inr (List.mem_toFinset.mp (h hz))
+  by_cases hD : D ⊆ rest.toFinset
+  · have hfull : D ⊆ (a :: rest).toFinset := hcover.mpr hD
+    have hzero : ∀ b ∈ rest, (decide (b ∉ D)) = false →
+        w a b * deletionMinor w D (rest.erase b) = 0 := by
+      intro b hb hbD
+      have hbD' : b ∈ D := by simpa using hbD
+      have hn : ¬ D ⊆ (rest.erase b).toFinset := by
+        intro h
+        exact hNodup.not_mem_erase (List.mem_toFinset.mp (h hbD'))
+      simp [deletionMinor, hn]
+    have hminor : ∀ b ∈ rest.filter (fun x ↦ x ∉ D),
+        deletionMinor w D (rest.erase b) =
+          partition w ((rest.filter fun x ↦ x ∉ D).erase b) := by
+      intro b hb
+      have hbD : b ∉ D := by simpa using (List.mem_filter.mp hb).2
+      have hcoverB : D ⊆ (rest.erase b).toFinset := by
+        intro z hz
+        have hzb : z ≠ b := by intro heq; subst z; exact hbD hz
+        simp only [List.mem_toFinset, List.mem_erase_of_ne hzb]
+        exact List.mem_toFinset.mp (hD hz)
+      simp only [deletionMinor, hcoverB, ↓reduceIte, List.erase_filter]
+    calc
+      deletionMinor w D (a :: rest) =
+          ((rest.filter fun x ↦ x ∉ D).map fun b ↦
+            w a b * partition w ((rest.filter fun x ↦ x ∉ D).erase b)).sum := by
+        simp only [deletionMinor, hfull, ↓reduceIte]
+        rw [List.filter_cons_of_pos (by simp [ha]), partition]
+      _ = ((rest.filter fun x ↦ x ∉ D).map fun b ↦
+          w a b * deletionMinor w D (rest.erase b)).sum := by
+        congr 1
+        apply List.map_congr_left
+        intro b hb
+        rw [hminor b hb]
+      _ = _ := sum_map_filter_of_zero rest (fun x ↦ decide (x ∉ D)) _ hzero
+  · have hfull : ¬ D ⊆ (a :: rest).toFinset := fun h ↦ hD (hcover.mp h)
+    simp only [deletionMinor, hfull, ↓reduceIte]
+    symm
+    apply sum_map_zero
+    intro b hb
+    have hn : ¬ D ⊆ (rest.erase b).toFinset := by
+      intro h
+      apply hD
+      intro z hz
+      exact List.mem_toFinset.mpr (List.mem_of_mem_erase (List.mem_toFinset.mp (h hz)))
+    simp [hn]
+
+/-- The pairing recurrence depends only on edge weights between vertices that
+are actually present. -/
+theorem partition_congr_on (w w' : Nat → Nat → ℚ) (V : List Nat)
+    (hweights : ∀ a ∈ V, ∀ b ∈ V, w a b = w' a b) :
+    partition w V = partition w' V := by
+  induction V using WellFounded.induction (measure List.length).wf with
+  | h V ih =>
+      cases V with
+      | nil => simp [partition]
+      | cons a rest =>
+          rw [partition, partition]
+          congr 1
+          apply List.map_congr_left
+          intro b hb
+          rw [hweights a (by simp) b (by simp [hb])]
+          congr 1
+          apply ih (rest.erase b) (Nat.lt_succ_of_le List.length_erase_le)
+          intro x hx y hy
+          exact hweights x (by simp [List.mem_of_mem_erase hx]) y
+            (by simp [List.mem_of_mem_erase hy])
+
+private theorem sum_map_single (xs : List Nat) (hN : xs.Nodup)
+    (v : Nat) (hv : v ∈ xs) (f : Nat → ℚ)
+    (hz : ∀ b ∈ xs, b ≠ v → f b = 0) : (xs.map f).sum = f v := by
+  induction xs with
+  | nil => simp at hv
+  | cons a rest ih =>
+      have ht := List.nodup_cons.mp hN
+      by_cases hav : a = v
+      · subst a
+        have hzrest : (rest.map f).sum = 0 := by
+          apply sum_map_zero
+          intro b hb
+          exact hz b (by simp [hb]) (by intro h; subst b; exact ht.1 hb)
+        simp [hzrest]
+      · have hvrest : v ∈ rest := by simpa [Ne.symm hav] using hv
+        have hfa : f a = 0 := hz a (by simp) hav
+        simp only [List.map_cons, List.sum_cons, hfa, zero_add]
+        exact ih ht.2 hvrest (fun b hb ↦ hz b (by simp [hb]))
+
+/-- Add a rational weight to one undirected edge, including both orientations.
+The old edge weight is not required to be zero. -/
+def addEdge (w : Nat → Nat → ℚ) (u v : Nat) (c : ℚ) (a b : Nat) : ℚ :=
+  w a b + if (a = u ∧ b = v) ∨ (a = v ∧ b = u) then c else 0
+
+theorem addEdge_symmetric (w : Nat → Nat → ℚ) (hs : ∀ a b, w a b = w b a)
+    (u v : Nat) (c : ℚ) (a b : Nat) : addEdge w u v c a b = addEdge w u v c b a := by
+  simp [addEdge, hs a b, and_comm, or_comm]
+
+theorem partition_addEdge_of_missing (w : Nat → Nat → ℚ) (u v : Nat) (c : ℚ)
+    (V : List Nat) (hmissing : u ∉ V ∨ v ∉ V) :
+    partition (addEdge w u v c) V = partition w V := by
+  apply partition_congr_on
+  intro a ha b hb
+  rcases hmissing with hu | hv
+  · have hau : a ≠ u := by intro h; subst a; exact hu ha
+    have hbu : b ≠ u := by intro h; subst b; exact hu hb
+    simp [addEdge, hau, hbu]
+  · have hav : a ≠ v := by intro h; subst a; exact hv ha
+    have hbv : b ≠ v := by intro h; subst b; exact hv hb
+    simp [addEdge, hav, hbv]
+
+theorem deletionMinor_pair (w : Nat → Nat → ℚ) (u v : Nat) (V : List Nat)
+    (hN : V.Nodup) (hu : u ∈ V) (hv : v ∈ V) :
+    deletionMinor w {u, v} V = partition w ((V.erase u).erase v) := by
+  have hcover : ({u, v} : Finset Nat) ⊆ V.toFinset := by
+    intro z hz
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    rcases hz with rfl | rfl <;> simp [*]
+  simp only [deletionMinor, hcover, ↓reduceIte]
+  congr 1
+  rw [(hN.erase u).erase_eq_filter, hN.erase_eq_filter, List.filter_filter]
+  apply List.filter_congr
+  intro x hx
+  by_cases hxu : x = u <;> by_cases hxv : x = v <;> simp_all
+
+private theorem partition_addEdge_head (w : Nat → Nat → ℚ) (u v : Nat) (c : ℚ)
+    (rest : List Nat) (hne : u ≠ v) (hN : (u :: rest).Nodup) (hv : v ∈ rest) :
+    partition (addEdge w u v c) (u :: rest) =
+      partition w (u :: rest) + c * partition w (rest.erase v) := by
+  have ht := List.nodup_cons.mp hN
+  have hrest : ∀ b ∈ rest,
+      partition (addEdge w u v c) (rest.erase b) = partition w (rest.erase b) := by
+    intro b hb
+    apply partition_addEdge_of_missing
+    exact Or.inl (fun h ↦ ht.1 (List.mem_of_mem_erase h))
+  have hsingle : (rest.map fun b ↦ (if b = v then c else 0) *
+      partition w (rest.erase b)).sum = c * partition w (rest.erase v) := by
+    rw [sum_map_single rest ht.2 v hv]
+    · simp
+    · intro b hb hbv
+      simp [hbv]
+  calc
+    partition (addEdge w u v c) (u :: rest) =
+        (rest.map fun b ↦ (w u b + if b = v then c else 0) *
+          partition w (rest.erase b)).sum := by
+      rw [partition]
+      congr 1
+      apply List.map_congr_left
+      intro b hb
+      rw [hrest b hb]
+      simp [addEdge, hne]
+    _ = (rest.map fun b ↦ w u b * partition w (rest.erase b)).sum +
+        (rest.map fun b ↦ (if b = v then c else 0) * partition w (rest.erase b)).sum := by
+      simp only [add_mul, List.sum_map_add]
+    _ = _ := by rw [hsingle]; conv_rhs => rw [partition]
+
+/-- Uniform edge insertion, including vertex lists where an endpoint is absent.
+The deletion-minor convention makes the absent-endpoint contribution zero. -/
+theorem partition_addEdge_minor (w : Nat → Nat → ℚ) (u v : Nat) (c : ℚ)
+    (V : List Nat) (hne : u ≠ v) (hN : V.Nodup) :
+    partition (addEdge w u v c) V =
+      partition w V + c * deletionMinor w {u, v} V := by
+  induction V using WellFounded.induction (measure List.length).wf with
+  | h V ih =>
+      by_cases hu : u ∈ V
+      · by_cases hv : v ∈ V
+        · cases V with
+          | nil => simp at hu
+          | cons a rest =>
+              have ht := List.nodup_cons.mp hN
+              by_cases hau : a = u
+              · subst a
+                have hvrest : v ∈ rest := by simpa [Ne.symm hne] using hv
+                rw [deletionMinor_pair w u v (u :: rest) hN hu hv, List.erase_cons_head]
+                exact partition_addEdge_head w u v c rest hne hN hvrest
+              by_cases hav : a = v
+              · subst a
+                have hurest : u ∈ rest := by simpa [hne] using hu
+                have hswap : addEdge w u v c = addEdge w v u c := by
+                  funext x y
+                  simp [addEdge, or_comm]
+                rw [hswap, deletionMinor_pair w u v (v :: rest) hN hu hv,
+                  List.erase_comm u v, List.erase_cons_head]
+                exact partition_addEdge_head w v u c rest (Ne.symm hne) hN hurest
+              have haD : a ∉ ({u, v} : Finset Nat) := by simp [hau, hav]
+              calc
+                partition (addEdge w u v c) (a :: rest) =
+                    (rest.map fun b ↦ w a b *
+                      (partition w (rest.erase b) + c * deletionMinor w {u, v} (rest.erase b))).sum := by
+                  rw [partition]
+                  congr 1
+                  apply List.map_congr_left
+                  intro b hb
+                  rw [ih (rest.erase b) (Nat.lt_succ_of_le List.length_erase_le) (ht.2.erase b)]
+                  simp [addEdge, hau, hav]
+                _ = (rest.map fun b ↦ w a b * partition w (rest.erase b) +
+                    c * (w a b * deletionMinor w {u, v} (rest.erase b))).sum := by
+                  congr 1
+                  apply List.map_congr_left
+                  intro b hb
+                  ring
+                _ = (rest.map fun b ↦ w a b * partition w (rest.erase b)).sum +
+                    c * (rest.map fun b ↦ w a b * deletionMinor w {u, v} (rest.erase b)).sum := by
+                  rw [List.sum_map_add, List.sum_map_mul_left]
+                _ = partition w (a :: rest) + c * deletionMinor w {u, v} (a :: rest) := by
+                  rw [deletionMinor_cons w {u, v} a rest ht.2 haD]
+                  conv_rhs => rw [partition]
+        · have hcover : ¬ ({u, v} : Finset Nat) ⊆ V.toFinset := by
+            intro h
+            exact hv (List.mem_toFinset.mp (h (by simp)))
+          rw [partition_addEdge_of_missing w u v c V (Or.inr hv)]
+          simp [deletionMinor, hcover]
+      · have hcover : ¬ ({u, v} : Finset Nat) ⊆ V.toFinset := by
+          intro h
+          exact hu (List.mem_toFinset.mp (h (by simp)))
+        rw [partition_addEdge_of_missing w u v c V (Or.inl hu)]
+        simp [deletionMinor, hcover]
+
+/-- Exact within-component gluing, valid in graphs with cycles.  Increasing
+the undirected edge weight `u-v` by `c` changes the matching sum by exactly
+`c` times the partition with `u,v` removed.  The edge may already be present.
+
+This identity is derived for arbitrary endpoint positions, without an assumed
+permutation invariance or a factorization premise. -/
+theorem partition_addEdge (w : Nat → Nat → ℚ)
+    (_hsymm : ∀ a b, w a b = w b a) (u v : Nat) (c : ℚ)
+    (V : List Nat) (hne : u ≠ v) (hN : V.Nodup) (hu : u ∈ V) (hv : v ∈ V) :
+    partition (addEdge w u v c) V =
+      partition w V + c * partition w ((V.erase u).erase v) := by
+  rw [partition_addEdge_minor w u v c V hne hN,
+    deletionMinor_pair w u v V hN hu hv]
+
+theorem addEdge_add (w : Nat → Nat → ℚ) (u v : Nat) (c d : ℚ) :
+    addEdge (addEdge w u v c) u v d = addEdge w u v (c + d) := by
+  funext a b
+  simp only [addEdge]
+  split_ifs <;> ring
+
+/-- General one-bridge gluing, with arbitrary endpoint positions. -/
+theorem partition_one_bridge
+    (w : Nat → Nat → ℚ) (hsymm : ∀ a b, w a b = w b a)
+    (u v : Nat) (A B : List Nat) (c : ℚ)
+    (hA : A.Nodup) (hB : B.Nodup) (hdisjoint : List.Disjoint A B)
+    (hu : u ∈ A) (hv : v ∈ B)
+    (hcross : ∀ a ∈ A, ∀ b ∈ B,
+      w a b = if a = u ∧ b = v then c else 0) :
+    partition w (A ++ B) = partition w A * partition w B +
+      c * partition w (A.erase u) * partition w (B.erase v) := by
+  have huB : u ∉ B := hdisjoint hu
+  have hvA : v ∉ A := fun h ↦ hdisjoint h hv
+  have hne : u ≠ v := by intro h; subst v; exact huB hv
+  let w₀ := addEdge w u v (-c)
+  have hs₀ : ∀ a b, w₀ a b = w₀ b a := addEdge_symmetric w hsymm u v (-c)
+  have hrestore : addEdge w₀ u v c = w := by
+    dsimp [w₀]
+    rw [addEdge_add]
+    funext a b
+    simp [addEdge]
+  have hzero : ∀ a ∈ A, ∀ b ∈ B, w₀ a b = 0 := by
+    intro a ha b hb
+    have hav : a ≠ v := by intro h; subst a; exact hvA ha
+    have hbu : b ≠ u := by intro h; subst b; exact huB hb
+    dsimp [w₀, addEdge]
+    rw [hcross a ha b hb]
+    by_cases h : a = u ∧ b = v <;> simp [h, hav, hbu]
+  have hnodup : (A ++ B).Nodup := List.nodup_append.mpr ⟨hA, hB, by
+    intro a ha b hb hab
+    subst b
+    exact hdisjoint ha hb⟩
+  have hminor : ((A ++ B).erase u).erase v = (A.erase u) ++ (B.erase v) := by
+    rw [List.erase_append_left B hu, List.erase_append_right B]
+    exact fun h ↦ hvA (List.mem_of_mem_erase h)
+  have hminorzero : ∀ a ∈ A.erase u, ∀ b ∈ B.erase v, w₀ a b = 0 := by
+    intro a ha b hb
+    exact hzero a (List.mem_of_mem_erase ha) b (List.mem_of_mem_erase hb)
+  have hbase := partition_append_of_no_cross w₀ A B hzero
+  have hdeleted := partition_append_of_no_cross w₀ (A.erase u) (B.erase v) hminorzero
+  have hAvalue : partition w₀ A = partition w A :=
+    partition_addEdge_of_missing w u v (-c) A (Or.inr hvA)
+  have hBvalue : partition w₀ B = partition w B :=
+    partition_addEdge_of_missing w u v (-c) B (Or.inl huB)
+  have hAminor : partition w₀ (A.erase u) = partition w (A.erase u) :=
+    partition_addEdge_of_missing w u v (-c) (A.erase u)
+      (Or.inl hA.not_mem_erase)
+  have hBminor : partition w₀ (B.erase v) = partition w (B.erase v) :=
+    partition_addEdge_of_missing w u v (-c) (B.erase v)
+      (Or.inr hB.not_mem_erase)
+  have heq := partition_addEdge w₀ hs₀ u v c (A ++ B) hne hnodup
+    (by simp [hu]) (by simp [hv])
+  rw [hrestore, hbase, hminor, hdeleted, hAvalue, hBvalue, hAminor, hBminor] at heq
+  simpa [mul_assoc] using heq
+
+/-! Arbitrary finite interfaces.  Port distinctness is explicit; base graphs
+may already be connected, and the added wires may form cycles between blocks.
+The powerset sum is an exact representation, not an efficient evaluator. -/
+
+structure Wire where
+  left : Nat
+  right : Nat
+  coefficient : ℚ
+  deriving DecidableEq
+
+def ports (W : List Wire) : List Nat := W.flatMap fun e ↦ [e.left, e.right]
+
+def applyWires (w : Nat → Nat → ℚ) : List Wire → Nat → Nat → ℚ
+  | [] => w
+  | e :: W => addEdge (applyWires w W) e.left e.right e.coefficient
+
+def deleteWires (V : List Nat) : List Wire → List Nat
+  | [] => V
+  | e :: W => deleteWires ((V.erase e.left).erase e.right) W
+
+/-- Every selected sublist is one subset of the port-disjoint wire family.
+Its coefficient is the product of its wire weights, and its endpoints are
+removed before evaluating the original graph. -/
+def boundaryExpansion (w : Nat → Nat → ℚ) (V : List Nat) (W : List Wire) : ℚ :=
+  (W.sublists'.map fun J ↦
+    (J.map Wire.coefficient).prod * partition w (deleteWires V J)).sum
+
+theorem boundaryExpansion_cons (w : Nat → Nat → ℚ) (V : List Nat)
+    (e : Wire) (W : List Wire) :
+    boundaryExpansion w V (e :: W) = boundaryExpansion w V W +
+      e.coefficient * boundaryExpansion w ((V.erase e.left).erase e.right) W := by
+  simp only [boundaryExpansion, List.sublists'_cons, List.map_append, List.sum_append,
+    List.map_map, Function.comp_def, List.map_cons, List.prod_cons, deleteWires,
+    mul_assoc, List.sum_map_mul_left]
+
+theorem applyWires_symmetric (w : Nat → Nat → ℚ)
+    (hsymm : ∀ a b, w a b = w b a) (W : List Wire) :
+    ∀ a b, applyWires w W a b = applyWires w W b a := by
+  induction W with
+  | nil => exact hsymm
+  | cons e W ih =>
+      exact addEdge_symmetric (applyWires w W) ih e.left e.right e.coefficient
+
+/-- Exact multi-edge expansion at every finite port-disjoint interface.  No
+planarity or acyclicity assumption occurs.  The theorem is proved by the actual
+edge-insertion identity, including within-component insertions. -/
+theorem partition_applyWires (w : Nat → Nat → ℚ)
+    (hsymm : ∀ a b, w a b = w b a) (V : List Nat) (W : List Wire)
+    (hV : V.Nodup) (hports : (ports W).Nodup)
+    (hpresent : ∀ x ∈ ports W, x ∈ V) :
+    partition (applyWires w W) V = boundaryExpansion w V W := by
+  induction W generalizing V with
+  | nil => simp [applyWires, boundaryExpansion, deleteWires]
+  | cons e W ih =>
+      change (e.left :: e.right :: ports W).Nodup at hports
+      have hleft := List.nodup_cons.mp hports
+      have hright := List.nodup_cons.mp hleft.2
+      have hne : e.left ≠ e.right := by
+        intro heq
+        exact hleft.1 (by simp [heq])
+      have hu : e.left ∈ V := hpresent e.left (by simp [ports])
+      have hv : e.right ∈ V := hpresent e.right (by simp [ports])
+      have htailpresent : ∀ x ∈ ports W, x ∈ V := by
+        intro x hx
+        exact hpresent x (by change x ∈ e.left :: e.right :: ports W; simp [hx])
+      have hdeletepresent : ∀ x ∈ ports W, x ∈ (V.erase e.left).erase e.right := by
+        intro x hx
+        have hxl : x ≠ e.left := by
+          intro heq
+          subst x
+          exact hleft.1 (by simp [hx])
+        have hxr : x ≠ e.right := by
+          intro heq
+          subst x
+          exact hright.1 hx
+        simpa only [List.mem_erase_of_ne hxr, List.mem_erase_of_ne hxl] using htailpresent x hx
+      rw [applyWires, partition_addEdge (applyWires w W) (applyWires_symmetric w hsymm W)
+        e.left e.right e.coefficient V hne hV hu hv]
+      rw [ih V hV hright.2 htailpresent,
+        ih ((V.erase e.left).erase e.right) ((hV.erase e.left).erase e.right)
+          hright.2 hdeletepresent]
+      exact (boundaryExpansion_cons w V e W).symm
+
+/-- Independent base blocks factor exactly before wires are added. -/
+theorem partition_flatten_of_no_cross (w : Nat → Nat → ℚ) (blocks : List (List Nat))
+    (hcross : blocks.Pairwise (fun A B ↦ ∀ a ∈ A, ∀ b ∈ B, w a b = 0)) :
+    partition w blocks.flatten = (blocks.map (partition w)).prod := by
+  induction blocks with
+  | nil => simp [partition]
+  | cons A blocks ih =>
+      have hp := List.pairwise_cons.mp hcross
+      have hzero : ∀ a ∈ A, ∀ b ∈ blocks.flatten, w a b = 0 := by
+        intro a ha b hb
+        obtain ⟨B, hB, hbB⟩ := List.mem_flatten.mp hb
+        exact hp.1 B hB a ha b hbB
+      rw [List.flatten_cons, partition_append_of_no_cross w A blocks.flatten hzero,
+        ih hp.2]
+      simp
+
+/-- On distinct vertices, sequential endpoint erasure is exactly filtering
+out all selected wire endpoints. -/
+theorem deleteWires_eq_filter (V : List Nat) (W : List Wire) (hV : V.Nodup) :
+    deleteWires V W = V.filter (fun x ↦ x ∉ ports W) := by
+  induction W generalizing V with
+  | nil => simp [deleteWires, ports]
+  | cons e W ih =>
+      rw [deleteWires, ih _ ((hV.erase e.left).erase e.right),
+        (hV.erase e.left).erase_eq_filter, hV.erase_eq_filter,
+        List.filter_filter, List.filter_filter]
+      apply List.filter_congr
+      intro x hx
+      by_cases hxl : x = e.left <;> by_cases hxr : x = e.right <;>
+        by_cases hxW : x ∈ ports W <;> simp_all [ports]
+
+/-- A deletion term factors into the actual local deletion signatures of the
+independent base blocks.  This is derived, rather than assumed as a receiver
+or factorization contract. -/
+theorem partition_deleted_blocks (w : Nat → Nat → ℚ)
+    (blocks : List (List Nat)) (J : List Wire) (hV : blocks.flatten.Nodup)
+    (hcross : blocks.Pairwise (fun A B ↦ ∀ a ∈ A, ∀ b ∈ B, w a b = 0)) :
+    partition w (deleteWires blocks.flatten J) =
+      (blocks.map fun A ↦ partition w (A.filter fun x ↦ x ∉ ports J)).prod := by
+  rw [deleteWires_eq_filter _ J hV, List.filter_flatten]
+  have hfiltered :
+      (blocks.map fun A ↦ A.filter (fun x ↦ x ∉ ports J)).Pairwise
+        (fun A B ↦ ∀ a ∈ A, ∀ b ∈ B, w a b = 0) := by
+    apply List.pairwise_map.mpr
+    apply hcross.imp
+    intro A B hAB a ha b hb
+    exact hAB a (List.mem_of_mem_filter ha) b (List.mem_of_mem_filter hb)
+  rw [partition_flatten_of_no_cross w _ hfiltered, List.map_map]
+  rfl
+
+/-- Full finite graph-to-tensor interface theorem.  The left side is the actual
+signed weighted matching partition of the graph obtained by adding every wire.
+The right side sums products of actual local deletion signatures over all wire
+states.  Cycles and signed weights are allowed.  Every port belongs to exactly
+one wire, and every base vertex occurs once in the concatenated block lists.
+
+There is no claim that the explicit powerset expansion can be evaluated in
+polynomial time.  The theorem establishes exact semantics and composition. -/
+theorem partition_assembled_blocks (w : Nat → Nat → ℚ)
+    (hsymm : ∀ a b, w a b = w b a) (blocks : List (List Nat)) (W : List Wire)
+    (hV : blocks.flatten.Nodup)
+    (hcross : blocks.Pairwise (fun A B ↦ ∀ a ∈ A, ∀ b ∈ B, w a b = 0))
+    (hports : (ports W).Nodup) (hpresent : ∀ x ∈ ports W, x ∈ blocks.flatten) :
+    partition (applyWires w W) blocks.flatten =
+      (W.sublists'.map fun J ↦ (J.map Wire.coefficient).prod *
+        (blocks.map fun A ↦ partition w (A.filter fun x ↦ x ∉ ports J)).prod).sum := by
+  rw [partition_applyWires w hsymm blocks.flatten W hV hports hpresent]
+  unfold boundaryExpansion
+  congr 1
+  apply List.map_congr_left
+  intro J hJ
+  rw [partition_deleted_blocks w blocks J hV hcross]
+
+end SignedGraphGluing
+end
+
+
+/- forcing_push/lean/SignedReadoutDiscriminator.lean -/
+section
+/-!
+# Exact readout discriminators for the concrete signed gadgets
+
+These are finite algebraic obstructions to a Pfaffian/matchgate readout of
+the supplied signatures. They do not exclude other algorithms, alternate
+global representations, or context-dependent basis choices.
+-/
+
+namespace SignedReadoutDiscriminator
+
+open SignedMatchingEscape PinnedBasisObstruction
+
+/-- Four-by-four Pfaffian, given the six upper-triangular entries. -/
+def pf4 {K : Type*} [CommRing K] (a01 a02 a03 a12 a13 a23 : K) : K :=
+  a01 * a23 - a02 * a13 + a03 * a12
+
+/-- Six-by-six Pfaffian by its first-row expansion. -/
+def pf6 {K : Type*} [CommRing K]
+    (a01 a02 a03 a04 a05 a12 a13 a14 a15 a23 a24 a25 a34 a35 a45 : K) : K :=
+  a01 * pf4 a23 a24 a25 a34 a35 a45 -
+  a02 * pf4 a13 a14 a15 a34 a35 a45 +
+  a03 * pf4 a12 a14 a15 a24 a25 a45 -
+  a04 * pf4 a12 a13 a15 a23 a25 a35 +
+  a05 * pf4 a12 a13 a14 a23 a24 a34
+
+/-- The exact four-boundary minor identity with vertices four and five internal. -/
+theorem six_vertex_pfaffian_identity {K : Type*} [CommRing K]
+    (a01 a02 a03 a04 a05 a12 a13 a14 a15 a23 a24 a25 a34 a35 a45 : K) :
+    pf6 a01 a02 a03 a04 a05 a12 a13 a14 a15 a23 a24 a25 a34 a35 a45 * a45 =
+      pf4 a23 a24 a25 a34 a35 a45 * pf4 a01 a04 a05 a14 a15 a45 -
+      pf4 a13 a14 a15 a34 a35 a45 * pf4 a02 a04 a05 a24 a25 a45 +
+      pf4 a12 a14 a15 a24 a25 a45 * pf4 a03 a04 a05 a34 a35 a45 := by
+  unfold pf6 pf4
+  ring
+
+/-- No assignment to the fifteen matrix entries has nonzero extreme minors
+and all six middle minors zero. This also permits arbitrary nonzero signs or
+scales on the extreme values. -/
+theorem no_six_vertex_pfaffian_eq4_support {K : Type*} [Field K]
+    (a01 a02 a03 a04 a05 a12 a13 a14 a15 a23 a24 a25 a34 a35 a45 : K)
+    (hfull : pf6 a01 a02 a03 a04 a05 a12 a13 a14 a15 a23 a24 a25 a34 a35 a45 ≠ 0)
+    (hinternal : a45 ≠ 0)
+    (h01 : pf4 a01 a04 a05 a14 a15 a45 = 0)
+    (h02 : pf4 a02 a04 a05 a24 a25 a45 = 0)
+    (h03 : pf4 a03 a04 a05 a34 a35 a45 = 0)
+    (h12 : pf4 a12 a14 a15 a24 a25 a45 = 0)
+    (h13 : pf4 a13 a14 a15 a34 a35 a45 = 0)
+    (h23 : pf4 a23 a24 a25 a34 a35 a45 = 0) : False := by
+  have h := six_vertex_pfaffian_identity
+    a01 a02 a03 a04 a05 a12 a13 a14 a15 a23 a24 a25 a34 a35 a45
+  simp only [h01, h02, h03, h12, h13, h23, mul_zero,
+    sub_zero, add_zero] at h
+  exact (mul_ne_zero hfull hinternal) h
+
+def Quadric4 (f : Bool → Bool → Bool → Bool → ℚ) : Prop :=
+  f false false false false * f true true true true =
+    f true true false false * f false false true true -
+    f true false true false * f false true false true +
+    f true false false true * f false true true false
+
+/-- The supplied rational signed EQ4 table violates the necessary quadric. -/
+theorem normalized_eq4_violates_quadric : ¬ Quadric4 normalizedSignature := by
+  norm_num [Quadric4, normalized_signature_is_eq4]
+
+theorem normalizedWeight_nonzero_iff_distinct (a b : Nat) :
+    normalizedWeight a b ≠ 0 ↔ a ≠ b := by
+  by_cases hab : a = b
+  · simp [normalizedWeight, weight, hab]
+  · by_cases hbound : a < 4 ∧ b < 4 <;>
+      by_cases hzero : a = 0 ∨ b = 0 <;>
+      norm_num [normalizedWeight, weight, hab, hbound, hzero]
+
+def orientationSign (b : Bool) : Int := if b then -1 else 1
+
+/-- Coherence of the six determinant coefficients on a three-by-three
+bipartite subgraph. The corresponding six Pfaffian coefficients differ
+from these by one common sign, which does not change coherence. -/
+def BipartiteOrientationCoherent
+    (a00 a01 a02 a10 a11 a12 a20 a21 a22 : Bool) : Prop :=
+  let s00 := orientationSign a00
+  let s01 := orientationSign a01
+  let s02 := orientationSign a02
+  let s10 := orientationSign a10
+  let s11 := orientationSign a11
+  let s12 := orientationSign a12
+  let s20 := orientationSign a20
+  let s21 := orientationSign a21
+  let s22 := orientationSign a22
+  let base := s00 * s11 * s22
+  base = -(s00 * s12 * s21) ∧
+  base = -(s01 * s10 * s22) ∧
+  base = s01 * s12 * s20 ∧
+  base = s02 * s10 * s21 ∧
+  base = -(s02 * s11 * s20)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 2000000 in
+/-- All 512 edge-sign assignments fail to align the six matching terms.
+These matchings are already present in the complete six-vertex graph. -/
+theorem no_bipartite_orientation_signing :
+    ∀ a00 a01 a02 a10 a11 a12 a20 a21 a22 : Bool,
+      ¬ BipartiteOrientationCoherent a00 a01 a02 a10 a11 a12 a20 a21 a22 := by
+  unfold BipartiteOrientationCoherent
+  decide
+
+section CommonBasis
+
+variable {K : Type*} [Field K]
+
+def SymmetricEvenQuadric (f0 f2 f4 : K) : Prop := f0 * f4 = f2 * f2
+
+/-- Tensor-square parity for a paired pin: either its two odd entries vanish,
+or both even entries vanish. The odd entries are both x*y. -/
+def pairedPinParity (x y : K) : Prop := x * y = 0 ∨ (x ^ 2 = 0 ∧ y ^ 2 = 0)
+
+theorem pairedPinParity_iff_pinParity (x y : K) :
+    pairedPinParity x y ↔ pinParity x y := by
+  constructor
+  · intro h
+    rcases h with hxy | ⟨hx, _⟩
+    · exact mul_eq_zero.mp hxy
+    · exact Or.inl (by simpa using hx)
+  · intro h
+    left
+    exact mul_eq_zero.mpr h
+
+/-- The actual paired pin encoding imposes the same monomial restriction when
+one common basis acts on both physical ports and admits both paired pins. -/
+theorem paired_pins_force_monomial (a b c d : K)
+    (hinv : det2 a b c d ≠ 0)
+    (hp0 : pairedPinParity a c) (hp1 : pairedPinParity b d) :
+    (b = 0 ∧ c = 0 ∧ a ≠ 0 ∧ d ≠ 0) ∨
+    (a = 0 ∧ d = 0 ∧ b ≠ 0 ∧ c ≠ 0) :=
+  pins_force_monomial a b c d hinv
+    ((pairedPinParity_iff_pinParity a c).mp hp0)
+    ((pairedPinParity_iff_pinParity b d).mp hp1)
+
+/-- A common basis preserving the two paired pins cannot make EQ4 obey even
+the four-boundary Pfaffian quadric. This needs no support-faithfulness premise. -/
+theorem paired_pins_obstruct_dual_eq4_quadric (a b c d : K)
+    (hinv : det2 a b c d ≠ 0)
+    (hp0 : pairedPinParity a c) (hp1 : pairedPinParity b d) :
+    ¬ SymmetricEvenQuadric (dualEq4 a b c d 0)
+      (dualEq4 a b c d 2) (dualEq4 a b c d 4) := by
+  obtain ⟨h0, _, h2, _, h4⟩ := pins_preserve_dual_eq4_support a b c d hinv
+    ((pairedPinParity_iff_pinParity a c).mp hp0)
+    ((pairedPinParity_iff_pinParity b d).mp hp1)
+  intro h
+  unfold SymmetricEvenQuadric at h
+  rw [h2, mul_zero] at h
+  exact (mul_ne_zero h0 h4) h
+
+/-- The common-basis EQ4 quadric has a concrete factorization. -/
+theorem dual_eq4_quadric_factorization (a b c d : K) :
+    dualEq4 a b c d 0 * dualEq4 a b c d 4 - (dualEq4 a b c d 2) ^ 2 =
+      (det2 a b c d) ^ 2 * (a * d + b * c) ^ 2 := by
+  norm_num [dualEq4, det2]
+  ring
+
+theorem invertible_eq4_quadric_forces_sum_zero (a b c d : K)
+    (hinv : det2 a b c d ≠ 0)
+    (hq : SymmetricEvenQuadric (dualEq4 a b c d 0)
+      (dualEq4 a b c d 2) (dualEq4 a b c d 4)) :
+    a * d + b * c = 0 := by
+  have h := dual_eq4_quadric_factorization a b c d
+  have hz : (det2 a b c d) ^ 2 * (a * d + b * c) ^ 2 = 0 := by
+    rw [← h]
+    exact sub_eq_zero.mpr (by simpa [SymmetricEvenQuadric, pow_two] using hq)
+  have hs := (mul_eq_zero.mp hz).resolve_left (pow_ne_zero _ hinv)
+  simpa using hs
+
+end CommonBasis
+
+open SignedClauseGadgets
+
+def fullOr3Signature (x0 x1 x2 x3 x4 x5 : Bool) : ℚ :=
+  partition or3Weight
+    (port 0 x0 ++ port 1 x1 ++ port 2 x2 ++ port 3 x3 ++ port 4 x4 ++ port 5 x5)
+
+def sumBool (f : Bool → ℚ) : ℚ := f false + f true
+
+def basisEntry (a b c d : ℚ) (y x : Bool) : ℚ :=
+  if y then (if x then d else c) else (if x then b else a)
+
+/-- Apply one common basis to every physical port of the full six-port clause
+signature. The sum includes all 64 boundary states, not just paired states. -/
+def transformedOr3 (a b c d : ℚ) (y0 y1 y2 y3 y4 y5 : Bool) : ℚ :=
+  sumBool fun x0 => sumBool fun x1 => sumBool fun x2 =>
+  sumBool fun x3 => sumBool fun x4 => sumBool fun x5 =>
+    basisEntry a b c d y0 x0 * basisEntry a b c d y1 x1 *
+    basisEntry a b c d y2 x2 * basisEntry a b c d y3 x3 *
+    basisEntry a b c d y4 x4 * basisEntry a b c d y5 x5 *
+    fullOr3Signature x0 x1 x2 x3 x4 x5
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 2000000 in
+/-- Hadamard fixes the EQ4 quadric but the actual full OR3 signature then has
+a nonzero even entry and a nonzero odd entry, violating matchgate parity. -/
+theorem hadamard_or3_mixed_parity_values :
+    transformedOr3 1 1 1 (-1) false false false false false false = 8 ∧
+    transformedOr3 1 1 1 (-1) true false false false false false = -8 := by
+  norm_num [transformedOr3, sumBool, basisEntry, fullOr3Signature,
+    port, partition, or3Weight, edge, List.erase]
+
+def Eq4Parity (a b c d : ℚ) : Prop :=
+  (dualEq4 a b c d 1 = 0 ∧ dualEq4 a b c d 3 = 0) ∨
+  (dualEq4 a b c d 0 = 0 ∧ dualEq4 a b c d 2 = 0 ∧ dualEq4 a b c d 4 = 0)
+
+theorem rational_invertible_eq4_parity_is_even (a b c d : ℚ)
+    (hinv : det2 a b c d ≠ 0) (hp : Eq4Parity a b c d) :
+    dualEq4 a b c d 1 = 0 ∧ dualEq4 a b c d 3 = 0 := by
+  rcases hp with hp | ⟨h0, _, _⟩
+  · exact hp
+  · have hz : d ^ 4 + c ^ 4 = 0 := by
+      norm_num [dualEq4, neg_pow] at h0
+      exact h0
+    have hd4 : 0 ≤ d ^ 4 := by positivity
+    have hc4 : 0 ≤ c ^ 4 := by positivity
+    have hd : d = 0 := by
+      have h : d ^ 4 = 0 := by linarith
+      simpa using h
+    have hc : c = 0 := by
+      have h : c ^ 4 = 0 := by linarith
+      simpa using h
+    exact (hinv (by simp [det2, hd, hc])).elim
+
+/-- Over the rationals, even parity and the EQ4 quadric force one of two
+row-scaled Hadamard forms. This is a classification of this common-basis
+candidate, not a classification of all SAT representations. -/
+theorem rational_eq4_common_basis_classification (a b c d : ℚ)
+    (hinv : det2 a b c d ≠ 0)
+    (h1 : dualEq4 a b c d 1 = 0)
+    (hq : SymmetricEvenQuadric (dualEq4 a b c d 0)
+      (dualEq4 a b c d 2) (dualEq4 a b c d 4)) :
+    a ≠ 0 ∧ c ≠ 0 ∧ ((b = a ∧ d = -c) ∨ (b = -a ∧ d = c)) := by
+  have hs := invertible_eq4_quadric_forces_sum_zero a b c d hinv hq
+  have ha : a ≠ 0 := by
+    intro hz
+    apply hinv
+    unfold det2
+    rw [hz] at hs ⊢
+    nlinarith
+  have hb : b ≠ 0 := by
+    intro hz
+    apply hinv
+    unfold det2
+    rw [hz] at hs ⊢
+    nlinarith
+  have hc : c ≠ 0 := by
+    intro hz
+    apply hinv
+    unfold det2
+    rw [hz] at hs ⊢
+    nlinarith
+  have hlinear : d ^ 3 * b + c ^ 3 * a = 0 := by
+    norm_num [dualEq4] at h1
+    linear_combination -h1
+  have hmul : b * (d ^ 4 - c ^ 4) = 0 := by
+    calc
+      _ = d * (d ^ 3 * b + c ^ 3 * a) - c ^ 3 * (a * d + b * c) := by ring
+      _ = 0 := by rw [hlinear, hs]; ring
+  have hfour := (mul_eq_zero.mp hmul).resolve_left hb
+  have hfactor : ((d - c) * (d + c)) * (d ^ 2 + c ^ 2) = 0 := by
+    linear_combination hfour
+  have hpositive : 0 < d ^ 2 + c ^ 2 :=
+    add_pos_of_nonneg_of_pos (sq_nonneg d) (sq_pos_of_ne_zero hc)
+  have hsplit := (mul_eq_zero.mp hfactor).resolve_right (ne_of_gt hpositive)
+  refine ⟨ha, hc, ?_⟩
+  rcases mul_eq_zero.mp hsplit with hminus | hplus
+  · right
+    have hd : d = c := by linarith
+    have hab : (a + b) * c = 0 := by rw [hd] at hs; nlinarith [hs]
+    have hz := (mul_eq_zero.mp hab).resolve_right hc
+    exact ⟨by linarith, hd⟩
+  · left
+    have hd : d = -c := by linarith
+    have hab : (b - a) * c = 0 := by rw [hd] at hs; nlinarith [hs]
+    have hz := (mul_eq_zero.mp hab).resolve_right hc
+    exact ⟨by linarith, hd⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+theorem scaled_hadamard_or3_values (a c : ℚ) :
+    transformedOr3 a a c (-c) false false false false false false = 8 * a ^ 6 ∧
+    transformedOr3 a a c (-c) true false false false false false = -8 * a ^ 5 * c ∧
+    transformedOr3 a (-a) c c false false false false false false = 8 * a ^ 6 ∧
+    transformedOr3 a (-a) c c true false false false false false = -8 * a ^ 5 * c := by
+  repeat' constructor
+  all_goals norm_num [transformedOr3, sumBool, basisEntry, fullOr3Signature,
+    port, partition, or3Weight, edge, List.erase]
+  all_goals ring
+
+/-- Any pure-parity six-port signature must vanish at either this even probe
+or this odd probe. Only this necessary two-entry condition is needed. -/
+def Or3ParityProbe (a b c d : ℚ) : Prop :=
+  transformedOr3 a b c d false false false false false false = 0 ∨
+  transformedOr3 a b c d true false false false false false = 0
+
+/-- The full EQ4/OR3 dictionary has no invertible common rational basis
+satisfying these necessary matchgate parity and quadric conditions, even
+without any pin-preservation hypothesis. Equality uses the dual basis;
+the full six-port clause signature uses the primal basis. -/
+theorem no_common_rational_eq4_or3_basis (a b c d : ℚ)
+    (hinv : det2 a b c d ≠ 0)
+    (hp : Eq4Parity a b c d)
+    (hq : SymmetricEvenQuadric (dualEq4 a b c d 0)
+      (dualEq4 a b c d 2) (dualEq4 a b c d 4)) :
+    ¬ Or3ParityProbe a b c d := by
+  have h1 := (rational_invertible_eq4_parity_is_even a b c d hinv hp).1
+  obtain ⟨ha, hc, hs | hs⟩ := rational_eq4_common_basis_classification a b c d hinv h1 hq
+  · obtain ⟨hb, hd⟩ := hs
+    obtain ⟨h0, h1, _, _⟩ := scaled_hadamard_or3_values a c
+    rw [Or3ParityProbe, hb, hd, h0, h1]
+    exact not_or.mpr ⟨mul_ne_zero (by norm_num) (pow_ne_zero _ ha),
+      mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ ha)) hc⟩
+  · obtain ⟨hb, hd⟩ := hs
+    obtain ⟨_, _, h0, h1⟩ := scaled_hadamard_or3_values a c
+    rw [Or3ParityProbe, hb, hd, h0, h1]
+    exact not_or.mpr ⟨mul_ne_zero (by norm_num) (pow_ne_zero _ ha),
+      mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ ha)) hc⟩
+
+end SignedReadoutDiscriminator
+end
+
+
+/- forcing_push/lean/SignedTensorAssembly.lean -/
+section
+/-!
+# Exact signed tensor assembly for finite CNF
+
+All primitive signatures in this file are the already evaluated, actual
+weighted-pairing gadgets.  Boolean sums below are mathematical tensor
+contractions.  They are not claimed to be polynomial-time evaluations.
+
+The file separates three constructions:
+* a chain of EQ4 cells and an EQ2 end wire realizes arbitrary even fanout;
+* a product of OR3 and OR2 cells is a functional Boolean OR gate;
+* a contracted chain of those functional gates realizes an arbitrary clause,
+  with no extra satisfying-witness multiplicity.
+
+The final source contraction is exactly the number of models of a concrete
+finite CNF.  Raw graph gluing is a separate theorem, not a premise smuggled
+into this tensor statement.
+-/
+
+namespace SignedTensorAssembly
+
+open SignedMatchingEscape (normalizedSignature)
+open SignedClauseGadgets
+open scoped BigOperators
+
+/-- Each additional pair of external ports adds one EQ4 cell.  The two end
+ports are a and b.  The empty chain is the actual EQ2 edge gadget. -/
+def fanout (a b : Bool) : List (Bool × Bool) → ℚ
+  | [] => eq2Signature a b
+  | (x, y) :: rest =>
+      ∑ t : Bool, normalizedSignature a t x y * fanout t b rest
+
+/-- All internal chain wires are eliminated exactly, including their
+multiplicities.  A list of d-1 pairs gives 2d external ports and d-1 EQ4 cells. -/
+theorem fanout_exact (a b : Bool) (pairs : List (Bool × Bool)) :
+    fanout a b pairs =
+      if (a == b) && pairs.all (fun p => (p.1 == a) && (p.2 == a)) then 1 else 0 := by
+  induction pairs generalizing a b with
+  | nil => simpa [fanout] using eq2_exact a b
+  | cons p rest ih =>
+      rcases p with ⟨x, y⟩
+      simp only [fanout, Fintype.sum_bool, ih,
+        SignedMatchingEscape.normalized_signature_is_eq4]
+      cases a <;> cases b <;> cases x <;> cases y <;> simp
+
+/-- Fanout on an explicitly listed set of independently assigned port pairs.
+There is no paired-input promise: each component of each pair is free. -/
+theorem fanout_on_set {O : Type*} [DecidableEq O]
+    (s : Finset O) (w : O → Bool × Bool) (a : Bool) :
+    fanout a a (s.toList.map w) =
+      if ∀ o ∈ s, w o = (a, a) then 1 else 0 := by
+  classical
+  rw [fanout_exact]
+  have h : (s.toList.map w).all (fun p => (p.1 == a) && (p.2 == a)) = true ↔
+      ∀ o ∈ s, w o = (a, a) := by
+    simp only [List.all_eq_true, List.mem_map, Finset.mem_toList,
+      Bool.and_eq_true, beq_iff_eq]
+    constructor
+    · intro h o ho
+      have hp := h (w o) ⟨o, ho, rfl⟩
+      exact Prod.ext hp.1 hp.2
+    · intro h p hp
+      obtain ⟨o, ho, rfl⟩ := hp
+      rw [h o ho]
+      exact ⟨rfl, rfl⟩
+  simp only [beq_self_eq_true, Bool.true_and, h]
+
+/-- Group the actual source-occurrence ports by their owner variable. -/
+noncomputable def copyLayer {O : Type*} [Fintype O] [DecidableEq O]
+    {n : Nat} (owner : O → Fin n) (a : Fin n → Bool) (w : O → Bool × Bool) : ℚ :=
+  ∏ i : Fin n, fanout (a i) (a i)
+    (((Finset.univ.filter fun o => owner o = i).toList).map w)
+
+def copiedState {O : Type*} {n : Nat} (owner : O → Fin n)
+    (a : Fin n → Bool) : O → Bool × Bool := fun o => (a (owner o), a (owner o))
+
+/-- Every invalid pair and every inconsistent copy has zero weight in the
+actual EQ4-chain product.  This is a statement over all physical port states. -/
+theorem copyLayer_exact {O : Type*} [Fintype O] [DecidableEq O]
+    {n : Nat} (owner : O → Fin n) (a : Fin n → Bool) (w : O → Bool × Bool) :
+    copyLayer owner a w = if w = copiedState owner a then 1 else 0 := by
+  classical
+  by_cases hw : w = copiedState owner a
+  · subst w
+    simp only [ite_true]
+    unfold copyLayer
+    apply Finset.prod_eq_one
+    intro i hi
+    rw [fanout_on_set]
+    apply ite_eq_left
+    intro o ho
+    have hoi : owner o = i := by simpa using ho
+    simp [copiedState, hoi]
+  · rw [ite_eq_right hw]
+    have hex : ∃ o, w o ≠ (a (owner o), a (owner o)) := by
+      by_contra h
+      apply hw
+      funext o
+      simpa [copiedState] using not_exists.mp h o
+    obtain ⟨o, ho⟩ := hex
+    unfold copyLayer
+    apply Finset.prod_eq_zero (Finset.mem_univ (owner o))
+    rw [fanout_on_set]
+    apply ite_eq_right
+    intro hall
+    exact ho (hall o (by simp))
+
+/-- Complete elimination of every independently assigned occurrence port,
+for an arbitrary receiver on those ports.  No property of the receiver at
+invalid/unpaired inputs is assumed. -/
+theorem copyLayer_eliminate {O : Type*} [Fintype O] [DecidableEq O]
+    {n : Nat} (owner : O → Fin n) (a : Fin n → Bool)
+    (receiver : (O → Bool × Bool) → ℚ) :
+    (∑ w : O → Bool × Bool, copyLayer owner a w * receiver w) =
+      receiver (copiedState owner a) := by
+  classical
+  simp [copyLayer_exact]
+
+/-- Closing the two end ports of each chain by the same summed variable
+index gives a full Boolean-wire contraction.  Variables with no occurrences
+still contribute their two possible values, as required for model counting. -/
+noncomputable def physicalCopyContraction {O : Type*} [Fintype O] [DecidableEq O]
+    {n : Nat} (owner : O → Fin n) (receiver : (O → Bool × Bool) → ℚ) : ℚ :=
+  ∑ a : Fin n → Bool, ∑ w : O → Bool × Bool,
+    copyLayer owner a w * receiver w
+
+theorem physicalCopyContraction_exact {O : Type*} [Fintype O] [DecidableEq O]
+    {n : Nat} (owner : O → Fin n) (receiver : (O → Bool × Bool) → ℚ) :
+    physicalCopyContraction owner receiver =
+      ∑ a : Fin n → Bool, receiver (copiedState owner a) := by
+  classical
+  simp only [physicalCopyContraction, copyLayer_eliminate]
+
+/-- The closed construction contains exactly one EQ4 cell per paired
+occurrence, plus one EQ2 end wire per variable. -/
+theorem copyLayer_eq4_count {O : Type*} [Fintype O] [DecidableEq O]
+    {n : Nat} (owner : O → Fin n) :
+    (∑ i : Fin n, (Finset.univ.filter fun o => owner o = i).card) = Fintype.card O := by
+  classical
+  simpa using (Finset.card_eq_sum_card_fiberwise
+    (s := (Finset.univ : Finset O)) (t := (Finset.univ : Finset (Fin n)))
+    (f := owner) (by simp)).symm
+
+/-- The exact functional OR relation, built from the stable signed clause
+gadgets: z = x OR y.  This is parsimonious in z. -/
+def orGate (x y z : Bool) : ℚ :=
+  or3Signature x y (!z) * or2Signature (!x) z * or2Signature (!y) z
+
+theorem orGate_exact (x y z : Bool) :
+    orGate x y z = if z == (x || y) then 1 else 0 := by
+  cases x <;> cases y <;> cases z <;>
+    norm_num [orGate, or3_exact, or2_exact]
+
+/-- A functional gate has one legal output, so contracting it contributes
+neither a multiplicity factor nor a merely existential equivalence. -/
+theorem orGate_eliminate (x y : Bool) (receiver : Bool → ℚ) :
+    (∑ z : Bool, orGate x y z * receiver z) = receiver (x || y) := by
+  rw [Fintype.sum_bool]
+  cases x <;> cases y <;> simp [orGate_exact]
+
+def literalWire (negated x y : Bool) : ℚ :=
+  if negated then neq2Signature x y else eq2Signature x y
+
+def literalValue (negated x : Bool) : Bool := if negated then !x else x
+
+/-- Both copied ports of a signed literal are transported by actual EQ2 or
+NEQ2 gadgets.  The arbitrary receiver need not factor over its two ports. -/
+theorem paired_literal_eliminate (negated x : Bool) (receiver : Bool → Bool → ℚ) :
+    (∑ u : Bool, ∑ v : Bool,
+      literalWire negated x u * literalWire negated x v * receiver u v) =
+      receiver (literalValue negated x) (literalValue negated x) := by
+  simp only [Fintype.sum_bool]
+  cases negated <;> cases x <;>
+    simp [literalWire, literalValue, eq2_exact, neq2_exact]
+
+/-- A carry chain ends in the actual OR1 gadget, which forces its final
+output to true.  Each other step contracts one functional OR gate. -/
+def clauseTail (carry : Bool) : List Bool → ℚ
+  | [] => or1Signature carry
+  | x :: rest => ∑ z : Bool, orGate carry x z * clauseTail z rest
+
+theorem clauseTail_exact (carry : Bool) (values : List Bool) :
+    clauseTail carry values = if carry || values.any id then 1 else 0 := by
+  induction values generalizing carry with
+  | nil => simpa [clauseTail] using or1_exact carry
+  | cons x rest ih =>
+      change (∑ z : Bool, orGate carry x z * clauseTail z rest) = _
+      rw [orGate_eliminate, ih]
+      simp [Bool.or_assoc]
+
+/-- An empty clause is the scalar zero.  A nonempty clause uses a functional
+OR chain and its final OR1 pin. -/
+def clauseTensor : List Bool → ℚ
+  | [] => 0
+  | x :: rest => clauseTail x rest
+
+theorem clauseTensor_exact (values : List Bool) :
+    clauseTensor values = if values.any id then 1 else 0 := by
+  cases values with
+  | nil => simp [clauseTensor]
+  | cons x rest => simpa [clauseTensor] using clauseTail_exact x rest
+
+/-- Concrete source literals.  No width-three restriction is imposed. -/
+structure Literal (n : Nat) where
+  var : Fin n
+  negated : Bool
+  deriving DecidableEq
+
+abbrev Clause (n : Nat) := List (Literal n)
+abbrev CNF (n : Nat) := List (Clause n)
+abbrev Assignment (n : Nat) := Fin n → Bool
+
+def evalLiteral {n : Nat} (a : Assignment n) (l : Literal n) : Bool :=
+  literalValue l.negated (a l.var)
+
+def evalClause {n : Nat} (a : Assignment n) (c : Clause n) : Bool :=
+  (c.map (evalLiteral a)).any id
+
+def evalCNF {n : Nat} (a : Assignment n) (f : CNF n) : Bool :=
+  f.all (evalClause a)
+
+/-- This is a product of the actual recursively contracted signed clause
+gadgets.  Source variables are the shared external tensor indices. -/
+def sourceTensor {n : Nat} (f : CNF n) (a : Assignment n) : ℚ :=
+  (f.map fun c => clauseTensor (c.map (evalLiteral a))).prod
+
+private theorem indicator_and (p q : Bool) :
+    ((if p then 1 else 0) * (if q then 1 else 0) : ℚ) =
+      if p && q then 1 else 0 := by
+  cases p <;> cases q <;> norm_num
+
+private theorem product_indicators (values : List Bool) :
+    (values.map fun b => (if b then 1 else 0 : ℚ)).prod =
+      if values.all id then 1 else 0 := by
+  induction values with
+  | nil => simp
+  | cons b rest ih =>
+      cases b <;> simp [ih]
+
+theorem sourceTensor_exact {n : Nat} (f : CNF n) (a : Assignment n) :
+    sourceTensor f a = if evalCNF a f then 1 else 0 := by
+  have hmap : (f.map fun c => clauseTensor (c.map (evalLiteral a))) =
+      ((f.map (evalClause a)).map fun b => (if b then 1 else 0 : ℚ)) := by
+    simp only [List.map_map]
+    apply List.map_congr_left
+    intro c hc
+    exact clauseTensor_exact _
+  unfold sourceTensor
+  rw [hmap, product_indicators]
+  simp [evalCNF]
+
+def contraction {n : Nat} (f : CNF n) : ℚ :=
+  ∑ a : Assignment n, sourceTensor f a
+
+def modelCount {n : Nat} (f : CNF n) : Nat :=
+  (Finset.univ.filter fun a : Assignment n => evalCNF a f = true).card
+
+/-- Exact counting, not only satisfiability: no multiplicity from clause
+chain intermediates survives the contraction. -/
+theorem contraction_eq_modelCount {n : Nat} (f : CNF n) :
+    contraction f = (modelCount f : ℚ) := by
+  simp only [contraction, sourceTensor_exact, modelCount]
+  simp
+
+/-- Primitive OR-cell counts of the recursive clause construction.  Empty
+clauses are scalar zero; the zero scalar can be implemented by one isolated
+internal vertex if a raw matching graph is required. -/
+def clauseCells : Nat → Nat
+  | 0 => 0
+  | k + 1 => 3 * k + 1
+
+def clauseInternalWires : Nat → Nat
+  | 0 => 0
+  | k + 1 => k
+
+def sourceCells {n : Nat} (f : CNF n) : Nat :=
+  (f.map fun c => clauseCells c.length).sum
+
+def sourceInternalWires {n : Nat} (f : CNF n) : Nat :=
+  (f.map fun c => clauseInternalWires c.length).sum
+
+def literalOccurrences {n : Nat} (f : CNF n) : Nat :=
+  (f.map List.length).sum
+
+theorem source_cell_bound {n : Nat} (f : CNF n) :
+    sourceCells f ≤ 3 * literalOccurrences f := by
+  induction f with
+  | nil => simp [sourceCells, literalOccurrences]
+  | cons c rest ih =>
+      have hc : clauseCells c.length ≤ 3 * c.length := by
+        cases c.length <;> simp [clauseCells]
+      simp only [sourceCells, literalOccurrences, List.map_cons, List.sum_cons] at *
+      omega
+
+theorem source_internal_wire_bound {n : Nat} (f : CNF n) :
+    sourceInternalWires f ≤ literalOccurrences f := by
+  induction f with
+  | nil => simp [sourceInternalWires, literalOccurrences]
+  | cons c rest ih =>
+      have hc : clauseInternalWires c.length ≤ c.length := by
+        cases c.length <;> simp [clauseInternalWires]
+      simp only [sourceInternalWires, literalOccurrences, List.map_cons, List.sum_cons] at *
+      omega
+
+end SignedTensorAssembly
+end
+
+
+/- forcing_push/lean/SignedFactorNetwork.lean -/
+section
+/-!
+# Full Boolean-port assembly of the signed clause dictionary
+
+Unlike a paired-domain evaluation, `network` sums over every assignment to
+both ports of every occurrence and every literal-transport wire.  The actual
+EQ4 copy layer forces the paired states before an OR signature table is used.
+This is a tensor theorem.  Identifying this contraction with one raw graph's
+matching partition still requires the independent graph-gluing theorem.
+-/
+
+namespace SignedFactorNetwork
+
+open SignedMatchingEscape (partition)
+open SignedClauseGadgets
+open SignedTensorAssembly
+open scoped BigOperators
+
+def signedPorts {O : Type*} (negated : O → Bool) (w : O → Bool × Bool) :
+    O → Bool × Bool := fun o =>
+  (literalValue (negated o) (w o).1, literalValue (negated o) (w o).2)
+
+theorem literalWire_exact (negated x y : Bool) :
+    literalWire negated x y = if y = literalValue negated x then 1 else 0 := by
+  cases negated <;> cases x <;> cases y <;>
+    norm_num [literalWire, literalValue, eq2_exact, neq2_exact]
+
+noncomputable def wireLayer {O : Type*} [Fintype O] (negated : O → Bool)
+    (w v : O → Bool × Bool) : ℚ :=
+  ∏ o : O, literalWire (negated o) (w o).1 (v o).1 *
+    literalWire (negated o) (w o).2 (v o).2
+
+private theorem pair_wire_exact (negated : Bool) (w v : Bool × Bool) :
+    literalWire negated w.1 v.1 * literalWire negated w.2 v.2 =
+      if v = (literalValue negated w.1, literalValue negated w.2) then 1 else 0 := by
+  rcases w with ⟨w₀, w₁⟩
+  rcases v with ⟨v₀, v₁⟩
+  cases negated <;> cases w₀ <;> cases w₁ <;> cases v₀ <;> cases v₁ <;>
+    norm_num [literalWire_exact, literalValue]
+
+theorem wireLayer_exact {O : Type*} [Fintype O] (negated : O → Bool)
+    (w v : O → Bool × Bool) :
+    wireLayer negated w v = if v = signedPorts negated w then 1 else 0 := by
+  classical
+  by_cases hv : v = signedPorts negated w
+  · subst v
+    simp [wireLayer, literalWire_exact, signedPorts]
+  · rw [ite_eq_right hv]
+    have hex : ∃ o, v o ≠ signedPorts negated w o := by
+      by_contra h
+      apply hv
+      funext o
+      simpa using not_exists.mp h o
+    obtain ⟨o, ho⟩ := hex
+    unfold wireLayer
+    apply Finset.prod_eq_zero (Finset.mem_univ o)
+    rw [pair_wire_exact]
+    exact ite_eq_right ho
+
+theorem wireLayer_eliminate {O : Type*} [Fintype O] [DecidableEq O] (negated : O → Bool)
+    (w : O → Bool × Bool) (receiver : (O → Bool × Bool) → ℚ) :
+    (∑ v : O → Bool × Bool, wireLayer negated w v * receiver v) =
+      receiver (signedPorts negated w) := by
+  classical
+  simp [wireLayer_exact]
+
+/-- Complete Boolean-port contraction, with both literal transport and
+variable fanout implemented by the concrete matching signatures. -/
+noncomputable def network {O : Type*} [Fintype O] [DecidableEq O]
+    {n : Nat} (owner : O → Fin n) (negated : O → Bool)
+    (receiver : (O → Bool × Bool) → ℚ) : ℚ :=
+  ∑ a : Fin n → Bool, ∑ w : O → Bool × Bool,
+    copyLayer owner a w *
+      (∑ v : O → Bool × Bool, wireLayer negated w v * receiver v)
+
+/-- The receiver is unrestricted at unpaired inputs.  All those inputs have
+been eliminated by the concrete copy and transport layers, not omitted from
+the summation domain. -/
+theorem network_exact {O : Type*} [Fintype O] [DecidableEq O]
+    {n : Nat} (owner : O → Fin n) (negated : O → Bool)
+    (receiver : (O → Bool × Bool) → ℚ) :
+    network owner negated receiver =
+      ∑ a : Fin n → Bool, receiver (signedPorts negated (copiedState owner a)) := by
+  classical
+  simp only [network, wireLayer_eliminate, copyLayer_eliminate]
+
+def rawOr1 (p : Bool × Bool) : ℚ :=
+  partition or1Weight (port 0 p.1 ++ port 1 p.2)
+
+def rawOr2 (p q : Bool × Bool) : ℚ :=
+  partition or2Weight (port 0 p.1 ++ port 1 p.2 ++ port 2 q.1 ++ port 3 q.2)
+
+def rawOr3 (p q r : Bool × Bool) : ℚ :=
+  partition or3Weight
+    (port 0 p.1 ++ port 1 p.2 ++ port 2 q.1 ++ port 3 q.2 ++
+      port 4 r.1 ++ port 5 r.2)
+
+theorem rawOr1_paired (x : Bool) : rawOr1 (x, x) = or1Signature x := by
+  cases x <;> rfl
+
+theorem rawOr2_paired (x y : Bool) : rawOr2 (x, x) (y, y) = or2Signature x y := by
+  cases x <;> cases y <;> rfl
+
+theorem rawOr3_paired (x y z : Bool) :
+    rawOr3 (x, x) (y, y) (z, z) = or3Signature x y z := by
+  cases x <;> cases y <;> cases z <;> rfl
+
+/-- A concrete source dictionary, including empty clauses. -/
+inductive Cell (n : Nat) where
+  | zero
+  | one (x : Literal n)
+  | two (x y : Literal n)
+  | three (x y z : Literal n)
+
+abbrev Cell.arity {n : Nat} : Cell n → Nat
+  | .zero => 0
+  | .one _ => 1
+  | .two _ _ => 2
+  | .three _ _ _ => 3
+
+def Cell.slot {n : Nat} : (c : Cell n) → Fin c.arity → Literal n
+  | .zero, i => nomatch i
+  | .one x, _ => x
+  | .two x y, i => if i.val = 0 then x else y
+  | .three x y z, i => if i.val = 0 then x else if i.val = 1 then y else z
+
+def Cell.eval {n : Nat} (a : Assignment n) : Cell n → Bool
+  | .zero => false
+  | .one x => evalLiteral a x
+  | .two x y => evalLiteral a x || evalLiteral a y
+  | .three x y z => evalLiteral a x || evalLiteral a y || evalLiteral a z
+
+def Cell.raw {n : Nat} : (c : Cell n) → (Fin c.arity → Bool × Bool) → ℚ
+  | .zero, _ => 0
+  | .one _, w => rawOr1 (w 0)
+  | .two _ _, w => rawOr2 (w 0) (w 1)
+  | .three _ _ _, w => rawOr3 (w 0) (w 1) (w 2)
+
+theorem Cell.raw_paired {n : Nat} (c : Cell n) (a : Assignment n) :
+    c.raw (fun i => (evalLiteral a (c.slot i), evalLiteral a (c.slot i))) =
+      if c.eval a then 1 else 0 := by
+  cases c <;> simp [Cell.raw, Cell.slot, Cell.eval,
+    rawOr1_paired, rawOr2_paired, rawOr3_paired, or1_exact, or2_exact, or3_exact]
+  split_ifs <;> simp_all
+
+abbrev Program (n m : Nat) := Fin m → Cell n
+abbrev Occurrence {n m : Nat} (p : Program n m) := Σ j : Fin m, Fin (p j).arity
+
+def occurrenceLiteral {n m : Nat} (p : Program n m) (o : Occurrence p) : Literal n :=
+  (p o.1).slot o.2
+
+def owner {n m : Nat} (p : Program n m) (o : Occurrence p) : Fin n :=
+  (occurrenceLiteral p o).var
+
+def negated {n m : Nat} (p : Program n m) (o : Occurrence p) : Bool :=
+  (occurrenceLiteral p o).negated
+
+noncomputable def receiver {n m : Nat} (p : Program n m)
+    (w : Occurrence p → Bool × Bool) : ℚ :=
+  ∏ j : Fin m, (p j).raw (fun i => w ⟨j, i⟩)
+
+def programEval {n m : Nat} (p : Program n m) (a : Assignment n) : Bool :=
+  (List.ofFn fun j => (p j).eval a).all id
+
+noncomputable def programNetwork {n m : Nat} (p : Program n m) : ℚ :=
+  network (owner p) (negated p) (receiver p)
+
+def programModelCount {n m : Nat} (p : Program n m) : Nat :=
+  (Finset.univ.filter fun a : Assignment n => programEval p a = true).card
+
+theorem receiver_copied {n m : Nat} (p : Program n m) (a : Assignment n) :
+    receiver p (signedPorts (negated p) (copiedState (owner p) a)) =
+      if programEval p a then 1 else 0 := by
+  classical
+  have hp : ∀ j : Fin m,
+      (p j).raw (fun i => signedPorts (negated p) (copiedState (owner p) a) ⟨j, i⟩) =
+        if (p j).eval a then 1 else 0 := by
+    intro j
+    simpa [signedPorts, copiedState, owner, negated, occurrenceLiteral, evalLiteral]
+      using (p j).raw_paired a
+  unfold receiver
+  simp only [hp]
+  by_cases h : ∀ j, (p j).eval a = true
+  · simp [programEval, h]
+  · have hz : ∃ j, (p j).eval a = false := by
+      simpa using not_forall.mp h
+    obtain ⟨j, hj⟩ := hz
+    have hprod : (∏ j : Fin m, (if (p j).eval a then 1 else 0 : ℚ)) = 0 := by
+      apply Finset.prod_eq_zero (Finset.mem_univ j)
+      simp [hj]
+    rw [hprod]
+    simp [programEval, List.all_eq_true, h]
+
+/-- Every source in the concrete width-at-most-three dictionary has an exact
+full-port signed tensor representation.  Existence and counting are both
+preserved, including unused variables and empty clauses. -/
+theorem programNetwork_eq_modelCount {n m : Nat} (p : Program n m) :
+    programNetwork p = (programModelCount p : ℚ) := by
+  classical
+  simp only [programNetwork, network_exact, receiver_copied, programModelCount]
+  simp
+
+theorem occurrence_count {n m : Nat} (p : Program n m) :
+    Fintype.card (Occurrence p) = ∑ j : Fin m, (p j).arity := by
+  simp [Occurrence, Fintype.card_sigma]
+
+theorem occurrence_bound {n m : Nat} (p : Program n m) :
+    Fintype.card (Occurrence p) ≤ 3 * m := by
+  rw [occurrence_count]
+  calc
+    (∑ j : Fin m, (p j).arity) ≤ ∑ _j : Fin m, 3 := by
+      apply Finset.sum_le_sum
+      intro j hj
+      cases p j <;> simp [Cell.arity]
+    _ = 3 * m := by simp [Nat.mul_comm]
+
+/-- Actual dictionary-cell count: one EQ4 per paired occurrence, one EQ2 end
+wire per source variable, two EQ2/NEQ2 transport cells per occurrence, and one
+clause cell per source cell. -/
+def networkCells {n m : Nat} (p : Program n m) : Nat :=
+  3 * Fintype.card (Occurrence p) + n + m
+
+theorem network_cell_bound {n m : Nat} (p : Program n m) :
+    networkCells p ≤ 10 * m + n := by
+  have h := occurrence_bound p
+  unfold networkCells
+  omega
+
+/-- Summing local gadget-vertex counts gives this pre-gluing size bound:
+six vertices per EQ4, two per end wire, at most three per transport cell,
+and at most six per clause cell (including the isolated zero scalar gadget).
+This counts descriptions; it does not assert a graph-gluing correspondence. -/
+def localVertices {n m : Nat} (p : Program n m) : Nat :=
+  12 * Fintype.card (Occurrence p) + 2 * n + 6 * m
+
+theorem local_vertex_bound {n m : Nat} (p : Program n m) :
+    localVertices p ≤ 42 * m + 2 * n := by
+  have h := occurrence_bound p
+  unfold localVertices
+  omega
+
+end SignedFactorNetwork
+end
+
+
+/- forcing_push/lean/SignedCNFTensorNetwork.lean -/
+section
+/-!
+# A full-port signed tensor network for every finite CNF
+
+An open three-variable network of concrete matching signatures realizes the
+functional OR gate on paired ports.  Crucially, an unpaired output has zero
+weight.  Arbitrary clauses are assembled by summing over both independent
+output-port bits of each such gate.  The outer source network also sums over
+every occurrence port and every transport port.
+
+Thus the final theorem is not restricted to a paired summation domain.  It
+is still a tensor contraction theorem; raw graph gluing and the concrete
+renaming of every gadget vertex remain separate representation obligations.
+-/
+
+namespace SignedCNFTensorNetwork
+
+open SignedClauseGadgets
+open SignedTensorAssembly
+open SignedFactorNetwork
+open scoped BigOperators
+
+noncomputable def openCopyLayer {O : Type*} [Fintype O] [DecidableEq O]
+    {n : Nat} (owner : O → Fin n) (ports : Fin n → Bool × Bool)
+    (w : O → Bool × Bool) : ℚ :=
+  ∏ i : Fin n, fanout (ports i).1 (ports i).2
+    (((Finset.univ.filter fun o => owner o = i).toList).map w)
+
+theorem openCopyLayer_zero {O : Type*} [Fintype O] [DecidableEq O]
+    {n : Nat} (owner : O → Fin n) (ports : Fin n → Bool × Bool)
+    (w : O → Bool × Bool) (i : Fin n) (h : (ports i).1 ≠ (ports i).2) :
+    openCopyLayer owner ports w = 0 := by
+  classical
+  unfold openCopyLayer
+  apply Finset.prod_eq_zero (Finset.mem_univ i)
+  simp [fanout_exact, h]
+
+noncomputable def openProgram {n m : Nat} (p : Program n m)
+    (ports : Fin n → Bool × Bool) : ℚ :=
+  ∑ w : Occurrence p → Bool × Bool,
+    openCopyLayer (owner p) ports w *
+      (∑ v : Occurrence p → Bool × Bool, wireLayer (negated p) w v * receiver p v)
+
+theorem openProgram_paired {n m : Nat} (p : Program n m) (a : Assignment n) :
+    openProgram p (fun i => (a i, a i)) = if programEval p a then 1 else 0 := by
+  classical
+  change (∑ w : Occurrence p → Bool × Bool,
+    copyLayer (owner p) a w *
+      (∑ v : Occurrence p → Bool × Bool, wireLayer (negated p) w v * receiver p v)) = _
+  simp only [wireLayer_eliminate, copyLayer_eliminate, receiver_copied]
+
+theorem openProgram_zero {n m : Nat} (p : Program n m)
+    (ports : Fin n → Bool × Bool) (i : Fin n) (h : (ports i).1 ≠ (ports i).2) :
+    openProgram p ports = 0 := by
+  classical
+  unfold openProgram
+  apply Finset.sum_eq_zero
+  intro w hw
+  rw [openCopyLayer_zero (owner p) ports w i h]
+  simp
+
+def orProgram : Program 3 3 := ![
+  .three ⟨0, false⟩ ⟨1, false⟩ ⟨2, true⟩,
+  .two ⟨0, true⟩ ⟨2, false⟩,
+  .two ⟨1, true⟩ ⟨2, false⟩]
+
+/-- Six actual external ports, with all internal port assignments contracted
+inside the open EQ4/EQ2/NEQ2/OR network. -/
+noncomputable def rawOrGate (x y z : Bool × Bool) : ℚ :=
+  openProgram orProgram ![x, y, z]
+
+theorem rawOrGate_paired (x y z : Bool) :
+    rawOrGate (x, x) (y, y) (z, z) = orGate x y z := by
+  have hports : ![(x, x), (y, y), (z, z)] =
+      (fun i => ((![x, y, z]) i, (![x, y, z]) i)) := by
+    funext i
+    fin_cases i <;> rfl
+  unfold rawOrGate
+  rw [hports, openProgram_paired]
+  cases x <;> cases y <;> cases z <;>
+    norm_num [programEval, orProgram, Cell.eval, evalLiteral, literalValue,
+      orGate_exact, List.ofFn_succ]
+
+theorem rawOrGate_unpaired_output (x y : Bool × Bool) (u v : Bool) (h : u ≠ v) :
+    rawOrGate x y (u, v) = 0 :=
+  openProgram_zero orProgram ![x, y, (u, v)] 2 h
+
+/-- All four independently assigned output-pair states are summed.  The
+two unpaired states vanish by actual fanout, and the functional gate leaves
+one paired state with weight exactly one. -/
+theorem rawOrGate_eliminate (x y : Bool) (next : (Bool × Bool) → ℚ) :
+    (∑ z : Bool × Bool, rawOrGate (x, x) (y, y) z * next z) =
+      next (x || y, x || y) := by
+  simp only [Fintype.sum_prod_type, Fintype.sum_bool]
+  rw [rawOrGate_paired, rawOrGate_paired]
+  rw [rawOrGate_unpaired_output _ _ true false (by decide),
+    rawOrGate_unpaired_output _ _ false true (by decide)]
+  cases x <;> cases y <;> simp [orGate_exact]
+
+noncomputable def rawClauseTail (carry : Bool × Bool) : List (Bool × Bool) → ℚ
+  | [] => rawOr1 carry
+  | x :: rest => ∑ z : Bool × Bool, rawOrGate carry x z * rawClauseTail z rest
+
+theorem rawClauseTail_paired (carry : Bool) (values : List Bool) :
+    rawClauseTail (carry, carry) (values.map fun x => (x, x)) =
+      if carry || values.any id then 1 else 0 := by
+  induction values generalizing carry with
+  | nil => simpa [rawClauseTail, rawOr1_paired] using or1_exact carry
+  | cons x rest ih =>
+      change (∑ z : Bool × Bool,
+        rawOrGate (carry, carry) (x, x) z *
+          rawClauseTail z (rest.map fun x => (x, x))) = _
+      rw [rawOrGate_eliminate, ih]
+      simp [Bool.or_assoc]
+
+noncomputable def rawClause : List (Bool × Bool) → ℚ
+  | [] => 0
+  | x :: rest => rawClauseTail x rest
+
+theorem rawClause_paired (values : List Bool) :
+    rawClause (values.map fun x => (x, x)) = if values.any id then 1 else 0 := by
+  cases values with
+  | nil => simp [rawClause]
+  | cons x rest => simpa [rawClause] using rawClauseTail_paired x rest
+
+abbrev SourceOccurrence {n : Nat} (f : CNF n) :=
+  Σ j : Fin f.length, Fin (f.get j).length
+
+def sourceLiteral {n : Nat} (f : CNF n) (o : SourceOccurrence f) : Literal n :=
+  (f.get o.1).get o.2
+
+def sourceOwner {n : Nat} (f : CNF n) (o : SourceOccurrence f) : Fin n :=
+  (sourceLiteral f o).var
+
+def sourceNegated {n : Nat} (f : CNF n) (o : SourceOccurrence f) : Bool :=
+  (sourceLiteral f o).negated
+
+noncomputable def sourceReceiver {n : Nat} (f : CNF n)
+    (w : SourceOccurrence f → Bool × Bool) : ℚ :=
+  ∏ j : Fin f.length, rawClause (List.ofFn fun i => w ⟨j, i⟩)
+
+noncomputable def fullCNFNetwork {n : Nat} (f : CNF n) : ℚ :=
+  network (sourceOwner f) (sourceNegated f) (sourceReceiver f)
+
+theorem sourceReceiver_paired {n : Nat} (f : CNF n) (a : Assignment n) :
+    sourceReceiver f
+      (signedPorts (sourceNegated f) (copiedState (sourceOwner f) a)) =
+        if evalCNF a f then 1 else 0 := by
+  classical
+  have hlist (j : Fin f.length) :
+      (List.ofFn fun i => signedPorts (sourceNegated f)
+        (copiedState (sourceOwner f) a) ⟨j, i⟩) =
+      (((f.get j).map (evalLiteral a)).map fun x => (x, x)) := by
+    simpa only [signedPorts, copiedState, sourceOwner, sourceNegated,
+      sourceLiteral, evalLiteral, List.get_eq_getElem, List.map_map,
+      Function.comp_def] using
+      (List.ofFn_getElem_eq_map (f.get j) (fun l => (evalLiteral a l, evalLiteral a l)))
+  have hlocal (j : Fin f.length) :
+      rawClause (List.ofFn fun i => signedPorts (sourceNegated f)
+        (copiedState (sourceOwner f) a) ⟨j, i⟩) =
+      if evalClause a (f.get j) then 1 else 0 := by
+    rw [hlist, rawClause_paired]
+    rfl
+  unfold sourceReceiver
+  simp only [hlocal]
+  by_cases h : ∀ j : Fin f.length, evalClause a (f.get j) = true
+  · have hf : evalCNF a f = true := by
+      simpa [evalCNF, List.all_eq_true, List.mem_iff_get] using h
+    rw [hf]
+    simp only [ite_true]
+    apply Finset.prod_eq_one
+    intro j hj
+    exact ite_eq_left (h j)
+  · have hz : ∃ j : Fin f.length, evalClause a (f.get j) = false := by
+      simpa using not_forall.mp h
+    obtain ⟨j, hj⟩ := hz
+    have hprod : (∏ j : Fin f.length, (if evalClause a (f.get j) then 1 else 0 : ℚ)) = 0 := by
+      apply Finset.prod_eq_zero (Finset.mem_univ j)
+      rw [hj]
+      rfl
+    rw [hprod]
+    have hf : evalCNF a f = false := by
+      rw [Bool.eq_false_iff]
+      intro hall
+      have hall' : ∀ c ∈ f, evalClause a c = true := by
+        simpa [evalCNF, List.all_eq_true] using hall
+      have := hall' (f.get j) (List.get_mem _ _)
+      rw [hj] at this
+      contradiction
+    simp [hf]
+
+/-- Every finite CNF, of arbitrary clause width, has an exact signed tensor
+contraction built from the concrete local matching dictionary.  All physical
+occurrence ports, transport ports, fanout-chain wires, and clause-output pairs
+are included in the sums and eliminated exactly. -/
+theorem fullCNFNetwork_eq_modelCount {n : Nat} (f : CNF n) :
+    fullCNFNetwork f = (modelCount f : ℚ) := by
+  classical
+  simp only [fullCNFNetwork, network_exact, sourceReceiver_paired, modelCount]
+  simp
+
+/-- The signed global contraction is nonzero exactly when the source has a
+model.  This follows from the stronger exact-count theorem, not from local
+matching existence or an assumption that cancellation cannot occur. -/
+theorem fullCNFNetwork_nonzero_iff {n : Nat} (f : CNF n) :
+    fullCNFNetwork f ≠ 0 ↔ ∃ a : Assignment n, evalCNF a f = true := by
+  rw [fullCNFNetwork_eq_modelCount]
+  simp [modelCount]
+
+theorem source_occurrence_count {n : Nat} (f : CNF n) :
+    Fintype.card (SourceOccurrence f) = literalOccurrences f := by
+  simp only [SourceOccurrence, Fintype.card_sigma, Fintype.card_fin]
+  rw [← List.sum_ofFn]
+  have hlist : (List.ofFn fun j : Fin f.length => (f.get j).length) =
+      f.map List.length := by
+    simpa only [List.get_eq_getElem] using List.ofFn_getElem_eq_map f List.length
+  rw [hlist]
+  rfl
+
+/-- Each functional OR uses an open copy network with seven EQ4 cells,
+three EQ2 end wires, fourteen EQ2/NEQ2 transports, and three OR cells. -/
+theorem orProgram_occurrences : Fintype.card (Occurrence orProgram) = 7 := by
+  rw [occurrence_count]
+  norm_num [orProgram, Cell.arity, Fin.sum_univ_succ]
+
+theorem orProgram_cells : networkCells orProgram = 27 := by
+  unfold networkCells
+  rw [orProgram_occurrences]
+
+theorem orProgram_vertices : localVertices orProgram = 108 := by
+  unfold localVertices
+  rw [orProgram_occurrences]
+
+def rawClauseCells : Nat → Nat
+  | 0 => 1
+  | k + 1 => 27 * k + 1
+
+def rawClauseVertices : Nat → Nat
+  | 0 => 1
+  | k + 1 => 108 * k + 2
+
+def fullCells {n : Nat} (f : CNF n) : Nat :=
+  3 * literalOccurrences f + n + (f.map fun c => rawClauseCells c.length).sum
+
+def fullLocalVertices {n : Nat} (f : CNF n) : Nat :=
+  12 * literalOccurrences f + 2 * n + (f.map fun c => rawClauseVertices c.length).sum
+
+theorem full_cell_bound {n : Nat} (f : CNF n) :
+    fullCells f ≤ 30 * literalOccurrences f + n + f.length := by
+  have h : (f.map fun c => rawClauseCells c.length).sum ≤
+      27 * literalOccurrences f + f.length := by
+    induction f with
+    | nil => simp [literalOccurrences]
+    | cons c rest ih =>
+        have hc : rawClauseCells c.length ≤ 27 * c.length + 1 := by
+          cases c.length <;> simp [rawClauseCells]
+        simp only [List.map_cons, List.sum_cons, literalOccurrences, List.length_cons] at *
+        omega
+  unfold fullCells
+  omega
+
+theorem full_local_vertex_bound {n : Nat} (f : CNF n) :
+    fullLocalVertices f ≤ 120 * literalOccurrences f + 2 * n + 2 * f.length := by
+  have h : (f.map fun c => rawClauseVertices c.length).sum ≤
+      108 * literalOccurrences f + 2 * f.length := by
+    induction f with
+    | nil => simp [literalOccurrences]
+    | cons c rest ih =>
+        have hc : rawClauseVertices c.length ≤ 108 * c.length + 2 := by
+          cases c.length <;> simp [rawClauseVertices]
+        simp only [List.map_cons, List.sum_cons, literalOccurrences, List.length_cons] at *
+        omega
+  unfold fullLocalVertices
+  omega
+
+end SignedCNFTensorNetwork
+end
+
+
+/- forcing_push/lean/SignedSourceAdapter.lean -/
+section
+/-!
+# Actual encoded CNF sources have linear-size signed tensor descriptions
+
+This adapter uses the existing, proved source-index bound from SATFormal.
+The bit length is the actual `PvsNP.CNFCode.encode F` length.  No promise that
+an externally supplied variable-universe size is small is assumed.
+
+For finite variable domains the literal adapter preserves every assignment
+and therefore model count.  For a Nat-variable source the index bounding
+preserves satisfiability; the reported exact count is over Fin (N+1), not
+over all Nat-indexed assignments.
+
+The size results count local tensor cells and local gadget vertices.  They
+do not claim polynomial evaluation of the contraction, a Turing-machine
+runtime theorem, or a concrete globally relabeled graph instance.
+-/
+
+namespace SignedSourceAdapter
+
+open SignedTensorAssembly
+open SignedCNFTensorNetwork
+
+def translateLiteral {n : Nat} : PvsNP.CNF.Literal (Fin n) → Literal n
+  | .pos i => ⟨i, false⟩
+  | .neg i => ⟨i, true⟩
+
+def translateClause {n : Nat} (c : PvsNP.CNF.Clause (Fin n)) : Clause n :=
+  c.map translateLiteral
+
+def translateFormula {n : Nat} (f : PvsNP.CNF.Formula (Fin n)) : CNF n :=
+  f.map translateClause
+
+theorem literal_correct {n : Nat} (a : Assignment n) (l : PvsNP.CNF.Literal (Fin n)) :
+    evalLiteral a (translateLiteral l) = true ↔ l.Sat a := by
+  cases l <;>
+    simp [evalLiteral, translateLiteral, literalValue, PvsNP.CNF.Literal.Sat]
+
+theorem clause_correct {n : Nat} (a : Assignment n) (c : PvsNP.CNF.Clause (Fin n)) :
+    evalClause a (translateClause c) = true ↔ c.Sat a := by
+  simp [evalClause, translateClause, PvsNP.CNF.Clause.Sat, literal_correct]
+
+theorem formula_correct {n : Nat} (a : Assignment n) (f : PvsNP.CNF.Formula (Fin n)) :
+    evalCNF a (translateFormula f) = true ↔ PvsNP.CNF.Sat a f := by
+  simp [evalCNF, translateFormula, PvsNP.CNF.Sat, clause_correct]
+
+theorem satisfiable_preserved {n : Nat} (f : PvsNP.CNF.Formula (Fin n)) :
+    (∃ a : Assignment n, evalCNF a (translateFormula f) = true) ↔
+      PvsNP.CNF.Satisfiable f :=
+  exists_congr fun a => formula_correct a f
+
+noncomputable def finiteModelCount {n : Nat} (f : PvsNP.CNF.Formula (Fin n)) : Nat := by
+  classical
+  exact (Finset.univ.filter fun a : Fin n → Bool => PvsNP.CNF.Sat a f).card
+
+theorem modelCount_preserved {n : Nat} (f : PvsNP.CNF.Formula (Fin n)) :
+    modelCount (translateFormula f) = finiteModelCount f := by
+  classical
+  unfold modelCount finiteModelCount
+  congr 1
+  apply Finset.filter_congr
+  intro a ha
+  exact formula_correct a f
+
+theorem finite_network_nonzero_iff {n : Nat} (f : PvsNP.CNF.Formula (Fin n)) :
+    fullCNFNetwork (translateFormula f) ≠ 0 ↔ PvsNP.CNF.Satisfiable f := by
+  rw [fullCNFNetwork_nonzero_iff, satisfiable_preserved]
+
+theorem translate_size {n : Nat} (f : PvsNP.CNF.Formula (Fin n)) :
+    literalOccurrences (translateFormula f) + (translateFormula f).length =
+      PvsNP.CNF.size f := by
+  induction f with
+  | nil => simp [translateFormula, literalOccurrences]
+  | cons c rest ih =>
+      simp only [translateFormula, literalOccurrences, List.map_cons, List.sum_cons,
+        List.length_cons, translateClause, List.length_map, PvsNP.CNF.size_cons] at *
+      omega
+
+def translatedSource (f : PvsNP.CNF.Formula Nat) :
+    CNF ((PvsNP.CNFCode.encode f).length + 1) :=
+  translateFormula (GlobalPush.QuadraticCircuit.boundedFormula f)
+
+noncomputable def sourceNetwork (f : PvsNP.CNF.Formula Nat) : ℚ :=
+  fullCNFNetwork (translatedSource f)
+
+/-- Exact existence preservation for the actual upstream CNF source. -/
+theorem source_nonzero_iff_satisfiable (f : PvsNP.CNF.Formula Nat) :
+    sourceNetwork f ≠ 0 ↔ PvsNP.CNF.Satisfiable f := by
+  rw [sourceNetwork, translatedSource, finite_network_nonzero_iff,
+    GlobalPush.QuadraticCircuit.boundedFormula_satisfiable_iff]
+
+/-- This connects to the existing binary-word CNFSAT language, rather than
+to a replacement satisfiability predicate. -/
+theorem source_nonzero_iff_encoded_CNFSAT (f : PvsNP.CNF.Formula Nat) :
+    sourceNetwork f ≠ 0 ↔ PvsNP.CNFCode.encode f ∈ PvsNP.CNFSAT := by
+  rw [source_nonzero_iff_satisfiable, PvsNP.encode_mem_CNFSAT_iff]
+
+/-- The exact count is that of the explicitly bounded finite formula. -/
+theorem source_count_exact (f : PvsNP.CNF.Formula Nat) :
+    sourceNetwork f =
+      (finiteModelCount (GlobalPush.QuadraticCircuit.boundedFormula f) : ℚ) := by
+  rw [sourceNetwork, translatedSource, fullCNFNetwork_eq_modelCount, modelCount_preserved]
+
+/-- Literal occurrences plus clauses fit in the actual encoded source length.
+The existing `boundedFormula` changes names but preserves this size. -/
+theorem source_size_bound (f : PvsNP.CNF.Formula Nat) :
+    literalOccurrences (translatedSource f) + (translatedSource f).length ≤
+      (PvsNP.CNFCode.encode f).length := by
+  unfold translatedSource
+  rw [translate_size, GlobalPush.QuadraticCircuit.boundedFormula,
+    PvsNP.CNF.size_mapAtoms]
+  exact GlobalPush.QuadraticCircuit.formula_size_le_encoded f
+
+theorem source_cell_bound (f : PvsNP.CNF.Formula Nat) :
+    fullCells (translatedSource f) ≤ 31 * (PvsNP.CNFCode.encode f).length + 1 := by
+  have hcells := full_cell_bound (translatedSource f)
+  have hsize := source_size_bound f
+  omega
+
+theorem source_local_vertex_bound (f : PvsNP.CNF.Formula Nat) :
+    fullLocalVertices (translatedSource f) ≤
+      122 * (PvsNP.CNFCode.encode f).length + 2 := by
+  have hvertices := full_local_vertex_bound (translatedSource f)
+  have hsize := source_size_bound f
+  omega
+
+/-- Total language-level semantics.  Malformed words receive the zero scalar
+instead of an arbitrary interpretation as a formula. -/
+noncomputable def wordNetwork (w : PvsNP.BinaryWord) : ℚ :=
+  match PvsNP.CNFCode.decode w with
+  | none => 0
+  | some f => sourceNetwork f
+
+theorem word_nonzero_iff_CNFSAT (w : PvsNP.BinaryWord) :
+    wordNetwork w ≠ 0 ↔ w ∈ PvsNP.CNFSAT := by
+  cases h : PvsNP.CNFCode.decode w with
+  | none => simp [wordNetwork, h, PvsNP.CNFSAT]
+  | some f => simp [wordNetwork, h, PvsNP.CNFSAT, source_nonzero_iff_satisfiable]
+
+def wordCells (w : PvsNP.BinaryWord) : Nat :=
+  match PvsNP.CNFCode.decode w with
+  | none => 1
+  | some f => fullCells (translatedSource f)
+
+def wordLocalVertices (w : PvsNP.BinaryWord) : Nat :=
+  match PvsNP.CNFCode.decode w with
+  | none => 1
+  | some f => fullLocalVertices (translatedSource f)
+
+theorem word_cell_bound (w : PvsNP.BinaryWord) :
+    wordCells w ≤ 31 * w.length + 1 := by
+  cases h : PvsNP.CNFCode.decode w with
+  | none => simp [wordCells, h]
+  | some f =>
+      simp only [wordCells, h]
+      rw [PvsNP.CNFCode.decode_eq_some_iff.mp h]
+      exact source_cell_bound f
+
+theorem word_local_vertex_bound (w : PvsNP.BinaryWord) :
+    wordLocalVertices w ≤ 122 * w.length + 2 := by
+  cases h : PvsNP.CNFCode.decode w with
+  | none => simp [wordLocalVertices, h]
+  | some f =>
+      simp only [wordLocalVertices, h]
+      rw [PvsNP.CNFCode.decode_eq_some_iff.mp h]
+      exact source_local_vertex_bound f
+
+end SignedSourceAdapter
 end

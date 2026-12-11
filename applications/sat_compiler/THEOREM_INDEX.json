@@ -2,11 +2,11 @@
   "schema": 3,
   "source_contracts": "docs/SAT_COMPILER.md (repository root)",
   "written_proofs": "CURRENT_RESEARCH.md",
-  "preceding_index": "THEOREM_INDEX_RESOURCE.json",
-  "previous_complete_endpoints": 3424,
-  "new_endpoint_count": 54,
-  "complete_endpoint_count": 3478,
-  "complete_source_sha256": "602b84b541d94879420c426dfb644428a80007a9b7ff314d838163b0997fbd74",
+  "preceding_index": "THEOREM_INDEX_RESOLUTION.json",
+  "previous_complete_endpoints": 3478,
+  "new_endpoint_count": 161,
+  "complete_endpoint_count": 3639,
+  "complete_source_sha256": "7a45f18ec5754fd2c296fa1d1259512f44ab372aa0f05738eec21cf72252979f",
   "axiom_union": [
     "Classical.choice",
     "Quot.sound",
@@ -3884,8 +3884,8 @@
         }
       ],
       "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
-      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
-      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/resolution_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/resolution_checkpoint/consolidation_receipt.json"
     },
     {
       "contract": "SAT.17",
@@ -4036,8 +4036,8 @@
         }
       ],
       "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
-      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
-      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/resolution_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/resolution_checkpoint/consolidation_receipt.json"
     },
     {
       "contract": "SAT.15",
@@ -4154,8 +4154,8 @@
         }
       ],
       "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
-      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
-      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/resolution_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/resolution_checkpoint/consolidation_receipt.json"
     },
     {
       "contract": "SAT.17",
@@ -4253,6 +4253,2263 @@
         }
       ],
       "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/resolution_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/resolution_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.18",
+      "module": "MatchingFanout",
+      "source": "forcing_push/lean/MatchingFanout.lean",
+      "source_sha256": "74eaf9a5d6e650aca1549bd6ee1d78f359682928ebf94af3e048b9163d6a8eaa",
+      "module_import_dependencies": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.SymmDiff",
+        "Mathlib.Tactic"
+      ],
+      "theorems": [
+        {
+          "name": "MatchingFanout.Matchable.partner",
+          "declaration_line": 48,
+          "proof_range": [
+            48,
+            70
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "MatchingFanout.Matchable.nested_boundary_exchange",
+          "declaration_line": 77,
+          "proof_range": [
+            77,
+            132
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "MatchingFanout.Matchable.two_port_deletion",
+          "declaration_line": 136,
+          "proof_range": [
+            136,
+            152
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "MatchingFanout.no_equality_boundary_of_two_lt_card",
+          "declaration_line": 159,
+          "proof_range": [
+            159,
+            171
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "MatchingFanout.no_four_port_equality_boundary",
+          "declaration_line": 175,
+          "proof_range": [
+            175,
+            178
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "MatchingFanout.Matchable.symmetric_exchange",
+          "declaration_line": 300,
+          "proof_range": [
+            300,
+            309
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "MatchingFanout.boundary_symmetric_exchange",
+          "declaration_line": 333,
+          "proof_range": [
+            333,
+            353
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "MatchingFanout.no_antipodal_boundary_of_two_lt_card",
+          "declaration_line": 360,
+          "proof_range": [
+            360,
+            398
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.19",
+      "module": "PinnedBasisObstruction",
+      "source": "forcing_push/lean/PinnedBasisObstruction.lean",
+      "source_sha256": "2752e3e3c1b609b7b629dae56e804baee719afcd37a081dbcbf46dc192a30776",
+      "module_import_dependencies": [
+        "Mathlib.Algebra.Field.Rat",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ],
+      "theorems": [
+        {
+          "name": "PinnedBasisObstruction.pins_force_monomial",
+          "declaration_line": 30,
+          "proof_range": [
+            30,
+            51
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PinnedBasisObstruction.dual_contraction",
+          "declaration_line": 57,
+          "proof_range": [
+            57,
+            62
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PinnedBasisObstruction.pins_preserve_dual_eq4_support",
+          "declaration_line": 73,
+          "proof_range": [
+            73,
+            84
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PinnedBasisObstruction.hadamard_invertible",
+          "declaration_line": 87,
+          "proof_range": [
+            87,
+            88
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PinnedBasisObstruction.hadamard_eq4_is_even",
+          "declaration_line": 92,
+          "proof_range": [
+            92,
+            98
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PinnedBasisObstruction.hadamard_pins_have_mixed_parity",
+          "declaration_line": 102,
+          "proof_range": [
+            102,
+            104
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.20",
+      "module": "SignedMatchingEscape",
+      "source": "forcing_push/lean/SignedMatchingEscape.lean",
+      "source_sha256": "ab5297ad2b9814b5ed49561d93843b46a5903be9af7489ed2fcde919c2245419",
+      "module_import_dependencies": [
+        "Mathlib.Algebra.Field.Rat",
+        "Mathlib.Data.List.Basic",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "theorems": [
+        {
+          "name": "SignedMatchingEscape.weight_symmetric",
+          "declaration_line": 35,
+          "proof_range": [
+            35,
+            36
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedMatchingEscape.remaining_nodup",
+          "declaration_line": 48,
+          "proof_range": [
+            48,
+            50
+          ],
+          "axioms": []
+        },
+        {
+          "name": "SignedMatchingEscape.signature_table",
+          "declaration_line": 55,
+          "proof_range": [
+            55,
+            60
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedMatchingEscape.signed_support_is_eq4",
+          "declaration_line": 64,
+          "proof_range": [
+            64,
+            69
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedMatchingEscape.cancellation_despite_nonzero_matching",
+          "declaration_line": 73,
+          "proof_range": [
+            73,
+            75
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedMatchingEscape.normalizedWeight_symmetric",
+          "declaration_line": 83,
+          "proof_range": [
+            83,
+            85
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedMatchingEscape.normalized_signature_is_eq4",
+          "declaration_line": 94,
+          "proof_range": [
+            94,
+            99
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.21",
+      "module": "SuccinctTraceValidity",
+      "source": "forcing_push/lean/SuccinctTraceValidity.lean",
+      "source_sha256": "ef6b8387e59f8344ae2670d7df52a281ac8ab5b9df01c98ceeebbd46c38b2788",
+      "module_import_dependencies": [
+        "SATFormal"
+      ],
+      "theorems": [
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.idleRows_iff",
+          "declaration_line": 30,
+          "proof_range": [
+            30,
+            40
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.halted_injective",
+          "declaration_line": 50,
+          "proof_range": [
+            50,
+            53
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.physical_halted_iff_idle",
+          "declaration_line": 55,
+          "proof_range": [
+            55,
+            68
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.rowCircuit_eval",
+          "declaration_line": 74,
+          "proof_range": [
+            74,
+            77
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.rowCircuit_size",
+          "declaration_line": 79,
+          "proof_range": [
+            79,
+            81
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.rows_length",
+          "declaration_line": 86,
+          "proof_range": [
+            86,
+            87
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.rows_split",
+          "declaration_line": 90,
+          "proof_range": [
+            90,
+            95
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.rows_initial_false",
+          "declaration_line": 97,
+          "proof_range": [
+            97,
+            100
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.idle_truthTable_iff",
+          "declaration_line": 102,
+          "proof_range": [
+            102,
+            110
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.idle_rows_iff_no_accept",
+          "declaration_line": 112,
+          "proof_range": [
+            112,
+            124
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.first_true_split",
+          "declaration_line": 126,
+          "proof_range": [
+            126,
+            136
+          ],
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.rows_first_violation_of_accept",
+          "declaration_line": 139,
+          "proof_range": [
+            139,
+            151
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.afterFirstTick_eq_halted",
+          "declaration_line": 158,
+          "proof_range": [
+            158,
+            159
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.physical_claimedRun_iff_no_accept",
+          "declaration_line": 165,
+          "proof_range": [
+            165,
+            171
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.constant_false_claimedRun_valid",
+          "declaration_line": 174,
+          "proof_range": [
+            174,
+            178
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.constant_true_claimedRun_invalid",
+          "declaration_line": 181,
+          "proof_range": [
+            181,
+            185
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.physical_first_violation_of_accept",
+          "declaration_line": 188,
+          "proof_range": [
+            188,
+            202
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.source_claimedRun_iff_unsat",
+          "declaration_line": 211,
+          "proof_range": [
+            211,
+            218
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.source_physical_violation_of_sat",
+          "declaration_line": 220,
+          "proof_range": [
+            220,
+            229
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.sourceCircuit_size",
+          "declaration_line": 231,
+          "proof_range": [
+            231,
+            235
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.decode_sourceCode",
+          "declaration_line": 240,
+          "proof_range": [
+            240,
+            243
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.sourceCode_length_le",
+          "declaration_line": 246,
+          "proof_range": [
+            246,
+            262
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.decode_framedSourceCode",
+          "declaration_line": 278,
+          "proof_range": [
+            278,
+            283
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.framedSourceCode_valid_iff_unsat",
+          "declaration_line": 292,
+          "proof_range": [
+            292,
+            296
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ForcingPush.SuccinctTraceValidity.framedSourceCode_length_le",
+          "declaration_line": 298,
+          "proof_range": [
+            298,
+            307
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.18",
+      "module": "MatchingFanoutGraph",
+      "source": "forcing_push/lean/MatchingFanoutGraph.lean",
+      "source_sha256": "d5fb49caf71ff17fe2b47c861698bbc283c4cdf91caae3c638c309a6b5c6ff22",
+      "module_import_dependencies": [
+        "MatchingFanout",
+        "Mathlib.Combinatorics.SimpleGraph.Matching"
+      ],
+      "theorems": [
+        {
+          "name": "MatchingFanout.Matchable.to_subgraph_matching",
+          "declaration_line": 15,
+          "proof_range": [
+            15,
+            37
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "MatchingFanout.matchable_of_subgraph_matching",
+          "declaration_line": 40,
+          "proof_range": [
+            40,
+            98
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "MatchingFanout.matchable_iff_subgraph_matching",
+          "declaration_line": 100,
+          "proof_range": [
+            100,
+            106
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "MatchingFanout.no_graph_antipodal_boundary",
+          "declaration_line": 110,
+          "proof_range": [
+            110,
+            119
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.20",
+      "module": "SignedClauseGadgets",
+      "source": "forcing_push/lean/SignedClauseGadgets.lean",
+      "source_sha256": "1db08f8388c5c707d4cc3f432e16d09d19cf014f7fcebb94faa1078ff808e768",
+      "module_import_dependencies": [
+        "SignedMatchingEscape"
+      ],
+      "theorems": [
+        {
+          "name": "SignedClauseGadgets.edge_symmetric",
+          "declaration_line": 28,
+          "proof_range": [
+            28,
+            30
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedClauseGadgets.or3Weight_symmetric",
+          "declaration_line": 46,
+          "proof_range": [
+            46,
+            47
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedClauseGadgets.or2Weight_symmetric",
+          "declaration_line": 49,
+          "proof_range": [
+            49,
+            50
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedClauseGadgets.or3_inputs_nodup",
+          "declaration_line": 61,
+          "proof_range": [
+            61,
+            63
+          ],
+          "axioms": []
+        },
+        {
+          "name": "SignedClauseGadgets.or2_inputs_nodup",
+          "declaration_line": 65,
+          "proof_range": [
+            65,
+            67
+          ],
+          "axioms": []
+        },
+        {
+          "name": "SignedClauseGadgets.or1_inputs_nodup",
+          "declaration_line": 69,
+          "proof_range": [
+            69,
+            70
+          ],
+          "axioms": []
+        },
+        {
+          "name": "SignedClauseGadgets.or3_exact",
+          "declaration_line": 73,
+          "proof_range": [
+            73,
+            76
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedClauseGadgets.or2_exact",
+          "declaration_line": 79,
+          "proof_range": [
+            79,
+            82
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedClauseGadgets.or1_exact",
+          "declaration_line": 85,
+          "proof_range": [
+            85,
+            87
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedClauseGadgets.eq2_exact",
+          "declaration_line": 101,
+          "proof_range": [
+            101,
+            104
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedClauseGadgets.neq2_exact",
+          "declaration_line": 108,
+          "proof_range": [
+            108,
+            111
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.20",
+      "module": "SignedMatchingSoundness",
+      "source": "forcing_push/lean/SignedMatchingSoundness.lean",
+      "source_sha256": "a08d6e6b128f940d7515e9cd048ac491829fea5c2d0ed87dd6b72ce9d96d4b60",
+      "module_import_dependencies": [
+        "MatchingFanout",
+        "SignedMatchingEscape"
+      ],
+      "theorems": [
+        {
+          "name": "SignedMatchingSoundness.nonzero_partition_has_matching",
+          "declaration_line": 36,
+          "proof_range": [
+            36,
+            63
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedMatchingSoundness.partition_nonnegative",
+          "declaration_line": 65,
+          "proof_range": [
+            65,
+            78
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedMatchingSoundness.matching_has_positive_partition",
+          "declaration_line": 81,
+          "proof_range": [
+            81,
+            112
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedMatchingSoundness.nonnegative_support_faithful",
+          "declaration_line": 114,
+          "proof_range": [
+            114,
+            123
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedMatchingSoundness.cancellation_has_actual_matching",
+          "declaration_line": 126,
+          "proof_range": [
+            126,
+            134
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.22",
+      "module": "SignedGraphGluing",
+      "source": "forcing_push/lean/SignedGraphGluing.lean",
+      "source_sha256": "169305b914199c77d5ff6d422d2a667b709a23f2592d55ddcf908bdffa3cebdd",
+      "module_import_dependencies": [
+        "SignedMatchingEscape",
+        "Mathlib.Algebra.BigOperators.Ring.List",
+        "Mathlib.Data.List.Sublists",
+        "Mathlib.Tactic"
+      ],
+      "theorems": [
+        {
+          "name": "SignedGraphGluing.partition_append_of_no_cross",
+          "declaration_line": 29,
+          "proof_range": [
+            29,
+            58
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.partition_one_bridge_head",
+          "declaration_line": 66,
+          "proof_range": [
+            66,
+            121
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.deletionMinor_cons",
+          "declaration_line": 145,
+          "proof_range": [
+            145,
+            203
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.partition_congr_on",
+          "declaration_line": 207,
+          "proof_range": [
+            207,
+            224
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.addEdge_symmetric",
+          "declaration_line": 250,
+          "proof_range": [
+            250,
+            252
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.partition_addEdge_of_missing",
+          "declaration_line": 254,
+          "proof_range": [
+            254,
+            265
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.deletionMinor_pair",
+          "declaration_line": 267,
+          "proof_range": [
+            267,
+            279
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.partition_addEdge_minor",
+          "declaration_line": 314,
+          "proof_range": [
+            314,
+            372
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.partition_addEdge",
+          "declaration_line": 380,
+          "proof_range": [
+            380,
+            386
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.addEdge_add",
+          "declaration_line": 388,
+          "proof_range": [
+            388,
+            392
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.partition_one_bridge",
+          "declaration_line": 395,
+          "proof_range": [
+            395,
+            446
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.boundaryExpansion_cons",
+          "declaration_line": 475,
+          "proof_range": [
+            475,
+            481
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.applyWires_symmetric",
+          "declaration_line": 483,
+          "proof_range": [
+            483,
+            489
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.partition_applyWires",
+          "declaration_line": 494,
+          "proof_range": [
+            494,
+            529
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.partition_flatten_of_no_cross",
+          "declaration_line": 532,
+          "proof_range": [
+            532,
+            545
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.deleteWires_eq_filter",
+          "declaration_line": 549,
+          "proof_range": [
+            549,
+            560
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.partition_deleted_blocks",
+          "declaration_line": 565,
+          "proof_range": [
+            565,
+            579
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedGraphGluing.partition_assembled_blocks",
+          "declaration_line": 589,
+          "proof_range": [
+            589,
+            602
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.24",
+      "module": "SignedReadoutDiscriminator",
+      "source": "forcing_push/lean/SignedReadoutDiscriminator.lean",
+      "source_sha256": "36baacc4db433ccdf854d26567319dea219a8b4464683986d773890b46b2be4c",
+      "module_import_dependencies": [
+        "SignedMatchingEscape",
+        "SignedClauseGadgets",
+        "PinnedBasisObstruction",
+        "Mathlib.Tactic"
+      ],
+      "theorems": [
+        {
+          "name": "SignedReadoutDiscriminator.six_vertex_pfaffian_identity",
+          "declaration_line": 32,
+          "proof_range": [
+            32,
+            39
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedReadoutDiscriminator.no_six_vertex_pfaffian_eq4_support",
+          "declaration_line": 44,
+          "proof_range": [
+            44,
+            58
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedReadoutDiscriminator.normalized_eq4_violates_quadric",
+          "declaration_line": 67,
+          "proof_range": [
+            67,
+            68
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedReadoutDiscriminator.normalizedWeight_nonzero_iff_distinct",
+          "declaration_line": 70,
+          "proof_range": [
+            70,
+            76
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedReadoutDiscriminator.no_bipartite_orientation_signing",
+          "declaration_line": 105,
+          "proof_range": [
+            105,
+            109
+          ],
+          "axioms": []
+        },
+        {
+          "name": "SignedReadoutDiscriminator.pairedPinParity_iff_pinParity",
+          "declaration_line": 121,
+          "proof_range": [
+            121,
+            130
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedReadoutDiscriminator.paired_pins_force_monomial",
+          "declaration_line": 134,
+          "proof_range": [
+            134,
+            141
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedReadoutDiscriminator.paired_pins_obstruct_dual_eq4_quadric",
+          "declaration_line": 145,
+          "proof_range": [
+            145,
+            156
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedReadoutDiscriminator.dual_eq4_quadric_factorization",
+          "declaration_line": 159,
+          "proof_range": [
+            159,
+            163
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedReadoutDiscriminator.invertible_eq4_quadric_forces_sum_zero",
+          "declaration_line": 165,
+          "proof_range": [
+            165,
+            175
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedReadoutDiscriminator.hadamard_or3_mixed_parity_values",
+          "declaration_line": 204,
+          "proof_range": [
+            204,
+            208
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedReadoutDiscriminator.rational_invertible_eq4_parity_is_even",
+          "declaration_line": 214,
+          "proof_range": [
+            214,
+            230
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedReadoutDiscriminator.rational_eq4_common_basis_classification",
+          "declaration_line": 235,
+          "proof_range": [
+            235,
+            284
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedReadoutDiscriminator.scaled_hadamard_or3_values",
+          "declaration_line": 288,
+          "proof_range": [
+            288,
+            296
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedReadoutDiscriminator.no_common_rational_eq4_or3_basis",
+          "declaration_line": 308,
+          "proof_range": [
+            308,
+            325
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.23",
+      "module": "SignedTensorAssembly",
+      "source": "forcing_push/lean/SignedTensorAssembly.lean",
+      "source_sha256": "5ac851725d3ba7fab75633350849d9bfc7a35525dbc46671b762b287dad88729",
+      "module_import_dependencies": [
+        "SignedClauseGadgets",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Tactic"
+      ],
+      "theorems": [
+        {
+          "name": "SignedTensorAssembly.fanout_exact",
+          "declaration_line": 39,
+          "proof_range": [
+            39,
+            48
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.fanout_on_set",
+          "declaration_line": 52,
+          "proof_range": [
+            52,
+            70
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.copyLayer_exact",
+          "declaration_line": 83,
+          "proof_range": [
+            83,
+            110
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.copyLayer_eliminate",
+          "declaration_line": 115,
+          "proof_range": [
+            115,
+            121
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.physicalCopyContraction_exact",
+          "declaration_line": 131,
+          "proof_range": [
+            131,
+            136
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.copyLayer_eq4_count",
+          "declaration_line": 140,
+          "proof_range": [
+            140,
+            146
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.orGate_exact",
+          "declaration_line": 153,
+          "proof_range": [
+            153,
+            156
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.orGate_eliminate",
+          "declaration_line": 160,
+          "proof_range": [
+            160,
+            163
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.paired_literal_eliminate",
+          "declaration_line": 172,
+          "proof_range": [
+            172,
+            178
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.clauseTail_exact",
+          "declaration_line": 186,
+          "proof_range": [
+            186,
+            193
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.clauseTensor_exact",
+          "declaration_line": 201,
+          "proof_range": [
+            201,
+            205
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.sourceTensor_exact",
+          "declaration_line": 244,
+          "proof_range": [
+            244,
+            254
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.contraction_eq_modelCount",
+          "declaration_line": 264,
+          "proof_range": [
+            264,
+            267
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.source_cell_bound",
+          "declaration_line": 289,
+          "proof_range": [
+            289,
+            297
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedTensorAssembly.source_internal_wire_bound",
+          "declaration_line": 299,
+          "proof_range": [
+            299,
+            307
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.23",
+      "module": "SignedFactorNetwork",
+      "source": "forcing_push/lean/SignedFactorNetwork.lean",
+      "source_sha256": "e39ed2a1d383e821c41e35ec36dcac2087ef7b917dabdf1b2b5e33c988014e05",
+      "module_import_dependencies": [
+        "SignedTensorAssembly"
+      ],
+      "theorems": [
+        {
+          "name": "SignedFactorNetwork.literalWire_exact",
+          "declaration_line": 24,
+          "proof_range": [
+            24,
+            27
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedFactorNetwork.wireLayer_exact",
+          "declaration_line": 42,
+          "proof_range": [
+            42,
+            59
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedFactorNetwork.wireLayer_eliminate",
+          "declaration_line": 61,
+          "proof_range": [
+            61,
+            66
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedFactorNetwork.network_exact",
+          "declaration_line": 80,
+          "proof_range": [
+            80,
+            86
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedFactorNetwork.rawOr1_paired",
+          "declaration_line": 99,
+          "proof_range": [
+            99,
+            100
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedFactorNetwork.rawOr2_paired",
+          "declaration_line": 102,
+          "proof_range": [
+            102,
+            103
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedFactorNetwork.rawOr3_paired",
+          "declaration_line": 105,
+          "proof_range": [
+            105,
+            107
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedFactorNetwork.Cell.raw_paired",
+          "declaration_line": 140,
+          "proof_range": [
+            140,
+            145
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedFactorNetwork.receiver_copied",
+          "declaration_line": 172,
+          "proof_range": [
+            172,
+            193
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedFactorNetwork.programNetwork_eq_modelCount",
+          "declaration_line": 198,
+          "proof_range": [
+            198,
+            202
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedFactorNetwork.occurrence_count",
+          "declaration_line": 204,
+          "proof_range": [
+            204,
+            206
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedFactorNetwork.occurrence_bound",
+          "declaration_line": 208,
+          "proof_range": [
+            208,
+            216
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedFactorNetwork.network_cell_bound",
+          "declaration_line": 224,
+          "proof_range": [
+            224,
+            228
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedFactorNetwork.local_vertex_bound",
+          "declaration_line": 237,
+          "proof_range": [
+            237,
+            241
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.23",
+      "module": "SignedCNFTensorNetwork",
+      "source": "forcing_push/lean/SignedCNFTensorNetwork.lean",
+      "source_sha256": "31f699853f213262ab662f62e84121f89a218f4b9ffae82df9fc23635aa420ca",
+      "module_import_dependencies": [
+        "SignedFactorNetwork"
+      ],
+      "theorems": [
+        {
+          "name": "SignedCNFTensorNetwork.openCopyLayer_zero",
+          "declaration_line": 30,
+          "proof_range": [
+            30,
+            37
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.openProgram_paired",
+          "declaration_line": 45,
+          "proof_range": [
+            45,
+            51
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.openProgram_zero",
+          "declaration_line": 53,
+          "proof_range": [
+            53,
+            61
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.rawOrGate_paired",
+          "declaration_line": 73,
+          "proof_range": [
+            73,
+            83
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.rawOrGate_unpaired_output",
+          "declaration_line": 85,
+          "proof_range": [
+            85,
+            87
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.rawOrGate_eliminate",
+          "declaration_line": 92,
+          "proof_range": [
+            92,
+            99
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.rawClauseTail_paired",
+          "declaration_line": 105,
+          "proof_range": [
+            105,
+            115
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.rawClause_paired",
+          "declaration_line": 121,
+          "proof_range": [
+            121,
+            125
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.sourceReceiver_paired",
+          "declaration_line": 146,
+          "proof_range": [
+            146,
+            191
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.fullCNFNetwork_eq_modelCount",
+          "declaration_line": 197,
+          "proof_range": [
+            197,
+            201
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.fullCNFNetwork_nonzero_iff",
+          "declaration_line": 206,
+          "proof_range": [
+            206,
+            209
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.source_occurrence_count",
+          "declaration_line": 211,
+          "proof_range": [
+            211,
+            219
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.orProgram_occurrences",
+          "declaration_line": 223,
+          "proof_range": [
+            223,
+            225
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.orProgram_cells",
+          "declaration_line": 227,
+          "proof_range": [
+            227,
+            229
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.orProgram_vertices",
+          "declaration_line": 231,
+          "proof_range": [
+            231,
+            233
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.full_cell_bound",
+          "declaration_line": 249,
+          "proof_range": [
+            249,
+            261
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedCNFTensorNetwork.full_local_vertex_bound",
+          "declaration_line": 263,
+          "proof_range": [
+            263,
+            275
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.25",
+      "module": "SignedSourceAdapter",
+      "source": "forcing_push/lean/SignedSourceAdapter.lean",
+      "source_sha256": "9c2759536322454496dce40915898558273953def8e3ecb4c6a6e2cebdbda781",
+      "module_import_dependencies": [
+        "SATFormal",
+        "SignedCNFTensorNetwork"
+      ],
+      "theorems": [
+        {
+          "name": "SignedSourceAdapter.literal_correct",
+          "declaration_line": 36,
+          "proof_range": [
+            36,
+            39
+          ],
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.clause_correct",
+          "declaration_line": 41,
+          "proof_range": [
+            41,
+            43
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.formula_correct",
+          "declaration_line": 45,
+          "proof_range": [
+            45,
+            47
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.satisfiable_preserved",
+          "declaration_line": 49,
+          "proof_range": [
+            49,
+            52
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.modelCount_preserved",
+          "declaration_line": 58,
+          "proof_range": [
+            58,
+            65
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.finite_network_nonzero_iff",
+          "declaration_line": 67,
+          "proof_range": [
+            67,
+            69
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.translate_size",
+          "declaration_line": 71,
+          "proof_range": [
+            71,
+            79
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.source_nonzero_iff_satisfiable",
+          "declaration_line": 89,
+          "proof_range": [
+            89,
+            92
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.source_nonzero_iff_encoded_CNFSAT",
+          "declaration_line": 96,
+          "proof_range": [
+            96,
+            98
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.source_count_exact",
+          "declaration_line": 101,
+          "proof_range": [
+            101,
+            104
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.source_size_bound",
+          "declaration_line": 108,
+          "proof_range": [
+            108,
+            114
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.source_cell_bound",
+          "declaration_line": 116,
+          "proof_range": [
+            116,
+            120
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.source_local_vertex_bound",
+          "declaration_line": 122,
+          "proof_range": [
+            122,
+            127
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.word_nonzero_iff_CNFSAT",
+          "declaration_line": 136,
+          "proof_range": [
+            136,
+            140
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.word_cell_bound",
+          "declaration_line": 152,
+          "proof_range": [
+            152,
+            159
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "SignedSourceAdapter.word_local_vertex_bound",
+          "declaration_line": 161,
+          "proof_range": [
+            161,
+            168
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
       "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
       "verification_checkpoint": "evidence/current/consolidation_receipt.json"
     }
@@ -4316,7 +6573,34 @@
     ],
     "SAT.17": [
       "SI.27"
+    ],
+    "SAT.18": [
+      "SAT.01"
+    ],
+    "SAT.19": [
+      "SAT.18"
+    ],
+    "SAT.20": [
+      "SAT.18"
+    ],
+    "SAT.21": [
+      "SI.27",
+      "SAT.15"
+    ],
+    "SAT.22": [
+      "SAT.20"
+    ],
+    "SAT.23": [
+      "SAT.20"
+    ],
+    "SAT.24": [
+      "SAT.19",
+      "SAT.20"
+    ],
+    "SAT.25": [
+      "SI.27",
+      "SAT.23"
     ]
   },
-  "scope": "Exact Lean declarations, hypotheses, source bindings and standard axioms. The full endpoint inventory is the receipt and manifest; the records provide a modular navigation index. Module imports are not a complete elaborated-term dependency graph. SAT.15 is an exact binary machine reformulation, not an arbitrary-alphabet transfer or a resolution. SAT.16 reduces existence of a specifically requested transport to SAT with proved output length, not a physical runtime theorem. SAT.17 gives every-CNF coverage and conditional semantic/charged-cost composition; uniform finite encodings, efficient operations/readout, and actual machine realization remain to be supplied for an unrestricted conclusion."
+  "scope": "Exact Lean declarations, retained hypotheses, source bindings and standard axioms. Every complete-source proof body was compiled. The receipt and manifest contain the complete endpoint inventory; records provide modular navigation, not a full elaborated-term dependency graph. The new graph support obstruction is specific to ordinary matching deletion semantics. Signed rational gadgets escape it. The report distinguishes local tables, graph composition, tensor contraction, finite descriptions, and physical polynomial runtime. No P-versus-NP resolution is asserted."
 }
