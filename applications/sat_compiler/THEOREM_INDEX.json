@@ -1,12 +1,12 @@
 {
-  "schema": 2,
+  "schema": 3,
   "source_contracts": "docs/SAT_COMPILER.md (repository root)",
   "written_proofs": "CURRENT_RESEARCH.md",
-  "preceding_index": "THEOREM_INDEX_HALL.json",
-  "previous_complete_endpoints": 3210,
-  "new_endpoint_count": 214,
-  "complete_endpoint_count": 3424,
-  "complete_source_sha256": "9a01af4d84b5d098f1b45bea3e2416086088dd99c963c0b015537d4f7d165834",
+  "preceding_index": "THEOREM_INDEX_RESOURCE.json",
+  "previous_complete_endpoints": 3424,
+  "new_endpoint_count": 54,
+  "complete_endpoint_count": 3478,
+  "complete_source_sha256": "602b84b541d94879420c426dfb644428a80007a9b7ff314d838163b0997fbd74",
   "axiom_union": [
     "Classical.choice",
     "Quot.sound",
@@ -1803,8 +1803,8 @@
         }
       ],
       "formal_status": "Fresh standalone and complete-source kernel checks passed",
-      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
-      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/resource_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/resource_checkpoint/consolidation_receipt.json"
     },
     {
       "contract": "SAT.13",
@@ -1943,8 +1943,8 @@
         }
       ],
       "formal_status": "Fresh standalone and complete-source kernel checks passed",
-      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
-      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/resource_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/resource_checkpoint/consolidation_receipt.json"
     },
     {
       "contract": "SAT.12",
@@ -2026,8 +2026,8 @@
         }
       ],
       "formal_status": "Fresh standalone and complete-source kernel checks passed",
-      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
-      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/resource_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/resource_checkpoint/consolidation_receipt.json"
     },
     {
       "contract": "SAT.11",
@@ -2470,8 +2470,8 @@
         }
       ],
       "formal_status": "Fresh standalone and complete-source kernel checks passed",
-      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
-      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/resource_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/resource_checkpoint/consolidation_receipt.json"
     },
     {
       "contract": "SAT.10",
@@ -2574,8 +2574,8 @@
         }
       ],
       "formal_status": "Fresh standalone and complete-source kernel checks passed",
-      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
-      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/resource_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/resource_checkpoint/consolidation_receipt.json"
     },
     {
       "contract": "SAT.11",
@@ -2731,8 +2731,8 @@
         }
       ],
       "formal_status": "Fresh standalone and complete-source kernel checks passed",
-      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
-      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/resource_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/resource_checkpoint/consolidation_receipt.json"
     },
     {
       "contract": "SAT.11",
@@ -2975,8 +2975,8 @@
         }
       ],
       "formal_status": "Fresh standalone and complete-source kernel checks passed",
-      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
-      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/resource_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/resource_checkpoint/consolidation_receipt.json"
     },
     {
       "contract": "SAT.09",
@@ -3439,8 +3439,8 @@
         }
       ],
       "formal_status": "Fresh standalone and complete-source kernel checks passed",
-      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
-      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/resource_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/resource_checkpoint/consolidation_receipt.json"
     },
     {
       "contract": "SAT.10",
@@ -3539,6 +3539,720 @@
         }
       ],
       "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/resource_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/resource_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.16",
+      "module": "WitnessTransportAcquisition",
+      "source": "resolution_push/lean/WitnessTransportAcquisition.lean",
+      "source_sha256": "4362f0447cf8fcce7cb8b84f4b9ace8580d62c2a3f57c20c6cf8b9af53a15f86",
+      "module_import_dependencies": [
+        "PvsNP.SAT.BinaryEncoding",
+        "Init.Data.List.OfFn"
+      ],
+      "theorems": [
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.extend_none",
+          "declaration_line": 37,
+          "proof_range": [
+            37,
+            38
+          ],
+          "axioms": []
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.extend_some",
+          "declaration_line": 40,
+          "proof_range": [
+            40,
+            41
+          ],
+          "axioms": []
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.guardedSource_sat",
+          "declaration_line": 44,
+          "proof_range": [
+            44,
+            47
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.false_fiber_sat",
+          "declaration_line": 50,
+          "proof_range": [
+            50,
+            52
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.true_fiber_sat_iff",
+          "declaration_line": 55,
+          "proof_range": [
+            55,
+            57
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.guardedSource_satisfiable",
+          "declaration_line": 60,
+          "proof_range": [
+            60,
+            62
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.transports_iff",
+          "declaration_line": 70,
+          "proof_range": [
+            70,
+            76
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.constant_transport_iff",
+          "declaration_line": 82,
+          "proof_range": [
+            82,
+            89
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.transport_exists_iff_sat",
+          "declaration_line": 92,
+          "proof_range": [
+            92,
+            98
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.constant_transport_exists_iff_sat",
+          "declaration_line": 101,
+          "proof_range": [
+            101,
+            103
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.guardedSource_length",
+          "declaration_line": 106,
+          "proof_range": [
+            106,
+            108
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.guardedSource_size",
+          "declaration_line": 111,
+          "proof_range": [
+            111,
+            119
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.guardedSource_size_le",
+          "declaration_line": 122,
+          "proof_range": [
+            122,
+            126
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.constantCode_length",
+          "declaration_line": 131,
+          "proof_range": [
+            131,
+            133
+          ],
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.decode_constantCode",
+          "declaration_line": 139,
+          "proof_range": [
+            139,
+            142
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.decoded_constant_transport_iff",
+          "declaration_line": 144,
+          "proof_range": [
+            144,
+            148
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.sat_iff_n_bit_constant_transport",
+          "declaration_line": 151,
+          "proof_range": [
+            151,
+            158
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.empty_clause_has_no_transport",
+          "declaration_line": 161,
+          "proof_range": [
+            161,
+            164
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.Binary.source_sat",
+          "declaration_line": 178,
+          "proof_range": [
+            178,
+            181
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.Binary.source_sat_iff_guardedSource",
+          "declaration_line": 184,
+          "proof_range": [
+            184,
+            186
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.Binary.source_transport_exists_iff_sat",
+          "declaration_line": 188,
+          "proof_range": [
+            188,
+            193
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.Binary.shifted_literal_code_length",
+          "declaration_line": 195,
+          "proof_range": [
+            195,
+            197
+          ],
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.Binary.shifted_clause_code_length",
+          "declaration_line": 199,
+          "proof_range": [
+            199,
+            207
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.Binary.source_code_length",
+          "declaration_line": 210,
+          "proof_range": [
+            210,
+            220
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.Binary.clause_length_le_code_length",
+          "declaration_line": 222,
+          "proof_range": [
+            222,
+            229
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.Binary.source_size_le_code_length",
+          "declaration_line": 231,
+          "proof_range": [
+            231,
+            238
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.WitnessTransportAcquisition.Binary.source_code_length_le",
+          "declaration_line": 241,
+          "proof_range": [
+            241,
+            246
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.17",
+      "module": "BalancedClosureGrowth",
+      "source": "resolution_push/lean/BalancedClosureGrowth.lean",
+      "source_sha256": "2fa56cfa477be0fbbe5e20ab86936f3c130764af57abda503f2fb041afee3d5e",
+      "module_import_dependencies": [
+        "Init.Data.Nat.Lemmas",
+        "Init.Data.List.Lemmas"
+      ],
+      "theorems": [
+        {
+          "name": "ResolutionPush.BalancedClosureGrowth.compile_exact",
+          "declaration_line": 37,
+          "proof_range": [
+            37,
+            46
+          ],
+          "axioms": []
+        },
+        {
+          "name": "ResolutionPush.BalancedClosureGrowth.readout_exact",
+          "declaration_line": 49,
+          "proof_range": [
+            49,
+            57
+          ],
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedClosureGrowth.nodeCount_exact",
+          "declaration_line": 63,
+          "proof_range": [
+            63,
+            70
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedClosureGrowth.compile_weight",
+          "declaration_line": 73,
+          "proof_range": [
+            73,
+            89
+          ],
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedClosureGrowth.compile_weight_polynomial",
+          "declaration_line": 92,
+          "proof_range": [
+            92,
+            102
+          ],
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedClosureGrowth.work_bound",
+          "declaration_line": 113,
+          "proof_range": [
+            113,
+            153
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedClosureGrowth.total_work_polynomial_bound",
+          "declaration_line": 156,
+          "proof_range": [
+            156,
+            179
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedClosureGrowth.productGrowth_exact",
+          "declaration_line": 186,
+          "proof_range": [
+            186,
+            193
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedClosureGrowth.product_merge_is_locally_quadratic",
+          "declaration_line": 196,
+          "proof_range": [
+            196,
+            199
+          ],
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedClosureGrowth.productTable_length",
+          "declaration_line": 205,
+          "proof_range": [
+            205,
+            214
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedClosureGrowth.fullAssignmentTable_length",
+          "declaration_line": 222,
+          "proof_range": [
+            222,
+            229
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedClosureGrowth.fullAssignmentTable_row_length",
+          "declaration_line": 231,
+          "proof_range": [
+            231,
+            241
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.15",
+      "module": "MachineQuantifiers",
+      "source": "resolution_push/lean/MachineQuantifiers.lean",
+      "source_sha256": "084ed1e4e91ea853804b91ecb857cfd302303fab903c575cb6d5fbd8a47a6372",
+      "module_import_dependencies": [
+        "SATFormal"
+      ],
+      "theorems": [
+        {
+          "name": "Resolution.MachineQuantifiers.mem_POver_iff_exactClock",
+          "declaration_line": 32,
+          "proof_range": [
+            32,
+            56
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Resolution.MachineQuantifiers.boundedProjection_mem_NP",
+          "declaration_line": 64,
+          "proof_range": [
+            64,
+            68
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Resolution.MachineQuantifiers.equality_iff_relation_clocks",
+          "declaration_line": 72,
+          "proof_range": [
+            72,
+            93
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Resolution.MachineQuantifiers.separation_iff_relation_obstruction",
+          "declaration_line": 97,
+          "proof_range": [
+            97,
+            109
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Resolution.MachineQuantifiers.constantMachine_one",
+          "declaration_line": 123,
+          "proof_range": [
+            123,
+            125
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Resolution.MachineQuantifiers.constantMachine_polyTime",
+          "declaration_line": 127,
+          "proof_range": [
+            127,
+            130
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Resolution.MachineQuantifiers.pointwise_clocks_for_every_specification",
+          "declaration_line": 134,
+          "proof_range": [
+            134,
+            140
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "Resolution.MachineQuantifiers.pointwise_SAT_clocks",
+          "declaration_line": 144,
+          "proof_range": [
+            144,
+            151
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.17",
+      "module": "BalancedCNFComposition",
+      "source": "resolution_push/lean/BalancedCNFComposition.lean",
+      "source_sha256": "04126014995d448b545ad8931e69ed768d1d3f8b1f24e737699bbeeed6bcc24a",
+      "module_import_dependencies": [
+        "BalancedClosureGrowth",
+        "PvsNP.SAT.CNF"
+      ],
+      "theorems": [
+        {
+          "name": "ResolutionPush.BalancedCNFComposition.tabulate_exact",
+          "declaration_line": 31,
+          "proof_range": [
+            31,
+            56
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedCNFComposition.sourceHeight_covers",
+          "declaration_line": 61,
+          "proof_range": [
+            61,
+            63
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedCNFComposition.sourceHeight_leaves_le",
+          "declaration_line": 65,
+          "proof_range": [
+            65,
+            68
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedCNFComposition.sourceTree_exact",
+          "declaration_line": 82,
+          "proof_range": [
+            82,
+            94
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedCNFComposition.sourceTree_nodes_le",
+          "declaration_line": 97,
+          "proof_range": [
+            97,
+            102
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedCNFComposition.every_cnf_readout_exact",
+          "declaration_line": 105,
+          "proof_range": [
+            105,
+            113
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResolutionPush.BalancedCNFComposition.every_cnf_charged_work_bound",
+          "declaration_line": 116,
+          "proof_range": [
+            116,
+            140
+          ],
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh full-source kernel check and transitive axiom audit passed",
       "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
       "verification_checkpoint": "evidence/current/consolidation_receipt.json"
     }
@@ -3592,7 +4306,17 @@
       "SAT.09",
       "SAT.10",
       "SAT.11"
+    ],
+    "SAT.15": [
+      "SI.27",
+      "SAT.13"
+    ],
+    "SAT.16": [
+      "SI.27"
+    ],
+    "SAT.17": [
+      "SI.27"
     ]
   },
-  "scope": "Exact Lean declarations, hypotheses, source hashes and standard axiom dependencies. Module imports are a source graph, not all elaborated term references. SAT.09-11 prove semantic/source acquisition laws. SAT.12 proves the abstract signature lower bound; the particular occurrence adapter has a written proof and finite checks. SAT.13 is an exact actual-machine budget equivalence with P=NP, without a compiler machine realization or universal budget instance. SAT.14 and the Python runtime have written composition/cost proofs and executable checks, not kernel verification of the Python interpreter."
+  "scope": "Exact Lean declarations, hypotheses, source bindings and standard axioms. The full endpoint inventory is the receipt and manifest; the records provide a modular navigation index. Module imports are not a complete elaborated-term dependency graph. SAT.15 is an exact binary machine reformulation, not an arbitrary-alphabet transfer or a resolution. SAT.16 reduces existence of a specifically requested transport to SAT with proved output length, not a physical runtime theorem. SAT.17 gives every-CNF coverage and conditional semantic/charged-cost composition; uniform finite encodings, efficient operations/readout, and actual machine realization remain to be supplied for an unrestricted conclusion."
 }

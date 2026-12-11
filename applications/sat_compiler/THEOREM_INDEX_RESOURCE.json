@@ -1,0 +1,3598 @@
+{
+  "schema": 2,
+  "source_contracts": "docs/SAT_COMPILER.md (repository root)",
+  "written_proofs": "CURRENT_RESEARCH.md",
+  "preceding_index": "THEOREM_INDEX_HALL.json",
+  "previous_complete_endpoints": 3210,
+  "new_endpoint_count": 214,
+  "complete_endpoint_count": 3424,
+  "complete_source_sha256": "9a01af4d84b5d098f1b45bea3e2416086088dd99c963c0b015537d4f7d165834",
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "records": [
+    {
+      "contract": "SAT.02",
+      "module": "SymbolicHall",
+      "source": "hall_push/lean/SymbolicHall.lean",
+      "source_sha256": "28521ce5a062b877865d2fc97074bc788315d44b1a49cb92fe8c36c270000475",
+      "module_import_dependencies": [
+        "SymbolicMatching",
+        "HallFinite",
+        "Mathlib.Data.Fintype.Prod"
+      ],
+      "theorems": [
+        {
+          "name": "CompatibilityPush.SymbolicHall.mem_resources",
+          "declaration_line": 28,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.mem_neighbors",
+          "declaration_line": 33,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.matching_iff_demand_hall",
+          "declaration_line": 48,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.matching_card_bound",
+          "declaration_line": 55,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.matching_forbids_region",
+          "declaration_line": 73,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.matching_iff_no_hall_region",
+          "declaration_line": 79,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.nonmatching_iff_separator",
+          "declaration_line": 104,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.cutValue_exact",
+          "declaration_line": 119,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.cutValue_false_iff_region",
+          "declaration_line": 126,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.matching_satisfies_cut",
+          "declaration_line": 150,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.mem_allCuts",
+          "declaration_line": 163,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.matching_iff_all_cuts",
+          "declaration_line": 170,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.allCuts_card_bound",
+          "declaration_line": 182,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.separator_size_bound",
+          "declaration_line": 186,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.pinned_source_iff_all_cuts",
+          "declaration_line": 192,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.source_iff_exists_all_cuts",
+          "declaration_line": 203,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.hall_region_excludes_pinned_model",
+          "declaration_line": 214,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.SymbolicHall.learned_cut_preserves_goal_models",
+          "declaration_line": 228,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/hall_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/hall_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.02",
+      "module": "HallCubes",
+      "source": "hall_push/lean/HallCubes.lean",
+      "source_sha256": "1bb5ec920de2422c4bffbdd75140c90ed0e67aeb63e423a97e0dff3628d9b2ef",
+      "module_import_dependencies": [
+        "SymbolicHall"
+      ],
+      "theorems": [
+        {
+          "name": "CompatibilityPush.HallCubes.mem_demandPins",
+          "declaration_line": 25,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.demandPins_subset",
+          "declaration_line": 30,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.checkCube_exact",
+          "declaration_line": 61,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.clauseValue_exact",
+          "declaration_line": 75,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.clauseValue_false_iff_region",
+          "declaration_line": 80,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.cube_forces_hall_region",
+          "declaration_line": 87,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.matching_satisfies_cube_clause",
+          "declaration_line": 107,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.hall_region_has_cube",
+          "declaration_line": 123,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.nonmatching_has_violated_cube",
+          "declaration_line": 149,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.rechecked_blockers_give_sound_clause",
+          "declaration_line": 162,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.mem_allSourceCubes",
+          "declaration_line": 178,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.matching_iff_all_source_cubes",
+          "declaration_line": 191,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.allSourceCubes_card_bound",
+          "declaration_line": 209,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.falsified_clause_disjoint",
+          "declaration_line": 215,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.falsified_clause_width_bound",
+          "declaration_line": 222,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.pinned_source_iff_all_cube_clauses",
+          "declaration_line": 229,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.source_iff_exists_all_cube_clauses",
+          "declaration_line": 240,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.source_model_satisfies_checked_clause",
+          "declaration_line": 259,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallCubes.cube_clause_preserves_goal_models",
+          "declaration_line": 275,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/hall_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/hall_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.03",
+      "module": "HallLearning",
+      "source": "hall_push/lean/HallLearning.lean",
+      "source_sha256": "2152e461fd736c6283a78dab0b0f94a59d299cbbe655886aa772d5a7fb26c51b",
+      "module_import_dependencies": [
+        "HallCubes"
+      ],
+      "theorems": [
+        {
+          "name": "CompatibilityPush.HallLearning.checkLearned_exact",
+          "declaration_line": 31,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallLearning.learnedValue_snoc",
+          "declaration_line": 37,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallLearning.matching_satisfies_checked_learning",
+          "declaration_line": 44,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallLearning.learning_preserves_pinned_goal_models",
+          "declaration_line": 55,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallLearning.mem_candidates",
+          "declaration_line": 80,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallLearning.candidates_snoc_subset",
+          "declaration_line": 88,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallLearning.falsified_clause_removes_current",
+          "declaration_line": 98,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallLearning.learned_clause_strict_progress",
+          "declaration_line": 108,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallLearning.candidate_count_bound",
+          "declaration_line": 123,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallLearning.checked_empty_candidate_set_refutes_source",
+          "declaration_line": 132,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/hall_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/hall_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.02",
+      "module": "HallControls",
+      "source": "hall_push/lean/HallControls.lean",
+      "source_sha256": "59b950a5151758cc92ca11ef1b2924aceea6cac30d0491c3fd04972ac488e865",
+      "module_import_dependencies": [
+        "HallCubes",
+        "ClusterControls"
+      ],
+      "theorems": [
+        {
+          "name": "CompatibilityPush.HallControls.optional_block_is_not_demanded",
+          "declaration_line": 12,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallControls.optional_block_satisfies_hall_boundary",
+          "declaration_line": 15,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallControls.optional_block_has_pinned_model",
+          "declaration_line": 18,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallControls.uncovered_candidate_counterexample",
+          "declaration_line": 26,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallControls.equal_capacity_is_not_a_deficiency",
+          "declaration_line": 34,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallControls.blocker_literal_has_negative_polarity",
+          "declaration_line": 37,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallControls.one_checked_clause_covers_two_assignments",
+          "declaration_line": 45,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.HallControls.generalized_clause_keeps_the_satisfying_parameters",
+          "declaration_line": 50,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/hall_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/hall_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.05",
+      "module": "PinProfile",
+      "source": "hall_push/lean/PinProfile.lean",
+      "source_sha256": "3039e0d61afc3f8681b37e4baf7d3a7690f0aafae1081c2c0c3530b790052919",
+      "module_import_dependencies": [
+        "ConditionedMatching",
+        "Mathlib.SetTheory.Cardinal.Finite",
+        "Mathlib.Data.Fintype.Pi"
+      ],
+      "theorems": [
+        {
+          "name": "CompatibilityPush.PinProfile.mem_coveredBlocks",
+          "declaration_line": 41,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.mem_outsideNeighbors",
+          "declaration_line": 45,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.equal_profile_dominates",
+          "declaration_line": 51,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.overwrite_inside",
+          "declaration_line": 64,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.overwrite_outside",
+          "declaration_line": 69,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.overwrite_pins",
+          "declaration_line": 73,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.overwrite_eq_self",
+          "declaration_line": 78,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.overwrite_overwrite",
+          "declaration_line": 85,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.source_model_forbids_outside_neighbors",
+          "declaration_line": 90,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.dominant_pins_transport_model",
+          "declaration_line": 104,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.overwrite_preserves_exterior_goal",
+          "declaration_line": 166,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.dominant_pins_transport_goal_model",
+          "declaration_line": 171,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.transportFiber_injective",
+          "declaration_line": 201,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.dominant_fiber_count_le",
+          "declaration_line": 217,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.equal_profile_conditional_counts",
+          "declaration_line": 248,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfile.equal_profile_pinned_existence",
+          "declaration_line": 257,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/hall_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/hall_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.05",
+      "module": "PinProfileControls",
+      "source": "hall_push/lean/PinProfileControls.lean",
+      "source_sha256": "9c9e43d47a3fce6d116f07e0024561ffd4ad993644f2ebe16866c26233fdde64",
+      "module_import_dependencies": [
+        "PinProfile",
+        "ClusterControls",
+        "Mathlib.Data.Fintype.Prod"
+      ],
+      "theorems": [
+        {
+          "name": "CompatibilityPush.PinProfileControls.terminal_profiles_do_not_record_future_pin_conflicts",
+          "declaration_line": 13,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfileControls.target_safety_is_not_implied_by_equal_profiles",
+          "declaration_line": 19,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfileControls.unowned_outside_neighbor_is_semantically_visible",
+          "declaration_line": 28,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "CompatibilityPush.PinProfileControls.a_goal_on_pins_is_not_exterior_invariant",
+          "declaration_line": 35,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/hall_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/hall_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.04",
+      "module": "SourceDominance",
+      "source": "hall_push/boundary/SourceDominance.lean",
+      "source_sha256": "3ea650626b921ed8e8344273eb54b5bbdd43c871c73d83e0707e9f42b8cf0276",
+      "module_import_dependencies": [
+        "SymbolicMatching"
+      ],
+      "theorems": [
+        {
+          "name": "HallPush.SourceDominance.dominanceCheck_exact",
+          "declaration_line": 44,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.repair_drop",
+          "declaration_line": 53,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.repair_keep",
+          "declaration_line": 56,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.repair_outside",
+          "declaration_line": 60,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.repair_fixed",
+          "declaration_line": 64,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.repair_idempotent",
+          "declaration_line": 73,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.repair_true_iff",
+          "declaration_line": 77,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.repair_preserves_source",
+          "declaration_line": 87,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.source_iff_drop_false",
+          "declaration_line": 128,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.source_receiver_iff_drop_false",
+          "declaration_line": 145,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.safe_literal_preserved",
+          "declaration_line": 162,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.safe_goals_repair_closed",
+          "declaration_line": 176,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.safe_cnf_repair_closed",
+          "declaration_line": 183,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.outside_receiver_repair_closed",
+          "declaration_line": 192,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.source_projection_exact",
+          "declaration_line": 201,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.SourceDominance.symbolic_parameter_drop_false",
+          "declaration_line": 216,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/hall_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/hall_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.04",
+      "module": "PureParameters",
+      "source": "hall_push/boundary/PureParameters.lean",
+      "source_sha256": "9224ba9279d59dbf523a752599dd749a4b587872732e4e6e838056a535438664",
+      "module_import_dependencies": [
+        "SourceDominance"
+      ],
+      "theorems": [
+        {
+          "name": "HallPush.PureParameters.pureCheck_exact",
+          "declaration_line": 40,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PureParameters.pin_at",
+          "declaration_line": 44,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.PureParameters.pin_outside",
+          "declaration_line": 47,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.PureParameters.pin_fixed",
+          "declaration_line": 50,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PureParameters.pin_overwrite",
+          "declaration_line": 57,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PureParameters.compatible_literal_preserved",
+          "declaration_line": 62,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.PureParameters.pure_pin_preserves",
+          "declaration_line": 78,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.PureParameters.pure_elimination_exact",
+          "declaration_line": 85,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.PureParameters.pure_projection_exact",
+          "declaration_line": 94,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PureParameters.pure_append_iff",
+          "declaration_line": 111,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PureParameters.no_exclusions_pure_true",
+          "declaration_line": 116,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PureParameters.no_demands_pure_false",
+          "declaration_line": 132,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/hall_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/hall_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.04",
+      "module": "TwinQuotient",
+      "source": "hall_push/boundary/TwinQuotient.lean",
+      "source_sha256": "d3794390ec77be96baaeca7c93bac6e845ff4da403af00c4fc139e45d7a9a420",
+      "module_import_dependencies": [
+        "SourceDominance"
+      ],
+      "theorems": [
+        {
+          "name": "HallPush.TwinQuotient.twins_exact_repair",
+          "declaration_line": 24,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.TwinQuotient.pairState_keep",
+          "declaration_line": 82,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.TwinQuotient.pairState_drop",
+          "declaration_line": 85,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.TwinQuotient.repair_pairState",
+          "declaration_line": 90,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.TwinQuotient.pair_state_exact",
+          "declaration_line": 101,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.TwinQuotient.indicator_true",
+          "declaration_line": 114,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.TwinQuotient.indicator_false",
+          "declaration_line": 115,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.TwinQuotient.twin_fiber_count",
+          "declaration_line": 130,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/hall_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/hall_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.04",
+      "module": "DominanceSequence",
+      "source": "hall_push/boundary/DominanceSequence.lean",
+      "source_sha256": "9ca1171fb9f63c8ebbda300961dfbd394c875819221e8a61b9ebeaf37b797494",
+      "module_import_dependencies": [
+        "SourceDominance",
+        "Mathlib.Data.Finset.Powerset"
+      ],
+      "theorems": [
+        {
+          "name": "HallPush.DominanceSequence.planCheck_exact",
+          "declaration_line": 48,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceSequence.applyPlan_preserves_source",
+          "declaration_line": 53,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceSequence.repair_preserves_false",
+          "declaration_line": 64,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceSequence.applyPlan_preserves_false",
+          "declaration_line": 70,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceSequence.applyPlan_clears",
+          "declaration_line": 79,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceSequence.applyPlan_preserves_receiver",
+          "declaration_line": 96,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceSequence.checked_plan_receiver_exact",
+          "declaration_line": 106,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceSequence.mem_dropped",
+          "declaration_line": 123,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceSequence.checked_plan_symbolic_exact",
+          "declaration_line": 127,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceSequence.remaining_parameter_count",
+          "declaration_line": 164,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceSequence.remaining_parameter_count_of_subset",
+          "declaration_line": 169,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/hall_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/hall_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.04",
+      "module": "PureRestriction",
+      "source": "hall_push/boundary/PureRestriction.lean",
+      "source_sha256": "c12efd44cfbdb6e0ac9fe8688232d39a4ec6ddb832c6641737cff26030f7fa56",
+      "module_import_dependencies": [
+        "PureParameters"
+      ],
+      "theorems": [
+        {
+          "name": "HallPush.PureRestriction.literal_pin_at",
+          "declaration_line": 39,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.PureRestriction.literal_pin_other",
+          "declaration_line": 46,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.PureRestriction.restriction_exact",
+          "declaration_line": 53,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PureRestriction.pure_restriction_exact",
+          "declaration_line": 77,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PureRestriction.trace_lift_sound",
+          "declaration_line": 98,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PureRestriction.lawful_trace_exact",
+          "declaration_line": 107,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PureRestriction.erase_length_le",
+          "declaration_line": 117,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.PureRestriction.restrict_length_le",
+          "declaration_line": 120,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.PureRestriction.restrict_literalSize_le",
+          "declaration_line": 125,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PureRestriction.restrict_scanSize_le",
+          "declaration_line": 142,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PureRestriction.trace_scan_polynomial_bound",
+          "declaration_line": 150,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/hall_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/hall_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.04",
+      "module": "DominanceControls",
+      "source": "hall_push/boundary/DominanceControls.lean",
+      "source_sha256": "767496a5326dda0b799915594faf4b4324936d99ad11427face37206fd68cd65",
+      "module_import_dependencies": [
+        "DominanceSequence",
+        "PureRestriction",
+        "TwinQuotient"
+      ],
+      "theorems": [
+        {
+          "name": "HallPush.DominanceControls.nonadjacent_twins_three_models",
+          "declaration_line": 27,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceControls.adjacent_twins_two_models",
+          "declaration_line": 29,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceControls.pinned_twins_one_model",
+          "declaration_line": 31,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceControls.twins_pass_checker",
+          "declaration_line": 33,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.DominanceControls.safe_repair_goals",
+          "declaration_line": 36,
+          "axioms": [
+            "propext"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/hall_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/hall_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.06",
+      "module": "PrefixProfile",
+      "source": "hall_push/boundary/PrefixProfile.lean",
+      "source_sha256": "5fd7bbb6a41a25aefbfd354e4c9188abffd84c6e54dee294a287b7be9da4e45a",
+      "module_import_dependencies": [
+        "PinProfile"
+      ],
+      "theorems": [
+        {
+          "name": "HallPush.PrefixProfile.mem_blockedIn",
+          "declaration_line": 25,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.covered_insert",
+          "declaration_line": 55,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.outside_insert",
+          "declaration_line": 62,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.blocked_insert",
+          "declaration_line": 69,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.blocked_erase_remaining",
+          "declaration_line": 76,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.source_transition_exact",
+          "declaration_line": 83,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.safe_insert_iff_unblocked",
+          "declaration_line": 94,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.allowed_source_exact",
+          "declaration_line": 119,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.equal_prefix_key_allowed",
+          "declaration_line": 130,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.equal_prefix_key_successors",
+          "declaration_line": 137,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.simulates_refl",
+          "declaration_line": 150,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.simulates_trans",
+          "declaration_line": 153,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.simulates_allowed",
+          "declaration_line": 159,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.erase_subset_erase",
+          "declaration_line": 165,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.simulates_advance",
+          "declaration_line": 171,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.simulation_composes",
+          "declaration_line": 194,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.terminal_future_empty",
+          "declaration_line": 204,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.terminal_simulation_is_dominance",
+          "declaration_line": 209,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "HallPush.PrefixProfile.terminal_simulation_transports_goal",
+          "declaration_line": 218,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/hall_checkpoint/signatures.log",
+      "verification_checkpoint": "evidence/hall_checkpoint/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.09",
+      "module": "GuardAlgebra",
+      "source": "resource_push/lean/GuardAlgebra.lean",
+      "source_sha256": "3846cb9487abd0c1a658cc025d656d495a4946949874de542644cb48664375d0",
+      "module_import_dependencies": [
+        "SATFormal"
+      ],
+      "theorems": [
+        {
+          "name": "ResourcePush.Guards.mem_normalize",
+          "declaration_line": 30,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.normalize_subset",
+          "declaration_line": 34,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.normalize_covers",
+          "declaration_line": 38,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.normalize_antichain",
+          "declaration_line": 52,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.refines_refl",
+          "declaration_line": 57,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.refines_trans",
+          "declaration_line": 61,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.normalize_refines",
+          "declaration_line": 68,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.refines_normalize",
+          "declaration_line": 71,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.refines_available",
+          "declaration_line": 75,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.available_normalize",
+          "declaration_line": 82,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.refines_iff_available",
+          "declaration_line": 88,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.refines_iff_available_within",
+          "declaration_line": 104,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.normalize_subset_of_mutual_refines",
+          "declaration_line": 122,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.normalize_eq_of_mutual_refines",
+          "declaration_line": 136,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.normalize_idempotent",
+          "declaration_line": 141,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.normalize_eq_iff_available",
+          "declaration_line": 144,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.refines_skip",
+          "declaration_line": 154,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.refines_take",
+          "declaration_line": 162,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.normalize_skip",
+          "declaration_line": 172,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.normalize_take",
+          "declaration_line": 178,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.refines_normalized",
+          "declaration_line": 187,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.refines_advance",
+          "declaration_line": 192,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.refines_run",
+          "declaration_line": 202,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.run_available",
+          "declaration_line": 208,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.Controls.current_availability_loses_future_guard",
+          "declaration_line": 214,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.Controls.containment_direction_is_strict",
+          "declaration_line": 220,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.Controls.omitted_candidate_loses_continuation",
+          "declaration_line": 224,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Guards.Controls.normalization_strictly_compresses",
+          "declaration_line": 228,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.13",
+      "module": "AcquisitionBudget",
+      "source": "resource_push/lean/AcquisitionBudget.lean",
+      "source_sha256": "c69c97168c2b6e4e60df0a81abc79dc2e395d1869108af79a15aa40a6f728482",
+      "module_import_dependencies": [
+        "SATFormal"
+      ],
+      "theorems": [
+        {
+          "name": "ResourcePush.Budget.total_zero",
+          "declaration_line": 21,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Budget.total_succ",
+          "declaration_line": 24,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Budget.amortized_telescope",
+          "declaration_line": 30,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Budget.amortized_total_bound",
+          "declaration_line": 41,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Budget.amortized_budget",
+          "declaration_line": 47,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Budget.machine_segments",
+          "declaration_line": 57,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Budget.sourceTrace_execution",
+          "declaration_line": 82,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Budget.sourceTrace_positive_work",
+          "declaration_line": 91,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Budget.sourceTrace_clock",
+          "declaration_line": 100,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Budget.polynomial_source_traces_imply_equality",
+          "declaration_line": 113,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Budget.equality_iff_polynomial_source_traces",
+          "declaration_line": 148,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Budget.separation_iff_no_polynomial_source_traces",
+          "declaration_line": 171,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Budget.constant_cost_total",
+          "declaration_line": 180,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Budget.finite_constant_steps_can_be_exponential",
+          "declaration_line": 185,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.12",
+      "module": "ContinuationSignatures",
+      "source": "resource_push/lean/ContinuationSignatures.lean",
+      "source_sha256": "db9ca4145f6ba28c6d4a1baf1e8634626af919742ff5a949f94ac25b38baf3bb",
+      "module_import_dependencies": [
+        "SATFormal"
+      ],
+      "theorems": [
+        {
+          "name": "ResourcePush.ContinuationSignatures.mem_signature",
+          "declaration_line": 18,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.ContinuationSignatures.signature_subset_iff",
+          "declaration_line": 22,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.ContinuationSignatures.signature_injective",
+          "declaration_line": 32,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.ContinuationSignatures.complete_subset_two_signatures",
+          "declaration_line": 38,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.ContinuationSignatures.retained_card_lower_bound",
+          "declaration_line": 50,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.ContinuationSignatures.same_suffix_simulation_iff",
+          "declaration_line": 73,
+          "axioms": []
+        },
+        {
+          "name": "ResourcePush.ContinuationSignatures.equality_relation_has_explicit_witness",
+          "declaration_line": 81,
+          "axioms": []
+        },
+        {
+          "name": "ResourcePush.ContinuationSignatures.transported_suffix_always_exists",
+          "declaration_line": 86,
+          "axioms": []
+        },
+        {
+          "name": "ResourcePush.ContinuationSignatures.one_bit_signatures_are_incomparable",
+          "declaration_line": 91,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.11",
+      "module": "BinaryImplication",
+      "source": "resource_push/lean/BinaryImplication.lean",
+      "source_sha256": "89c26f8aa16f8a860c55a8c2eca7026662e4a032abf15a5f188ad0225bd1ed47",
+      "module_import_dependencies": [
+        "SATFormal"
+      ],
+      "theorems": [
+        {
+          "name": "ResourcePush.BinaryImplication.mem_predecessors",
+          "declaration_line": 22,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.mem_component",
+          "declaration_line": 26,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.component_nonempty",
+          "declaration_line": 30,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.representative_mem",
+          "declaration_line": 38,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.component_eq_of_mutual",
+          "declaration_line": 43,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.representative_eq_of_mutual",
+          "declaration_line": 54,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.mutual_of_representative_eq",
+          "declaration_line": 63,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.predecessors_subset",
+          "declaration_line": 73,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.reverse_of_predecessor_card_eq",
+          "declaration_line": 80,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.rank_mono",
+          "declaration_line": 95,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.rank_mod",
+          "declaration_line": 116,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.mutual_of_rank_eq",
+          "declaration_line": 121,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.rank_bound",
+          "declaration_line": 130,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.chosen_closed",
+          "declaration_line": 156,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.chosen_opposite",
+          "declaration_line": 167,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.canonicalTruth_opposite",
+          "declaration_line": 183,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.canonicalTruth_closed",
+          "declaration_line": 193,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.noContradiction_iff_truth",
+          "declaration_line": 204,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.decode_literalCode",
+          "declaration_line": 238,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.literalCode_decode",
+          "declaration_line": 243,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.literalOpposite_code",
+          "declaration_line": 254,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.complement_involution",
+          "declaration_line": 258,
+          "axioms": []
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.literalOpposite_involution",
+          "declaration_line": 261,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.literalValue_true",
+          "declaration_line": 269,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.literalValue_complement",
+          "declaration_line": 273,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.truthFromAssignment_opposite",
+          "declaration_line": 280,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.truth_literal_iff",
+          "declaration_line": 288,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.binaryCheck_spec",
+          "declaration_line": 323,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.unit_edge",
+          "declaration_line": 326,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.binary_edge_left",
+          "declaration_line": 330,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.binary_edge_right",
+          "declaration_line": 334,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.edge_reverse",
+          "declaration_line": 338,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.edge_truth",
+          "declaration_line": 354,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.path_reverse",
+          "declaration_line": 374,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.path_truth",
+          "declaration_line": 381,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.ClosureCertificate.complete",
+          "declaration_line": 399,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.ClosureCertificate.exact",
+          "declaration_line": 406,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.ClosureCertificate.reverse",
+          "declaration_line": 411,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.satisfies_of_closedTruth",
+          "declaration_line": 416,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.canonicalAssignment_satisfies",
+          "declaration_line": 446,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.source_model_noContradiction",
+          "declaration_line": 458,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.source_sat_iff",
+          "declaration_line": 470,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.pathCheck_spec",
+          "declaration_line": 497,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.pathValid_reach",
+          "declaration_line": 504,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.tableCheck_sound",
+          "declaration_line": 522,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.checked_source_sat_iff",
+          "declaration_line": 534,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.checked_canonical_model",
+          "declaration_line": 543,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.totalPathVertices_bound",
+          "declaration_line": 561,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.checked_paths_size",
+          "declaration_line": 569,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryImplication.inspectionWork_bound",
+          "declaration_line": 582,
+          "axioms": []
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.10",
+      "module": "ResourceRemapping",
+      "source": "resource_push/lean/ResourceRemapping.lean",
+      "source_sha256": "8c57dcaebbd9b972bebc53e0895cbcb726152bc511f1cb6316cc291e8288fe8c",
+      "module_import_dependencies": [
+        "GuardAlgebra"
+      ],
+      "theorems": [
+        {
+          "name": "ResourcePush.Remapping.remap_hasMatching",
+          "declaration_line": 98,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Remapping.guard_matching_transfer",
+          "declaration_line": 204,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Remapping.certificate_simulates",
+          "declaration_line": 238,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Remapping.simulates_refl",
+          "declaration_line": 248,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Remapping.simulates_trans",
+          "declaration_line": 253,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Remapping.checkedChain_simulates",
+          "declaration_line": 265,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Remapping.advance_no_birth",
+          "declaration_line": 321,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Remapping.advance_empty",
+          "declaration_line": 333,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Remapping.maskCovered_successful_iff",
+          "declaration_line": 375,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Remapping.maskCovered_advance",
+          "declaration_line": 414,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.11",
+      "module": "BinaryControls",
+      "source": "resource_push/lean/BinaryControls.lean",
+      "source_sha256": "c724fcf45b71b2cb31c5b046f65a2a46892a733fd5e68ee3f865f0efd60a41b8",
+      "module_import_dependencies": [
+        "BinaryImplication"
+      ],
+      "theorems": [
+        {
+          "name": "ResourcePush.BinaryControls.unit_table_accepted",
+          "declaration_line": 18,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.unitCertificate",
+          "declaration_line": 20,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.unit_canonical_model",
+          "declaration_line": 23,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.unit_rank_orientation",
+          "declaration_line": 28,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.contradictory_table_accepted",
+          "declaration_line": 31,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.contradictory_source_unsat",
+          "declaration_line": 34,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.empty_clause_source_unsat",
+          "declaration_line": 40,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.tautology_table_accepted",
+          "declaration_line": 44,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.tautology_source_sat",
+          "declaration_line": 47,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.coupled_table_accepted",
+          "declaration_line": 69,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.coupledCertificate",
+          "declaration_line": 72,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.coupled_canonical_model",
+          "declaration_line": 75,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.coupled_assignment_explicit",
+          "declaration_line": 80,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.omitted_unit_rejected",
+          "declaration_line": 85,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.invented_path_rejected",
+          "declaration_line": 89,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryControls.wrong_direction_fails_unit",
+          "declaration_line": 99,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.11",
+      "module": "BinaryAcquisition",
+      "source": "resource_push/lean/BinaryAcquisition.lean",
+      "source_sha256": "ccbc34b58f10f55fc6b7fc400770facec5b4f1a977da54803d2a963c1c09d523",
+      "module_import_dependencies": [
+        "BinaryImplication"
+      ],
+      "theorems": [
+        {
+          "name": "ResourcePush.BinaryAcquisition.entry_initial",
+          "declaration_line": 34,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.entry_update",
+          "declaration_line": 39,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.reach_initial",
+          "declaration_line": 44,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.reach_update",
+          "declaration_line": 48,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.update_preserves_reach",
+          "declaration_line": 56,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.update_closed_self",
+          "declaration_line": 60,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.update_preserves_closed",
+          "declaration_line": 74,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.run_preserves_reach",
+          "declaration_line": 88,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.run_preserves_closed",
+          "declaration_line": 94,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.run_closed_of_mem",
+          "declaration_line": 100,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.initial_sound",
+          "declaration_line": 110,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.update_sound",
+          "declaration_line": 117,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.run_sound",
+          "declaration_line": 126,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.acquired_reflexive",
+          "declaration_line": 137,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.acquired_contains",
+          "declaration_line": 141,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.acquired_transitive",
+          "declaration_line": 145,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.acquired_sound",
+          "declaration_line": 150,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.acquired_complete",
+          "declaration_line": 154,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.acquired_exact",
+          "declaration_line": 160,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.sourceCertificate",
+          "declaration_line": 172,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.acquired_source_sat_iff",
+          "declaration_line": 178,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.acquired_assignment_satisfies",
+          "declaration_line": 185,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.cellSchedule_length",
+          "declaration_line": 199,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.updateSchedule_length",
+          "declaration_line": 202,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.acquired_update_cells",
+          "declaration_line": 210,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.BinaryAcquisition.acquired_initial_and_update_cells",
+          "declaration_line": 215,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.09",
+      "module": "GuardSource",
+      "source": "resource_push/lean/GuardSource.lean",
+      "source_sha256": "4dff29d0dc92607827ae0249b7a41573cb505956946291b915d59a77bba05023",
+      "module_import_dependencies": [
+        "ResourceRemapping"
+      ],
+      "theorems": [
+        {
+          "name": "ResourcePush.GuardSource.mem_candidates",
+          "declaration_line": 31,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.mem_raw",
+          "declaration_line": 37,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.retained_guard_has_source_witness",
+          "declaration_line": 51,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.guard_disjoint_iff",
+          "declaration_line": 60,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.available_union",
+          "declaration_line": 71,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.raw_future_available_exact",
+          "declaration_line": 86,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.future_available_exact",
+          "declaration_line": 103,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.available_insert",
+          "declaration_line": 111,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.guard_erase",
+          "declaration_line": 118,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.raw_skip",
+          "declaration_line": 124,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.raw_take",
+          "declaration_line": 134,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.guards_skip",
+          "declaration_line": 165,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.guards_take",
+          "declaration_line": 173,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.source_transition_exact",
+          "declaration_line": 181,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.safe_union_iff",
+          "declaration_line": 190,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.cellMatching_iff_network",
+          "declaration_line": 225,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.conditioned_source_exact",
+          "declaration_line": 264,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.matching_recovers_source_model",
+          "declaration_line": 279,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.demanded_union_iff",
+          "declaration_line": 289,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.sourceState_transition_exact",
+          "declaration_line": 312,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.successful_iff_source_model",
+          "declaration_line": 346,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.certificate_transports_source_model",
+          "declaration_line": 370,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.guard_subset_remaining",
+          "declaration_line": 388,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.retained_guard_subset_remaining",
+          "declaration_line": 392,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.cell_guard_count_le",
+          "declaration_line": 400,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.total_guard_count_le",
+          "declaration_line": 412,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.Controls.counter_source_owned",
+          "declaration_line": 440,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.Controls.counter_source_loopless",
+          "declaration_line": 441,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.Controls.counter_source_clique",
+          "declaration_line": 444,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.Controls.terminal_guards_equal",
+          "declaration_line": 451,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.Controls.terminal_source_keys_equal",
+          "declaration_line": 454,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.Controls.equal_guard_keys_do_not_preserve_counts",
+          "declaration_line": 461,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.Controls.arbitrary_atom_goal_is_not_preserved",
+          "declaration_line": 464,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.chain_transports_source_model",
+          "declaration_line": 472,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.equal_source_keys_have_equal_successors",
+          "declaration_line": 490,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.equal_source_keys_preserve_suffix_models",
+          "declaration_line": 503,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.compactSourceState_eq_mask",
+          "declaration_line": 527,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.compact_source_transition_exact",
+          "declaration_line": 539,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.compact_successful_iff_source_model",
+          "declaration_line": 551,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.compact_certificate_transports_source_model",
+          "declaration_line": 564,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.compact_chain_transports_source_model",
+          "declaration_line": 582,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.equal_compact_keys_have_equal_successors",
+          "declaration_line": 600,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.compact_allowed_exact",
+          "declaration_line": 616,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.equal_compact_keys_have_equal_allowed",
+          "declaration_line": 627,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.equal_compact_keys_preserve_suffix_models",
+          "declaration_line": 631,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.StrictCompression.source_owned",
+          "declaration_line": 652,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.StrictCompression.source_loopless",
+          "declaration_line": 653,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.StrictCompression.source_clique",
+          "declaration_line": 656,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.StrictCompression.guard_keys_merge",
+          "declaration_line": 663,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.GuardSource.StrictCompression.old_profiles_incomparable",
+          "declaration_line": 671,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    },
+    {
+      "contract": "SAT.10",
+      "module": "ResourceControls",
+      "source": "resource_push/lean/ResourceControls.lean",
+      "source_sha256": "db96147a9286b0431b1a9a0c06e4be825f03e8e27cd2bc3984fd00cfbd6a4b14",
+      "module_import_dependencies": [
+        "ResourceRemapping"
+      ],
+      "theorems": [
+        {
+          "name": "ResourcePush.Controls.always_available",
+          "declaration_line": 10,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Controls.futureBlocked_available_now",
+          "declaration_line": 13,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Controls.futureBlocked_unavailable_later",
+          "declaration_line": 16,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Controls.two_rows_one_resource_impossible",
+          "declaration_line": 26,
+          "axioms": []
+        },
+        {
+          "name": "ResourcePush.Controls.resource_injectivity_is_necessary",
+          "declaration_line": 36,
+          "axioms": []
+        },
+        {
+          "name": "ResourcePush.Controls.cross_tag_separation_is_necessary",
+          "declaration_line": 48,
+          "axioms": []
+        },
+        {
+          "name": "ResourcePush.Controls.reservation_future_immunity_is_necessary",
+          "declaration_line": 65,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Controls.remapA_useful",
+          "declaration_line": 84,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Controls.remap_lost",
+          "declaration_line": 88,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Controls.remap_reservation_positive_all_suffixes",
+          "declaration_line": 149,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ResourcePush.Controls.positive_skip_and_take",
+          "declaration_line": 156,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "formal_status": "Fresh standalone and complete-source kernel checks passed",
+      "exact_statement_and_hypotheses": "The cited declaration and evidence/current/signatures.log",
+      "verification_checkpoint": "evidence/current/consolidation_receipt.json"
+    }
+  ],
+  "dependency_graph": {
+    "SAT.01": [
+      "SI.27"
+    ],
+    "SAT.02": [
+      "SAT.01"
+    ],
+    "SAT.03": [
+      "SAT.02"
+    ],
+    "SAT.04": [
+      "SAT.01"
+    ],
+    "SAT.05": [
+      "SAT.01"
+    ],
+    "SAT.06": [
+      "SAT.05"
+    ],
+    "SAT.07": [
+      "SAT.06"
+    ],
+    "SAT.08": [
+      "SAT.01",
+      "SAT.04",
+      "SAT.07"
+    ],
+    "SAT.09": [
+      "SAT.01"
+    ],
+    "SAT.10": [
+      "SAT.09"
+    ],
+    "SAT.11": [
+      "SI.27"
+    ],
+    "SAT.12": [
+      "SAT.10"
+    ],
+    "SAT.13": [
+      "SI.27"
+    ],
+    "SAT.14": [
+      "SAT.01",
+      "SAT.04",
+      "SAT.08",
+      "SAT.09",
+      "SAT.10",
+      "SAT.11"
+    ]
+  },
+  "scope": "Exact Lean declarations, hypotheses, source hashes and standard axiom dependencies. Module imports are a source graph, not all elaborated term references. SAT.09-11 prove semantic/source acquisition laws. SAT.12 proves the abstract signature lower bound; the particular occurrence adapter has a written proof and finite checks. SAT.13 is an exact actual-machine budget equivalence with P=NP, without a compiler machine realization or universal budget instance. SAT.14 and the Python runtime have written composition/cost proofs and executable checks, not kernel verification of the Python interpreter."
+}

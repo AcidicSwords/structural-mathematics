@@ -1,1034 +1,230 @@
-@ResourcePush.Guards.mem_normalize : ∀ {n : ℕ} (G : ResourcePush.Guards.Family n) (g : Finset (Fin n)),
-  g ∈ ResourcePush.Guards.normalize G ↔ g ∈ G ∧ ∀ h ∈ G, h ⊆ g → g ⊆ h
-@ResourcePush.Guards.normalize_subset : ∀ {n : ℕ} (G : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.normalize G ⊆ G
-@ResourcePush.Guards.normalize_covers : ∀ {n : ℕ} (G : ResourcePush.Guards.Family n),
-  ∀ g ∈ G, ∃ h ∈ ResourcePush.Guards.normalize G, h ⊆ g
-@ResourcePush.Guards.normalize_antichain : ∀ {n : ℕ} (G : ResourcePush.Guards.Family n) (g h : Finset (Fin n)),
-  g ∈ ResourcePush.Guards.normalize G → h ∈ ResourcePush.Guards.normalize G → g ⊆ h → g = h
-@ResourcePush.Guards.refines_refl : ∀ {n : ℕ} (G : ResourcePush.Guards.Family n), ResourcePush.Guards.Refines G G
-@ResourcePush.Guards.refines_trans : ∀ {n : ℕ} (C B A : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.Refines C B → ResourcePush.Guards.Refines B A → ResourcePush.Guards.Refines C A
-@ResourcePush.Guards.normalize_refines : ∀ {n : ℕ} (G : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.Refines (ResourcePush.Guards.normalize G) G
-@ResourcePush.Guards.refines_normalize : ∀ {n : ℕ} (G : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.Refines G (ResourcePush.Guards.normalize G)
-@ResourcePush.Guards.refines_available : ∀ {n : ℕ} (B A : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.Refines B A →
-    ∀ (S : Finset (Fin n)), ResourcePush.Guards.Available A S → ResourcePush.Guards.Available B S
-@ResourcePush.Guards.available_normalize : ∀ {n : ℕ} (G : ResourcePush.Guards.Family n) (S : Finset (Fin n)),
-  ResourcePush.Guards.Available (ResourcePush.Guards.normalize G) S ↔ ResourcePush.Guards.Available G S
-@ResourcePush.Guards.refines_iff_available : ∀ {n : ℕ} (B A : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.Refines B A ↔
-    ∀ (S : Finset (Fin n)), ResourcePush.Guards.Available A S → ResourcePush.Guards.Available B S
-@ResourcePush.Guards.refines_iff_available_within : ∀ {n : ℕ} (B A : ResourcePush.Guards.Family n)
-  (remaining : Finset (Fin n)),
-  (∀ h ∈ B, h ⊆ remaining) →
-    (ResourcePush.Guards.Refines B A ↔
-      ∀ S ⊆ remaining, ResourcePush.Guards.Available A S → ResourcePush.Guards.Available B S)
-@ResourcePush.Guards.normalize_subset_of_mutual_refines : ∀ {n : ℕ} (A B : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.Refines A B →
-    ResourcePush.Guards.Refines B A → ResourcePush.Guards.normalize A ⊆ ResourcePush.Guards.normalize B
-@ResourcePush.Guards.normalize_eq_of_mutual_refines : ∀ {n : ℕ} (A B : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.Refines A B →
-    ResourcePush.Guards.Refines B A → ResourcePush.Guards.normalize A = ResourcePush.Guards.normalize B
-@ResourcePush.Guards.normalize_idempotent : ∀ {n : ℕ} (G : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.normalize (ResourcePush.Guards.normalize G) = ResourcePush.Guards.normalize G
-@ResourcePush.Guards.normalize_eq_iff_available : ∀ {n : ℕ} (A B : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.normalize A = ResourcePush.Guards.normalize B ↔
-    ∀ (S : Finset (Fin n)), ResourcePush.Guards.Available A S ↔ ResourcePush.Guards.Available B S
-@ResourcePush.Guards.refines_skip : ∀ {n : ℕ} (B A : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.Refines B A →
-    ∀ (p : Fin n), ResourcePush.Guards.Refines (ResourcePush.Guards.skip B p) (ResourcePush.Guards.skip A p)
-@ResourcePush.Guards.refines_take : ∀ {n : ℕ} (B A : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.Refines B A →
-    ∀ (p : Fin n), ResourcePush.Guards.Refines (ResourcePush.Guards.take B p) (ResourcePush.Guards.take A p)
-@ResourcePush.Guards.normalize_skip : ∀ {n : ℕ} (G : ResourcePush.Guards.Family n) (p : Fin n),
-  ResourcePush.Guards.normalize (ResourcePush.Guards.skip (ResourcePush.Guards.normalize G) p) =
-    ResourcePush.Guards.normalize (ResourcePush.Guards.skip G p)
-@ResourcePush.Guards.normalize_take : ∀ {n : ℕ} (G : ResourcePush.Guards.Family n) (p : Fin n),
-  ResourcePush.Guards.normalize (ResourcePush.Guards.take (ResourcePush.Guards.normalize G) p) =
-    ResourcePush.Guards.normalize (ResourcePush.Guards.take G p)
-@ResourcePush.Guards.refines_normalized : ∀ {n : ℕ} (B A : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.Refines B A →
-    ResourcePush.Guards.Refines (ResourcePush.Guards.normalize B) (ResourcePush.Guards.normalize A)
-@ResourcePush.Guards.refines_advance : ∀ {n : ℕ} (B A : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.Refines B A →
-    ∀ (p : Fin n) (selected : Bool),
-      ResourcePush.Guards.Refines (ResourcePush.Guards.advance B p selected) (ResourcePush.Guards.advance A p selected)
-@ResourcePush.Guards.refines_run : ∀ {n : ℕ} (actions : List (Fin n × Bool)) (B A : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.Refines B A →
-    ResourcePush.Guards.Refines (ResourcePush.Guards.run actions B) (ResourcePush.Guards.run actions A)
-@ResourcePush.Guards.run_available : ∀ {n : ℕ} (actions : List (Fin n × Bool)) (B A : ResourcePush.Guards.Family n),
-  ResourcePush.Guards.Refines B A →
-    ∀ (S : Finset (Fin n)),
-      ResourcePush.Guards.Available (ResourcePush.Guards.run actions A) S →
-        ResourcePush.Guards.Available (ResourcePush.Guards.run actions B) S
-ResourcePush.Guards.Controls.current_availability_loses_future_guard : ResourcePush.Guards.Available {{0}} ∅ ∧
-  ResourcePush.Guards.Available {{1}} ∅ ∧
-    ¬ResourcePush.Guards.Available {{0}} {0} ∧ ResourcePush.Guards.Available {{1}} {0}
-ResourcePush.Guards.Controls.containment_direction_is_strict : ResourcePush.Guards.Refines {{0}} {{0, 1}} ∧
-  ¬ResourcePush.Guards.Refines {{0, 1}} {{0}}
-ResourcePush.Guards.Controls.omitted_candidate_loses_continuation : ResourcePush.Guards.Available {{0}, {1}} {0} ∧
-  ¬ResourcePush.Guards.Available {{0}} {0}
-ResourcePush.Guards.Controls.normalization_strictly_compresses : ResourcePush.Guards.normalize {∅, {0}, {0, 1}} = {∅}
-ResourcePush.Budget.total_zero : ∀ (cost : ℕ → ℕ), ResourcePush.Budget.total 0 cost = 0
-ResourcePush.Budget.total_succ : ∀ (steps : ℕ) (cost : ℕ → ℕ),
-  ResourcePush.Budget.total (steps + 1) cost = ResourcePush.Budget.total steps cost + cost steps
-ResourcePush.Budget.amortized_telescope : ∀ (steps : ℕ) (cost potential credit : ℕ → ℕ),
-  (∀ i < steps, cost i + potential (i + 1) ≤ potential i + credit i) →
-    ResourcePush.Budget.total steps cost + potential steps ≤ potential 0 + ResourcePush.Budget.total steps credit
-ResourcePush.Budget.amortized_total_bound : ∀ (steps : ℕ) (cost potential credit : ℕ → ℕ),
-  (∀ i < steps, cost i + potential (i + 1) ≤ potential i + credit i) →
-    ResourcePush.Budget.total steps cost ≤ potential 0 + ResourcePush.Budget.total steps credit
-ResourcePush.Budget.amortized_budget : ∀ (steps : ℕ) (cost potential credit : ℕ → ℕ),
-  (∀ i < steps, cost i + potential (i + 1) ≤ potential i + credit i) →
-    ∀ (initialBudget creditBudget : ℕ),
-      potential 0 ≤ initialBudget →
-        ResourcePush.Budget.total steps credit ≤ creditBudget →
-          ResourcePush.Budget.total steps cost ≤ initialBudget + creditBudget
-ResourcePush.Budget.machine_segments : ∀ (M : PvsNP.Machine Bool) (states : ℕ → M.Config) (cost : ℕ → ℕ) (steps : ℕ),
-  (∀ i < steps, M.run (cost i) (states i) = states (i + 1)) →
-    M.run (ResourcePush.Budget.total steps cost) (states 0) = states steps
-@ResourcePush.Budget.sourceTrace_execution : ∀ {M : PvsNP.Machine Bool} {word : List Bool}
-  (trace : ResourcePush.Budget.SourceTrace M word),
-  (M.run (ResourcePush.Budget.total trace.steps trace.cost) (M.start word)).state =
-    Sum.inr (Joint.Exec.BinaryBridge.solveWord word).isSome
-@ResourcePush.Budget.sourceTrace_positive_work : ∀ {M : PvsNP.Machine Bool} {word : List Bool}
-  (trace : ResourcePush.Budget.SourceTrace M word), 0 < ResourcePush.Budget.total trace.steps trace.cost
-@ResourcePush.Budget.sourceTrace_clock : ∀ {M : PvsNP.Machine Bool} {word : List Bool}
-  (trace : ResourcePush.Budget.SourceTrace M word) (k : ℕ),
-  trace.potential 0 + ResourcePush.Budget.total trace.steps trace.credit ≤ word.length ^ k + k →
-    Joint.Exec.BinaryBridge.AtClock M k word
-ResourcePush.Budget.polynomial_source_traces_imply_equality : ∀ (M : PvsNP.Machine Bool)
-  (traces : (word : List Bool) → ResourcePush.Budget.SourceTrace M word) (initialBound creditBound : ℕ → ℕ),
-  PvsNP.PolynomiallyBounded initialBound →
-    PvsNP.PolynomiallyBounded creditBound →
-      (∀ (word : List Bool), (traces word).potential 0 ≤ initialBound word.length) →
-        (∀ (word : List Bool),
-            ResourcePush.Budget.total (traces word).steps (traces word).credit ≤ creditBound word.length) →
-          PvsNP.P = PvsNP.NP
-ResourcePush.Budget.equality_iff_polynomial_source_traces : PvsNP.P = PvsNP.NP ↔
-  ∃ M traces initialBound creditBound,
-    PvsNP.PolynomiallyBounded initialBound ∧
-      PvsNP.PolynomiallyBounded creditBound ∧
-        (∀ (word : List Bool), (traces word).potential 0 ≤ initialBound word.length) ∧
-          ∀ (word : List Bool),
-            ResourcePush.Budget.total (traces word).steps (traces word).credit ≤ creditBound word.length
-ResourcePush.Budget.separation_iff_no_polynomial_source_traces : PvsNP.P ≠ PvsNP.NP ↔
-  ¬∃ M traces initialBound creditBound,
-      PvsNP.PolynomiallyBounded initialBound ∧
-        PvsNP.PolynomiallyBounded creditBound ∧
-          (∀ (word : List Bool), (traces word).potential 0 ≤ initialBound word.length) ∧
-            ∀ (word : List Bool),
-              ResourcePush.Budget.total (traces word).steps (traces word).credit ≤ creditBound word.length
-ResourcePush.Budget.constant_cost_total : ∀ (steps : ℕ), (ResourcePush.Budget.total steps fun x => 1) = steps
-ResourcePush.Budget.finite_constant_steps_can_be_exponential : ¬PvsNP.PolynomiallyBounded fun n =>
-    ResourcePush.Budget.total (2 ^ n) fun x => 1
-@ResourcePush.ContinuationSignatures.mem_signature : ∀ {m : ℕ} (bits : Fin m → Bool) (i : Fin m) (value : Bool),
-  (i, value) ∈ ResourcePush.ContinuationSignatures.signature bits ↔ value = bits i
-@ResourcePush.ContinuationSignatures.signature_subset_iff : ∀ {m : ℕ} (first second : Fin m → Bool),
-  ResourcePush.ContinuationSignatures.signature first ⊆ ResourcePush.ContinuationSignatures.signature second ↔
-    first = second
-@ResourcePush.ContinuationSignatures.signature_injective : ∀ {m : ℕ},
-  Function.Injective ResourcePush.ContinuationSignatures.signature
-@ResourcePush.ContinuationSignatures.complete_subset_two_signatures : ∀ {m : ℕ} (future : Finset (Fin m × Bool))
-  (first second : Fin m → Bool),
-  (∀ (i : Fin m), ∃ value, (i, value) ∈ future) →
-    future ⊆ ResourcePush.ContinuationSignatures.signature first →
-      future ⊆ ResourcePush.ContinuationSignatures.signature second → first = second
-@ResourcePush.ContinuationSignatures.retained_card_lower_bound : ∀ {m : ℕ} {State : Type u_1} [DecidableEq State]
-  (kept : Finset State) (future : State → Finset (Fin m × Bool)),
-  (∀ state ∈ kept, ∀ (i : Fin m), ∃ value, (i, value) ∈ future state) →
-    (∀ (bits : Fin m → Bool), ∃ state ∈ kept, future state ⊆ ResourcePush.ContinuationSignatures.signature bits) →
-      2 ^ m ≤ kept.card
-@ResourcePush.ContinuationSignatures.same_suffix_simulation_iff : ∀ {m : ℕ} (first second : Fin m → Bool),
-  (∀ (suffix : Fin m → Bool),
-      ResourcePush.ContinuationSignatures.accepts first suffix →
-        ResourcePush.ContinuationSignatures.accepts second suffix) ↔
-    first = second
-@ResourcePush.ContinuationSignatures.equality_relation_has_explicit_witness : ∀ {m : ℕ} (earlier : Fin m → Bool),
-  ResourcePush.ContinuationSignatures.accepts earlier earlier
-@ResourcePush.ContinuationSignatures.transported_suffix_always_exists : ∀ {m : ℕ} (first second suffix : Fin m → Bool),
-  ResourcePush.ContinuationSignatures.accepts first suffix →
-    ∃ other, ResourcePush.ContinuationSignatures.accepts second other
-ResourcePush.ContinuationSignatures.one_bit_signatures_are_incomparable : ¬(ResourcePush.ContinuationSignatures.signature
-      fun x => false) ⊆
-    ResourcePush.ContinuationSignatures.signature fun x => true
-@ResourcePush.BinaryImplication.mem_predecessors : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R]
-  (a u : Fin m), u ∈ ResourcePush.BinaryImplication.predecessors R a ↔ R u a
-@ResourcePush.BinaryImplication.mem_component : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R]
-  (a u : Fin m), u ∈ ResourcePush.BinaryImplication.component R a ↔ R u a ∧ R a u
-@ResourcePush.BinaryImplication.component_nonempty : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R],
-  (∀ (a : Fin m), R a a) → ∀ (a : Fin m), (ResourcePush.BinaryImplication.component R a).Nonempty
-@ResourcePush.BinaryImplication.representative_mem : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R]
-  (reflexive : ∀ (a : Fin m), R a a) (a : Fin m),
-  R (ResourcePush.BinaryImplication.representative R reflexive a) a ∧
-    R a (ResourcePush.BinaryImplication.representative R reflexive a)
-@ResourcePush.BinaryImplication.component_eq_of_mutual : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R],
-  (∀ (a b c : Fin m), R a b → R b c → R a c) →
-    ∀ {a b : Fin m},
-      R a b → R b a → ResourcePush.BinaryImplication.component R a = ResourcePush.BinaryImplication.component R b
-@ResourcePush.BinaryImplication.representative_eq_of_mutual : ∀ {m : ℕ} (R : Fin m → Fin m → Prop)
-  [inst : DecidableRel R] (reflexive : ∀ (a : Fin m), R a a),
-  (∀ (a b c : Fin m), R a b → R b c → R a c) →
-    ∀ {a b : Fin m},
-      R a b →
-        R b a →
-          ResourcePush.BinaryImplication.representative R reflexive a =
-            ResourcePush.BinaryImplication.representative R reflexive b
-@ResourcePush.BinaryImplication.mutual_of_representative_eq : ∀ {m : ℕ} (R : Fin m → Fin m → Prop)
-  [inst : DecidableRel R] (reflexive : ∀ (a : Fin m), R a a),
-  (∀ (a b c : Fin m), R a b → R b c → R a c) →
-    ∀ {a b : Fin m},
-      ResourcePush.BinaryImplication.representative R reflexive a =
-          ResourcePush.BinaryImplication.representative R reflexive b →
-        R a b ∧ R b a
-@ResourcePush.BinaryImplication.predecessors_subset : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R],
-  (∀ (a b c : Fin m), R a b → R b c → R a c) →
-    ∀ {a b : Fin m},
-      R a b → ResourcePush.BinaryImplication.predecessors R a ⊆ ResourcePush.BinaryImplication.predecessors R b
-@ResourcePush.BinaryImplication.reverse_of_predecessor_card_eq : ∀ {m : ℕ} (R : Fin m → Fin m → Prop)
-  [inst : DecidableRel R],
-  (∀ (a : Fin m), R a a) →
-    (∀ (a b c : Fin m), R a b → R b c → R a c) →
-      ∀ {a b : Fin m},
-        R a b →
-          (ResourcePush.BinaryImplication.predecessors R a).card =
-              (ResourcePush.BinaryImplication.predecessors R b).card →
-            R b a
-@ResourcePush.BinaryImplication.rank_mono : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R]
-  (reflexive : ∀ (a : Fin m), R a a),
-  (∀ (a b c : Fin m), R a b → R b c → R a c) →
-    ∀ {a b : Fin m},
-      R a b → ResourcePush.BinaryImplication.rank R reflexive a ≤ ResourcePush.BinaryImplication.rank R reflexive b
-@ResourcePush.BinaryImplication.rank_mod : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R]
-  (reflexive : ∀ (a : Fin m), R a a) (a : Fin m),
-  ResourcePush.BinaryImplication.rank R reflexive a % m = ↑(ResourcePush.BinaryImplication.representative R reflexive a)
-@ResourcePush.BinaryImplication.mutual_of_rank_eq : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R]
-  (reflexive : ∀ (a : Fin m), R a a),
-  (∀ (a b c : Fin m), R a b → R b c → R a c) →
-    ∀ {a b : Fin m},
-      ResourcePush.BinaryImplication.rank R reflexive a = ResourcePush.BinaryImplication.rank R reflexive b →
-        R a b ∧ R b a
-@ResourcePush.BinaryImplication.rank_bound : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R]
-  (reflexive : ∀ (a : Fin m), R a a) (a : Fin m), ResourcePush.BinaryImplication.rank R reflexive a < (m + 1) * m
-@ResourcePush.BinaryImplication.chosen_closed : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R]
-  (reflexive : ∀ (a : Fin m), R a a),
-  (∀ (a b c : Fin m), R a b → R b c → R a c) →
-    ∀ (opposite : Fin m → Fin m),
-      (∀ (a b : Fin m), R a b → R (opposite b) (opposite a)) →
-        ∀ {a b : Fin m},
-          R a b →
-            ResourcePush.BinaryImplication.Chosen R reflexive opposite a →
-              ResourcePush.BinaryImplication.Chosen R reflexive opposite b
-@ResourcePush.BinaryImplication.chosen_opposite : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R]
-  (reflexive : ∀ (a : Fin m), R a a),
-  (∀ (a b c : Fin m), R a b → R b c → R a c) →
-    ∀ (opposite : Fin m → Fin m),
-      Function.Involutive opposite →
-        ResourcePush.BinaryImplication.NoContradiction R opposite →
-          ∀ (a : Fin m),
-            ResourcePush.BinaryImplication.Chosen R reflexive opposite (opposite a) ↔
-              ¬ResourcePush.BinaryImplication.Chosen R reflexive opposite a
-@ResourcePush.BinaryImplication.canonicalTruth_opposite : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R]
-  (reflexive : ∀ (a : Fin m), R a a),
-  (∀ (a b c : Fin m), R a b → R b c → R a c) →
-    ∀ (opposite : Fin m → Fin m),
-      Function.Involutive opposite →
-        ResourcePush.BinaryImplication.NoContradiction R opposite →
-          ∀ (a : Fin m),
-            ResourcePush.BinaryImplication.canonicalTruth R reflexive opposite (opposite a) =
-              !ResourcePush.BinaryImplication.canonicalTruth R reflexive opposite a
-@ResourcePush.BinaryImplication.canonicalTruth_closed : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [inst : DecidableRel R]
-  (reflexive : ∀ (a : Fin m), R a a),
-  (∀ (a b c : Fin m), R a b → R b c → R a c) →
-    ∀ (opposite : Fin m → Fin m),
-      (∀ (a b : Fin m), R a b → R (opposite b) (opposite a)) →
-        ∀ {a b : Fin m},
-          R a b →
-            ResourcePush.BinaryImplication.canonicalTruth R reflexive opposite a = true →
-              ResourcePush.BinaryImplication.canonicalTruth R reflexive opposite b = true
-@ResourcePush.BinaryImplication.noContradiction_iff_truth : ∀ {m : ℕ} (R : Fin m → Fin m → Prop) [DecidableRel R],
-  (∀ (a : Fin m), R a a) →
-    (∀ (a b c : Fin m), R a b → R b c → R a c) →
-      ∀ (opposite : Fin m → Fin m),
-        Function.Involutive opposite →
-          (∀ (a b : Fin m), R a b → R (opposite b) (opposite a)) →
-            (ResourcePush.BinaryImplication.NoContradiction R opposite ↔
-              ∃ truth,
-                (∀ (a : Fin m), truth (opposite a) = !truth a) ∧
-                  ∀ (a b : Fin m), R a b → truth a = true → truth b = true)
-@ResourcePush.BinaryImplication.decode_literalCode : ∀ {n : ℕ} (l : PvsNP.CNF.Literal (Fin n)),
-  ResourcePush.BinaryImplication.decodeLiteral (ResourcePush.BinaryImplication.literalCode l) = l
-@ResourcePush.BinaryImplication.literalCode_decode : ∀ {n : ℕ} (a : Fin (2 * n)),
-  ResourcePush.BinaryImplication.literalCode (ResourcePush.BinaryImplication.decodeLiteral a) = a
-@ResourcePush.BinaryImplication.literalOpposite_code : ∀ {n : ℕ} (l : PvsNP.CNF.Literal (Fin n)),
-  ResourcePush.BinaryImplication.literalOpposite (ResourcePush.BinaryImplication.literalCode l) =
-    ResourcePush.BinaryImplication.literalCode l.complement
-@ResourcePush.BinaryImplication.complement_involution : ∀ {n : ℕ} (l : PvsNP.CNF.Literal (Fin n)),
-  l.complement.complement = l
-@ResourcePush.BinaryImplication.literalOpposite_involution : ∀ {n : ℕ},
-  Function.Involutive ResourcePush.BinaryImplication.literalOpposite
-@ResourcePush.BinaryImplication.literalValue_true : ∀ {n : ℕ} (assignment : Fin n → Bool)
-  (l : PvsNP.CNF.Literal (Fin n)),
-  ResourcePush.BinaryImplication.literalValue assignment l = true ↔ PvsNP.CNF.Literal.Sat assignment l
-@ResourcePush.BinaryImplication.literalValue_complement : ∀ {n : ℕ} (assignment : Fin n → Bool)
-  (l : PvsNP.CNF.Literal (Fin n)),
-  ResourcePush.BinaryImplication.literalValue assignment l.complement =
-    !ResourcePush.BinaryImplication.literalValue assignment l
-@ResourcePush.BinaryImplication.truthFromAssignment_opposite : ∀ {n : ℕ} (assignment : Fin n → Bool) (a : Fin (2 * n)),
-  ResourcePush.BinaryImplication.truthFromAssignment assignment (ResourcePush.BinaryImplication.literalOpposite a) =
-    !ResourcePush.BinaryImplication.truthFromAssignment assignment a
-@ResourcePush.BinaryImplication.truth_literal_iff : ∀ {n : ℕ} (truth : Fin (2 * n) → Bool),
-  (∀ (a : Fin (2 * n)), truth (ResourcePush.BinaryImplication.literalOpposite a) = !truth a) →
-    ∀ (l : PvsNP.CNF.Literal (Fin n)),
-      truth (ResourcePush.BinaryImplication.literalCode l) = true ↔
-        PvsNP.CNF.Literal.Sat (ResourcePush.BinaryImplication.assignmentFromTruth truth) l
-@ResourcePush.BinaryImplication.binaryCheck_spec : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)),
-  ResourcePush.BinaryImplication.binaryCheck F = true ↔ ResourcePush.BinaryImplication.Binary F
-@ResourcePush.BinaryImplication.unit_edge : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (l : PvsNP.CNF.Literal (Fin n)),
-  [l] ∈ F →
-    ResourcePush.BinaryImplication.Edge F (ResourcePush.BinaryImplication.literalCode l.complement)
-      (ResourcePush.BinaryImplication.literalCode l)
-@ResourcePush.BinaryImplication.binary_edge_left : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n))
-  (l k : PvsNP.CNF.Literal (Fin n)),
-  [l, k] ∈ F →
-    ResourcePush.BinaryImplication.Edge F (ResourcePush.BinaryImplication.literalCode l.complement)
-      (ResourcePush.BinaryImplication.literalCode k)
-@ResourcePush.BinaryImplication.binary_edge_right : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n))
-  (l k : PvsNP.CNF.Literal (Fin n)),
-  [l, k] ∈ F →
-    ResourcePush.BinaryImplication.Edge F (ResourcePush.BinaryImplication.literalCode k.complement)
-      (ResourcePush.BinaryImplication.literalCode l)
-@ResourcePush.BinaryImplication.edge_reverse : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) {a b : Fin (2 * n)},
-  ResourcePush.BinaryImplication.Edge F a b →
-    ResourcePush.BinaryImplication.Edge F (ResourcePush.BinaryImplication.literalOpposite b)
-      (ResourcePush.BinaryImplication.literalOpposite a)
-@ResourcePush.BinaryImplication.edge_truth : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (assignment : Fin n → Bool),
-  PvsNP.CNF.Sat assignment F →
-    ∀ {a b : Fin (2 * n)},
-      ResourcePush.BinaryImplication.Edge F a b →
-        PvsNP.CNF.Literal.Sat assignment (ResourcePush.BinaryImplication.decodeLiteral a) →
-          PvsNP.CNF.Literal.Sat assignment (ResourcePush.BinaryImplication.decodeLiteral b)
-@ResourcePush.BinaryImplication.path_reverse : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) {a b : Fin (2 * n)},
-  Relation.ReflTransGen (ResourcePush.BinaryImplication.Edge F) a b →
-    Relation.ReflTransGen (ResourcePush.BinaryImplication.Edge F) (ResourcePush.BinaryImplication.literalOpposite b)
-      (ResourcePush.BinaryImplication.literalOpposite a)
-@ResourcePush.BinaryImplication.path_truth : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (assignment : Fin n → Bool),
-  PvsNP.CNF.Sat assignment F →
-    ∀ {a b : Fin (2 * n)},
-      Relation.ReflTransGen (ResourcePush.BinaryImplication.Edge F) a b →
-        PvsNP.CNF.Literal.Sat assignment (ResourcePush.BinaryImplication.decodeLiteral a) →
-          PvsNP.CNF.Literal.Sat assignment (ResourcePush.BinaryImplication.decodeLiteral b)
-@ResourcePush.BinaryImplication.ClosureCertificate.complete : ∀ {n : ℕ} {F : PvsNP.CNF.Formula (Fin n)}
-  {R : Fin (2 * n) → Fin (2 * n) → Prop},
-  ResourcePush.BinaryImplication.ClosureCertificate F R →
-    ∀ {a b : Fin (2 * n)}, Relation.ReflTransGen (ResourcePush.BinaryImplication.Edge F) a b → R a b
-@ResourcePush.BinaryImplication.ClosureCertificate.exact : ∀ {n : ℕ} {F : PvsNP.CNF.Formula (Fin n)}
-  {R : Fin (2 * n) → Fin (2 * n) → Prop},
-  ResourcePush.BinaryImplication.ClosureCertificate F R →
-    ∀ (a b : Fin (2 * n)), R a b ↔ Relation.ReflTransGen (ResourcePush.BinaryImplication.Edge F) a b
-@ResourcePush.BinaryImplication.ClosureCertificate.reverse : ∀ {n : ℕ} {F : PvsNP.CNF.Formula (Fin n)}
-  {R : Fin (2 * n) → Fin (2 * n) → Prop},
-  ResourcePush.BinaryImplication.ClosureCertificate F R →
-    ∀ (a b : Fin (2 * n)),
-      R a b → R (ResourcePush.BinaryImplication.literalOpposite b) (ResourcePush.BinaryImplication.literalOpposite a)
-@ResourcePush.BinaryImplication.satisfies_of_closedTruth : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)),
-  ResourcePush.BinaryImplication.Binary F →
-    [] ∉ F →
-      ∀ (truth : Fin (2 * n) → Bool),
-        (∀ (a : Fin (2 * n)), truth (ResourcePush.BinaryImplication.literalOpposite a) = !truth a) →
-          (∀ (a b : Fin (2 * n)), ResourcePush.BinaryImplication.Edge F a b → truth a = true → truth b = true) →
-            PvsNP.CNF.Sat (ResourcePush.BinaryImplication.assignmentFromTruth truth) F
-@ResourcePush.BinaryImplication.canonicalAssignment_satisfies : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n))
-  (R : Fin (2 * n) → Fin (2 * n) → Prop) [inst : DecidableRel R]
-  (certificate : ResourcePush.BinaryImplication.ClosureCertificate F R),
-  ResourcePush.BinaryImplication.Binary F →
-    [] ∉ F →
-      ResourcePush.BinaryImplication.NoContradiction R ResourcePush.BinaryImplication.literalOpposite →
-        PvsNP.CNF.Sat (ResourcePush.BinaryImplication.canonicalAssignment F R certificate) F
-@ResourcePush.BinaryImplication.source_model_noContradiction : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n))
-  (R : Fin (2 * n) → Fin (2 * n) → Prop) [DecidableRel R],
-  ResourcePush.BinaryImplication.ClosureCertificate F R →
-    ∀ (assignment : Fin n → Bool),
-      PvsNP.CNF.Sat assignment F →
-        ResourcePush.BinaryImplication.NoContradiction R ResourcePush.BinaryImplication.literalOpposite
-@ResourcePush.BinaryImplication.source_sat_iff : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n))
-  (R : Fin (2 * n) → Fin (2 * n) → Prop) [DecidableRel R],
-  ResourcePush.BinaryImplication.ClosureCertificate F R →
-    ResourcePush.BinaryImplication.Binary F →
-      (PvsNP.CNF.Satisfiable F ↔
-        [] ∉ F ∧ ResourcePush.BinaryImplication.NoContradiction R ResourcePush.BinaryImplication.literalOpposite)
-@ResourcePush.BinaryImplication.pathCheck_spec : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (a : Fin (2 * n))
-  (steps : List (Fin (2 * n))) (b : Fin (2 * n)),
-  ResourcePush.BinaryImplication.pathCheck F a steps b = true ↔ ResourcePush.BinaryImplication.PathValid F a steps b
-@ResourcePush.BinaryImplication.pathValid_reach : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)) (a : Fin (2 * n))
-  (steps : List (Fin (2 * n))) (b : Fin (2 * n)),
-  ResourcePush.BinaryImplication.PathValid F a steps b →
-    Relation.ReflTransGen (ResourcePush.BinaryImplication.Edge F) a b
-@ResourcePush.BinaryImplication.tableCheck_sound : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n))
-  (table : Fin (2 * n) → Fin (2 * n) → Bool) (paths : Fin (2 * n) → Fin (2 * n) → List (Fin (2 * n))),
-  ResourcePush.BinaryImplication.tableCheck F table paths = true →
-    (ResourcePush.BinaryImplication.ClosureCertificate F fun a b => table a b = true) ∧
-      ∀ (a b : Fin (2 * n)), (paths a b).length ≤ 2 * n
-@ResourcePush.BinaryImplication.checked_source_sat_iff : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n))
-  (table : Fin (2 * n) → Fin (2 * n) → Bool) (paths : Fin (2 * n) → Fin (2 * n) → List (Fin (2 * n))),
-  ResourcePush.BinaryImplication.binaryCheck F = true →
-    ResourcePush.BinaryImplication.tableCheck F table paths = true →
-      (PvsNP.CNF.Satisfiable F ↔
-        [] ∉ F ∧
-          ResourcePush.BinaryImplication.NoContradiction (fun a b => table a b = true)
-            ResourcePush.BinaryImplication.literalOpposite)
-@ResourcePush.BinaryImplication.checked_canonical_model : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n))
-  (table : Fin (2 * n) → Fin (2 * n) → Bool) (paths : Fin (2 * n) → Fin (2 * n) → List (Fin (2 * n))),
-  ResourcePush.BinaryImplication.binaryCheck F = true →
-    ∀ (accepted : ResourcePush.BinaryImplication.tableCheck F table paths = true),
-      [] ∉ F →
-        ResourcePush.BinaryImplication.NoContradiction (fun a b => table a b = true)
-            ResourcePush.BinaryImplication.literalOpposite →
-          PvsNP.CNF.Sat (ResourcePush.BinaryImplication.canonicalAssignment F (fun a b => table a b = true) ⋯) F
-@ResourcePush.BinaryImplication.totalPathVertices_bound : ∀ {m : ℕ} (paths : Fin m → Fin m → List (Fin m)),
-  (∀ (a b : Fin m), (paths a b).length ≤ m) → ResourcePush.BinaryImplication.totalPathVertices paths ≤ m * m * m
-@ResourcePush.BinaryImplication.checked_paths_size : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n))
-  (table : Fin (2 * n) → Fin (2 * n) → Bool) (paths : Fin (2 * n) → Fin (2 * n) → List (Fin (2 * n))),
-  ResourcePush.BinaryImplication.tableCheck F table paths = true →
-    ResourcePush.BinaryImplication.totalPathVertices paths ≤ 2 * n * (2 * n) * (2 * n)
-ResourcePush.BinaryImplication.inspectionWork_bound : ∀ (vertices edges pathVertices : ℕ),
-  pathVertices ≤ vertices * vertices * vertices →
-    ResourcePush.BinaryImplication.inspectionWork vertices edges pathVertices ≤
-      vertices * vertices * vertices + vertices * vertices +
-        (vertices * vertices + vertices * vertices * vertices) * (edges + 1)
-@ResourcePush.Remapping.remap_hasMatching : ∀ {Row : Type u_1} {Resource : Type u_2}
-  (coveredA coveredB future : Row → Prop) (incidenceA incidenceB : Row → Resource → Prop) (useful : Resource → Prop)
-  (compatible : Resource → Resource → Prop) (reserved : Row → Resource → Prop)
-  (certificate :
-    ResourcePush.Remapping.AllocationCertificate useful (ResourcePush.Remapping.Lost coveredA coveredB) compatible
-      reserved),
-  (∀ (b : Row), ResourcePush.Remapping.Common coveredA coveredB b → ∀ (q : Resource), incidenceA b q → useful q) →
-    (∀ (b : Row),
-        ResourcePush.Remapping.Common coveredA coveredB b →
-          ∀ (q r : Resource), compatible q r → incidenceA b q → incidenceB b r) →
-      (∀ (b : Row), ResourcePush.Remapping.Lost coveredA coveredB b → ∀ (r : Resource), reserved b r → incidenceB b r) →
-        ResourcePush.Remapping.HasMatching (ResourcePush.Remapping.Demand coveredA future) incidenceA →
-          ResourcePush.Remapping.HasMatching (ResourcePush.Remapping.Demand coveredB future) incidenceB
-@ResourcePush.Remapping.guard_matching_transfer : ∀ {Row : Type u_1} {Resource : Type u_2} {n : ℕ}
-  (coveredA coveredB future : Row → Prop) (guardsA guardsB : Row → Resource → ResourcePush.Guards.Family n)
-  (certificate : ResourcePush.Remapping.GuardCertificate coveredA coveredB guardsA guardsB) (S : Finset (Fin n)),
-  (ResourcePush.Remapping.HasMatching (ResourcePush.Remapping.Demand coveredA future) fun b q =>
-      ResourcePush.Guards.Available (guardsA b q) S) →
-    ResourcePush.Remapping.HasMatching (ResourcePush.Remapping.Demand coveredB future) fun b r =>
-      ResourcePush.Guards.Available (guardsB b r) S
-@ResourcePush.Remapping.certificate_simulates : ∀ {Row : Type u_1} {Resource : Type u_2} {n : ℕ}
-  {A B : ResourcePush.Remapping.State Row Resource n} (certificate : ResourcePush.Remapping.Certificate A B)
-  (futureCovered : Finset (Fin n) → Row → Prop) (legal : Finset (Fin n) → Prop),
-  ResourcePush.Remapping.Simulates futureCovered legal A B
-@ResourcePush.Remapping.simulates_refl : ∀ {Row : Type u_1} {Resource : Type u_2} {n : ℕ}
-  (futureCovered : Finset (Fin n) → Row → Prop) (legal : Finset (Fin n) → Prop)
-  (A : ResourcePush.Remapping.State Row Resource n), ResourcePush.Remapping.Simulates futureCovered legal A A
-@ResourcePush.Remapping.simulates_trans : ∀ {Row : Type u_1} {Resource : Type u_2} {n : ℕ}
-  (futureCovered : Finset (Fin n) → Row → Prop) (legal : Finset (Fin n) → Prop)
-  {A B C : ResourcePush.Remapping.State Row Resource n},
-  ResourcePush.Remapping.Simulates futureCovered legal A B →
-    ResourcePush.Remapping.Simulates futureCovered legal B C → ResourcePush.Remapping.Simulates futureCovered legal A C
-@ResourcePush.Remapping.checkedChain_simulates : ∀ {Row : Type u_1} {Resource : Type u_2} {n : ℕ}
-  (futureCovered : Finset (Fin n) → Row → Prop) (legal : Finset (Fin n) → Prop)
-  {A B : ResourcePush.Remapping.State Row Resource n} (chain : ResourcePush.Remapping.CheckedChain A B),
-  ResourcePush.Remapping.Simulates futureCovered legal A B
-@ResourcePush.Remapping.advance_no_birth : ∀ {n : ℕ} (G : ResourcePush.Guards.Family n) (p : Fin n) (selected : Bool),
-  Finset.Nonempty (ResourcePush.Guards.advance G p selected) → Finset.Nonempty G
-@ResourcePush.Remapping.advance_empty : ∀ {n : ℕ} (G : ResourcePush.Guards.Family n) (p : Fin n) (selected : Bool),
-  ∅ ∈ G → ∅ ∈ ResourcePush.Guards.advance G p selected
-@ResourcePush.Remapping.maskCovered_successful_iff : ∀ {Row : Type u_1} {Resource : Type u_2} {n : ℕ}
-  (A : ResourcePush.Remapping.State Row Resource n) (futureCovered : Finset (Fin n) → Row → Prop)
-  (legal : Finset (Fin n) → Prop) (S : Finset (Fin n)),
-  ResourcePush.Remapping.Successful (ResourcePush.Remapping.maskCovered A) futureCovered legal S ↔
-    ResourcePush.Remapping.Successful A futureCovered legal S
-@ResourcePush.Remapping.maskCovered_advance : ∀ {Row : Type u_1} {Resource : Type u_2} {n : ℕ}
-  (A : ResourcePush.Remapping.State Row Resource n) (p : Fin n) (selected : Bool) (hit : Row → Prop)
-  (newBlocked : Finset (Fin n)),
-  ResourcePush.Remapping.maskCovered
-      (ResourcePush.Remapping.advanceState p selected hit newBlocked (ResourcePush.Remapping.maskCovered A)) =
-    ResourcePush.Remapping.maskCovered (ResourcePush.Remapping.advanceState p selected hit newBlocked A)
-ResourcePush.BinaryControls.unit_table_accepted : ResourcePush.BinaryImplication.tableCheck
-    ResourcePush.BinaryControls.unitFormula ResourcePush.BinaryControls.unitTable
-    ResourcePush.BinaryControls.directPaths =
-  true
-ResourcePush.BinaryControls.unitCertificate : ResourcePush.BinaryImplication.ClosureCertificate
-  ResourcePush.BinaryControls.unitFormula fun a b => ResourcePush.BinaryControls.unitTable a b = true
-ResourcePush.BinaryControls.unit_canonical_model : PvsNP.CNF.Sat
-  (ResourcePush.BinaryImplication.canonicalAssignment ResourcePush.BinaryControls.unitFormula
-    (fun a b => ResourcePush.BinaryControls.unitTable a b = true) ResourcePush.BinaryControls.unitCertificate)
-  ResourcePush.BinaryControls.unitFormula
-ResourcePush.BinaryControls.unit_rank_orientation : ResourcePush.BinaryImplication.canonicalAssignment
-    ResourcePush.BinaryControls.unitFormula (fun a b => ResourcePush.BinaryControls.unitTable a b = true)
-    ResourcePush.BinaryControls.unitCertificate 0 =
-  true
-ResourcePush.BinaryControls.contradictory_table_accepted : ResourcePush.BinaryImplication.tableCheck
-    ResourcePush.BinaryControls.contradictoryFormula ResourcePush.BinaryControls.universalTable
-    ResourcePush.BinaryControls.directPaths =
-  true
-ResourcePush.BinaryControls.contradictory_source_unsat : ¬PvsNP.CNF.Satisfiable
-    ResourcePush.BinaryControls.contradictoryFormula
-ResourcePush.BinaryControls.empty_clause_source_unsat : ¬PvsNP.CNF.Satisfiable
-    ResourcePush.BinaryControls.emptyClauseFormula
-ResourcePush.BinaryControls.tautology_table_accepted : ResourcePush.BinaryImplication.tableCheck
-    ResourcePush.BinaryControls.tautologyFormula ResourcePush.BinaryControls.identityTable
-    ResourcePush.BinaryControls.noPaths =
-  true
-ResourcePush.BinaryControls.tautology_source_sat : PvsNP.CNF.Satisfiable ResourcePush.BinaryControls.tautologyFormula
-ResourcePush.BinaryControls.coupled_table_accepted : ResourcePush.BinaryImplication.tableCheck
-    ResourcePush.BinaryControls.coupledFormula ResourcePush.BinaryControls.coupledTable
-    ResourcePush.BinaryControls.coupledPaths =
-  true
-ResourcePush.BinaryControls.coupledCertificate : ResourcePush.BinaryImplication.ClosureCertificate
-  ResourcePush.BinaryControls.coupledFormula fun a b => ResourcePush.BinaryControls.coupledTable a b = true
-ResourcePush.BinaryControls.coupled_canonical_model : PvsNP.CNF.Sat
-  (ResourcePush.BinaryImplication.canonicalAssignment ResourcePush.BinaryControls.coupledFormula
-    (fun a b => ResourcePush.BinaryControls.coupledTable a b = true) ResourcePush.BinaryControls.coupledCertificate)
-  ResourcePush.BinaryControls.coupledFormula
-ResourcePush.BinaryControls.coupled_assignment_explicit : ResourcePush.BinaryImplication.canonicalAssignment
-      ResourcePush.BinaryControls.coupledFormula (fun a b => ResourcePush.BinaryControls.coupledTable a b = true)
-      ResourcePush.BinaryControls.coupledCertificate 0 =
-    true ∧
-  ResourcePush.BinaryImplication.canonicalAssignment ResourcePush.BinaryControls.coupledFormula
-      (fun a b => ResourcePush.BinaryControls.coupledTable a b = true) ResourcePush.BinaryControls.coupledCertificate
-      1 =
-    true
-ResourcePush.BinaryControls.omitted_unit_rejected : ResourcePush.BinaryImplication.tableCheck
-    ResourcePush.BinaryControls.unitFormula ResourcePush.BinaryControls.identityTable
-    ResourcePush.BinaryControls.noPaths =
-  false
-ResourcePush.BinaryControls.invented_path_rejected : ResourcePush.BinaryImplication.tableCheck
-    ResourcePush.BinaryControls.unitFormula ResourcePush.BinaryControls.universalTable
-    ResourcePush.BinaryControls.directPaths =
-  false
-ResourcePush.BinaryControls.wrong_direction_fails_unit : ¬PvsNP.CNF.Sat ResourcePush.BinaryControls.wrongDirection
-    ResourcePush.BinaryControls.unitFormula
-@ResourcePush.BinaryAcquisition.entry_initial : ∀ {m : ℕ} (edge : Fin m → Fin m → Prop) [inst : DecidableRel edge]
-  (a b : Fin m),
-  ResourcePush.BinaryAcquisition.entry (ResourcePush.BinaryAcquisition.initial edge) a b =
-    (decide (a = b) || decide (edge a b))
-@ResourcePush.BinaryAcquisition.entry_update : ∀ {m : ℕ} (middle : Fin m)
-  (table : ResourcePush.BinaryAcquisition.Table m) (a b : Fin m),
-  ResourcePush.BinaryAcquisition.entry (ResourcePush.BinaryAcquisition.update middle table) a b =
-    (ResourcePush.BinaryAcquisition.entry table a b ||
-      ResourcePush.BinaryAcquisition.entry table a middle && ResourcePush.BinaryAcquisition.entry table middle b)
-@ResourcePush.BinaryAcquisition.reach_initial : ∀ {m : ℕ} (edge : Fin m → Fin m → Prop) [inst : DecidableRel edge]
-  (a b : Fin m),
-  ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.initial edge) a b ↔ a = b ∨ edge a b
-@ResourcePush.BinaryAcquisition.reach_update : ∀ {m : ℕ} (middle : Fin m)
-  (table : ResourcePush.BinaryAcquisition.Table m) (a b : Fin m),
-  ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.update middle table) a b ↔
-    ResourcePush.BinaryAcquisition.Reach table a b ∨
-      ResourcePush.BinaryAcquisition.Reach table a middle ∧ ResourcePush.BinaryAcquisition.Reach table middle b
-@ResourcePush.BinaryAcquisition.update_preserves_reach : ∀ {m : ℕ} (middle : Fin m)
-  (table : ResourcePush.BinaryAcquisition.Table m) (a b : Fin m),
-  ResourcePush.BinaryAcquisition.Reach table a b →
-    ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.update middle table) a b
-@ResourcePush.BinaryAcquisition.update_closed_self : ∀ {m : ℕ} (middle : Fin m)
-  (table : ResourcePush.BinaryAcquisition.Table m),
-  ResourcePush.BinaryAcquisition.ClosedAt (ResourcePush.BinaryAcquisition.update middle table) middle
-@ResourcePush.BinaryAcquisition.update_preserves_closed : ∀ {m : ℕ} (middle old : Fin m)
-  (table : ResourcePush.BinaryAcquisition.Table m),
-  ResourcePush.BinaryAcquisition.ClosedAt table old →
-    ResourcePush.BinaryAcquisition.ClosedAt (ResourcePush.BinaryAcquisition.update middle table) old
-@ResourcePush.BinaryAcquisition.run_preserves_reach : ∀ {m : ℕ} (middles : List (Fin m))
-  (table : ResourcePush.BinaryAcquisition.Table m) (a b : Fin m),
-  ResourcePush.BinaryAcquisition.Reach table a b →
-    ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.run middles table) a b
-@ResourcePush.BinaryAcquisition.run_preserves_closed : ∀ {m : ℕ} (middles : List (Fin m))
-  (table : ResourcePush.BinaryAcquisition.Table m) (old : Fin m),
-  ResourcePush.BinaryAcquisition.ClosedAt table old →
-    ResourcePush.BinaryAcquisition.ClosedAt (ResourcePush.BinaryAcquisition.run middles table) old
-@ResourcePush.BinaryAcquisition.run_closed_of_mem : ∀ {m : ℕ} (middles : List (Fin m))
-  (table : ResourcePush.BinaryAcquisition.Table m),
-  ∀ middle ∈ middles, ResourcePush.BinaryAcquisition.ClosedAt (ResourcePush.BinaryAcquisition.run middles table) middle
-@ResourcePush.BinaryAcquisition.initial_sound : ∀ {m : ℕ} (edge : Fin m → Fin m → Prop) [inst : DecidableRel edge]
-  (a b : Fin m),
-  ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.initial edge) a b →
-    Relation.ReflTransGen edge a b
-@ResourcePush.BinaryAcquisition.update_sound : ∀ {m : ℕ} (edge : Fin m → Fin m → Prop) (middle : Fin m)
-  (table : ResourcePush.BinaryAcquisition.Table m),
-  (∀ (a b : Fin m), ResourcePush.BinaryAcquisition.Reach table a b → Relation.ReflTransGen edge a b) →
-    ∀ (a b : Fin m),
-      ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.update middle table) a b →
-        Relation.ReflTransGen edge a b
-@ResourcePush.BinaryAcquisition.run_sound : ∀ {m : ℕ} (edge : Fin m → Fin m → Prop) (middles : List (Fin m))
-  (table : ResourcePush.BinaryAcquisition.Table m),
-  (∀ (a b : Fin m), ResourcePush.BinaryAcquisition.Reach table a b → Relation.ReflTransGen edge a b) →
-    ∀ (a b : Fin m),
-      ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.run middles table) a b →
-        Relation.ReflTransGen edge a b
-@ResourcePush.BinaryAcquisition.acquired_reflexive : ∀ {m : ℕ} (edge : Fin m → Fin m → Prop) [inst : DecidableRel edge]
-  (a : Fin m), ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.acquire edge) a a
-@ResourcePush.BinaryAcquisition.acquired_contains : ∀ {m : ℕ} (edge : Fin m → Fin m → Prop) [inst : DecidableRel edge]
-  (a b : Fin m), edge a b → ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.acquire edge) a b
-@ResourcePush.BinaryAcquisition.acquired_transitive : ∀ {m : ℕ} (edge : Fin m → Fin m → Prop) [inst : DecidableRel edge]
-  (a b c : Fin m),
-  ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.acquire edge) a b →
-    ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.acquire edge) b c →
-      ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.acquire edge) a c
-@ResourcePush.BinaryAcquisition.acquired_sound : ∀ {m : ℕ} (edge : Fin m → Fin m → Prop) [inst : DecidableRel edge]
-  (a b : Fin m),
-  ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.acquire edge) a b →
-    Relation.ReflTransGen edge a b
-@ResourcePush.BinaryAcquisition.acquired_complete : ∀ {m : ℕ} (edge : Fin m → Fin m → Prop) [inst : DecidableRel edge]
-  (a b : Fin m),
-  Relation.ReflTransGen edge a b →
-    ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.acquire edge) a b
-@ResourcePush.BinaryAcquisition.acquired_exact : ∀ {m : ℕ} (edge : Fin m → Fin m → Prop) [inst : DecidableRel edge]
-  (a b : Fin m),
-  ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.acquire edge) a b ↔
-    Relation.ReflTransGen edge a b
-@ResourcePush.BinaryAcquisition.sourceCertificate : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)),
-  ResourcePush.BinaryImplication.ClosureCertificate F
-    (ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.sourceTable F))
-@ResourcePush.BinaryAcquisition.acquired_source_sat_iff : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)),
-  ResourcePush.BinaryImplication.Binary F →
-    (PvsNP.CNF.Satisfiable F ↔
-      [] ∉ F ∧
-        ResourcePush.BinaryImplication.NoContradiction
-          (ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.sourceTable F))
-          ResourcePush.BinaryImplication.literalOpposite)
-@ResourcePush.BinaryAcquisition.acquired_assignment_satisfies : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n)),
-  ResourcePush.BinaryImplication.Binary F →
-    [] ∉ F →
-      ResourcePush.BinaryImplication.NoContradiction
-          (ResourcePush.BinaryAcquisition.Reach (ResourcePush.BinaryAcquisition.sourceTable F))
-          ResourcePush.BinaryImplication.literalOpposite →
-        PvsNP.CNF.Sat (ResourcePush.BinaryAcquisition.acquiredAssignment F) F
-ResourcePush.BinaryAcquisition.cellSchedule_length : ∀ (m : ℕ),
-  (ResourcePush.BinaryAcquisition.cellSchedule m).length = m * m
-@ResourcePush.BinaryAcquisition.updateSchedule_length : ∀ {m : ℕ} (middles : List (Fin m)),
-  (ResourcePush.BinaryAcquisition.updateSchedule middles).length = middles.length * (m * m)
-ResourcePush.BinaryAcquisition.acquired_update_cells : ∀ (m : ℕ),
-  (ResourcePush.BinaryAcquisition.updateSchedule (List.finRange m)).length = m ^ 3
-ResourcePush.BinaryAcquisition.acquired_initial_and_update_cells : ∀ (m : ℕ),
-  (ResourcePush.BinaryAcquisition.cellSchedule m).length +
-      (ResourcePush.BinaryAcquisition.updateSchedule (List.finRange m)).length =
-    m ^ 2 + m ^ 3
-@ResourcePush.GuardSource.mem_candidates : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
-  (deleted selected : Finset (Fin n)) (label : Fin n → Fin n) (i : Fin b) (q v : Fin n),
-  v ∈ ResourcePush.GuardSource.candidates blocks edges deleted selected label i q ↔
-    v ∈ blocks i ∧ label v = q ∧ CompatibilityPush.ConditionedMatching.Available edges deleted selected v
-@ResourcePush.GuardSource.mem_raw : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
-  (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) (i : Fin b) (q : Fin n) (g : Finset (Fin n)),
-  g ∈ ResourcePush.GuardSource.raw blocks edges deleted remaining selected label i q ↔
-    ∃ v ∈ blocks i,
-      label v = q ∧
-        CompatibilityPush.ConditionedMatching.Available edges deleted selected v ∧
-          ResourcePush.GuardSource.guard edges remaining v = g
-@ResourcePush.GuardSource.retained_guard_has_source_witness : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) (i : Fin b)
-  (q : Fin n),
-  ∀ g ∈ ResourcePush.GuardSource.guards blocks edges deleted remaining selected label i q,
-    ∃ v ∈ blocks i,
-      label v = q ∧
-        CompatibilityPush.ConditionedMatching.Available edges deleted selected v ∧
-          ResourcePush.GuardSource.guard edges remaining v = g
-@ResourcePush.GuardSource.guard_disjoint_iff : ∀ {n : ℕ} (edges : List (Fin n × Fin n))
-  (remaining suffix : Finset (Fin n)) (v : Fin n),
-  suffix ⊆ remaining →
-    (Disjoint (ResourcePush.GuardSource.guard edges remaining v) suffix ↔
-      ∀ u ∈ suffix, ¬CompatibilityPush.ClusterMatching.Adjacent edges u v)
-@ResourcePush.GuardSource.available_union : ∀ {n : ℕ} (edges : List (Fin n × Fin n))
-  (deleted selected suffix : Finset (Fin n)) (v : Fin n),
-  CompatibilityPush.ConditionedMatching.Available edges deleted (selected ∪ suffix) v ↔
-    CompatibilityPush.ConditionedMatching.Available edges deleted selected v ∧
-      ∀ u ∈ suffix, ¬CompatibilityPush.ClusterMatching.Adjacent edges u v
-@ResourcePush.GuardSource.raw_future_available_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n)) (label : Fin n → Fin n)
-  (i : Fin b) (q : Fin n),
-  suffix ⊆ remaining →
-    (ResourcePush.Guards.Available (ResourcePush.GuardSource.raw blocks edges deleted remaining selected label i q)
-        suffix ↔
-      ∃ v ∈ blocks i, label v = q ∧ CompatibilityPush.ConditionedMatching.Available edges deleted (selected ∪ suffix) v)
-@ResourcePush.GuardSource.future_available_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n)) (label : Fin n → Fin n)
-  (i : Fin b) (q : Fin n),
-  suffix ⊆ remaining →
-    (ResourcePush.Guards.Available (ResourcePush.GuardSource.guards blocks edges deleted remaining selected label i q)
-        suffix ↔
-      ∃ v ∈ blocks i, label v = q ∧ CompatibilityPush.ConditionedMatching.Available edges deleted (selected ∪ suffix) v)
-@ResourcePush.GuardSource.available_insert : ∀ {n : ℕ} (edges : List (Fin n × Fin n))
-  (deleted selected : Finset (Fin n)) (p v : Fin n),
-  CompatibilityPush.ConditionedMatching.Available edges deleted (insert p selected) v ↔
-    CompatibilityPush.ConditionedMatching.Available edges deleted selected v ∧
-      ¬CompatibilityPush.ClusterMatching.Adjacent edges p v
-@ResourcePush.GuardSource.guard_erase : ∀ {n : ℕ} (edges : List (Fin n × Fin n)) (remaining : Finset (Fin n))
-  (p v : Fin n),
-  ResourcePush.GuardSource.guard edges (remaining.erase p) v =
-    (ResourcePush.GuardSource.guard edges remaining v).erase p
-@ResourcePush.GuardSource.raw_skip : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
-  (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) (i : Fin b) (q p : Fin n),
-  ResourcePush.GuardSource.raw blocks edges deleted (remaining.erase p) selected label i q =
-    ResourcePush.Guards.skip (ResourcePush.GuardSource.raw blocks edges deleted remaining selected label i q) p
-@ResourcePush.GuardSource.raw_take : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
-  (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) (i : Fin b) (q p : Fin n),
-  p ∈ remaining →
-    ResourcePush.GuardSource.raw blocks edges deleted (remaining.erase p) (insert p selected) label i q =
-      ResourcePush.Guards.take (ResourcePush.GuardSource.raw blocks edges deleted remaining selected label i q) p
-@ResourcePush.GuardSource.guards_skip : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
-  (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) (i : Fin b) (q p : Fin n),
-  ResourcePush.GuardSource.guards blocks edges deleted (remaining.erase p) selected label i q =
-    ResourcePush.Guards.advance (ResourcePush.GuardSource.guards blocks edges deleted remaining selected label i q) p
-      false
-@ResourcePush.GuardSource.guards_take : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n)) (edges : List (Fin n × Fin n))
-  (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) (i : Fin b) (q p : Fin n),
-  p ∈ remaining →
-    ResourcePush.GuardSource.guards blocks edges deleted (remaining.erase p) (insert p selected) label i q =
-      ResourcePush.Guards.advance (ResourcePush.GuardSource.guards blocks edges deleted remaining selected label i q) p
-        true
-@ResourcePush.GuardSource.source_transition_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) (i : Fin b)
-  (q p : Fin n) (take : Bool),
-  p ∈ remaining →
-    ResourcePush.GuardSource.guards blocks edges deleted (remaining.erase p)
-        (HallPush.PrefixProfile.extend selected p take) label i q =
-      ResourcePush.Guards.advance (ResourcePush.GuardSource.guards blocks edges deleted remaining selected label i q) p
-        take
-@ResourcePush.GuardSource.safe_union_iff : ∀ {n : ℕ} (edges : List (Fin n × Fin n))
-  (remaining selected suffix : Finset (Fin n)),
-  CompatibilityPush.ConditionedMatching.SafePins edges selected →
-    suffix ⊆ remaining →
-      (CompatibilityPush.ConditionedMatching.SafePins edges (selected ∪ suffix) ↔
-        CompatibilityPush.ConditionedMatching.SafePins edges suffix ∧
-          Disjoint (HallPush.PrefixProfile.blockedIn edges remaining selected) suffix)
-@ResourcePush.GuardSource.cellMatching_iff_network : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n)) (label : Fin n → Fin n),
-  suffix ⊆ remaining →
-    selected ∪ suffix ⊆ deleted →
-      (ResourcePush.GuardSource.CellMatching blocks edges deleted remaining selected suffix label ↔
-        CompatibilityPush.SymbolicMatching.NetworkMatchingAt
-          (CompatibilityPush.SymbolicMatching.compile blocks edges deleted label) (selected ∪ suffix))
-@ResourcePush.GuardSource.conditioned_source_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n)) (label : Fin n → Fin n),
-  suffix ⊆ remaining →
-    selected ∪ suffix ⊆ deleted →
-      CompatibilityPush.ClusterMatching.Owners blocks →
-        UniversalPush.TransversalBlocking.Loopless edges →
-          CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
-            ((∃ w,
-                PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                  CompatibilityPush.ConditionedMatching.Pins deleted (selected ∪ suffix) w) ↔
-              CompatibilityPush.ConditionedMatching.SafePins edges (selected ∪ suffix) ∧
-                ResourcePush.GuardSource.CellMatching blocks edges deleted remaining selected suffix label)
-@ResourcePush.GuardSource.matching_recovers_source_model : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n)) (label : Fin n → Fin n),
-  suffix ⊆ remaining →
-    selected ∪ suffix ⊆ deleted →
-      CompatibilityPush.ClusterMatching.Owners blocks →
-        UniversalPush.TransversalBlocking.Loopless edges →
-          CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
-            CompatibilityPush.ConditionedMatching.SafePins edges (selected ∪ suffix) →
-              ResourcePush.GuardSource.CellMatching blocks edges deleted remaining selected suffix label →
-                ∃ w,
-                  PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                    CompatibilityPush.ConditionedMatching.Pins deleted (selected ∪ suffix) w
-@ResourcePush.GuardSource.demanded_union_iff : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (selected suffix : Finset (Fin n)) (i : Fin b),
-  CompatibilityPush.ConditionedMatching.Demanded blocks (selected ∪ suffix) i ↔
-    ResourcePush.Remapping.Demand (fun j => j ∈ CompatibilityPush.PinProfile.coveredBlocks blocks selected)
-      (fun j => j ∈ CompatibilityPush.PinProfile.coveredBlocks blocks suffix) i
-@ResourcePush.GuardSource.sourceState_transition_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) (p : Fin n)
-  (take : Bool),
-  p ∈ remaining →
-    ResourcePush.GuardSource.sourceState blocks edges deleted (remaining.erase p)
-        (HallPush.PrefixProfile.extend selected p take) label =
-      ResourcePush.Remapping.advanceState p take (fun i => p ∈ blocks i)
-        (HallPush.PrefixProfile.blockedIn edges remaining {p})
-        (ResourcePush.GuardSource.sourceState blocks edges deleted remaining selected label)
-@ResourcePush.GuardSource.successful_iff_source_model : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n)) (label : Fin n → Fin n),
-  suffix ⊆ remaining →
-    selected ∪ suffix ⊆ deleted →
-      CompatibilityPush.ConditionedMatching.SafePins edges selected →
-        CompatibilityPush.ClusterMatching.Owners blocks →
-          UniversalPush.TransversalBlocking.Loopless edges →
-            CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
-              (ResourcePush.Remapping.Successful
-                  (ResourcePush.GuardSource.sourceState blocks edges deleted remaining selected label)
-                  (fun S i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks S)
-                  (CompatibilityPush.ConditionedMatching.SafePins edges) suffix ↔
-                ∃ w,
-                  PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                    CompatibilityPush.ConditionedMatching.Pins deleted (selected ∪ suffix) w)
-@ResourcePush.GuardSource.certificate_transports_source_model : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining first second suffix : Finset (Fin n)) (label : Fin n → Fin n),
-  suffix ⊆ remaining →
-    first ∪ suffix ⊆ deleted →
-      second ∪ suffix ⊆ deleted →
-        CompatibilityPush.ConditionedMatching.SafePins edges first →
-          CompatibilityPush.ConditionedMatching.SafePins edges second →
-            CompatibilityPush.ClusterMatching.Owners blocks →
-              UniversalPush.TransversalBlocking.Loopless edges →
-                CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
-                  ∀
-                    (certificate :
-                      ResourcePush.Remapping.Certificate
-                        (ResourcePush.GuardSource.sourceState blocks edges deleted remaining first label)
-                        (ResourcePush.GuardSource.sourceState blocks edges deleted remaining second label)),
-                    (∃ w,
-                        PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                          CompatibilityPush.ConditionedMatching.Pins deleted (first ∪ suffix) w) →
-                      ∃ w,
-                        PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                          CompatibilityPush.ConditionedMatching.Pins deleted (second ∪ suffix) w
-@ResourcePush.GuardSource.guard_subset_remaining : ∀ {n : ℕ} (edges : List (Fin n × Fin n)) (remaining : Finset (Fin n))
-  (v : Fin n), ResourcePush.GuardSource.guard edges remaining v ⊆ remaining
-@ResourcePush.GuardSource.retained_guard_subset_remaining : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) (i : Fin b)
-  (q : Fin n), ∀ g ∈ ResourcePush.GuardSource.guards blocks edges deleted remaining selected label i q, g ⊆ remaining
-@ResourcePush.GuardSource.cell_guard_count_le : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) (i : Fin b)
-  (q : Fin n),
-  Finset.card (ResourcePush.GuardSource.guards blocks edges deleted remaining selected label i q) ≤ (blocks i).length
-@ResourcePush.GuardSource.total_guard_count_le : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n),
-  ∑ i, ∑ q, Finset.card (ResourcePush.GuardSource.guards blocks edges deleted remaining selected label i q) ≤
-    n * ∑ i, (blocks i).length
-ResourcePush.GuardSource.Controls.counter_source_owned : CompatibilityPush.ClusterMatching.Owners
-  ResourcePush.GuardSource.Controls.blocks
-ResourcePush.GuardSource.Controls.counter_source_loopless : UniversalPush.TransversalBlocking.Loopless
-  ResourcePush.GuardSource.Controls.edges
-ResourcePush.GuardSource.Controls.counter_source_clique : CompatibilityPush.ConditionedMatching.OutsidePartition
-  ResourcePush.GuardSource.Controls.edges ResourcePush.GuardSource.Controls.deleted
-  ResourcePush.GuardSource.Controls.label
-ResourcePush.GuardSource.Controls.terminal_guards_equal : ResourcePush.GuardSource.guards
-    ResourcePush.GuardSource.Controls.blocks ResourcePush.GuardSource.Controls.edges
-    ResourcePush.GuardSource.Controls.deleted ∅ ∅ ResourcePush.GuardSource.Controls.label =
-  ResourcePush.GuardSource.guards ResourcePush.GuardSource.Controls.blocks ResourcePush.GuardSource.Controls.edges
-    ResourcePush.GuardSource.Controls.deleted ∅ {0} ResourcePush.GuardSource.Controls.label
-ResourcePush.GuardSource.Controls.terminal_source_keys_equal : ResourcePush.GuardSource.sourceState
-    ResourcePush.GuardSource.Controls.blocks ResourcePush.GuardSource.Controls.edges
-    ResourcePush.GuardSource.Controls.deleted ∅ ∅ ResourcePush.GuardSource.Controls.label =
-  ResourcePush.GuardSource.sourceState ResourcePush.GuardSource.Controls.blocks ResourcePush.GuardSource.Controls.edges
-    ResourcePush.GuardSource.Controls.deleted ∅ {0} ResourcePush.GuardSource.Controls.label
-ResourcePush.GuardSource.Controls.equal_guard_keys_do_not_preserve_counts : ResourcePush.GuardSource.Controls.pinnedCount
-      ∅ =
-    2 ∧
-  ResourcePush.GuardSource.Controls.pinnedCount {0} = 1
-ResourcePush.GuardSource.Controls.arbitrary_atom_goal_is_not_preserved : (∃ w,
-    PvsNP.CNF.Sat w
-        (CompatibilityPush.ClusterMatching.source ResourcePush.GuardSource.Controls.blocks
-          ResourcePush.GuardSource.Controls.edges) ∧
-      CompatibilityPush.ConditionedMatching.Pins ResourcePush.GuardSource.Controls.deleted ∅ w ∧ w 1 = true) ∧
-  ¬∃ w,
-      PvsNP.CNF.Sat w
-          (CompatibilityPush.ClusterMatching.source ResourcePush.GuardSource.Controls.blocks
-            ResourcePush.GuardSource.Controls.edges) ∧
-        CompatibilityPush.ConditionedMatching.Pins ResourcePush.GuardSource.Controls.deleted {0} w ∧ w 1 = true
-@ResourcePush.GuardSource.chain_transports_source_model : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining first second suffix : Finset (Fin n)) (label : Fin n → Fin n),
-  suffix ⊆ remaining →
-    first ∪ suffix ⊆ deleted →
-      second ∪ suffix ⊆ deleted →
-        CompatibilityPush.ConditionedMatching.SafePins edges first →
-          CompatibilityPush.ConditionedMatching.SafePins edges second →
-            CompatibilityPush.ClusterMatching.Owners blocks →
-              UniversalPush.TransversalBlocking.Loopless edges →
-                CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
-                  ∀
-                    (chain :
-                      ResourcePush.Remapping.CheckedChain
-                        (ResourcePush.GuardSource.sourceState blocks edges deleted remaining first label)
-                        (ResourcePush.GuardSource.sourceState blocks edges deleted remaining second label)),
-                    (∃ w,
-                        PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                          CompatibilityPush.ConditionedMatching.Pins deleted (first ∪ suffix) w) →
-                      ∃ w,
-                        PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                          CompatibilityPush.ConditionedMatching.Pins deleted (second ∪ suffix) w
-@ResourcePush.GuardSource.equal_source_keys_have_equal_successors : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining first second : Finset (Fin n)) (label : Fin n → Fin n),
-  ResourcePush.GuardSource.sourceState blocks edges deleted remaining first label =
-      ResourcePush.GuardSource.sourceState blocks edges deleted remaining second label →
-    ∀ (p : Fin n) (take : Bool),
-      p ∈ remaining →
-        ResourcePush.GuardSource.sourceState blocks edges deleted (remaining.erase p)
-            (HallPush.PrefixProfile.extend first p take) label =
-          ResourcePush.GuardSource.sourceState blocks edges deleted (remaining.erase p)
-            (HallPush.PrefixProfile.extend second p take) label
-@ResourcePush.GuardSource.equal_source_keys_preserve_suffix_models : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining first second suffix : Finset (Fin n)) (label : Fin n → Fin n),
-  suffix ⊆ remaining →
-    first ∪ suffix ⊆ deleted →
-      second ∪ suffix ⊆ deleted →
-        CompatibilityPush.ConditionedMatching.SafePins edges first →
-          CompatibilityPush.ConditionedMatching.SafePins edges second →
-            CompatibilityPush.ClusterMatching.Owners blocks →
-              UniversalPush.TransversalBlocking.Loopless edges →
-                CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
-                  ResourcePush.GuardSource.sourceState blocks edges deleted remaining first label =
-                      ResourcePush.GuardSource.sourceState blocks edges deleted remaining second label →
-                    ((∃ w,
-                        PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                          CompatibilityPush.ConditionedMatching.Pins deleted (first ∪ suffix) w) ↔
-                      ∃ w,
-                        PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                          CompatibilityPush.ConditionedMatching.Pins deleted (second ∪ suffix) w)
-@ResourcePush.GuardSource.compactSourceState_eq_mask : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n),
-  ResourcePush.GuardSource.compactSourceState blocks edges deleted remaining selected label =
-    ResourcePush.Remapping.maskCovered
-      (ResourcePush.GuardSource.sourceState blocks edges deleted remaining selected label)
-@ResourcePush.GuardSource.compact_source_transition_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) (p : Fin n)
-  (take : Bool),
-  p ∈ remaining →
-    ResourcePush.GuardSource.compactSourceState blocks edges deleted (remaining.erase p)
-        (HallPush.PrefixProfile.extend selected p take) label =
-      ResourcePush.Remapping.maskCovered
-        (ResourcePush.Remapping.advanceState p take (fun i => p ∈ blocks i)
-          (HallPush.PrefixProfile.blockedIn edges remaining {p})
-          (ResourcePush.GuardSource.compactSourceState blocks edges deleted remaining selected label))
-@ResourcePush.GuardSource.compact_successful_iff_source_model : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected suffix : Finset (Fin n)) (label : Fin n → Fin n),
-  suffix ⊆ remaining →
-    selected ∪ suffix ⊆ deleted →
-      CompatibilityPush.ConditionedMatching.SafePins edges selected →
-        CompatibilityPush.ClusterMatching.Owners blocks →
-          UniversalPush.TransversalBlocking.Loopless edges →
-            CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
-              (ResourcePush.Remapping.Successful
-                  (ResourcePush.GuardSource.compactSourceState blocks edges deleted remaining selected label)
-                  (fun S i => i ∈ CompatibilityPush.PinProfile.coveredBlocks blocks S)
-                  (CompatibilityPush.ConditionedMatching.SafePins edges) suffix ↔
-                ∃ w,
-                  PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                    CompatibilityPush.ConditionedMatching.Pins deleted (selected ∪ suffix) w)
-@ResourcePush.GuardSource.compact_certificate_transports_source_model : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining first second suffix : Finset (Fin n)) (label : Fin n → Fin n),
-  suffix ⊆ remaining →
-    first ∪ suffix ⊆ deleted →
-      second ∪ suffix ⊆ deleted →
-        CompatibilityPush.ConditionedMatching.SafePins edges first →
-          CompatibilityPush.ConditionedMatching.SafePins edges second →
-            CompatibilityPush.ClusterMatching.Owners blocks →
-              UniversalPush.TransversalBlocking.Loopless edges →
-                CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
-                  ∀
-                    (certificate :
-                      ResourcePush.Remapping.Certificate
-                        (ResourcePush.GuardSource.compactSourceState blocks edges deleted remaining first label)
-                        (ResourcePush.GuardSource.compactSourceState blocks edges deleted remaining second label)),
-                    (∃ w,
-                        PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                          CompatibilityPush.ConditionedMatching.Pins deleted (first ∪ suffix) w) →
-                      ∃ w,
-                        PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                          CompatibilityPush.ConditionedMatching.Pins deleted (second ∪ suffix) w
-@ResourcePush.GuardSource.compact_chain_transports_source_model : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining first second suffix : Finset (Fin n)) (label : Fin n → Fin n),
-  suffix ⊆ remaining →
-    first ∪ suffix ⊆ deleted →
-      second ∪ suffix ⊆ deleted →
-        CompatibilityPush.ConditionedMatching.SafePins edges first →
-          CompatibilityPush.ConditionedMatching.SafePins edges second →
-            CompatibilityPush.ClusterMatching.Owners blocks →
-              UniversalPush.TransversalBlocking.Loopless edges →
-                CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
-                  ∀
-                    (chain :
-                      ResourcePush.Remapping.CheckedChain
-                        (ResourcePush.GuardSource.compactSourceState blocks edges deleted remaining first label)
-                        (ResourcePush.GuardSource.compactSourceState blocks edges deleted remaining second label)),
-                    (∃ w,
-                        PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                          CompatibilityPush.ConditionedMatching.Pins deleted (first ∪ suffix) w) →
-                      ∃ w,
-                        PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                          CompatibilityPush.ConditionedMatching.Pins deleted (second ∪ suffix) w
-@ResourcePush.GuardSource.equal_compact_keys_have_equal_successors : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining first second : Finset (Fin n)) (label : Fin n → Fin n),
-  ResourcePush.GuardSource.compactSourceState blocks edges deleted remaining first label =
-      ResourcePush.GuardSource.compactSourceState blocks edges deleted remaining second label →
-    ∀ (p : Fin n) (take : Bool),
-      p ∈ remaining →
-        ResourcePush.GuardSource.compactSourceState blocks edges deleted (remaining.erase p)
-            (HallPush.PrefixProfile.extend first p take) label =
-          ResourcePush.GuardSource.compactSourceState blocks edges deleted (remaining.erase p)
-            (HallPush.PrefixProfile.extend second p take) label
-@ResourcePush.GuardSource.compact_allowed_exact : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining selected : Finset (Fin n)) (label : Fin n → Fin n) (p : Fin n)
-  (take : Bool),
-  p ∈ remaining →
-    CompatibilityPush.ConditionedMatching.SafePins edges selected →
-      UniversalPush.TransversalBlocking.Loopless edges →
-        (ResourcePush.GuardSource.Allowed
-            (ResourcePush.GuardSource.compactSourceState blocks edges deleted remaining selected label) p take ↔
-          CompatibilityPush.ConditionedMatching.SafePins edges (HallPush.PrefixProfile.extend selected p take))
-@ResourcePush.GuardSource.equal_compact_keys_have_equal_allowed : ∀ {n b : ℕ}
-  (A B : ResourcePush.Remapping.State (Fin b) (Fin n) n),
-  A = B →
-    ∀ (p : Fin n) (take : Bool), ResourcePush.GuardSource.Allowed A p take ↔ ResourcePush.GuardSource.Allowed B p take
-@ResourcePush.GuardSource.equal_compact_keys_preserve_suffix_models : ∀ {n b : ℕ} (blocks : Fin b → List (Fin n))
-  (edges : List (Fin n × Fin n)) (deleted remaining first second suffix : Finset (Fin n)) (label : Fin n → Fin n),
-  suffix ⊆ remaining →
-    first ∪ suffix ⊆ deleted →
-      second ∪ suffix ⊆ deleted →
-        CompatibilityPush.ConditionedMatching.SafePins edges first →
-          CompatibilityPush.ConditionedMatching.SafePins edges second →
-            CompatibilityPush.ClusterMatching.Owners blocks →
-              UniversalPush.TransversalBlocking.Loopless edges →
-                CompatibilityPush.ConditionedMatching.OutsidePartition edges deleted label →
-                  ResourcePush.GuardSource.compactSourceState blocks edges deleted remaining first label =
-                      ResourcePush.GuardSource.compactSourceState blocks edges deleted remaining second label →
-                    ((∃ w,
-                        PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                          CompatibilityPush.ConditionedMatching.Pins deleted (first ∪ suffix) w) ↔
-                      ∃ w,
-                        PvsNP.CNF.Sat w (CompatibilityPush.ClusterMatching.source blocks edges) ∧
-                          CompatibilityPush.ConditionedMatching.Pins deleted (second ∪ suffix) w)
-ResourcePush.GuardSource.StrictCompression.source_owned : CompatibilityPush.ClusterMatching.Owners
-  ResourcePush.GuardSource.StrictCompression.blocks
-ResourcePush.GuardSource.StrictCompression.source_loopless : UniversalPush.TransversalBlocking.Loopless
-  ResourcePush.GuardSource.StrictCompression.edges
-ResourcePush.GuardSource.StrictCompression.source_clique : CompatibilityPush.ConditionedMatching.OutsidePartition
-  ResourcePush.GuardSource.StrictCompression.edges ResourcePush.GuardSource.StrictCompression.deleted
-  ResourcePush.GuardSource.StrictCompression.label
-ResourcePush.GuardSource.StrictCompression.guard_keys_merge : ResourcePush.GuardSource.sourceState
-    ResourcePush.GuardSource.StrictCompression.blocks ResourcePush.GuardSource.StrictCompression.edges
-    ResourcePush.GuardSource.StrictCompression.deleted ∅ {0} ResourcePush.GuardSource.StrictCompression.label =
-  ResourcePush.GuardSource.sourceState ResourcePush.GuardSource.StrictCompression.blocks
-    ResourcePush.GuardSource.StrictCompression.edges ResourcePush.GuardSource.StrictCompression.deleted ∅ {1}
-    ResourcePush.GuardSource.StrictCompression.label
-ResourcePush.GuardSource.StrictCompression.old_profiles_incomparable : ¬CompatibilityPush.PinProfile.Dominates
-      ResourcePush.GuardSource.StrictCompression.blocks ResourcePush.GuardSource.StrictCompression.edges
-      ResourcePush.GuardSource.StrictCompression.deleted {0} {1} ∧
-  ¬CompatibilityPush.PinProfile.Dominates ResourcePush.GuardSource.StrictCompression.blocks
-      ResourcePush.GuardSource.StrictCompression.edges ResourcePush.GuardSource.StrictCompression.deleted {1} {0}
-ResourcePush.Controls.always_available : ∀ (S : Finset (Fin 1)),
-  ResourcePush.Guards.Available ResourcePush.Controls.always S
-ResourcePush.Controls.futureBlocked_available_now : ResourcePush.Guards.Available ResourcePush.Controls.futureBlocked ∅
-ResourcePush.Controls.futureBlocked_unavailable_later : ¬ResourcePush.Guards.Available
-    ResourcePush.Controls.futureBlocked {0}
-ResourcePush.Controls.two_rows_one_resource_impossible : ¬ResourcePush.Remapping.HasMatching (fun x => True) fun x r =>
-    r = false
-ResourcePush.Controls.resource_injectivity_is_necessary : (∃ f, (∀ (q : Bool), f q = false) ∧ ¬Function.Injective f) ∧
-  (ResourcePush.Remapping.HasMatching (fun x => True) fun x x_1 => True) ∧
-    ¬ResourcePush.Remapping.HasMatching (fun x => True) fun x r => r = false
-ResourcePush.Controls.cross_tag_separation_is_necessary : (∃ remap reserve,
-    Function.Injective remap ∧
-      Function.Injective reserve ∧ remap () = false ∧ reserve () = false ∧ remap () = reserve ()) ∧
-  ¬ResourcePush.Remapping.HasMatching (fun x => True) fun x r => r = false
-ResourcePush.Controls.reservation_future_immunity_is_necessary : ResourcePush.Guards.Available
-    ResourcePush.Controls.futureBlocked ∅ ∧
-  ¬ResourcePush.Guards.Available ResourcePush.Controls.futureBlocked {0} ∧ ∅ ∉ ResourcePush.Controls.futureBlocked
-ResourcePush.Controls.remapA_useful : ∀ (q : Bool),
-  ResourcePush.Remapping.Useful ResourcePush.Controls.remapA.covered ResourcePush.Controls.remapB.covered
-      ResourcePush.Controls.remapA.guards q ↔
-    q = false
-ResourcePush.Controls.remap_lost : ∀ (b : Bool),
-  ResourcePush.Remapping.Lost ResourcePush.Controls.remapA.covered ResourcePush.Controls.remapB.covered b ↔ b = true
-ResourcePush.Controls.remap_reservation_positive_all_suffixes : ∀ (S : Finset (Fin 1)),
-  ResourcePush.Remapping.Successful ResourcePush.Controls.remapA (fun x x_1 => False) (fun x => True) S ∧
-    ResourcePush.Remapping.Successful ResourcePush.Controls.remapB (fun x x_1 => False) (fun x => True) S
-ResourcePush.Controls.positive_skip_and_take : ∀ (p : Fin 1) (selected : Bool) (hit : Bool → Prop)
-  (newBlocked : Finset (Fin 1)),
-  Nonempty
-    (ResourcePush.Remapping.Certificate
-      (ResourcePush.Remapping.advanceState p selected hit newBlocked ResourcePush.Controls.remapA)
-      (ResourcePush.Remapping.advanceState p selected hit newBlocked ResourcePush.Controls.remapB))
+@ResolutionPush.WitnessTransportAcquisition.extend_none : ∀ {V : Type} (branch : Bool) (x : V → Bool),
+  ResolutionPush.WitnessTransportAcquisition.extend branch x none = branch
+@ResolutionPush.WitnessTransportAcquisition.extend_some : ∀ {V : Type} (branch : Bool) (x : V → Bool) (v : V),
+  ResolutionPush.WitnessTransportAcquisition.extend branch x (some v) = x v
+@ResolutionPush.WitnessTransportAcquisition.guardedSource_sat : ∀ {V : Type} (F : PvsNP.CNF.Formula V) (branch : Bool)
+  (x : V → Bool),
+  PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.extend branch x)
+      (ResolutionPush.WitnessTransportAcquisition.guardedSource F) ↔
+    branch = true → PvsNP.CNF.Sat x F
+@ResolutionPush.WitnessTransportAcquisition.false_fiber_sat : ∀ {V : Type} (F : PvsNP.CNF.Formula V) (x : V → Bool),
+  PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.extend false x)
+    (ResolutionPush.WitnessTransportAcquisition.guardedSource F)
+@ResolutionPush.WitnessTransportAcquisition.true_fiber_sat_iff : ∀ {V : Type} (F : PvsNP.CNF.Formula V) (x : V → Bool),
+  PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.extend true x)
+      (ResolutionPush.WitnessTransportAcquisition.guardedSource F) ↔
+    PvsNP.CNF.Sat x F
+@ResolutionPush.WitnessTransportAcquisition.guardedSource_satisfiable : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  PvsNP.CNF.Satisfiable (ResolutionPush.WitnessTransportAcquisition.guardedSource F)
+@ResolutionPush.WitnessTransportAcquisition.transports_iff : ∀ {V : Type} (F : PvsNP.CNF.Formula V)
+  (repair : (V → Bool) → V → Bool),
+  ResolutionPush.WitnessTransportAcquisition.Transports F repair ↔ ∀ (x : V → Bool), PvsNP.CNF.Sat (repair x) F
+@ResolutionPush.WitnessTransportAcquisition.constant_transport_iff : ∀ {V : Type} (F : PvsNP.CNF.Formula V)
+  (w : V → Bool),
+  ResolutionPush.WitnessTransportAcquisition.Transports F
+      (ResolutionPush.WitnessTransportAcquisition.constantRepair w) ↔
+    PvsNP.CNF.Sat w F
+@ResolutionPush.WitnessTransportAcquisition.transport_exists_iff_sat : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  (∃ repair, ResolutionPush.WitnessTransportAcquisition.Transports F repair) ↔ PvsNP.CNF.Satisfiable F
+@ResolutionPush.WitnessTransportAcquisition.constant_transport_exists_iff_sat : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  (∃ w,
+      ResolutionPush.WitnessTransportAcquisition.Transports F
+        (ResolutionPush.WitnessTransportAcquisition.constantRepair w)) ↔
+    PvsNP.CNF.Satisfiable F
+@ResolutionPush.WitnessTransportAcquisition.guardedSource_length : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  List.length (ResolutionPush.WitnessTransportAcquisition.guardedSource F) = List.length F
+@ResolutionPush.WitnessTransportAcquisition.guardedSource_size : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  PvsNP.CNF.size (ResolutionPush.WitnessTransportAcquisition.guardedSource F) = PvsNP.CNF.size F + List.length F
+@ResolutionPush.WitnessTransportAcquisition.guardedSource_size_le : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  PvsNP.CNF.size (ResolutionPush.WitnessTransportAcquisition.guardedSource F) ≤ 2 * PvsNP.CNF.size F
+@ResolutionPush.WitnessTransportAcquisition.constantCode_length : ∀ {n : ℕ} (w : Fin n → Bool),
+  (ResolutionPush.WitnessTransportAcquisition.constantCode w).length = n
+@ResolutionPush.WitnessTransportAcquisition.decode_constantCode : ∀ {n : ℕ} (w : Fin n → Bool),
+  ResolutionPush.WitnessTransportAcquisition.decodeCode (ResolutionPush.WitnessTransportAcquisition.constantCode w) ⋯ =
+    w
+@ResolutionPush.WitnessTransportAcquisition.decoded_constant_transport_iff : ∀ {n : ℕ} (F : PvsNP.CNF.Formula (Fin n))
+  (word : List Bool) (hLength : word.length = n),
+  ResolutionPush.WitnessTransportAcquisition.Transports F
+      (ResolutionPush.WitnessTransportAcquisition.constantRepair
+        (ResolutionPush.WitnessTransportAcquisition.decodeCode word hLength)) ↔
+    PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.decodeCode word hLength) F
+@ResolutionPush.WitnessTransportAcquisition.sat_iff_n_bit_constant_transport : ∀ {n : ℕ}
+  (F : PvsNP.CNF.Formula (Fin n)),
+  PvsNP.CNF.Satisfiable F ↔
+    ∃ w,
+      ResolutionPush.WitnessTransportAcquisition.Transports F
+          (ResolutionPush.WitnessTransportAcquisition.constantRepair w) ∧
+        (ResolutionPush.WitnessTransportAcquisition.constantCode w).length = n
+ResolutionPush.WitnessTransportAcquisition.empty_clause_has_no_transport : ¬∃ repair,
+    ResolutionPush.WitnessTransportAcquisition.Transports [[]] repair
+ResolutionPush.WitnessTransportAcquisition.Binary.source_sat : ∀ (F : PvsNP.CNF.Formula ℕ) (branch : Bool)
+  (x : ℕ → Bool),
+  PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.Binary.extendNat branch x)
+      (ResolutionPush.WitnessTransportAcquisition.Binary.source F) ↔
+    branch = true → PvsNP.CNF.Sat x F
+ResolutionPush.WitnessTransportAcquisition.Binary.source_sat_iff_guardedSource : ∀ (F : PvsNP.CNF.Formula ℕ)
+  (branch : Bool) (x : ℕ → Bool),
+  PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.Binary.extendNat branch x)
+      (ResolutionPush.WitnessTransportAcquisition.Binary.source F) ↔
+    PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.extend branch x)
+      (ResolutionPush.WitnessTransportAcquisition.guardedSource F)
+ResolutionPush.WitnessTransportAcquisition.Binary.source_transport_exists_iff_sat : ∀ (F : PvsNP.CNF.Formula ℕ),
+  (∃ repair,
+      ∀ (x : ℕ → Bool),
+        PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.Binary.extendNat false x)
+            (ResolutionPush.WitnessTransportAcquisition.Binary.source F) →
+          PvsNP.CNF.Sat (ResolutionPush.WitnessTransportAcquisition.Binary.extendNat true (repair x))
+            (ResolutionPush.WitnessTransportAcquisition.Binary.source F)) ↔
+    PvsNP.CNF.Satisfiable F
+ResolutionPush.WitnessTransportAcquisition.Binary.shifted_literal_code_length : ∀ (l : PvsNP.CNF.Literal ℕ),
+  (PvsNP.CNFCode.encodeLiteral (PvsNP.CNF.Literal.map Nat.succ l)).length = (PvsNP.CNFCode.encodeLiteral l).length + 1
+ResolutionPush.WitnessTransportAcquisition.Binary.shifted_clause_code_length : ∀ (c : PvsNP.CNF.Clause ℕ),
+  (PvsNP.CNFCode.encodeClause (List.map (PvsNP.CNF.Literal.map Nat.succ) c)).length =
+    (PvsNP.CNFCode.encodeClause c).length + List.length c
+ResolutionPush.WitnessTransportAcquisition.Binary.source_code_length : ∀ (F : PvsNP.CNF.Formula ℕ),
+  (PvsNP.CNFCode.encode (ResolutionPush.WitnessTransportAcquisition.Binary.source F)).length =
+    (PvsNP.CNFCode.encode F).length + PvsNP.CNF.size F + 2 * List.length F
+ResolutionPush.WitnessTransportAcquisition.Binary.clause_length_le_code_length : ∀ (c : PvsNP.CNF.Clause ℕ),
+  List.length c + 1 ≤ (PvsNP.CNFCode.encodeClause c).length
+ResolutionPush.WitnessTransportAcquisition.Binary.source_size_le_code_length : ∀ (F : PvsNP.CNF.Formula ℕ),
+  PvsNP.CNF.size F + 1 ≤ (PvsNP.CNFCode.encode F).length
+ResolutionPush.WitnessTransportAcquisition.Binary.source_code_length_le : ∀ (F : PvsNP.CNF.Formula ℕ),
+  (PvsNP.CNFCode.encode (ResolutionPush.WitnessTransportAcquisition.Binary.source F)).length ≤
+    4 * (PvsNP.CNFCode.encode F).length
+@ResolutionPush.BalancedClosureGrowth.compile_exact : ∀ {A R X : Type} (acquire : A → R) (join : R → R → R)
+  (source : A → X → Prop) (denote : R → X → Prop),
+  (∀ (a : A) (x : X), denote (acquire a) x ↔ source a x) →
+    (∀ (a b : R) (x : X), denote (join a b) x ↔ denote a x ∧ denote b x) →
+      ∀ {h : ℕ} (t : ResolutionPush.BalancedClosureGrowth.Tree A h) (x : X),
+        denote (ResolutionPush.BalancedClosureGrowth.compile acquire join t) x ↔
+          ResolutionPush.BalancedClosureGrowth.relation source t x
+@ResolutionPush.BalancedClosureGrowth.readout_exact : ∀ {A R X : Type} (acquire : A → R) (join : R → R → R)
+  (source : A → X → Prop) (denote : R → X → Prop) (readout : R → Bool),
+  (∀ (a : A) (x : X), denote (acquire a) x ↔ source a x) →
+    (∀ (a b : R) (x : X), denote (join a b) x ↔ denote a x ∧ denote b x) →
+      (∀ (r : R), readout r = true ↔ ∃ x, denote r x) →
+        ∀ {h : ℕ} (t : ResolutionPush.BalancedClosureGrowth.Tree A h),
+          readout (ResolutionPush.BalancedClosureGrowth.compile acquire join t) = true ↔
+            ∃ x, ResolutionPush.BalancedClosureGrowth.relation source t x
+@ResolutionPush.BalancedClosureGrowth.nodeCount_exact : ∀ {A : Type} {h : ℕ}
+  (t : ResolutionPush.BalancedClosureGrowth.Tree A h),
+  ResolutionPush.BalancedClosureGrowth.nodeCount t + 1 = 2 ^ (h + 1)
+@ResolutionPush.BalancedClosureGrowth.compile_weight : ∀ {A R : Type} (acquire : A → R) (join : R → R → R)
+  (weight : R → ℕ) (S c : ℕ),
+  (∀ (a : A), weight (acquire a) ≤ S) →
+    (∀ (a b : R), weight (join a b) ≤ c * (weight a + weight b)) →
+      ∀ {h : ℕ} (t : ResolutionPush.BalancedClosureGrowth.Tree A h),
+        weight (ResolutionPush.BalancedClosureGrowth.compile acquire join t) ≤ S * (2 * c) ^ h
+@ResolutionPush.BalancedClosureGrowth.compile_weight_polynomial : ∀ {A R : Type} (acquire : A → R) (join : R → R → R)
+  (weight : R → ℕ) (S c d : ℕ),
+  (∀ (a : A), weight (acquire a) ≤ S) →
+    (∀ (a b : R), weight (join a b) ≤ c * (weight a + weight b)) →
+      2 * c ≤ 2 ^ d →
+        ∀ {h : ℕ} (t : ResolutionPush.BalancedClosureGrowth.Tree A h),
+          weight (ResolutionPush.BalancedClosureGrowth.compile acquire join t) ≤ S * (2 ^ h) ^ d
+@ResolutionPush.BalancedClosureGrowth.work_bound : ∀ {A R : Type} (acquire : A → R) (join : R → R → R) (weight : R → ℕ)
+  (acquireCost : A → ℕ) (joinCost : R → R → ℕ) (S c d A₀ K e : ℕ),
+  (∀ (a : A), weight (acquire a) ≤ S) →
+    (∀ (a b : R), weight (join a b) ≤ c * (weight a + weight b)) →
+      2 * c ≤ 2 ^ d →
+        (∀ (a : A), acquireCost a ≤ A₀) →
+          (∀ (a b : R), joinCost a b ≤ K * (weight a + weight b) ^ e) →
+            ∀ {h : ℕ} (t : ResolutionPush.BalancedClosureGrowth.Tree A h) (H : ℕ),
+              h ≤ H →
+                ResolutionPush.BalancedClosureGrowth.work acquire join acquireCost joinCost t ≤
+                  ResolutionPush.BalancedClosureGrowth.nodeCount t * (A₀ + K * (2 * (S * (2 ^ H) ^ d)) ^ e)
+@ResolutionPush.BalancedClosureGrowth.total_work_polynomial_bound : ∀ {A R : Type} (acquire : A → R) (join : R → R → R)
+  (weight : R → ℕ) (acquireCost : A → ℕ) (joinCost : R → R → ℕ) (readoutCost : R → ℕ) (S c d A₀ K e L f : ℕ),
+  (∀ (a : A), weight (acquire a) ≤ S) →
+    (∀ (a b : R), weight (join a b) ≤ c * (weight a + weight b)) →
+      2 * c ≤ 2 ^ d →
+        (∀ (a : A), acquireCost a ≤ A₀) →
+          (∀ (a b : R), joinCost a b ≤ K * (weight a + weight b) ^ e) →
+            (∀ (r : R), readoutCost r ≤ L * weight r ^ f) →
+              ∀ {h : ℕ} (t : ResolutionPush.BalancedClosureGrowth.Tree A h),
+                ResolutionPush.BalancedClosureGrowth.work acquire join acquireCost joinCost t +
+                    readoutCost (ResolutionPush.BalancedClosureGrowth.compile acquire join t) ≤
+                  2 * 2 ^ h * (A₀ + K * (2 * (S * (2 ^ h) ^ d)) ^ e) + L * (S * (2 ^ h) ^ d) ^ f
+ResolutionPush.BalancedClosureGrowth.productGrowth_exact : ∀ (h : ℕ),
+  ResolutionPush.BalancedClosureGrowth.productGrowth h = 2 ^ 2 ^ h
+ResolutionPush.BalancedClosureGrowth.product_merge_is_locally_quadratic : ∀ (a b : ℕ), a * b ≤ (a + b) ^ 2
+ResolutionPush.BalancedClosureGrowth.productTable_length : ∀ (left right : List (List Bool)),
+  (ResolutionPush.BalancedClosureGrowth.productTable left right).length = left.length * right.length
+ResolutionPush.BalancedClosureGrowth.fullAssignmentTable_length : ∀ (h : ℕ),
+  (ResolutionPush.BalancedClosureGrowth.fullAssignmentTable h).length = 2 ^ 2 ^ h
+@ResolutionPush.BalancedClosureGrowth.fullAssignmentTable_row_length : ∀ {h : ℕ} {row : List Bool},
+  row ∈ ResolutionPush.BalancedClosureGrowth.fullAssignmentTable h → row.length = 2 ^ h
+@Resolution.MachineQuantifiers.mem_POver_iff_exactClock : ∀ {α : Type} (L : Set (List α)),
+  L ∈ PvsNP.POver α ↔ ∃ M d, Resolution.MachineQuantifiers.ExactClock M d L
+Resolution.MachineQuantifiers.boundedProjection_mem_NP : ∀ (A : PvsNP.CheckingAlphabet)
+  (R : PvsNP.BinaryWord → List A.Certificate → Prop) (k : ℕ),
+  A.checkingLanguage R ∈ PvsNP.POver A.Symbol → Resolution.MachineQuantifiers.boundedProjection A R k ∈ PvsNP.NP
+Resolution.MachineQuantifiers.equality_iff_relation_clocks : PvsNP.P = PvsNP.NP ↔
+  ∀ (A : PvsNP.CheckingAlphabet) (R : PvsNP.BinaryWord → List A.Certificate → Prop) (k : ℕ),
+    A.checkingLanguage R ∈ PvsNP.POver A.Symbol →
+      ∃ M d,
+        ∀ (word : List Bool),
+          ∃ answer,
+            (M.run (word.length ^ d + d) (M.start word)).state = Sum.inr answer ∧
+              (answer = true ↔ ∃ certificate, certificate.length ≤ word.length ^ k ∧ R word certificate)
+Resolution.MachineQuantifiers.separation_iff_relation_obstruction : PvsNP.P ≠ PvsNP.NP ↔
+  ∃ A R k,
+    A.checkingLanguage R ∈ PvsNP.POver A.Symbol ∧
+      ∀ (M : PvsNP.Machine Bool) (d : ℕ),
+        ∃ word,
+          ¬∃ answer,
+              (M.run (word.length ^ d + d) (M.start word)).state = Sum.inr answer ∧
+                (answer = true ↔ ∃ certificate, certificate.length ≤ word.length ^ k ∧ R word certificate)
+Resolution.MachineQuantifiers.constantMachine_one : ∀ (answer : Bool) (word : PvsNP.BinaryWord),
+  ((Resolution.MachineQuantifiers.constantMachine answer).run 1
+        ((Resolution.MachineQuantifiers.constantMachine answer).start word)).state =
+    Sum.inr answer
+Resolution.MachineQuantifiers.constantMachine_polyTime : ∀ (answer : Bool),
+  (Resolution.MachineQuantifiers.constantMachine answer).PolyTime
+Resolution.MachineQuantifiers.pointwise_clocks_for_every_specification : ∀ (answer : PvsNP.BinaryWord → Bool)
+  (word : List Bool), ∃ M, M.PolyTime ∧ (M.run (word.length ^ 0 + 0) (M.start word)).state = Sum.inr (answer word)
+Resolution.MachineQuantifiers.pointwise_SAT_clocks : ∀ (word : PvsNP.BinaryWord),
+  ∃ M d, Joint.Exec.BinaryBridge.AtClock M d word
+@ResolutionPush.BalancedCNFComposition.tabulate_exact : ∀ {A X : Type} (source : A → X → Prop) (h : ℕ) (lookup : ℕ → A)
+  (start : ℕ) (x : X),
+  ResolutionPush.BalancedClosureGrowth.relation source (ResolutionPush.BalancedCNFComposition.tabulate h lookup start)
+      x ↔
+    ∀ (i : ℕ), start ≤ i → i < start + 2 ^ h → source (lookup i) x
+ResolutionPush.BalancedCNFComposition.sourceHeight_covers : ∀ (m : ℕ),
+  m ≤ 2 ^ ResolutionPush.BalancedCNFComposition.sourceHeight m
+ResolutionPush.BalancedCNFComposition.sourceHeight_leaves_le : ∀ (m : ℕ),
+  2 ^ ResolutionPush.BalancedCNFComposition.sourceHeight m ≤ 2 * (m + 1)
+@ResolutionPush.BalancedCNFComposition.sourceTree_exact : ∀ {V : Type} (F : PvsNP.CNF.Formula V) (x : V → Bool),
+  ResolutionPush.BalancedClosureGrowth.relation (ResolutionPush.BalancedCNFComposition.clauseMeaning F)
+      (ResolutionPush.BalancedCNFComposition.sourceTree F) x ↔
+    PvsNP.CNF.Sat x F
+@ResolutionPush.BalancedCNFComposition.sourceTree_nodes_le : ∀ {V : Type} (F : PvsNP.CNF.Formula V),
+  ResolutionPush.BalancedClosureGrowth.nodeCount (ResolutionPush.BalancedCNFComposition.sourceTree F) ≤
+    4 * (List.length F + 1)
+@ResolutionPush.BalancedCNFComposition.every_cnf_readout_exact : ∀ {R V : Type} (F : PvsNP.CNF.Formula V)
+  (acquire : Option (Fin (List.length F)) → R) (join : R → R → R) (denote : R → (V → Bool) → Prop) (readout : R → Bool),
+  (∀ (a : Option (Fin (List.length F))) (x : V → Bool),
+      denote (acquire a) x ↔ ResolutionPush.BalancedCNFComposition.clauseMeaning F a x) →
+    (∀ (a b : R) (x : V → Bool), denote (join a b) x ↔ denote a x ∧ denote b x) →
+      (∀ (r : R), readout r = true ↔ ∃ x, denote r x) →
+        (readout
+              (ResolutionPush.BalancedClosureGrowth.compile acquire join
+                (ResolutionPush.BalancedCNFComposition.sourceTree F)) =
+            true ↔
+          PvsNP.CNF.Satisfiable F)
+@ResolutionPush.BalancedCNFComposition.every_cnf_charged_work_bound : ∀ {R V : Type} (F : PvsNP.CNF.Formula V)
+  (acquire : Option (Fin (List.length F)) → R) (join : R → R → R) (weight : R → ℕ)
+  (acquireCost : Option (Fin (List.length F)) → ℕ) (joinCost : R → R → ℕ) (readoutCost : R → ℕ) (S c d A₀ K e L f : ℕ),
+  (∀ (a : Option (Fin (List.length F))), weight (acquire a) ≤ S) →
+    (∀ (a b : R), weight (join a b) ≤ c * (weight a + weight b)) →
+      2 * c ≤ 2 ^ d →
+        (∀ (a : Option (Fin (List.length F))), acquireCost a ≤ A₀) →
+          (∀ (a b : R), joinCost a b ≤ K * (weight a + weight b) ^ e) →
+            (∀ (r : R), readoutCost r ≤ L * weight r ^ f) →
+              ResolutionPush.BalancedClosureGrowth.work acquire join acquireCost joinCost
+                    (ResolutionPush.BalancedCNFComposition.sourceTree F) +
+                  readoutCost
+                    (ResolutionPush.BalancedClosureGrowth.compile acquire join
+                      (ResolutionPush.BalancedCNFComposition.sourceTree F)) ≤
+                4 * (List.length F + 1) * (A₀ + K * (2 * (S * (2 * (List.length F + 1)) ^ d)) ^ e) +
+                  L * (S * (2 * (List.length F + 1)) ^ d) ^ f

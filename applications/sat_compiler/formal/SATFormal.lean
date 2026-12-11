@@ -1,3 +1,7 @@
+import PvsNP.SAT.BinaryEncoding
+import Init.Data.List.OfFn
+import Init.Data.Nat.Lemmas
+import Init.Data.List.Lemmas
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -42577,4 +42581,801 @@ theorem positive_skip_and_take (p : Fin 1) (selected : Bool)
   ⟨advance_certificate remapCertificate p selected hit newBlocked⟩
 
 end ResourcePush.Controls
+end
+
+
+/- resolution_push/lean/WitnessTransportAcquisition.lean -/
+section
+/-!
+# Requested directional witness transport retains SAT
+
+For an arbitrary source CNF `F`, `guardedSource F` is the actual CNF
+`⋀ C ∈ F, (¬b ∨ C)` over a fresh branch atom `b`. Its false branch is
+unconditionally satisfiable. Its true branch is exactly `F`.
+
+A total map transporting every false-branch witness to the true branch exists
+iff `F` is satisfiable. On every positive instance a constant map suffices;
+over `Fin n` it has a code consisting of exactly `n` Boolean values. Thus
+small existential representations do not by themselves supply an acquisition
+algorithm. The transformation adds one literal per source clause.
+
+This is a theorem about an arbitrarily requested direction. A solver is not
+required to perform this direction: it can retain the easy false branch.
+Nothing here establishes an unrestricted deterministic-time lower bound.
+-/
+
+namespace ResolutionPush.WitnessTransportAcquisition
+
+open PvsNP.CNF
+
+variable {V : Type}
+
+/-- The fresh atom is `none`; original source atoms become `some v`. -/
+def guardedSource (F : Formula V) : Formula (Option V) :=
+  guard [.pos none] (mapAtoms some F)
+
+/-- Extend a source assignment by the fresh branch value. -/
+def extend (branch : Bool) (x : V → Bool) : Option V → Bool
+  | none => branch
+  | some v => x v
+
+@[simp] theorem extend_none (branch : Bool) (x : V → Bool) :
+    extend branch x none = branch := rfl
+
+@[simp] theorem extend_some (branch : Bool) (x : V → Bool) (v : V) :
+    extend branch x (some v) = x v := rfl
+
+/-- Exact semantics, including both branch values and every source formula. -/
+theorem guardedSource_sat (F : Formula V) (branch : Bool) (x : V → Bool) :
+    Sat (extend branch x) (guardedSource F) ↔ (branch = true → Sat x F) := by
+  rw [guardedSource, sat_guard, sat_mapAtoms]
+  simp [extend, Function.comp_def]
+
+/-- Every assignment to the original atoms extends through the false branch. -/
+theorem false_fiber_sat (F : Formula V) (x : V → Bool) :
+    Sat (extend false x) (guardedSource F) := by
+  exact (guardedSource_sat F false x).mpr (by simp)
+
+/-- The true branch is exactly the original source relation. -/
+theorem true_fiber_sat_iff (F : Formula V) (x : V → Bool) :
+    Sat (extend true x) (guardedSource F) ↔ Sat x F := by
+  simpa using guardedSource_sat F true x
+
+/-- This source itself is always satisfiable, even when `F` is not. -/
+theorem guardedSource_satisfiable (F : Formula V) :
+    Satisfiable (guardedSource F) :=
+  ⟨extend false (fun _ => false), false_fiber_sat F _⟩
+
+/-- A specifically requested false-to-true witness transport. -/
+def Transports (F : Formula V) (repair : (V → Bool) → (V → Bool)) : Prop :=
+  ∀ x, Sat (extend false x) (guardedSource F) →
+    Sat (extend true (repair x)) (guardedSource F)
+
+/-- Since the input fiber is universal, transport means outputting source witnesses. -/
+theorem transports_iff (F : Formula V) (repair : (V → Bool) → (V → Bool)) :
+    Transports F repair ↔ ∀ x, Sat (repair x) F := by
+  constructor
+  · intro h x
+    exact (true_fiber_sat_iff F (repair x)).mp (h x (false_fiber_sat F x))
+  · intro h x _
+    exact (true_fiber_sat_iff F (repair x)).mpr (h x)
+
+/-- A constant transport has a particularly small representation. -/
+def constantRepair (w : V → Bool) : (V → Bool) → (V → Bool) := fun _ => w
+
+/-- A supplied constant transport is valid exactly when its stored word satisfies `F`. -/
+theorem constant_transport_iff (F : Formula V) (w : V → Bool) :
+    Transports F (constantRepair w) ↔ Sat w F := by
+  rw [transports_iff]
+  constructor
+  · intro h
+    exact h (fun _ => false)
+  · intro h _
+    exact h
+
+/-- Exact acquisition obstruction: deciding existence of this requested map decides SAT. -/
+theorem transport_exists_iff_sat (F : Formula V) :
+    (∃ repair, Transports F repair) ↔ Satisfiable F := by
+  constructor
+  · rintro ⟨repair, hrepair⟩
+    exact ⟨repair (fun _ => false), (transports_iff F repair).mp hrepair _⟩
+  · rintro ⟨w, hw⟩
+    exact ⟨constantRepair w, (constant_transport_iff F w).mpr hw⟩
+
+/-- The implication already holds for the subclass of constant maps. -/
+theorem constant_transport_exists_iff_sat (F : Formula V) :
+    (∃ w, Transports F (constantRepair w)) ↔ Satisfiable F := by
+  simp only [constant_transport_iff, Satisfiable]
+
+/-- Guarding leaves the number of clauses unchanged. -/
+theorem guardedSource_length (F : Formula V) :
+    (guardedSource F).length = F.length := by
+  simp [guardedSource, PvsNP.CNF.guard, mapAtoms]
+
+/-- Guarding contributes exactly one literal occurrence per source clause. -/
+theorem guardedSource_size (F : Formula V) :
+    size (guardedSource F) = size F + F.length := by
+  induction F with
+  | nil => rfl
+  | cons c F ih =>
+    change size ((.neg none :: c.map (Literal.map some)) :: guardedSource F) =
+      size (c :: F) + (c :: F).length
+    simp only [size_cons, List.length_cons, List.length_map, ih]
+    omega
+
+/-- The actual source-size growth is at most a factor of two. -/
+theorem guardedSource_size_le (F : Formula V) :
+    size (guardedSource F) ≤ 2 * size F := by
+  rw [guardedSource_size]
+  have h := length_le_size F
+  omega
+
+/-- Serialize a constant transport by its output word. -/
+def constantCode {n : Nat} (w : Fin n → Bool) : List Bool := List.ofFn w
+
+theorem constantCode_length {n : Nat} (w : Fin n → Bool) :
+    (constantCode w).length = n := by
+  simp [constantCode]
+
+/-- Reading the stored output word recovers the corresponding constant map. -/
+def decodeCode {n : Nat} (word : List Bool) (hLength : word.length = n) : Fin n → Bool :=
+  fun i => word[i.val]'(by have hi := i.isLt; omega)
+
+theorem decode_constantCode {n : Nat} (w : Fin n → Bool) :
+    decodeCode (constantCode w) (constantCode_length w) = w := by
+  funext i
+  simp [decodeCode, constantCode]
+
+theorem decoded_constant_transport_iff {n : Nat} (F : Formula (Fin n))
+    (word : List Bool) (hLength : word.length = n) :
+    Transports F (constantRepair (decodeCode word hLength)) ↔
+      Sat (decodeCode word hLength) F :=
+  constant_transport_iff F _
+
+/-- Every positive instance has a valid constant transport with an `n`-bit code. -/
+theorem sat_iff_n_bit_constant_transport {n : Nat} (F : Formula (Fin n)) :
+    Satisfiable F ↔ ∃ w, Transports F (constantRepair w) ∧
+      (constantCode w).length = n := by
+  constructor
+  · rintro ⟨w, hw⟩
+    exact ⟨w, (constant_transport_iff F w).mpr hw, constantCode_length w⟩
+  · rintro ⟨w, hw, _⟩
+    exact ⟨w, (constant_transport_iff F w).mp hw⟩
+
+/-- A finite negative control: an empty original clause forbids the requested direction. -/
+theorem empty_clause_has_no_transport :
+    ¬ ∃ repair, Transports ([[]] : Formula Unit) repair := by
+  rw [transport_exists_iff_sat]
+  simp [Satisfiable]
+
+namespace Binary
+
+open PvsNP.CNFCode
+
+/-- An actual binary-encodable source uses atom zero as the fresh branch. -/
+def source (F : Formula Nat) : Formula Nat :=
+  PvsNP.CNF.guard [.pos 0] (mapAtoms Nat.succ F)
+
+def extendNat (branch : Bool) (x : Nat → Bool) : Nat → Bool
+  | 0 => branch
+  | v + 1 => x v
+
+theorem source_sat (F : Formula Nat) (branch : Bool) (x : Nat → Bool) :
+    Sat (extendNat branch x) (source F) ↔ (branch = true → Sat x F) := by
+  rw [source, sat_guard, sat_mapAtoms]
+  simp [extendNat, Function.comp_def]
+
+/-- The fresh-zero implementation realizes the same two exact fibers. -/
+theorem source_sat_iff_guardedSource (F : Formula Nat) (branch : Bool) (x : Nat → Bool) :
+    Sat (extendNat branch x) (source F) ↔ Sat (extend branch x) (guardedSource F) := by
+  rw [source_sat, guardedSource_sat]
+
+theorem source_transport_exists_iff_sat (F : Formula Nat) :
+    (∃ repair : (Nat → Bool) → (Nat → Bool),
+      ∀ x, Sat (extendNat false x) (source F) →
+        Sat (extendNat true (repair x)) (source F)) ↔ Satisfiable F := by
+  simp only [source_sat_iff_guardedSource]
+  exact transport_exists_iff_sat F
+
+theorem shifted_literal_code_length (l : Literal Nat) :
+    (encodeLiteral (l.map Nat.succ)).length = (encodeLiteral l).length + 1 := by
+  cases l <;> simp [Literal.map, length_encodeLiteral, literalIndex]
+
+theorem shifted_clause_code_length (c : Clause Nat) :
+    (encodeClause (c.map (Literal.map Nat.succ))).length =
+      (encodeClause c).length + c.length := by
+  induction c with
+  | nil => simp
+  | cons l c ih =>
+    rw [List.map_cons, encodeClause_cons, encodeClause_cons]
+    simp only [List.length_cons, List.length_append, shifted_literal_code_length, ih]
+    omega
+
+/-- Exact bit length in the project's actual binary CNF language. -/
+theorem source_code_length (F : Formula Nat) :
+    (encode (source F)).length = (encode F).length + size F + 2 * F.length := by
+  induction F with
+  | nil => rfl
+  | cons c F ih =>
+    change (encode ((.neg 0 :: c.map (Literal.map Nat.succ)) :: source F)).length =
+      (encode (c :: F)).length + size (c :: F) + 2 * (c :: F).length
+    rw [encode_cons, encode_cons, encodeClause_cons]
+    simp only [List.length_cons, List.length_append, shifted_clause_code_length, ih,
+      size_cons, length_encodeLiteral, literalIndex]
+    omega
+
+theorem clause_length_le_code_length (c : Clause Nat) :
+    c.length + 1 ≤ (encodeClause c).length := by
+  induction c with
+  | nil => exact Nat.le_refl _
+  | cons l c ih =>
+    rw [encodeClause_cons]
+    simp only [List.length_cons, List.length_append, length_encodeLiteral]
+    omega
+
+theorem source_size_le_code_length (F : Formula Nat) : size F + 1 ≤ (encode F).length := by
+  induction F with
+  | nil => exact Nat.le_refl _
+  | cons c F ih =>
+    rw [encode_cons]
+    have hc := clause_length_le_code_length c
+    simp only [List.length_cons, List.length_append, size_cons]
+    omega
+
+/-- The source-to-source map has linear output length over the binary alphabet. -/
+theorem source_code_length_le (F : Formula Nat) :
+    (encode (source F)).length ≤ 4 * (encode F).length := by
+  rw [source_code_length]
+  have hSize := source_size_le_code_length F
+  have hClauses := length_le_size F
+  omega
+
+end Binary
+
+end ResolutionPush.WitnessTransportAcquisition
+end
+
+
+/- resolution_push/lean/BalancedClosureGrowth.lean -/
+section
+/-!
+# Exact balanced composition and the growth needed for a polynomial total bound
+
+Constant-factor additive representation growth, together with polynomial local
+work and polynomial final readout, suffices for polynomial total charged work
+along a balanced tree. Merely polynomial output growth per merge does not:
+multiplying two child sizes yields size `2^(2^h)` from `2^h` leaves of size two.
+
+The work measure below explicitly includes every leaf acquisition and every
+join. It is an abstract charged computation, not an unproved realization by a
+Turing machine. To use the theorem for P versus NP one must instantiate its
+operations uniformly on all source instances, justify their charges by actual
+machine runs, and provide the exact final readout with its stated cost.
+-/
+
+namespace ResolutionPush.BalancedClosureGrowth
+
+/-- A fully balanced binary tree, indexed by its height. -/
+inductive Tree (A : Type) : Nat → Type where
+  | leaf : A → Tree A 0
+  | node {h : Nat} : Tree A h → Tree A h → Tree A (h + 1)
+
+variable {A R X : Type}
+
+def compile (acquire : A → R) (join : R → R → R) : {h : Nat} → Tree A h → R
+  | _, .leaf a => acquire a
+  | _, .node l r => join (compile acquire join l) (compile acquire join r)
+
+def relation (source : A → X → Prop) : {h : Nat} → Tree A h → X → Prop
+  | _, .leaf a => source a
+  | _, .node l r => fun x => relation source l x ∧ relation source r x
+
+/-- Conjunction is lawful only under the exact semantics of the acquired leaves and joins. -/
+theorem compile_exact (acquire : A → R) (join : R → R → R)
+    (source : A → X → Prop) (denote : R → X → Prop)
+    (hAcquire : ∀ a x, denote (acquire a) x ↔ source a x)
+    (hJoin : ∀ a b x, denote (join a b) x ↔ denote a x ∧ denote b x)
+    {h : Nat} (t : Tree A h) (x : X) :
+    denote (compile acquire join t) x ↔ relation source t x := by
+  induction t with
+  | leaf a => exact hAcquire a x
+  | node l r ihl ihr =>
+    exact (hJoin _ _ x).trans (and_congr ihl ihr)
+
+/-- A final existence readout is a separate hypothesis from exact representation. -/
+theorem readout_exact (acquire : A → R) (join : R → R → R)
+    (source : A → X → Prop) (denote : R → X → Prop) (readout : R → Bool)
+    (hAcquire : ∀ a x, denote (acquire a) x ↔ source a x)
+    (hJoin : ∀ a b x, denote (join a b) x ↔ denote a x ∧ denote b x)
+    (hReadout : ∀ r, readout r = true ↔ ∃ x, denote r x)
+    {h : Nat} (t : Tree A h) :
+    readout (compile acquire join t) = true ↔ ∃ x, relation source t x := by
+  rw [hReadout]
+  exact exists_congr fun x => compile_exact acquire join source denote hAcquire hJoin t x
+
+def nodeCount : {h : Nat} → Tree A h → Nat
+  | _, .leaf _ => 1
+  | _, .node l r => nodeCount l + nodeCount r + 1
+
+theorem nodeCount_exact {h : Nat} (t : Tree A h) :
+    nodeCount t + 1 = 2 ^ (h + 1) := by
+  induction t with
+  | leaf a => rfl
+  | @node h l r ihl ihr =>
+    simp only [nodeCount, Nat.pow_succ]
+    rw [Nat.pow_succ] at ihl ihr
+    omega
+
+/-- `weight` may be instantiated as encoded size plus one. -/
+theorem compile_weight (acquire : A → R) (join : R → R → R) (weight : R → Nat)
+    (S c : Nat) (hAcquire : ∀ a, weight (acquire a) ≤ S)
+    (hJoin : ∀ a b, weight (join a b) ≤ c * (weight a + weight b))
+    {h : Nat} (t : Tree A h) :
+    weight (compile acquire join t) ≤ S * (2 * c) ^ h := by
+  induction t with
+  | leaf a => simpa [compile] using hAcquire a
+  | @node h l r ihl ihr =>
+    calc
+      weight (compile acquire join (.node l r))
+          ≤ c * (weight (compile acquire join l) + weight (compile acquire join r)) :=
+        hJoin _ _
+      _ ≤ c * (S * (2 * c) ^ h + S * (2 * c) ^ h) :=
+        Nat.mul_le_mul_left c (Nat.add_le_add ihl ihr)
+      _ = S * (2 * c) ^ (h + 1) := by
+        simp [Nat.pow_succ, Nat.mul_add, Nat.mul_comm, Nat.mul_left_comm,
+          Nat.mul_assoc, Nat.two_mul]
+
+/-- A fixed factor at each logarithmic level becomes a fixed polynomial exponent. -/
+theorem compile_weight_polynomial (acquire : A → R) (join : R → R → R)
+    (weight : R → Nat) (S c d : Nat)
+    (hAcquire : ∀ a, weight (acquire a) ≤ S)
+    (hJoin : ∀ a b, weight (join a b) ≤ c * (weight a + weight b))
+    (hFactor : 2 * c ≤ 2 ^ d) {h : Nat} (t : Tree A h) :
+    weight (compile acquire join t) ≤ S * (2 ^ h) ^ d := by
+  calc
+    weight (compile acquire join t) ≤ S * (2 * c) ^ h :=
+      compile_weight acquire join weight S c hAcquire hJoin t
+    _ ≤ S * (2 ^ d) ^ h := Nat.mul_le_mul_left S (Nat.pow_le_pow_left hFactor h)
+    _ = S * (2 ^ h) ^ d := by rw [← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_comm d h]
+
+/-- Charge every acquisition and every join once. -/
+def work (acquire : A → R) (join : R → R → R)
+    (acquireCost : A → Nat) (joinCost : R → R → Nat) : {h : Nat} → Tree A h → Nat
+  | _, .leaf a => acquireCost a
+  | _, .node l r => work acquire join acquireCost joinCost l +
+      work acquire join acquireCost joinCost r +
+      joinCost (compile acquire join l) (compile acquire join r)
+
+/-- The global cost is bounded using the actual largest intermediate size. -/
+theorem work_bound (acquire : A → R) (join : R → R → R)
+    (weight : R → Nat) (acquireCost : A → Nat) (joinCost : R → R → Nat)
+    (S c d A₀ K e : Nat)
+    (hAcquire : ∀ a, weight (acquire a) ≤ S)
+    (hJoin : ∀ a b, weight (join a b) ≤ c * (weight a + weight b))
+    (hFactor : 2 * c ≤ 2 ^ d)
+    (hAcquireCost : ∀ a, acquireCost a ≤ A₀)
+    (hJoinCost : ∀ a b, joinCost a b ≤ K * (weight a + weight b) ^ e)
+    {h : Nat} (t : Tree A h) (H : Nat) (hHeight : h ≤ H) :
+    work acquire join acquireCost joinCost t ≤
+      nodeCount t * (A₀ + K * (2 * (S * (2 ^ H) ^ d)) ^ e) := by
+  induction t with
+  | leaf a =>
+    simpa [work, nodeCount] using
+      Nat.le_trans (hAcquireCost a) (Nat.le_add_right A₀ _)
+  | @node h l r ihl ihr =>
+    have hSub : h ≤ H := by omega
+    have hGrow : S * (2 ^ h) ^ d ≤ S * (2 ^ H) ^ d :=
+      Nat.mul_le_mul_left S (Nat.pow_le_pow_left (Nat.pow_le_pow_right (by decide) hSub) d)
+    have hLeft : weight (compile acquire join l) ≤ S * (2 ^ H) ^ d :=
+      Nat.le_trans (compile_weight_polynomial acquire join weight S c d
+        hAcquire hJoin hFactor l) hGrow
+    have hRight : weight (compile acquire join r) ≤ S * (2 ^ H) ^ d :=
+      Nat.le_trans (compile_weight_polynomial acquire join weight S c d
+        hAcquire hJoin hFactor r) hGrow
+    have hSum : weight (compile acquire join l) + weight (compile acquire join r) ≤
+        2 * (S * (2 ^ H) ^ d) := by omega
+    have hCost : joinCost (compile acquire join l) (compile acquire join r) ≤
+        K * (2 * (S * (2 ^ H) ^ d)) ^ e :=
+      Nat.le_trans (hJoinCost _ _) (Nat.mul_le_mul_left K (Nat.pow_le_pow_left hSum e))
+    have hBoth := Nat.add_le_add (ihl hSub) (ihr hSub)
+    have hFinal := Nat.add_le_add hBoth hCost
+    simp only [work, nodeCount]
+    calc
+      _ ≤ nodeCount l * (A₀ + K * (2 * (S * (2 ^ H) ^ d)) ^ e) +
+          nodeCount r * (A₀ + K * (2 * (S * (2 ^ H) ^ d)) ^ e) +
+          K * (2 * (S * (2 ^ H) ^ d)) ^ e := hFinal
+      _ ≤ (nodeCount l + nodeCount r + 1) *
+          (A₀ + K * (2 * (S * (2 ^ H) ^ d)) ^ e) := by
+        simp only [Nat.add_mul, Nat.one_mul]
+        omega
+
+/-- An explicit polynomial bound in the number `2^h` of leaves. -/
+theorem total_work_polynomial_bound (acquire : A → R) (join : R → R → R)
+    (weight : R → Nat) (acquireCost : A → Nat) (joinCost : R → R → Nat)
+    (readoutCost : R → Nat) (S c d A₀ K e L f : Nat)
+    (hAcquire : ∀ a, weight (acquire a) ≤ S)
+    (hJoin : ∀ a b, weight (join a b) ≤ c * (weight a + weight b))
+    (hFactor : 2 * c ≤ 2 ^ d)
+    (hAcquireCost : ∀ a, acquireCost a ≤ A₀)
+    (hJoinCost : ∀ a b, joinCost a b ≤ K * (weight a + weight b) ^ e)
+    (hReadoutCost : ∀ r, readoutCost r ≤ L * weight r ^ f)
+    {h : Nat} (t : Tree A h) :
+    work acquire join acquireCost joinCost t + readoutCost (compile acquire join t) ≤
+      (2 * 2 ^ h) * (A₀ + K * (2 * (S * (2 ^ h) ^ d)) ^ e) +
+        L * (S * (2 ^ h) ^ d) ^ f := by
+  have hW := work_bound acquire join weight acquireCost joinCost S c d A₀ K e
+    hAcquire hJoin hFactor hAcquireCost hJoinCost t h (Nat.le_refl h)
+  have hNodes : nodeCount t ≤ 2 * 2 ^ h := by
+    have hN := nodeCount_exact t
+    rw [Nat.pow_succ, Nat.mul_comm] at hN
+    omega
+  have hWB := Nat.le_trans hW (Nat.mul_le_mul_right _ hNodes)
+  have hRead := Nat.le_trans (hReadoutCost _) (Nat.mul_le_mul_left L
+    (Nat.pow_le_pow_left (compile_weight_polynomial acquire join weight S c d
+      hAcquire hJoin hFactor t) f))
+  exact Nat.add_le_add hWB hRead
+
+/-- The quadratic local growth recurrence that defeats a naive balanced-tree argument. -/
+def productGrowth : Nat → Nat
+  | 0 => 2
+  | h + 1 => productGrowth h * productGrowth h
+
+theorem productGrowth_exact (h : Nat) : productGrowth h = 2 ^ (2 ^ h) := by
+  induction h with
+  | zero => rfl
+  | succ h ih =>
+    simp only [productGrowth, ih, Nat.pow_succ]
+    rw [← Nat.pow_add]
+    congr 1
+    omega
+
+/-- Each local merge has a degree-two upper bound; that condition alone is insufficient. -/
+theorem product_merge_is_locally_quadratic (a b : Nat) :
+    a * b ≤ (a + b) ^ 2 := by
+  have h := Nat.mul_le_mul (Nat.le_add_right a b) (Nat.le_add_left b a)
+  simpa [Nat.pow_succ, Nat.mul_one] using h
+
+/-- Materialize the Cartesian product of two Boolean-word tables. -/
+def productTable (left right : List (List Bool)) : List (List Bool) :=
+  left.flatMap fun x => right.map fun y => x ++ y
+
+theorem productTable_length (left right : List (List Bool)) :
+    (productTable left right).length = left.length * right.length := by
+  induction left with
+  | nil => simp [productTable]
+  | cons x xs ih =>
+    change ((right.map fun y => x ++ y) ++ productTable xs right).length =
+      (x :: xs).length * right.length
+    rw [List.length_append, List.length_map, ih, List.length_cons,
+      Nat.add_mul, Nat.one_mul]
+    omega
+
+/-- The actual rows of the full assignment table for `2^h` free Boolean coordinates. -/
+def fullAssignmentTable : Nat → List (List Bool)
+  | 0 => [[false], [true]]
+  | h + 1 => productTable (fullAssignmentTable h) (fullAssignmentTable h)
+
+/-- Exponential growth is in materialized list entries, not a binary integer's numeric value. -/
+theorem fullAssignmentTable_length (h : Nat) :
+    (fullAssignmentTable h).length = 2 ^ (2 ^ h) := by
+  induction h with
+  | zero => rfl
+  | succ h ih =>
+    rw [fullAssignmentTable, productTable_length, ih, ← Nat.pow_add, Nat.pow_succ]
+    congr 1
+    omega
+
+theorem fullAssignmentTable_row_length {h : Nat} {row : List Bool}
+    (hrow : row ∈ fullAssignmentTable h) : row.length = 2 ^ h := by
+  induction h generalizing row with
+  | zero =>
+    simp only [fullAssignmentTable, List.mem_cons, List.not_mem_nil, or_false] at hrow
+    rcases hrow with rfl | rfl <;> rfl
+  | succ h ih =>
+    simp only [fullAssignmentTable, productTable, List.mem_flatMap, List.mem_map] at hrow
+    obtain ⟨left, hleft, right, hright, rfl⟩ := hrow
+    simp only [List.length_append, ih hleft, ih hright, Nat.pow_succ]
+    omega
+
+end ResolutionPush.BalancedClosureGrowth
+end
+
+
+/- resolution_push/lean/MachineQuantifiers.lean -/
+section
+/-!
+# The exact relation target and the order of machine quantifiers
+
+This file exposes Cook's relation definition directly at physical machine
+clocks. The checker decides its whole encoded-pair language. Certificate
+lengths have the exact bound `word.length ^ k`. The solver machine and its
+clock exponent are chosen before the universal input quantifier.
+
+The pointwise control at the end is deliberately much weaker: choosing a
+different constant machine after seeing each input is possible for every
+Boolean specification, with one tick of work. It cannot establish P = NP.
+
+`PvsNP.P` and `PvsNP.NP` here use the binary input alphabet. No arbitrary
+finite-alphabet coding theorem is asserted by this module.
+-/
+
+namespace Resolution.MachineQuantifiers
+
+open PvsNP
+
+/-- Total, correct decision at an exact physical clock, on every input. -/
+def ExactClock {α : Type} (M : Machine α) (d : Nat)
+    (L : Set (List α)) : Prop :=
+  ∀ word, ∃ answer : Bool,
+    (M.run (word.length ^ d + d) (M.start word)).state = .inr answer ∧
+    (answer = true ↔ word ∈ L)
+
+/-- The clock presentation is equivalent to the original machine class,
+for every input type; it does not assume an alphabet recoding algorithm. -/
+theorem mem_POver_iff_exactClock {α : Type} (L : Set (List α)) :
+    L ∈ POver α ↔ ∃ (M : Machine α) (d : Nat), ExactClock M d L := by
+  constructor
+  · rintro ⟨M, ⟨d, halt⟩, decides⟩
+    refine ⟨M, d, fun word => ?_⟩
+    obtain ⟨answer, run⟩ := (M.haltsWithin_iff word _).mp (halt word)
+    refine ⟨answer, run, ?_⟩
+    constructor
+    · intro yes
+      apply (decides word).mpr
+      exact ⟨word.length ^ d + d, by simpa only [yes] using run⟩
+    · intro member
+      obtain ⟨ticks, accepts⟩ := (decides word).mp member
+      exact M.halt_result_unique _ run accepts
+  · rintro ⟨M, d, correct⟩
+    refine ⟨M, ⟨d, fun word => ?_⟩, fun word => ?_⟩
+    · obtain ⟨answer, run, _⟩ := correct word
+      exact ⟨word.length ^ d + d, Nat.le_refl _, answer, run⟩
+    · obtain ⟨answer, run, truth⟩ := correct word
+      constructor
+      · intro member
+        have yes := truth.mpr member
+        exact ⟨word.length ^ d + d, by simpa only [yes] using run⟩
+      · rintro ⟨ticks, accepts⟩
+        exact truth.mp (M.halt_result_unique _ run accepts)
+
+/-- The existential projection uses precisely Cook's witness bound. -/
+def boundedProjection (A : CheckingAlphabet)
+    (R : BinaryWord → List A.Certificate → Prop) (k : Nat) : BinaryLanguage :=
+  {word | ∃ certificate,
+    certificate.length ≤ word.length ^ k ∧ R word certificate}
+
+theorem boundedProjection_mem_NP (A : CheckingAlphabet)
+    (R : BinaryWord → List A.Certificate → Prop) (k : Nat)
+    (checker : A.checkingLanguage R ∈ POver A.Symbol) :
+    boundedProjection A R k ∈ NP :=
+  ⟨A, R, checker, k, fun _ => Iff.rfl⟩
+
+/-- Exact relation-level P = NP target. All words and certificate alphabets
+are covered; the one decider and one exponent precede every input word. -/
+theorem equality_iff_relation_clocks :
+    PvsNP.P = PvsNP.NP ↔
+      ∀ (A : CheckingAlphabet)
+        (R : BinaryWord → List A.Certificate → Prop) (k : Nat),
+        A.checkingLanguage R ∈ POver A.Symbol →
+        ∃ (M : Machine Bool) (d : Nat), ∀ word, ∃ answer : Bool,
+          (M.run (word.length ^ d + d) (M.start word)).state = .inr answer ∧
+          (answer = true ↔ ∃ certificate,
+            certificate.length ≤ word.length ^ k ∧ R word certificate) := by
+  constructor
+  · intro equality A R k checker
+    have member : boundedProjection A R k ∈ PvsNP.P := by
+      rw [equality]
+      exact boundedProjection_mem_NP A R k checker
+    exact (mem_POver_iff_exactClock (boundedProjection A R k)).mp member
+  · intro solve
+    apply p_eq_np_iff_np_subset_p.mpr
+    rintro L ⟨A, R, checker, k, represents⟩
+    have member : boundedProjection A R k ∈ PvsNP.P :=
+      (mem_POver_iff_exactClock (boundedProjection A R k)).mpr (solve A R k checker)
+    have same : L = boundedProjection A R k := Set.ext represents
+    exact same.symm ▸ member
+
+/-- The exact dual requires one polynomial checker whose bounded projection
+defeats every deterministic machine and every polynomial clock. -/
+theorem separation_iff_relation_obstruction :
+    PvsNP.P ≠ PvsNP.NP ↔
+      ∃ (A : CheckingAlphabet)
+        (R : BinaryWord → List A.Certificate → Prop) (k : Nat),
+        A.checkingLanguage R ∈ POver A.Symbol ∧
+        ∀ (M : Machine Bool) (d : Nat), ∃ word,
+          ¬ ∃ answer : Bool,
+            (M.run (word.length ^ d + d) (M.start word)).state = .inr answer ∧
+            (answer = true ↔ ∃ certificate,
+              certificate.length ≤ word.length ^ k ∧ R word certificate) := by
+  classical
+  simpa only [not_forall, not_imp, not_exists, exists_prop] using
+    not_congr equality_iff_relation_clocks
+
+/-- A finite machine that writes its fixed answer after one physical tick. -/
+def constantMachine (answer : Bool) : Machine Bool where
+  State := Unit
+  Symbol := Option Bool
+  stateFinite := inferInstance
+  symbolFinite := inferInstance
+  initial := ()
+  blank := none
+  input := ⟨some, Option.some_injective _⟩
+  input_ne_blank := by intro bit; simp
+  transition := fun _ symbol => (.inr answer, symbol, .right)
+
+theorem constantMachine_one (answer : Bool) (word : BinaryWord) :
+    ((constantMachine answer).run 1 ((constantMachine answer).start word)).state =
+      .inr answer := rfl
+
+theorem constantMachine_polyTime (answer : Bool) :
+    (constantMachine answer).PolyTime := by
+  refine ⟨0, fun word => ⟨1, ?_, answer, constantMachine_one answer word⟩⟩
+  simp
+
+/-- Every specification admits a one-tick correct machine per individual
+word. The machine choice may already contain that word's answer. -/
+theorem pointwise_clocks_for_every_specification (answer : BinaryWord → Bool) :
+    ∀ word, ∃ M : Machine Bool,
+      M.PolyTime ∧
+      (M.run (word.length ^ 0 + 0) (M.start word)).state = .inr (answer word) := by
+  intro word
+  exact ⟨constantMachine (answer word), constantMachine_polyTime _,
+    by simpa using constantMachine_one (answer word) word⟩
+
+/-- Swapping the fixed-machine and input quantifiers makes the SAT clock
+condition true without solving the uniform problem. -/
+theorem pointwise_SAT_clocks :
+    ∀ word : BinaryWord, ∃ (M : Machine Bool) (d : Nat),
+      Joint.Exec.BinaryBridge.AtClock M d word := by
+  intro word
+  obtain ⟨M, _, correct⟩ :=
+    pointwise_clocks_for_every_specification
+      (fun w => (Joint.Exec.BinaryBridge.solveWord w).isSome) word
+  exact ⟨M, 0, correct⟩
+
+end Resolution.MachineQuantifiers
+end
+
+
+/- resolution_push/lean/BalancedCNFComposition.lean -/
+section
+/-!
+# Every CNF has a small balanced composition schedule
+
+This module discharges the input-coverage side of balanced composition. Each
+actual clause is indexed by `Fin F.length`, and padding is the separate
+`Option.none` identity with semantics `True`. An empty clause is never used
+as padding. Empty formulas and empty variable types are included.
+
+The resulting exact representation/readout theorem and explicit charged-work
+bound preserve the acquisition, conjunction, readout, and local cost
+hypotheses. They do not construct a universally efficient representation or
+prove the charges realized by an actual Turing machine.
+-/
+
+namespace ResolutionPush.BalancedCNFComposition
+
+open PvsNP.CNF
+open BalancedClosureGrowth
+
+variable {A R X V : Type}
+
+/-- Build a balanced tree from an indexed block of `2^h` leaves. -/
+def tabulate : (h : Nat) → (Nat → A) → Nat → Tree A h
+  | 0, lookup, start => .leaf (lookup start)
+  | h + 1, lookup, start => .node (tabulate h lookup start)
+      (tabulate h lookup (start + 2 ^ h))
+
+theorem tabulate_exact (source : A → X → Prop) (h : Nat)
+    (lookup : Nat → A) (start : Nat) (x : X) :
+    relation source (tabulate h lookup start) x ↔
+      ∀ i, start ≤ i → i < start + 2 ^ h → source (lookup i) x := by
+  induction h generalizing start with
+  | zero =>
+    simp only [tabulate, relation, Nat.pow_zero]
+    constructor
+    · intro hs i hlo hhi
+      have hi : i = start := by omega
+      simpa [hi] using hs
+    · intro hs
+      exact hs start (Nat.le_refl _) (by omega)
+  | succ h ih =>
+    simp only [tabulate, relation, ih, Nat.pow_succ]
+    constructor
+    · rintro ⟨hl, hr⟩ i hlo hhi
+      by_cases hleft : i < start + 2 ^ h
+      · exact hl i hlo hleft
+      · exact hr i (by omega) (by omega)
+    · intro hs
+      constructor
+      · intro i hlo hhi
+        exact hs i hlo (by omega)
+      · intro i hlo hhi
+        exact hs i (by omega) (by omega)
+
+/-- The height is logarithmic, including when the original formula is empty. -/
+def sourceHeight (m : Nat) : Nat := Nat.log2 (m + 1) + 1
+
+theorem sourceHeight_covers (m : Nat) : m ≤ 2 ^ sourceHeight m := by
+  have h : m + 1 < 2 ^ (Nat.log2 (m + 1) + 1) := Nat.lt_log2_self
+  exact Nat.le_trans (by omega) (Nat.le_of_lt h)
+
+theorem sourceHeight_leaves_le (m : Nat) :
+    2 ^ sourceHeight m ≤ 2 * (m + 1) := by
+  have h : 2 ^ Nat.log2 (m + 1) ≤ m + 1 := Nat.log2_self_le (by omega)
+  simpa [sourceHeight, Nat.pow_succ, Nat.mul_comm] using Nat.mul_le_mul_left 2 h
+
+/-- Out-of-range positions produce the true identity, not an empty clause. -/
+def sourceIndex (m i : Nat) : Option (Fin m) :=
+  if hi : i < m then some ⟨i, hi⟩ else none
+
+def sourceTree (F : Formula V) : Tree (Option (Fin F.length)) (sourceHeight F.length) :=
+  tabulate (sourceHeight F.length) (sourceIndex F.length) 0
+
+def clauseMeaning (F : Formula V) : Option (Fin F.length) → (V → Bool) → Prop
+  | none, _ => True
+  | some i, x => Clause.Sat x F[i]
+
+/-- All source clauses, and only their conjunction, are represented by the padded tree. -/
+theorem sourceTree_exact (F : Formula V) (x : V → Bool) :
+    relation (clauseMeaning F) (sourceTree F) x ↔ Sat x F := by
+  rw [sourceTree, tabulate_exact]
+  constructor
+  · intro ht c hc
+    obtain ⟨i, hi, heq⟩ := List.mem_iff_getElem.mp hc
+    have hcover := sourceHeight_covers F.length
+    have h := ht i (by omega) (by omega)
+    simpa [sourceIndex, hi, clauseMeaning, heq] using h
+  · intro hsat i _ _
+    by_cases hi : i < F.length
+    · simpa [sourceIndex, hi, clauseMeaning] using hsat F[i] (List.getElem_mem hi)
+    · simp [sourceIndex, hi, clauseMeaning]
+
+/-- The actual source schedules contain at most a linear number of nodes. -/
+theorem sourceTree_nodes_le (F : Formula V) :
+    nodeCount (sourceTree F) ≤ 4 * (F.length + 1) := by
+  have hnode := nodeCount_exact (sourceTree F)
+  have hleaves := sourceHeight_leaves_le F.length
+  rw [Nat.pow_succ] at hnode
+  omega
+
+/-- Every CNF is covered once the representation operations satisfy their semantic laws. -/
+theorem every_cnf_readout_exact (F : Formula V)
+    (acquire : Option (Fin F.length) → R) (join : R → R → R)
+    (denote : R → (V → Bool) → Prop) (readout : R → Bool)
+    (hAcquire : ∀ a x, denote (acquire a) x ↔ clauseMeaning F a x)
+    (hJoin : ∀ a b x, denote (join a b) x ↔ denote a x ∧ denote b x)
+    (hReadout : ∀ r, readout r = true ↔ ∃ x, denote r x) :
+    readout (compile acquire join (sourceTree F)) = true ↔ Satisfiable F := by
+  rw [readout_exact acquire join (clauseMeaning F) denote readout hAcquire hJoin hReadout]
+  exact exists_congr fun x => sourceTree_exact F x
+
+/-- An explicit uniform-shape polynomial bound for every CNF, including zero clauses. -/
+theorem every_cnf_charged_work_bound (F : Formula V)
+    (acquire : Option (Fin F.length) → R) (join : R → R → R)
+    (weight : R → Nat) (acquireCost : Option (Fin F.length) → Nat)
+    (joinCost : R → R → Nat) (readoutCost : R → Nat) (S c d A₀ K e L f : Nat)
+    (hAcquire : ∀ a, weight (acquire a) ≤ S)
+    (hJoin : ∀ a b, weight (join a b) ≤ c * (weight a + weight b))
+    (hFactor : 2 * c ≤ 2 ^ d)
+    (hAcquireCost : ∀ a, acquireCost a ≤ A₀)
+    (hJoinCost : ∀ a b, joinCost a b ≤ K * (weight a + weight b) ^ e)
+    (hReadoutCost : ∀ r, readoutCost r ≤ L * weight r ^ f) :
+    work acquire join acquireCost joinCost (sourceTree F) +
+        readoutCost (compile acquire join (sourceTree F)) ≤
+      (4 * (F.length + 1)) *
+          (A₀ + K * (2 * (S * (2 * (F.length + 1)) ^ d)) ^ e) +
+        L * (S * (2 * (F.length + 1)) ^ d) ^ f := by
+  have hN := sourceHeight_leaves_le F.length
+  have hSize := Nat.mul_le_mul_left S (Nat.pow_le_pow_left hN d)
+  have hJoinCharge := Nat.mul_le_mul_left K
+    (Nat.pow_le_pow_left (Nat.mul_le_mul_left 2 hSize) e)
+  have hNodeFactor : 2 * 2 ^ sourceHeight F.length ≤ 4 * (F.length + 1) := by omega
+  have hMain := Nat.mul_le_mul hNodeFactor (Nat.add_le_add_left hJoinCharge A₀)
+  have hReadCharge := Nat.mul_le_mul_left L (Nat.pow_le_pow_left hSize f)
+  exact Nat.le_trans (total_work_polynomial_bound acquire join weight acquireCost joinCost
+    readoutCost S c d A₀ K e L f hAcquire hJoin hFactor hAcquireCost hJoinCost
+      hReadoutCost (sourceTree F)) (Nat.add_le_add hMain hReadCharge)
+
+end ResolutionPush.BalancedCNFComposition
 end

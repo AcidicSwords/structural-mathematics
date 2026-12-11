@@ -8,36 +8,50 @@ retained with its own source-bound evidence.
 
 ## Current result
 
-The default compiler acquires exact minimal guards from every actual source
-candidate and checks resource remapping with reservations for lost coverage.
-Every discarded candidate has a direct certificate to a retained state. A
-complete binary-CNF source receiver runs before occurrence translation. Its
-finite implication table is constructed and proved correct in Lean.
+The current continuation audits the **full binary Cook-machine P-versus-NP
+statement** and adds three precise ingredients:
 
-The complete Lean 4.36 source has **3,424 audited named theorem endpoints**,
-including **214 new endpoints in nine modules**, and **62 semantic false
-controls**. Exact status, hashes and axioms are in
-[the current receipt](evidence/current/consolidation_receipt.json).
-The preceding [Hall/profile checkpoint](CHECKPOINT_HALL_PROFILE.md) and
-matching/boundary checkpoint are retained. The immutable release and its
-Lean 4.19 project retain their own evidence.
+- A requested source-fiber witness transport exists exactly when the original
+  CNF is satisfiable, even though every positive finite-domain instance has a
+  constant output-word representation. Its actual binary source expansion has
+  a proved linear length bound.
+- Balanced exact composition has a polynomial total charged-work bound under
+  fixed-factor additive representation growth, polynomial local work, and a
+  separately exact polynomial existence readout.
+- Every finite CNF has a linear-size balanced schedule with True padding. The
+  theorem retains all representation and runtime hypotheses on that schedule.
 
-The new remapping collapses the previous private-witness raw frontier to width
-one. A different no-pure occurrence family still requires exponentially many
-same-suffix representatives; the binary source receiver solves that family
-before constructing its frontier. These are separately documented results.
+**No proof of P = NP or P ≠ NP is asserted.** The construction of uniform,
+physically realized operations satisfying the global hypotheses remains open.
+Ordinary CNF syntax already has compact exact conjunction; its existential
+readout is SAT. The new theorem does not supply that missing efficient readout.
 
-[AcquisitionBudget.lean](resource_push/lean/AcquisitionBudget.lean) proves an
-exact P-versus-NP equivalence using one actual machine and polynomial global
-potential/credit bounds. It does not supply that budget for arbitrary CNF.
-The current Python cost is polynomial in the input and acquired trace; its
-conservative worst-case bound includes hash-collision overhead. Existence,
-counts, exterior goals, event counters and bit-machine time remain distinct.
+The complete Lean 4.36 source has **3,478 audited named theorem endpoints**,
+including **54 new endpoints in four modules**, and **66 semantic false
+controls**. Every complete-source proof body was freshly compiled and every
+listed endpoint's transitive axioms audited. See
+[the current receipt](evidence/current/consolidation_receipt.json),
+[the independent statement review](resolution_push/REPRESENTATION_FIDELITY_REVIEW.md),
+and [the full report](CURRENT_RESEARCH.md).
+
+The prior source-acquired compiler is unchanged. It acquires minimal guards
+from actual source candidates, checks resource remapping with reservations for
+lost coverage, keeps direct discard certificates, and runs a complete binary-CNF
+source receiver before occurrence translation. Its
+[resource/guard checkpoint](CHECKPOINT_RESOURCE_GUARDS.md),
+[Hall/profile checkpoint](CHECKPOINT_HALL_PROFILE.md), and
+[matching/boundary checkpoint](CHECKPOINT_MATCHING_BOUNDARY.md) retain their
+own proof and executable evidence. Existence, counting, exterior goals,
+abstract charges and physical machine time remain separate.
 
 ## Entry points
 
 | Purpose | File |
 |---|---|
+| Exact checking-relation target and machine quantifiers | [MachineQuantifiers.lean](resolution_push/lean/MachineQuantifiers.lean) |
+| Requested witness transport and binary source lengths | [WitnessTransportAcquisition.lean](resolution_push/lean/WitnessTransportAcquisition.lean) |
+| Global representation growth and charged composition | [BalancedClosureGrowth.lean](resolution_push/lean/BalancedClosureGrowth.lean) |
+| Every-CNF coverage and conditional polynomial bound | [BalancedCNFComposition.lean](resolution_push/lean/BalancedCNFComposition.lean) |
 | Exact source guards, remapping, direct pruning and reader | [guard_frontier.py](resource_push/guard_frontier.py) |
 | Binary-CNF source receiver and independent reader | [binary_source.py](resource_push/binary_source.py) |
 | Constructed exact source implication table | [BinaryAcquisition.lean](resource_push/lean/BinaryAcquisition.lean) |
@@ -54,7 +68,7 @@ counts, exterior goals, event counters and bit-machine time remain distinct.
 | New exact signatures | [signatures.log](evidence/current/signatures.log) |
 | Source and dependency provenance | [PROVENANCE.json](PROVENANCE.json) |
 
-The `resource_push/lean`, `hall_push/lean`, `hall_push/boundary`, and `formal/checkpoint_sources`
+The `resolution_push/lean`, `resource_push/lean`, `hall_push/lean`, `hall_push/boundary`, and `formal/checkpoint_sources`
 Lean files retain the modular proof sources for navigation and provenance.
 The build target is `formal/SATFormal.lean`, which assembles their declarations
 with the complete preceding foundation and preserves the stated namespaces.
@@ -122,8 +136,9 @@ compiled dependencies are not described as freshly rebuilt by this command.
 For a clean dependency acquisition, the separate `formal/lean-toolchain` and
 `formal/lakefile.toml` pin Lean and the PvsNP dependency. Run the normal Lake
 dependency setup and build inside that directory. The fresh whole-source replay
-recorded here uses the existing pinned compiled closure; it does not claim a
-fresh network bootstrap of every upstream dependency.
+recorded here rebuilt the relevant PvsNP import targets from their pinned
+source using pinned cached Mathlib dependencies. It does not claim a fresh
+compilation of every Mathlib dependency.
 
 The Python code is independently checked against finite exact semantics. It is
 not claimed to be extracted from Lean or to carry a kernel proof of its entire

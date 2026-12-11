@@ -1,7 +1,7 @@
 {
-  "base_repository_commit": "b4ce8b2237dc105bb0d009b1d68f10355d03107a",
-  "checkpoint_endpoints": 3210,
-  "checkpoint_source_sha256": "1becb61a4af8dd76ff659a4e6e85cd072d631dba2ead722067f5b6d298dc1774",
+  "base_repository_commit": "77693cd3c81faf2a4c14db190811bc08c5f85b8a",
+  "checkpoint_endpoints": 3424,
+  "checkpoint_source_sha256": "9a01af4d84b5d098f1b45bea3e2416086088dd99c963c0b015537d4f7d165834",
   "lean": "4.36.0",
   "pvsnp": {
     "repository": "https://github.com/dean-jordan/p-vs-np",
@@ -18,23 +18,29 @@
     "sha256": "6d04d6f81cfc4fb1e7c8ecc4889eca396f7b534f90dbc52f6ca6a68c6e7fc341",
     "license": "Apache-2.0; see formal/LICENSE.Mathlib"
   },
-  "scope": "Source-owned guard/resource/binary-acquisition formalization and compiler continuation. Actual-machine budget equivalence is conditional, without a universal SAT cost instance. No conversation archive or upstream PvsNP source is republished.",
   "previous_matching_boundary_checkpoint": {
     "repository_commit": "ded488684ee5a8a20ae6b40fe0ce4d467d5e4777",
     "endpoints": 3053,
     "source_sha256": "8552ae744ac27ba1502f71838d1485b56e9ddb637f484ee937f920566bf372e3"
   },
-  "current_endpoint_count": 3424,
-  "current_source_sha256": "9a01af4d84b5d098f1b45bea3e2416086088dd99c963c0b015537d4f7d165834",
+  "previous_hall_checkpoint": {
+    "repository_commit": "b4ce8b2237dc105bb0d009b1d68f10355d03107a",
+    "endpoints": 3210,
+    "source_sha256": "1becb61a4af8dd76ff659a4e6e85cd072d631dba2ead722067f5b6d298dc1774"
+  },
+  "previous_resource_checkpoint": {
+    "repository_commit": "77693cd3c81faf2a4c14db190811bc08c5f85b8a",
+    "endpoints": 3424,
+    "source_sha256": "9a01af4d84b5d098f1b45bea3e2416086088dd99c963c0b015537d4f7d165834",
+    "evidence": "evidence/resource_checkpoint"
+  },
+  "current_endpoint_count": 3478,
+  "current_source_sha256": "602b84b541d94879420c426dfb644428a80007a9b7ff314d838163b0997fbd74",
   "current_modules": [
-    "resource_push/lean/GuardAlgebra.lean",
-    "resource_push/lean/AcquisitionBudget.lean",
-    "resource_push/lean/ContinuationSignatures.lean",
-    "resource_push/lean/BinaryImplication.lean",
-    "resource_push/lean/ResourceRemapping.lean",
-    "resource_push/lean/BinaryControls.lean",
-    "resource_push/lean/BinaryAcquisition.lean",
-    "resource_push/lean/GuardSource.lean",
-    "resource_push/lean/ResourceControls.lean"
-  ]
+    "resolution_push/lean/WitnessTransportAcquisition.lean",
+    "resolution_push/lean/BalancedClosureGrowth.lean",
+    "resolution_push/lean/MachineQuantifiers.lean",
+    "resolution_push/lean/BalancedCNFComposition.lean"
+  ],
+  "scope": "Full binary Cook-machine target audit, requested transport acquisition reduction, and exact every-CNF balanced composition with retained semantic/cost hypotheses. The complete application source was freshly compiled. Relevant PvsNP targets were rebuilt from the pinned source, using pinned cached Mathlib dependencies. No arbitrary-finite-alphabet simulation theorem, universal polynomial SAT receiver, or P-versus-NP resolution is asserted. No conversation archive or upstream PvsNP source is redistributed."
 }
